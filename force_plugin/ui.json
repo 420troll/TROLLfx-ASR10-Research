@@ -1,5 +1,4 @@
 {
-  "backgroundImage": "panel_background.png",
   "kit": {
     "theme": "cyan",
     "accent": "ff00c7c2"
@@ -14,25 +13,80 @@
     {
       "name": "MAIN",
       "controls": [
-        {"widget": "text", "text": "ASR-10 MAIN"},
-        "empty", "empty", "empty", "empty", "empty", "empty", "empty",
-        {"param": "Host Bypass", "widget": "switch"},
-        "empty", "empty", "empty",
-        {"param": "FX Slot", "widget": "slider", "overlay": "menu"},
-        {"param": "Wet / Dry", "widget": "fader"},
-        {"param": "Input Gain", "widget": "knob"},
-        {"param": "Output Gain", "widget": "knob"}
+        {
+          "widget": "text",
+          "text": "ASR-10 MAIN"
+        },
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "Host Bypass",
+          "widget": "switch"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "FX Slot",
+          "widget": "slider",
+          "overlay": "menu"
+        },
+        {
+          "param": "Wet / Dry",
+          "widget": "fader"
+        },
+        {
+          "param": "Input Gain",
+          "widget": "knob"
+        },
+        {
+          "param": "Output Gain",
+          "widget": "knob"
+        }
       ]
     },
     {
       "name": "EFFECT",
       "controls": [
-        {"widget": "text", "text": "HALL REVERB"},
-        "empty", "empty", "empty", "empty", "empty", "empty", "empty",
-        "empty", "empty", "empty", "empty",
-        {"param": "DECAY TIME @ 01", "widget": "knob", "overlay": "knob"},
-        {"widget": "text", "text": "HALL DECAY"},
-        "empty", "empty"
+        {
+          "widget": "text",
+          "text": "HALL REVERB / SLOT 01"
+        },
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "DECAY TIME @ 01",
+          "widget": "knob",
+          "overlay": "knob",
+          "visibleWhen": {
+            "param": "FX Slot",
+            "index": 0
+          }
+        },
+        {
+          "widget": "text",
+          "text": "HALL DECAY 0-99",
+          "visibleWhen": {
+            "param": "FX Slot",
+            "index": 0
+          }
+        },
+        "empty",
+        "empty"
       ]
     }
   ]

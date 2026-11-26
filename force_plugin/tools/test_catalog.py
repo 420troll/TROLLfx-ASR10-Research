@@ -13,7 +13,7 @@ expected=[(int(n),name.strip()) for n,name in re.findall(r'^\|\s*(\d{2})\s*\|\s*
 expected=[x for x in expected if 1<=x[0]<=50]
 assert [(x["slot"],x["name"]) for x in effects]==expected
 ui=json.loads((ROOT/"ui.json").read_text())
-assert ui["kit"]["theme"]=="cyan" and ui["backgroundImage"]=="panel_background.png"
+assert ui["kit"]["theme"]=="cyan" and "backgroundImage" not in ui
 assert [p["name"] for p in ui["pages"]]==["MAIN","EFFECT"]
 assert all(len(p["controls"])==16 for p in ui["pages"])
 src=(ROOT/"src/ASR10FXCollection.cpp").read_text()
@@ -29,10 +29,12 @@ main,effect=ui["pages"]
 assert [main["controls"][i]["param"] for i in range(12,16)]==[
     "FX Slot","Wet / Dry","Input Gain","Output Gain"]
 assert main["controls"][8]["param"]=="Host Bypass"
+assert effect["controls"][0]=={"widget":"text","text":"HALL REVERB / SLOT 01"}
 assert effect["controls"][12]["param"]=="DECAY TIME @ 01"
-assert effect["controls"][13]=={"widget":"text","text":"HALL DECAY"}
+assert effect["controls"][12]["visibleWhen"]=={"param":"FX Slot","index":0}
+assert effect["controls"][13]=={"widget":"text","text":"HALL DECAY 0-99","visibleWhen":{"param":"FX Slot","index":0}}
 assert all(effect["controls"][i]=="empty" for i in range(14,16))
-assert not any(isinstance(c,dict) and ("visibleWhen" in c or "EDIT SLOT" in c or "BUS" in c)
+assert not any(isinstance(c,dict) and ("EDIT SLOT" in c or "BUS" in c)
                for page in ui["pages"] for c in page["controls"])
 release_skin=ROOT/"dist"/"TROLLfx - VST - ASR10 FX Collection"/"Plugin Skins"
 if release_skin.is_dir():
@@ -67,6 +69,8 @@ if generated_dir:
     effect_components=tabs[1]["componentDefinition"]["componentsData"]
     hall=next(c for c in effect_components if c["componentData"]["name"]=="DECAY TIME @ 01")
     assert hall["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 29"}]
-    assert any(c["componentData"].get("data",{}).get("text")=="HALL DECAY" for c in effect_components)
-    print("generated SDK TUI/Q-Links: MAIN/EFFECT, touch bypass, locked Q1-Q4, EFFECT Q1=index29: PASS")
+    assert hall["bounds"].get("additionalInvalidatingHandles")==["IndexedEnabling/0/50/Parameter 0"]
+    hall_label=next(c for c in effect_components if c["componentData"].get("data",{}).get("text")=="HALL DECAY 0-99")
+    assert hall_label["bounds"].get("additionalInvalidatingHandles")==["IndexedEnabling/0/50/Parameter 0"]
+    print("generated SDK TUI/Q-Links: fixed MAIN/EFFECT, conditional HALL UI, locked Q-link maps: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")
