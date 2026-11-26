@@ -20,21 +20,15 @@ contract before checking widget geometry:
   widget is accepted.
 - No generated top-level control may carry conditional invalidation handles.
 
-Index49 is the fixed, route-gated dynamic bank. When the selected effect has
-no verified EDIT SLOT4 route, the plugin reports `NO VERIFIED CONTROL` and
-rejects parameter changes without queuing DSP writes. The native VST test
-checks this behavior.
-
-The static TUI still renders index49 with knob artwork on effects without a
-verified route. A live simulator layout pass shows that the `NO VERIFIED
-CONTROL` value fits without clipping, but the knob remains visually present.
-The inspected SDK supports static text and interactive widgets, but no
-per-selection read-only/disabled widget state under the fixed-page/no-dynamic
-map constraint. Thus the test proves that unsupported edits are rejected; it
-does not prove the widget looks noneditable. If visual noneditability is a
-release requirement, use a static explanatory text widget instead of the
-touchscreen knob and leave Q4's fixed host map as a separate decision. Physical
-Force touch and encoder rendering remain unverified.
+Index49 is a fixed, route-gated dynamic bank displayed as a noninteractive
+Name/Value readout. The generated local component has only Label children,
+empty actions, and `ignoreMousePresses: true`; it has no knob artwork or touch
+hit zone. The Q4 host map still binds index49, so HALL's verified 31/32 HFD
+route remains available through Q4. With an effect that has no verified
+EDIT SLOT4 route, the readout shows `NO VERIFIED CONTROL` and the VST callback
+rejects changes without queuing DSP writes. The native route test verifies
+that guard. The SDK schema supports `ignoreMousePresses` on the component
+definition; physical Force touch and Q-Link behavior remain unverified.
 
 ## Evidence
 
@@ -62,5 +56,5 @@ Results: generated package contract passed; 50 effect labels, 594 catalog
 descriptors, and 19 verified runtime routes passed. The native unverified-route
 test passed with local 50/50 package validation. A native-value simulator pass
 for HALL and slot10 reported no layout errors or text-clipping warnings on
-either page; slot10's EDIT SLOT4 value was `NO VERIFIED CONTROL`, with the
-static knob still visible. Python compilation and `git diff --check` passed.
+either page; slot10 displayed `NO VERIFIED CONTROL` in the readout and had no
+touch hit zone for index49. Python compilation and `git diff --check` passed.

@@ -72,8 +72,9 @@ The source UI remains exactly two static pages and has no conditional
 visibility. MAIN places its heading, FX Slot selector and selected effect
 status, Wet/Dry, touch bypass, and gains in the first two rows. EFFECT keeps the direct HALL
 DECAY knob and fixed `HALL DECAY 0-99` label. It also shows the generic
-`EDIT SLOT 4` knob; the SDK value text reports the currently mapped label,
-its exact supported point list, and current value. With HALL selected it
+`EDIT SLOT 4` readout. It contains only Name/Value labels, no knob artwork,
+actions, or touch hit zone; the SDK value text reports the currently mapped
+label, its exact supported point list, and current value. With HALL selected it
 displays `HI FREQ DAMPING 31/32:31` or `HI FREQ DAMPING 31/32:32`. A selected
 effect with no verified slot 4 route displays `NO VERIFIED CONTROL`; the VST2
 set callback rejects edits until a verified route is selected.
@@ -87,12 +88,13 @@ themselves. The plug-in's supported `formatValue()` hook now formats Wet/Dry
 as `100%` and the gain controls as `0.0 dB`; a binary-bound VST test checks
 these exact display strings. The generated MAIN preview confirms the values
 fit their standard widget labels. HALL DECAY uses its discrete 0–99 display,
-and EDIT SLOT 4 displays its verified enumerated point list and current value.
+and EDIT SLOT 4 displays its verified enumerated point list and current value in a static readout.
 
 Pinned-SDK `gen_ui.py` output was generated in the disposable directory
 `/tmp/trollfx-bank-access-ui-rAz40z/Plugin Skins`; `compact_skin.py` widens
-the FX Slot fader's status value and the EDIT SLOT 4 knob's dynamic value into
-their adjacent empty grid cells.
+the FX Slot fader's status value and the EDIT SLOT 4 readout into
+their adjacent empty grid cells. The readout is noninteractive; Q4 remains a
+fixed host assignment to index49.
 The SDK-emitted Q-Link map was then set to the locked map and checked by
 `test_catalog.py`.
 

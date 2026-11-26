@@ -128,7 +128,7 @@ def load_skin(skin_dir: Path) -> dict:
                     diagnostics.append({"level": "warning", "code": "UNKNOWN_CHILD_WIDGET", "page": tab["tabName"], "widget": child_type})
             if len(leaf_texts) != len(set(leaf_texts)):
                 diagnostics.append({"level": "warning", "code": "DUPLICATED_LABEL", "page": tab["tabName"], "widget": cdata.get("name")})
-            if parent_param is not None:
+            if parent_param is not None and not local.get("ignoreMousePresses", False):
                 # The full SDK widget bounds are the touchscreen hit region. Host gestures are
                 # approximated as vertical drag for knobs and horizontal drag for sliders.
                 gesture = "toggle" if ("Mouse Down", "Toggle Switch") in gesture_actions or ctype == "toggle" else "drag"

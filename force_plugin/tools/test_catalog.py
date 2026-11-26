@@ -128,12 +128,19 @@ if generated_dir:
     assert hall_label["bounds"]["bounds"]=="663 45 278 107"
     assert "additionalInvalidatingHandles" not in hall_label["bounds"]
     bank=next(c for c in effect_components if c["componentData"]["name"]=="EDIT SLOT 4")
-    assert bank["componentData"]["type"]=="knobBankWide"
+    assert bank["componentData"]["type"]=="parameterReadoutWide"
     assert bank["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 49"}]
     assert bank["bounds"]["bounds"]=="23 196 598 107"
-    wide=next(x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]
-              if x["key"]=="knobBankWide")
-    bank_value=next(c for c in wide["componentsData"]
+    readout=next(x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]
+                 if x["key"]=="parameterReadoutWide")
+    assert readout["ignoreMousePresses"] is True and readout["actions"]==[]
+    assert not any(x["key"]=="knobBankWide"
+                   for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"])
+    assert [c["componentData"]["type"] for c in readout["componentsData"]]==["Label","Label"]
+    assert [c["componentData"]["data"]["type"] for c in readout["componentsData"]]==["Name","Value"]
+    assert [c["bounds"]["bounds"] for c in readout["componentsData"]]==["104 12 470 36","104 52 470 42"]
+    assert all(c["componentData"]["type"]!="Knob" for c in readout["componentsData"])
+    bank_value=next(c for c in readout["componentsData"]
                     if c["componentData"].get("type")=="Label"
                     and c["componentData"].get("data",{}).get("type")=="Value")
     assert bank_value["bounds"]["bounds"]=="104 52 470 42"
