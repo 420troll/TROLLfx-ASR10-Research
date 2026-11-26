@@ -40,6 +40,57 @@ assert effect["controls"][4]=={"param":"EDIT SLOT 4","widget":"knob","overlay":"
 assert all(effect["controls"][i]=="empty" for i in (3,*range(5,16)))
 assert not any(isinstance(c,dict) and ("EDIT SLOT" in c or "BUS" in c)
                for page in ui["pages"] for c in page["controls"])
+
+expected_skin_widgets={
+    "MAIN":["text 0","FX Slot","Wet / Dry","Host Bypass","Input Gain","Output Gain"],
+    "EFFECT":["text 0","DECAY TIME @ 01","text 2","EDIT SLOT 4"],
+}
+expected_widget_parameters={
+    "MAIN":[("FX Slot",0),("Wet / Dry",1),("Host Bypass",4),
+            ("Input Gain",2),("Output Gain",3)],
+    "EFFECT":[("DECAY TIME @ 01",29),("EDIT SLOT 4",49)],
+}
+expected_qmaps=([0,1,2,3]+[-1]*12,[29,-1,-1,49]+[-1]*12)
+
+def validate_generated_skin(tui_path,qlinks_path,source_label):
+    tui=json.loads(Path(tui_path).read_text())
+    qlinks=json.loads(Path(qlinks_path).read_text())
+    tabs=tui["pageData"]["tabs"]
+    maps=qlinks["Screen Mode Q-Links"]["map"]
+    assert [tab["tabName"] for tab in tabs]==["MAIN","EFFECT"],(source_label,[x["tabName"] for x in tabs])
+    assert len(tabs)==len(maps)==2,(source_label,len(tabs),len(maps))
+    actual_qmaps=[]
+    for tab_index,qmap in enumerate(maps):
+        rows=qmap["Q-Links"]
+        assert set(rows)=={f"Q-Link {number}" for number in range(1,17)},(source_label,rows)
+        actual_qmaps.append([rows[f"Q-Link {number}"] for number in range(1,17)])
+    assert tuple(actual_qmaps)==expected_qmaps,(source_label,actual_qmaps)
+
+    for tab in tabs:
+        page=tab["tabName"]
+        components=tab.get("componentDefinition",{}).get("componentsData",[])
+        names=[entry["componentData"].get("name") for entry in components]
+        assert names==expected_skin_widgets[page],(source_label,page,names)
+        bound=[]
+        for entry in components:
+            bounds=entry.get("bounds",{})
+            assert "additionalInvalidatingHandles" not in bounds,(source_label,page,entry["componentData"].get("name"))
+            name=entry["componentData"].get("name")
+            for mapping in entry.get("handle remapping",{}).get("map",[]):
+                match=re.fullmatch(r"Parameter (\d+)",str(mapping.get("value","")))
+                if match:
+                    bound.append((name,int(match.group(1))))
+        assert bound==expected_widget_parameters[page],(source_label,page,bound)
+
+    # The fixed EDIT SLOT 4 widget is editable only when the selected bank has
+    # a verified route. Unsupported selections show this text and reject edits.
+    assert 'out = "NO VERIFIED CONTROL"' in src
+    assert "if (!control || control->point_count == 0" in src
+    native_tests=(ROOT.parent/"tools/force_simulator/tests/test_native_integration.py").read_text()
+    assert "test_vst2_unmapped_edit_slot4_is_display_only_and_rejects_changes" in native_tests
+    return {"pages":len(tabs),"bound_widgets":sum(map(len,expected_widget_parameters.values())),
+            "qmaps":actual_qmaps}
+
 release_skin=ROOT/"dist"/"TROLLfx - VST - ASR10 FX Collection"/"Plugin Skins"
 if release_skin.is_dir():
     # Checked-in dist may be a historical/rollback skin. Candidate release
@@ -48,24 +99,14 @@ if release_skin.is_dir():
     if manifest.is_file():
         state=json.loads(manifest.read_text())
         if state.get("source_inputs_sha256")=="CURRENT_SOURCE":
-            tui=json.loads((release_skin/"TUI.json").read_text())
-            qlinks=json.loads((release_skin/"Q-Links.json").read_text())
-            tabs=tui["pageData"]["tabs"]; maps=qlinks["Screen Mode Q-Links"]["map"]
-            assert len(tabs)==len(maps)==2
-            assert [t["tabName"] for t in tabs]==["MAIN","EFFECT"]
-            assert [maps[0]["Q-Links"][f"Q-Link {n}"] for n in range(1,5)]==[0,1,2,3]
-            assert all(maps[0]["Q-Links"][f"Q-Link {n}"]==-1 for n in range(5,17))
-            assert [maps[1]["Q-Links"][f"Q-Link {n}"] for n in range(1,9)]==[29,-1,-1,49,-1,-1,-1,-1]
-            assert all(maps[1]["Q-Links"][f"Q-Link {n}"]==-1 for n in range(9,17))
+            validate_generated_skin(release_skin/"TUI.json",release_skin/"Q-Links.json","current release package")
 generated_dir=os.environ.get("TROLLFX_GENERATED_SKIN_DIR")
 if generated_dir:
     generated=Path(generated_dir)
+    summary=validate_generated_skin(generated/"TUI.json",generated/"Q-Links.json","SDK-generated package")
     tui=json.loads((generated/"TUI.json").read_text())
     qlinks=json.loads((generated/"Q-Links.json").read_text())
     tabs=tui["pageData"]["tabs"];maps=qlinks["Screen Mode Q-Links"]["map"]
-    assert [t["tabName"] for t in tabs]==["MAIN","EFFECT"] and len(maps)==2
-    locked=([0,1,2,3]+[-1]*12,[29,-1,-1,49]+[-1]*12)
-    assert [[maps[i]["Q-Links"][f"Q-Link {n}"] for n in range(1,17)] for i in range(2)]==[list(x) for x in locked]
     main_components=tabs[0]["componentDefinition"]["componentsData"]
     bypass=next(c for c in main_components if c["componentData"]["name"]=="Host Bypass")
     assert bypass["componentData"]["type"]=="toggle"
@@ -102,5 +143,5 @@ if generated_dir:
                   if c["componentData"].get("type")=="Label"
                   and c["componentData"].get("data",{}).get("type")=="Value")
     assert fx_value["bounds"]["bounds"]=="150 8 430 34"
-    print("generated SDK TUI/Q-Links: compact static MAIN/EFFECT, locked Q-link maps: PASS")
+    print(f"generated SDK package {summary}: exact MAIN/EFFECT, fixed Q1/Q4 maps, verified editable widgets: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")
