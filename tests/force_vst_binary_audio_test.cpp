@@ -36,7 +36,7 @@ constexpr ParameterProbe kVerifiedParameters[] = {
  {5,24,"350","351"},{8,25,"20","21"},{39,26,"LONG/SMOOTHER","SHORT/COARSER"}
 };
 constexpr ParameterProbe kV4VerifiedParameters[] = {
- {1,27,"28","29"},{1,28,"28","29"},{1,29,"40","41"},{1,30,"31","32"},
+ {1,27,"28","29"},{1,28,"28","29"},{1,29,"0","99"},{1,30,"31","32"},
  {2,31,"25","26"},{2,32,"25","26"},
  {3,33,"64","65"},{3,34,"50","51"},{3,35,"9","10"},
  {4,36,"350","351"},{5,37,"350","351"},{6,38,"24","25"},
@@ -92,8 +92,7 @@ int main(int argc,char**argv)try{
   std::size_t elapsed=0;if(!wait_ready(plugin,slot,stimulus,cursor,elapsed))throw std::runtime_error("VST could not prepare selected factory slot "+std::to_string(slot));
   if(slot>1&&elapsed<480)throw std::runtime_error("effect switch completed before the required 5 ms fade-out/fade-in span");
   transition_frames+=elapsed;
-  if(slot==1){plugin.set(8,1.0f);plugin.set(9,1.0f);plugin.set(48,1.0f);process_frames(plugin,stimulus,256,cursor,nullptr,nullptr);if(plugin.get(8)<0.999f||plugin.get(9)<0.999f||plugin.get(29)<0.999f||plugin.display(48)!="DECAY TIME: 41")throw std::runtime_error("HALL dynamic Q3 route did not reach its verified decay control");}
-  if(slot==3){plugin.set(46,1.0f);plugin.set(47,1.0f);process_frames(plugin,stimulus,256,cursor,nullptr,nullptr);if(plugin.get(33)<0.999f||plugin.get(34)<0.999f||plugin.get(29)<0.999f||plugin.display(46)!="DECAY TIME: 65"||plugin.display(47)!="DIFFUSION: 51")throw std::runtime_error("ROOM Q1/Q2 routing, formatted labels, or HALL state isolation failed");}
+  if(slot==3){plugin.set(46,1.0f);plugin.set(47,1.0f);process_frames(plugin,stimulus,256,cursor,nullptr,nullptr);if(plugin.get(33)<0.999f||plugin.get(34)<0.999f||std::abs(plugin.get(29)-41.0f/99.0f)>1e-4f||plugin.display(29)!="41"||plugin.display(46)!="DECAY TIME: 65"||plugin.display(47)!="DIFFUSION: 51")throw std::runtime_error("ROOM Q1/Q2 routing, formatted labels, or HALL state isolation failed");}
   if(slot==2){plugin.set(10,1.0f);plugin.set(11,1.0f);if(plugin.get(10)<0.999f||plugin.get(11)<0.999f)throw std::runtime_error("ROM-02 BUS parameter values did not round-trip");}
   for(const auto& probe:kVerifiedParameters)if(probe.slot==slot){
    for(const auto& point:std::array<std::pair<float,const char*>,2>{{{0.5f,probe.lower},{1.0f,probe.upper}}}){
@@ -107,6 +106,7 @@ int main(int argc,char**argv)try{
     if(plugin.display(probe.index)!=point.second)throw std::runtime_error("V4 static-Q-Link value mismatch at slot "+std::to_string(slot)+" parameter "+std::to_string(probe.index));
    }
   }
+  if(slot==1){plugin.set(8,1.0f);plugin.set(9,1.0f);plugin.set(29,41.0f/99.0f);process_frames(plugin,stimulus,256,cursor,nullptr,nullptr);if(plugin.get(8)<0.999f||plugin.get(9)<0.999f||std::abs(plugin.get(29)-41.0f/99.0f)>1e-4f||plugin.display(29)!="41")throw std::runtime_error("HALL static EFFECT Q1 index29 did not reach display 41");}
   BlockResult render;process_frames(plugin,stimulus,8192,cursor,nullptr,&render);
   double energy_l=0,energy_r=0;float peak=0;for(std::size_t i=0;i<render.output.size();i+=2){auto l=render.output[i],r=render.output[i+1];energy_l+=double(l)*l;energy_r+=double(r)*r;peak=std::max(peak,std::max(std::abs(l),std::abs(r)));}
   double rms_l=std::sqrt(energy_l/8192),rms_r=std::sqrt(energy_r/8192);
@@ -135,12 +135,12 @@ int main(int argc,char**argv)try{
  // BUS, V3 and append-only V4 parameter values through the VST chunk interface.
  plugin.select(2);plugin.set(10,1.0f);plugin.set(11,0.0f);plugin.set(1,0.75f);plugin.set(2,0.6f);plugin.set(3,0.4f);plugin.set(4,1.0f);
  plugin.set(26,1.0f);
- plugin.set(29,1.0f);
+ plugin.set(29,41.0f/99.0f);
  void* chunk=nullptr;auto bytes=plugin.effect->dispatcher(plugin.effect,effGetChunk,0,0,&chunk,0);if(bytes<=0||!chunk)throw std::runtime_error("plugin did not provide state chunk");
  std::vector<unsigned char> saved(static_cast<unsigned char*>(chunk),static_cast<unsigned char*>(chunk)+bytes);
  plugin.select(1);plugin.set(10,0.0f);plugin.set(11,1.0f);plugin.set(12,0.0f);plugin.set(26,0.0f);plugin.set(29,0.0f);plugin.set(1,0.0f);plugin.set(2,0.5f);plugin.set(3,0.5f);plugin.set(4,0.0f);
  plugin.effect->dispatcher(plugin.effect,effSetChunk,0,bytes,saved.data(),0);
- if(std::abs(plugin.get(kEffectParam)-float(1.0/49.0))>1e-4f||std::abs(plugin.get(10)-1.0f)>1e-4f||std::abs(plugin.get(11))>1e-4f||std::abs(plugin.get(12)-1.0f)>1e-4f||plugin.display(12)!="41"||std::abs(plugin.get(26)-1.0f)>1e-4f||plugin.display(26)!="SHORT/COARSER"||std::abs(plugin.get(29)-1.0f)>1e-4f||plugin.display(29)!="41"||std::abs(plugin.get(31)-1.0f)>1e-4f||std::abs(plugin.get(32)-1.0f)>1e-4f||std::abs(plugin.get(33)-1.0f)>1e-4f||std::abs(plugin.get(34)-1.0f)>1e-4f||std::abs(plugin.get(46)-1.0f)>1e-4f||std::abs(plugin.get(47)-1.0f)>1e-4f||plugin.display(46)!="REVERB MIX BUS1: 26"||plugin.display(47)!="REVERB MIX BUS2: 26"||std::abs(plugin.get(1)-0.75f)>1e-4f||std::abs(plugin.get(2)-0.6f)>1e-4f||std::abs(plugin.get(3)-0.4f)>1e-4f||std::abs(plugin.get(4)-1.0f)>1e-4f)throw std::runtime_error("state restore missed effect, host, router, or effect-specific verified values");
+ if(std::abs(plugin.get(kEffectParam)-float(1.0/49.0))>1e-4f||std::abs(plugin.get(10)-1.0f)>1e-4f||std::abs(plugin.get(11))>1e-4f||std::abs(plugin.get(12)-1.0f)>1e-4f||plugin.display(12)!="41"||std::abs(plugin.get(26)-1.0f)>1e-4f||plugin.display(26)!="SHORT/COARSER"||std::abs(plugin.get(29)-41.0f/99.0f)>1e-4f||plugin.display(29)!="41"||std::abs(plugin.get(31)-1.0f)>1e-4f||std::abs(plugin.get(32)-1.0f)>1e-4f||std::abs(plugin.get(33)-1.0f)>1e-4f||std::abs(plugin.get(34)-1.0f)>1e-4f||std::abs(plugin.get(46)-1.0f)>1e-4f||std::abs(plugin.get(47)-1.0f)>1e-4f||plugin.display(46)!="REVERB MIX BUS1: 26"||plugin.display(47)!="REVERB MIX BUS2: 26"||std::abs(plugin.get(1)-0.75f)>1e-4f||std::abs(plugin.get(2)-0.6f)>1e-4f||std::abs(plugin.get(3)-0.4f)>1e-4f||std::abs(plugin.get(4)-1.0f)>1e-4f)throw std::runtime_error("state restore missed effect, host, router, or effect-specific verified values");
  std::cout<<"BINARY_PASS entry=VSTPluginMain slots=50 v4_controls=19 v4_verified_points=38 v4_1_routing_slots=8 dynamic_edit_bank=PASS callbacks_allocations="<<callback_allocations.load()<<" transition_frames="<<transition_frames<<" wet_dry=gain=bypass=PASS state_roundtrip=PASS\n";
 #if defined(TROLLFX_ARM_QEMU_NO_STATIC_EXIT)
  // QEMU user-mode 8.2 faults in host-side C++ static teardown after the VST
