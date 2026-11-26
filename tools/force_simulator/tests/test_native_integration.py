@@ -509,6 +509,34 @@ class NativePluginIntegration(unittest.TestCase):
    self.assertEqual(restored.text(29),'1') # plain value remains 1; no legacy migration to display 41
   finally: restored.close()
 
+ def test_vst2_queued_hall_parameter_chunk_prefers_saved_display_over_stale_raw(self):
+  source=_new_vst_bridge()
+  try:
+   source.pump(12985)
+   before=source.runtime_status()
+   self.assertEqual((before['hall_raw_code'],before['hall_display_value']),(52,40))
+   source.set(29,41/99.0)  # Queue the production index29 edit without processing it.
+   chunk=source.save_state() # getChunk runs while applied DSP raw remains 52.
+   self.assertEqual(source.runtime_status()['hall_raw_code'],52)
+   self.assertEqual(chunk[-7:-3],b'HDC1')
+   self.assertEqual(chunk[-1],52)
+  finally: source.close()
+
+  restored=_new_vst_bridge()
+  try:
+   restored.restore_state(chunk)
+   restored.pump(12985)
+   for _ in range(128):
+    status=restored.runtime_status()
+    if status['hall_decay_write_generation'] and status['hall_decay_write_applied_generation']==status['hall_decay_write_generation']: break
+    restored.pump(1)
+   status=restored.runtime_status()
+   self.assertGreater(status['hall_decay_write_generation'],0)
+   self.assertEqual(status['hall_decay_write_applied_generation'],status['hall_decay_write_generation'])
+   self.assertEqual((status['hall_display_value'],status['hall_raw_code']),(41,53))
+   self.assertEqual(restored.text(29),'41')
+  finally: restored.close()
+
  def test_vst2_hall_all_128_raw_states_and_original_os_directional_steps(self):
   vst=_new_vst_bridge()
   try:

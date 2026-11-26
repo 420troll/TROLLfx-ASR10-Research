@@ -293,6 +293,11 @@ public:
             const auto runtime = backend_.runtime_status();
             hall_decay_full_range_write_pending_ = true;
             hall_decay_full_range_pending_generation_ = runtime.hall_decay_write_generation;
+            // The test-only raw selector represents a user edit; keep the
+            // ordinary saved parameter record aligned with the selected code.
+            if (variation == 1 && hall_decay_full_range_parameter_index_ >= 0)
+                set(hall_decay_full_range_parameter_index_,
+                    trollfx::es5510::os353::hall_decay_display_for_raw(static_cast<std::uint8_t>(raw_code)));
         }
         return static_cast<int>(result);
     }
@@ -321,17 +326,35 @@ public:
         if (!data || size != 7 || data[0] != 'H' || data[1] != 'D' ||
             data[2] != 'C' || data[3] != '1' || data[4] != 1 || (data[5] & ~3u) != 0 || data[6] > 127)
             return;
-        if (data[5] & 1u) {
+        const bool has_raw = (data[5] & 1u) != 0;
+        const bool full_control_used = (data[5] & 2u) != 0;
+        const int saved_display = hall_decay_full_range_parameter_index_ >= 0
+            ? std::clamp(getInt(hall_decay_full_range_parameter_index_), 0, 99)
+            : -1;
+        const bool raw_matches_parameter = has_raw && saved_display >= 0 &&
+            trollfx::es5510::os353::hall_decay_display_for_raw(data[6]) == saved_display;
+        const bool raw_mismatch = has_raw && !raw_matches_parameter;
+        const bool apply_saved_display = full_control_used || raw_mismatch;
+        hall_full_control_enabled_.store(apply_saved_display, std::memory_order_release);
+        if (raw_matches_parameter) {
+            // The raw extension disambiguates duplicate display values only
+            // when it represents the same saved host parameter. getChunk may
+            // run before the queued register group applies, so an older raw
+            // code must not replace the newer parameter value on reload.
             hall_restore_raw_.store(data[6], std::memory_order_release);
             hall_restore_pending_.store(true, std::memory_order_release);
             hall_decay_full_range_changed_.store(true, std::memory_order_release);
-            if (hall_decay_full_range_parameter_index_ >= 0)
-                set(hall_decay_full_range_parameter_index_,
-                    trollfx::es5510::os353::hall_decay_display_for_raw(data[6]));
+            hall_saved_raw_.store(data[6], std::memory_order_release);
+            hall_saved_raw_valid_.store(true, std::memory_order_release);
         } else {
             hall_restore_pending_.store(false, std::memory_order_release);
+            hall_saved_raw_valid_.store(false, std::memory_order_release);
+            if (apply_saved_display) {
+                hall_decay_full_range_changed_.store(true, std::memory_order_release);
+                if (hall_decay_full_range_parameter_index_ >= 0)
+                    hall_full_control_enabled_.store(true, std::memory_order_release);
+            }
         }
-        hall_full_control_enabled_.store((data[5] & 2u) != 0, std::memory_order_release);
     }
 
     bool migrateLegacyParameterState(std::uint32_t chunk_version, bool has_extra_state,
