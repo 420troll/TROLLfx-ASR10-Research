@@ -69,8 +69,8 @@ parameter is repurposed or newly exposed.
 ## Static skin refresh
 
 The source UI remains exactly two static pages and has no conditional
-visibility. MAIN places its heading and FX Slot label, FX selector, Wet/Dry,
-touch bypass, and gains in the first two rows. EFFECT keeps the direct HALL
+visibility. MAIN places its heading, FX Slot selector and selected effect
+status, Wet/Dry, touch bypass, and gains in the first two rows. EFFECT keeps the direct HALL
 DECAY knob and fixed `HALL DECAY 0-99` label. It also shows the generic
 `EDIT SLOT 4` knob; the SDK value text reports the currently mapped label,
 its exact supported point list, and current value. With HALL selected it
@@ -83,21 +83,22 @@ Q4→49, and Q2/Q3/Q5–Q16 unassigned. The Q-Link map does not change when FX
 Slot or EDIT BANK changes.
 
 Pinned-SDK `gen_ui.py` output was generated in the disposable directory
-`/tmp/trollfx-bank-access-ui-7UJs7q/Plugin Skins`; `compact_skin.py` widens
-only the EDIT SLOT 4 knob's value field into its adjacent empty grid cell.
+`/tmp/trollfx-bank-access-ui-rAz40z/Plugin Skins`; `compact_skin.py` widens
+the FX Slot fader's status value and the EDIT SLOT 4 knob's dynamic value into
+their adjacent empty grid cells.
 The SDK-emitted Q-Link map was then set to the locked map and checked by
 `test_catalog.py`.
 
-- `TUI.json` SHA256: `398c96d372a62de57e6317551f592983022a716b5d0eec9ba88e22bf291a134e`
+- `TUI.json` SHA256: `504b4bd9a09e61becbeb25fc193cd7e12d3324b31897bd5eea320183d8302d3b`
 - `Q-Links.json` SHA256: `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
-- [MAIN generated preview](force_simulator/screenshots/asr10-bank-access-main-generated.png), SHA256 `df5f5bacf2a0b7d1ee4407c542e7b5756b1c4509b8d3f92ccd8cdc3e257b9f2b`
+- [MAIN generated preview](force_simulator/screenshots/asr10-bank-access-main-generated.png), SHA256 `31ce67f064eb8c97677e9cb282e62efc612b68a66e1c982012a744f44d7f04d9`
 - [EFFECT generated preview](force_simulator/screenshots/asr10-bank-access-effect-generated.png), SHA256 `50d455bd14692db729e82244e1335dd8601fd0426708fb80ac93170e3262087f`
 
 The previews are Pillow renderings of generated SDK JSON and PNG assets, not
-captures from Force firmware. The HALL DECAY text, dynamic EDIT SLOT 4 range
-and value fit without clipping or overlap. The FX selector's slider artwork
-is approximated in preview; its menu overlay is present in generated TUI.
-Physical Force touch/encoder handling remains unverified.
+captures from Force firmware. The selected FX name/status, HALL DECAY text,
+and dynamic EDIT SLOT 4 range/value fit without clipping or overlap. The FX
+selector's fader filmstrip is shown; its menu overlay is present in generated
+TUI. Physical Force touch/encoder handling remains unverified.
 
 ## Focused validation
 

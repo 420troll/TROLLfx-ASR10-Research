@@ -28,8 +28,8 @@ assert "append_verified_parameters(d)" in provider
 registry=json.loads((ROOT.parent/"docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json").read_text())
 assert registry["documented_parameter_count"]==594 and registry["runtime_ready_control_count"]==19
 main,effect=ui["pages"]
-assert main["controls"][1]=={"widget":"text","text":"FX SLOT"}
-assert main["controls"][2]["param"]=="FX Slot" and main["controls"][2]["widget"]=="slider"
+assert main["controls"][1]=={"param":"FX Slot","widget":"fader","overlay":"menu"}
+assert main["controls"][2]=="empty"
 assert [main["controls"][i]["param"] for i in (3,4)]==["Wet / Dry","Host Bypass"]
 assert [main["controls"][i]["param"] for i in (5,6)]==["Input Gain","Output Gain"]
 assert all(main["controls"][i]=="empty" for i in range(7,16))
@@ -72,11 +72,12 @@ if generated_dir:
     assert bypass["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 4"}]
     assert bypass["bounds"]["bounds"]=="23 196 278 107"
     main_by_name={c["componentData"]["name"]:c for c in main_components}
-    for name,bounds in (("FX Slot","663 45 278 107"),("Wet / Dry","983 45 278 107"),
+    for name,bounds in (("FX Slot","343 45 598 107"),("Wet / Dry","983 45 278 107"),
                         ("Input Gain","343 196 278 107"),("Output Gain","663 196 278 107")):
         assert main_by_name[name]["bounds"]["bounds"]==bounds
-    fx_label=next(c for c in main_components if c["componentData"].get("data",{}).get("text")=="FX SLOT")
-    assert fx_label["bounds"]["bounds"]=="343 45 278 107"
+    fx=main_by_name["FX Slot"]
+    assert fx["componentData"]["type"]=="faderBankWide"
+    assert fx["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 0"}]
     effect_components=tabs[1]["componentDefinition"]["componentsData"]
     hall=next(c for c in effect_components if c["componentData"]["name"]=="DECAY TIME @ 01")
     assert hall["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 29"}]
@@ -95,5 +96,11 @@ if generated_dir:
                     if c["componentData"].get("type")=="Label"
                     and c["componentData"].get("data",{}).get("type")=="Value")
     assert bank_value["bounds"]["bounds"]=="104 52 470 42"
+    wide_fader=next(x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]
+                    if x["key"]=="faderBankWide")
+    fx_value=next(c for c in wide_fader["componentsData"]
+                  if c["componentData"].get("type")=="Label"
+                  and c["componentData"].get("data",{}).get("type")=="Value")
+    assert fx_value["bounds"]["bounds"]=="150 8 430 34"
     print("generated SDK TUI/Q-Links: compact static MAIN/EFFECT, locked Q-link maps: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")

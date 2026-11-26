@@ -473,15 +473,14 @@ public:
         const auto slot = static_cast<std::uint8_t>(slot_index + 1);
         const auto* package = provider_ ? provider_->package_for_slot(slot) : nullptr;
         const char* state = "UNAVAILABLE";
-        if (!provider_) state = "PACKAGE REQUIRED";
+        if (!provider_) state = "MISSING";
         else if (!package) state = "UNAVAILABLE";
         else if (status == ES5510BackendStatus::Loading) state = "LOADING";
-        else if (status == ES5510BackendStatus::Failed) state = "LOAD FAILED";
+        else if (status == ES5510BackendStatus::Failed) state = "FAILED";
         else if (backend_.active_slot() == slot && status == ES5510BackendStatus::Ready)
             state = "READY";
         else state = "SELECTED";
         out = std::string(kEffectNames[slot_index]) + " / " + state;
-        out += verifiedControlCount(slot) ? " / VERIFIED EDIT" : " / NO VERIFIED EDIT";
         return true;
     }
 

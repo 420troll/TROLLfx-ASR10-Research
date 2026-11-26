@@ -696,6 +696,9 @@ class NativePluginIntegration(unittest.TestCase):
     self.assertEqual(vst.text(49,name=True),'EDIT SLOT 4')
     self.assertEqual(vst.text(49),'HI FREQ DAMPING 31/32:31')
     vst.pump(12985)
+    slot_text=vst.text(0)
+    self.assertIn('01 HALL REVERB / READY',slot_text)
+    self.assertLessEqual(len(slot_text),31)
     cursor=vst.trace_latest()
     before=vst.runtime_status()['parameter_write_generation']
     vst.set(49,norm)
