@@ -32,12 +32,16 @@ definition; physical Force touch and Q-Link behavior remain unverified.
 
 ## Evidence
 
-The pinned SDK skin at
-`/tmp/trollfx-bank-access-ui-rAz40z/Plugin Skins` has exactly the required
-pages and maps:
+The pinned SDK skin has exactly the required pages and maps. The hashes below
+distinguish SDK generator output from the final postprocessed skin:
 
-- `TUI.json` SHA256 `504b4bd9a09e61becbeb25fc193cd7e12d3324b31897bd5eea320183d8302d3b`
-- `Q-Links.json` SHA256 `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
+- Pre-profile SDK `TUI.json`: `504b4bd9a09e61becbeb25fc193cd7e12d3324b31897bd5eea320183d8302d3b`
+- Final post-profile `TUI.json`: `15bb2709eeaac46f5aff63430d5555d39e15f1f65f10694932311f6eaf62be12`
+- `Q-Links.json` (unchanged by the profile): `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
+
+`test_catalog.py` binds the generated package checks to the exact final TUI
+and Q-Link SHA256 values, then checks page names, Q-Link maps, host bindings,
+and readout component structure.
 
 Focused checks from the GUI worktree:
 

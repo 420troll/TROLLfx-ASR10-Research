@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused checks for factory labels, V4 metadata and V4.1 routed Q-Link maps."""
 import json
+import hashlib
 import os
 import re
 from pathlib import Path
@@ -103,6 +104,10 @@ if release_skin.is_dir():
 generated_dir=os.environ.get("TROLLFX_GENERATED_SKIN_DIR")
 if generated_dir:
     generated=Path(generated_dir)
+    final_tui_sha=hashlib.sha256((generated/"TUI.json").read_bytes()).hexdigest()
+    qlinks_sha=hashlib.sha256((generated/"Q-Links.json").read_bytes()).hexdigest()
+    assert final_tui_sha=="15bb2709eeaac46f5aff63430d5555d39e15f1f65f10694932311f6eaf62be12", final_tui_sha
+    assert qlinks_sha=="d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5", qlinks_sha
     summary=validate_generated_skin(generated/"TUI.json",generated/"Q-Links.json","SDK-generated package")
     tui=json.loads((generated/"TUI.json").read_text())
     qlinks=json.loads((generated/"Q-Links.json").read_text())
@@ -150,5 +155,5 @@ if generated_dir:
                   if c["componentData"].get("type")=="Label"
                   and c["componentData"].get("data",{}).get("type")=="Value")
     assert fx_value["bounds"]["bounds"]=="150 8 430 34"
-    print(f"generated SDK package {summary}: exact MAIN/EFFECT, fixed Q1/Q4 maps, whitelisted host bindings: PASS")
+    print(f"generated SDK package {summary}: final TUI SHA256 {final_tui_sha}, Q-Links SHA256 {qlinks_sha}: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")

@@ -90,16 +90,17 @@ these exact display strings. The generated MAIN preview confirms the values
 fit their standard widget labels. HALL DECAY uses its discrete 0–99 display,
 and EDIT SLOT 4 displays its verified enumerated point list and current value in a static readout.
 
-Pinned-SDK `gen_ui.py` output was generated in the disposable directory
-`/tmp/trollfx-bank-access-ui-rAz40z/Plugin Skins`; `compact_skin.py` widens
-the FX Slot fader's status value and the EDIT SLOT 4 readout into
-their adjacent empty grid cells. The readout is noninteractive; Q4 remains a
-fixed host assignment to index49.
-The SDK-emitted Q-Link map was then set to the locked map and checked by
-`test_catalog.py`.
-
-- `TUI.json` SHA256: `504b4bd9a09e61becbeb25fc193cd7e12d3324b31897bd5eea320183d8302d3b`
-- `Q-Links.json` SHA256: `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
+Pinned-SDK `gen_ui.py` output is kept in a disposable directory. The SDK's
+pre-profile `TUI.json` SHA256 is
+`504b4bd9a09e61becbeb25fc193cd7e12d3324b31897bd5eea320183d8302d3b`.
+`compact_skin.py` then widens the FX Slot fader's status value and applies the
+static EDIT SLOT 4 readout profile. The final post-profile `TUI.json` SHA256 is
+`15bb2709eeaac46f5aff63430d5555d39e15f1f65f10694932311f6eaf62be12`.
+The SDK-emitted Q-Link map is unchanged by that profile and has SHA256
+`d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`.
+`test_catalog.py` checks the hashes of the actual supplied generated files as
+well as their page, map, component and route contents. The readout is
+noninteractive; Q4 remains a fixed host assignment to index49.
 - [MAIN generated preview](force_simulator/screenshots/asr10-bank-access-main-generated.png), SHA256 `728aa7a39be044322c12963bbf41cce641e240270cf30ea918d3c8ca94c8a7a7`
 - [EFFECT generated preview](force_simulator/screenshots/asr10-bank-access-effect-generated.png), SHA256 `50d455bd14692db729e82244e1335dd8601fd0426708fb80ac93170e3262087f`
 
