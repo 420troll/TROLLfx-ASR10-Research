@@ -1,7 +1,9 @@
 # HFD full-range append-only ABI proposal
 
-Status: proposal only. No parameter, chunk format, or runtime semantics have
-been changed for this proposal.
+Status: blocked design proposal. No parameter, chunk format, or runtime
+semantics have been changed for this proposal. The original raw40/raw41
+migration values below are withdrawn: current evidence does not establish
+them as HFD raw states.
 
 ## Public parameter plan
 
@@ -45,15 +47,24 @@ applied. Keep the existing HDC1 HALL DECAY extension readable; a versioned
 outer extension envelope with length-delimited HDC1 and HFD1 records is one
 compatible way to carry both records.
 
-For extension-free or HDC1-only legacy MPCP v1/v2 chunks, migrate the old
-index30 choice record only when its old plain/normalized values exactly match
-choice 0 or 1. Keep that index30 record unchanged, initialize index64 to the
-corresponding displayed value 31 or 32, and seed the HFD raw restore target to
-raw40 or raw41 respectively. The mapping is the requested legacy conversion;
-it must be locked by a real legacy chunk fixture before implementation. New
-MPCP v3 chunks must not re-run this migration. A repository-owned SDK overlay
-would need to distinguish legacy v1/v2 from new v3 while preserving the
-existing parameter-record layout and accepting all three versions.
+For extension-free or HDC1-only legacy MPCP v1/v2 chunks, preserve the existing
+index30 choice record exactly. Do not seed an HFD raw restore target from an
+ordinal inferred from its display value. The captured HFD map records ordered
+GPR pairs, not a 0–127 scalar raw code. The hash-bound research artifact
+`HALL_HFD_OS_RANGE_MAP_V1.json` (SHA256
+`0de062aec251c927ec46d97be489231a12519d886d0915ca3c36bcbb2b292cfd`) is
+classified `OS_CAPTURED_OBSERVATIONS_NOT_PRODUCTION_MAPPING`; it has 128 unique
+pairs with 28 duplicate display buckets. In particular, display 31/32 do not
+provide evidence for scalar raw40/raw41. There is no frozen legacy HFD chunk
+fixture in this repository; the two frozen v2 fixtures cover HALL DECAY only.
+
+Before defining migration of legacy HFD state, capture an actual pre-change
+v1/v2 HFD chunk and prove its index30 values, current selected effect/bank,
+display and corresponding ordered `0x6c/0x6d` pair. Only then can migration
+preserve a legacy choice and initialize an appended control without guessing.
+New MPCP v3 chunks must not re-run a legacy conversion. A repository-owned SDK
+overlay would need to distinguish legacy v1/v2 from new v3 while preserving
+the existing parameter-record layout and accepting all three versions.
 
 The legacy index30 automation callback has no chunk-version context. Keeping
 its two-choice meaning at index30 is the compatibility boundary: do not claim
@@ -72,5 +83,32 @@ SDK. A 65-parameter build therefore needs exact-candidate host simulation and
 target-Force validation before release; neither was performed for this
 proposal.
 
-The current safe route remains index30 with choices 31/32. The 65th parameter,
-MPCP v3, HFD1 state extension, and raw40/raw41 migration are not implemented.
+## Compatibility audit and implementation gate
+
+The current relevant public state is:
+
+| Index | Stable ID | Current meaning/state behavior |
+|---:|---|---|
+| 30 | `factory_v4_slot1_hi_freq_damping` | HALL HFD choice 31/32, normalized choices 0/1; production VST2 callbacks schedule the corresponding ordered `0x6c/0x6d` writes. |
+| 49 | `factory_edit_slot_4` | Generic normalized `[0,1]` dynamic edit-bank route; the target control depends on selected effect and EDIT BANK. For HALL it currently routes the verified HFD 31/32 choices. |
+
+The plugin exposes 64 parameters. The pinned SDK writer emits MPCP v2 as a
+parameter count followed by ID/plain/normalized records and one length-delimited
+extra-state blob. Its parser accepts v1/v2 and matches saved records to current
+parameters by ID. The SDK stores parameters in a vector, writes the count as
+`uint32_t`, and exposes `AEffect.numParams` as `VstInt32`; no explicit 64-item
+SDK cap was found. This does not establish that the Force host, UI, or saved
+projects accept a 65th host parameter.
+
+There is no compatible route to writable HFD 0–99 under the current 64-ID
+contract: index30 and index49 both have existing meanings, and chunk-version
+migration cannot identify the origin of ordinary VST2 `setParameter` events.
+The smallest plausible future route is append-only index64 with a new stable
+ID, unchanged indices0–63, and a versioned HFD1 raw-pair extension alongside
+HDC1. It is blocked until (1) a real legacy HFD v1/v2 chunk fixture and exact
+state migration are established, (2) deterministic precedence for simultaneous
+index30/index64 automation and queued writes is specified and host-safe, and
+(3) the exact MPC/Force host accepts 65 parameters and round-trips the new
+chunk. The raw transition map alone cannot satisfy these gates. No 65th
+parameter, MPCP v3, HFD1 plugin integration, or raw40/raw41 migration is
+implemented.
