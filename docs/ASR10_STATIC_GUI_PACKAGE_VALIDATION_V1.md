@@ -46,8 +46,12 @@ and readout component structure.
 Focused checks from the GUI worktree:
 
 ```sh
-TROLLFX_GENERATED_SKIN_DIR='/tmp/trollfx-bank-access-ui-rAz40z/Plugin Skins' \
-python3 force_plugin/tools/test_catalog.py
+SDK_SKIN='/tmp/trollfx-bank-access-ui-rAz40z/Plugin Skins'
+FINAL_SKIN_ROOT="$(mktemp -d /tmp/trollfx-final-skin-check.XXXXXX)"
+cp -a "$SDK_SKIN" "$FINAL_SKIN_ROOT/"
+FINAL_SKIN="$FINAL_SKIN_ROOT/Plugin Skins"
+python3 tools/force_simulator/compact_skin.py "$FINAL_SKIN/TUI.json"
+TROLLFX_GENERATED_SKIN_DIR="$FINAL_SKIN" python3 force_plugin/tools/test_catalog.py
 
 AKAI_FORCE_SDK=/tmp/trollfx-asr10-sdk-overlay-91z7ttk7 \
 TROLLFX_FACTORY_PACKAGES_DIR=/home/gamer/asr10-force-assets-v1 \
