@@ -599,6 +599,9 @@ class NativePluginIntegration(unittest.TestCase):
    vst=_new_vst_bridge()
    try:
     self.assertEqual(vst.num_params,64)
+    self.assertEqual(vst.text(1),'100%')
+    self.assertEqual(vst.text(2),'0.0 dB')
+    self.assertEqual(vst.text(3),'0.0 dB')
     ids=_mpcp_parameter_ids(vst.save_state())
     self.assertEqual(ids[30],'factory_v4_slot1_hi_freq_damping')
     self.assertIn('HI FREQ DAMPING',vst.text(30,name=True))

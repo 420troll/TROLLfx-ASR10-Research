@@ -17,6 +17,7 @@
 #include <atomic>
 #include <cstdint>
 #include <cstdlib>
+#include <cstdio>
 #include <iterator>
 #include <string>
 #include <vector>
@@ -432,6 +433,16 @@ public:
 
     bool formatValue(int index, float plain, std::string& out) override {
         const auto status = backend_.status();
+        if (index == Wet) {
+            out = std::to_string(static_cast<int>(std::lround(plain))) + "%";
+            return true;
+        }
+        if (index == In || index == Out) {
+            char value[32];
+            std::snprintf(value, sizeof(value), "%.1f dB", static_cast<double>(plain));
+            out = value;
+            return true;
+        }
         if (index == Status) {
             switch (status) {
                 case ES5510BackendStatus::NoProvider: out = "MISSING"; break;

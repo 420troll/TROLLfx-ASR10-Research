@@ -19,11 +19,20 @@ transition path and waits for the matching HFD write generation before
 reporting application. It does not reuse index30 or index49 as a 0–99 float.
 
 When index30 is automated, retain its current 31/32 behavior. When index64 is
-automated, it controls the full-range value. The implementation needs an
-explicit last-edit precedence rule so that automation on one parameter does
-not silently rewrite the other one's identity or curve. The HALL page can show
-the full-range control while retaining index30 as a compatibility control;
-the two must not fight over the same DSP state during a block or project load.
+automated, it controls the full-range value. It is unresolved which parameter
+owns the shared DSP state when both receive host automation. VST2 delivers
+`setParameter` callbacks without chunk-version or lane-origin context, and
+processing may queue writes for later blocks. A "last callback wins" rule
+would depend on host callback ordering and could let a legacy index30 lane
+continually override index64; a "new parameter wins" rule would break old
+automation. The SDK provides no evidence for a host-safe priority rule.
+
+Before implementation, test and specify arbitration for interleaved host
+callbacks, writes queued across process blocks, and project recall with both
+parameters present. Until a deterministic host-compatible rule is proven,
+the proposed pair must not be exposed as simultaneously writable controls and
+the full-range ABI proposal remains blocked. The HALL page may show a future
+full-range control only after that arbitration gate is resolved.
 
 ## Chunk migration and raw-state persistence
 

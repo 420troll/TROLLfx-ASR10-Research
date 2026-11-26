@@ -82,6 +82,13 @@ Q-Link assignments stay fixed: MAIN `[0, 1, 2, 3, -1…]`; EFFECT Q1→29,
 Q4→49, and Q2/Q3/Q5–Q16 unassigned. The Q-Link map does not change when FX
 Slot or EDIT BANK changes.
 
+The SDK's generated generic value labels do not append parameter units by
+themselves. The plug-in's supported `formatValue()` hook now formats Wet/Dry
+as `100%` and the gain controls as `0.0 dB`; a binary-bound VST test checks
+these exact display strings. The generated MAIN preview confirms the values
+fit their standard widget labels. HALL DECAY uses its discrete 0–99 display,
+and EDIT SLOT 4 displays its verified enumerated point list and current value.
+
 Pinned-SDK `gen_ui.py` output was generated in the disposable directory
 `/tmp/trollfx-bank-access-ui-rAz40z/Plugin Skins`; `compact_skin.py` widens
 the FX Slot fader's status value and the EDIT SLOT 4 knob's dynamic value into
@@ -91,7 +98,7 @@ The SDK-emitted Q-Link map was then set to the locked map and checked by
 
 - `TUI.json` SHA256: `504b4bd9a09e61becbeb25fc193cd7e12d3324b31897bd5eea320183d8302d3b`
 - `Q-Links.json` SHA256: `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
-- [MAIN generated preview](force_simulator/screenshots/asr10-bank-access-main-generated.png), SHA256 `31ce67f064eb8c97677e9cb282e62efc612b68a66e1c982012a744f44d7f04d9`
+- [MAIN generated preview](force_simulator/screenshots/asr10-bank-access-main-generated.png), SHA256 `728aa7a39be044322c12963bbf41cce641e240270cf30ea918d3c8ca94c8a7a7`
 - [EFFECT generated preview](force_simulator/screenshots/asr10-bank-access-effect-generated.png), SHA256 `50d455bd14692db729e82244e1335dd8601fd0426708fb80ac93170e3262087f`
 
 The previews are Pillow renderings of generated SDK JSON and PNG assets, not
