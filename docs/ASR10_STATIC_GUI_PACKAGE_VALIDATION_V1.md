@@ -22,10 +22,19 @@ contract before checking widget geometry:
 
 Index49 is the fixed, route-gated dynamic bank. When the selected effect has
 no verified EDIT SLOT4 route, the plugin reports `NO VERIFIED CONTROL` and
-rejects parameter changes without queuing DSP writes. The fixed widget remains
-visible because the page and Q-Link map do not change by effect selection; its
-non-route behavior is checked by the native VST test. Physical Force touch and
-encoder rendering remain unverified.
+rejects parameter changes without queuing DSP writes. The native VST test
+checks this behavior.
+
+The static TUI still renders index49 with knob artwork on effects without a
+verified route. A live simulator layout pass shows that the `NO VERIFIED
+CONTROL` value fits without clipping, but the knob remains visually present.
+The inspected SDK supports static text and interactive widgets, but no
+per-selection read-only/disabled widget state under the fixed-page/no-dynamic
+map constraint. Thus the test proves that unsupported edits are rejected; it
+does not prove the widget looks noneditable. If visual noneditability is a
+release requirement, use a static explanatory text widget instead of the
+touchscreen knob and leave Q4's fixed host map as a separate decision. Physical
+Force touch and encoder rendering remain unverified.
 
 ## Evidence
 
@@ -51,5 +60,7 @@ python3 -m unittest \
 
 Results: generated package contract passed; 50 effect labels, 594 catalog
 descriptors, and 19 verified runtime routes passed. The native unverified-route
-test passed with local 50/50 package validation. Python compilation and
-`git diff --check` passed.
+test passed with local 50/50 package validation. A native-value simulator pass
+for HALL and slot10 reported no layout errors or text-clipping warnings on
+either page; slot10's EDIT SLOT4 value was `NO VERIFIED CONTROL`, with the
+static knob still visible. Python compilation and `git diff --check` passed.

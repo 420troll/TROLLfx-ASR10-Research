@@ -143,5 +143,5 @@ if generated_dir:
                   if c["componentData"].get("type")=="Label"
                   and c["componentData"].get("data",{}).get("type")=="Value")
     assert fx_value["bounds"]["bounds"]=="150 8 430 34"
-    print(f"generated SDK package {summary}: exact MAIN/EFFECT, fixed Q1/Q4 maps, verified editable widgets: PASS")
+    print(f"generated SDK package {summary}: exact MAIN/EFFECT, fixed Q1/Q4 maps, whitelisted host bindings: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")
