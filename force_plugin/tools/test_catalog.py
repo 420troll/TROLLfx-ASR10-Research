@@ -16,6 +16,8 @@ ui=json.loads((ROOT/"ui.json").read_text())
 assert ui["kit"]["theme"]=="cyan" and "backgroundImage" not in ui
 assert [p["name"] for p in ui["pages"]]==["MAIN","EFFECT"]
 assert all(len(p["controls"])==16 for p in ui["pages"])
+assert all(not (isinstance(c,dict) and "visibleWhen" in c)
+           for page in ui["pages"] for c in page["controls"])
 src=(ROOT/"src/ASR10FXCollection.cpp").read_text()
 header=(ROOT.parent/"include/trollfx/es5510_factory_editor_v04.hpp").read_text()
 provider=(ROOT/"src/ES5510FactoryPackageProvider.cpp").read_text()
@@ -26,14 +28,15 @@ assert "append_verified_parameters(d)" in provider
 registry=json.loads((ROOT.parent/"docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json").read_text())
 assert registry["documented_parameter_count"]==594 and registry["runtime_ready_control_count"]==19
 main,effect=ui["pages"]
-assert [main["controls"][i]["param"] for i in (4,5,6)]==["FX Slot","Wet / Dry","Host Bypass"]
-assert [main["controls"][i]["param"] for i in (8,9)]==["Input Gain","Output Gain"]
-assert all(main["controls"][i]=="empty" for i in range(10,16))
-assert effect["controls"][0]=={"widget":"text","text":"HALL REVERB / SLOT 01"}
-assert effect["controls"][4]["param"]=="DECAY TIME @ 01"
-assert effect["controls"][4]["visibleWhen"]=={"param":"FX Slot","index":0}
-assert effect["controls"][5]=={"widget":"text","text":"HALL DECAY 0-99","visibleWhen":{"param":"FX Slot","index":0}}
-assert all(effect["controls"][i]=="empty" for i in range(6,16))
+assert main["controls"][1]=={"widget":"text","text":"FX SLOT"}
+assert main["controls"][2]["param"]=="FX Slot" and main["controls"][2]["widget"]=="slider"
+assert [main["controls"][i]["param"] for i in (3,4)]==["Wet / Dry","Host Bypass"]
+assert [main["controls"][i]["param"] for i in (5,6)]==["Input Gain","Output Gain"]
+assert all(main["controls"][i]=="empty" for i in range(7,16))
+assert effect["controls"][0]=={"widget":"text","text":"HALL REVERB"}
+assert effect["controls"][1]=={"param":"DECAY TIME @ 01","widget":"knob","overlay":"knob"}
+assert effect["controls"][2]=={"widget":"text","text":"HALL DECAY 0-99"}
+assert all(effect["controls"][i]=="empty" for i in range(3,16))
 assert not any(isinstance(c,dict) and ("EDIT SLOT" in c or "BUS" in c)
                for page in ui["pages"] for c in page["controls"])
 release_skin=ROOT/"dist"/"TROLLfx - VST - ASR10 FX Collection"/"Plugin Skins"
@@ -66,18 +69,20 @@ if generated_dir:
     bypass=next(c for c in main_components if c["componentData"]["name"]=="Host Bypass")
     assert bypass["componentData"]["type"]=="toggle"
     assert bypass["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 4"}]
-    assert bypass["bounds"]["bounds"]=="663 196 278 107"
+    assert bypass["bounds"]["bounds"]=="23 196 278 107"
     main_by_name={c["componentData"]["name"]:c for c in main_components}
-    for name,bounds in (("FX Slot","23 196 278 107"),("Wet / Dry","343 196 278 107"),
-                        ("Input Gain","23 346 278 107"),("Output Gain","343 346 278 107")):
+    for name,bounds in (("FX Slot","663 45 278 107"),("Wet / Dry","983 45 278 107"),
+                        ("Input Gain","343 196 278 107"),("Output Gain","663 196 278 107")):
         assert main_by_name[name]["bounds"]["bounds"]==bounds
+    fx_label=next(c for c in main_components if c["componentData"].get("data",{}).get("text")=="FX SLOT")
+    assert fx_label["bounds"]["bounds"]=="343 45 278 107"
     effect_components=tabs[1]["componentDefinition"]["componentsData"]
     hall=next(c for c in effect_components if c["componentData"]["name"]=="DECAY TIME @ 01")
     assert hall["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 29"}]
-    assert hall["bounds"]["bounds"]=="23 196 278 107"
-    assert hall["bounds"].get("additionalInvalidatingHandles")==["IndexedEnabling/0/50/Parameter 0"]
+    assert hall["bounds"]["bounds"]=="343 45 278 107"
+    assert "additionalInvalidatingHandles" not in hall["bounds"]
     hall_label=next(c for c in effect_components if c["componentData"].get("data",{}).get("text")=="HALL DECAY 0-99")
-    assert hall_label["bounds"]["bounds"]=="343 196 278 107"
-    assert hall_label["bounds"].get("additionalInvalidatingHandles")==["IndexedEnabling/0/50/Parameter 0"]
-    print("generated SDK TUI/Q-Links: fixed MAIN/EFFECT, conditional HALL UI, locked Q-link maps: PASS")
+    assert hall_label["bounds"]["bounds"]=="663 45 278 107"
+    assert "additionalInvalidatingHandles" not in hall_label["bounds"]
+    print("generated SDK TUI/Q-Links: compact static MAIN/EFFECT, locked Q-link maps: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")

@@ -590,6 +590,98 @@ class NativePluginIntegration(unittest.TestCase):
    self.assertEqual((vst.runtime_status()['hall_raw_code'],vst.runtime_status()['hall_display_value']),(53,41))
   finally:vst.close()
 
+ def test_vst2_hfd_existing_31_32_points_production_route_audio_and_chunk(self):
+  input_audio=_deterministic_noise(131072,seed=0xA51010)
+  expected_writes={31:[(0x6c,0x57ffff),(0x6d,0x280000)],
+                   32:[(0x6c,0x56ffff),(0x6d,0x290000)]}
+  outputs={}
+  for display,norm in ((31,0.0),(32,1.0)):
+   vst=_new_vst_bridge()
+   try:
+    self.assertEqual(vst.num_params,64)
+    ids=_mpcp_parameter_ids(vst.save_state())
+    self.assertEqual(ids[30],'factory_v4_slot1_hi_freq_damping')
+    self.assertIn('HI FREQ DAMPING',vst.text(30,name=True))
+    vst.pump(12985)
+    self.assertEqual(vst.text(30),'31')
+    before=vst.runtime_status()['parameter_write_generation']
+    cursor=vst.trace_latest()
+    vst.set(30,norm)  # Production VST2 effSetParameter, preserving choice 31/32.
+    vst.pump(1)
+    queued=vst.runtime_status()
+    generation=queued['parameter_write_generation']
+    self.assertGreater(generation,before)
+    for _ in range(128):
+     if vst.runtime_status()['parameter_write_applied_generation']==generation: break
+     vst.pump(1)
+    status=vst.runtime_status()
+    self.assertEqual(status['parameter_write_applied_generation'],generation)
+    self.assertEqual(vst.text(30),str(display))
+    self.assertAlmostEqual(vst.get(30),norm,places=5)
+    rows=vst.trace_since(cursor);target=None
+    for i in range(len(rows)-1):
+     candidate=rows[i:i+2]
+     if [(x['gpr'],x['value24']) for x in candidate]==expected_writes[display]:
+      target=candidate;break
+    self.assertIsNotNone(target,display)
+    self.assertEqual(len({x['dsp_frame'] for x in target}),1)
+    if display==31:
+     repeat_cursor=vst.trace_latest()
+     repeat_status=vst.runtime_status()
+     vst.pump(128)
+     settled=vst.runtime_status()
+     self.assertEqual(settled['parameter_write_generation'],repeat_status['parameter_write_generation'])
+     self.assertEqual(settled['parameter_write_applied_generation'],generation)
+     self.assertFalse(any(x['gpr'] in (0x6c,0x6d) for x in vst.trace_since(repeat_cursor)))
+
+    saved=vst.save_state()
+    restored=_new_vst_bridge()
+    try:
+     self.assertEqual(_mpcp_parameter_ids(saved),ids)
+     restore_cursor=restored.trace_latest()
+     restored.restore_state(saved)
+     restored.pump(12985)
+     for _ in range(128):
+      restore_status=restored.runtime_status()
+      if restore_status['parameter_write_generation'] and restore_status['parameter_write_applied_generation']==restore_status['parameter_write_generation']: break
+      restored.pump(1)
+     restore_status=restored.runtime_status()
+     self.assertGreater(restore_status['parameter_write_generation'],0)
+     self.assertEqual(restore_status['parameter_write_applied_generation'],
+                      restore_status['parameter_write_generation'])
+     self.assertEqual(restored.text(30),str(display))
+     self.assertAlmostEqual(restored.get(30),norm,places=5)
+     restored_rows=restored.trace_since(restore_cursor);restored_pair=None
+     for i in range(len(restored_rows)-1):
+      candidate=restored_rows[i:i+2]
+      if [(x['gpr'],x['value24']) for x in candidate]==expected_writes[display]:
+       restored_pair=candidate;break
+     self.assertIsNotNone(restored_pair,('chunk restore',display))
+     self.assertEqual(len({x['dsp_frame'] for x in restored_pair}),1)
+     outputs[display]=restored.process(input_audio,len(input_audio)//2,256)
+    finally: restored.close()
+   finally: vst.close()
+
+  no_edit=_new_vst_bridge()
+  try:
+   no_edit.pump(12985)
+   self.assertEqual(no_edit.text(30),'31')
+   generation=no_edit.runtime_status()['parameter_write_generation']
+   cursor=no_edit.trace_latest()
+   no_edit.pump(128)
+   idle=no_edit.runtime_status()
+   self.assertEqual(idle['parameter_write_generation'],generation)
+   idle_rows=no_edit.trace_since(cursor)
+   self.assertFalse(any(x['gpr'] in (0x6c,0x6d) for x in idle_rows))
+   outputs[0]=no_edit.process(input_audio,len(input_audio)//2,256)
+   self.assertGreater(sum(x*x for x in outputs[0]),1e-7)
+  finally: no_edit.close()
+
+  self.assertTrue(all(math.isfinite(x) for out in outputs.values() for x in out))
+  self.assertGreater(sum(x*x for x in outputs[31]),1e-7)
+  different_point_rms=math.sqrt(sum((a-b)**2 for a,b in zip(outputs[31],outputs[32]))/len(outputs[31]))
+  self.assertGreater(different_point_rms,1e-8)
+
  def test_vst2_hall_full_range_actual_audio_lab_pair_10_vs_90(self):
   input_audio=_deterministic_noise(480000);outputs=[];register_rows=[]
   for display in (10,90):
