@@ -50,12 +50,13 @@ formatting; its generated UI controls bind to host parameter handles. It has
 no private editor interaction/state channel that could carry HFD's raw value
 without changing the host contract.
 
-Therefore this change preserves both existing parameters and their two-choice
-meaning. It does not claim a production HFD 0–99 host control or expose one in
-the Force skin. The existing index-29 HALL DECAY control remains the only
-full-range control on the EFFECT page. Other HFD raw states remain supported
-by the underlying verified raw-state work, but have not been wired through a
-compatible production host interface.
+Therefore the existing parameters retain their two-choice meaning. This does
+not claim a production HFD 0–99 host control. The static EFFECT page exposes
+the existing HALL HFD route through `EDIT SLOT 4` at index49, so only its
+verified 31/32 points are editable; the existing index-29 HALL DECAY control
+remains the full-range control. Other HFD raw states remain supported by the
+underlying raw-state work but are not exposed through a compatible production
+host interface.
 
 The next registered HALL control, REVERB MIX BUS1 at index 27, is a distinct
 two-choice parameter with verified writes for 28/29. The checked-in registry
@@ -68,27 +69,35 @@ parameter is repurposed or newly exposed.
 ## Static skin refresh
 
 The source UI remains exactly two static pages and has no conditional
-visibility. MAIN now places its heading and FX Slot label, FX selector,
-Wet/Dry, touch bypass, and gains in the first two rows. EFFECT is clearly
-HALL-specific and places the existing HALL DECAY knob and fixed `HALL DECAY
-0-99` label beside its heading. The Q-Link assignments remain MAIN
-`[0, 1, 2, 3, -1…]` and EFFECT `[29, -1…]`.
+visibility. MAIN places its heading and FX Slot label, FX selector, Wet/Dry,
+touch bypass, and gains in the first two rows. EFFECT keeps the direct HALL
+DECAY knob and fixed `HALL DECAY 0-99` label. It also shows the generic
+`EDIT SLOT 4` knob; the SDK value text reports the currently mapped label,
+its exact supported point list, and current value. With HALL selected it
+displays `HI FREQ DAMPING 31/32:31` or `HI FREQ DAMPING 31/32:32`. A selected
+effect with no verified slot 4 route displays `NO VERIFIED CONTROL`; the VST2
+set callback rejects edits until a verified route is selected.
+
+Q-Link assignments stay fixed: MAIN `[0, 1, 2, 3, -1…]`; EFFECT Q1→29,
+Q4→49, and Q2/Q3/Q5–Q16 unassigned. The Q-Link map does not change when FX
+Slot or EDIT BANK changes.
 
 Pinned-SDK `gen_ui.py` output was generated in the disposable directory
-`/tmp/trollfx-hfd-static-ui-6unGeQ/Plugin Skins`; the SDK-emitted Q-Link map
-was then set to the locked map and checked by `test_catalog.py`.
+`/tmp/trollfx-bank-access-ui-7UJs7q/Plugin Skins`; `compact_skin.py` widens
+only the EDIT SLOT 4 knob's value field into its adjacent empty grid cell.
+The SDK-emitted Q-Link map was then set to the locked map and checked by
+`test_catalog.py`.
 
-- `TUI.json` SHA256: `a23e760705791ed85638f096ea5d29cc8805f8715be2a36ec8356a69f02d523e`
-- `Q-Links.json` SHA256: `9968bd48e43f392d498d5feef8e504a1dcad301e4c4912389a80138beacaf09d`
-- [MAIN generated preview](force_simulator/screenshots/asr10-static-main-generated.png), SHA256 `33d5aaa167ce7f3d0eef9d3eca987fa71e2f1c7fdcaa67739b2262bc9bb12bc5`
-- [EFFECT generated preview](force_simulator/screenshots/asr10-static-effect-generated.png), SHA256 `26da6c755f0a13cc08ac5bb2d9d3020ff2cffe0f676b39428b65ec63dc2d9c6f`
+- `TUI.json` SHA256: `398c96d372a62de57e6317551f592983022a716b5d0eec9ba88e22bf291a134e`
+- `Q-Links.json` SHA256: `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
+- [MAIN generated preview](force_simulator/screenshots/asr10-bank-access-main-generated.png), SHA256 `df5f5bacf2a0b7d1ee4407c542e7b5756b1c4509b8d3f92ccd8cdc3e257b9f2b`
+- [EFFECT generated preview](force_simulator/screenshots/asr10-bank-access-effect-generated.png), SHA256 `50d455bd14692db729e82244e1335dd8601fd0426708fb80ac93170e3262087f`
 
-The preview is a Pillow rendering of the generated SDK JSON and PNG assets,
-not a capture from Force firmware. It records one known clipping issue: the
-SDK's fixed knob component truncates the registered label `DECAY TIME @ 01`
-within its 156-pixel name field. The adjacent static HALL DECAY label remains
-readable. The FX selector uses the SDK slider, whose artwork is approximated
-in this preview; its menu overlay is present in generated TUI JSON.
+The previews are Pillow renderings of generated SDK JSON and PNG assets, not
+captures from Force firmware. The HALL DECAY text, dynamic EDIT SLOT 4 range
+and value fit without clipping or overlap. The FX selector's slider artwork
+is approximated in preview; its menu overlay is present in generated TUI.
+Physical Force touch/encoder handling remains unverified.
 
 ## Focused validation
 

@@ -254,7 +254,7 @@ def main():
             raise RuntimeError(f"ASR-10 editor requires static MAIN / EFFECT pages; got {[t.get('tabName') for t in tabs]}")
         generated_maps=[dict(item.get("Q-Links",{})) for item in maps]
         print("SDK-generated Q-Link maps before locked assignments: "+json.dumps(generated_maps,sort_keys=True))
-        expected_maps=([0,1,2,3]+[-1]*12,[29]+[-1]*15)
+        expected_maps=([0,1,2,3]+[-1]*12,[29,-1,-1,49]+[-1]*12)
         for map_index,expected in enumerate(expected_maps):
             qmap=maps[map_index].setdefault("Q-Links",{})
             for number,value in enumerate(expected,1): qmap[f"Q-Link {number}"]=value
@@ -337,7 +337,7 @@ def main():
                 "binary_test_report_sha256":digest(integration_report) if binary_test_status=="PASS" else None,
                 "packaged_binary_bound_audio_test":"PASS" if binary_test_status=="PASS" else binary_test_status,
                 "playable_release_gate":"BLOCKED_ON_FORCE_EDITOR_VALIDATION" if binary_test_status=="PASS" else "NOT_MET",
-                "force_editor_hardware_validation":{"status":"NOT_RUN","required":"Verify the static MAIN/EFFECT pages, touch bypass, locked MAIN Q1-Q4 map, EFFECT Q1 Hall Decay routing, and project state recall on an Akai Force"}},
+                "force_editor_hardware_validation":{"status":"NOT_RUN","required":"Verify static MAIN/EFFECT pages, touch bypass, locked MAIN Q1-Q4 map, EFFECT Q1 Hall Decay and Q4 EDIT SLOT 4 routing, and project state recall on an Akai Force"}},
               "targets":{"native":{"host":platform.machine(),"binary_sha256":digest(native),"host_sim_parameter_dump":"PASS"},**abi},"binaries":{"arm32_sha256":digest(arm32),"arm64_sha256":digest(arm64)},
               "arm32_qemu_validation":arm_qemu_validation,
               "build_command":"force_plugin/tools/build_candidate.sh --toolchain auto","package_command":"force_plugin/tools/build_candidate.sh --toolchain auto","sdk_validation":{"result":"PASS","errors":int(summary.group(1)),"warnings":int(summary.group(2)),"command":"tools/validate.py"},

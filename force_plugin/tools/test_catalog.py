@@ -36,7 +36,8 @@ assert all(main["controls"][i]=="empty" for i in range(7,16))
 assert effect["controls"][0]=={"widget":"text","text":"HALL REVERB"}
 assert effect["controls"][1]=={"param":"DECAY TIME @ 01","widget":"knob","overlay":"knob"}
 assert effect["controls"][2]=={"widget":"text","text":"HALL DECAY 0-99"}
-assert all(effect["controls"][i]=="empty" for i in range(3,16))
+assert effect["controls"][4]=={"param":"EDIT SLOT 4","widget":"knob","overlay":"knob"}
+assert all(effect["controls"][i]=="empty" for i in (3,*range(5,16)))
 assert not any(isinstance(c,dict) and ("EDIT SLOT" in c or "BUS" in c)
                for page in ui["pages"] for c in page["controls"])
 release_skin=ROOT/"dist"/"TROLLfx - VST - ASR10 FX Collection"/"Plugin Skins"
@@ -54,8 +55,8 @@ if release_skin.is_dir():
             assert [t["tabName"] for t in tabs]==["MAIN","EFFECT"]
             assert [maps[0]["Q-Links"][f"Q-Link {n}"] for n in range(1,5)]==[0,1,2,3]
             assert all(maps[0]["Q-Links"][f"Q-Link {n}"]==-1 for n in range(5,17))
-            assert maps[1]["Q-Links"]["Q-Link 1"]==29
-            assert all(maps[1]["Q-Links"][f"Q-Link {n}"]==-1 for n in range(2,17))
+            assert [maps[1]["Q-Links"][f"Q-Link {n}"] for n in range(1,9)]==[29,-1,-1,49,-1,-1,-1,-1]
+            assert all(maps[1]["Q-Links"][f"Q-Link {n}"]==-1 for n in range(9,17))
 generated_dir=os.environ.get("TROLLFX_GENERATED_SKIN_DIR")
 if generated_dir:
     generated=Path(generated_dir)
@@ -63,7 +64,7 @@ if generated_dir:
     qlinks=json.loads((generated/"Q-Links.json").read_text())
     tabs=tui["pageData"]["tabs"];maps=qlinks["Screen Mode Q-Links"]["map"]
     assert [t["tabName"] for t in tabs]==["MAIN","EFFECT"] and len(maps)==2
-    locked=([0,1,2,3]+[-1]*12,[29]+[-1]*15)
+    locked=([0,1,2,3]+[-1]*12,[29,-1,-1,49]+[-1]*12)
     assert [[maps[i]["Q-Links"][f"Q-Link {n}"] for n in range(1,17)] for i in range(2)]==[list(x) for x in locked]
     main_components=tabs[0]["componentDefinition"]["componentsData"]
     bypass=next(c for c in main_components if c["componentData"]["name"]=="Host Bypass")
@@ -84,5 +85,15 @@ if generated_dir:
     hall_label=next(c for c in effect_components if c["componentData"].get("data",{}).get("text")=="HALL DECAY 0-99")
     assert hall_label["bounds"]["bounds"]=="663 45 278 107"
     assert "additionalInvalidatingHandles" not in hall_label["bounds"]
+    bank=next(c for c in effect_components if c["componentData"]["name"]=="EDIT SLOT 4")
+    assert bank["componentData"]["type"]=="knobBankWide"
+    assert bank["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 49"}]
+    assert bank["bounds"]["bounds"]=="23 196 598 107"
+    wide=next(x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]
+              if x["key"]=="knobBankWide")
+    bank_value=next(c for c in wide["componentsData"]
+                    if c["componentData"].get("type")=="Label"
+                    and c["componentData"].get("data",{}).get("type")=="Value")
+    assert bank_value["bounds"]["bounds"]=="104 52 470 42"
     print("generated SDK TUI/Q-Links: compact static MAIN/EFFECT, locked Q-link maps: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")

@@ -245,6 +245,15 @@ public:
         // In particular, a NaN must not propagate into effect selection,
         // modulation, wet/dry, or verified DSP routing.
         if (!std::isfinite(normalized)) return;
+        for (std::size_t i = 0; i < kDynamicEditSlotCount; ++i) {
+            if (index != edit_slot_parameter_indices_[i]) continue;
+            const auto slot = static_cast<std::uint8_t>(std::clamp(getInt(Fx), 0, 49) + 1);
+            const auto bank = static_cast<std::size_t>(std::clamp(getInt(edit_bank_parameter_index_), 0, 255));
+            const auto* control = dynamicEditControl(slot, bank * kDynamicEditSlotCount + i);
+            if (!control || control->point_count == 0 ||
+                control->parameter_index == hall_decay_full_range_parameter_index_) return;
+            break;
+        }
         setNormalised(index, normalized);
     }
 
@@ -443,13 +452,20 @@ public:
                 return true;
             }
             if (control->parameter_index == hall_decay_full_range_parameter_index_) {
-                out = std::string("DECAY TIME: ") + std::to_string(getInt(control->parameter_index));
+                out = std::string("DECAY TIME 0-99: ") + std::to_string(getInt(control->parameter_index));
                 return true;
             }
             const auto point = static_cast<std::size_t>(std::clamp(
                 static_cast<int>(std::lround(plain * static_cast<float>(control->point_count - 1))),
                 0, static_cast<int>(control->point_count - 1)));
-            out = std::string(control->label) + ": " + control->labels[point];
+            out = control->label;
+            out += " ";
+            for (std::size_t p = 0; p < control->point_count; ++p) {
+                if (p) out += "/";
+                out += control->labels[p];
+            }
+            out += ":";
+            out += control->labels[point];
             return true;
         }
         if (index != Fx) return false;

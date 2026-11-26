@@ -682,6 +682,75 @@ class NativePluginIntegration(unittest.TestCase):
   different_point_rms=math.sqrt(sum((a-b)**2 for a,b in zip(outputs[31],outputs[32]))/len(outputs[31]))
   self.assertGreater(different_point_rms,1e-8)
 
+ def test_vst2_fixed_edit_slot4_formats_and_routes_hall_hfd(self):
+  input_audio=_deterministic_noise(131072,seed=0x49A510)
+  expected={31:[(0x6c,0x57ffff),(0x6d,0x280000)],
+            32:[(0x6c,0x56ffff),(0x6d,0x290000)]}
+  outputs={}
+  for display,norm in ((31,0.0),(32,1.0)):
+   vst=_new_vst_bridge()
+   try:
+    self.assertEqual(vst.num_params,64)
+    ids=_mpcp_parameter_ids(vst.save_state())
+    self.assertEqual(ids[49],'factory_edit_slot_4')
+    self.assertEqual(vst.text(49,name=True),'EDIT SLOT 4')
+    self.assertEqual(vst.text(49),'HI FREQ DAMPING 31/32:31')
+    vst.pump(12985)
+    cursor=vst.trace_latest()
+    before=vst.runtime_status()['parameter_write_generation']
+    vst.set(49,norm)
+    vst.pump(1)
+    generation=vst.runtime_status()['parameter_write_generation']
+    self.assertGreater(generation,before)
+    for _ in range(128):
+     if vst.runtime_status()['parameter_write_applied_generation']==generation: break
+     vst.pump(1)
+    status=vst.runtime_status()
+    self.assertEqual(status['parameter_write_applied_generation'],generation)
+    self.assertEqual(vst.text(49),f'HI FREQ DAMPING 31/32:{display}')
+    self.assertEqual(vst.get(49),norm)
+    rows=vst.trace_since(cursor);matched=None
+    for i in range(len(rows)-1):
+     group=rows[i:i+2]
+     if [(x['gpr'],x['value24']) for x in group]==expected[display]:
+      matched=group;break
+    self.assertIsNotNone(matched,('EDIT SLOT 4 route',display))
+    self.assertEqual(len({x['dsp_frame'] for x in matched}),1)
+    outputs[display]=vst.process(input_audio,len(input_audio)//2,256)
+   finally:vst.close()
+  delta=math.sqrt(sum((a-b)**2 for a,b in zip(outputs[31],outputs[32]))/len(outputs[31]))
+  self.assertGreater(delta,1e-8)
+
+ def test_vst2_unmapped_edit_slot4_is_display_only_and_rejects_changes(self):
+  vst=_new_vst_bridge()
+  try:
+   vst.set(0,(10-1)/49)
+   for _ in range(50):
+    vst.pump(256)
+    if '10' in vst.text(0) and 'READY' in vst.text(0): break
+   self.assertIn('READY',vst.text(0),vst.text(0))
+   self.assertIn('NO VERIFIED CONTROL',vst.text(49))
+   status=vst.runtime_status()
+   vst.pump(max(0,status['initialization_complete_frame']-status['dsp_frames'])+2)
+   for _ in range(128):
+    status=vst.runtime_status()
+    if status['firmware_writes_pending']==0 and status['parameter_writes_pending']==0: break
+    vst.pump(1)
+   status=vst.runtime_status()
+   self.assertEqual(status['firmware_writes_pending'],0)
+   self.assertEqual(status['parameter_writes_pending'],0)
+   before=vst.get(49)
+   status_before=vst.runtime_status()
+   cursor=vst.trace_latest()
+   vst.set(49,1.0)
+   self.assertEqual(vst.get(49),before)
+   vst.pump(128)
+   status_after=vst.runtime_status()
+   self.assertEqual(status_after['parameter_write_generation'],status_before['parameter_write_generation'])
+   self.assertFalse(any(x['gpr'] in (0x6c,0x6d) for x in vst.trace_since(cursor)))
+   self.assertIn('NO VERIFIED CONTROL',vst.text(49))
+  finally:vst.close()
+
  def test_vst2_hall_full_range_actual_audio_lab_pair_10_vs_90(self):
   input_audio=_deterministic_noise(480000);outputs=[];register_rows=[]
   for display in (10,90):

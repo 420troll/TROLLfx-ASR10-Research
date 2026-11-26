@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import copy
 from pathlib import Path
 
 
@@ -23,10 +24,32 @@ def compact_skin(path: Path) -> dict[str, int]:
     path = Path(path)
     document = json.loads(path.read_text(encoding="utf-8"))
     page_data = document["pageData"]
+    local = page_data["componentDefinitions"]["localComponentDefinitions"]
+    definitions_by_key = {entry["key"]: entry["value"] for entry in local}
+    if "knobBankWide" not in definitions_by_key and "knobUni" in definitions_by_key:
+        wide = copy.deepcopy(definitions_by_key["knobUni"])
+        for child in wide.get("componentsData", []):
+            component = child.get("componentData", {})
+            if component.get("type") != "Label":
+                continue
+            label_type = component.get("data", {}).get("type")
+            if label_type == "Name":
+                child["bounds"]["bounds"] = "104 12 470 36"
+            elif label_type == "Value":
+                child["bounds"]["bounds"] = "104 52 470 42"
+        local.append({"key": "knobBankWide", "value": wide})
+    for tab in page_data.get("tabs", []):
+        for component in tab.get("componentDefinition", {}).get("componentsData", []):
+            data = component.get("componentData", {})
+            if data.get("name") != "EDIT SLOT 4":
+                continue
+            data["type"] = "knobBankWide"
+            x, y, _, height = _bounds(component["bounds"]["bounds"])
+            component["bounds"]["bounds"] = f"{x} {y} 598 {height}"
     definitions = list(page_data["componentDefinitions"]["localComponentDefinitions"])
     definitions.extend({"key": tab["tabName"], "value": tab["componentDefinition"]}
                       for tab in page_data.get("tabs", []) if tab.get("componentDefinition"))
-    counts = {"headings": 0, "names": 0, "values": 0, "value_widths": 0}
+    counts = {"headings": 0, "names": 0, "values": 0, "value_widths": 0, "bank_widgets": 0}
     for definition in definitions:
         key = definition.get("key", "")
         for entry in definition.get("value", {}).get("componentsData", []):
@@ -50,11 +73,20 @@ def compact_skin(path: Path) -> dict[str, int]:
             elif label_type == "Value":
                 font["height"] = 15.0
                 counts["values"] += 1
-                if key in ("knobUni", "knobBi"):
+                if key == "knobBankWide":
+                    counts["value_widths"] += 1
+                elif key in ("knobUni", "knobBi"):
                     x, y, width, height = _bounds(entry["bounds"]["bounds"])
                     if width < 166:
                         entry["bounds"]["bounds"] = f"{x} {y} 166 {height}"
                         counts["value_widths"] += 1
+    counts["bank_widgets"] = sum(
+        1
+        for tab in page_data.get("tabs", [])
+        for component in tab.get("componentDefinition", {}).get("componentsData", [])
+        if component.get("componentData", {}).get("name") == "EDIT SLOT 4"
+        and component.get("componentData", {}).get("type") == "knobBankWide"
+    )
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return counts
 
