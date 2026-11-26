@@ -1,5 +1,9 @@
 #include "trollfx/es5510_factory_runtime.hpp"
 #include "trollfx/es5510_hall_decay_control.hpp"
+
+#ifndef TROLLFX_HALL_DECAY_NATIVE_GATE
+#define TROLLFX_HALL_DECAY_NATIVE_GATE 0
+#endif
 #include "es5510.h"
 
 #include <algorithm>
@@ -93,6 +97,10 @@ struct FactoryRuntime::Impl {
         bool firmware_write = false;
         bool parameter_write = false;
         bool parameter_group_end = false;
+        std::uint64_t parameter_generation = 0;
+        bool parameter_generation_complete = false;
+        std::uint64_t hall_decay_generation = 0;
+        bool hall_decay_generation_complete = false;
     };
     struct Point { double time = 0.0; float left = 0.0f; float right = 0.0f; };
 
@@ -111,7 +119,10 @@ struct FactoryRuntime::Impl {
     std::uint64_t event_order = 0;
     std::uint64_t dsp_frames = 0;
     std::uint64_t applied_writes = 0;
+    std::uint64_t next_parameter_write_generation = 0;
+    std::uint64_t next_hall_decay_write_generation = 0;
     std::uint64_t initialization_complete_frame = 0;
+    std::uint64_t next_hall_decay_event_frame = 0;
     std::uint16_t pending_firmware_writes = 0;
     std::uint16_t pending_parameter_writes = 0;
     bool last_parameter_write_applied = false;
@@ -186,9 +197,16 @@ struct FactoryRuntime::Impl {
         history_next = 1;
         status.processed_dsp_frames = 0;
         status.scheduled_writes_applied = 0;
+        status.parameter_write_generation = 0;
+        status.parameter_write_applied_generation = 0;
+        next_parameter_write_generation = 0;
+        status.hall_decay_write_generation = 0;
+        status.hall_decay_write_applied_generation = 0;
+        next_hall_decay_write_generation = 0;
         pending_firmware_writes = 0;
         pending_parameter_writes = 0;
         initialization_complete_frame = 0;
+        next_hall_decay_event_frame = 0;
         last_parameter_write_applied = false;
         sync_initialization_status();
     }
@@ -201,10 +219,25 @@ struct FactoryRuntime::Impl {
         status.last_parameter_write_applied = last_parameter_write_applied;
     }
 
+    std::uint64_t begin_parameter_write_generation() noexcept {
+        ++next_parameter_write_generation;
+        if (next_parameter_write_generation == 0) ++next_parameter_write_generation;
+        status.parameter_write_generation = next_parameter_write_generation;
+        return next_parameter_write_generation;
+    }
+
+    std::uint64_t begin_hall_decay_write_generation() noexcept {
+        ++next_hall_decay_write_generation;
+        if (next_hall_decay_write_generation == 0) ++next_hall_decay_write_generation;
+        status.hall_decay_write_generation = next_hall_decay_write_generation;
+        return next_hall_decay_write_generation;
+    }
+
     void install_firmware_schedule() noexcept {
         if (!generic) return;
         event_count = 0; event_order = 0; pending_firmware_writes = 0;
         initialization_complete_frame = 0;
+        next_hall_decay_event_frame = 0;
         bool has_6e = false, has_5b = false, has_03 = false, has_04 = false, has_05 = false;
         for (const auto& e : descriptor.firmware_event_schedule) {
             Event event{e.relative_dsp_frame, event_order++, e.gpr, e.value24};
@@ -285,6 +318,10 @@ struct FactoryRuntime::Impl {
             if (event.parameter_write && pending_parameter_writes) --pending_parameter_writes;
             if (event.parameter_group_end && pending_parameter_writes == 0)
                 last_parameter_write_applied = true;
+            if (event.parameter_generation_complete)
+                status.parameter_write_applied_generation = event.parameter_generation;
+            if (event.hall_decay_generation_complete)
+                status.hall_decay_write_applied_generation = event.hall_decay_generation;
             for (std::size_t i = 1; i < event_count; ++i) events[i - 1] = events[i];
             --event_count;
             ++applied_writes;
@@ -484,8 +521,11 @@ bool FactoryRuntime::stepHallDecayTime(int direction, std::uint64_t frame) {
         s.set_error(StatusCode::EventQueueFull, "pending parameter write count exceeds bounded status range");
         return false;
     }
-    const std::uint64_t apply_frame = s.pending_firmware_writes
-        ? std::max(frame, s.initialization_complete_frame) : frame;
+    const std::uint64_t apply_frame = std::max(
+        s.pending_firmware_writes ? std::max(frame, s.initialization_complete_frame) : frame,
+        s.next_hall_decay_event_frame);
+    const auto generation = s.begin_parameter_write_generation();
+    const auto hall_generation = s.begin_hall_decay_write_generation();
     s.last_parameter_write_applied = false;
     s.pending_parameter_writes = static_cast<std::uint16_t>(s.pending_parameter_writes + writes.size());
     for (std::size_t i = 0; i < writes.size(); ++i) {
@@ -493,6 +533,10 @@ bool FactoryRuntime::stepHallDecayTime(int direction, std::uint64_t frame) {
         Impl::Event event{apply_frame, s.event_order++, write.gpr, write.value24};
         event.parameter_write = true;
         event.parameter_group_end = i + 1 == writes.size();
+        event.parameter_generation = generation;
+        event.parameter_generation_complete = i + 1 == writes.size();
+        event.hall_decay_generation = hall_generation;
+        event.hall_decay_generation_complete = i + 1 == writes.size();
         std::size_t pos = s.event_count;
         while (pos && (s.events[pos - 1].frame > event.frame ||
                (s.events[pos - 1].frame == event.frame && s.events[pos - 1].order > event.order))) {
@@ -502,6 +546,7 @@ bool FactoryRuntime::stepHallDecayTime(int direction, std::uint64_t frame) {
         s.events[pos] = event;
         ++s.event_count;
     }
+    s.next_hall_decay_event_frame = apply_frame + 1;
     s.hall_decay_raw = next_raw;
     s.status.hall_decay_step_available = true;
     s.status.hall_decay_raw_code = next_raw;
@@ -512,6 +557,154 @@ bool FactoryRuntime::stepHallDecayTime(int direction, std::uint64_t frame) {
     s.message = s.status.message = apply_frame > frame
         ? "OS-equivalent HALL decay step accepted and deferred until initialization completes"
         : "OS-equivalent HALL decay step accepted; DSP register writes are pending";
+    return true;
+}
+
+bool FactoryRuntime::setHallDecayRawCode(std::uint8_t raw_code, std::uint64_t frame) {
+    auto& s = *impl_;
+    using namespace os353;
+    if (!s.loaded) { s.set_error(StatusCode::Empty, "no effect is loaded"); return false; }
+    if (s.descriptor.slot != 1 || s.descriptor.factory_variation != 1) {
+        s.set_error(StatusCode::InvalidArgument, "HALL raw-code selection requires factory slot 1, Variation 1 state");
+        return false;
+    }
+    if (raw_code > 127) { s.set_error(StatusCode::InvalidArgument, "HALL raw code must be within 0..127"); return false; }
+    if (!s.hall_decay_step_state_valid) {
+        s.set_error(StatusCode::InvalidArgument, "HALL raw state is unknown; reload the validated checkpoint");
+        return false;
+    }
+    if (frame < s.dsp_frames) { s.set_error(StatusCode::EventInPast, "HALL raw-code event is in the past"); return false; }
+    const auto writes = hall_decay_registers(raw_code);
+    if (writes.size() > s.events.size() - s.event_count ||
+        s.pending_parameter_writes > std::numeric_limits<std::uint16_t>::max() - writes.size()) {
+        s.set_error(StatusCode::EventQueueFull, "fixed register queue cannot fit the atomic HALL raw-code group");
+        return false;
+    }
+    const auto apply_frame = std::max(
+        s.pending_firmware_writes ? std::max(frame, s.initialization_complete_frame) : frame,
+        s.next_hall_decay_event_frame);
+    const auto generation = s.begin_parameter_write_generation();
+    const auto hall_generation = s.begin_hall_decay_write_generation();
+    s.last_parameter_write_applied = false;
+    s.pending_parameter_writes = static_cast<std::uint16_t>(s.pending_parameter_writes + writes.size());
+    for (std::size_t i = 0; i < writes.size(); ++i) {
+        const auto& write = writes[i];
+        Impl::Event event{apply_frame, s.event_order++, write.gpr, write.value24};
+        event.parameter_write = true;
+        event.parameter_group_end = i + 1 == writes.size();
+        event.parameter_generation = generation;
+        event.parameter_generation_complete = i + 1 == writes.size();
+        event.hall_decay_generation = hall_generation;
+        event.hall_decay_generation_complete = i + 1 == writes.size();
+        std::size_t pos = s.event_count;
+        while (pos && (s.events[pos - 1].frame > event.frame ||
+               (s.events[pos - 1].frame == event.frame && s.events[pos - 1].order > event.order))) {
+            s.events[pos] = s.events[pos - 1];
+            --pos;
+        }
+        s.events[pos] = event;
+        ++s.event_count;
+    }
+    s.next_hall_decay_event_frame = apply_frame + 1;
+    s.hall_decay_raw = raw_code;
+    s.status.hall_decay_step_available = true;
+    s.status.hall_decay_raw_code = raw_code;
+    s.status.hall_decay_display_value = hall_decay_display_for_raw(raw_code);
+    s.status.hall_decay_state_provenance = HallDecayEditorStateProvenance::OriginalOsRegisterGroupSelection;
+    s.sync_initialization_status();
+    s.status.code = StatusCode::Ready;
+    s.message = s.status.message = "exact OS HALL raw-code group accepted; five DSP register writes are pending";
+    return true;
+}
+
+bool FactoryRuntime::setHallDecayDisplayValue(int display_value, std::uint64_t frame) {
+    auto& s = *impl_;
+    using namespace os353;
+    if (!s.loaded) { s.set_error(StatusCode::Empty, "no effect is loaded"); return false; }
+    if (s.descriptor.slot != 1 || s.descriptor.factory_variation != 1) {
+        s.set_error(StatusCode::InvalidArgument, "HALL decay editing requires factory slot 1, Variation 1 state");
+        return false;
+    }
+    if (display_value < 0 || display_value > 99) {
+        s.set_error(StatusCode::InvalidArgument, "HALL decay display value must be within 0..99");
+        return false;
+    }
+    if (!s.hall_decay_step_state_valid) {
+        s.set_error(StatusCode::InvalidArgument, "HALL decay raw state is unknown; reload the validated checkpoint");
+        return false;
+    }
+    if (frame < s.dsp_frames) { s.set_error(StatusCode::EventInPast, "HALL decay event is in the past"); return false; }
+
+    std::array<std::uint8_t, 128> raw_path{};
+    std::size_t path_count = 0;
+    std::uint8_t raw = s.hall_decay_raw;
+    const int current_display = hall_decay_display_for_raw(raw);
+    if (current_display == display_value) {
+        // In particular, preserve raw 51 versus raw 52 at displayed value 40.
+        s.status.code = StatusCode::Ready;
+        s.message = s.status.message = "HALL display value already selected; original raw-state identity retained";
+        return true;
+    }
+    const int direction = display_value > current_display ? 1 : -1;
+    while (hall_decay_display_for_raw(raw) != display_value && path_count < raw_path.size()) {
+        const std::uint8_t next = hall_decay_raw_step(raw, direction);
+        if (next == raw) break;
+        raw_path[path_count++] = next;
+        raw = next;
+    }
+    if (hall_decay_display_for_raw(raw) != display_value) {
+        s.set_error(StatusCode::InvalidArgument, "original OS step path cannot reach the requested HALL display value");
+        return false;
+    }
+    constexpr std::size_t kWritesPerRawState = 5;
+    const std::size_t required = path_count * kWritesPerRawState;
+    if (required > s.events.size() - s.event_count ||
+        required > static_cast<std::size_t>(std::numeric_limits<std::uint16_t>::max() -
+                                            s.pending_parameter_writes)) {
+        s.set_error(StatusCode::EventQueueFull, "fixed event queue cannot fit the complete original HALL step path");
+        return false;
+    }
+    const std::uint64_t first_frame = std::max(
+        s.pending_firmware_writes ? std::max(frame, s.initialization_complete_frame) : frame,
+        s.next_hall_decay_event_frame);
+    const auto generation = s.begin_parameter_write_generation();
+    const auto hall_generation = s.begin_hall_decay_write_generation();
+    // All groups are precomputed and capacity-checked before the fixed queue is
+    // changed. Each original raw transition is applied as one five-GPR group
+    // on a distinct consecutive DSP frame, matching the OS's directional path.
+    s.last_parameter_write_applied = false;
+    s.pending_parameter_writes = static_cast<std::uint16_t>(s.pending_parameter_writes + required);
+    for (std::size_t step = 0; step < path_count; ++step) {
+        const auto writes = hall_decay_registers(raw_path[step]);
+        const std::uint64_t apply_frame = first_frame + step;
+        for (std::size_t i = 0; i < writes.size(); ++i) {
+            const auto& write = writes[i];
+            Impl::Event event{apply_frame, s.event_order++, write.gpr, write.value24};
+            event.parameter_write = true;
+            event.parameter_group_end = i + 1 == writes.size();
+            event.parameter_generation = generation;
+            event.parameter_generation_complete = step + 1 == path_count && i + 1 == writes.size();
+            event.hall_decay_generation = hall_generation;
+            event.hall_decay_generation_complete = step + 1 == path_count && i + 1 == writes.size();
+            std::size_t pos = s.event_count;
+            while (pos && (s.events[pos - 1].frame > event.frame ||
+                   (s.events[pos - 1].frame == event.frame && s.events[pos - 1].order > event.order))) {
+                s.events[pos] = s.events[pos - 1];
+                --pos;
+            }
+            s.events[pos] = event;
+            ++s.event_count;
+        }
+    }
+    s.next_hall_decay_event_frame = first_frame + path_count;
+    s.hall_decay_raw = raw;
+    s.status.hall_decay_step_available = true;
+    s.status.hall_decay_raw_code = raw;
+    s.status.hall_decay_display_value = hall_decay_display_for_raw(raw);
+    s.status.hall_decay_state_provenance = HallDecayEditorStateProvenance::OriginalOsRegisterGroupSelection;
+    s.sync_initialization_status();
+    s.status.code = StatusCode::Ready;
+    s.message = s.status.message = "HALL display target accepted via original OS directional raw-state steps; register groups pending";
     return true;
 }
 
@@ -542,6 +735,7 @@ bool FactoryRuntime::setParameter(const EffectDescriptor& d, const std::string& 
                 s.set_error(StatusCode::EventQueueFull, "pending parameter write count exceeds bounded status range");
                 return false;
             }
+            const auto generation = s.begin_parameter_write_generation();
             s.last_parameter_write_applied = false;
             s.pending_parameter_writes = static_cast<std::uint16_t>(s.pending_parameter_writes + write_count);
             for (std::size_t i = 0; i < write_count; ++i) {
@@ -550,6 +744,8 @@ bool FactoryRuntime::setParameter(const EffectDescriptor& d, const std::string& 
                 Impl::Event event{apply_frame, s.event_order++, write.gpr, write.value24};
                 event.parameter_write = true;
                 event.parameter_group_end = i + 1 == write_count;
+                event.parameter_generation = generation;
+                event.parameter_generation_complete = i + 1 == write_count;
                 std::size_t pos = s.event_count;
                 while (pos && (s.events[pos - 1].frame > event.frame ||
                        (s.events[pos - 1].frame == event.frame && s.events[pos - 1].order > event.order))) {

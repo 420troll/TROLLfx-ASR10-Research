@@ -40,6 +40,33 @@ def _expected_hall_startup_writes():
   return [(int(x['relative_dsp_frame']),int(x['gpr'],16),int(x['value24'],16))
           for x in csv.DictReader(src)]
 
+def _expected_hall_raw_group(raw):
+ # Independent test-side transcription of the documented OS 3.53 conversion.
+ coefficient=max(12,min(76,raw)); d2=coefficient<<8; d3=-d2
+ d5=(d2*d3+0x3fffffff)>>7; gpr3=(d2<<8)&0xffffff
+ tag=8 if raw<=119 else 127-raw
+ return [(0x6e,raw<<16),(0x5b,(tag<<16)|raw),(0x03,gpr3),
+         (0x04,(-gpr3)&0xffffff),(0x05,d5&0xffffff)]
+
+def _mpcp_parameter_ids(chunk):
+ if chunk[:4]!=b'MPCP': raise AssertionError('VST chunk is not MPCP')
+ count=struct.unpack_from('<I',chunk,8)[0];pos=12;identities=[]
+ for _ in range(count):
+  size=chunk[pos];pos+=1
+  identities.append(chunk[pos:pos+size].decode());pos+=size+8
+ return identities
+
+def _expected_hall_display(raw):
+ # Duplicated OS LCD buckets transcribed from the validated 128-state table.
+ duplicate_codes=(2,6,11,16,20,25,29,34,38,43,47,52,57,61,66,70,75,80,84,89,93,98,102,107,111,116,121,125)
+ return raw-sum(code<=raw for code in duplicate_codes)
+
+def _hall_decay_raw_step(raw,direction):
+ adjacent=raw+direction
+ if _expected_hall_display(adjacent)==_expected_hall_display(raw):
+  return raw+2*direction
+ return adjacent
+
 def _write_pcm32_stereo(path,samples,rate=48000):
  with wave.open(str(path),'wb') as wf:
   wf.setnchannels(2);wf.setsampwidth(4);wf.setframerate(rate)
@@ -114,7 +141,7 @@ class NativePluginIntegration(unittest.TestCase):
   self.assertFalse(any(w['issue']=='text clipped by widget bounds' for w in report['warnings']),report['warnings'])
   self.assertFalse(any(w['issue'] in ('overlapping label widget bounds','label overlaps control widget bounds') for w in report['warnings']),report['warnings'])
  def test_hall_room_pitch_and_return_route_to_dsp(self):
-  cases=[(1,48,'DECAY TIME'),(3,46,'DECAY TIME'),(3,47,'DIFFUSION'),(39,46,'QUALITY'),(1,48,'DECAY TIME')]
+  cases=[(1,29,'DECAY TIME'),(3,46,'DECAY TIME'),(3,47,'DIFFUSION'),(39,46,'QUALITY'),(1,29,'DECAY TIME')]
   report=[]
   for slot,p,name in cases:
    self.select(slot); rows=self.group(slot,p)
@@ -125,11 +152,10 @@ class NativePluginIntegration(unittest.TestCase):
   out=Path.home()/'.cache/trollfx-asr10-force-simulator/reports/native-sequence.json'
   out.parent.mkdir(parents=True,exist_ok=True);out.write_text(__import__('json').dumps(report,indent=2)+'\n')
  def test_routed_change_leaves_other_hall_controls_unchanged(self):
-  self.select(1);before=[self.v.get(i) for i in (27,28,30)]
-  rows=self.group(1,48)
-  after=[self.v.get(i) for i in (27,28,30)]
-  self.assertTrue(rows)
-  self.assertEqual(before,after)
+  self.select(1);before=self.v.get(29)
+  self.v.set(48,1.0);self.v.pump(256)
+  self.assertEqual(self.v.get(29),before)
+  self.assertEqual(self.v.get(48),1.0)
  def test_unmapped_effect_control_does_not_claim_verified_write(self):
   slot=10;self.select(slot);self.v.reset_trace();self.v.set(46,.91);self.v.pump(256)
   self.assertIn('NO VERIFIED CONTROL',self.v.text(46))
@@ -146,10 +172,9 @@ class NativePluginIntegration(unittest.TestCase):
    self.assertEqual(sim.host.trace_latest(),trace)
   finally:sim.close()
  def test_state_save_restore_preserves_effect_and_control(self):
-  self.select(1);self.v.set(48,.99);self.v.pump(256);saved=self.v.save_state(); expected_canonical=self.v.get(29)
+  self.select(1);self.v.set(29,41/99.0);self.v.pump(256);saved=self.v.save_state(); expected_canonical=self.v.get(29)
   self.select(3);self.v.pump(512);self.v.restore_state(saved);self.v.pump(512)
   self.assertIn('HALL REVERB',self.v.text(0));self.assertAlmostEqual(self.v.get(29),expected_canonical,places=3)
-  self.assertAlmostEqual(self.v.get(48),1.0,places=3) # router snaps to the verified discrete point after restoration
  def test_audio_callback_is_finite_and_effect_output_differs_from_bypass(self):
   n=4096;data=[];x=0x2468ace1
   for i in range(n):
@@ -212,7 +237,7 @@ class NativePluginIntegration(unittest.TestCase):
     self.assertEqual(initialized['initialization_complete'],1)
     self.assertEqual(initialized['firmware_writes_pending'],0)
     self.assertEqual(initialized['dsp_frames'],12985)
-    vst.set(29,norm)
+    vst.set(29,norm/99.0)
     audio=vst.process([0.0,0.0],1,1)+vst.process(stimulus,n,128)
     self.assertTrue(all(math.isfinite(x) for x in audio))
     status=vst.runtime_status()
@@ -246,33 +271,41 @@ class NativePluginIntegration(unittest.TestCase):
    before=vst.runtime_status()
    self.assertEqual(before['firmware_writes_pending'],213)
    self.assertEqual(before['initialization_complete_frame'],12984)
-   vst.reset_trace();vst.set(29,1.0)  # DECAY 41 through the VST2 setParameter callback
+   vst.reset_trace();vst.set(29,41/99.0)  # DECAY 41 through production index 29
    vst.pump(12984)                  # executes DSP frames 0..12983
    waiting=vst.runtime_status()
    self.assertEqual(waiting['dsp_frames'],12984)
    self.assertEqual(waiting['firmware_writes_pending'],0)
    self.assertEqual(waiting['initialization_complete'],1)
-   self.assertEqual(waiting['hall_state_provenance'],0,
-    'overlapping HALL decay edit during startup must keep the raw editor state fail-closed')
+   self.assertEqual(waiting['hall_state_provenance'],1,
+    'startup completed with the original raw state confirmed while the edit group remains queued')
    self.assertGreater(waiting['parameter_writes_pending'],0)
    self.assertEqual(waiting['last_parameter_write_applied'],0)
    self.assertEqual(len([r for r in vst.trace_since(0) if r['dsp_frame']<12984]),213)
    startup_rows=vst.trace_since(0)[:213]
    self.assertEqual([(r['dsp_frame'],r['gpr'],r['value24']) for r in startup_rows],_expected_hall_startup_writes())
-   vst.pump(1)                     # first safe parameter frame is 12,984
+   vst.pump(1)                     # non-HALL parameter groups apply at frame 12,984
+   settled=vst.runtime_status()
+   self.assertEqual(settled['dsp_frames'],12985)
+   self.assertEqual(settled['parameter_writes_pending'],0)
+   self.assertEqual(settled['last_parameter_write_applied'],1)
+   self.assertEqual(settled['hall_decay_write_generation'],0)
+   vst.pump(1)                     # HALL group follows once those writes have drained
    applied=vst.runtime_status()
-   self.assertEqual(applied['dsp_frames'],12985)
+   self.assertEqual(applied['dsp_frames'],12986)
    self.assertEqual(applied['parameter_writes_pending'],0)
    self.assertEqual(applied['last_parameter_write_applied'],1)
-   self.assertEqual(applied['hall_state_provenance'],0)
-   expected={3:0x350000,4:0xcb0000,5:0x6a0dff,0x5b:0x080035,0x6e:0x350000}
+   self.assertEqual(applied['hall_state_provenance'],3)
+   self.assertGreater(applied['hall_decay_write_generation'],0)
+   self.assertEqual(applied['hall_decay_write_applied_generation'],applied['hall_decay_write_generation'])
+   expected=_expected_hall_raw_group(53)
    rows=vst.trace_since(0);group=None
    for i in range(len(rows)-4):
     candidate=rows[i:i+5]
-    if [r['gpr'] for r in candidate]==[3,4,5,0x5b,0x6e] and {r['gpr']:r['value24'] for r in candidate}==expected:
+    if [(r['gpr'],r['value24']) for r in candidate]==expected:
      group=candidate;break
    self.assertIsNotNone(group,rows[-10:])
-   self.assertEqual(group[0]['dsp_frame'],12984)
+   self.assertEqual(group[0]['dsp_frame'],12985)
   finally:vst.close()
 
  def test_vst2_hall_editor_state_resolves_and_steps_raw_51_52(self):
@@ -296,11 +329,14 @@ class NativePluginIntegration(unittest.TestCase):
    pending=vst.runtime_status()
    self.assertEqual((pending['hall_raw_code'],pending['hall_display_value']),(50,39))
    self.assertGreater(pending['parameter_writes_pending'],0)
+   self.assertGreater(pending['hall_decay_write_generation'],pending['hall_decay_write_applied_generation'])
+   pending_generation=pending['hall_decay_write_generation']
    vst.pump(1)
    down=vst.runtime_status()
    self.assertEqual((down['hall_raw_code'],down['hall_display_value']),(50,39))
    self.assertEqual(down['hall_state_provenance'],2)
    self.assertEqual(down['parameter_writes_pending'],0)
+   self.assertEqual(down['hall_decay_write_applied_generation'],pending_generation)
    self.assertEqual(vst.test_step_hall_decay(1),1)
    vst.pump(1)
    up=vst.runtime_status()
@@ -316,6 +352,249 @@ class NativePluginIntegration(unittest.TestCase):
    self.assertEqual(vst.test_step_hall_decay(1,variation=2),3)  # unverified Variation 2 fails closed
    self.assertEqual((vst.runtime_status()['hall_raw_code'],vst.runtime_status()['hall_display_value']),(53,41))
   finally:vst.close()
+
+ def test_vst2_index29_production_full_display_range_and_exact_acknowledgement(self):
+  vst=_new_vst_bridge()
+  try:
+   self.assertEqual(vst.num_params,64)
+   self.assertIn('DECAY TIME',vst.text(29,name=True))
+   vst.pump(12985)
+   startup=vst.runtime_status()
+   self.assertEqual((startup['hall_raw_code'],startup['hall_display_value']),(52,40))
+   self.assertEqual(startup['parameter_writes_pending'],0)
+   raw=52
+   current_display=_expected_hall_display(raw)
+   outputs=[]
+   stimulus=_deterministic_noise(48000,seed=0x5510dec)
+   for display in range(100):
+    direction=1 if display>current_display else -1
+    path=[]
+    while current_display!=display:
+     raw=_hall_decay_raw_step(raw,direction)
+     current_display=_expected_hall_display(raw)
+     path.append(raw)
+    before=vst.runtime_status()
+    trace_cursor=vst.trace_latest()
+    vst.set(29,display/99.0)  # real VST2 setParameter callback on stable index 29
+    vst.pump(1)
+    accepted=vst.runtime_status()
+    if path:
+     generation=accepted['hall_decay_write_generation']
+     self.assertGreater(generation,before['hall_decay_write_generation'],display)
+     for _ in range(128):
+      status=vst.runtime_status()
+      if status['hall_decay_write_applied_generation']>=generation: break
+      vst.pump(1)
+     status=vst.runtime_status()
+     self.assertEqual(status['hall_decay_write_applied_generation'],generation,display)
+     self.assertEqual(status['parameter_writes_pending'],0,display)
+     self.assertEqual((status['hall_raw_code'],status['hall_display_value']),
+                      (raw,display),display)
+     rows=vst.trace_since(trace_cursor)
+     expected=[]
+     for selected_raw in path: expected.extend(_expected_hall_raw_group(selected_raw))
+     self.assertEqual([(row['gpr'],row['value24']) for row in rows],expected,display)
+     frame_groups=[rows[i:i+5] for i in range(0,len(rows),5)]
+     self.assertTrue(all(len(group)==5 and len({row['dsp_frame'] for row in group})==1
+                         for group in frame_groups),display)
+     self.assertEqual([group[0]['dsp_frame'] for group in frame_groups],
+                      list(range(frame_groups[0][0]['dsp_frame'],frame_groups[0][0]['dsp_frame']+len(path))),display)
+    else:
+     status=vst.runtime_status()
+     self.assertEqual((status['hall_raw_code'],status['hall_display_value']),(raw,display))
+     self.assertEqual(status['hall_decay_write_generation'],before['hall_decay_write_generation'])
+    self.assertEqual(vst.text(29),str(display))
+
+   # Render each acoustic checkpoint from an independently initialized plugin
+   # so prior raw-step history cannot affect the comparison.
+   for display in (0,50,99):
+    audio_vst=_new_vst_bridge()
+    try:
+     audio_vst.pump(12985)
+     audio_vst.set(29,display/99.0)
+     generation=audio_vst.runtime_status()['hall_decay_write_generation']
+     for _ in range(128):
+      if audio_vst.runtime_status()['hall_decay_write_applied_generation']==generation: break
+      audio_vst.pump(1)
+     self.assertEqual(audio_vst.runtime_status()['hall_decay_write_applied_generation'],generation)
+     audio=audio_vst.process(stimulus,48000,256)
+     self.assertTrue(all(math.isfinite(x) for x in audio))
+     self.assertGreater(sum(x*x for x in audio),1e-7)
+     outputs.append(audio)
+    finally: audio_vst.close()
+   self.assertEqual(len(outputs),3)
+   self.assertGreater(math.sqrt(sum((a-b)**2 for a,b in zip(outputs[0],outputs[1]))/len(outputs[0])),1e-7)
+   self.assertGreater(math.sqrt(sum((a-b)**2 for a,b in zip(outputs[1],outputs[2]))/len(outputs[1])),1e-7)
+  finally:vst.close()
+
+ def test_vst2_legacy_mpcp_v2_hall_chunk_migrates_through_effSetChunk(self):
+  fixtures=Path(__file__).resolve().parents[3]/'force_plugin/tests/fixtures'
+  for legacy_value,expected_display,expected_raw in ((0,40,52),(1,41,53)):
+   fixture=fixtures/f'hall_decay_legacy_v2_{legacy_value}.chunk'
+   chunk=fixture.read_bytes()
+   self.assertEqual(chunk[:4],b'MPCP')
+   self.assertEqual(struct.unpack_from('<I',chunk,4)[0],2)
+   vst=_new_vst_bridge()
+   try:
+    self.assertEqual(vst.num_params,64)
+    current_ids=_mpcp_parameter_ids(vst.save_state())
+    self.assertEqual(_mpcp_parameter_ids(chunk),current_ids)
+    self.assertEqual(current_ids[29],'factory_v4_slot1_decay_time')
+    vst.restore_state(chunk) # public VST2 effSetChunk path invokes SDK migration hook
+    vst.pump(12985)
+    for _ in range(128):
+     status=vst.runtime_status()
+     if status['hall_decay_write_generation'] and status['hall_decay_write_applied_generation']==status['hall_decay_write_generation']: break
+     vst.pump(1)
+    status=vst.runtime_status()
+    self.assertGreater(status['hall_decay_write_generation'],0)
+    self.assertEqual(status['hall_decay_write_applied_generation'],status['hall_decay_write_generation'])
+    self.assertEqual((status['hall_display_value'],status['hall_raw_code']),
+                     (expected_display,expected_raw))
+    self.assertEqual(vst.text(29),str(expected_display))
+    rows=vst.trace_since(0)
+    self.assertTrue(any([(row['gpr'],row['value24']) for row in rows[i:i+5]]==_expected_hall_raw_group(expected_raw)
+                        and len({row['dsp_frame'] for row in rows[i:i+5]})==1
+                        for i in range(len(rows)-4)))
+   finally:vst.close()
+
+ def test_vst2_unknown_hdc_extension_is_ignored_without_corrupting_parameter_state(self):
+  source=_new_vst_bridge()
+  try:
+   source.pump(12985)
+   source.set(29,41/99.0)
+   generation=source.runtime_status()['hall_decay_write_generation']
+   for _ in range(128):
+    if source.runtime_status()['hall_decay_write_applied_generation']==generation: break
+    source.pump(1)
+   self.assertEqual(source.runtime_status()['hall_decay_write_applied_generation'],generation)
+   chunk=bytearray(source.save_state())
+  finally: source.close()
+  n=struct.unpack_from('<I',chunk,8)[0];pos=12;record29=None
+  for _ in range(n):
+   size=chunk[pos];pos+=1
+   ident=bytes(chunk[pos:pos+size]).decode();pos+=size
+   if ident=='factory_v4_slot1_decay_time': record29=(pos,pos+4)
+   pos+=8
+  self.assertEqual(n,64);self.assertIsNotNone(record29)
+  extra_len=struct.unpack_from('<I',chunk,pos)[0]
+  self.assertEqual(extra_len,7)
+  valid_chunk=bytearray(chunk)
+  chunk[record29[0]:record29[0]+4]=struct.pack('<f',40.0)
+  chunk[record29[1]:record29[1]+4]=struct.pack('<f',40/99.0)
+  chunk[pos+8]=2 # unknown HDC extension version; its raw=53 must not override param value 40
+  restored=_new_vst_bridge()
+  try:
+   restored.restore_state(bytes(chunk));restored.pump(12985)
+   status=restored.runtime_status()
+   self.assertEqual((status['hall_display_value'],status['hall_raw_code']),(40,52))
+   self.assertEqual(restored.text(29),'40')
+  finally: restored.close()
+
+  # An HDC1 v1 extension marks this as a new-format chunk even when its
+  # parameter record happens to contain the old plain/norm 1/1 signature.
+  valid_chunk[record29[0]:record29[0]+4]=struct.pack('<f',1.0)
+  valid_chunk[record29[1]:record29[1]+4]=struct.pack('<f',1.0)
+  valid_chunk[pos+9]=2 # full-range-used, raw state absent
+  valid_chunk[pos+10]=0
+  restored=_new_vst_bridge()
+  try:
+   restored.restore_state(bytes(valid_chunk));restored.pump(12985)
+   for _ in range(128):
+    status=restored.runtime_status()
+    if status['hall_decay_write_generation'] and status['hall_decay_write_applied_generation']==status['hall_decay_write_generation']: break
+    restored.pump(1)
+   status=restored.runtime_status()
+   self.assertEqual((status['hall_display_value'],status['hall_raw_code']),(1,2))
+   self.assertEqual(restored.text(29),'1') # plain value remains 1; no legacy migration to display 41
+  finally: restored.close()
+
+ def test_vst2_hall_all_128_raw_states_and_original_os_directional_steps(self):
+  vst=_new_vst_bridge()
+  try:
+   vst.reset_trace();vst.pump(12985)
+   startup=vst.runtime_status()
+   self.assertEqual((startup['hall_raw_code'],startup['hall_display_value']),(52,40))
+   self.assertEqual(startup['hall_state_provenance'],1)
+   cursor=vst.trace_latest()
+   for raw in range(128):
+    self.assertEqual(vst.test_set_hall_raw_state(raw,1),1,f'raw state {raw} rejected')
+    generation=vst.runtime_status()['hall_decay_write_generation']
+    for _ in range(16):
+     status=vst.runtime_status()
+     if status['hall_decay_write_applied_generation']==generation: break
+     vst.pump(1)
+    status=vst.runtime_status()
+    self.assertEqual(status['hall_decay_write_applied_generation'],generation,raw)
+    self.assertEqual(status['hall_raw_code'],raw)
+    self.assertEqual(status['hall_display_value'],_expected_hall_display(raw))
+    rows=vst.trace_since(cursor);cursor=vst.trace_latest()
+    self.assertEqual([(r['gpr'],r['value24']) for r in rows],_expected_hall_raw_group(raw),raw)
+    self.assertEqual(len({r['dsp_frame'] for r in rows}),1,raw)
+    chunk=vst.save_state()
+    restored=_new_vst_bridge()
+    try:
+     restored.restore_state(chunk)  # ordinary VST2 effSetChunk path
+     restored.pump(12985)
+     for _ in range(16):
+      restored_status=restored.runtime_status()
+      if restored_status['hall_decay_write_generation'] and restored_status['hall_decay_write_applied_generation']==restored_status['hall_decay_write_generation']: break
+      restored.pump(1)
+     restored_status=restored.runtime_status()
+     self.assertGreater(restored_status['hall_decay_write_generation'],0,raw)
+     self.assertEqual(restored_status['hall_decay_write_applied_generation'],
+                      restored_status['hall_decay_write_generation'],raw)
+     self.assertEqual((restored_status['hall_raw_code'],restored_status['hall_display_value']),
+                      (raw,_expected_hall_display(raw)),raw)
+     self.assertEqual(restored.text(29),str(_expected_hall_display(raw)),raw)
+     cursor=restored.trace_latest() # traced SDK writes are shared across simulator instances
+    finally: restored.close()
+   self.assertEqual(vst.test_set_hall_raw_state(128,1),3)
+   self.assertEqual(vst.test_set_hall_raw_state(40,2),3)
+   # Return to the observed V1 startup group, then use the original OS step
+   # API: Down skips raw 51; Up from 50 reaches 51, then Up skips raw 52.
+   self.assertEqual(vst.test_set_hall_raw_state(52,1),1);vst.pump(2)
+   self.assertEqual(vst.test_step_hall_decay(-1,1),1);vst.pump(2)
+   self.assertEqual((vst.runtime_status()['hall_raw_code'],vst.runtime_status()['hall_display_value']),(50,39))
+   self.assertEqual(vst.test_step_hall_decay(+1,1),1);vst.pump(2)
+   self.assertEqual((vst.runtime_status()['hall_raw_code'],vst.runtime_status()['hall_display_value']),(51,40))
+   self.assertEqual(vst.test_step_hall_decay(+1,1),1);vst.pump(2)
+   self.assertEqual((vst.runtime_status()['hall_raw_code'],vst.runtime_status()['hall_display_value']),(53,41))
+  finally:vst.close()
+
+ def test_vst2_hall_full_range_actual_audio_lab_pair_10_vs_90(self):
+  input_audio=_deterministic_noise(480000);outputs=[];register_rows=[]
+  for display in (10,90):
+   vst=_new_vst_bridge()
+   try:
+    self.assertEqual(vst.num_params,64)
+    self.assertIn('DECAY TIME',vst.text(29,name=True))
+    vst.pump(12985)
+    self.assertEqual((vst.runtime_status()['hall_raw_code'],vst.runtime_status()['hall_display_value']),(52,40))
+    generation_before=vst.runtime_status()['hall_decay_write_generation']
+    vst.set(29,display/99.0)  # production VST2 effSetParameter index 29
+    vst.pump(1)
+    generation=vst.runtime_status()['hall_decay_write_generation']
+    self.assertGreater(generation,generation_before)
+    for _ in range(128):
+     if vst.runtime_status()['hall_decay_write_applied_generation']==generation: break
+     vst.pump(1)
+    status=vst.runtime_status()
+    self.assertEqual(status['hall_decay_write_applied_generation'],generation)
+    raw=status['hall_raw_code']
+    self.assertEqual((raw,status['hall_display_value']), (raw,display))
+    rows=vst.trace_since(0);expected=_expected_hall_raw_group(raw);target=None
+    for i in range(len(rows)-4):
+     candidate=rows[i:i+5]
+     if [(x['gpr'],x['value24']) for x in candidate]==expected: target=candidate;break
+    self.assertIsNotNone(target,raw);self.assertEqual(len({x['dsp_frame'] for x in target}),1)
+    outputs.append(vst.process(input_audio,480000,256))
+    register_rows.append((target[0]['dsp_frame'],[x['gpr'] for x in target]))
+   finally:vst.close()
+  self.assertGreater(math.sqrt(sum((a-b)**2 for a,b in zip(*outputs))/len(outputs[0])),1e-6)
+  for output in outputs:
+   self.assertTrue(all(math.isfinite(x) for x in output))
+   self.assertGreater(sum(x*x for x in output),1e-7)
 
  def test_vst2_raw_hall_extremes_match_codex3_standalone_measurements(self):
   bundle_dir=os.environ.get('TROLLFX_HALL_AUDIO_LAB_BUNDLE_DIR')

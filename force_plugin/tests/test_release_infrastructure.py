@@ -19,9 +19,31 @@ def candidate_fixture(parent):
 
 class ReleaseInfraTests(unittest.TestCase):
     def test_sdk_discovery_finds_valid_checkout(self):
-        sdk=build_release.discover_sdk(None)
+        try: sdk=build_release.discover_sdk(None)
+        except RuntimeError as exc: self.skipTest(str(exc))
         self.assertTrue((sdk/'tools/build.py').is_file())
         self.assertTrue((sdk/'framework/mpc_plugin.h').is_file())
+
+    def test_sdk_migration_patch_uses_isolated_verified_overlay(self):
+        try: sdk=build_release.discover_sdk(None)
+        except RuntimeError as exc: self.skipTest(str(exc))
+        base_hash=build_release.digest(sdk/'framework/mpc_plugin.h')
+        with tempfile.TemporaryDirectory() as tmp:
+            overlay,commit=build_release.make_patched_sdk_overlay(sdk)
+            try:
+                self.assertEqual(commit,build_release.SDK_BASE_COMMIT)
+                self.assertEqual(build_release.digest(overlay/'framework/mpc_plugin.h'),
+                                 build_release.SDK_HEADER_PATCHED_SHA256)
+                self.assertEqual(build_release.digest(sdk/'framework/mpc_plugin.h'),base_hash)
+            finally: shutil.rmtree(overlay,ignore_errors=True)
+
+    def test_candidate_destination_refuses_to_replace_existing_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);existing=build_release.immutable_candidate_path(root,'1.2.3','abcdef0123456789','fixed')
+            existing.mkdir(parents=True);sentinel=existing/'keep.txt';sentinel.write_text('preserve me')
+            with self.assertRaises(FileExistsError):
+                build_release.immutable_candidate_path(root,'1.2.3','abcdef0123456789','fixed')
+            self.assertEqual(sentinel.read_text(),'preserve me')
 
     def test_candidate_manifest_and_package_checksums(self):
         with tempfile.TemporaryDirectory() as tmp:

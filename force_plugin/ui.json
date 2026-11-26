@@ -12,170 +12,27 @@
   },
   "pages": [
     {
-      "name": "BROWSE",
+      "name": "MAIN",
       "controls": [
-        {
-          "widget": "text",
-          "text": "ASR-10 FACTORY FX"
-        },
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        {
-          "param": "Host Bypass",
-          "widget": "switch"
-        },
-        "empty",
-        "empty",
-        "empty",
-        "Wet / Dry",
-        "Input Gain",
-        "Output Gain",
-        {
-          "param": "FX Slot",
-          "widget": "slider",
-          "overlay": "menu"
-        }
+        {"widget": "text", "text": "ASR-10 MAIN"},
+        "empty", "empty", "empty", "empty", "empty", "empty", "empty",
+        {"param": "Host Bypass", "widget": "switch"},
+        "empty", "empty", "empty",
+        {"param": "FX Slot", "widget": "slider", "overlay": "menu"},
+        {"param": "Wet / Dry", "widget": "fader"},
+        {"param": "Input Gain", "widget": "knob"},
+        {"param": "Output Gain", "widget": "knob"}
       ]
     },
     {
-      "name": "EDIT",
+      "name": "EFFECT",
       "controls": [
-        {
-          "widget": "text",
-          "text": "FACTORY EDIT"
-        },
-        "empty",
-        "empty",
-        "empty",
-        {
-          "param": "EDIT BANK",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "BANK SELECT ON",
-            "choice": "On"
-          }
-        },
-        "empty",
-        "empty",
-        "empty",
-        {
-          "param": "EDIT SLOT 5",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 5 ON",
-            "choice": "On"
-          }
-        },
-        {
-          "param": "EDIT SLOT 6",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 6 ON",
-            "choice": "On"
-          }
-        },
-        {
-          "param": "EDIT SLOT 7",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 7 ON",
-            "choice": "On"
-          }
-        },
-        {
-          "param": "EDIT SLOT 8",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 8 ON",
-            "choice": "On"
-          }
-        },
-        {
-          "param": "EDIT SLOT 1",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 1 ON",
-            "choice": "On"
-          }
-        },
-        {
-          "param": "EDIT SLOT 2",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 2 ON",
-            "choice": "On"
-          }
-        },
-        {
-          "param": "EDIT SLOT 3",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 3 ON",
-            "choice": "On"
-          }
-        },
-        {
-          "param": "EDIT SLOT 4",
-          "widget": "knob",
-          "overlay": "knob",
-          "visibleWhen": {
-            "param": "SLOT 4 ON",
-            "choice": "On"
-          }
-        }
-      ]
-    },
-    {
-      "name": "MIX",
-      "controls": [
-        {
-          "widget": "text",
-          "text": "EFFECT MIX"
-        },
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        "empty",
-        {
-          "param": "Host Bypass",
-          "widget": "switch"
-        },
-        "empty",
-        "empty",
-        "empty",
-        {
-          "param": "Wet / Dry",
-          "widget": "fader"
-        },
-        {
-          "param": "Input Gain",
-          "widget": "knob"
-        },
-        {
-          "param": "Output Gain",
-          "widget": "knob"
-        },
-        {
-          "param": "FX Slot",
-          "widget": "slider",
-          "overlay": "menu"
-        }
+        {"widget": "text", "text": "HALL REVERB"},
+        "empty", "empty", "empty", "empty", "empty", "empty", "empty",
+        "empty", "empty", "empty", "empty",
+        {"param": "DECAY TIME @ 01", "widget": "knob", "overlay": "knob"},
+        {"widget": "text", "text": "HALL DECAY"},
+        "empty", "empty"
       ]
     }
   ]

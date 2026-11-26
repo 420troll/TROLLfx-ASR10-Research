@@ -25,6 +25,7 @@ using TestSetHallRawFn = int (*)(AEffect*, int);
 using TestEnableRawOverrideFn = int (*)(AEffect*);
 using TestRuntimeStatusFn = int (*)(AEffect*, TROLLfxVst2RuntimeStatus*);
 using TestStepHallDecayFn = int (*)(AEffect*, int, int);
+using TestSetHallRawStateFn = int (*)(AEffect*, int, int);
 
 VstIntPtr audio_master(AEffect*, VstInt32 opcode, VstInt32, VstIntPtr, void*, float) {
     switch (opcode) {
@@ -47,6 +48,7 @@ struct Host {
     TestEnableRawOverrideFn test_enable_raw_override = nullptr;
     TestRuntimeStatusFn test_runtime_status = nullptr;
     TestStepHallDecayFn test_step_hall_decay = nullptr;
+    TestSetHallRawStateFn test_set_hall_raw_state = nullptr;
     std::array<float, kMaxBlock> silence{};
     std::array<float, kMaxBlock> left{}, right{}, out_left{}, out_right{};
 
@@ -73,6 +75,7 @@ struct Host {
         test_enable_raw_override = reinterpret_cast<TestEnableRawOverrideFn>(dlsym(library, "TROLLfx_VST2TestEnableRawOverride"));
         test_runtime_status = reinterpret_cast<TestRuntimeStatusFn>(dlsym(library, "TROLLfx_VST2TestRuntimeStatus"));
         test_step_hall_decay = reinterpret_cast<TestStepHallDecayFn>(dlsym(library, "TROLLfx_VST2TestStepHallDecay"));
+        test_set_hall_raw_state = reinterpret_cast<TestSetHallRawStateFn>(dlsym(library, "TROLLfx_VST2TestSetHallRawState"));
     }
     ~Host() {
         if (effect) {
@@ -137,4 +140,5 @@ int trollfx_vst_test_set_hall_raw(void* p,int raw) { auto* h=static_cast<Host*>(
 int trollfx_vst_test_enable_raw_override(void* p) { auto* h=static_cast<Host*>(p);return h&&h->test_enable_raw_override?h->test_enable_raw_override(h->effect):0; }
 int trollfx_vst_test_runtime_status(void* p,TROLLfxVst2RuntimeStatus* out) { auto* h=static_cast<Host*>(p);return h&&h->test_runtime_status?h->test_runtime_status(h->effect,out):0; }
 int trollfx_vst_test_step_hall_decay(void* p,int variation,int direction) { auto* h=static_cast<Host*>(p);return h&&h->test_step_hall_decay?h->test_step_hall_decay(h->effect,variation,direction):-1; }
+int trollfx_vst_test_set_hall_raw_state(void* p,int variation,int raw_code) { auto* h=static_cast<Host*>(p);return h&&h->test_set_hall_raw_state?h->test_set_hall_raw_state(h->effect,variation,raw_code):-1; }
 }

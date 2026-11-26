@@ -111,6 +111,33 @@ trollfx::es5510::HallDecayAdapterResult ES5510DSPBackend::step_hall_decay_time(
     return hall_decay_adapter_.requestStep(runtime, slot, variation, direction);
 }
 
+trollfx::es5510::HallDecayAdapterResult ES5510DSPBackend::set_hall_decay_raw_code(
+        std::uint8_t slot, std::uint8_t variation, std::uint8_t raw_code) noexcept {
+    auto& runtime = runtime_[active_index_.load(std::memory_order_acquire)];
+    return hall_decay_adapter_.requestRawCode(runtime, slot, variation, raw_code);
+}
+
+bool ES5510DSPBackend::set_hall_decay_display_value(
+        std::uint8_t slot, std::uint8_t variation, std::int32_t display_value) noexcept {
+    if (slot != 1 || variation != 1 || active_slot_.load(std::memory_order_acquire) != slot ||
+        status_.load(std::memory_order_acquire) != ES5510BackendStatus::Ready) return false;
+    auto& runtime = runtime_[active_index_.load(std::memory_order_acquire)];
+    const auto current = runtime.getStatus();
+    if (!current.hall_decay_step_available || current.parameter_writes_pending != 0) return false;
+    return runtime.setHallDecayDisplayValue(display_value, current.processed_dsp_frames);
+}
+
+bool ES5510DSPBackend::restore_hall_decay_raw_code(
+        std::uint8_t slot, std::uint8_t variation, std::uint8_t raw_code) noexcept {
+    if (slot != 1 || variation != 1 || raw_code > 127 ||
+        active_slot_.load(std::memory_order_acquire) != slot ||
+        status_.load(std::memory_order_acquire) != ES5510BackendStatus::Ready) return false;
+    auto& runtime = runtime_[active_index_.load(std::memory_order_acquire)];
+    const auto current = runtime.getStatus();
+    if (!current.hall_decay_step_available || current.parameter_writes_pending != 0) return false;
+    return runtime.setHallDecayRawCode(raw_code, current.processed_dsp_frames);
+}
+
 trollfx::es5510::HallDecayEditorState ES5510DSPBackend::hall_decay_editor_state(
         std::uint8_t slot, std::uint8_t variation) noexcept {
     auto& runtime = runtime_[active_index_.load(std::memory_order_acquire)];

@@ -39,12 +39,12 @@ int main() {
     assert(plugin.displayText(29)=="40");
     assert(plugin.param(46).id=="factory_edit_slot_1");
     assert(plugin.param(54).id=="factory_edit_bank" && plugin.getInt(63)==0);
-    assert(plugin.displayText(48)=="DECAY TIME: 40"); // Hall's third active EDIT slot
-    plugin.set(48,1.0f); // fixed Q3 route: HALL DECAY TIME, exact verified point only
+    assert(plugin.displayText(48)=="DECAY TIME: 40"); // retained hidden legacy Q3 route
+    plugin.set(29,41.0f); // EFFECT page binds HALL DECAY directly to stable index 29
     plugin.process(ctx);
-    assert(plugin.getInt(29)==1);
+    assert(plugin.getInt(29)==41);
     assert(plugin.displayText(29)=="41");
-    assert(plugin.displayText(48)=="DECAY TIME: 41");
+    assert(plugin.displayText(48)=="DECAY TIME: 41"); // hidden legacy label reflects the direct index-29 value
     ASR10FXCollection hall_default;
     hall_default.set(0,0.0f); hall_default.set(1,100.0f); hall_default.set(2,0.0f); hall_default.set(3,0.0f);
     hall_default.prepare(48000.0,256);
@@ -69,7 +69,7 @@ int main() {
         plugin.process(ctx); hall_v4_default.process(default_ctx);
         for(int i=0;i<N;++i)v4_delta+=std::abs(ol[i]-default_l[i])+std::abs(orr[i]-default_r[i]);
     }
-    assert(v4_delta>1e-8); // routed Q3 reaches the verified ordered DSP writes
+    assert(v4_delta>1e-8); // direct index-29 HALL DECAY reaches the ordered DSP writes
 
     plugin.set(0,2.0f); // ROOM REVERB: Q1..Q3 now route to ROOM's three controls
     assert(plugin.getInt(55)==1 && plugin.getInt(56)==1 && plugin.getInt(57)==1);
@@ -81,7 +81,7 @@ int main() {
     }
     assert(plugin.getInt(33)==1);
     assert(plugin.displayText(46)=="DECAY TIME: 65");
-    assert(plugin.getInt(29)==1); // switching effects did not overwrite HALL's saved setting
+    assert(plugin.getInt(29)==41); // switching effects did not overwrite HALL's saved setting
     ASR10FXCollection room_default;
     room_default.set(0,2.0f); room_default.set(1,100.0f); room_default.set(2,0.0f); room_default.set(3,0.0f);
     room_default.set(33,0.0f); // schedule the lower verified ROOM decay point
@@ -99,7 +99,7 @@ int main() {
     const auto saved_state=plugin.internalSaveState();
     ASR10FXCollection restored;
     assert(restored.internalLoadState(saved_state.data(),saved_state.size()));
-    assert(restored.getInt(0)==2 && restored.getInt(29)==1 && restored.getInt(33)==1);
+    assert(restored.getInt(0)==2 && restored.getInt(29)==41 && restored.getInt(33)==1);
     assert(restored.displayText(46)=="DECAY TIME: 65");
 
     plugin.set(0,1.0f); // select ROM-02 44KHZ REVERB through the plugin parameter

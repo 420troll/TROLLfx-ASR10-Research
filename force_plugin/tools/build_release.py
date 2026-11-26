@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PLUGIN_FOLDER = "TROLLfx - VST - ASR10 FX Collection"
 PACKAGE_ROOT = ROOT / "force_plugin" / "dist"
+SDK_BASE_COMMIT = "4521c247a2deae30efb9e93d53fc8f9390c51e81"
+SDK_HEADER_BASE_SHA256 = "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492"
+SDK_HEADER_PATCHED_SHA256 = "d883affa81635e1e63c67faedf6ff5a248be8c5098849c749fd05e2a22619ac0"
 
 def run(args, *, cwd=None, env=None, check=True):
     p = subprocess.run([str(x) for x in args], cwd=cwd, env=env, text=True,
@@ -39,7 +42,6 @@ def source_digest() -> str:
             "docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json",
             "docs/ASR10_FORCE_DYNAMIC_EDITOR_V04.md",
             "docs/ASR10_FORCE_DYNAMIC_EDITOR_V41.md",
-            "docs/ASR10_FORCE_DYNAMIC_EDITOR_V41_ARMV7_QEMU.json",
             "docs/ASR10_FACTORY_PARAMETER_RECOVERY_V03.json",
             "tests/force_vst_binary_audio_test.cpp",
             "tests/force_vst_wrapper_audio_test.cpp",
@@ -53,6 +55,12 @@ def source_digest() -> str:
             "force_plugin/tools/prepare_force_assets.py",
             "force_plugin/tests/test_release_infrastructure.py",
             "force_plugin/tools/build_release.py",
+            "force_plugin/patches/mpc_plugin_legacy_state_migration.patch",
+            "force_plugin/src/ASR10VST2TestAPI.h",
+            "tools/force_simulator/tests/test_native_integration.py",
+            "force_plugin/tests/fixtures/README.md",
+            "force_plugin/tests/fixtures/hall_decay_legacy_v2_0.chunk",
+            "force_plugin/tests/fixtures/hall_decay_legacy_v2_1.chunk",
             "tools/parameter_controls/build_editor_registry_v03.py",
             "tools/parameter_controls/build_editor_v04.py",
             "tools/force_simulator/compact_skin.py")
@@ -61,6 +69,33 @@ def source_digest() -> str:
     for rel in inputs:
         h.update(rel.encode()+b"\0"); h.update((ROOT/rel).read_bytes())
     return h.hexdigest()
+
+def make_patched_sdk_overlay(base_sdk: Path) -> tuple[Path, str]:
+    """Copy the pinned SDK to an isolated temp tree and apply the repository patch."""
+    commit=git_value(base_sdk,"rev-parse","HEAD")
+    if commit!=SDK_BASE_COMMIT:
+        raise RuntimeError(f"SDK base commit must be {SDK_BASE_COMMIT}, got {commit}")
+    source_header=base_sdk/"framework"/"mpc_plugin.h"
+    if digest(source_header)!=SDK_HEADER_BASE_SHA256:
+        raise RuntimeError("SDK framework header does not match the pinned unmodified base digest")
+    patch_file=ROOT/"force_plugin/patches/mpc_plugin_legacy_state_migration.patch"
+    overlay=Path(tempfile.mkdtemp(prefix="trollfx-asr10-sdk-overlay-"))
+    shutil.copytree(base_sdk,overlay,dirs_exist_ok=True,ignore=shutil.ignore_patterns(".git"))
+    applied=run(["patch","-p1","-i",patch_file],cwd=overlay,check=False)
+    if applied.returncode:
+        shutil.rmtree(overlay,ignore_errors=True)
+        raise RuntimeError("could not apply repository SDK migration patch to isolated overlay:\n"+applied.stdout)
+    patched_header=overlay/"framework"/"mpc_plugin.h"
+    if digest(patched_header)!=SDK_HEADER_PATCHED_SHA256:
+        shutil.rmtree(overlay,ignore_errors=True)
+        raise RuntimeError("patched SDK header digest does not match the reviewed migration overlay")
+    return overlay,commit
+
+def immutable_candidate_path(dist_root: Path, version: str, source_hash: str, stamp: str|None=None) -> Path:
+    stamp=stamp or datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    path=dist_root/"candidates"/f"{version}-candidate-{source_hash[:12]}-{stamp}"
+    if path.exists(): raise FileExistsError(f"refusing to overwrite existing candidate: {path}")
+    return path
 
 def git_value(repo: Path, *args: str, default="unknown") -> str:
     p=run(["git","-C",repo,*args],check=False)
@@ -162,9 +197,8 @@ def main():
     ap.add_argument("--toolchain",choices=("auto","zig","gcc"),default="auto")
     ap.add_argument("--no-zip",action="store_true",help="build validated folder only")
     a=ap.parse_args()
-    generated=run([sys.executable,ROOT/"tools/parameter_controls/build_editor_v04.py"],cwd=ROOT)
-    print(generated.stdout,end="")
-    sdk=discover_sdk(a.sdk); tc=discover_toolchain(sdk,a.toolchain)
+    base_sdk=discover_sdk(a.sdk); tc=discover_toolchain(base_sdk,a.toolchain)
+    sdk,sdk_commit=make_patched_sdk_overlay(base_sdk)
     plugins=sdk/"plugins"
     if not plugins.is_dir(): raise RuntimeError(f"SDK lacks plugins directory: {plugins}")
     stage=Path(tempfile.mkdtemp(prefix=".trollfx-asr10-force-",dir=plugins))
@@ -193,7 +227,8 @@ def main():
             dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dest)
         # Native audio verification uses the actual SDK plugin wrapper and the
         # existing private RUN packages. It is deliberately not a playable marker.
-        tests=run([ROOT/"force_plugin/tools/test_es5510_backend.sh"],cwd=ROOT,check=False)
+        test_env=os.environ.copy(); test_env["AKAI_FORCE_SDK"]=str(sdk)
+        tests=run([ROOT/"force_plugin/tools/test_es5510_backend.sh"],cwd=ROOT,env=test_env,check=False)
         print(tests.stdout,end="")
         if tests.returncode: raise RuntimeError("validator-gated native backend/VST-wrapper audio tests failed")
         args=[sys.executable,sdk/"tools/build.py",stage,"--target","all","--toolchain",("gcc" if tc["kind"]=="gcc" else "zig")]
@@ -215,13 +250,22 @@ def main():
         qlink_data=json.loads(staged_qlinks.read_text())
         tabs=tui_data.get("pageData",{}).get("tabs",[])
         maps=qlink_data.get("Screen Mode Q-Links",{}).get("map",[])
-        if len(tabs)!=3 or len(maps)!=3 or [t.get("tabName") for t in tabs] != ["BROWSE","EDIT","MIX"]:
-            raise RuntimeError(f"V4.1 requires one BROWSE / EDIT / MIX workspace; got {[t.get('tabName') for t in tabs]}")
-        edit_map=maps[1].get("Q-Links",{})
-        if [edit_map.get(f"Q-Link {n}") for n in range(1,9)] != list(range(46,54)):
-            raise RuntimeError("V4.1 EDIT Q1-Q8 must bind stable appended routing parameters 46..53")
-        if edit_map.get("Q-Link 9") != 54:
-            raise RuntimeError("V4.1 EDIT Q9 must bind the appended effect-specific EDIT BANK selector")
+        if len(tabs)!=2 or len(maps)!=2 or [t.get("tabName") for t in tabs] != ["MAIN","EFFECT"]:
+            raise RuntimeError(f"ASR-10 editor requires static MAIN / EFFECT pages; got {[t.get('tabName') for t in tabs]}")
+        generated_maps=[dict(item.get("Q-Links",{})) for item in maps]
+        print("SDK-generated Q-Link maps before locked assignments: "+json.dumps(generated_maps,sort_keys=True))
+        expected_maps=([0,1,2,3]+[-1]*12,[29]+[-1]*15)
+        for map_index,expected in enumerate(expected_maps):
+            qmap=maps[map_index].setdefault("Q-Links",{})
+            for number,value in enumerate(expected,1): qmap[f"Q-Link {number}"]=value
+        staged_qlinks.write_text(json.dumps(qlink_data,indent=2)+"\n")
+        for map_index,expected in enumerate(expected_maps):
+            actual=[maps[map_index]["Q-Links"].get(f"Q-Link {number}") for number in range(1,17)]
+            if actual!=expected: raise RuntimeError(f"locked Q-Link map {map_index} did not serialize: {actual}")
+        catalog_env=os.environ.copy(); catalog_env["TROLLFX_GENERATED_SKIN_DIR"]=str(staged_skins)
+        catalog=run([sys.executable,ROOT/"force_plugin/tools/test_catalog.py"],cwd=ROOT,env=catalog_env,check=False)
+        print(catalog.stdout,end="")
+        if catalog.returncode: raise RuntimeError("generated SDK skin failed the locked editor/catalog checks")
         readelf=shutil.which("arm-linux-gnueabihf-readelf") or shutil.which("readelf")
         if not readelf: raise RuntimeError("readelf is required for explicit architecture/ABI verification")
         native=stage/"build/native/asr10-fx-collection.so"
@@ -250,15 +294,16 @@ def main():
             print("Binary-bound package test not run: set TROLLFX_FACTORY_PACKAGE_COLLECTION to a trusted 50-slot collection.",file=sys.stderr)
         abi={"arm32":readelf_info(readelf,arm32,"arm32"),"arm64":readelf_info(readelf,arm64,"arm64")}
         qemu_report_path=ROOT/"docs/ASR10_FORCE_DYNAMIC_EDITOR_V41_ARMV7_QEMU.json"
-        arm_qemu_validation={"result":"NOT_RUN"}
+        arm_qemu_validation={"result":"NOT_TESTED","reason":"no exact-candidate ARMv7 QEMU run was performed"}
         if qemu_report_path.is_file():
             qemu_report=json.loads(qemu_report_path.read_text())
-            if (qemu_report.get("status")!="PASS" or qemu_report.get("processed_slots")!=50 or
-                qemu_report.get("plugin_sha256")!=digest(arm32)):
-                raise RuntimeError("V4.1 ARMv7 QEMU evidence is stale or does not match this ARM32 binary")
-            arm_qemu_validation={"result":"PASS","report":"docs/ASR10_FORCE_DYNAMIC_EDITOR_V41_ARMV7_QEMU.json",
-                "report_sha256":digest(qemu_report_path),"qemu_version":qemu_report.get("qemu_version"),
-                "processed_slots":qemu_report.get("processed_slots"),"binary_sha256":qemu_report.get("plugin_sha256")}
+            if (qemu_report.get("status")=="PASS" and qemu_report.get("processed_slots")==50 and
+                qemu_report.get("plugin_sha256")==digest(arm32)):
+                arm_qemu_validation={"result":"PASS","report":"docs/ASR10_FORCE_DYNAMIC_EDITOR_V41_ARMV7_QEMU.json",
+                    "report_sha256":digest(qemu_report_path),"qemu_version":qemu_report.get("qemu_version"),
+                    "processed_slots":qemu_report.get("processed_slots"),"binary_sha256":qemu_report.get("plugin_sha256")}
+            else:
+                arm_qemu_validation={"result":"NOT_TESTED","reason":"historical QEMU report did not match this exact ARM32 binary"}
         # Build a fresh sibling, validate it, then replace the old candidate atomically.
         temp_pkg=Path(tempfile.mkdtemp(prefix=".force-dist-",dir=ROOT/"force_plugin"))
         try:
@@ -269,17 +314,21 @@ def main():
             shutil.copy2(ROOT/"force_plugin/README.md",out/"README.txt")
             version=json.loads((out/"plugin.json").read_text())["version"]
             revision=git_value(ROOT,"rev-parse","HEAD")
-            origin=git_value(sdk,"remote","get-url","origin")
-            sdk_commit=git_value(sdk,"rev-parse","HEAD")
+            origin=git_value(base_sdk,"remote","get-url","origin")
             validation=run([sys.executable,sdk/"tools/validate.py",out],cwd=sdk,check=False)
             print(validation.stdout,end="")
             summary=re.search(r"(\d+) errors?, (\d+) warnings?",validation.stdout)
             if validation.returncode or not summary or int(summary.group(1)) != 0:
                 raise RuntimeError("SDK final package validation failed")
+            source_hash=source_digest()
             manifest={"schema":"trollfx-force-release-manifest-v1","product":"TROLLfx - VST - ASR10 FX Collection",
               "version":version,"release_channel":"experimental","release_state":"candidate","playable":False,
               "playable_marker_required":"INTEGRATION_STATUS","built_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              "source_commit":revision,"source_inputs_sha256":source_digest(),"sdk":{"path":str(sdk),"origin":origin,"commit":sdk_commit},
+              "source_commit":revision,"source_inputs_sha256":source_hash,"sdk":{"path":str(base_sdk),"overlay_path":str(sdk),"origin":origin,"commit":sdk_commit,
+                "migration_patch":"force_plugin/patches/mpc_plugin_legacy_state_migration.patch",
+                "migration_patch_sha256":digest(ROOT/"force_plugin/patches/mpc_plugin_legacy_state_migration.patch"),
+                "base_header_sha256":SDK_HEADER_BASE_SHA256,"patched_header_sha256":digest(sdk/"framework"/"mpc_plugin.h"),
+                "sdk_generated_q_link_maps":generated_maps,"locked_q_link_maps":[list(x) for x in expected_maps]},
               "toolchain":{"kind":tc["kind"],"command":tc["command"],"version":tc["version"],"paths":tc.get("paths",{})},
               "engine":{"implementation":"native ES5510 + FactoryRuntime + validated package adapter",
                 "compiled_sources":["ASR10FXCollection.cpp","ES5510DSPBackend.cpp","ES5510FactoryPackageProvider.cpp","es5510_factory_runtime.cpp","es5510.cpp"],
@@ -288,7 +337,7 @@ def main():
                 "binary_test_report_sha256":digest(integration_report) if binary_test_status=="PASS" else None,
                 "packaged_binary_bound_audio_test":"PASS" if binary_test_status=="PASS" else binary_test_status,
                 "playable_release_gate":"BLOCKED_ON_FORCE_EDITOR_VALIDATION" if binary_test_status=="PASS" else "NOT_MET",
-                "force_editor_hardware_validation":{"status":"NOT_RUN","required":"Verify the single EDIT workspace, effect-conditioned control visibility, dynamic formatted labels, physical Q-Link routing, and project state recall on an Akai Force"}},
+                "force_editor_hardware_validation":{"status":"NOT_RUN","required":"Verify the static MAIN/EFFECT pages, touch bypass, locked MAIN Q1-Q4 map, EFFECT Q1 Hall Decay routing, and project state recall on an Akai Force"}},
               "targets":{"native":{"host":platform.machine(),"binary_sha256":digest(native),"host_sim_parameter_dump":"PASS"},**abi},"binaries":{"arm32_sha256":digest(arm32),"arm64_sha256":digest(arm64)},
               "arm32_qemu_validation":arm_qemu_validation,
               "build_command":"force_plugin/tools/build_candidate.sh --toolchain auto","package_command":"force_plugin/tools/build_candidate.sh --toolchain auto","sdk_validation":{"result":"PASS","errors":int(summary.group(1)),"warnings":int(summary.group(2)),"command":"tools/validate.py"},
@@ -298,41 +347,29 @@ def main():
                 (out/"binary-validation-report.json").write_text(json.dumps(binary_report,indent=2)+"\n")
             (out/"INSTALL.txt").write_text("BUILD CANDIDATE ONLY — NOT PLAYABLE / DO NOT INSTALL.\nThis package has no approved DSP integration verification marker. Use the repository's opt-in installer only for a playable package.\n")
             create_checksums(out)
-            # The SDK map is static; runtime routing is plugin-side. Keep this
-            # as a candidate until hardware confirms visibility, display text,
-            # physical Q-Link dispatch and project recall.
-            final=ROOT/"force_plugin/dist"/PLUGIN_FOLDER
-            backup=None
-            if final.exists():
-                stamp=datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-                backup=final.parent/f".dist-old-{stamp}"
-                final.rename(backup)
-            ROOT.joinpath("force_plugin/dist").mkdir(exist_ok=True)
-            try:
-                out.rename(final)
-            except Exception:
-                if backup and backup.exists() and not final.exists(): backup.rename(final)
-                raise
-            if backup and backup.exists(): shutil.rmtree(backup)
+            # Every candidate gets a new immutable destination. Existing
+            # package folders and archives are never renamed, replaced, or
+            # deleted by this build path.
+            final=immutable_candidate_path(ROOT/"force_plugin/dist",version,source_hash)
+            final.parent.mkdir(parents=True,exist_ok=True)
+            out.rename(final)
             state=json.loads((final/"release-manifest.json").read_text())
             archive_state="playable" if state.get("release_state")=="playable" else "candidate"
-            zip_path=ROOT/"force_plugin/dist"/f"asr10-fx-collection-{version}-{archive_state}.zip"
-            stale_state="candidate" if archive_state=="playable" else "playable"
-            stale_zip=ROOT/"force_plugin/dist"/f"asr10-fx-collection-{version}-{stale_state}.zip"
-            if stale_zip.exists(): stale_zip.unlink()
-            stale_sum=stale_zip.with_suffix(stale_zip.suffix+".sha256")
-            if stale_sum.exists(): stale_sum.unlink()
+            zip_path=final.parent/(final.name+".zip")
+            if zip_path.exists() or zip_path.with_suffix(zip_path.suffix+".sha256").exists():
+                raise FileExistsError(f"refusing to overwrite existing candidate archive: {zip_path}")
             if not a.no_zip:
                 create_zip(final,zip_path)
             print(f"Packaged {state['release_state']} release: {final}")
             if not a.no_zip: print(f"Archive: {zip_path}")
-            print(f"SDK: {sdk} @ {sdk_commit}")
+            print(f"SDK: {base_sdk} @ {sdk_commit} (patched isolated overlay: {sdk})")
             print(f"Toolchain: {tc['command']} ({tc['version']})")
             if integration_report.exists(): integration_report.unlink()
         finally:
             if temp_pkg.exists(): shutil.rmtree(temp_pkg)
     finally:
         shutil.rmtree(stage,ignore_errors=True)
+        shutil.rmtree(sdk,ignore_errors=True)
     return 0
 
 if __name__=="__main__":

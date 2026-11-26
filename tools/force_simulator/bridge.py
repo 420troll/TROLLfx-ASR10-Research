@@ -10,6 +10,10 @@ class TraceWrite(ctypes.Structure):
 
 class RuntimeStatus(ctypes.Structure):
     _fields_ = [("dsp_frames", ctypes.c_uint64), ("writes_applied", ctypes.c_uint64),
+                ("parameter_write_generation", ctypes.c_uint64),
+                ("parameter_write_applied_generation", ctypes.c_uint64),
+                ("hall_decay_write_generation", ctypes.c_uint64),
+                ("hall_decay_write_applied_generation", ctypes.c_uint64),
                 ("initialization_complete_frame", ctypes.c_uint64),
                 ("firmware_writes_pending", ctypes.c_uint32),
                 ("parameter_writes_pending", ctypes.c_uint32),
@@ -57,6 +61,8 @@ class VSTBridge:
         self.lib.trollfx_vst_test_runtime_status.restype = ctypes.c_int
         self.lib.trollfx_vst_test_step_hall_decay.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
         self.lib.trollfx_vst_test_step_hall_decay.restype = ctypes.c_int
+        self.lib.trollfx_vst_test_set_hall_raw_state.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
+        self.lib.trollfx_vst_test_set_hall_raw_state.restype = ctypes.c_int
 
     def close(self):
         if self.handle:
@@ -131,6 +137,9 @@ class VSTBridge:
 
     def test_step_hall_decay(self, direction: int, variation: int = 1) -> int:
         return int(self.lib.trollfx_vst_test_step_hall_decay(self.handle, variation, direction))
+
+    def test_set_hall_raw_state(self, raw_code: int, variation: int = 1) -> int:
+        return int(self.lib.trollfx_vst_test_set_hall_raw_state(self.handle, variation, raw_code))
 
     @property
     def has_trace(self) -> bool:

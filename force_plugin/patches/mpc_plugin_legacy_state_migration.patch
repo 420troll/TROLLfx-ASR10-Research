@@ -1,0 +1,63 @@
+--- a/framework/mpc_plugin.h
++++ b/framework/mpc_plugin.h
+@@ -354,5 +354,12 @@
+     // Optional: extra state beyond parameters (sequencer patterns, sample data...).
+     virtual void saveExtraState(std::vector<uint8_t>& out) { (void)out; }
+     virtual void loadExtraState(const uint8_t* data, size_t size) { (void)data; (void)size; }
++    // Called for saved parameter records before they are applied. Plugins may
++    // translate explicitly recognized legacy chunk values. hasExtraState lets
++    // migrations distinguish older chunks from newer versioned extensions.
++    virtual bool migrateLegacyParameterState(uint32_t chunkVersion, bool hasExtraState,
++                                             const std::string& id, float& plain,
++                                             float& normalised)
++    { (void)chunkVersion; (void)hasExtraState; (void)id; (void)plain; (void)normalised; return false; }
+     // Optional: custom value text. Return false to use the default formatting.
+     virtual bool formatValue(int index, float plainValue, std::string& out) { (void)index; (void)plainValue; (void)out; return false; }
+@@ -517,28 +523,39 @@
+         auto getU32 = [&](uint32_t& v) { if (pos + 4 > size) return false; v = 0; for (int i = 0; i < 4; ++i) v |= (uint32_t)data[pos + (size_t)i] << (8 * i); pos += 4; return true; };
+         uint32_t version = 0, n = 0;
+         if (!getU32(version) || !getU32(n)) return false;
++        if (version < 1 || version > 2 || n > (size - pos) / 5) return false;
++        struct SavedParam { std::string id; float plain; float norm; };
++        std::vector<SavedParam> saved;
++        saved.reserve(n);
+         for (uint32_t k = 0; k < n; ++k)
+         {
+             if (pos >= size) return false;
+             uint8_t idLen = data[pos++];
+             if (pos + idLen + 4 > size) return false;
+             std::string id(reinterpret_cast<const char*>(data + pos), idLen); pos += idLen;
+-            uint32_t bits; getU32(bits); float plain; std::memcpy(&plain, &bits, 4);
++            uint32_t bits; if (!getU32(bits)) return false; float plain; std::memcpy(&plain, &bits, 4);
+             float norm = -1.0f;
+-            if (version >= 2) { if (pos + 4 > size) return false; getU32(bits); std::memcpy(&norm, &bits, 4); }
++            if (version >= 2) { if (!getU32(bits)) return false; std::memcpy(&norm, &bits, 4); }
++            saved.push_back({std::move(id), plain, norm});
++        }
++        uint32_t extraLen = 0;
++        if (!getU32(extraLen) || extraLen > size - pos || pos + extraLen != size) return false;
++        const bool hasExtraState = extraLen > 0;
++        for (auto& record : saved)
++        {
++            migrateLegacyParameterState(version, hasExtraState, record.id, record.plain, record.norm);
+             for (int i = 0; i < numParams(); ++i)
+             {
+-                if (params_[(size_t)i].id != id) continue;
++                if (params_[(size_t)i].id != record.id) continue;
+                 const Param& pr = params_[(size_t)i];
+-                if (norm >= 0.0f && norm <= 1.0f && std::fabs(pr.toPlain(norm) - plain) <= 1e-4f * (1.0f + std::fabs(plain)))
+-                    setNormalised(i, norm);
++                if (record.norm >= 0.0f && record.norm <= 1.0f && std::fabs(pr.toPlain(record.norm) - record.plain) <= 1e-4f * (1.0f + std::fabs(record.plain)))
++                    setNormalised(i, record.norm);
+                 else
+-                    set(i, plain);
++                    set(i, record.plain);
+                 break;
+             }
+         }
+-        uint32_t extraLen = 0;
+-        if (getU32(extraLen) && pos + extraLen <= size && extraLen > 0) loadExtraState(data + pos, extraLen);
++        if (hasExtraState) loadExtraState(data + pos, extraLen);
+         stateLoadPending_.store(true, std::memory_order_release);
+         return true;
+     }

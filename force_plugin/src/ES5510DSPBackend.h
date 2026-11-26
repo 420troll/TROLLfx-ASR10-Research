@@ -49,6 +49,12 @@ public:
     // The HALL full-range route is compile-time gated off by default.
     trollfx::es5510::HallDecayAdapterResult step_hall_decay_time(
         std::uint8_t slot, std::uint8_t variation, int direction) noexcept;
+    trollfx::es5510::HallDecayAdapterResult set_hall_decay_raw_code(
+        std::uint8_t slot, std::uint8_t variation, std::uint8_t raw_code) noexcept;
+    bool set_hall_decay_display_value(std::uint8_t slot, std::uint8_t variation,
+                                      std::int32_t display_value) noexcept;
+    bool restore_hall_decay_raw_code(std::uint8_t slot, std::uint8_t variation,
+                                    std::uint8_t raw_code) noexcept;
     trollfx::es5510::HallDecayEditorState hall_decay_editor_state(
         std::uint8_t slot, std::uint8_t variation) noexcept;
     void process(const float* const* inputs, float* const* outputs,

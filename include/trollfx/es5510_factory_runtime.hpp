@@ -17,7 +17,8 @@ enum class StatusCode : std::uint8_t {
     UnsupportedRate, EventQueueFull, EventInPast, InternalError
 };
 enum class HallDecayEditorStateProvenance : std::uint8_t {
-    Unknown, ValidatedOsStartupRegisterGroup, OriginalOsEquivalentStep
+    Unknown, ValidatedOsStartupRegisterGroup, OriginalOsEquivalentStep,
+    OriginalOsRegisterGroupSelection
 };
 
 // Describes an already-evidenced RUN-boundary package. The referenced capture
@@ -52,6 +53,10 @@ struct RuntimeStatus {
     std::uint16_t firmware_writes_pending = 0;
     std::uint16_t parameter_writes_pending = 0;
     bool last_parameter_write_applied = false;
+    std::uint64_t parameter_write_generation = 0;
+    std::uint64_t parameter_write_applied_generation = 0;
+    std::uint64_t hall_decay_write_generation = 0;
+    std::uint64_t hall_decay_write_applied_generation = 0;
     std::uint32_t active_program_words = 0;
     std::uint32_t algorithmic_latency_host_frames = 0;
     bool hall_decay_step_available = false;
@@ -91,6 +96,13 @@ public:
     // Directional OS-style step. Does not accept an LCD scalar because LCD
     // values can correspond to two different raw states.
     bool stepHallDecayTime(int direction, std::uint64_t scheduled_frame);
+    // Select a displayed value by repeatedly following the original OS step
+    // path from the current raw state. Duplicate LCD values retain the current
+    // raw identity when the target value is unchanged.
+    bool setHallDecayDisplayValue(int display_value, std::uint64_t scheduled_frame);
+    // Exact original raw-state restore. The caller must provide one of the
+    // 128 OS raw states; this never interpolates register coefficients.
+    bool setHallDecayRawCode(std::uint8_t raw_code, std::uint64_t scheduled_frame);
 
     // Interleaved stereo float PCM, [-1,+1] nominal. Input/output serial lanes
     // are selected by the validated effect descriptor. Host sample rate is

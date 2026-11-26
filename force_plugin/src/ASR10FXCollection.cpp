@@ -10,6 +10,7 @@
 #include "trollfx/es5510_factory_parameter_discovery_v02.hpp"
 #include "trollfx/es5510_factory_editor_v03.hpp"
 #include "trollfx/es5510_factory_editor_v04.hpp"
+#include "trollfx/es5510_hall_decay_control.hpp"
 
 #include <algorithm>
 #include <array>
@@ -40,6 +41,13 @@ std::vector<std::string> effectChoices(const IValidatedFactoryPackageProvider* p
 
 std::vector<std::string> numericChoices(int first, int second) {
     return {std::to_string(first) + " BUS", std::to_string(second) + " BUS"};
+}
+
+std::vector<std::string> hallDecayDisplayChoices() {
+    std::vector<std::string> choices;
+    choices.reserve(100);
+    for (int value = 0; value <= 99; ++value) choices.emplace_back(std::to_string(value));
+    return choices;
 }
 
 const IValidatedFactoryPackageProvider* resolveProvider() {
@@ -122,7 +130,7 @@ std::vector<std::string> parameterChoices(
             [id](const auto& candidate) { return candidate.id == id; });
         if (it != fallback.parameters.end()) parameter = &*it;
     }
-    supported = parameter && parameter->verified_points.size() == 2;
+    supported = parameter && !parameter->verified_points.empty();
     if (!supported) return {"UNVERIFIED"};
     std::vector<std::string> choices;
     choices.reserve(parameter->verified_points.size() + 1);
@@ -186,14 +194,21 @@ public:
             id += std::to_string(control.slot);
             addParam(choiceParam(id.c_str(), control.label, std::move(choices), 0));
         }
-        // V4 controls are append-only, have stable effect-qualified IDs, and
-        // expose only directly verified display points. Existing IDs/order
-        // remain intact for VST automation and saved host chunks.
+        // V4 controls keep their existing IDs and indices. HALL DECAY retains
+        // its stable index/ID/name but now presents the recovered display
+        // range; its legacy chunk values are migrated in the VST dispatcher.
         for (const auto& control : kV4Controls) {
             std::vector<std::string> choices;
-            choices.reserve(control.point_count);
-            for (std::size_t p = 0; p < control.point_count; ++p) choices.emplace_back(control.labels[p]);
-            addParam(choiceParam(control.parameter_id, control.host_name, std::move(choices), 0));
+            const bool full_hall_decay = control.slot == 1 && std::string(control.id) == "decay_time";
+            if (full_hall_decay) {
+                choices = hallDecayDisplayChoices();
+                hall_decay_full_range_parameter_index_ = control.parameter_index;
+            } else {
+                choices.reserve(control.point_count);
+                for (std::size_t p = 0; p < control.point_count; ++p) choices.emplace_back(control.labels[p]);
+            }
+            addParam(choiceParam(control.parameter_id, control.host_name, std::move(choices),
+                                full_hall_decay ? 40 : 0));
         }
         // V4.1 appends stable routing parameters after every existing ID. Their
         // names stay generic in the stock SDK; formatValue() supplies the active
@@ -248,6 +263,10 @@ public:
         const auto status = backend_.runtime_status();
         out.dsp_frames = status.processed_dsp_frames;
         out.writes_applied = status.scheduled_writes_applied;
+        out.parameter_write_generation = status.parameter_write_generation;
+        out.parameter_write_applied_generation = status.parameter_write_applied_generation;
+        out.hall_decay_write_generation = status.hall_decay_write_generation;
+        out.hall_decay_write_applied_generation = status.hall_decay_write_applied_generation;
         out.initialization_complete_frame = status.initialization_complete_frame;
         out.firmware_writes_pending = status.firmware_writes_pending;
         out.parameter_writes_pending = status.parameter_writes_pending;
@@ -265,6 +284,18 @@ public:
         if (variation == 1) backend_.hall_decay_editor_state(1, 1);
         return static_cast<int>(backend_.step_hall_decay_time(1, static_cast<std::uint8_t>(variation), direction));
     }
+    int testSetHallRawState(int variation, int raw_code) noexcept {
+        if (raw_code < 0 || raw_code > 127) return static_cast<int>(trollfx::es5510::HallDecayAdapterResult::UnsupportedContext);
+        if (variation == 1) backend_.hall_decay_editor_state(1, 1);
+        const auto result = backend_.set_hall_decay_raw_code(
+            1, static_cast<std::uint8_t>(variation), static_cast<std::uint8_t>(raw_code));
+        if (result == trollfx::es5510::HallDecayAdapterResult::Pending) {
+            const auto runtime = backend_.runtime_status();
+            hall_decay_full_range_write_pending_ = true;
+            hall_decay_full_range_pending_generation_ = runtime.hall_decay_write_generation;
+        }
+        return static_cast<int>(result);
+    }
 #endif
 
     void prepare(double rate, int) override {
@@ -275,10 +306,69 @@ public:
 
     void reset() override { applied_slot_ = 0; }
 
+    void saveExtraState(std::vector<std::uint8_t>& out) override {
+        // Versioned private extension in the SDK's existing MPCP v2 extra-state
+        // area; the host chunk header and all original parameter records remain
+        // byte-for-byte compatible. Raw identity distinguishes LCD duplicates.
+        const bool valid = hall_saved_raw_valid_.load(std::memory_order_acquire);
+        const bool full_control_used = hall_full_control_enabled_.load(std::memory_order_acquire);
+        const std::uint8_t flags = static_cast<std::uint8_t>((valid ? 1 : 0) | (full_control_used ? 2 : 0));
+        out.insert(out.end(), {'H', 'D', 'C', '1', 1, flags,
+                               static_cast<std::uint8_t>(valid ? hall_saved_raw_.load(std::memory_order_acquire) : 0)});
+    }
+
+    void loadExtraState(const std::uint8_t* data, std::size_t size) override {
+        if (!data || size != 7 || data[0] != 'H' || data[1] != 'D' ||
+            data[2] != 'C' || data[3] != '1' || data[4] != 1 || (data[5] & ~3u) != 0 || data[6] > 127)
+            return;
+        if (data[5] & 1u) {
+            hall_restore_raw_.store(data[6], std::memory_order_release);
+            hall_restore_pending_.store(true, std::memory_order_release);
+            hall_decay_full_range_changed_.store(true, std::memory_order_release);
+            if (hall_decay_full_range_parameter_index_ >= 0)
+                set(hall_decay_full_range_parameter_index_,
+                    trollfx::es5510::os353::hall_decay_display_for_raw(data[6]));
+        } else {
+            hall_restore_pending_.store(false, std::memory_order_release);
+        }
+        hall_full_control_enabled_.store((data[5] & 2u) != 0, std::memory_order_release);
+    }
+
+    bool migrateLegacyParameterState(std::uint32_t chunk_version, bool has_extra_state,
+                                      const std::string& id, float& plain,
+                                      float& normalised) override {
+        if (has_extra_state || id != "factory_v4_slot1_decay_time") return false;
+        // The pre-V1.1 choice parameter stored plain 0/1 and normalized 0/1
+        // for displayed 40/41. New chunks always carry HDC1, so only an older
+        // extension-free MPCP chunk can enter this explicit migration.
+        if (chunk_version == 1) {
+            if (plain != 0.0f && plain != 1.0f) return false;
+        } else if (chunk_version == 2) {
+            if ((plain != 0.0f && plain != 1.0f) || normalised != plain) return false;
+        } else {
+            return false;
+        }
+        plain = plain == 0.0f ? 40.0f : 41.0f;
+        normalised = plain / 99.0f;
+        hall_full_control_enabled_.store(true, std::memory_order_release);
+        hall_decay_full_range_changed_.store(true, std::memory_order_release);
+        hall_restore_raw_.store(plain == 40.0f ? 52 : 53, std::memory_order_release);
+        hall_restore_pending_.store(true, std::memory_order_release);
+        return true;
+    }
+
     void parameterChanged(int index, float) override {
         if (syncing_edit_workspace_.load(std::memory_order_acquire)) return;
         if (index == Fx) {
             refreshDynamicEditWorkspace(true);
+            return;
+        }
+        if (index == hall_decay_full_range_parameter_index_) {
+            hall_decay_full_range_changed_.store(true, std::memory_order_release);
+            hall_full_control_enabled_.store(true, std::memory_order_release);
+            for (std::size_t i = 0; i < kV4ControlCount; ++i)
+                if (kV4Controls[i].parameter_index == index)
+                    v4_control_changed_[i].store(false, std::memory_order_release);
             return;
         }
         if (index == edit_bank_parameter_index_) {
@@ -329,6 +419,10 @@ public:
                 out = "NO VERIFIED CONTROL";
                 return true;
             }
+            if (control->parameter_index == hall_decay_full_range_parameter_index_) {
+                out = std::string("DECAY TIME: ") + std::to_string(getInt(control->parameter_index));
+                return true;
+            }
             const auto point = static_cast<std::size_t>(std::clamp(
                 static_cast<int>(std::lround(plain * static_cast<float>(control->point_count - 1))),
                 0, static_cast<int>(control->point_count - 1)));
@@ -364,6 +458,15 @@ public:
         if (active != applied_slot_) {
             applied_slot_ = active;
             applied_control_values_.fill(-1);
+            hall_decay_restore_waiting_applied_ = false;
+            hall_decay_full_range_write_pending_ = false;
+            hall_decay_full_range_pending_generation_ = 0;
+            hall_decay_full_range_applied_display_ = -1;
+            if (active == 1 && !hall_restore_pending_.load(std::memory_order_acquire) &&
+                hall_saved_raw_valid_.load(std::memory_order_acquire)) {
+                hall_restore_raw_.store(hall_saved_raw_.load(std::memory_order_acquire), std::memory_order_release);
+                hall_restore_pending_.store(true, std::memory_order_release);
+            }
         }
 #if defined(TROLLFX_VST2_TEST_API)
         const bool test_raw_override = test_raw_override_.load(std::memory_order_acquire);
@@ -374,6 +477,7 @@ public:
             applyVerifiedControls(active);
             applyRoutedEditSlots(active, selected);
             applyV4Controls(active);
+            applyHallDecayFullRange(active);
         }
 
         const float* inputs[2] = {context.inputs ? context.inputs[0] : nullptr,
@@ -382,6 +486,7 @@ public:
                              context.outputs ? context.outputs[1] : nullptr};
         backend_.process(inputs, outputs,
                          static_cast<std::size_t>(std::max(0, context.numFrames)));
+        refreshHallDecayAppliedState(active);
     }
 
 private:
@@ -426,11 +531,16 @@ private:
             const auto bank = static_cast<std::size_t>(std::clamp(getInt(edit_bank_parameter_index_), 0, 255));
             const auto* control = dynamicEditControl(active, bank * kDynamicEditSlotCount + i);
             if (!control || control->point_count == 0) continue;
+            // HALL's stable index 29 is now edited directly from the static
+            // EFFECT page. Keep the hidden Q3 parameter and its serialized
+            // 40/41 value intact, but do not let that stale route overwrite
+            // the migrated full-range parameter during load.
+            if (control->parameter_index == hall_decay_full_range_parameter_index_) continue;
             const float norm = getNormalised(edit_slot_parameter_indices_[i]);
             const auto point = static_cast<int>(std::lround(norm * static_cast<float>(control->point_count - 1)));
             applying_routed_edit_slot_.store(true, std::memory_order_release);
-            set(control->parameter_index, static_cast<float>(std::clamp(point, 0,
-                static_cast<int>(control->point_count - 1))));
+            const int selected = std::clamp(point, 0, static_cast<int>(control->point_count - 1));
+            set(control->parameter_index, static_cast<float>(selected));
             applying_routed_edit_slot_.store(false, std::memory_order_release);
         }
     }
@@ -459,6 +569,7 @@ private:
     void applyV4Controls(std::uint8_t active) noexcept {
         for (std::size_t i = 0; i < kV4ControlCount; ++i) {
             const auto& control = kV4Controls[i];
+            if (control.parameter_index == hall_decay_full_range_parameter_index_) continue;
             if (control.slot != active || !v4_control_changed_[i].exchange(false, std::memory_order_acq_rel)) continue;
             const auto selected = static_cast<std::size_t>(std::max(0, choiceAt(*this, control.parameter_index)));
             if (selected >= control.point_count) continue;
@@ -469,12 +580,81 @@ private:
         }
     }
 
+    void applyHallDecayFullRange(std::uint8_t active) noexcept {
+        if (active != 1 || backend_.active_slot() != 1 || hall_decay_restore_waiting_applied_ ||
+            hall_decay_full_range_write_pending_) return;
+        const int target = std::clamp(getInt(hall_decay_full_range_parameter_index_), 0, 99);
+        if (hall_restore_pending_.load(std::memory_order_acquire)) {
+            const auto raw = hall_restore_raw_.load(std::memory_order_acquire);
+            if (!backend_.restore_hall_decay_raw_code(1, 1, raw)) return;
+            const auto runtime = backend_.runtime_status();
+            hall_restore_pending_.store(false, std::memory_order_release);
+            hall_decay_restore_waiting_applied_ = true;
+            hall_decay_full_range_write_pending_ = true;
+            hall_decay_full_range_pending_generation_ = runtime.hall_decay_write_generation;
+            return;
+        }
+        if (!hall_full_control_enabled_.load(std::memory_order_acquire)) return;
+        const bool explicit_change = hall_decay_full_range_changed_.exchange(false, std::memory_order_acq_rel);
+        if (!explicit_change && target == hall_decay_full_range_applied_display_) return;
+        const auto before = backend_.runtime_status();
+        if (!backend_.set_hall_decay_display_value(1, 1, target)) {
+            hall_decay_full_range_changed_.store(true, std::memory_order_release);
+            return;
+        }
+        const auto runtime = backend_.runtime_status();
+        if (runtime.parameter_write_generation == before.parameter_write_generation &&
+            runtime.parameter_writes_pending == 0 && runtime.hall_decay_step_available &&
+            runtime.hall_decay_display_value == target) {
+            hall_decay_full_range_applied_display_ = target;
+            hall_saved_raw_.store(runtime.hall_decay_raw_code, std::memory_order_release);
+            hall_saved_raw_valid_.store(true, std::memory_order_release);
+        } else {
+            hall_decay_full_range_write_pending_ = true;
+            hall_decay_full_range_pending_display_ = target;
+            hall_decay_full_range_pending_generation_ = runtime.hall_decay_write_generation;
+        }
+    }
+
+    void refreshHallDecayAppliedState(std::uint8_t active) noexcept {
+        if (active != 1 || backend_.active_slot() != 1 || backend_.status() != ES5510BackendStatus::Ready)
+            return;
+        const auto runtime = backend_.runtime_status();
+        if (!runtime.hall_decay_step_available) return;
+        if (hall_decay_full_range_write_pending_ && hall_decay_full_range_pending_generation_ != 0 &&
+            runtime.hall_decay_write_applied_generation >= hall_decay_full_range_pending_generation_) {
+            hall_saved_raw_.store(runtime.hall_decay_raw_code, std::memory_order_release);
+            hall_saved_raw_valid_.store(true, std::memory_order_release);
+            hall_decay_full_range_applied_display_ = runtime.hall_decay_display_value;
+            hall_decay_full_range_write_pending_ = false;
+            hall_decay_full_range_pending_generation_ = 0;
+            if (hall_decay_restore_waiting_applied_) hall_decay_restore_waiting_applied_ = false;
+        } else if (!hall_decay_full_range_write_pending_ && runtime.parameter_writes_pending == 0 &&
+                   hall_decay_full_range_applied_display_ < 0) {
+            hall_saved_raw_.store(runtime.hall_decay_raw_code, std::memory_order_release);
+            hall_saved_raw_valid_.store(true, std::memory_order_release);
+            hall_decay_full_range_applied_display_ = runtime.hall_decay_display_value;
+        }
+    }
+
     const IValidatedFactoryPackageProvider* provider_ = nullptr;
     ES5510DSPBackend backend_;
     std::uint8_t applied_slot_ = 0; // audio thread only
     std::array<int, sizeof(kFactoryControls) / sizeof(kFactoryControls[0])> applied_control_values_{};
     std::array<bool, kV2ControlCount> control_supported_{};
     std::array<std::atomic<bool>, kV4ControlCount> v4_control_changed_{};
+    int hall_decay_full_range_parameter_index_ = -1;
+    std::atomic<bool> hall_decay_full_range_changed_{false};
+    std::atomic<bool> hall_full_control_enabled_{false};
+    std::atomic<bool> hall_restore_pending_{false};
+    std::atomic<std::uint8_t> hall_restore_raw_{0};
+    std::atomic<bool> hall_saved_raw_valid_{false};
+    std::atomic<std::uint8_t> hall_saved_raw_{0};
+    bool hall_decay_restore_waiting_applied_ = false; // audio thread only
+    bool hall_decay_full_range_write_pending_ = false; // audio thread only
+    int hall_decay_full_range_pending_display_ = -1; // audio thread only
+    std::uint64_t hall_decay_full_range_pending_generation_ = 0; // audio thread only
+    int hall_decay_full_range_applied_display_ = -1; // audio thread only
     std::array<int, kDynamicEditSlotCount> edit_slot_parameter_indices_{};
     std::array<int, kDynamicEditSlotCount> edit_slot_available_indices_{};
     int edit_bank_parameter_index_ = -1;
@@ -521,6 +701,10 @@ extern "C" MPC_EXPORT int TROLLfx_VST2TestRuntimeStatus(
 extern "C" MPC_EXPORT int TROLLfx_VST2TestStepHallDecay(AEffect* effect, int variation, int direction) {
     if (!effect || !effect->object) return -1;
     return static_cast<ASR10FXCollection*>(effect->object)->testStepHallDecay(variation, direction);
+}
+extern "C" MPC_EXPORT int TROLLfx_VST2TestSetHallRawState(AEffect* effect, int variation, int raw_code) {
+    if (!effect || !effect->object) return -1;
+    return static_cast<ASR10FXCollection*>(effect->object)->testSetHallRawState(variation, raw_code);
 }
 #endif
 

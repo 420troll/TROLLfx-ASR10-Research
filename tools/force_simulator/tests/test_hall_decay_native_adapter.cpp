@@ -122,6 +122,39 @@ int main() {
     assert(applied.applied_raw_code==53 && applied.applied_display_value==41);
     assert(TROLLfx_SimTraceLatest()>cursor);
 
+    // Sweep every exact original raw state through the gated adapter. Duplicate
+    // LCD buckets remain distinct raw identities and distinct register groups.
+    for (unsigned raw=0;raw<=127;++raw) {
+        TROLLfx_SimTraceReset();
+        assert(adapter.requestRawCode(runtime,1,1,static_cast<std::uint8_t>(raw))==HallDecayAdapterResult::Pending);
+        const auto requested=adapter.refresh(runtime,1,1);
+        assert(requested.has_pending_step && requested.pending_raw_code==raw);
+        assert(requested.pending_display_value==os353::hall_decay_display_for_raw(static_cast<std::uint8_t>(raw)));
+        assert(adapter.requestRawCode(runtime,1,1,static_cast<std::uint8_t>(raw))==HallDecayAdapterResult::Busy);
+        process_frames(runtime,8);
+        const auto settled=adapter.refresh(runtime,1,1);
+        assert(!settled.has_pending_step && settled.applied_raw_code==raw);
+        assert(settled.applied_display_value==os353::hall_decay_display_for_raw(static_cast<std::uint8_t>(raw)));
+        const auto rows=trace_since(0);
+        const auto expected_group=os353::hall_decay_registers(static_cast<std::uint8_t>(raw));
+        assert(rows.size()==expected_group.size());
+        for (std::size_t i=0;i<expected_group.size();++i) {
+            assert(rows[i].gpr==expected_group[i].gpr && rows[i].value24==expected_group[i].value24);
+            assert(rows[i].dsp_frame==rows[0].dsp_frame);
+        }
+    }
+    // Raw 51/52 both display 40. Directional stepping follows the original OS
+    // skip rule: 52 Down -> 50, then Up -> 51, then Up skips 52 to 53.
+    TROLLfx_SimTraceReset();
+    assert(adapter.requestRawCode(runtime,1,1,52)==HallDecayAdapterResult::Pending);
+    process_frames(runtime,8); adapter.refresh(runtime,1,1);
+    assert(adapter.requestStep(runtime,1,1,-1)==HallDecayAdapterResult::Pending);
+    process_frames(runtime,8); assert(adapter.refresh(runtime,1,1).applied_raw_code==50);
+    assert(adapter.requestStep(runtime,1,1,+1)==HallDecayAdapterResult::Pending);
+    process_frames(runtime,8); assert(adapter.refresh(runtime,1,1).applied_raw_code==51);
+    assert(adapter.requestStep(runtime,1,1,+1)==HallDecayAdapterResult::Pending);
+    process_frames(runtime,8); assert(adapter.refresh(runtime,1,1).applied_raw_code==53);
+
     assert(runtime.setRegister(0x6e,0x030000,runtime.getStatus().processed_dsp_frames));
     assert(!runtime.getStatus().hall_decay_step_available);
     assert(adapter.requestStep(runtime,1,1,+1)==HallDecayAdapterResult::UnknownRawState);
@@ -131,6 +164,7 @@ int main() {
     assert(restored.applied_display_value==40 && restored.applied_raw_code==52);
 #else
     assert(adapter.requestStep(runtime,1,1,+1)==HallDecayAdapterResult::FeatureDisabled);
+    assert(adapter.requestRawCode(runtime,1,1,52)==HallDecayAdapterResult::FeatureDisabled);
     assert(TROLLfx_SimTraceLatest()==before_gate);
     assert(adapter.requestStep(runtime,1,2,+1)==HallDecayAdapterResult::FeatureDisabled);
 #endif

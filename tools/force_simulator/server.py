@@ -63,6 +63,7 @@ class Simulator:
         self.undo_stacks = {}
         self.applied_control_values={}
         self.legacy_draft_orphans=[]
+        self.hall_decay_experiment_enabled=os.environ.get("TROLLFX_HALL_DECAY_NATIVE_GATE")=="1"
 
     def slot(self): return max(1,min(50,int(math.floor(self.host.get(0)*49+0.5))+1))
     def effect_name(self,slot):
@@ -101,11 +102,66 @@ class Simulator:
             applied=self.applied_control_values.get(f"{slot}:{c['id']}")
             controls.append({**c,"value":v,"runtime_state":runtime_state,"runtime_reason":runtime_reason,
                 "applied_value":applied.get("value") if applied else None,"last_applied":applied})
+        hall_runtime=None
+        if slot==1:
+            try:
+                rs=self.host.runtime_status()
+                hall_runtime={"enabled":self.hall_decay_experiment_enabled,"effect_slot":1,"variation":variation,
+                    "factory_variation":rs["factory_variation"],"raw_code":rs["hall_raw_code"] if rs["hall_display_value"]>=0 else None,
+                    "display_value":rs["hall_display_value"],"state_provenance":rs["hall_state_provenance"],
+                    "initialization_complete":bool(rs["initialization_complete"]),"firmware_writes_pending":rs["firmware_writes_pending"],
+                    "parameter_writes_pending":rs["parameter_writes_pending"],"last_parameter_write_applied":bool(rs["last_parameter_write_applied"]),
+                    "host_parameter_index":29,"host_route_range":"existing verified two-point route only",
+                    "qlink_mapping":"desktop test Q1: clockwise=OS step +1, counter-clockwise=OS step -1"}
+            except RuntimeError: pass
         return {"params":params,"values":values,"selected_effect":self.selected(),"page":self.model["pages"][self.ui_page]["name"],
             "inspector_controls":controls,"selected_variation":variation,"variation_options":self._variation_options(effect),
             "variation_support":"PC-only independent draft buffer; native VST variation routing is not implemented.",
+            "hall_decay_experiment":hall_runtime,
             "draft_undo_available":bool(self.undo_stacks.get(self._draft_key(slot,variation))),
             "status":self.host.text(5),"trace_available":self.host.has_trace}
+
+    def hall_decay_action(self, action, value=None, qlink=1):
+        with self.lock:
+            slot=self.slot(); variation=self._variation(slot)
+            if slot!=1 or variation!=1:
+                raise ValueError("native HALL editor operations require HALL REVERB Variation 1")
+            if not self.hall_decay_experiment_enabled:
+                raise ValueError("experimental full-range HALL control is disabled by the promotion gate")
+            before=self.host.runtime_status()
+            if not before["initialization_complete"] or not before["hall_state_provenance"]:
+                raise ValueError("HALL raw state is not resolved from the complete validated startup group")
+            if action=="step":
+                if value not in (-1,1): raise ValueError("direction must be -1 or +1")
+                result=self.host.test_step_hall_decay(int(value),1)
+                event_type="hall_decay_original_os_step_test"
+            elif action=="raw":
+                raw=int(value)
+                if raw<0 or raw>127: raise ValueError("raw code must be within 0..127")
+                result=self.host.test_set_hall_raw_state(raw,1)
+                event_type="hall_decay_exact_raw_group_test"
+            else: raise ValueError("unknown HALL decay experiment operation")
+            # Adapter result 1 means the whole five-register group was queued.
+            if result!=1: raise ValueError(f"native HALL experiment rejected request (adapter result {result})")
+            start=self.host.trace_latest()
+            for _ in range(16):
+                status=self.host.runtime_status()
+                if status["parameter_writes_pending"]==0 and status["last_parameter_write_applied"]: break
+                self.host.pump(1)
+            status=self.host.runtime_status(); rows=self.host.trace_since(start)
+            if status["parameter_writes_pending"] or not status["last_parameter_write_applied"]:
+                raise RuntimeError("HALL five-register update did not complete in the VST callback test host")
+            event={"schema":"trollfx-force-simulator-event-v1","event_type":event_type,
+                "selected_effect":{"slot":1,"name":self.effect_name(1)},"selected_variation":1,
+                "control_id":"hall_decay_time_raw_state","parameter_name":"DECAY TIME",
+                "original_editor_value":status["hall_display_value"],"raw_code":status["hall_raw_code"],
+                "raw_code_provenance":status["hall_state_provenance"],"host_parameter_index":None,
+                "stable_vst_abi":"unchanged; existing DECAY TIME host parameter index 29 remains its captured 40/41 mapping",
+                "dsp_status":"experimental register group applied","dsp_sent":True,
+                "dsp_register_writes_applied":[{"dsp_frame":r["dsp_frame"],"gpr":r["gpr"],"value24":r["value24"]} for r in rows],
+                "desktop_qlink":int(qlink),"physical_force_qlink":"not exposed; stock Force parameter map is unchanged"}
+            with self.log_path.open("a",encoding="utf-8") as f:f.write(json.dumps(event,separators=(",",":"))+"\n")
+            return {"event":event,"state":self.state()}
     def export_pc_drafts(self):
         with self.lock:
             return {"schema":PC_DRAFT_SCHEMA,"schema_version":1,"drafts":self.inspector_values}
@@ -370,6 +426,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path=="/api/control":
                 x=json.loads(raw); result=self.sim.set_control(x["control_id"],x["value"],x.get("qlink"),x.get("bank",0),x.get("variation"))
                 return self.send_json(result)
+            if path=="/api/hall-decay/step":
+                x=json.loads(raw);return self.send_json(self.sim.hall_decay_action("step",int(x["direction"]),x.get("qlink",1)))
+            if path=="/api/hall-decay/raw":
+                x=json.loads(raw);return self.send_json(self.sim.hall_decay_action("raw",int(x["raw_code"]),x.get("qlink",1)))
             if path=="/api/page":
                 x=json.loads(raw);event=self.sim.select_page(x["page"])
                 return self.send_json({"event":event,"state":self.sim.state()})

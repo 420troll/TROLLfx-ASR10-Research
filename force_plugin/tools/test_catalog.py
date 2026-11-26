@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused checks for factory labels, V4 metadata and V4.1 routed Q-Link maps."""
 import json
+import os
 import re
 from pathlib import Path
 
@@ -13,7 +14,7 @@ expected=[x for x in expected if 1<=x[0]<=50]
 assert [(x["slot"],x["name"]) for x in effects]==expected
 ui=json.loads((ROOT/"ui.json").read_text())
 assert ui["kit"]["theme"]=="cyan" and ui["backgroundImage"]=="panel_background.png"
-assert [p["name"] for p in ui["pages"]]==["BROWSE","EDIT","MIX"]
+assert [p["name"] for p in ui["pages"]]==["MAIN","EFFECT"]
 assert all(len(p["controls"])==16 for p in ui["pages"])
 src=(ROOT/"src/ASR10FXCollection.cpp").read_text()
 header=(ROOT.parent/"include/trollfx/es5510_factory_editor_v04.hpp").read_text()
@@ -24,24 +25,48 @@ assert "parameterChanged(int index" in src and "v4_control_changed_" in src
 assert "append_verified_parameters(d)" in provider
 registry=json.loads((ROOT.parent/"docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json").read_text())
 assert registry["documented_parameter_count"]==594 and registry["runtime_ready_control_count"]==19
-edit=ui["pages"][1]
-positions=[12,13,14,15,8,9,10,11]
-names=[edit["controls"][i]["param"] for i in positions]
-assert names==[f"EDIT SLOT {i}" for i in range(1,9)]
-assert edit["controls"][4]["visibleWhen"]["param"]=="BANK SELECT ON"
-assert edit["controls"][4]["widget"]=="knob"
-assert all(edit["controls"][i]["visibleWhen"]["param"]==f"SLOT {n} ON"
-           for n,i in enumerate(positions,1))
+main,effect=ui["pages"]
+assert [main["controls"][i]["param"] for i in range(12,16)]==[
+    "FX Slot","Wet / Dry","Input Gain","Output Gain"]
+assert main["controls"][8]["param"]=="Host Bypass"
+assert effect["controls"][12]["param"]=="DECAY TIME @ 01"
+assert effect["controls"][13]=={"widget":"text","text":"HALL DECAY"}
+assert all(effect["controls"][i]=="empty" for i in range(14,16))
+assert not any(isinstance(c,dict) and ("visibleWhen" in c or "EDIT SLOT" in c or "BUS" in c)
+               for page in ui["pages"] for c in page["controls"])
 release_skin=ROOT/"dist"/"TROLLfx - VST - ASR10 FX Collection"/"Plugin Skins"
 if release_skin.is_dir():
-    tui=json.loads((release_skin/"TUI.json").read_text())
-    qlinks=json.loads((release_skin/"Q-Links.json").read_text())
-    tabs=tui["pageData"]["tabs"]; maps=qlinks["Screen Mode Q-Links"]["map"]
-    assert len(tabs)==len(maps)==3
-    first=maps[0]["Q-Links"]
-    assert [first[f"Q-Link {n}"] for n in range(1,6)]==[1,2,3,0,4]
-    q=maps[1]["Q-Links"]
-    assert [q[f"Q-Link {n}"] for n in range(1,9)]==list(range(46,54))
-    assert q["Q-Link 9"]==54
-    assert sum(q[f"Q-Link {n}"]!=-1 for n in range(1,17))==9
-print("50 effect labels, 594 descriptors, 19 verified controls and one routed EDIT map: PASS")
+    # Checked-in dist may be a historical/rollback skin. Candidate release
+    # validation compares generated output with this source UI separately.
+    manifest=ROOT/"dist"/"TROLLfx - VST - ASR10 FX Collection"/"release-manifest.json"
+    if manifest.is_file():
+        state=json.loads(manifest.read_text())
+        if state.get("source_inputs_sha256")=="CURRENT_SOURCE":
+            tui=json.loads((release_skin/"TUI.json").read_text())
+            qlinks=json.loads((release_skin/"Q-Links.json").read_text())
+            tabs=tui["pageData"]["tabs"]; maps=qlinks["Screen Mode Q-Links"]["map"]
+            assert len(tabs)==len(maps)==2
+            assert [t["tabName"] for t in tabs]==["MAIN","EFFECT"]
+            assert [maps[0]["Q-Links"][f"Q-Link {n}"] for n in range(1,5)]==[0,1,2,3]
+            assert all(maps[0]["Q-Links"][f"Q-Link {n}"]==-1 for n in range(5,17))
+            assert maps[1]["Q-Links"]["Q-Link 1"]==29
+            assert all(maps[1]["Q-Links"][f"Q-Link {n}"]==-1 for n in range(2,17))
+generated_dir=os.environ.get("TROLLFX_GENERATED_SKIN_DIR")
+if generated_dir:
+    generated=Path(generated_dir)
+    tui=json.loads((generated/"TUI.json").read_text())
+    qlinks=json.loads((generated/"Q-Links.json").read_text())
+    tabs=tui["pageData"]["tabs"];maps=qlinks["Screen Mode Q-Links"]["map"]
+    assert [t["tabName"] for t in tabs]==["MAIN","EFFECT"] and len(maps)==2
+    locked=([0,1,2,3]+[-1]*12,[29]+[-1]*15)
+    assert [[maps[i]["Q-Links"][f"Q-Link {n}"] for n in range(1,17)] for i in range(2)]==[list(x) for x in locked]
+    main_components=tabs[0]["componentDefinition"]["componentsData"]
+    bypass=next(c for c in main_components if c["componentData"]["name"]=="Host Bypass")
+    assert bypass["componentData"]["type"]=="toggle"
+    assert bypass["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 4"}]
+    effect_components=tabs[1]["componentDefinition"]["componentsData"]
+    hall=next(c for c in effect_components if c["componentData"]["name"]=="DECAY TIME @ 01")
+    assert hall["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 29"}]
+    assert any(c["componentData"].get("data",{}).get("text")=="HALL DECAY" for c in effect_components)
+    print("generated SDK TUI/Q-Links: MAIN/EFFECT, touch bypass, locked Q1-Q4, EFFECT Q1=index29: PASS")
+print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")

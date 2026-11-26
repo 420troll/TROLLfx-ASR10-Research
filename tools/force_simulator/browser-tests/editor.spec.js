@@ -25,6 +25,43 @@ test('renders catalog ranges, states, and controls for the selected effect', asy
   await expect(page.locator('[data-control="vc_1_semi_1"]')).toHaveCount(1);
 });
 
+test('HALL V1.1 raw-state workspace stays explicitly gated and separate from the Force map', async ({ page }) => {
+  await chooseEffect(page,1,'HALL REVERB');
+  await expect(page.locator('#hallExperiment')).toBeVisible();
+  await expect(page.locator('#hallExperiment')).toContainText('128 raw states');
+  await expect(page.locator('#hallExperiment')).toContainText('not VST host parameters');
+  await expect(page.locator('#hallStepDown')).toBeDisabled();
+  await expect(page.locator('#hallStepUp')).toBeDisabled();
+  await expect(page.locator('#hallRawApply')).toBeDisabled();
+  await expect(page.locator('#hallExpStatus')).toContainText('Disabled · promotion gate off');
+  const params=(await (await page.request.get('/api/state')).json()).params;
+  expect(params).toHaveLength(64);
+  await chooseEffect(page,3,'ROOM REVERB');
+  await expect(page.locator('#hallExperiment')).toBeHidden();
+});
+
+test('gated HALL Q1 and exact raw entry preserve original raw/display state', async ({ page }) => {
+  test.skip(process.env.TROLLFX_HALL_DECAY_NATIVE_GATE!=='1','requires the simulator-only V1.1 promotion gate');
+  await chooseEffect(page,1,'HALL REVERB');
+  await page.request.post('/api/process',{data:Buffer.from(pcmWavBase64(0,16384),'base64'),headers:{'Content-Type':'application/octet-stream','X-Audio-Block':'256'}});
+  await expect.poll(async()=>{const s=await (await page.request.get('/api/state')).json();const h=s.hall_decay_experiment;return !!h&&h.initialization_complete&&h.raw_code===52&&h.parameter_writes_pending===0}).toBe(true);
+  await page.reload();await expect(page.locator('#status')).toContainText('READY');
+  await expect(page.locator('#hallRawValue')).toHaveText('RAW 52');
+  await expect(page.locator('#hallDisplayValue')).toHaveText('DISPLAY 40');
+  await page.locator('#hallStepDown').click();
+  await expect(page.locator('#hallRawValue')).toHaveText('RAW 50');
+  await expect(page.locator('#hallDisplayValue')).toHaveText('DISPLAY 39');
+  await page.locator('#hallStepUp').click();
+  await expect(page.locator('#hallRawValue')).toHaveText('RAW 51');
+  await expect(page.locator('#hallDisplayValue')).toHaveText('DISPLAY 40');
+  await page.locator('#hallRawNumber').fill('52');await page.locator('#hallRawApply').click();
+  await expect(page.locator('#hallRawValue')).toHaveText('RAW 52');
+  await expect(page.locator('#hallDisplayValue')).toHaveText('DISPLAY 40');
+  await expect(page.locator('.event').first()).toContainText('TEST DSP WRITE');
+  await chooseVariation(page,1);
+  await expect(page.locator('#hallRawApply')).toBeDisabled();
+});
+
 test('unsupported full-range values stay inspection-only and preserve per-effect drafts', async ({ page }) => {
   await chooseEffect(page,1,'HALL REVERB');
   const decay=page.locator('[data-control="decay_time_1"] input.numeric');

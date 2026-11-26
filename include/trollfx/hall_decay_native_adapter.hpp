@@ -9,7 +9,7 @@ namespace trollfx::es5510 {
 
 enum class HallDecayAdapterResult {
     Applied, Pending, FeatureDisabled, UnsupportedContext, UnknownRawState,
-    PendingNumericDraft, RuntimeRejected
+    PendingNumericDraft, RuntimeRejected, Busy
 };
 
 struct HallDecayEditorState {
@@ -35,6 +35,8 @@ public:
     void discardNumeric() noexcept;
     HallDecayAdapterResult requestStep(FactoryRuntime& runtime, std::uint8_t slot,
                                       std::uint8_t variation, int direction) noexcept;
+    HallDecayAdapterResult requestRawCode(FactoryRuntime& runtime, std::uint8_t slot,
+                                         std::uint8_t variation, std::uint8_t raw_code) noexcept;
     HallDecayAdapterResult reset(FactoryRuntime& runtime, std::uint8_t slot,
                                  std::uint8_t variation) noexcept;
     HallDecayEditorState refresh(FactoryRuntime& runtime, std::uint8_t slot,
@@ -46,8 +48,8 @@ private:
     std::int16_t pending_display_ = -1;
     std::uint8_t pending_raw_ = 0;
     std::int16_t pending_numeric_ = -1;
-    std::uint64_t writes_before_pending_ = 0;
     std::uint64_t target_frame_ = 0;
+    std::uint64_t pending_generation_ = 0;
     bool raw_available_ = false;
     bool pending_step_ = false;
 };

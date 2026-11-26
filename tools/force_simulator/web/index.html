@@ -4,6 +4,15 @@
 <main id="appMain"><section class="sim">
   <section class="editor">
     <div class="effect-banner"><div><small>SELECTED FACTORY EFFECT · SLOT <b id="slotNumber">—</b></small><h1 id="editorEffect">—</h1></div><label>Effect <select id="effect"></select></label><div class="variation-box"><label>VARIATION <select id="variation"></select></label><small id="variationNote">Independent PC-only draft buffers</small></div><div class="draft-actions"><button id="undoDraft" type="button">UNDO</button><button id="resetDraft" type="button">RESET DRAFT</button></div><div class="editor-mode">PC PARAMETER INSPECTOR <span>DSP writes require exact verified points</span></div></div>
+    <section id="hallExperiment" class="hall-experiment" hidden aria-label="Experimental HALL DECAY workspace">
+      <div class="hall-exp-title"><div><small>V1.1 · DESKTOP TEST INTERFACE · PROMOTION GATED</small><h2>HALL REVERB · DECAY TIME</h2></div><span id="hallExpStatus">Waiting for authenticated startup state</span></div>
+      <div class="hall-exp-grid">
+        <div class="hall-exp-value"><b id="hallDisplayValue">DISPLAY —</b><span id="hallRawValue">RAW —</span><small id="hallApplyState">DSP state unavailable</small></div>
+        <div class="hall-raw-control"><label for="hallRawCode">Exact original raw code</label><input id="hallRawCode" type="range" min="0" max="127" step="1" value="52"><div><input id="hallRawNumber" type="number" min="0" max="127" step="1" value="52"><button id="hallRawApply" type="button">SET RAW STATE</button></div><small>128 raw states; duplicate LCD values stay distinct. Numeric LCD entry is not used to infer raw codes.</small></div>
+        <div class="hall-qlink"><b>Q1 · DECAY TIME</b><span>Clockwise / counter-clockwise sends one original OS step</span><div><button id="hallStepDown" type="button" aria-label="Q1 counter-clockwise, decrement one OS step">− Q1</button><button id="hallStepUp" type="button" aria-label="Q1 clockwise, increment one OS step">Q1 +</button></div></div>
+      </div>
+      <p class="hall-exp-boundary">Exact raw selection and Q1 stepping call simulator-only test exports. They are not VST host parameters and do not modify the stock Force Q-Link map. The production promotion gate remains disabled.</p>
+    </section>
     <div class="bankbar"><div><h2>Effect parameters</h2><p id="controlCount" class="muted"></p></div><div id="banks" class="banks"></div></div>
     <nav id="sections" class="sections" aria-label="Effect parameter sections"></nav>
     <div class="editor-layout"><div id="controls" class="control-grid"></div><aside class="qlinks"><h2>Virtual Q-Links</h2><p class="muted">PC-only assignment · eight controls per bank</p><div id="qlinkList"></div></aside></div>
