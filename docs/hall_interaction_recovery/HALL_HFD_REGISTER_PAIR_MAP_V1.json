@@ -2447,7 +2447,8 @@
       97
     ],
     "missing_step_done_markers": 2,
-    "other_register_writes": "19 transitions also include non-pair writes. The map is for the 0x6C/0x6D pair only; 0x7C/0x7D and other callback effects remain unassigned."
+    "other_register_writes": "19 transitions also include non-pair writes. The map is for the 0x6C/0x6D pair only; 0x7C/0x7D and other callback effects remain unassigned.",
+    "note": "Two of 200 planned transitions lack STEP_DONE/display markers. All 128 pair states and all 100 display values nevertheless appear among the 198 state-bearing transition records; this limits step-marker completeness, not observed domain coverage."
   },
   "limits": [
     "The dispatch trace covers HFD 31→32 only; complete pair state coverage comes from the existing full-range OS capture, with direct callback corroboration at one transition.",
