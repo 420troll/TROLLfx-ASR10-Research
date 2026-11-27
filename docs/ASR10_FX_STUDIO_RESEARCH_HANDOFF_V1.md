@@ -29,7 +29,7 @@ The JSON records exact source paths, commits, hashes, evidence pointers, and exp
 ## Snapshot identity
 
 - Research integration branch: `research/asr10-hardware-functional-gap`
-- Current integrated source head: `ffcb6b2`
+- Current integrated source head: `d7ad2b0`
 - Studio catalog SHA-256 at original handoff: `d28305bb0a23e10daecdf33a0f61423c06c5c44533d15b8ad4aa11536f8faf5c`
 
 ## Original-OS reference compiler increment
@@ -38,7 +38,7 @@ The research branch now includes a conservative evidence compiler at `tools/orig
 
 ## Original OS calculation trace and ES5510 pipeline update (2026-11-27)
 
-Machine-readable handoff SHA-256: `5a71596fdc318b41541926d502c89eb867a449ffdcf51a1ac0c974f00acec0fb`.
+Machine-readable handoff SHA-256: `9cd6d2f9f3de60cbd9a48cca5ce3ea503c632b583ac98aa0820b8f00c3d0c8e8`.
 
 HALL Variation 1's original OS 3.53 callback for the GPR `0x5B` DECAY/LFD packed value is now decoded. Dispatcher `0x71C2` reads selector byte 5 from the operation stream at `A3+8`; table `0xFFFF8048 + 0x14` resolves to callback `0xFFF97922`. The callback treats DECAY as unsigned `d` and LFD as signed 8-bit `r`, computes `t=r+d`, clamps `t` to `[0,127]`, then subtracts `d`. The 24-bit write is `((q & 0xff)<<16) | low`, where `q=clamp(t,0,127)-d`; `low=0` only for `t<0` (the `MOVEQ` lower-clamp branch clears the saved DECAY byte), otherwise `low=d`. There is no scale/multiply in this routine.
 
