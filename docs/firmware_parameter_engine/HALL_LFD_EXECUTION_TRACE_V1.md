@@ -52,13 +52,23 @@ FFF9795C  jsr     FFFF8030       ; host-write trampoline
 This code interprets the LFD state byte at `(A6+1)` as signed 8-bit (`EXT.W`), while DECAY at `(A6)` is zero-extended unsigned (`MOVEQ #0` then `MOVE.B`). Let `r = sign_extend_i8(LFD_raw)` and `d = unsigned(DECAY_raw)`. The high payload byte produced for `0x5B` is:
 
 ```text
-q = clamp(r + d, 0, 127) - d
-GPR5B = (q & 0xff) << 16 | (d & 0xff)
+t = r + d
+q = clamp(t, 0, 127) - d
+GPR5B = (q & 0xff) << 16 | (0 if t < 0 else d)
 ```
 
-The lower `0..127` clamp applies to the intermediate sum; after subtracting `d`, the effective high byte is bounded to `[-d, 127-d]`. This is a concrete joint DECAY/LFD interaction, not a coefficient interpolation. In the captured interior point, `r=8`, `d=52`, therefore `q=8` and GPR `0x5B=0x080034`. At the DECAY raw `0x35` interaction captures, the same routine predicts `0xLL0035` with `q=clamp(r+53,0,127)-53`; the observed `+4/+5/+6` payloads `06/07/08` agree for the supplied states.
+The lower `0..127` clamp applies to the intermediate sum; after subtracting `d`, the effective high byte is bounded to `[-d, 127-d]`. The lower-bound branch (`t < 0`) uses `MOVEQ #0,D2`, clearing the preserved DECAY word too, so the GPR 0x5B low payload byte is zero in this branch. At `t == 0` the nonnegative path preserves `d`; the upper-clamp branch also retains `d`.
 
-The independent firmware caller-trace report is still needed to prove the callback stream byte `5` and the writes at the arithmetic callback's second trampoline call with register snapshots at each instruction. In the available CPU windows, the stream selector, computed table target `FFF97922`, both state bytes, execution of `FFF97922..FFF97934`, and the immediately following ordered `GPR 5B` payload are observed. The recovered static sequence plus matching live output strongly identifies this arithmetic path, but does not identify how the four coefficient GPRs are calculated or whether they are freshly recomputed versus resent from cached state.
+No scaling or multiplication appears in this joint register routine: it sign-extends the LFD raw byte and performs integer addition, clamping and subtraction. The original display-to-raw lookup is separate and is not recovered by this routine trace.
+
+This equation was checked against two existing range traces using `tools/parameter_controls/validate_hall_lfd_write_trace.py`:
+
+- LFD full-range sweep at fixed DECAY raw `0x34`: 385 completed steps across four segments, 385 matches, zero mismatches, zero missing writes. Its final restore is incomplete, so only completed steps are used.
+- DECAY full-range sweep at fixed LFD raw byte `0x08`: 197 completed steps spanning DECAY raw `0..127`, 197 matches, zero mismatches, zero missing writes. This includes low, middle and high DECAY values.
+
+Boundary checks at DECAY raw `0x34`: display `-41`, raw `0xCB`, gives sum `-1` and output `0xCC0000`; `-40`, raw `0xCC`, gives sum `0` and `0xCC0034`; `+59`, raw `0x4C`, gives sum `128` and `0x4B0034`; `+99`, raw `0x7F`, remains `0x4B0034`. The interior `r=8,d=52` gives `0x080034`. At high DECAY raw `0x7F`, LFD raw `8` gives `0x00007F`. Independent DECAY raw `0x35` captures at LFD `+4/+5/+6` match high-byte payloads `06/07/08` and low byte `35.
+
+The available CPU windows observe stream selector `5`, the computed table target `FFF97922`, both state bytes, execution through `FFF97934`, and the immediately following ordered GPR 0x5B payload. The CPU window ends at the first trampoline write; later arithmetic is decoded statically and validated against all completed sweep outputs, but a CPU snapshot at the second trampoline call would add direct dynamic register corroboration. This does not identify how the four coefficient GPRs are calculated or whether they are freshly recomputed versus resent from cached state.
 
 ## Executed instruction path
 
@@ -81,12 +91,17 @@ Primary focused trace (private; ROM/firmware payloads are not copied into this r
 - SHA-256: `7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713`
 - Parsed CPU trace: `.../lfd-edge-parsed-cpu-trace.json`
 - SHA-256: `628117f563bf71c87c9547dd9c24c991ac0e3bdc035da1c4527a8ee0217100ac`
+- Existing broad LFD sweep log: `.../slot-01-var1-low-freq-decay-range.log`, SHA-256 `878f885b556200f93126a131d5385bf841ac698a9bf5b5fbe68c232c57d42b57`.
+- Derived broad-sweep check: 385 completed steps; 418 5B writes; 385 matches; zero formula mismatches; zero completed steps without a correlated write.
+- Existing full DECAY sweep log: `/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v4-hall-decay-instruction-trace/slot-01-var1-decay-time-range.log`, SHA-256 `eedb43a1278cd7f179a8b596c583882a8935e19c1c7e9be1247e9a0df9f2a8cd`.
+- DECAY sweep parsed CPU trace SHA-256: `127cd0ecbe5ef87848cfd85cff6fba27e00fa988caa0e8bd07cf826db0ae86f0`.
+- Derived DECAY check: 197 completed steps; 229 5B writes; 197 matches; zero formula mismatches; zero completed steps without a correlated write. DECAY raw covered `0..127`, with LFD raw byte `0x08` held fixed.
 - Post-run OS RAM snapshot used for Ghidra instruction decoding: `.../os-ram-after-edge.bin`
 - SHA-256: `310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e`
 - Trace harness source: full-factory-recovery commit `64d893ff6c396c366d13187db27e40601d41da14`, `src/asr10.cpp`, SHA-256 `83495bc7808d8130fe3bb81b907408550b113c3b6dd837483b4976990a290b7f`; caller tracing enabled with `ESP_CALLER_TRACE=1`.
 - Ghidra: 12.1.4, Motorola 68000 big-endian. Analysis used only the post-run RAM snapshot and loaded boot-ROM mapping; no firmware bytes are published here.
 
-The raw per-step host-write rows in the private log are at cycles `448347448` onward for the first decrement group and `452703998` onward for the reverse group. Parsed windows record the memory byte transition at the preceding cycles listed above. Each pair was repeated twice in the same run. The broader sweep log is not used to claim full-range LFD completion.
+The raw per-step host-write rows in the private log are at cycles `448347448` onward for the first decrement group and `452703998` onward for the reverse group. Parsed windows record the memory byte transition at the preceding cycles listed above. Each pair was repeated twice in the same run. The broad LFD sweep is used only for its 385 completed steps; its final restoration is incomplete and it is not claimed complete.
 
 Independent DECAY/LFD grid reported by the parameter-recovery owner:
 
@@ -110,6 +125,6 @@ The emulator trace itself can be parsed using the existing `tools/parameter_cont
 
 ## Limits / next useful trace
 
-- Supported here: LFD signed-byte interpretation and the exact GPR `0x5B` saturation arithmetic; LFD `+4..+6` examples; DECAY raw `0x34..0x35` in the low byte; repeated reversible `+6/+5` paths at fixed DECAY raw `0x34`.
-- Not supported: a complete legal-domain display/raw mapping, low/mid/high DECAY boundary validation, reverse edit ordering across a two-parameter grid, coefficient formulas for GPRs `0x03/0x04/0x05`, or generalization to other variations/effects.
-- Validate arithmetic at negative and positive saturation boundaries with controlled same-checkpoint edits, both DECAY-first and LFD-first, at low/mid/high DECAY values. Add CPU snapshots for the callback's second host-write call if full register-state corroboration is needed. To resolve coefficient recalculation versus cache re-emission, compare executed reads/writes for GPRs `0x03/0x04/0x05` across those same transitions.
+- Supported here: LFD signed-byte interpretation and exact GPR `0x5B` saturation arithmetic over 385 completed LFD steps at DECAY raw `0x34` and 197 completed DECAY steps over raw `0..127` at LFD raw `0x08`, plus the DECAY raw `0x35` LFD `+4..+6` grid.
+- Not supported: explicit two-parameter edit-order equivalence from matched starting checkpoints, coefficient formulas for GPRs `0x03/0x04/0x05`, or generalization to other variations/effects.
+- Next, capture the same target setting via DECAY-first and LFD-first edits from a matched checkpoint. Add CPU snapshots at the callback's second host-write call if stronger dynamic register corroboration is required. Compare executed reads/writes for GPRs `0x03/0x04/0x05` to resolve recomputation versus cached re-emission.

@@ -13,9 +13,16 @@
     "base_address_at_host_trace": "0x02A6ED",
     "decay_byte_offset": 0,
     "lfd_byte_offset": 1,
-    "decay_raw_domain_proven_here": [52, 53],
-    "lfd_raw_examples_proven_here": [6, 7, 8],
-    "scope_note": "LFD raw examples 6..8 correspond to captured display +4..+6 in the supplied runs; no full display/raw transform is asserted."
+    "decay_raw_domain_proven_here": [
+      0,
+      127
+    ],
+    "lfd_raw_examples_proven_here": [
+      0,
+      127
+    ],
+    "scope_note": "DECAY raw spans 0..127 at fixed LFD raw 0x08 in the existing DECAY sweep; LFD is swept at fixed DECAY raw 0x34. The interaction is not a two-dimensional target-order grid.",
+    "lfd_raw_domain_note": "Captured OS raw state is interpreted as signed i8 in the joint routine. Completed LFD display sweep steps expose 251 distinct raw-byte values; five byte codes were not observed in the completed step samples, so do not call this a complete 256-state raw sweep."
   },
   "lfd_state_edit": {
     "observed_ram_address": "0x02A6EE",
@@ -24,14 +31,20 @@
       "instruction_bytes": "5316",
       "decoded_instruction": "subq.b #1,(A6)",
       "cycles_first_loop": 448345454,
-      "transition": {"before": "0x08", "after": "0x07"}
+      "transition": {
+        "before": "0x08",
+        "after": "0x07"
+      }
     },
     "increment": {
       "pc": "0x0050D8",
       "instruction_bytes": "5216",
       "decoded_instruction": "addq.b #1,(A6)",
       "cycles_first_loop": 452702034,
-      "transition": {"before": "0x07", "after": "0x08"}
+      "transition": {
+        "before": "0x07",
+        "after": "0x08"
+      }
     },
     "repeat_count": 2,
     "signedness": "The downstream GPR 0x5B routine sign-extends the LFD byte with EXT.W; the edit instruction itself changes the byte by exactly one."
@@ -46,32 +59,204 @@
       "resolved_target": "0xFFF97922"
     },
     "routine": "0xFFF97922..0xFFF9795C",
-    "formula": "r=sign_extend_i8(lfd_raw); d=unsigned(decay_raw); q=clamp(r+d,0,127)-d; gpr5b=((q & 0xff)<<16)|(d & 0xff)",
-    "intermediate_clamp": {"minimum": 0, "maximum": 127, "signed_word": true},
+    "formula": "t=sign_extend_i8(lfd_raw)+unsigned(decay_raw); q=clamp(t,0,127)-decay_raw; packed_decay=(0 if t<0 else decay_raw); gpr5b=((q & 0xff)<<16)|(packed_decay & 0xff)",
+    "intermediate_clamp": {
+      "minimum": 0,
+      "maximum": 127,
+      "signed_word": true
+    },
     "effective_lfd_byte_bounds": "[-d, 127-d]",
+    "scaling": "No scale/multiply is applied in this joint GPR routine: LFD raw byte is sign-extended as an integer, added to unsigned DECAY raw, clamped, then DECAY is subtracted.",
     "crosscheck": [
-      {"decay_raw": 52, "lfd_raw": 8, "display_lfd": "+6", "calculated_q": 8, "observed_gpr5b": "0x080034"},
-      {"decay_raw": 52, "lfd_raw": 7, "display_lfd": "+5", "calculated_q": 7, "observed_gpr5b": "0x070034"},
-      {"decay_raw": 53, "lfd_raw": 8, "display_lfd": "+6", "calculated_q": 8, "observed_gpr5b": "0x080035"},
-      {"decay_raw": 53, "lfd_raw": 7, "display_lfd": "+5", "calculated_q": 7, "observed_gpr5b": "0x070035"},
-      {"decay_raw": 53, "lfd_raw": 6, "display_lfd": "+4", "calculated_q": 6, "observed_gpr5b": "0x060035"}
+      {
+        "decay_raw": 52,
+        "lfd_raw": 8,
+        "display_lfd": "+6",
+        "calculated_q": 8,
+        "observed_gpr5b": "0x080034"
+      },
+      {
+        "decay_raw": 52,
+        "lfd_raw": 7,
+        "display_lfd": "+5",
+        "calculated_q": 7,
+        "observed_gpr5b": "0x070034"
+      },
+      {
+        "decay_raw": 53,
+        "lfd_raw": 8,
+        "display_lfd": "+6",
+        "calculated_q": 8,
+        "observed_gpr5b": "0x080035"
+      },
+      {
+        "decay_raw": 53,
+        "lfd_raw": 7,
+        "display_lfd": "+5",
+        "calculated_q": 7,
+        "observed_gpr5b": "0x070035"
+      },
+      {
+        "decay_raw": 53,
+        "lfd_raw": 6,
+        "display_lfd": "+4",
+        "calculated_q": 6,
+        "observed_gpr5b": "0x060035"
+      },
+      {
+        "decay_raw": 52,
+        "lfd_raw": 203,
+        "display_lfd": "-41",
+        "signed_sum": -1,
+        "calculated_q": -52,
+        "observed_gpr5b": "0xCC0000"
+      },
+      {
+        "decay_raw": 52,
+        "lfd_raw": 204,
+        "display_lfd": "-40",
+        "signed_sum": 0,
+        "calculated_q": -52,
+        "observed_gpr5b": "0xCC0034"
+      },
+      {
+        "decay_raw": 52,
+        "lfd_raw": 76,
+        "display_lfd": "+59",
+        "signed_sum": 128,
+        "calculated_q": 75,
+        "observed_gpr5b": "0x4B0034"
+      },
+      {
+        "decay_raw": 52,
+        "lfd_raw": 127,
+        "display_lfd": "+99",
+        "signed_sum": 179,
+        "calculated_q": 75,
+        "observed_gpr5b": "0x4B0034"
+      }
     ],
-    "formula_limits": "Exact decoded code plus in-range live output agreement; no negative or positive saturation boundary sample has yet been captured."
+    "formula_limits": "Decoded code and both existing one-dimensional sweeps agree: LFD range at DECAY raw 52 (385 completed steps) and DECAY raw 0..127 at LFD raw 8 (197 completed steps). Includes both LFD saturation branches and high DECAY. The LFD sweep did not observe every possible raw byte; no matched-start two-parameter edit-order grid yet.",
+    "packing_branch": {
+      "if_sum_below_zero": "MOVEQ #0,D2 clears the saved DECAY word; low payload byte is zero after SUB.W and SWAP",
+      "if_sum_zero_or_positive": "preserved DECAY word remains in low payload byte",
+      "if_sum_above_127": "q is 127-decay; DECAY low byte remains"
+    },
+    "full_range_validation": {
+      "private_trace": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/slot-01-var1-low-freq-decay-range.log",
+      "sha256": "878f885b556200f93126a131d5385bf841ac698a9bf5b5fbe68c232c57d42b57",
+      "completed_steps": 385,
+      "total_5b_writes": 418,
+      "matched_step_writes": 385,
+      "formula_mismatches": 0,
+      "steps_without_write": 0,
+      "decay_raw_fixed": 52,
+      "segments": {
+        "to_max": 93,
+        "to_origin": 92,
+        "to_min": 105,
+        "restore": 95
+      },
+      "scope": "Completed LFD steps at fixed DECAY raw 52; broad log final restore incomplete.",
+      "unique_lfd_raw_state_bytes": 251,
+      "fixed_decay_raw": 52,
+      "lower_clamp_examples": [
+        {
+          "display": "-41",
+          "lfd_raw_byte": "0xCB",
+          "signed_sum": -1,
+          "gpr5b": "0xCC0000"
+        },
+        {
+          "display": "-40",
+          "lfd_raw_byte": "0xCC",
+          "signed_sum": 0,
+          "gpr5b": "0xCC0034"
+        }
+      ],
+      "upper_clamp_examples": [
+        {
+          "display": "+59",
+          "lfd_raw_byte": "0x4C",
+          "signed_sum": 128,
+          "gpr5b": "0x4B0034"
+        },
+        {
+          "display": "+99",
+          "lfd_raw_byte": "0x7F",
+          "signed_sum": 179,
+          "gpr5b": "0x4B0034"
+        }
+      ]
+    },
+    "decay_range_validation": {
+      "private_trace": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v4-hall-decay-instruction-trace/slot-01-var1-decay-time-range.log",
+      "sha256": "eedb43a1278cd7f179a8b596c583882a8935e19c1c7e9be1247e9a0df9f2a8cd",
+      "parsed_trace_sha256": "127cd0ecbe5ef87848cfd85cff6fba27e00fa988caa0e8bd07cf826db0ae86f0",
+      "completed_steps": 197,
+      "total_5b_writes": 229,
+      "matched_step_writes": 197,
+      "formula_mismatches": 0,
+      "steps_without_write": 0,
+      "decay_raw_min_max": [
+        0,
+        127
+      ],
+      "lfd_raw_fixed": 8,
+      "scope": "Four completed native edit segments; both saturation and interior values matched. This is not a two-parameter order grid.",
+      "high_decay_example": {
+        "decay_raw": 127,
+        "lfd_raw": 8,
+        "signed_sum": 135,
+        "calculated_q": 0,
+        "observed_gpr5b": "0x00007F"
+      }
+    }
   },
   "ordered_writes_decay_raw_52": {
     "lfd_raw_8": [
-      {"gpr": "0x6E", "value_24bit": "0x340000"},
-      {"gpr": "0x5B", "value_24bit": "0x080034"},
-      {"gpr": "0x03", "value_24bit": "0x340000"},
-      {"gpr": "0x04", "value_24bit": "0xCC0000"},
-      {"gpr": "0x05", "value_24bit": "0x6ADFFF"}
+      {
+        "gpr": "0x6E",
+        "value_24bit": "0x340000"
+      },
+      {
+        "gpr": "0x5B",
+        "value_24bit": "0x080034"
+      },
+      {
+        "gpr": "0x03",
+        "value_24bit": "0x340000"
+      },
+      {
+        "gpr": "0x04",
+        "value_24bit": "0xCC0000"
+      },
+      {
+        "gpr": "0x05",
+        "value_24bit": "0x6ADFFF"
+      }
     ],
     "lfd_raw_7": [
-      {"gpr": "0x6E", "value_24bit": "0x340000"},
-      {"gpr": "0x5B", "value_24bit": "0x070034"},
-      {"gpr": "0x03", "value_24bit": "0x340000"},
-      {"gpr": "0x04", "value_24bit": "0xCC0000"},
-      {"gpr": "0x05", "value_24bit": "0x6ADFFF"}
+      {
+        "gpr": "0x6E",
+        "value_24bit": "0x340000"
+      },
+      {
+        "gpr": "0x5B",
+        "value_24bit": "0x070034"
+      },
+      {
+        "gpr": "0x03",
+        "value_24bit": "0x340000"
+      },
+      {
+        "gpr": "0x04",
+        "value_24bit": "0xCC0000"
+      },
+      {
+        "gpr": "0x05",
+        "value_24bit": "0x6ADFFF"
+      }
     ]
   },
   "evidence": {
@@ -89,9 +274,9 @@
     "payload_policy": "No ROM, RAM, factory package, manual, or full trace payload is included in this repository."
   },
   "remaining": [
-    "Capture signed negative and positive saturation boundaries and verify the clamp against live GPR 0x5B output.",
-    "Capture low/mid/high DECAY values and edit both parameters in both orders from matched checkpoints.",
-    "Trace producer/reads for GPR 0x03, 0x04, 0x05 to establish recalculation versus cached re-emission.",
-    "Recover complete LFD display-to-raw conversion separately; this report only establishes raw-byte edit arithmetic and the GPR 0x5B joint clamp."
+    "Capture the same target DECAY/LFD setting via both DECAY-first and LFD-first edits from a matched checkpoint.",
+    "Trace producer and reads/writes for GPR 0x03, 0x04, and 0x05 to establish recomputation versus cached re-emission.",
+    "Recover original display-to-raw conversion and explain skipped raw codes/direction-sensitive duplicate display states.",
+    "Do not generalize this HALL Variation 1 routine or mapping to another variation or effect without independent evidence."
   ]
 }
