@@ -1,0 +1,66 @@
+{
+  "schema": "trollfx.asr10.parameter_catalog_capture_crosswalk.v1",
+  "title": "Manual HALL parameter inventory compared with original OS evidence",
+  "generated_utc": "2026-11-27",
+  "scope": {
+    "catalog": "50 ROM factory effects; 908 documented parameter entries",
+    "effect_slot": 1,
+    "effect": "HALL REVERB",
+    "os": "ASR-10 OS 3.53",
+    "variation_coverage": "Most full-range captures and all direct dispatch examples below are Variation 1. A separate Variation 2 full sweep exists for DETUNE RATE only.",
+    "page_semantics": "page is the manual PDF page, not an editor-page index",
+    "lcd_semantics": "Names below are the manual/catalog labels associated with the named capture. Existing machine-readable range captures primarily record displayed numeric values; they do not preserve a complete raw LCD text transcript for every transition."
+  },
+  "provenance": {
+    "manual_catalog_path": "docs/parameter_recovery/ASR10_MANUAL_FX_PARAMETER_CATALOG_DRAFT.json",
+    "manual_catalog_sha256": "2e46c314f8ba742a1c8905296dc20979200ce4e7c3c35266ce6b8fb1c555b627",
+    "manual_catalog_source_commit": "6b131d8f497183c4f0be21c2700613e7e1753c1a",
+    "integrated_handoff_path": "docs/ASR10_FX_STUDIO_RESEARCH_HANDOFF_V1.json",
+    "integrated_handoff_sha256": "65bd398101be54991968bbdc586104aea8dc1bd7cd7981c482dfbbb24d5f35ec",
+    "integrated_handoff_worktree_head": "5da8548bb79e6d41fe1193ae981aab94d67870e8",
+    "supporting_artifacts": [
+      {"path":"docs/firmware_parameter_engine/HALL_LFD_EXECUTION_TRACE_V1.json","role":"DECAY/LFD state layout, dispatcher, arithmetic and limits"},
+      {"path":"docs/hall_interaction_recovery/HALL_HFD_REGISTER_PAIR_MAP_V1.json","role":"HFD display/raw pair coverage and independent QA status"},
+      {"path":"docs/firmware_parameter_engine/HALL_HFD_SELECTOR0A_HANDLER_V1.json","role":"HFD 31-to-32 direct handler and ordered writes"},
+      {"path":"docs/hall_interaction_recovery/HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json","role":"matched DIFFUSION midpoint dispatch and ordered GPR writes"},
+      {"path":"docs/hall_interaction_recovery/HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json","role":"matched BANDWIDTH midpoint dispatch and ordered GPR writes"},
+      {"path":"docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.json","role":"cross-control dispatch attribution and interpretation boundaries"}
+    ],
+    "private_capture_policy": "Private logs, ROMs, firmware and copyrighted source assets remain at their existing local paths and are not copied into this artifact. The cited tracked evidence records their hashes where available."
+  },
+  "entries": [
+    {
+      "manual_name":"DECAY TIME","manual_range":"0 to 99","manual_pdf_page":99,"capture_name":"DECAY TIME","lcd_text_capture":"Numeric display range is represented in the identified DECAY capture; complete per-step LCD text transcript is not embedded.","variation_evidence":[1],"display_capture":{"status":"complete","display_values":100,"raw_states":128,"direction_sensitive_duplicates":true},"firmware":{"parameter_state":"A6+0 unsigned byte; demonstrated raw domain 0..127","dispatcher":"0x71C2 operation stream; selector 0x03; descriptor A3=0x02A4BE; target 0xFFF9792C","ordered_gpr_group":["0x6E","0x5B","0x03","0x04","0x05"],"mapping_status":"original OS mapping recovered; complete ordered group; DECAY/LFD shares the 0x5B calculation"},"asremu":{"production":"production implementation; 0..99 and 128 raw states","audio":"production audio and Force verified","state":"production saved-state support retained"},"gaps":["Other HALL variations are not covered by the production mapping."]
+    },
+    {
+      "manual_name":"LOW FREQ DECAY","manual_range":"-99 to +99","manual_pdf_page":99,"capture_name":"LOW FREQ DECAY","lcd_text_capture":"Numeric display sweep and +6-to-+5 reverse edge are captured; full LCD text transcript is not embedded.","variation_evidence":[1],"display_capture":{"status":"full display traversal with direct +5/down edge recovered","display_values":199,"direction_dependent_points":29,"unique_raw_bytes_observed":251,"raw_byte_domain_complete":false},"firmware":{"parameter_state":"A6+1 signed i8 LFD; A6+0 unsigned DECAY","dispatcher":"0x71C2, selector 0x05, table target 0xFFF97922","arithmetic":"t=sign_extend_i8(lfd_raw)+unsigned(decay_raw); q=clamp(t,0,127)-decay_raw; GPR 0x5B packs q in high byte and DECAY low byte when t>=0","observed_register_group":["0x6E","0x5B","0x03","0x04","0x05"],"mapping_status":"joint 0x5B arithmetic decoded and checked against captured one-dimensional sweeps; other four writes accompany edits but whether recalculated or refreshed is unresolved"},"asremu":{"production":"not integrated as an independent production control","audio":"temporary research-runtime A/B only; not production VST or Force"},"gaps":["Not all 256 LFD raw bytes were observed.","No matched-checkpoint two-parameter edit-order grid establishes complete joint behavior.","Do not use the shared five-write group as an independent parameter map without preserving DECAY/LFD interaction semantics."]
+    },
+    {
+      "manual_name":"DIFFUSION","manual_range":"0 to 99","manual_pdf_page":99,"capture_name":"DIFFUSION","lcd_text_capture":"Numeric full-range capture; direct matched transition is 50 to 51.","variation_evidence":[1],"display_capture":{"status":"full directional map","display_values":100,"direction_dependent_points":28,"boundary_transitions":"0/up and 99/down were not observed in cited capture"},"firmware":{"midpoint_edit":"50 to 51","dispatcher":"0x71C2 selector 0x06; A3=0x02A4E6; A6=0x02A6EF; target 0xFFF97982","ordered_gpr_writes":[{"gpr":"0x07","value":"0x410000"},{"gpr":"0x09","value":"0xBF0000"},{"gpr":"0x0A","value":"0x5EFDFF"},{"gpr":"0x0B","value":"0x33CC00"},{"gpr":"0x0C","value":"0xCC3400"},{"gpr":"0x14","value":"0x6B0A2A"}],"mapping_status":"one matched, ordered OS operation group; no complete coefficient formula or register semantics claimed"},"asremu":{"production":"not integrated","audio":"sparse native research audio only; not production VST/Force"},"gaps":["Captured full-range values are not yet a reusable verified transformation.","No complete boundary transition coverage, production state test or hardware validation."]
+    },
+    {
+      "manual_name":"HI FREQ DAMPING","manual_range":"0 to 99","manual_pdf_page":99,"capture_name":"HI FREQ DAMPING","lcd_text_capture":"Full display-to-pair map; direct handler corroboration at 31 to 32.","variation_evidence":[1],"display_capture":{"status":"complete OS-captured pair map","display_values":100,"pair_states":128,"directional_duplicate_displays":28,"step_records":198,"planned_step_records":200},"firmware":{"raw_pair":"q from captured high byte of GPR 0x6D; 0x6D=q<<16; 0x6C=0x7fffff-(q<<16)","dispatch":"0x71C2 selector 0x0A, target 0xFFF97A2C; direct edit sample state byte 0x28 to 0x29","ordered_writes_31_to_32":[{"gpr":"0x6D","from":"0x280000","to":"0x290000"},{"gpr":"0x6C","from":"0x57FFFF","to":"0x56FFFF"}],"mapping_status":"full OS register-pair map and one direct dispatch corroboration; helper transform and 0x7C/0x7D associations unresolved"},"asremu":{"production":"only the historical narrow 31/32 path; full range not production-integrated","audio":"no full-range production audio validation","hardware":"user reported hardware control restricted to approximately 30/31"},"gaps":["Additional 0x7C/0x7D and other callback writes are unattributed.","No other variation coverage, persistence validation or full-range production audio test."]
+    },
+    {
+      "manual_name":"HI FREQ BANDWIDTH","manual_range":"0 to 99","manual_pdf_page":99,"capture_name":"HI FREQ BANDWIDTH","lcd_text_capture":"Full numeric map assembled from two spans; direct matched edit at 50 to 51.","variation_evidence":[1],"display_capture":{"status":"two-span full-range map with exact overlap at 50","display_values":100,"direction_dependent_points":28,"noted_startup_live_difference":"display 86 startup and live writes are distinct"},"firmware":{"midpoint_edit":"50 to 51","dispatcher":"0x71C2 selector 0x0A; A3=0x02A502; A6=0x02A6F1; target 0xFFF97A2C","ordered_gpr_writes":[{"gpr":"0x02","value":"0x410000"},{"gpr":"0x00","value":"0x3EFFFF"}],"mapping_status":"capture candidate group; GPR 0x02 is an implicit delay-memory offset input at microprogram PC02, while the audible role is unresolved; no coefficient formula claimed"},"asremu":{"production":"not integrated","audio":"no production VST/audio validation"},"gaps":["Two-span map still needs independent end-to-end QA.","Microprogram address generation and audible effect of GPR 0x02 remain unresolved.","No production state or hardware validation."]
+    },
+    {
+      "manual_name":"DETUNE RATE","manual_range":"0 to 99","manual_pdf_page":99,"capture_name":"DETUNE RATE","lcd_text_capture":"Full display sweeps are recorded for Variations 1 and 2; full LCD strings are not embedded.","variation_evidence":[1,2],"display_capture":{"variation_1":{"status":"full OS display sweep","values":100},"variation_2":{"status":"separate full OS sweep; do not reuse Variation 1 map without proof","values":100}},"firmware":{"candidate":"selector 0x0B to target 0xFFF97A4E; GPR 0x6A candidate; observed 198/200 transition records","mapping_status":"candidate dispatch/register association only; executed handler and coefficient transform unverified"},"asremu":{"production":"not verified as full-range control","audio":"not verified"},"gaps":["No direct handler-correlated matched transaction was established in cited handoff.","Variation-specific mapping relationship is unknown."]
+    },
+    {
+      "manual_name":"DETUNE AMT","manual_range":"0 to 99","manual_pdf_page":100,"capture_name":"DETUNE AMT","lcd_text_capture":"Variation 1 full display/raw sweep; LCD strings are not embedded.","variation_evidence":[1],"display_capture":{"status":"full OS display/raw sweep","values":100,"direction_dependent_displays":28,"transition_records":"198/200"},"firmware":{"candidate":"selector 0x0C to target 0xFFF97A66; GPR 0x68 candidate","mapping_status":"candidate selector/register association only; executed handler and coefficient transform unverified"},"asremu":{"production":"not verified as full-range control","audio":"not verified"},"gaps":["No direct matched handler-to-write group validation.","No other variation coverage, production integration or audio validation."]
+    },
+    {
+      "manual_name":"PRE-DELAY TIME","manual_range":"ROOM and HALL REVERB Range:  0 to 500","manual_pdf_page":100,"capture_name":"PRE-DELAY TIME","lcd_text_capture":"Displayed numeric range captured from 0 through 500; units are not established by this catalog/capture crosswalk.","variation_evidence":[1],"display_capture":{"status":"full displayed range","values":501,"transition_records":"1000/1002"},"firmware":{"candidate":"selector 0x07 to target 0xFFF979CC; GPRs 0x01/0x08 candidates","mapping_status":"candidate selector/register association only; executed handler and coefficient transform unverified"},"asremu":{"production":"not verified as a full-range control","audio":"not verified"},"gaps":["No direct matched handler-to-write group validation.","Units, timing, variation behavior and coefficient transformation are not established.","No production integration or audio validation."]
+    }
+  ],
+  "summary": {
+    "manual_hall_controls": 8,
+    "variation_1_full_display_capture_controls": 8,
+    "variation_2_capture_controls": 1,
+    "direct_matched_handler_or_dispatch_examples": ["DECAY TIME", "LOW FREQ DECAY", "DIFFUSION", "HI FREQ DAMPING", "HI FREQ BANDWIDTH"],
+    "full_range_production_audio_and_hardware_verified": ["DECAY TIME"],
+    "other_controls_are_os_capture_or_candidate_evidence_only": ["LOW FREQ DECAY", "DIFFUSION", "HI FREQ DAMPING", "HI FREQ BANDWIDTH", "DETUNE RATE", "DETUNE AMT", "PRE-DELAY TIME"],
+    "important_caveat": "Full numeric display capture does not imply a recovered formula, complete DSP register group, production integration, or audible correctness. Capture inventory labels are not proof that every LCD character was recorded."
+  }
+}
