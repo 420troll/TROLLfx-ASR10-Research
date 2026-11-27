@@ -97,6 +97,55 @@
     "evidence_artifact": "HALL_LFD_EXECUTION_TRACE_V1.md",
     "scope_warning": "This does not establish any of the three controls above uses this selector or target."
   },
+  "decay_lfd_five_write_review": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "edit": "LFD raw byte 0x08 -> 0x07 at 0x02A6EE, DECAY raw byte 0x34 held",
+    "dispatches_in_cpu_windows": [
+      {
+        "a3_descriptor": "0x02A4B2",
+        "a6_at_dispatch": "0x02A6EC",
+        "selector_byte_a3_plus_8": "0x0F",
+        "table_base": "0xFFFF8048",
+        "table_offset": "0x3C",
+        "target": "0xFFF978DE",
+        "operation_identity": null
+      },
+      {
+        "a3_descriptor": "0x02A4BE",
+        "a6_at_dispatch": "0x02A6ED",
+        "selector_byte_a3_plus_8": "0x03",
+        "table_base": "0xFFFF8048",
+        "table_offset": "0x0C",
+        "target": "0xFFF9792C",
+        "operation_identity": "DECAY descriptor enters shared DECAY/LFD arithmetic body"
+      },
+      {
+        "a3_descriptor": "0x02A4D2",
+        "a6_at_dispatch": "0x02A6EE",
+        "selector_byte_a3_plus_8": "0x05",
+        "table_base": "0xFFFF8048",
+        "table_offset": "0x14",
+        "target": "0xFFF97922",
+        "operation_identity": "LFD descriptor wrapper adjusts A6 and enters shared DECAY/LFD body"
+      }
+    ],
+    "write_snapshots": [
+      {"cycles": 448347448, "gpr": "0x6E", "value24": "0x00340000", "a2": "0x02A4DC", "a3": "0x02A4D2", "a6_at_host_call": "0x02A6ED", "stack_return_pc": "0xFFF97938", "selector_attribution": "selector 0x05 callback directly supported by the matching CPU window"},
+      {"cycles": 448348868, "gpr": "0x5B", "value24": "0x00070034", "a2": "0x02A4DD", "a3": "0x02A4D2", "a6_at_host_call": "0x02A6ED", "stack_return_pc": "0xFFF97960", "selector_attribution": "selector 0x05 callback directly supported by shared descriptor context and return sequence"},
+      {"cycles": 448350494, "gpr": "0x03", "value24": "0x00340000", "a2": "0x02A4E2", "a3": "0x02A4D2", "a6_at_host_call": "0x02A6ED", "stack_return_pc": "0xFFF979B6", "selector_attribution": null},
+      {"cycles": 448351842, "gpr": "0x04", "value24": "0x00CC0000", "a2": "0x02A4E3", "a3": "0x02A4D2", "a6_at_host_call": "0x02A6ED", "stack_return_pc": "0xFFF979BE", "selector_attribution": null},
+      {"cycles": 448353190, "gpr": "0x05", "value24": "0x006ADFFF", "a2": "0x02A4E4", "a3": "0x02A4D2", "a6_at_host_call": "0x02A6ED", "stack_return_pc": "0xFFF979C6", "selector_attribution": null}
+    ],
+    "conclusion": "GPR 0x6E and 0x5B are directly tied to selector 0x05. GPR 0x03/0x04/0x05 share the same A3/A2 stream context in ESPCALL snapshots but the available CPU window does not cover their producing instructions; same outer operation is plausible, not proven. Do not infer one atomic callback group or any cached-versus-recomputed behavior.",
+    "provenance": {
+      "raw_log_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log",
+      "raw_log_sha256": "7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713",
+      "parsed_trace_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-parsed-cpu-trace.json",
+      "parsed_trace_sha256": "628117f563bf71c87c9547dd9c24c991ac0e3bdc035da1c4527a8ee0217100ac",
+      "matched_window_end_cycles": 448347448
+    }
+  },
   "next_capture_requirements": [
     "HFD one-edit CPU trace with A3+8 selector observation, table target, live raw-state address and execution through the host-write trampoline",
     "DIFFUSION one-edit CPU trace with the same fields",
