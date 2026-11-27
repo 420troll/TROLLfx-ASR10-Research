@@ -29,6 +29,7 @@ class ReleaseInfraTests(unittest.TestCase):
         self.assertTrue(all(value==-1 for entry in qlinks['Screen Mode Q-Links']['map']
                             for value in entry['Q-Links'].values()))
         self.assertTrue(all(value==-1 for value in qlinks['Program Mode Q-Links'].values()))
+        self.assertEqual(build_release.locked_hardware_qlink_maps(qlinks),[[-1]*16,[-1]*16])
 
     def test_sdk_discovery_finds_valid_checkout(self):
         try: sdk=build_release.discover_sdk(None)

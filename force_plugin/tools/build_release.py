@@ -88,6 +88,21 @@ def unassign_hardware_qlinks(qlink_data: dict) -> None:
     if not isinstance(program,dict): raise RuntimeError("SDK Q-Links.json lacks Program Mode map")
     for name in link_names: program[name]=-1
 
+def locked_hardware_qlink_maps(qlink_data: dict) -> list[list[int]]:
+    """Return the exact serialized Screen Mode Q-Link assignments for provenance."""
+    screen=qlink_data.get("Screen Mode Q-Links", {})
+    maps=screen.get("map", [])
+    link_names=[f"Q-Link {number}" for number in range(1,17)]
+    if not maps:
+        raise RuntimeError("SDK Q-Links.json lacks Screen Mode map entries")
+    result=[]
+    for entry in maps:
+        qmap=entry.get("Q-Links") if isinstance(entry,dict) else None
+        if not isinstance(qmap,dict) or any(qmap.get(name) != -1 for name in link_names):
+            raise RuntimeError("touchscreen-first package requires every Screen Mode Q-Link unassigned")
+        result.append([int(qmap[name]) for name in link_names])
+    return result
+
 def make_patched_sdk_overlay(base_sdk: Path) -> tuple[Path, str]:
     """Copy the pinned SDK to an isolated temp tree and apply the repository patch."""
     commit=git_value(base_sdk,"rev-parse","HEAD")
@@ -280,6 +295,7 @@ def main():
         unassign_hardware_qlinks(qlink_data)
         staged_qlinks.write_text(json.dumps(qlink_data,indent=2)+"\n")
         print("Touchscreen-first: all Screen Mode and Program Mode hardware Q-Links unassigned")
+        locked_q_link_maps = locked_hardware_qlink_maps(qlink_data)
         catalog_env=os.environ.copy(); catalog_env["TROLLFX_GENERATED_SKIN_DIR"]=str(staged_skins)
         catalog=run([sys.executable,ROOT/"force_plugin/tools/test_catalog.py"],cwd=ROOT,env=catalog_env,check=False)
         print(catalog.stdout,end="")
@@ -346,7 +362,7 @@ def main():
                 "migration_patch":"force_plugin/patches/mpc_plugin_legacy_state_migration.patch",
                 "migration_patch_sha256":digest(ROOT/"force_plugin/patches/mpc_plugin_legacy_state_migration.patch"),
                 "base_header_sha256":SDK_HEADER_BASE_SHA256,"patched_header_sha256":digest(sdk/"framework"/"mpc_plugin.h"),
-                "sdk_generated_q_link_maps":generated_maps,"locked_q_link_maps":[list(x) for x in expected_maps]},
+                "sdk_generated_q_link_maps":generated_maps,"locked_q_link_maps":locked_q_link_maps},
               "toolchain":{"kind":tc["kind"],"command":tc["command"],"version":tc["version"],"paths":tc.get("paths",{})},
               "engine":{"implementation":"native ES5510 + FactoryRuntime + validated package adapter",
                 "compiled_sources":["ASR10FXCollection.cpp","ES5510DSPBackend.cpp","ES5510FactoryPackageProvider.cpp","es5510_factory_runtime.cpp","es5510.cpp"],
