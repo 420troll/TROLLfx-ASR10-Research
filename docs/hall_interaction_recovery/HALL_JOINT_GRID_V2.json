@@ -1,0 +1,780 @@
+{
+  "schema": "asr10-hall-joint-grid-v2",
+  "status": "six_gated_hostlog_runs_succeeded_formula_unresolved",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": "1 FAVORITE REVERB",
+    "os": "ASR-10 OS 3.53",
+    "base_decay_displays": [
+      0,
+      50,
+      99
+    ],
+    "lfd_transition": "+4 to +5",
+    "edit_orders": [
+      "DECAY then LFD",
+      "LFD then DECAY"
+    ],
+    "same_startup_procedure": "fresh emulator boot, same ROM/OS/slot selector/edit path; no common checkpoint restore used"
+  },
+  "raw_state_context": {
+    "decay_matrix_path": "/home/gamer/research/private-results/asr10-v4-gui-independent/hall-decay-recheck-20261125/derived/HALL_DECAY_OS_TRANSITION_MATRIX_V1.json",
+    "decay_matrix_sha256": "e220a0a9a7c874d2d255316385c5261821ba60e447adc96702eb644f5c072a54",
+    "decay_raw_codes_for_displays": {
+      "0": [
+        0
+      ],
+      "50": [
+        64
+      ],
+      "99": [
+        127
+      ]
+    },
+    "lfd_internal_raw_codes": "not extracted by this host-write-only grid; existing CPU trace is separate evidence"
+  },
+  "result_summary": {
+    "all_six_runs_passed": true,
+    "target_each_transition_write_count": 5,
+    "common_order": [
+      "0x6E",
+      "0x5B",
+      "0x03",
+      "0x04",
+      "0x05"
+    ],
+    "order_comparison": "At each DECAY base, both edit orders reach the same final display state and same final 5-write payload. At base 0 and 50, the intermediate 0x5B high byte differs between LFD +4 and +5 (0x06 to 0x07); at high end, the captured transitions show a coupled/non-monotonic or quantized pattern and do not isolate a general LFD contribution."
+  },
+  "cases": [
+    {
+      "base_decay_display": 0,
+      "base_decay_raw_code_from_existing_matrix": 0,
+      "edit_order": "decay_first",
+      "variation_display": [],
+      "setup_state": {
+        "lfd_display_after_setup": "LOW FREQ DECAY=+4",
+        "decay_display_after_setup": "DECAY TIME=0",
+        "decay_setup_steps": 40,
+        "lfd_setup_transition_write_counts": [
+          516,
+          9
+        ]
+      },
+      "ordered_target_edits": [
+        {
+          "parameter_display_before": "DECAY TIME=0",
+          "parameter_display_after": "DECAY TIME=1",
+          "begin_cycles": 755580680,
+          "end_cycles": 755933084,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x010000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755598346,
+              "frame": 1477436
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x060001",
+              "writer_pc": "0xfff97792",
+              "cycle": 755599766,
+              "frame": 1477439
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x0C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755601390,
+              "frame": 1477442
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xF40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755605104,
+              "frame": 1477449
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x7EDFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 755606452,
+              "frame": 1477451
+            }
+          ]
+        },
+        {
+          "parameter_display_before": "LOW FREQ DECAY=+4",
+          "parameter_display_after": "LOW FREQ DECAY=+5",
+          "begin_cycles": 883715632,
+          "end_cycles": 884068006,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x010000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883732780,
+              "frame": 1715782
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x070001",
+              "writer_pc": "0xfff97792",
+              "cycle": 883734200,
+              "frame": 1715784
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x0C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883735824,
+              "frame": 1715787
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xF40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883738192,
+              "frame": 1715792
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x7EDFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 883739540,
+              "frame": 1715794
+            }
+          ]
+        }
+      ],
+      "raw_os_parameter_state": {
+        "captured_in_this_host_log_run": false,
+        "note": "Only displayed OS values and resulting ES5510 GPR payloads are captured in these six runs; use the existing CPU trace for internal raw-state attribution."
+      },
+      "capture": {
+        "private_log_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay0_decay_first/decay0_decay_first.log",
+        "sha256": "59ec8766515ed7ab79f6a8c74cdc7b989484945424ef379a2e5d796b43c13845",
+        "summary_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay0_decay_first/decay0_decay_first-summary.json",
+        "summary_sha256": "dc5ae5f6fef20a00a44ffe221f4d91b1bcf056048bd080fbc813bedd7fe90349",
+        "audio_sha256": "cf8c6f6561cfb6b2d27e0dfe08e79f297798c3c45003863803aee5471fb65078",
+        "exit_code": 0,
+        "selection_verified": true,
+        "failed_gates": []
+      }
+    },
+    {
+      "base_decay_display": 0,
+      "base_decay_raw_code_from_existing_matrix": 0,
+      "edit_order": "lfd_first",
+      "variation_display": [],
+      "setup_state": {
+        "lfd_display_after_setup": "LOW FREQ DECAY=+4",
+        "decay_display_after_setup": "DECAY TIME=0",
+        "decay_setup_steps": 40,
+        "lfd_setup_transition_write_counts": [
+          516,
+          9
+        ]
+      },
+      "ordered_target_edits": [
+        {
+          "parameter_display_before": "LOW FREQ DECAY=+4",
+          "parameter_display_after": "LOW FREQ DECAY=+5",
+          "begin_cycles": 819652582,
+          "end_cycles": 820005084,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x000000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819669622,
+              "frame": 1596616
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x070000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819671042,
+              "frame": 1596619
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x0C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819672666,
+              "frame": 1596622
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xF40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819674014,
+              "frame": 1596625
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x7EDFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 819676382,
+              "frame": 1596629
+            }
+          ]
+        },
+        {
+          "parameter_display_before": "DECAY TIME=0",
+          "parameter_display_after": "DECAY TIME=1",
+          "begin_cycles": 947790996,
+          "end_cycles": 948143312,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x010000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947806770,
+              "frame": 1834967
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x070001",
+              "writer_pc": "0xfff97792",
+              "cycle": 947808622,
+              "frame": 1834970
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x0C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947811592,
+              "frame": 1834976
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xF40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947813960,
+              "frame": 1834980
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x7EDFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 947815308,
+              "frame": 1834983
+            }
+          ]
+        }
+      ],
+      "raw_os_parameter_state": {
+        "captured_in_this_host_log_run": false,
+        "note": "Only displayed OS values and resulting ES5510 GPR payloads are captured in these six runs; use the existing CPU trace for internal raw-state attribution."
+      },
+      "capture": {
+        "private_log_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay0_lfd_first/decay0_lfd_first.log",
+        "sha256": "fbb3868110cc6cc4c4ca8173134ea54a9a33a70de3435c6b230ef77790b353e5",
+        "summary_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay0_lfd_first/decay0_lfd_first-summary.json",
+        "summary_sha256": "dce0f9df7c371424bcc4acbcbe79274c2ee2238ec3e1ea978808bf77823d4452",
+        "audio_sha256": "8aa555479ad6766552279e26bb5665d7fe777537e9380a111feb36897c0fb02b",
+        "exit_code": 0,
+        "selection_verified": true,
+        "failed_gates": []
+      }
+    },
+    {
+      "base_decay_display": 50,
+      "base_decay_raw_code_from_existing_matrix": 64,
+      "edit_order": "decay_first",
+      "variation_display": [],
+      "setup_state": {
+        "lfd_display_after_setup": "LOW FREQ DECAY=+4",
+        "decay_display_after_setup": "DECAY TIME=50",
+        "decay_setup_steps": 10,
+        "lfd_setup_transition_write_counts": [
+          516,
+          9
+        ]
+      },
+      "ordered_target_edits": [
+        {
+          "parameter_display_before": "DECAY TIME=50",
+          "parameter_display_after": "DECAY TIME=51",
+          "begin_cycles": 755560850,
+          "end_cycles": 755913242,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x410000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755577186,
+              "frame": 1477397
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x060041",
+              "writer_pc": "0xfff97792",
+              "cycle": 755579038,
+              "frame": 1477400
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x410000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755580664,
+              "frame": 1477403
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xBF0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755582012,
+              "frame": 1477406
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x5EFDFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 755584380,
+              "frame": 1477410
+            }
+          ]
+        },
+        {
+          "parameter_display_before": "LOW FREQ DECAY=+4",
+          "parameter_display_after": "LOW FREQ DECAY=+5",
+          "begin_cycles": 883698478,
+          "end_cycles": 884050892,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x410000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883715954,
+              "frame": 1715750
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x070041",
+              "writer_pc": "0xfff97792",
+              "cycle": 883717374,
+              "frame": 1715753
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x410000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883719000,
+              "frame": 1715756
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xBF0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883721368,
+              "frame": 1715760
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x5EFDFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 883722716,
+              "frame": 1715763
+            }
+          ]
+        }
+      ],
+      "raw_os_parameter_state": {
+        "captured_in_this_host_log_run": false,
+        "note": "Only displayed OS values and resulting ES5510 GPR payloads are captured in these six runs; use the existing CPU trace for internal raw-state attribution."
+      },
+      "capture": {
+        "private_log_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay50_decay_first/decay50_decay_first.log",
+        "sha256": "5b60faf1f6ed63c9d61876d7dceb1137c2b17cd9358e7fe8e330de94cf645215",
+        "summary_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay50_decay_first/decay50_decay_first-summary.json",
+        "summary_sha256": "9332cba4c1d379c07234545a1e6ee7b357c7edf0b8ec2646bb405f40847d8b99",
+        "audio_sha256": "de98813dfe2a4901f120bc87e3ab2ea1601f3166216caa293511f5ff5d86f16a",
+        "exit_code": 0,
+        "selection_verified": true,
+        "failed_gates": []
+      }
+    },
+    {
+      "base_decay_display": 50,
+      "base_decay_raw_code_from_existing_matrix": 64,
+      "edit_order": "lfd_first",
+      "variation_display": [],
+      "setup_state": {
+        "lfd_display_after_setup": "LOW FREQ DECAY=+4",
+        "decay_display_after_setup": "DECAY TIME=50",
+        "decay_setup_steps": 10,
+        "lfd_setup_transition_write_counts": [
+          516,
+          9
+        ]
+      },
+      "ordered_target_edits": [
+        {
+          "parameter_display_before": "LOW FREQ DECAY=+4",
+          "parameter_display_after": "LOW FREQ DECAY=+5",
+          "begin_cycles": 819634586,
+          "end_cycles": 819987022,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x400000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819649708,
+              "frame": 1596579
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x070040",
+              "writer_pc": "0xfff97792",
+              "cycle": 819652906,
+              "frame": 1596585
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x400000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819654528,
+              "frame": 1596588
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xC00000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819655876,
+              "frame": 1596591
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x5FFFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 819658244,
+              "frame": 1596595
+            }
+          ]
+        },
+        {
+          "parameter_display_before": "DECAY TIME=50",
+          "parameter_display_after": "DECAY TIME=51",
+          "begin_cycles": 947765668,
+          "end_cycles": 948118036,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x410000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947782930,
+              "frame": 1834922
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x070041",
+              "writer_pc": "0xfff97792",
+              "cycle": 947784350,
+              "frame": 1834925
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x410000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947785976,
+              "frame": 1834928
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xBF0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947788344,
+              "frame": 1834932
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x5EFDFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 947789692,
+              "frame": 1834935
+            }
+          ]
+        }
+      ],
+      "raw_os_parameter_state": {
+        "captured_in_this_host_log_run": false,
+        "note": "Only displayed OS values and resulting ES5510 GPR payloads are captured in these six runs; use the existing CPU trace for internal raw-state attribution."
+      },
+      "capture": {
+        "private_log_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay50_lfd_first/decay50_lfd_first.log",
+        "sha256": "2bb679fe4485d6f718ae579ec745dfe42fc0dada6abb0453b9e7ce4bc3b56590",
+        "summary_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay50_lfd_first/decay50_lfd_first-summary.json",
+        "summary_sha256": "ee28510ce720d684df2084919951198364506f404e00cd8a2498d41127a79b75",
+        "audio_sha256": "aea93fa89cafaa25dcca58fc2deb62da57a1632c6095d0c023aaf4dd66a64998",
+        "exit_code": 0,
+        "selection_verified": true,
+        "failed_gates": []
+      }
+    },
+    {
+      "base_decay_display": 99,
+      "base_decay_raw_code_from_existing_matrix": 127,
+      "edit_order": "decay_first",
+      "variation_display": [],
+      "setup_state": {
+        "lfd_display_after_setup": "LOW FREQ DECAY=+4",
+        "decay_display_after_setup": "DECAY TIME=99",
+        "decay_setup_steps": 59,
+        "lfd_setup_transition_write_counts": [
+          516,
+          9
+        ]
+      },
+      "ordered_target_edits": [
+        {
+          "parameter_display_before": "DECAY TIME=99",
+          "parameter_display_after": "DECAY TIME=98",
+          "begin_cycles": 755584880,
+          "end_cycles": 755937300,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x7E0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755599804,
+              "frame": 1477439
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x01007E",
+              "writer_pc": "0xfff97792",
+              "cycle": 755601662,
+              "frame": 1477442
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x4C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755604630,
+              "frame": 1477448
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xB40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 755605978,
+              "frame": 1477451
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x52DFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 755608346,
+              "frame": 1477455
+            }
+          ]
+        },
+        {
+          "parameter_display_before": "LOW FREQ DECAY=+4",
+          "parameter_display_after": "LOW FREQ DECAY=+5",
+          "begin_cycles": 883733928,
+          "end_cycles": 884086278,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x7E0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883751308,
+              "frame": 1715816
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x01007E",
+              "writer_pc": "0xfff97792",
+              "cycle": 883752734,
+              "frame": 1715819
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x4C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883754370,
+              "frame": 1715822
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xB40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 883756738,
+              "frame": 1715826
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x52DFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 883758086,
+              "frame": 1715829
+            }
+          ]
+        }
+      ],
+      "raw_os_parameter_state": {
+        "captured_in_this_host_log_run": false,
+        "note": "Only displayed OS values and resulting ES5510 GPR payloads are captured in these six runs; use the existing CPU trace for internal raw-state attribution."
+      },
+      "capture": {
+        "private_log_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay99_decay_first/decay99_decay_first.log",
+        "sha256": "b4a96855a0ecafc63c177103ea9b1d5b8f6b7e8904214d8739d78637a16862ba",
+        "summary_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay99_decay_first/decay99_decay_first-summary.json",
+        "summary_sha256": "bd9d7138104e9f4d588106d0f21e4ed315d27c2b5b8b8793ce04a49a53cb9d14",
+        "audio_sha256": "0117af29ae9b562389b8b6c96afbdf964a67c7a926d89a39a082c5c5cc3809ef",
+        "exit_code": 0,
+        "selection_verified": true,
+        "failed_gates": []
+      }
+    },
+    {
+      "base_decay_display": 99,
+      "base_decay_raw_code_from_existing_matrix": 127,
+      "edit_order": "lfd_first",
+      "variation_display": [],
+      "setup_state": {
+        "lfd_display_after_setup": "LOW FREQ DECAY=+4",
+        "decay_display_after_setup": "DECAY TIME=99",
+        "decay_setup_steps": 59,
+        "lfd_setup_transition_write_counts": [
+          516,
+          9
+        ]
+      },
+      "ordered_target_edits": [
+        {
+          "parameter_display_before": "LOW FREQ DECAY=+4",
+          "parameter_display_after": "LOW FREQ DECAY=+5",
+          "begin_cycles": 819659496,
+          "end_cycles": 820011908,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x7F0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819676484,
+              "frame": 1596629
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x00007F",
+              "writer_pc": "0xfff97792",
+              "cycle": 819677910,
+              "frame": 1596632
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x4C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819679546,
+              "frame": 1596635
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xB40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 819680894,
+              "frame": 1596637
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x52DFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 819684776,
+              "frame": 1596645
+            }
+          ]
+        },
+        {
+          "parameter_display_before": "DECAY TIME=99",
+          "parameter_display_after": "DECAY TIME=98",
+          "begin_cycles": 947802286,
+          "end_cycles": 948154786,
+          "ordered_gpr_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x7E0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947819296,
+              "frame": 1834990
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0x01007E",
+              "writer_pc": "0xfff97792",
+              "cycle": 947820722,
+              "frame": 1834993
+            },
+            {
+              "gpr": "0x03",
+              "value24": "0x4C0000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947822358,
+              "frame": 1834996
+            },
+            {
+              "gpr": "0x04",
+              "value24": "0xB40000",
+              "writer_pc": "0xfff97792",
+              "cycle": 947823706,
+              "frame": 1834998
+            },
+            {
+              "gpr": "0x05",
+              "value24": "0x52DFFF",
+              "writer_pc": "0xfff97792",
+              "cycle": 947827420,
+              "frame": 1835005
+            }
+          ]
+        }
+      ],
+      "raw_os_parameter_state": {
+        "captured_in_this_host_log_run": false,
+        "note": "Only displayed OS values and resulting ES5510 GPR payloads are captured in these six runs; use the existing CPU trace for internal raw-state attribution."
+      },
+      "capture": {
+        "private_log_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay99_lfd_first/decay99_lfd_first.log",
+        "sha256": "1f8d92f82fe90c0fb06e045eecaa68da0d98de1e99da480684c6bc7a8dfd5458",
+        "summary_path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/decay99_lfd_first/decay99_lfd_first-summary.json",
+        "summary_sha256": "c7dcf9ef17a7dc1446c5b2dd1b1c8321e5c6e45c2b94e08e26948d03ac86970f",
+        "audio_sha256": "74994afafb67696b446d50eec7073f142c12fdbc636655c0e570b28c8f2936c0",
+        "exit_code": 0,
+        "selection_verified": true,
+        "failed_gates": []
+      }
+    }
+  ],
+  "limits": [
+    "No common emulator snapshot restore was used; each case was freshly booted through the same deterministic startup/action procedure.",
+    "The requested baseline DECAY display is reached through intervening UI steps; these setup writes are preserved in the private logs but are not treated as target edits.",
+    "The grid identifies final state convergence under edit order, not the complete joint formula.",
+    "No CPU raw state is logged in these six host-write runs; do not infer OS raw LFD code from a DSP register value.",
+    "No production plugin/hardware behavior established."
+  ],
+  "provenance": {
+    "capture_harness": {
+      "path": "/home/gamer/research/private-results/asr10-hall-joint-grid-20261127/harnesses/run_hall_joint_grid.py",
+      "sha256": "e001f3514bf39501baf299eba6b106d76126aa3e39d8ac92ae13c13367ffb270"
+    },
+    "research_cli": {
+      "path": "/home/gamer/worktrees/asr10-full-factory-parameter-recovery/build/research-cli/asr10-cli",
+      "sha256": "c89571dcf24513381af68bfe62aa188582a3c810ad0fd28ffca421fbc317ebb6",
+      "source_commit": "64d893ff6c396c366d13187db27e40601d41da14"
+    },
+    "os_floppy": {
+      "path": "/home/gamer/OpenASR-run/floppies/os353.img",
+      "sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9"
+    },
+    "run_environment": {
+      "ESP_HOSTLOG": "1",
+      "ASR_ROUTE": "-1,-1,1,-1,0",
+      "ASR_TEST_SINE": "440:0.25"
+    },
+    "evidence_private": true
+  }
+}

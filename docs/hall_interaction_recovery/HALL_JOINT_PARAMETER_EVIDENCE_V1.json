@@ -1,0 +1,487 @@
+{
+  "schema": "trollfx-asr10-hall-joint-parameter-evidence-v1",
+  "status": "OS_CAPTURED_SMALL_INTERACTION_GRID_NOT_A_COMPLETE_FORMULA",
+  "created_utc": "2026-11-27",
+  "scope": {
+    "effect_slot": 1,
+    "factory_effect": "HALL REVERB",
+    "variation": 1,
+    "os": "ASR-10 OS 3.53",
+    "target": "test whether DECAY TIME and LOW FREQ DECAY share a jointly refreshed DSP state block",
+    "method": "deterministic fresh emulator boot, display-gated panel actions, ordered ES5510 host-write logs"
+  },
+  "joint_decay_lfd_grid": {
+    "register_order": [
+      "0x6E",
+      "0x5B",
+      "0x03",
+      "0x04",
+      "0x05"
+    ],
+    "conditions": [
+      {
+        "initial": {
+          "decay_display": 40,
+          "lfd_display": "+6"
+        },
+        "edit": {
+          "parameter": "DECAY TIME",
+          "from": 40,
+          "to": 41,
+          "direction": "up"
+        },
+        "other_parameter_after_edit": {
+          "LOW FREQ DECAY": "+6"
+        },
+        "write_group": [
+          "0x6E=0x350000",
+          "0x5B=0x080035",
+          "0x03=0x350000",
+          "0x04=0xCB0000",
+          "0x05=0x6A0DFF"
+        ],
+        "write_count": 5,
+        "raw_log": {
+          "path": "/home/gamer/research/private-results/asr10-hall-joint-decay-lfd/baseline_lfd_plus6_decay40_to41/baseline_lfd_plus6_decay40_to41.log",
+          "sha256": "c6e6fdae6a857ce9d1ee37ea13d4d23e8e7503bd7fabbb6fc946b14471bfe161"
+        },
+        "audio_sha256": "e722004a7a0dd62ebff4b59e0179cda44ad2a5b62c662b412b1bd323a87744d4"
+      },
+      {
+        "initial": {
+          "decay_display": 40,
+          "lfd_display": "+6"
+        },
+        "preconditioning": [
+          {
+            "parameter": "LOW FREQ DECAY",
+            "transition": "+6 to +5"
+          }
+        ],
+        "edit": {
+          "parameter": "DECAY TIME",
+          "from": 40,
+          "to": 41,
+          "direction": "up"
+        },
+        "other_parameter_after_edit": {
+          "LOW FREQ DECAY": "+5"
+        },
+        "write_group": [
+          "0x6E=0x350000",
+          "0x5B=0x070035",
+          "0x03=0x350000",
+          "0x04=0xCB0000",
+          "0x05=0x6A0DFF"
+        ],
+        "write_count": 5,
+        "raw_log": {
+          "path": "/home/gamer/research/private-results/asr10-hall-joint-decay-lfd/comparison_lfd_plus5_decay40_to41/comparison_lfd_plus5_decay40_to41.log",
+          "sha256": "4eef7b919cfceaa6200a53f4fa05218c03a00d1630740077c3b866a38bbf7ba8"
+        },
+        "audio_sha256": "c58042007f9944e436fd48ec201d7f32baad1d38f7180f2e43a260132ff6ae45"
+      },
+      {
+        "initial": {
+          "decay_display": 40,
+          "lfd_display": "+6"
+        },
+        "preconditioning": [
+          {
+            "parameter": "LOW FREQ DECAY",
+            "transition": "+6 to +5",
+            "repeat": true
+          },
+          {
+            "parameter": "DECAY TIME",
+            "transition": "40 to 41"
+          }
+        ],
+        "edit": {
+          "parameter": "LOW FREQ DECAY",
+          "from": "+5",
+          "to": "+4",
+          "direction": "down"
+        },
+        "other_parameter_after_edit": {
+          "DECAY TIME": 41
+        },
+        "write_group": [
+          "0x6E=0x350000",
+          "0x5B=0x060035",
+          "0x03=0x350000",
+          "0x04=0xCB0000",
+          "0x05=0x6A0DFF"
+        ],
+        "write_count": 5,
+        "restore_group": [
+          "0x6E=0x350000",
+          "0x5B=0x070035",
+          "0x03=0x350000",
+          "0x04=0xCB0000",
+          "0x05=0x6A0DFF"
+        ],
+        "raw_log": {
+          "path": "/home/gamer/research/private-results/asr10-hall-joint-decay-lfd/decay41_then_lfd_plus5_to_plus4/decay41_then_lfd_plus5_to_plus4.log",
+          "sha256": "1a5c450a387b67d71157797b051f4810808546e0ef7f572d252065ffb2dca4f5"
+        }
+      }
+    ],
+    "interpretation": {
+      "supported": "The observed OS edits refresh the same ordered five-register block. Within this small grid, 0x6E/0x03/0x04/0x05 follow the DECAY raw state while the high byte of 0x5B follows the LOW FREQ DECAY state and the low byte follows DECAY raw state. Changing LFD at DECAY 41 changes 0x5B while preserving the other four values.",
+      "not_established": [
+        "full multidimensional formula/domain",
+        "all direction-sensitive LFD states at multiple decay values",
+        "interaction behavior for other variations",
+        "instruction-level formula/routine identity",
+        "production plugin or hardware behavior"
+      ],
+      "consequence": "Do not implement DECAY and LFD as independent complete write tables that overwrite the shared block. A joint/state-aware calculation or equivalent coordinated merge is required."
+    },
+    "followup_grid": {
+      "artifact": "HALL_JOINT_GRID_V2.json",
+      "scope": "6 fresh-boot probes: DECAY base displays 0/50/99, LFD +4\u2192+5, both edit orders",
+      "summary": "All six captured ordered five-write transactions. Final state after applying both edits agrees across order at each tested base. The high-end intermediate sequence is not safely reducible to an independent LFD coefficient; full joint formula remains unresolved."
+    }
+  },
+  "hfd_reconciliation": {
+    "existing_map": {
+      "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/range-scan/extracted-range-map-v3.json",
+      "sha256": "a2303711810e29ecef41917bb7f672a2f3fa95278df6ca0dadcf4195637c01c5",
+      "capture_host_log_sha256": "17c36a0177f771040482a9c2a042ecacfd2f77684f5a7d162f69ec1e096480e3",
+      "extractor_report_sha256": "b4b92126eeff29f78eb673578be801b226b518bbb8d839104ae323e155f1ac18"
+    },
+    "summary": {
+      "requested_steps": 200,
+      "captured_steps": 198,
+      "interior_candidate_register_group": [
+        "0x6C",
+        "0x6D"
+      ],
+      "candidate_group_classification": "frequency heuristic only; not an exact production mapping",
+      "candidate_group_plus_other_writes": 19,
+      "first_window": "31 to 32 caused a 513-host-write broad initialization/edit burst; retain unassigned",
+      "remaining_windows": 18,
+      "remaining_extra_registers": [
+        "0x7C",
+        "0x7D"
+      ],
+      "missing_step_done": [
+        {
+          "segment": "to_max",
+          "before_display": 99,
+          "direction": "up"
+        },
+        {
+          "segment": "to_min",
+          "before_display": 0,
+          "direction": "down"
+        }
+      ],
+      "terminal_status": "These are outward endpoint taps with no legal display transition; the in-domain 0..99 sweep reached both endpoints. They are not missing in-domain edges."
+    },
+    "focused_single_edit_then_idle": {
+      "sequence": "HALL Variation 1, HFD 31 to 32 once, then no further parameter edits while the emulator continued",
+      "post_edit_gpr_7c_7d_writes": 78,
+      "duration_seconds": 0.458,
+      "write_time_range": [
+        30.072,
+        30.53
+      ],
+      "write_register_counts": {
+        "0x7C": 39,
+        "0x7D": 39
+      },
+      "raw_log": {
+        "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/focused-one-edit-idle/one-edit.log",
+        "sha256": "9e9668ea511f804b5c38019251b97d641e9e3953807d032cdab741048e1d3ed5"
+      },
+      "classification": "A matched time-control shows 0x7C/0x7D absent in the 30.0-30.6s no-edit window and present after one HFD 31->32 edit. Their edit/induced-refresh association is observed; their semantic assignment remains unproven. Preserve them as unattributed edit-associated writes, not a per-transition HFD group."
+    },
+    "capture_script_source": {
+      "path": "/home/gamer/research/private-results/asr10-time-mod-control/capture_hall_hfd_full.py",
+      "sha256": "df26ab16ca64864ac04c58a6435c7aa732a4a649d8174524c75f349e22fb762f",
+      "private_local": true
+    },
+    "extractor_source": {
+      "path": "/home/gamer/worktrees/asr10-capture-pipeline-tools/tools/parameter_controls/extract_range_register_map.py",
+      "sha256": "ae110bc8fa441876a007298170259cd03cbc2802659438c0c12cc681071b48d1",
+      "commit": "a6249023e345a03c89955831db35591f402a541c",
+      "tree_dirty_at_capture": true,
+      "tracked_diff_sha256": "6582cce7868817897f67cae14d9740cb1a6ed4b8abe5d96b5b9a115f66dd27d9"
+    },
+    "matched_caller_trace_control": {
+      "scope": "fresh deterministic OS boots, same ROM-01/Variation-1 selector and HFD=31 field search; one run has no parameter tap, the other has a single HFD 31\u219232 tap at t=30.000s; same sine route and 0.6s comparison window",
+      "window_seconds": [
+        30.0,
+        30.6
+      ],
+      "no_edit_control": {
+        "log": {
+          "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/matched-caller-control/time_matched_no_edit/time_matched_no_edit.log",
+          "sha256": "b9e9234282d37f04a81fb4d6d1b3c7b8733e66ec4dd6c5edd80fc5aeb7495325"
+        },
+        "host_write_count": 0,
+        "gpr_7c_7d_write_count": 0,
+        "esp_trace_window_count": 0
+      },
+      "single_edit": {
+        "display_transition": "HI FREQ DAMPING=31 to 32",
+        "tap_time_seconds": [
+          30.0,
+          30.13
+        ],
+        "log": {
+          "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/matched-caller-control/single_31_to32/single_31_to32.log",
+          "sha256": "ccf48c3096e6bb06093bf0bca5802fa2280cae7db48bc300ebbf3d386bc7db60"
+        },
+        "host_write_count_in_window": 581,
+        "write_pc": "0xFFF97792",
+        "candidate_hfd_gprs": {
+          "0x6C": 5,
+          "0x6D": 5
+        },
+        "gpr_7c_7d": {
+          "0x7C": 38,
+          "0x7D": 40,
+          "first_event_seconds": 30.072,
+          "last_event_seconds": 30.53,
+          "0x7C_caller_pcs": {
+            "0xFFF97694": 38
+          },
+          "0x7D_caller_pcs": {
+            "0xFFF97694": 38,
+            "0xFFF9743E": 1,
+            "0xFFF974FA": 1
+          },
+          "0x7C_value_range": [
+            "0x000000",
+            "0x3D0000"
+          ],
+          "0x7D_values_observed": [
+            "0x000000",
+            "0x7FFFFF",
+            "0x7FFF00"
+          ]
+        },
+        "shared_gpr_write_callers": {
+          "0xFFF97694": "common caller for the dominant host-write sequence",
+          "0xFFF9743E": "one observed caller in the HFD refresh group",
+          "0xFFF974FA": "one observed caller in the HFD refresh group"
+        },
+        "cpu_trace": {
+          "esp_trace_windows": 2,
+          "window_cycles": [
+            482266780,
+            482274352
+          ],
+          "target_gpr": "0x6E",
+          "values_before": [
+            "0x2C0831",
+            "0x340000"
+          ],
+          "a6": "0x02A6ED",
+          "instruction_samples_per_window": 512,
+          "top_pc_histogram": [
+            {
+              "pc": "0xF882CA",
+              "count": 31
+            },
+            {
+              "pc": "0xF882CC",
+              "count": 31
+            },
+            {
+              "pc": "0xF882D0",
+              "count": 31
+            },
+            {
+              "pc": "0xF976EC",
+              "count": 16
+            },
+            {
+              "pc": "0xF976EE",
+              "count": 16
+            },
+            {
+              "pc": "0xF976F2",
+              "count": 16
+            },
+            {
+              "pc": "0xF976F6",
+              "count": 16
+            },
+            {
+              "pc": "0xF976F8",
+              "count": 16
+            },
+            {
+              "pc": "0xF97776",
+              "count": 16
+            },
+            {
+              "pc": "0xF9777C",
+              "count": 16
+            },
+            {
+              "pc": "0xF9777E",
+              "count": 16
+            },
+            {
+              "pc": "0xF97780",
+              "count": 16
+            },
+            {
+              "pc": "0xF97784",
+              "count": 16
+            },
+            {
+              "pc": "0xF97788",
+              "count": 16
+            },
+            {
+              "pc": "0xF9778A",
+              "count": 16
+            },
+            {
+              "pc": "0xF97790",
+              "count": 16
+            },
+            {
+              "pc": "0xF97792",
+              "count": 16
+            },
+            {
+              "pc": "0xF977AE",
+              "count": 15
+            },
+            {
+              "pc": "0xF976FA",
+              "count": 15
+            },
+            {
+              "pc": "0xF976FE",
+              "count": 15
+            }
+          ],
+          "near_a6_memory_writes": 0
+        }
+      },
+      "comparison_result": "0x7C/0x7D are absent in the time-matched no-edit window and present only after the HFD edit in the edit window. Their association with the edit or its induced refresh is observed. Their semantic assignment as HFD coefficients, initialization ramp, or another effect-state update is not proven; preserve them as unattributed edit-associated writes.",
+      "harness": {
+        "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/matched-caller-control/harnesses/hfd_matched_caller_trace.py",
+        "sha256": "33eee66bf3a76e13668b2aac2b8e4c8328c56dff3bb0fa91afceea6ad36afc06"
+      },
+      "limitations": [
+        "Callsite PCs were captured, but this report does not assign symbol names or firmware semantics; the firmware/Ghidra trace work owns that.",
+        "The test compares only the first 0.6 seconds after the matched 31\u219232 action time; it is not a full-range HFD mapping."
+      ]
+    }
+  },
+  "detune_predelay_status": [
+    {
+      "parameter": "DETUNE AMT",
+      "variation": 1,
+      "range": "0..99",
+      "candidate_registers": [
+        "0x68"
+      ],
+      "mapping_classification": "frequency heuristic; transaction-level write attribution not verified",
+      "captured_map": {
+        "path": "/home/gamer/research/private-results/asr10-hall-variation1-sweeps-20261126/slot01-detune-amount-corrected/extracted-map-v2.json",
+        "sha256": "09d08a472409d613919c3817e7f755d3d4c6c21ffe62977cb30b423c19d96ca7"
+      }
+    },
+    {
+      "parameter": "DETUNE RATE",
+      "variation": 1,
+      "range": "0..99",
+      "candidate_registers": [
+        "0x6A"
+      ],
+      "mapping_classification": "frequency heuristic; transaction-level write attribution not verified",
+      "captured_map": {
+        "path": "/home/gamer/research/private-results/asr10-hall-variation1-sweeps-20261126/slot01-detune-rate/extracted-map-v2.json",
+        "sha256": "a2f4887320f204b6640bfe753f109790c29af397128409661a998de9951657b3"
+      }
+    },
+    {
+      "parameter": "PRE-DELAY TIME",
+      "variation": 1,
+      "range": "0..500 ms",
+      "candidate_registers": [
+        "0x01",
+        "0x08"
+      ],
+      "mapping_classification": "frequency heuristic; 19 transitions include additional non-candidate writes; ordered exact group not independently attributed",
+      "captured_map": {
+        "path": "/home/gamer/research/private-results/asr10-hall-variation1-sweeps-20261126/slot01-pre-delay/extracted-map-v2.json",
+        "sha256": "e81eaf44ba3d2d7da85adbad7b015e9ad7df74529a2a89387e3b7ad3a6e6fc0e"
+      }
+    }
+  ],
+  "provenance": {
+    "original_os_cpu": "Motorola 68000 emulation in research CLI; ES5510 host writes observed by emulator host-log instrumentation; CPU instruction trace was not enabled in these new interaction captures.",
+    "cli_source_commit": "64d893ff6c396c366d13187db27e40601d41da14",
+    "cli_binary": {
+      "path": "/home/gamer/worktrees/asr10-full-factory-parameter-recovery/build/research-cli/asr10-cli",
+      "sha256": "c89571dcf24513381af68bfe62aa188582a3c810ad0fd28ffca421fbc317ebb6"
+    },
+    "display_probe_helper": {
+      "path": "/home/gamer/worktrees/asr10-time-mod-control-evidence/tools/parameter_controls/run_display_driven_probe.py",
+      "commit": "e29cb8aa507abe10e2117cba374ee0c61d2a90f4",
+      "sha256": "0e75aed34a3b6c61c9b5822ea578348a9247af0ae9d73cf92515dfd9b2d46f72"
+    },
+    "tested_interaction_harnesses": [
+      {
+        "path": "/home/gamer/research/private-results/asr10-hall-joint-decay-lfd/harnesses/hall_joint_probe.py",
+        "sha256": "85ebb0cef610676df59479e59d11f12092a00ad246e30245f9d58c57d1cb1335"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-hall-joint-decay-lfd/harnesses/hall_joint_reverse_probe.py",
+        "sha256": "0239cb66ea68ed36d2d8e306594212780e65a4e1877d2a8e39d0edf353cd8df6"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/focused-one-edit-idle/harnesses/hfd_one_edit_idle.py",
+        "sha256": "cf254ca230526871e1b46d39e54e5b455bf33e91f334ed66e629ec4bf00d2650"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/matched-caller-control/harnesses/hfd_matched_caller_trace.py",
+        "sha256": "33eee66bf3a76e13668b2aac2b8e4c8328c56dff3bb0fa91afceea6ad36afc06"
+      }
+    ],
+    "os_floppy": {
+      "path": "/home/gamer/OpenASR-run/floppies/os353.img",
+      "sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9"
+    },
+    "factory_roms": {
+      "path": "/home/gamer/OpenASR-run/roms/asr10booth",
+      "inventory_sha256": "provenance in local private inventory.json; original ROM binaries not copied"
+    },
+    "environment": {
+      "ESP_HOSTLOG": "1",
+      "ASR_ROUTE": "-1,-1,1,-1,0",
+      "ASR_TEST_SINE": "440:0.25"
+    }
+  },
+  "safety": {
+    "rom_firmware_factory_assets_modified": false,
+    "asremu_modified": false,
+    "force_accessed": false,
+    "new_full_range_sweeps_run": false,
+    "private_captures_copied_to_git": false
+  },
+  "prior_cpu_trace_reference": {
+    "path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v4-hall-decay-instruction-trace/parsed-cpu-trace.json",
+    "sha256": "127cd0ecbe5ef87848cfd85cff6fba27e00fa988caa0e8bd07cf826db0ae86f0",
+    "sweep_report_sha256": "9a1cbb6d78ff18f82cae7938e6919eae1a62fdeba8032bd0a7b517d45cb86312",
+    "source_branch": "research/asr10-full-factory-parameter-recovery",
+    "source_commit": "64d893ff6c396c366d13187db27e40601d41da14",
+    "scope": "existing DECAY-only CPU trace; the new DECAY/LFD interaction runs did not record CPU instructions"
+  },
+  "prior_capture_pipeline_reference": {
+    "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_VARIATION1_FULL_SWEEPS.json",
+    "sha256": "3c429d605fc28d625a701add0d57b8b8cc9bf76d0cd5facbb5d15e9c56c5d370",
+    "commit": "e85a78fbcf57a3a2b0446e42f03a7d66e4eb5c71"
+  }
+}
