@@ -31398,6 +31398,12 @@
       "sha256": "587191ce03ffc25b7b95595d60305c152f3c79959a3be203df595e52224e0d21",
       "commit": null,
       "visibility": "private_local_reference"
+    },
+    {
+      "path": "docs/hall_interaction_recovery/HFD_CALLER_PC_CORRELATION_V1.json",
+      "sha256": "8b5a6cbe965ea99d1d513d179b8a5c51af4b94eedd0d23ce0b18211586f0d35f",
+      "commit": "18b65c7",
+      "visibility": "tracked_metadata"
     }
   ],
   "coverage_snapshot": {
@@ -32049,7 +32055,28 @@
         },
         "log_sha256": "ccf48c3096e6bb06093bf0bca5802fa2280cae7db48bc300ebbf3d386bc7db60"
       },
-      "classification": "0x7C/0x7D are absent in matched idle and present only in the post-edit window; edit-associated transient/refresh writes are observed, but not a verified HFD coefficient group or background timer. CPU instruction handlers/semantic attribution remain unresolved."
+      "classification": "0x7C/0x7D are absent in matched idle and present only in the post-edit window; edit-associated transient/refresh writes are observed, but not a verified HFD coefficient group or background timer. CPU instruction handlers/semantic attribution remain unresolved.",
+      "caller_pc_interpretation": {
+        "0xFFF97792": "common host-port byte-store transport instruction, not parameter calculation",
+        "0xFFF97694": "return site in generic host exchange helper",
+        "0xFFF9743E": "inside generic effect-record loader; edit-run block transfer includes 0x7D=0x7FFFFF sentinel",
+        "0xFFF974FA": "inside type-4 effect-record loader loop; edit-run record transfer includes 0x7D=0x7FFFFF sentinel"
+      },
+      "edit_associated_refresh": {
+        "no_edit_interval_gpr_writes": 0,
+        "edit_loader_write_0x7c_0x7d_attributed": "0x7D sentinels from loader paths; not HFD math proof",
+        "generic_exchange_0x7c_writes": 38,
+        "generic_exchange_0x7c_progression": "0x000000 to 0x3D0000 with reset",
+        "generic_exchange_0x7d_writes": 38,
+        "generic_exchange_0x7d_value": "0x7FFF00",
+        "conclusion": "edit-associated record/GPR refresh is supported; ambient idle traffic ruled out for matched interval; HFD coefficient association and DSP semantics remain unproven"
+      },
+      "private_correlation_artifact": {
+        "path": "/home/gamer/worktrees/asr10-hardware-functional-gap/docs/hall_interaction_recovery/HFD_CALLER_PC_CORRELATION_V1.json",
+        "sha256": "8b5a6cbe965ea99d1d513d179b8a5c51af4b94eedd0d23ce0b18211586f0d35f",
+        "source_commit": "18b65c7",
+        "visibility": "tracked_research_evidence"
+      }
     }
   }
 }
