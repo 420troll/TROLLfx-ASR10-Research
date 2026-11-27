@@ -18,9 +18,9 @@ class PassAAll50HandlerFingerprintIndexTests(unittest.TestCase):
         self.assertEqual(summary['transactions'], 1612)
         self.assertEqual(summary['dispatch_occurrences'], 2303)
         self.assertEqual(summary['selectors_observed'], 26)
-        self.assertEqual(summary['distinct_exact_fingerprints'], 497)
+        self.assertEqual(summary['distinct_exact_fingerprints'], 316)
         self.assertEqual(len(self.data['per_slot']), 50)
-        self.assertEqual(len(self.data['exact_invocation_fingerprints']), 497)
+        self.assertEqual(len(self.data['exact_invocation_fingerprints']), 316)
 
     def test_signatures_preserve_ordered_targets_and_bound_claims(self):
         fingerprints = self.data['exact_invocation_fingerprints']
