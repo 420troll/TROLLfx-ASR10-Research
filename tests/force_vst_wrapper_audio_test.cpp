@@ -39,12 +39,13 @@ int main() {
     assert(plugin.displayText(29)=="40");
     assert(plugin.param(46).id=="factory_edit_slot_1");
     assert(plugin.param(54).id=="factory_edit_bank" && plugin.getInt(63)==0);
-    assert(plugin.displayText(48)=="DECAY TIME: 40"); // retained hidden legacy Q3 route
+    assert(plugin.param(48).id=="factory_edit_slot_3");
+    assert(plugin.displayText(48)=="DECAY TIME 0-99: 40");
     plugin.set(29,41.0f); // EFFECT page binds HALL DECAY directly to stable index 29
     plugin.process(ctx);
     assert(plugin.getInt(29)==41);
     assert(plugin.displayText(29)=="41");
-    assert(plugin.displayText(48)=="DECAY TIME: 41"); // hidden legacy label reflects the direct index-29 value
+    assert(plugin.displayText(48)=="DECAY TIME 0-99: 41");
     ASR10FXCollection hall_default;
     hall_default.set(0,0.0f); hall_default.set(1,100.0f); hall_default.set(2,0.0f); hall_default.set(3,0.0f);
     hall_default.prepare(48000.0,256);
