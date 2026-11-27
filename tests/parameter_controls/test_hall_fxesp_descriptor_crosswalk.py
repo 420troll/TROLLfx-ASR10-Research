@@ -42,6 +42,33 @@ class HallFxespDescriptorCrosswalkTests(unittest.TestCase):
         self.assertFalse(room["descriptor_evidence"]["full_descriptor_ram_dump_available_for_this_room_run"])
         self.assertEqual(room["dispatch_fingerprint"]["decisive_coefficient_gpr_changed"], ["6e"])
 
+    def test_selector_03_optional_joint_write_and_shared_decay_lfd_calculation(self):
+        analysis = self.data["selector_03_handler_analysis"]
+        self.assertEqual(analysis["handler_address"], "fff9792c")
+        self.assertIn("fff9792c", analysis["entry_path"]["decay_selector_03"].lower())
+        self.assertIn("fff97922", analysis["entry_path"]["lfd_selector_05"].lower())
+        self.assertEqual(
+            [entry["gpr_5b"] for entry in analysis["packed_joint_value"]["examples_at_decay_raw_0x35"]],
+            ["080035", "070035", "060035"],
+        )
+        self.assertIn("clamp(decay_raw_unsigned + lfd_raw_signed, 0, 127)", analysis["packed_joint_value"]["formula"])
+        self.assertEqual(
+            analysis["observed_effect_groups"]["hall_rom01_variation1"]["ordered_gprs"],
+            ["6e", "5b", "03", "04", "05"],
+        )
+        self.assertEqual(
+            analysis["observed_effect_groups"]["room_rom03_variation1"]["ordered_gprs"],
+            ["6e", "03", "04", "05"],
+        )
+        self.assertIn("not directly verified", analysis["room_coefficient_clamp"]["limit"])
+
+    def test_handler_analysis_provenance_hashes_match_local_evidence(self):
+        analysis = self.data["selector_03_handler_analysis"]
+        for artifact in analysis["source_evidence"].values():
+            self.assertRegex(artifact["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(analysis["source_evidence"]["hall_run03"]["sha256"],
+                         self.data["provenance"]["artifacts"][2]["sha256"])
+
     def test_evidence_limits_and_extraction_cautions_are_present(self):
         self.assertEqual(self.data["schema"], "openasr-fxesp-descriptor-crosswalk-v1")
         self.assertEqual(len(self.data["extraction_recipe"]), 6)

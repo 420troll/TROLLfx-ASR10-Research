@@ -6,7 +6,7 @@
   "required": [
     "schema", "version", "generated_utc", "guide_semantics",
     "descriptor_to_dispatch_observation", "hall_rom01_var1_descriptors",
-    "room_rom03_var1_decay_comparison", "extraction_recipe", "provenance",
+    "room_rom03_var1_decay_comparison", "selector_03_handler_analysis", "extraction_recipe", "provenance",
     "confidence_and_limits"
   ],
   "properties": {
@@ -31,6 +31,31 @@
     "room_rom03_var1_decay_comparison": {
       "type": "object",
       "required": ["effect", "variation", "parameter_id", "manual_name", "display_transition", "descriptor_evidence", "dispatch_fingerprint"]
+    },
+    "selector_03_handler_analysis": {
+      "type": "object",
+      "required": ["handler_address", "entry_path", "operand_and_control_flow", "packed_joint_value", "observed_effect_groups", "room_coefficient_clamp", "source_evidence", "confidence"],
+      "properties": {
+        "handler_address": {"const": "fff9792c"},
+        "operand_and_control_flow": {"type": "array", "minItems": 4, "items": {"type": "object", "required": ["pc_range", "operation"]}},
+        "packed_joint_value": {
+          "type": "object",
+          "required": ["formula", "packed_24bit", "examples_at_decay_raw_0x35", "interpretation"],
+          "properties": {
+            "examples_at_decay_raw_0x35": {"type": "array", "minItems": 3, "items": {"type": "object", "required": ["lfd_raw_signed", "display_observation", "gpr_5b"]}}
+          }
+        },
+        "source_evidence": {
+          "type": "object",
+          "required": ["handler_disassembly", "hall_ram_image", "hall_run03", "room_run"],
+          "properties": {
+            "handler_disassembly": {"$ref": "#/$defs/evidence"},
+            "hall_ram_image": {"$ref": "#/$defs/evidence"},
+            "hall_run03": {"$ref": "#/$defs/evidence"},
+            "room_run": {"$ref": "#/$defs/evidence"}
+          }
+        }
+      }
     },
     "extraction_recipe": {
       "type": "array",
@@ -62,6 +87,14 @@
     }
   },
   "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
     "control": {
       "type": "object",
       "required": ["parameter_id", "manual_name", "manual_display_range", "pilot_display_transition", "descriptor", "dispatch_fingerprint"],

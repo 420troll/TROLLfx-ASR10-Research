@@ -1,6 +1,6 @@
 {
   "schema": "openasr-fxesp-descriptor-crosswalk-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "generated_utc": "2026-11-27",
   "purpose": "Machine-readable original OS parameter descriptor to dispatcher/handler cross-reference for HALL Variation 1, with one ROOM DECAY comparison. This is a one-step trace crosswalk, not a coefficient mapping or full-range claim.",
   "guide_semantics": {
@@ -1042,7 +1042,7 @@
         "04",
         "05"
       ],
-      "interpretation": "Same selector/handler as HALL DECAY. FxESP byte 2 differs (ROOM 00 vs HALL 5B) and the decisive ROOM edit changes 6E while 03/04/05 are refreshed unchanged. Operand branch semantics remain unresolved."
+      "interpretation": "Same selector/handler as HALL DECAY. FxESP byte 2 differs (ROOM 00 vs HALL 5B). Handler disassembly shows this byte is an optional second GPR destination: zero skips the packed joint DECAY/LFD output; nonzero emits it. The decisive ROOM edit therefore writes 6E and refreshes 03/04/05 unchanged, with no 5B write."
     }
   },
   "extraction_recipe": [
@@ -1107,8 +1107,8 @@
       "Ordered register requests/commits and DSP-use records for the cited one-step windows."
     ],
     "medium_confidence": [
-      "The record\u2019s bytes after the selector encode handler-specific operands/configuration; direct evidence is correlation, not full semantic disassembly.",
-      "ROOM\u2019s descriptor structure matches the HALL numeric layout, but ROOM does not have a matching full RAM dump in this evidence set."
+      "The record’s bytes after the selector encode handler-specific operands/configuration; direct evidence is correlation, not full semantic disassembly.",
+      "ROOM’s descriptor structure matches the HALL numeric layout, but ROOM does not have a matching full RAM dump in this evidence set."
     ],
     "not_established": [
       "Exact arithmetic or reusable coefficient formulas.",
@@ -1118,5 +1118,126 @@
       "That every dispatch event in the DECAY UP window belongs to the DECAY edit; the window is mixed and 0x7c/0x7d remain unassigned."
     ],
     "raw_or_proprietary_payloads_in_git": false
+  },
+  "selector_03_handler_analysis": {
+    "handler_address": "fff9792c",
+    "entry_path": {
+      "decay_selector_03": "Dispatcher selector 03 enters FFF9792C directly.",
+      "lfd_selector_05": "FFF97922 decrements A6 by one, calls FFF9792C, then restores A6; for the adjacent HALL variable bytes this makes both handlers read the same DECAY base and following LFD byte."
+    },
+    "operand_and_control_flow": [
+      {
+        "pc_range": "fff9792c-fff97936",
+        "operation": "Reads byte[A6] as unsigned D2, shifts it into the high fixed-point byte, reads the first destination byte from A2 and calls 8030 to request the primary GPR write."
+      },
+      {
+        "pc_range": "fff97938-fff9795c",
+        "operation": "Reads optional second destination. Zero branches to FFF97960. Nonzero reads signed byte[A6+1], adds unsigned byte[A6], clamps the sum to 0..127, subtracts DECAY, and writes the resulting packed value to that second destination."
+      },
+      {
+        "pc_range": "fff97960-fff9797e",
+        "operation": "Reads an independent coefficient-enable byte. Zero returns without the coefficient group. Nonzero reads the decay byte, consumes one additional byte into D1, reads low and high clamp bounds, clamps the value, shifts it to fixed-point, and calls FFF97998."
+      },
+      {
+        "pc_range": "fff97998-fff979c2",
+        "operation": "For x = clamped_raw << 8, calculates x, -x and arithmetic_shift_right_7(0x3fffffff - x*x), then emits the three values in stream order via 8030."
+      }
+    ],
+    "packed_joint_value": {
+      "formula": "joint = clamp(decay_raw_unsigned + lfd_raw_signed, 0, 127) - decay_raw_unsigned",
+      "packed_24bit": "(joint & 0xff) << 16 | decay_raw_unsigned",
+      "examples_at_decay_raw_0x35": [
+        {
+          "lfd_raw_signed": 8,
+          "display_observation": "+6",
+          "gpr_5b": "080035"
+        },
+        {
+          "lfd_raw_signed": 7,
+          "display_observation": "+5",
+          "gpr_5b": "070035"
+        },
+        {
+          "lfd_raw_signed": 6,
+          "display_observation": "+4",
+          "gpr_5b": "060035"
+        }
+      ],
+      "interpretation": "The OS computes this packed output jointly from the adjacent DECAY and signed LFD raw bytes. The LFD display value is not itself the signed raw operand; these captures show the corresponding raw values for the listed states. The clamp bounds the sum, so the output is coupled to DECAY near either limit."
+    },
+    "observed_effect_groups": {
+      "hall_rom01_variation1": {
+        "fxesp": "036e5b7f",
+        "ordered_gprs": [
+          "6e",
+          "5b",
+          "03",
+          "04",
+          "05"
+        ],
+        "meaning": "Primary decay output, enabled joint output, then enabled three-register coefficient group."
+      },
+      "room_rom03_variation1": {
+        "fxesp": "036e007f",
+        "ordered_gprs": [
+          "6e",
+          "03",
+          "04",
+          "05"
+        ],
+        "meaning": "Primary decay output, optional joint output disabled by zero, then coefficient group refreshed."
+      }
+    },
+    "room_coefficient_clamp": {
+      "observed_refresh": {
+        "03": "4c0000",
+        "04": "b40000",
+        "05": "52dfff"
+      },
+      "decay_raw": [
+        "52",
+        "53"
+      ],
+      "interpretation": "The handler's upper clamp is 0x4c. The observed ROOM triple equals the output for a clamped input of 0x4c, explaining why it is refreshed unchanged as ROOM DECAY advances from raw 0x52 to 0x53.",
+      "limit": "The ROOM capture logged FxESP 036e007f and the commits but did not include a complete descriptor RAM dump; the exact post-FxESP bound/target bytes are not directly verified from that run. The clamp interpretation is supported by ROM code and matching outputs, but those ROOM stream bytes remain unobserved."
+    },
+    "source_evidence": {
+      "handler_disassembly": {
+        "path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v2-hall-decay-cpu-full/disassembly.log",
+        "sha256": "fca39c85d9a16ea9cda8e61b3df91388a07de1d66e76aaa822e281d04c110dd0",
+        "address_range": "fff97922-fff979ca"
+      },
+      "hall_ram_image": {
+        "path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/os-ram-after-edge.bin",
+        "sha256": "310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e",
+        "decay_fxesp": "036e5b7f",
+        "lfd_fxesp": "056e5b7f",
+        "decay_var_offset": "0003",
+        "lfd_var_offset": "0004"
+      },
+      "hall_run03": {
+        "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log",
+        "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+      },
+      "room_run": {
+        "path": "/home/gamer/research/private-results/asr10-room-control-pilot-20261127/decay-probe/slot-03-decay-time.log",
+        "sha256": "f571f84af5c2acc9c3f77154254ebb44f8a2f516d22ec1fce14f7793d94eef5c"
+      }
+    },
+    "confidence": {
+      "high": [
+        "Control flow and arithmetic are directly visible in the hashed 68000 disassembly.",
+        "HALL FxESP bytes, adjacent variable offsets, five ordered writes and representative packed values agree across the RAM image and pilot trace.",
+        "ROOM optional second destination is zero and its captured edit contains the four-register primary-plus-coefficient group."
+      ],
+      "medium": [
+        "ROOM unchanged coefficient refresh is explained by the handler clamp and matches the coefficients calculated at the clamp boundary."
+      ],
+      "not_established": [
+        "Full display-to-signed-raw mapping for every LFD value.",
+        "ROOM bytes following its four-byte FxESP field from a same-run RAM snapshot.",
+        "Original audio fidelity or coefficient semantics beyond the assembly and observed register relationship."
+      ]
+    }
   }
 }
