@@ -62,7 +62,7 @@ private:
     void alu_writeback();
     void drain_pipeline();
     void trace_parameter_host_commit(uint8_t reg, int32_t requested, const char *source);
-    void trace_parameter_operand_use(uint8_t reg, uint8_t dsp_pc, const char *role);
+    void trace_parameter_operand_use(uint16_t reg, uint8_t dsp_pc, const char *role);
 public:
     uint32_t dram_mask = DRAM_SIZE - 1;   // delay RAM addressing as in MAME
     bool log = false;

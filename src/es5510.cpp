@@ -143,7 +143,7 @@ void ES5510::trace_parameter_host_commit(uint8_t reg, int32_t requested, const c
     }
     write_reg(reg, requested);
     const int32_t after = read_reg(reg) & 0x00ffffff;
-    if (reg < 0xc0) {
+    if (reg < 0xc0 && parameter_trace_transaction_id != 0) {
         ++parameter_host_generation[reg];
         parameter_host_commit_event[reg] = event;
         parameter_host_commit_transaction[reg] = parameter_trace_transaction_id;
@@ -161,7 +161,7 @@ void ES5510::trace_parameter_host_commit(uint8_t reg, int32_t requested, const c
     }
 }
 
-void ES5510::trace_parameter_operand_use(uint8_t reg, uint8_t dsp_pc, const char *role) {
+void ES5510::trace_parameter_operand_use(uint16_t reg, uint8_t dsp_pc, const char *role) {
     if (!parameter_transaction_trace || reg >= 0xc0) return;
     const uint64_t generation = parameter_host_generation[reg];
     if (!generation || generation == parameter_host_used_generation[reg]) return;
