@@ -3,15 +3,69 @@
   "$id": "https://420troll.github.io/TROLLfx-ASR10-Research/hall_selector_07_0b_0c_routine_status.schema.json",
   "title": "HALL selector 07/0B/0C routine status",
   "type": "object",
-  "required": ["schema", "scope", "dispatch", "selector_07_predelay", "selector_0b_detune_rate", "selector_0c_detune_amount", "provenance", "limits", "private_firmware_embedded"],
+  "required": [
+    "schema",
+    "scope",
+    "dispatch",
+    "selector_07_predelay",
+    "selector_0b_detune_rate",
+    "selector_0c_detune_amount",
+    "provenance",
+    "limits",
+    "private_firmware_embedded"
+  ],
   "properties": {
-    "schema": {"const": "openasr.hall_selector_07_0b_0c_routine_status.v1"},
-    "dispatch": {"type": "object", "required": ["dispatcher_pc", "operation_stream", "handler_table_base"]},
-    "selector_07_predelay": {"type": "object", "required": ["handler_entry", "instructions", "observed_formula", "checks", "gpr08_attribution"]},
-    "selector_0b_detune_rate": {"type": "object", "required": ["handler_entry", "observed_gpr", "static_body_status", "transformation", "unknowns"]},
-    "selector_0c_detune_amount": {"type": "object", "required": ["handler_entry", "observed_gpr", "static_body_status", "transformation", "unknowns"]},
-    "provenance": {"type": "object"},
-    "limits": {"type": "array", "minItems": 1},
-    "private_firmware_embedded": {"const": false}
+    "schema": {
+      "const": "openasr.hall_selector_07_0b_0c_routine_status.v1"
+    },
+    "dispatch": {
+      "type": "object",
+      "required": [
+        "dispatcher_pc",
+        "operation_stream",
+        "handler_table_base"
+      ]
+    },
+    "selector_07_predelay": {
+      "type": "object",
+      "required": [
+        "handler_entry",
+        "instructions",
+        "observed_formula",
+        "checks",
+        "gpr08_attribution",
+        "startup_raw_observation"
+      ]
+    },
+    "selector_0b_detune_rate": {
+      "type": "object",
+      "required": [
+        "handler_entry",
+        "observed_gpr",
+        "static_body_status",
+        "transformation",
+        "unknowns"
+      ]
+    },
+    "selector_0c_detune_amount": {
+      "type": "object",
+      "required": [
+        "handler_entry",
+        "observed_gpr",
+        "static_body_status",
+        "transformation",
+        "unknowns"
+      ]
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 1
+    },
+    "private_firmware_embedded": {
+      "const": false
+    }
   }
 }

@@ -14,6 +14,9 @@ class HallSelectorRoutineStatusTests(unittest.TestCase):
     def test_selector07_instruction_chain_and_observed_values(self):
         s = self.data['selector_07_predelay']
         self.assertEqual(s['handler_entry'], 'fff979cc')
+        startup = s['startup_raw_observation']
+        self.assertEqual(startup['direct_operand_read']['value'], '0000001e')
+        self.assertEqual(startup['direct_operand_read']['interpretation'].split('raw word ')[1].split()[0], '30')
         self.assertEqual([x['pc'] for x in s['instructions']], [
             'fff979cc', 'fff979ce', 'fff979d2', 'fff979d4',
             'fff979d6', 'fff979d8', 'fff979da', 'fff979de'])
@@ -23,6 +26,11 @@ class HallSelectorRoutineStatusTests(unittest.TestCase):
         self.assertEqual(checks['ROM-03 ROOM REVERB']['observed_gpr01'], '164300')
         self.assertTrue(checks['ROM-01 HALL REVERB']['matches'])
         self.assertEqual(checks['ROM-01 HALL REVERB']['observed_gpr01'], '4e0a00')
+        self.assertEqual(checks['ROM-01 HALL REVERB']['operand_raw']['value'], 31)
+        self.assertEqual(checks['ROM-01 HALL REVERB']['operand_raw']['evidence_status'],
+                         'inferred from displayed 30→31 transition and the matched GPR01 result; the edit-window memory trace was capped before this A6 operand read')
+        self.assertIn('16-bit wrap, upper word preserved', s['observed_formula'])
+        self.assertIn('domain 0..500', s['observed_formula'])
 
     def test_gpr08_and_detune_limits_are_explicit(self):
         self.assertEqual(self.data['selector_07_predelay']['gpr08_attribution']['status'], 'unresolved attribution')
