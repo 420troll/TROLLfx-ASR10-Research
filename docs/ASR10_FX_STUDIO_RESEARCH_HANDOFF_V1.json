@@ -31412,21 +31412,21 @@
       "visibility": "private_local_reference"
     },
     {
+      "path": "docs/hall_interaction_recovery/HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json",
+      "sha256": "e4ca688bdbf7877b97884653bf39df947936af0a8012d73113195c94d6d020a3",
+      "commit": "0cc630b",
+      "visibility": "tracked_metadata"
+    },
+    {
       "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.md",
-      "sha256": "a13c6dba833cebc7d431527de5f2952b28b1084b6dd1e39b9968e3d55499f68c",
-      "commit": "0cb9223",
+      "sha256": "7557256b40894be08292b955c7d9d916ad5c505a8bafdf1c75db5f2a8614ed8e",
+      "commit": "fe9df3d",
       "visibility": "tracked_metadata"
     },
     {
       "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.json",
-      "sha256": "de01eca5f90f845daec5962b8d85d234cfdaec377cd305f8ad48affe0d45db84",
-      "commit": "0cb9223",
-      "visibility": "tracked_metadata"
-    },
-    {
-      "path": "docs/hall_interaction_recovery/HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json",
-      "sha256": "e4ca688bdbf7877b97884653bf39df947936af0a8012d73113195c94d6d020a3",
-      "commit": "0cc630b",
+      "sha256": "55f25f44c5fdc58299701264c6746c48d879cbab4a6fe9fb8642341d6335a8e7",
+      "commit": "fe9df3d",
       "visibility": "tracked_metadata"
     }
   ],
@@ -32036,13 +32036,20 @@
       "rule": "Do not generalize the LFD selector/callback to HFD, DIFFUSION or BANDWIDTH. Handler attribution is pending new appropriately gated CPU-instruction traces or independent static proof.",
       "report": {
         "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.md",
-        "sha256": "a13c6dba833cebc7d431527de5f2952b28b1084b6dd1e39b9968e3d55499f68c",
-        "commit": "0cb9223"
+        "sha256": "7557256b40894be08292b955c7d9d916ad5c505a8bafdf1c75db5f2a8614ed8e",
+        "commit": "fe9df3d"
       },
       "machine_artifact": {
         "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.json",
-        "sha256": "de01eca5f90f845daec5962b8d85d234cfdaec377cd305f8ad48affe0d45db84",
-        "commit": "0cb9223"
+        "sha256": "55f25f44c5fdc58299701264c6746c48d879cbab4a6fe9fb8642341d6335a8e7",
+        "commit": "fe9df3d"
+      },
+      "HFD_static_callsite_detail": {
+        "0xFFF97694": "JSR 0xFFFF9B28.w, then jump via 0xFFFF9BFA.w",
+        "0xFFF9743E": "BNE to 0xFFF97452",
+        "0xFFF974FA": "ADD.L #0x1FF,D1 in small loader routine",
+        "0xFFF97792": "BCLR bit 3 at 0xFFFF8435 then JMP 0xFFF942F0; event label is not proof this is the parameter write routine",
+        "limit": "target routines outside the imported private OS payload; static call-site bytes do not reveal coefficient math"
       }
     }
   },
