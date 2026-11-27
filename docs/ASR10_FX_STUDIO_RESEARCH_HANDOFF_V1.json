@@ -28319,6 +28319,13 @@
           "0/up",
           "99/down"
         ]
+      },
+      "dispatch_cross_check": {
+        "transition": "50→51",
+        "dispatch_artifact": "docs/hall_interaction_recovery/HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json",
+        "verified_against": "captured_mapping.points[51].up",
+        "match": true,
+        "scope": "confirms selector 0x06 and six GPR values for this transition only; no parameter formula inferred"
       }
     },
     {
@@ -31135,7 +31142,14 @@
       "unresolved": [
         "Two-span mapping still needs independent end-to-end QA; display 86 startup/live writes differ and must remain distinct.",
         "No production VST/audio validation."
-      ]
+      ],
+      "dispatch_cross_check": {
+        "transition": "50→51",
+        "dispatch_artifact": "docs/hall_interaction_recovery/HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json",
+        "verified_against": "captured_mapping.points[51].up",
+        "match": true,
+        "scope": "confirms selector 0x0A and ordered GPR 0x02/0x00 values for this transition only"
+      }
     },
     {
       "parameter": "HI FREQ DAMPING",
@@ -31171,7 +31185,14 @@
         "Additional 0x7C/0x7D writes and other non-pair callback effects remain unattributed.",
         "No production VST, persistence, audio or hardware verification.",
         "Other HALL variations not covered."
-      ]
+      ],
+      "dispatch_cross_check": {
+        "transition": "31→32",
+        "dispatch_artifact": "docs/hall_interaction_recovery/HFD_DISPATCH_TRACE_V1.json",
+        "verified_against": "hall_hfd_register_pair_map pair state q=41 at display 32",
+        "match": true,
+        "scope": "confirms GPR 0x6D then 0x6C pair output for this transition; not other callback writes"
+      }
     },
     {
       "parameter": "DETUNE RATE",
@@ -34826,6 +34847,17 @@
       "sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
       "source_commit": "89e7228",
       "matched_pair": "31→32 HFD edit vs time-matched no-edit"
+    },
+    "cross_checks": {
+      "independent_local_consistency": {
+        "diffusion_50_to_51_dispatch_matches_full_map_display_51_up": true,
+        "bandwidth_50_to_51_dispatch_matches_full_map_display_51_up": true,
+        "hfd_31_to_32_dispatch_matches_pair_state_41": true,
+        "bandwidth_two_span_display_coverage": 100,
+        "bandwidth_display_50_overlap_exact": true,
+        "bandwidth_direction_dependent_display_count": 28,
+        "method": "Direct structured-artifact equality assertions over committed dispatcher captures and handoff maps; no formatter or capture generation reused as expected-value oracle."
+      }
     }
   }
 }

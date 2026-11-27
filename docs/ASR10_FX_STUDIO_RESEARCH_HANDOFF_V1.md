@@ -29,7 +29,7 @@ The JSON records exact source paths, commits, hashes, evidence pointers, and exp
 ## Snapshot identity
 
 - Research integration branch: `research/asr10-hardware-functional-gap`
-- Current integrated source head: `c672254`
+- Current integrated source head: pending validation handoff
 - Studio catalog SHA-256 at original handoff: `d28305bb0a23e10daecdf33a0f61423c06c5c44533d15b8ad4aa11536f8faf5c`
 
 ## Original-OS reference compiler increment
@@ -38,7 +38,7 @@ The research branch now includes a conservative evidence compiler at `tools/orig
 
 ## Original OS calculation trace and ES5510 pipeline update (2026-11-27)
 
-Machine-readable handoff SHA-256: `17047deb576c9dfa77f8f398109eabdf792f1e262357ca205216dc5770e6bab7`.
+Machine-readable handoff SHA-256: `65bd398101be54991968bbdc586104aea8dc1bd7cd7981c482dfbbb24d5f35ec`.
 
 HALL Variation 1's original OS 3.53 callback for the GPR `0x5B` DECAY/LFD packed value is now decoded. Dispatcher `0x71C2` reads selector byte 5 from the operation stream at `A3+8`; table `0xFFFF8048 + 0x14` resolves to callback `0xFFF97922`. The callback treats DECAY as unsigned `d` and LFD as signed 8-bit `r`, computes `t=r+d`, clamps `t` to `[0,127]`, then subtracts `d`. The 24-bit write is `((q & 0xff)<<16) | low`, where `q=clamp(t,0,127)-d`; `low=0` only for `t<0` (the `MOVEQ` lower-clamp branch clears the saved DECAY byte), otherwise `low=d`. There is no scale/multiply in this routine.
 
@@ -50,4 +50,4 @@ HFD now has a complete OS-captured 0x6C/0x6D register-pair map for ROM-01 Variat
 
 Existing-trace descriptors also identify candidate HALL Variation 1 vector targets: DETUNE RATE selector 0x0B→0xFFF97A4E/GPR 0x6A; DETUNE AMT 0x0C→0xFFF97A66/GPR 0x68; PRE-DELAY 0x07→0xFFF979CC/GPRs 0x01/0x08. Captures correlate their candidate GPRs across 198/200, 198/200, and 1000/1002 steps, respectively, but handler invocations, exact write groups, transforms and audio semantics are not verified.
 
-Matched one-edit/no-edit dispatch traces now establish operation selectors and ordered writes for HFD 31→32 (`0x0A`, 6D/6C pair), DIFFUSION 50→51 (`0x06`, six-GPR group), and BANDWIDTH 50→51 (`0x0A`, 02/00 pair). These are bounded OS traces; no diffusion/bandwidth formula or audio semantics is inferred. Existing range captures were reused: HFD covers all pair states/displays; DIFFUSION has 0–99 directional coverage; BANDWIDTH has a two-span 0–99 map with exact display-50 overlap and 28 direction-dependent displays. The specific newer lower-span source cited by the dispatch capture reaches 87, but does not invalidate the prior upper-span evidence. A tracked artifact cross-references 21 HALL GPRs against the full 89-slot schedule, including ALU/MAC consumers, implicit RAM offsets, RAM controls and pipeline timing. No LFD, HFD, DIFFUSION or BANDWIDTH production integration is claimed. See the machine-readable `original_firmware_parameter_engine`, `es5510_pipeline_cross_reference`, and `hall_joint_interaction_validation` sections for source commits, hashes, cases and limitations.
+Matched one-edit/no-edit dispatch traces now establish operation selectors and ordered writes for HFD 31→32 (`0x0A`, 6D/6C pair), DIFFUSION 50→51 (`0x06`, six-GPR group), and BANDWIDTH 50→51 (`0x0A`, 02/00 pair). Independent QA confirmed both matched controls, dispatch selectors/table targets and ordered writes against the hash-bound logs. These are bounded OS traces; no diffusion/bandwidth formula or audio semantics is inferred. Existing range captures were reused: HFD covers all pair states/displays; DIFFUSION has 0–99 directional coverage; BANDWIDTH has a two-span 0–99 map with exact display-50 overlap and 28 direction-dependent displays; full-map QA remains pending. The specific newer lower-span source cited by the dispatch capture reaches 87, but does not invalidate the prior upper-span evidence. A tracked artifact cross-references 21 HALL GPRs against the full 89-slot schedule, including ALU/MAC consumers, implicit RAM offsets, RAM controls and pipeline timing. No LFD, HFD, DIFFUSION or BANDWIDTH production integration is claimed. See the machine-readable `original_firmware_parameter_engine`, `es5510_pipeline_cross_reference`, and `hall_joint_interaction_validation` sections for source commits, hashes, cases and limitations.
