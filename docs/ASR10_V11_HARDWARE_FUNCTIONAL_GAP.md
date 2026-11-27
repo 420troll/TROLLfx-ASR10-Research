@@ -4,7 +4,7 @@
 
 The Force observation is that only HALL REVERB was accessible in the installed touchscreen build. The packaged asset index contains slots 1–50, and the offline 50-effect validation report says all 50 validated package checkpoints loaded and produced finite, non-silent test renders in the generic native runtime. This is not 50-effect physical Force evidence. Runtime selection code accepts slots 1–50. The touchscreen defect found in this build is that the skin postprocessor replaces the SDK long-choice menu component for FX Slot with a fader component: direct fader dragging remains, but the menu overlay/list action is lost. See `force_plugin/ui.json`, `tools/force_simulator/compact_skin.py`, the SDK `ui-kit/README.md`, and [ASR10_50_EFFECT_AUDIO_VALIDATION.md](ASR10_50_EFFECT_AUDIO_VALIDATION.md).
 
-“Documented parameters” below are manual-catalog entries, including VAR. “Runtime mappings” are the effect-qualified controls currently represented in the V4 registry. Except for the specialized HALL DECAY path, these mappings contain only two verified display points and are not full-range controls. Registry evidence explicitly marks mapped controls AUDIO_VERIFIED=false; offline slot audio validation validates program playback, not the parameter mappings.
+“Documented parameters” below are manual-catalog entries, including VAR. “Runtime mappings” are the effect-qualified controls currently represented in the V4 registry. Except for the specialized HALL DECAY path, these mappings contain only two verified display points and are not full-range controls. Registry audio flags are conservative/stale for a few endpoints: independent native VST QA confirms HALL HFD 31/32 applies its grouped writes and causes a small, nonzero audio delta. That does not validate the rest of HFD's range or any Force HFD response. Offline slot audio validation validates program playback, not parameter mappings.
 
 ## Slot matrix
 
@@ -70,7 +70,7 @@ Original HALL REVERB editing controls in the manual-derived catalog:
 | DECAY TIME | 0–99 | Production path maps the display range through the recovered directional raw-state adapter; physically confirmed working on Force. |
 | LOW FREQ DECAY | −99 to +99 | No production mapping / audio verification in this candidate. |
 | DIFFUSION | 0–99 | No production mapping / audio verification in this candidate. |
-| HI FREQ DAMPING | 0–99 | OS sweep captured display/raw behavior; current production editor only permits 31 or 32. Physical observation of a narrow range is expected from that two-point implementation. Full production integration and audio verification remain missing. |
+| HI FREQ DAMPING | 0–99 | OS sweep captured display/raw behavior; current production editor only permits 31 or 32. Independent native VST QA verifies applied register writes and a small, nonzero audio delta between these two endpoints. Full-range production integration and full-range/Force audio verification remain missing. |
 | HI FREQ BANDWIDTH | 0–99 | No production mapping / audio verification in this candidate. |
 | DETUNE RATE | 0–99 | No production mapping / audio verification in this candidate. |
 | DETUNE AMT | 0–99 | No production mapping / audio verification in this candidate. |
@@ -80,7 +80,7 @@ Original HALL REVERB editing controls in the manual-derived catalog:
 
 1. Restore the SDK-generated FX Slot focus menu in `compact_skin.py`; retain the native 50-choice selector and test its generated action bindings. Then verify that each of the 50 choices changes the selected slot and reaches backend loading on device.
 2. Confirm HALL and several representative non-HALL slots through touchscreen selection and audible switching on Force. An offline validated checkpoint is not proof of physical runtime behavior.
-3. Replace the HFD two-point production control only after applying complete captured OS writes through the real VST runtime and demonstrating executed-register changes, audio response and persistence. The display/raw sweep alone does not make the parameter production-ready.
+3. Replace the HFD two-point production control only after reconciling exact captured ordered writes with the native production route, resolving duplicate display/raw-code persistence and competing index30/index49 ownership, then verifying the full-range audio response. The current 31/32 native endpoint test does not qualify 0–99.
 4. Recover and integrate remaining HALL controls one at a time using original OS transition/write evidence; do not interpolate between the currently captured points.
 
 Sources: `docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json`, `docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json`, `docs/ASR10_ALL_50_EFFECTS.md`, `docs/ASR10_50_EFFECT_AUDIO_VALIDATION.md`, `include/trollfx/es5510_factory_editor_v04.hpp`, and the V1.1.0 Force observations supplied by the user.
