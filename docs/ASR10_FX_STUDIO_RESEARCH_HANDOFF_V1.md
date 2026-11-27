@@ -29,7 +29,7 @@ The JSON records exact source paths, commits, hashes, evidence pointers, and exp
 ## Snapshot identity
 
 - Research integration branch: `research/asr10-hardware-functional-gap`
-- Current integrated source head: pending validation handoff
+- Current integrated source head: `93851b0`
 - Studio catalog SHA-256 at original handoff: `d28305bb0a23e10daecdf33a0f61423c06c5c44533d15b8ad4aa11536f8faf5c`
 
 ## Original-OS reference compiler increment
