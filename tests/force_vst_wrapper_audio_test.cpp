@@ -1,6 +1,7 @@
 #define TROLLFX_FORCE_PLUGIN_TEST
 #include "../force_plugin/src/ASR10FXCollection.cpp"
 #include "../force_plugin/src/ES5510FactoryPackageProvider.h"
+#include "fixtures/force_vst_dynamic_display_expectations.hpp"
 #include <array>
 #include <cassert>
 #include <cmath>
@@ -75,13 +76,24 @@ int main() {
     plugin.set(0,2.0f); // ROOM REVERB: Q1..Q3 now route to ROOM's three controls
     assert(plugin.getInt(55)==1 && plugin.getInt(56)==1 && plugin.getInt(57)==1);
     assert(plugin.getInt(58)==0 && plugin.getInt(63)==0);
-    assert(plugin.displayText(46)=="DECAY TIME: 64");
-    plugin.set(46,1.0f); // same Q1 now routes to ROOM DECAY TIME, not HALL BUS1
-    for(int block=0;block<5000 && !(plugin.displayText(5)=="READY" && plugin.getInt(33)==1);++block) {
+    assert(plugin.getInt(0)==2 && plugin.getInt(54)==0); // ROOM selected, bank 1 active
+    for(std::size_t i=0;i<std::size(trollfx::test::kRoomDynamicDisplayExpectations);++i) {
+        const auto& expected=trollfx::test::kRoomDynamicDisplayExpectations[i];
+        const auto* route=dynamicEditControl(3,i);
+        assert(route && route->parameter_index==expected.canonical_parameter_index);
+        assert(std::string(route->id)==expected.parameter_id);
+        assert(plugin.displayText(expected.vst_parameter_index)==expected.lower);
+    }
+    plugin.set(46,1.0f); // Q1 routes to ROOM DECAY TIME, not HALL BUS1
+    plugin.set(47,1.0f); // Q2 routes to ROOM DIFFUSION
+    for(int block=0;block<5000 && !(plugin.displayText(5)=="READY" && plugin.getInt(33)==1 && plugin.getInt(34)==1);++block) {
         plugin.process(ctx);
     }
-    assert(plugin.getInt(33)==1);
-    assert(plugin.displayText(46)=="DECAY TIME: 65");
+    assert(plugin.getInt(33)==1 && plugin.getInt(34)==1);
+    assert(plugin.displayText(trollfx::test::kRoomDynamicDisplayExpectations[0].vst_parameter_index)==
+           trollfx::test::kRoomDynamicDisplayExpectations[0].upper);
+    assert(plugin.displayText(trollfx::test::kRoomDynamicDisplayExpectations[1].vst_parameter_index)==
+           trollfx::test::kRoomDynamicDisplayExpectations[1].upper);
     assert(plugin.getInt(29)==41); // switching effects did not overwrite HALL's saved setting
     ASR10FXCollection room_default;
     room_default.set(0,2.0f); room_default.set(1,100.0f); room_default.set(2,0.0f); room_default.set(3,0.0f);
@@ -101,7 +113,8 @@ int main() {
     ASR10FXCollection restored;
     assert(restored.internalLoadState(saved_state.data(),saved_state.size()));
     assert(restored.getInt(0)==2 && restored.getInt(29)==41 && restored.getInt(33)==1);
-    assert(restored.displayText(46)=="DECAY TIME: 65");
+    assert(restored.displayText(trollfx::test::kRoomDynamicDisplayExpectations[0].vst_parameter_index)==
+           trollfx::test::kRoomDynamicDisplayExpectations[0].upper);
 
     plugin.set(0,1.0f); // select ROM-02 44KHZ REVERB through the plugin parameter
     double switched_energy=0.0;

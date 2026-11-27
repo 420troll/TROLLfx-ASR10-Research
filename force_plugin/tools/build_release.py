@@ -45,6 +45,7 @@ def source_digest() -> str:
             "docs/ASR10_FACTORY_PARAMETER_RECOVERY_V03.json",
             "tests/force_vst_binary_audio_test.cpp",
             "tests/force_vst_wrapper_audio_test.cpp",
+            "tests/fixtures/force_vst_dynamic_display_expectations.hpp",
             "tests/parameter_controls/test_editor_v04.py",
             "tests/parameter_controls/test_editor_registry_v03.py",
             "force_plugin/tools/test_catalog.py",
