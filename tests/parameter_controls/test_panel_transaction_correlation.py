@@ -41,6 +41,40 @@ PANEL_PROBE_UP_DISPLAY id=decay iteration=1 after=DECAY cycles=130 frame=13
         self.assertEqual(result["transactions"], [])
         self.assertEqual(len(result["unclosed_panel_actions"]), 1)
 
+    def test_compact_projection_keeps_lcd_values_ordered_writes_and_limits(self):
+        log = """PANEL_FIELD_SELECTED id=hall_pilot_1 target=DECAY TIME variation=1 display="DECAY TIME=40" cycles=10 frame=1
+PANEL_PROBE_IDLE_BEGIN id=hall_pilot_1 target=DECAY TIME display="DECAY TIME=40" time=0.0 cycles=10 frame=1
+PANEL_PROBE_IDLE_END id=hall_pilot_1 target=DECAY TIME display="DECAY TIME=40" time=0.5 cycles=50 frame=2
+PANEL_PROBE_UP_BEGIN id=hall_pilot_1 target=DECAY TIME iteration=1 display="DECAY TIME=40" time=0.5 cycles=50 frame=2
+ESP_PARAM_DISPATCH group=1 dispatch=1 cycles=55 frame=3 pc=0071c2 selector=03 table_target=fff9792c
+ESP_PARAM_HANDLER group=1 dispatch=1 cycles=56 pc=fff9792c target=fff9792c
+ESP_PARAM_HOST_REQUEST group=1 dispatch=1 event=9 cycles=57 frame=3 pc=fff900 caller=fff800 source=A0_GPR reg=6e before=340000 requested=350000
+ESP_PARAM_REGISTER_COMMIT group=1 dispatch=1 event=9 cycles=58 dsp_frame=3 pc=fff900 reg=6e old=340000 new=350000 changed=1
+ESP_PARAM_DSP_USE group=1 dispatch=1 commit_event=9 generation=1 cycles=59 frame=4 dsp_pc=1f reg=6e role=alu_left commit_value=350000 used_value=350000 value_match=1
+PANEL_PROBE_UP_DISPLAY id=hall_pilot_1 target=DECAY TIME iteration=1 before="DECAY TIME=40" after="DECAY TIME=41" time=0.6 cycles=60 frame=4
+PANEL_PROBE_DOWN_BEGIN id=hall_pilot_1 target=DECAY TIME iteration=1 display="DECAY TIME=41" time=0.8 cycles=70 frame=5
+PANEL_PROBE_DOWN_DISPLAY id=hall_pilot_1 target=DECAY TIME iteration=1 before="DECAY TIME=41" after="DECAY TIME=40" time=0.9 cycles=80 frame=6
+PANEL_PROBE_RESTORE id=hall_pilot_1 target=DECAY TIME iteration=1 display="DECAY TIME=40" baseline="DECAY TIME=40" exact=1 time=1.0 cycles=90 frame=7
+"""
+        correlated = MODULE.correlate(log, tail_frames=0)
+        report = {"controls": [{"action_id": "hall_pilot_1", "parameter": "DECAY TIME",
+                                "simulated_elapsed_seconds": 0.4}],
+                  "factory_name": "ROM-01 HALL REVERB", "expected_slot": 1,
+                  "variation": 1, "pilot_complete": True, "all_controls_restored": True}
+        projected = MODULE.project_compact(log, correlated, report, Path("pilot.log"), "toolhash")
+        self.assertEqual(len(projected["controls"]), 8)
+        decay = projected["controls"][0]
+        self.assertEqual(decay["manual_name"], "DECAY TIME")
+        self.assertEqual(decay["values"], {"before": "40", "up": "41", "down": "40"})
+        self.assertEqual(decay["restored_lcd"], "DECAY TIME=40")
+        dispatch = decay["up_dispatch_handler_registers"][0]
+        self.assertEqual(dispatch["selector"], "03")
+        self.assertEqual(dispatch["ordered_gpr_requests"][0]["requested"], "350000")
+        self.assertTrue(dispatch["first_dsp_use_value_match"])
+        self.assertEqual(decay["matched_idle"]["dispatch_count_delta"], 1)
+        self.assertIn("6e", decay["matched_idle"]["register_activity_deltas"])
+        self.assertIn("audio", decay["limitations"]["audio_evidence"])
+
 
 if __name__ == "__main__":
     unittest.main()

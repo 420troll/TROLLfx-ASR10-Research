@@ -41,7 +41,8 @@ def _event_summary(events, memory_event_limit=64):
                 "group_id": int(group.group(1)) if group else 0,
                 "dispatch_id": int(dispatch.group(1)) if dispatch else 0,
                 "cycles": event["cycles"], "selector": key, "table_target": target_key,
-                "handler_target": None, "ordered_register_commits": [], "first_dsp_uses": []}
+                "handler_target": None, "ordered_host_requests": [],
+                "ordered_register_commits": [], "first_dsp_uses": []}
         elif kind == "ESP_PARAM_HANDLER":
             target = re.search(r"\btarget=([0-9a-f]+)", record)
             key = "unknown" if not target else target.group(1)
@@ -63,6 +64,16 @@ def _event_summary(events, memory_event_limit=64):
                 if target is not None:
                     target["ordered_register_commits"].append({"event": int(re.search(r"\bevent=(\d+)", record).group(1)),
                         "reg": m.group(1), "old": m.group(2), "new": m.group(3), "changed": bool(int(m.group(4)))})
+        elif kind == "ESP_PARAM_HOST_REQUEST":
+            m = re.search(r"\bevent=(\d+).*?\breg=([0-9a-f]+)\s+before=([0-9a-f]+)\s+requested=([0-9a-f]+)", record)
+            if m:
+                group = re.search(r"\bgroup=(\d+)", record)
+                dispatch = re.search(r"\bdispatch=(\d+)", record)
+                target = dispatch_rows.get((int(group.group(1)) if group else 0,
+                                            int(dispatch.group(1)) if dispatch else 0))
+                if target is not None:
+                    target["ordered_host_requests"].append({"event": int(m.group(1)),
+                        "reg": m.group(2), "before": m.group(3), "requested": m.group(4)})
         elif kind == "ESP_PARAM_DSP_USE":
             group = re.search(r"\bgroup=(\d+)", record)
             dispatch = re.search(r"\bdispatch=(\d+)", record)
@@ -109,6 +120,144 @@ def _event_summary(events, memory_event_limit=64):
             "host_gpr_writes": host_writes, "register_write_activity": register_activity,
             "ordered_dispatches": list(dispatch_rows.values()),
             "event_counts": dict(collections.Counter(e["event"] for e in events))}
+
+
+DISPLAY = re.compile(r'\b(display|before|after|baseline)="([^"]*)"')
+PANEL_TIME = re.compile(r"\btime=([0-9.]+)")
+
+
+def _marker_records(text):
+    records = collections.defaultdict(dict)
+    for line in text.splitlines():
+        if not line.startswith("PANEL_"):
+            continue
+        identity = re.search(r"\bid=([^ ]+)", line)
+        if not identity:
+            continue
+        key = identity.group(1)
+        name = line.split(" ", 1)[0]
+        displays = {field: value.rstrip() for field, value in DISPLAY.findall(line)}
+        timing = PANEL_TIME.search(line)
+        records[key][name] = {"line": line, "displays": displays,
+                              "time": None if timing is None else float(timing.group(1))}
+    return records
+
+
+def _selected_value(parameter, display):
+    if not display:
+        return None
+    if parameter == "DETUNE RATE":
+        m = re.search(r"DETUNE RATE=(\d+)", display)
+    elif parameter == "DETUNE AMT":
+        m = re.search(r"AMT=(\d+)", display)
+    else:
+        m = re.search(r"=([+-]?\d+)", display)
+    return None if m is None else m.group(1)
+
+
+def _dispatch_projection(action):
+    projected = []
+    for dispatch in action["summary"]["ordered_dispatches"]:
+        uses = dispatch["first_dsp_uses"]
+        projected.append({"dispatch_id": dispatch["dispatch_id"],
+            "selector": dispatch["selector"], "table_target": dispatch["table_target"],
+            "handler_target": dispatch["handler_target"],
+            "ordered_gpr_requests": dispatch["ordered_host_requests"],
+            "ordered_gpr_commits": dispatch["ordered_register_commits"],
+            "first_dsp_uses": uses,
+            "first_dsp_use_value_match": all(use["value_match"] for use in uses) if uses else None})
+    return projected
+
+
+def project_compact(text, correlated, pilot_report, source_log, tool_sha256):
+    """Project eight verified HALL panel edits into a compact handoff artifact."""
+    markers = _marker_records(text)
+    actions = collections.defaultdict(dict)
+    for action in correlated["transactions"]:
+        if action["window_type"] == "action":
+            actions[action["action_id"]][action["direction"]] = action
+    control_reports = {row["action_id"]: row for row in pilot_report.get("controls", [])}
+    records = []
+    limitations = {
+        "memory_trace": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+    }
+    for number in range(1, 9):
+        action_id = f"hall_pilot_{number}"
+        up, down = actions.get(action_id, {}).get("up"), actions.get(action_id, {}).get("down")
+        control = control_reports.get(action_id, {})
+        target = control.get("parameter")
+        marks = markers.get(action_id, {})
+        selected = marks.get("PANEL_FIELD_SELECTED", {})
+        idle_begin = marks.get("PANEL_PROBE_IDLE_BEGIN", {})
+        up_begin = marks.get("PANEL_PROBE_UP_BEGIN", {})
+        up_display = marks.get("PANEL_PROBE_UP_DISPLAY", {})
+        down_begin = marks.get("PANEL_PROBE_DOWN_BEGIN", {})
+        down_display = marks.get("PANEL_PROBE_DOWN_DISPLAY", {})
+        restore = marks.get("PANEL_PROBE_RESTORE", {})
+        before_lcd = up_display.get("displays", {}).get("before")
+        after_up_lcd = up_display.get("displays", {}).get("after")
+        after_down_lcd = down_display.get("displays", {}).get("after")
+        idle_lcd = idle_begin.get("displays", {}).get("display")
+        baseline = None if up is None else up.get("baseline_comparison")
+        up_dispatches = [] if up is None else _dispatch_projection(up)
+        down_dispatches = [] if down is None else _dispatch_projection(down)
+        unrelated = []
+        for dispatch in up_dispatches:
+            for commit in dispatch["ordered_gpr_commits"]:
+                if commit["reg"] == "7f" and commit["changed"]:
+                    unrelated.append("changed GPR 0x7F write present in UP window")
+        if len(up_dispatches) > 1:
+            unrelated.append(f"UP window contains {len(up_dispatches)} dispatches; temporal association is mixed")
+        memory_capped = bool(up and up["summary"]["memory_trace_capped"])
+        records.append({
+            "action_id": action_id, "manual_name": target,
+            "selected_lcd": selected.get("displays", {}).get("display"),
+            "idle_lcd": idle_lcd, "before_up_lcd": before_lcd,
+            "after_up_lcd": after_up_lcd, "after_down_lcd": after_down_lcd,
+            "restored_lcd": restore.get("displays", {}).get("display"),
+            "values": {"before": _selected_value(target, before_lcd),
+                       "up": _selected_value(target, after_up_lcd),
+                       "down": _selected_value(target, after_down_lcd)},
+            "variation": pilot_report.get("variation"),
+            "timing": {"up_button_to_display_seconds": None if up_begin.get("time") is None or up_display.get("time") is None else round(up_display["time"] - up_begin["time"], 6),
+                       "down_button_to_display_seconds": None if down_begin.get("time") is None or down_display.get("time") is None else round(down_display["time"] - down_begin["time"], 6),
+                       "pilot_report_control_elapsed_seconds": control.get("simulated_elapsed_seconds"),
+                       "up_cycles": None if up is None else [up["begin_cycles"], up["stable_display_cycles"]],
+                       "down_cycles": None if down is None else [down["begin_cycles"], down["stable_display_cycles"]]},
+            "up_dispatch_handler_registers": up_dispatches,
+            "down_dispatch_handler_registers": down_dispatches,
+            "matched_idle": None if baseline is None else {
+                "window_cycles": baseline["duration_matched_idle_window_cycles"],
+                "register_activity_deltas": baseline["register_activity_comparison"],
+                "dispatch_count_delta": baseline["dispatch_count_delta_vs_matched_idle"],
+                "handler_count_delta": baseline["handler_count_delta_vs_matched_idle"]},
+            "limitations": {"up_window_mixed_or_contaminated": bool(unrelated),
+                            "contamination_details": unrelated,
+                            "memory_trace_capped": memory_capped,
+                            "memory_trace_note": limitations["memory_trace"],
+                            "audio_evidence": limitations["audio"],
+                            "causality": limitations["causality"]}
+        })
+    audio_path = Path(pilot_report["audio_file"]) if pilot_report.get("audio_file") else None
+    audio_hash = hashlib.sha256(audio_path.read_bytes()).hexdigest() if audio_path and audio_path.is_file() else None
+    return {"schema": "openasr-hall-compact-parameter-transactions-v1",
+        "provenance": {"source_log": str(source_log),
+            "source_log_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "correlator_sha256": tool_sha256,
+            "pilot_source_commit": pilot_report.get("source_commit"),
+            "pilot_cli_binary_sha256": pilot_report.get("cli_binary_sha256"),
+            "pilot_exit_code": pilot_report.get("exit_code"),
+            "pilot_audio_file": str(audio_path) if audio_path else None,
+            "pilot_audio_sha256": audio_hash,
+            "pilot_audio_metrics_status": pilot_report.get("audio_segment_metrics", {}).get("status")},
+        "scope": {"factory_effect": pilot_report.get("factory_name"),
+            "rom_slot": pilot_report.get("expected_slot"), "variation": pilot_report.get("variation"),
+            "pilot_complete": pilot_report.get("pilot_complete"),
+            "all_controls_restored": pilot_report.get("all_controls_restored"),
+            "simulated_elapsed_seconds": pilot_report.get("simulated_elapsed_seconds")},
+        "limitations": limitations, "controls": records}
 
 
 def correlate(text, tail_frames=1, memory_event_limit=64):
@@ -262,18 +411,33 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--log", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--compact-output", type=Path,
+                    help="also write the compact eight-control HALL handoff projection")
+    ap.add_argument("--pilot-report", type=Path,
+                    help="pilot JSON report used for control names, audio provenance and run metadata")
     ap.add_argument("--tail-frames", type=int, default=1,
                     help="include this many DSP frames after each stable display marker (default: 1; pilot first-use events preceded stable display)")
     ap.add_argument("--memory-event-limit", type=int, default=64,
                     help="per-dispatch memory event output limit used by the instrumented CLI (default: 64)")
     args = ap.parse_args()
     raw = args.log.read_bytes()
-    result = correlate(raw.decode("utf-8", errors="replace"), args.tail_frames, args.memory_event_limit)
+    text = raw.decode("utf-8", errors="replace")
+    result = correlate(text, args.tail_frames, args.memory_event_limit)
     result["source_log"] = str(args.log)
     result["source_sha256"] = hashlib.sha256(raw).hexdigest()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(f"panel_transactions={len(result['transactions'])} unclosed={len(result['unclosed_panel_actions'])} output={args.output}")
+    if args.compact_output:
+        if not args.pilot_report:
+            ap.error("--compact-output requires --pilot-report")
+        pilot_report = json.loads(args.pilot_report.read_text())
+        tool_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        compact = project_compact(text, result, pilot_report, args.log, tool_sha256)
+        compact["provenance"]["source_log_sha256"] = hashlib.sha256(raw).hexdigest()
+        args.compact_output.parent.mkdir(parents=True, exist_ok=True)
+        args.compact_output.write_text(json.dumps(compact, indent=2) + "\n")
+        print(f"compact_controls={len(compact['controls'])} output={args.compact_output}")
 
 
 if __name__ == "__main__":
