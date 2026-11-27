@@ -1,6 +1,6 @@
-# HALL DECAY / LOW FREQ DECAY execution trace (bounded evidence)
+# HALL LFD/DECAY joint register arithmetic and execution trace
 
-This report records the exact firmware path and ordered ES5510 host writes observed for repeated HALL Variation 1 LOW FREQ DECAY transitions around `+6`. It does not claim a full-range LFD transform or a recovered coefficient formula.
+This report establishes the exact signed-byte and saturation arithmetic that produces the HALL Variation 1 GPR `0x5B` payload, and ties it to the original OS callback path. Its validation uses two existing one-dimensional range traces. All completed transitions match; the LFD trace observed 251 distinct raw bytes, not a complete 256-code sweep. The display-to-raw lookup and the other four coefficient calculations remain separate unknowns.
 
 ## Finding
 
@@ -13,7 +13,7 @@ At fixed DECAY raw code `0x34` (52), two separate reversible `+6 -> +5 -> +6` lo
 
 The same five-write sequence and values repeated in a second up/down loop. Thus, for these states, the 24-bit GPR `0x5B` payload is observed as `0xLL00DD`: bits 23–16 carry the LFD-derived byte and bits 7–0 carry the DECAY raw byte. The LFD-derived byte equals the raw byte for the sampled interior values; the arithmetic below shows why it can differ at saturation. This is not a general claim about all values or variations.
 
-Independent parameter-recovery captures extend the check at DECAY raw `0x35`: LFD `+6/+5/+4` corresponded to GPR `5B` values `080035/070035/060035`, while the other four writes remained `6E=00350000, 03=00350000, 04=00CB0000, 05=006A0DFF`. At fixed DECAY `0x35`, a DECAY `40 -> 41` edit changed those other four values to `00350000/00350000/00CB0000/006A0DFF` while the GPR `5B` LFD byte remained `08` or `07` according to the selected LFD state. This supports a packed-state interpretation of GPR `0x5B` and shows that the rest of the write group depends on DECAY in the sampled neighborhood.
+Independent parameter-recovery captures extend the check at DECAY raw `0x35`: LFD `+6/+5/+4` corresponded to GPR `5B` values `080035/070035/060035`, while the other four writes remained `6E=00350000, 03=00350000, 04=00CB0000, 05=006A0DFF`. A matched LFD `+6` capture before and after DECAY `40 -> 41` shows the four non-`5B` values change from `6E=00340000, 03=00340000, 04=00CC0000, 05=006ADFFF` to the raw-`0x35` group above. This supports a packed-state interpretation of GPR `0x5B` and shows that the rest of the write group depends on DECAY in this sampled neighborhood.
 
 The four unchanged writes are **re-emitted** on LFD edits. Comparison with DECAY raw `0x34` versus `0x35` shows those four payloads change with DECAY in this neighborhood. Their values are not enough to distinguish recomputation from cached values copied into a complete write group.
 

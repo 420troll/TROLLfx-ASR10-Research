@@ -1,5 +1,7 @@
 {
   "schema": "trollfx.asr10.firmware_parameter_trace.v1",
+  "title": "HALL LFD/DECAY joint register arithmetic and execution trace",
+  "findings_summary": "The GPR 0x5B signed-byte/clamp arithmetic is identified and matches every completed transition in the two available one-dimensional sweeps. The LFD trace does not cover all 256 possible raw bytes; it observes 251 unique bytes. This is not a full display/raw mapping or a matched-checkpoint two-parameter edit-order test.",
   "firmware": {
     "version": "OS 3.53",
     "processor": "Motorola 68000",
@@ -18,11 +20,16 @@
       127
     ],
     "lfd_raw_examples_proven_here": [
-      0,
-      127
+      6,
+      7,
+      8,
+      76,
+      127,
+      203,
+      204
     ],
     "scope_note": "DECAY raw spans 0..127 at fixed LFD raw 0x08 in the existing DECAY sweep; LFD is swept at fixed DECAY raw 0x34. The interaction is not a two-dimensional target-order grid.",
-    "lfd_raw_domain_note": "Captured OS raw state is interpreted as signed i8 in the joint routine. Completed LFD display sweep steps expose 251 distinct raw-byte values; five byte codes were not observed in the completed step samples, so do not call this a complete 256-state raw sweep."
+    "lfd_raw_domain_note": "Captured OS raw state is interpreted as signed i8 in the joint routine. Completed LFD display sweep steps expose 251 distinct raw-byte values; 0x01, 0x05, 0x08, 0x80, and 0xFE were not observed in the completed step samples. Do not call this a complete 256-state raw sweep."
   },
   "lfd_state_edit": {
     "observed_ram_address": "0x02A6EE",
