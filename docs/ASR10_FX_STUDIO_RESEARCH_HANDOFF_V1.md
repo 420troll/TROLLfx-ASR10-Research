@@ -10,7 +10,7 @@ It contains the 50 factory effect descriptors from the Studio catalog snapshot, 
 - Assign Studio-owned effect-qualified parameter IDs. The legacy VST indices/IDs are provenance only.
 - A captured parameter is not automatically production-ready. Preserve variation, startup/live phase, direction, duplicate states, register ordering and queued-versus-applied status. Do not interpolate or infer missing writes.
 - `production_parameter_mappings` contains 19 old-plugin sparse mappings; it is not a claim of 19 full-range verified controls.
-- Only HALL DECAY is reported as production/full-range and physically verified in this evidence snapshot. LFD's missing +5/down edge is now captured, but integration remains blocked by overlap with all five DECAY GPRs and unresolved combined semantics. Diffusion has a QA-checked directional capture and a development prototype, but no production VST, persistence or Force verification. HFBW is captured but not integrated. HFD's full write group remains uncertain; only the old 31/32 endpoint path was production-tested. Detune and pre-delay register candidates remain heuristic.
+- Only HALL DECAY is reported as production/full-range and physically verified in this evidence snapshot. The original OS `0x5B` DECAY/LFD packed arithmetic is now recovered and cross-checked against captured transitions; the four associated coefficient writes and production integration remain unresolved. Diffusion has a QA-checked directional capture and a development prototype, but no production VST, persistence or Force verification. HFBW is captured but not integrated. HFD's full write group remains uncertain; only the old 31/32 endpoint path was production-tested. Detune and pre-delay register candidates remain heuristic.
 - Private capture paths in JSON are pointers for authorized local research only. They are not files to copy into Studio or public packages.
 
 ## Current evidence levels
@@ -28,10 +28,24 @@ The JSON records exact source paths, commits, hashes, evidence pointers, and exp
 
 ## Snapshot identity
 
-- Research handoff commit: `897b96f8668242ee303b91dbc43de80a51ddcd9e`
-- JSON SHA-256: `1cc8a8e4df25e83aa3a436778c214b90025e11612ccd2b01367d3c06b5c73262`
-- Studio catalog SHA-256 at handoff: `d28305bb0a23e10daecdf33a0f61423c06c5c44533d15b8ad4aa11536f8faf5c`
+- Research integration branch: `research/asr10-hardware-functional-gap`
+- Current integrated source head: pending handoff commit
+- Studio catalog SHA-256 at original handoff: `d28305bb0a23e10daecdf33a0f61423c06c5c44533d15b8ad4aa11536f8faf5c`
 
 ## Original-OS reference compiler increment
 
-The research branch now includes a conservative evidence compiler at `tools/original_os_reference/compile_os_reference_trace.py` (commit `afeded6e65d50b6121d82763b79ef421ea24b1c6`). It consumes private outputs from the existing discovery-v2 display-driven runner, preserves ordered writes with PC/cycle/frame, separates idle baselines, and labels broad/conflicting windows. It never declares a mapping verified. Its focused `unittest` suite passes 4/4. The matching schema, run example hashes, and unsupported capabilities are recorded in the JSON. The current JSON SHA-256 is `8338f1325ca4e7e50763cdc2645c684fb1729259b1eb34e72613495f659f5e73`.
+The research branch now includes a conservative evidence compiler at `tools/original_os_reference/compile_os_reference_trace.py` (commit `afeded6e65d50b6121d82763b79ef421ea24b1c6`). It consumes private outputs from the existing discovery-v2 display-driven runner, preserves ordered writes with PC/cycle/frame, separates idle baselines, and labels broad/conflicting windows. It never declares a mapping verified. Its focused `unittest` suite passes 4/4. The matching schema, run example hashes, and unsupported capabilities are recorded in the JSON.
+
+## Original OS calculation trace and ES5510 pipeline update (2026-11-27)
+
+Machine-readable handoff SHA-256: `8cbe2c1e9c013b33bcda95476beef336358b9e93c74bc1bc1ffa143c2525f8c9`.
+
+HALL Variation 1's original OS 3.53 callback for the GPR `0x5B` DECAY/LFD packed value is now decoded. Dispatcher `0x71C2` reads selector byte 5 from the operation stream at `A3+8`; table `0xFFFF8048 + 0x14` resolves to callback `0xFFF97922`. The callback treats DECAY as unsigned `d` and LFD as signed 8-bit `r`, computes `t=r+d`, clamps `t` to `[0,127]`, then subtracts `d`. The 24-bit write is `((q & 0xff)<<16) | low`, where `q=clamp(t,0,127)-d`; `low=0` only for `t<0` (the `MOVEQ` lower-clamp branch clears the saved DECAY byte), otherwise `low=d`. There is no scale/multiply in this routine.
+
+The independent trace validator matches 385/385 completed LFD edit windows (251 distinct LFD raw bytes) at fixed DECAY raw `0x34` and 197/197 completed DECAY windows spanning raw `0..127` at fixed LFD raw `0x08`; zero formula mismatches or missing `0x5B` writes. The LFD capture's terminal restore is incomplete and these observations do not constitute all 256 possible LFD raw bytes. A six-run low/mid/high display grid shows final ordered write groups converge across DECAY-first and LFD-first host edit sequences, but a matched-checkpoint CPU-trace comparison remains outstanding.
+
+GPRs `0x6E/0x03/0x04/0x05` are re-emitted unchanged by LFD-only adjacent edits and vary with DECAY; current instrumentation cannot distinguish recomputation from cache refresh. The ES5510 cross-reference additionally confirms that GPR `0x02` is an implicit per-PC delay-memory address offset for instruction PC `0x02` (RAM mode `101b`), not an unused ALU operand. Captures show its GPR value changes while instruction memory remains static; the audible HFBW role remains unproven. HFD's matched idle control has no `0x7C/0x7D` writes, while the edit window has transport writes; their mathematical/DSP meaning remains unresolved.
+
+Existing-trace descriptors also identify candidate HALL Variation 1 vector targets: DETUNE RATE selector 0x0B→0xFFF97A4E/GPR 0x6A; DETUNE AMT 0x0C→0xFFF97A66/GPR 0x68; PRE-DELAY 0x07→0xFFF979CC/GPRs 0x01/0x08. Captures correlate their candidate GPRs across 198/200, 198/200, and 1000/1002 steps, respectively, but handler invocations, exact write groups, transforms and audio semantics are not verified.
+
+No LFD, HFD, or HFBW production integration is claimed. See the machine-readable `original_firmware_parameter_engine`, `es5510_pipeline_cross_reference`, and `hall_joint_interaction_validation` sections for source commits, hashes, cases and limitations.
