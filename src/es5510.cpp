@@ -16,6 +16,7 @@
 
 namespace {
 constexpr uint8_t FLAG_N = 1 << 7, FLAG_C = 1 << 6, FLAG_V = 1 << 5, FLAG_LT = 1 << 4, FLAG_Z = 1 << 3, FLAG_NOT = 1 << 2;
+const bool parameter_transaction_trace = std::getenv("ESP_PARAMETER_TRACE_TRANSACTION") != nullptr;
 constexpr uint8_t FLAG_MASK = FLAG_N | FLAG_C | FLAG_V | FLAG_LT | FLAG_Z;
 inline uint8_t setFlagTo(uint8_t ccr, uint8_t f, bool s) { return s ? (ccr | f) : (ccr & ~f); }
 inline bool isFlagSet(uint8_t ccr, uint8_t f) { return (ccr & f) != 0; }
@@ -124,6 +125,56 @@ void ES5510::reset() {
     frame_trace_remaining = frame_trace_index = 0;
     load_transaction_seen = false; load_instruction_commits = load_gpr_commits = 0;
     load_instruction_addresses.fill(false);
+    parameter_host_generation.fill(0); parameter_host_used_generation.fill(0);
+    parameter_host_commit_event.fill(0); parameter_host_commit_transaction.fill(0);
+    parameter_host_commit_dispatch.fill(0); parameter_host_commit_value.fill(0);
+}
+
+void ES5510::trace_parameter_host_commit(uint8_t reg, int32_t requested, const char *source) {
+    const int32_t before = read_reg(reg) & 0x00ffffff;
+    const uint64_t event = ++parameter_trace_commit_sequence;
+    if (parameter_transaction_trace && parameter_trace_transaction_id != 0) {
+        fprintf(stderr, "ESP_PARAM_HOST_REQUEST group=%llu dispatch=%llu event=%llu cycles=%llu frame=%llu pc=%06x caller=%06x source=%s reg=%02x before=%06x requested=%06x\n",
+                (unsigned long long)parameter_trace_transaction_id,
+                (unsigned long long)parameter_trace_dispatch_id,
+                (unsigned long long)event, (unsigned long long)host_cycles,
+                (unsigned long long)frame_count, host_pc, host_caller_pc,
+                source, reg, (unsigned)before, (unsigned)requested & 0x00ffffff);
+    }
+    write_reg(reg, requested);
+    const int32_t after = read_reg(reg) & 0x00ffffff;
+    if (reg < 0xc0) {
+        ++parameter_host_generation[reg];
+        parameter_host_commit_event[reg] = event;
+        parameter_host_commit_transaction[reg] = parameter_trace_transaction_id;
+        parameter_host_commit_dispatch[reg] = parameter_trace_dispatch_id;
+        parameter_host_commit_value[reg] = (uint32_t)after;
+    }
+    if (parameter_transaction_trace && parameter_trace_transaction_id != 0) {
+        fprintf(stderr, "ESP_PARAM_REGISTER_COMMIT group=%llu dispatch=%llu event=%llu cycles=%llu dsp_frame=%llu pc=%06x reg=%02x old=%06x new=%06x changed=%u\n",
+                (unsigned long long)parameter_trace_transaction_id,
+                (unsigned long long)parameter_trace_dispatch_id,
+                (unsigned long long)event, (unsigned long long)host_cycles,
+                (unsigned long long)frame_count,
+                host_pc, reg, (unsigned)before, (unsigned)after,
+                (unsigned)(before != after));
+    }
+}
+
+void ES5510::trace_parameter_operand_use(uint8_t reg, uint8_t dsp_pc, const char *role) {
+    if (!parameter_transaction_trace || reg >= 0xc0) return;
+    const uint64_t generation = parameter_host_generation[reg];
+    if (!generation || generation == parameter_host_used_generation[reg]) return;
+    parameter_host_used_generation[reg] = generation;
+    const uint32_t value = (uint32_t)gpr[reg] & 0x00ffffff;
+    fprintf(stderr, "ESP_PARAM_DSP_USE group=%llu dispatch=%llu commit_event=%llu generation=%llu cycles=%llu frame=%llu dsp_pc=%02x reg=%02x role=%s commit_value=%06x used_value=%06x value_match=%u\n",
+            (unsigned long long)parameter_host_commit_transaction[reg],
+            (unsigned long long)parameter_host_commit_dispatch[reg],
+            (unsigned long long)parameter_host_commit_event[reg],
+            (unsigned long long)generation, (unsigned long long)host_cycles,
+            (unsigned long long)frame_count,
+            dsp_pc, reg, role, parameter_host_commit_value[reg], value,
+            (unsigned)(parameter_host_commit_value[reg] == value));
 }
 
 void ES5510::sync_spr() {
@@ -253,7 +304,9 @@ void ES5510::host_w(int offset, uint8_t data) {
                         gpr_latch & 0xffffff, hostlog_time);
         }
         if (state == HALTED) ++load_gpr_commits;
-        write_reg(data, gpr_latch); break;
+        if (parameter_transaction_trace) trace_parameter_host_commit(data, gpr_latch, "A0_GPR");
+        else write_reg(data, gpr_latch);
+        break;
     case 0xc0:
         if (hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x instr %02x <- %012llx t=%.6f\n", (unsigned long long)++host_event, (unsigned long long)host_cycles, (unsigned long long)frame_count, host_pc, data, (unsigned long long)instr_latch, hostlog_time);
         if (data < 0xa0) {
@@ -282,7 +335,8 @@ void ES5510::host_w(int offset, uint8_t data) {
             instr[data] = instr_latch; decode(data);
         }
         if (state == HALTED) ++load_gpr_commits;
-        write_reg(data, gpr_latch);
+        if (parameter_transaction_trace) trace_parameter_host_commit(data, gpr_latch, "E0_BOTH");
+        else write_reg(data, gpr_latch);
         break;
     }
 }
@@ -636,6 +690,7 @@ void ES5510::run_frame() {
         r0.cycle = (RamCycle)d.ram_cycle;
         r0.io = d.ram_io;
         const int32_t offset = gpr[pc];
+        trace_parameter_operand_use(pc, pc, "ram_offset");
         switch (d.ram_access) {           // (see step())
         case A_DELAY: {
             uint32_t len = ((uint32_t)dlength >> memshift) + 1;
@@ -671,6 +726,8 @@ void ES5510::run_frame() {
         }
         // this instruction's multiplier operands
         pm = &d;
+        trace_parameter_operand_use(d.c_src, pc, "mac_left");
+        trace_parameter_operand_use(d.dReg, pc, "mac_right");
         mc = gpr[d.c_src];
         md = gpr[d.dReg];
         // the previous instruction's ALU result
@@ -711,8 +768,14 @@ void ES5510::run_frame() {
             }
             break;                        // (END)
         }
-        if (d.one_operand) ab = gpr[d.b1_src];
-        else { aa = gpr[d.a_src]; ab = gpr[d.bReg]; }
+        if (d.one_operand) {
+            trace_parameter_operand_use(d.b1_src, pc, "alu_operand");
+            ab = gpr[d.b1_src];
+        } else {
+            trace_parameter_operand_use(d.a_src, pc, "alu_left");
+            trace_parameter_operand_use(d.bReg, pc, "alu_right");
+            aa = gpr[d.a_src]; ab = gpr[d.bReg];
+        }
         if (diagnostic_trace && r1.cycle == WRITE && !r1.io && dol_count > 0)
             fprintf(diagnostic_trace, "RW,%llu,%02x,%08x,%04x\n", (unsigned long long)trace_frame,
                     pc, (unsigned)r1.address, (unsigned)(uint16_t)dol[0]);

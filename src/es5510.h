@@ -21,6 +21,11 @@ public:
     void set_host_context(uint64_t cycles, uint32_t pc, uint32_t caller_pc = 0) {
         host_cycles = cycles; host_pc = pc; host_caller_pc = caller_pc;
     }
+    // Research-only correlation context supplied by the 68000 dispatcher trace.
+    void set_parameter_trace_context(uint64_t transaction_id, uint64_t dispatch_id) {
+        parameter_trace_transaction_id = transaction_id;
+        parameter_trace_dispatch_id = dispatch_id;
+    }
     uint64_t host_frame_count() const { return frame_count; }
     uint32_t register_value(uint8_t reg) { return static_cast<uint32_t>(rd(reg)) & 0x00ffffffu; }
     // Research-only execution context for correlating ESP frame boundaries with the host.
@@ -56,6 +61,8 @@ private:
     void mul_writeback();
     void alu_writeback();
     void drain_pipeline();
+    void trace_parameter_host_commit(uint8_t reg, int32_t requested, const char *source);
+    void trace_parameter_operand_use(uint8_t reg, uint8_t dsp_pc, const char *role);
 public:
     uint32_t dram_mask = DRAM_SIZE - 1;   // delay RAM addressing as in MAME
     bool log = false;
@@ -143,6 +150,14 @@ private:
     void finish_dec(Dec &d);
     bool itrace = false, hostlog = false, pipelog = false;   // optional diagnostic traces
     uint64_t host_cycles = 0, host_event = 0, frame_count = 0;
+    uint64_t parameter_trace_transaction_id = 0, parameter_trace_dispatch_id = 0;
+    uint64_t parameter_trace_commit_sequence = 0;
+    std::array<uint64_t, 192> parameter_host_generation{};
+    std::array<uint64_t, 192> parameter_host_used_generation{};
+    std::array<uint64_t, 192> parameter_host_commit_event{};
+    std::array<uint64_t, 192> parameter_host_commit_transaction{};
+    std::array<uint64_t, 192> parameter_host_commit_dispatch{};
+    std::array<uint32_t, 192> parameter_host_commit_value{};
     uint64_t ram_trace_event = 0;
     uint32_t host_pc = 0, host_caller_pc = 0;
     bool host_caller_trace = false;

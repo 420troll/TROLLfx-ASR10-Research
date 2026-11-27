@@ -166,6 +166,17 @@ private:
     void cs3_write8(uint32_t a, uint8_t v);
 
     uint64_t total_cycles = 0;
+    // Opt-in OS parameter transaction telemetry. A transaction groups dispatcher
+    // callbacks separated by less than a configurable cycle gap; it is not a
+    // proven UI-event boundary without joining PANEL_TAP timestamps.
+    uint64_t parameter_trace_transaction_id = 0;
+    uint64_t parameter_trace_dispatch_id = 0;
+    uint64_t parameter_trace_last_dispatch_cycle = 0;
+    uint64_t parameter_trace_memory_events = 0;
+    uint32_t parameter_trace_handler_target = 0;
+    bool parameter_trace_handler_pending = false;
+    void trace_parameter_memory(const char *kind, uint32_t address, int size,
+                                uint32_t before, uint32_t value, const char *region);
     double otto_acc = 0, duart_acc = 0;
 public:
     DacOut dac;                        // the TDA1541A converters, and the step to out_rate

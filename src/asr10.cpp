@@ -48,6 +48,9 @@ const double parameter_trace_after_seconds = [] { const char *v = std::getenv("E
 bool parameter_trace_window_emitted = false;
 unsigned parameter_dispatch_windows_emitted = 0;
 const bool parameter_trace_dispatch = std::getenv("ESP_PARAMETER_TRACE_DISPATCH") != nullptr;
+const bool parameter_transaction_trace = std::getenv("ESP_PARAMETER_TRACE_TRANSACTION") != nullptr;
+const double parameter_transaction_gap_seconds = [] { const char *v = std::getenv("ESP_PARAMETER_TRACE_GAP_SECONDS"); return v ? std::atof(v) : 0.20; }();
+const uint64_t parameter_memory_event_limit = [] { const char *v = std::getenv("ESP_PARAMETER_TRACE_MEMORY_LIMIT"); return v ? std::strtoull(v, nullptr, 10) : 512; }();
 
 void dump_parameter_trace_window(uint64_t cycles, uint64_t frame, uint8_t gpr,
                                  uint32_t value, uint32_t a6) {
@@ -286,6 +289,11 @@ void Asr10::reset() {
     m68k_set_cpu_type(M68K_CPU_TYPE_68000);
     m68k_pulse_reset();
     total_cycles = 0;
+    parameter_trace_transaction_id = parameter_trace_dispatch_id = 0;
+    parameter_trace_last_dispatch_cycle = parameter_trace_memory_events = 0;
+    parameter_trace_handler_target = 0;
+    parameter_trace_handler_pending = false;
+    esp.set_parameter_trace_context(0, 0);
     op_pins = 0xff;
     update_tin();
 }
@@ -367,18 +375,70 @@ void Asr10::digital_frame() {
 uint32_t Asr10::last_pc() const { return m68k_get_reg(NULL, M68K_REG_PPC); }
 
 void Asr10::record_parameter_instruction(uint32_t pc) {
-    if (!trace_host_callers) return;
+    if (!trace_host_callers && !parameter_transaction_trace) return;
     auto &row = parameter_instruction_trace[parameter_instruction_sequence % parameter_instruction_trace.size()];
     row.cycles = total_cycles;
     row.pc = pc & 0xffffff;
     for (int reg = 0; reg < 16; ++reg)
         row.registers[reg] = m68k_get_reg(nullptr, static_cast<m68k_register_t>(M68K_REG_D0 + reg));
-    if (parameter_trace_dispatch) {
+    const bool transaction_dispatch = parameter_transaction_trace && pc == 0x71c2 &&
+        total_cycles / cpu_clock >= parameter_trace_after_seconds;
+    if (transaction_dispatch) {
+        const uint64_t gap_cycles = static_cast<uint64_t>(parameter_transaction_gap_seconds * cpu_clock);
+        const bool new_transaction = parameter_trace_transaction_id == 0 ||
+            total_cycles - parameter_trace_last_dispatch_cycle > gap_cycles;
+        if (new_transaction) {
+            ++parameter_trace_transaction_id;
+            fprintf(stderr, "ESP_PARAM_DISPATCH_GROUP group=%llu cycles=%llu gap_seconds=%.6f boundary=dispatch_inactivity_heuristic\n",
+                    (unsigned long long)parameter_trace_transaction_id,
+                    (unsigned long long)total_cycles, parameter_transaction_gap_seconds);
+        }
+        ++parameter_trace_dispatch_id;
+        parameter_trace_last_dispatch_cycle = total_cycles;
+        parameter_trace_memory_events = 0;
+        esp.set_parameter_trace_context(parameter_trace_transaction_id, parameter_trace_dispatch_id);
+    }
+    if ((parameter_trace_dispatch || parameter_transaction_trace) && pc == 0x71c2) {
         const uint32_t a3 = row.registers[11] & 0xffffff;
         row.a3_plus8 = (a3 + 12 <= 0x40000 || (a3 >= 0xf80000 && a3 + 12 <= 0xffffff))
             ? read(a3 + 8, 4) : 0xffffffff;
     }
     ++parameter_instruction_sequence;
+    if (transaction_dispatch) {
+        const uint32_t a6 = m68k_get_reg(nullptr, M68K_REG_A6) & 0xffffff;
+        const uint32_t sp = m68k_get_reg(nullptr, M68K_REG_SP) & 0xffffff;
+        const uint8_t selector = static_cast<uint8_t>(row.a3_plus8 >> 24);
+        const uint32_t target = read(0xff8048 + static_cast<uint32_t>(selector) * 4, 4);
+        parameter_trace_handler_target = target & 0xffffff;
+        parameter_trace_handler_pending = true;
+        fprintf(stderr, "ESP_PARAM_DISPATCH group=%llu dispatch=%llu cycles=%llu frame=%llu pc=%06x a3=%06x a3p8=%08x selector=%02x table_target=%08x a6=%06x sp=%06x stack_return=%08x state=",
+                (unsigned long long)parameter_trace_transaction_id,
+                (unsigned long long)parameter_trace_dispatch_id,
+                (unsigned long long)total_cycles, (unsigned long long)esp.host_frame_count(),
+                pc, row.registers[11] & 0xffffff, row.a3_plus8, selector, target, a6, sp,
+                read(sp, 4));
+        for (int offset = 0; offset < 8; ++offset)
+            fprintf(stderr, "%s%02x", offset ? ":" : "", read(a6 + offset, 1) & 0xff);
+        fprintf(stderr, " d=");
+        for (int reg = 0; reg < 8; ++reg) fprintf(stderr, "%s%08x", reg ? ":" : "", row.registers[reg]);
+        fprintf(stderr, " a=");
+        for (int reg = 8; reg < 16; ++reg) fprintf(stderr, "%s%08x", reg == 8 ? "" : ":", row.registers[reg]);
+        fputc('\n', stderr);
+    }
+    if (parameter_transaction_trace && parameter_trace_transaction_id != 0 && parameter_trace_handler_pending &&
+        (pc & 0xffffff) == parameter_trace_handler_target) {
+        fprintf(stderr, "ESP_PARAM_HANDLER group=%llu dispatch=%llu cycles=%llu pc=%06x target=%06x d=",
+                (unsigned long long)parameter_trace_transaction_id,
+                (unsigned long long)parameter_trace_dispatch_id,
+                (unsigned long long)total_cycles, pc, parameter_trace_handler_target);
+        for (int reg = 0; reg < 8; ++reg)
+            fprintf(stderr, "%s%08x", reg ? ":" : "", m68k_get_reg(nullptr, static_cast<m68k_register_t>(M68K_REG_D0 + reg)));
+        fprintf(stderr, " a=");
+        for (int reg = 8; reg < 16; ++reg)
+            fprintf(stderr, "%s%08x", reg == 8 ? "" : ":", m68k_get_reg(nullptr, static_cast<m68k_register_t>(M68K_REG_D0 + reg)));
+        fputc('\n', stderr);
+        parameter_trace_handler_pending = false;
+    }
     if (parameter_trace_dispatch && pc == 0x71c2 &&
         total_cycles / cpu_clock >= parameter_trace_after_seconds &&
         total_cycles / cpu_clock <= parameter_trace_after_seconds + 0.5 &&
@@ -395,6 +455,22 @@ void Asr10::record_parameter_instruction(uint32_t pc) {
         fputc('\n', stderr);
         dump_parameter_trace_window(total_cycles, esp.host_frame_count(), 0xff, 0, a6);
     }
+}
+
+void Asr10::trace_parameter_memory(const char *kind, uint32_t address, int size,
+                                  uint32_t before, uint32_t value, const char *region) {
+    const bool is_write = std::strcmp(kind, "write") == 0;
+    if (!parameter_transaction_trace ||
+        (parameter_trace_transaction_id == 0 && !is_write) ||
+        total_cycles / cpu_clock < parameter_trace_after_seconds ||
+        parameter_trace_memory_events >= parameter_memory_event_limit) return;
+    ++parameter_trace_memory_events;
+    fprintf(stderr, "ESP_PARAM_MEM group=%llu dispatch=%llu event=%llu cycles=%llu pc=%06x kind=%s region=%s addr=%06x size=%d before=%08x value=%08x\n",
+            (unsigned long long)parameter_trace_transaction_id,
+            (unsigned long long)parameter_trace_dispatch_id,
+            (unsigned long long)parameter_trace_memory_events,
+            (unsigned long long)total_cycles, last_pc() & 0xffffff,
+            kind, region, address & 0xffffff, size, before, value);
 }
 
 void Asr10::rebuild_map() {
@@ -589,13 +665,16 @@ uint32_t Asr10::read(uint32_t a, int sz) {
     PageType t = rmap[a >> 13];
     if (t == P_RAM) {
         uint32_t o = a & ram_mask;
-        if (sz == 1) return ram[o];
-        if (sz == 2) return (ram[o] << 8) | ram[(o + 1) & ram_mask];
-        return ((uint32_t)ram[o] << 24) | (ram[(o + 1) & ram_mask] << 16) | (ram[(o + 2) & ram_mask] << 8) | ram[(o + 3) & ram_mask];
+        uint32_t value;
+        if (sz == 1) value = ram[o];
+        else if (sz == 2) value = (ram[o] << 8) | ram[(o + 1) & ram_mask];
+        else value = ((uint32_t)ram[o] << 24) | (ram[(o + 1) & ram_mask] << 16) | (ram[(o + 2) & ram_mask] << 8) | ram[(o + 3) & ram_mask];
+        trace_parameter_memory("read", a, sz, value, value, "ram");
+        return value;
     }
     if (t == P_ROM) {
         uint32_t m = (uint32_t)rom.size() - 1, o = a & m;
-        if (sz == 1) return rom[o];
+        if (sz == 1) { uint32_t value = rom[o]; trace_parameter_memory("read", a, sz, value, value, "rom"); return value; }
         if (sz == 2) {
             uint16_t w = (rom[o] << 8) | rom[(o + 1) & m];
             // The Load page lights an indicator for the type of the file shown, from a table in the
@@ -606,9 +685,12 @@ uint32_t Asr10::read(uint32_t a, int sz) {
                 uint32_t pc = last_pc() & 0xffffff;
                 if (read(pc, 2) == 0x3474 && read(pc + 2, 2) == 0x2000) w = 0x258d;   // movea.w (A4,D2.w),A2
             }
+            trace_parameter_memory("read", a, sz, w, w, "rom");
             return w;
         }
-        return ((uint32_t)rom[o] << 24) | (rom[(o + 1) & m] << 16) | (rom[(o + 2) & m] << 8) | rom[(o + 3) & m];
+        uint32_t value = ((uint32_t)rom[o] << 24) | (rom[(o + 1) & m] << 16) | (rom[(o + 2) & m] << 8) | rom[(o + 3) & m];
+        trace_parameter_memory("read", a, sz, value, value, "rom");
+        return value;
     }
     return io_read(t, a, sz);
 }
@@ -626,9 +708,10 @@ void Asr10::write(uint32_t a, uint32_t v, int sz) {
     PageType t = wmap[a >> 13];
     if (t == P_RAM) {
         uint32_t o = a & ram_mask;
-        if (trace_host_callers) {
-            uint32_t before = 0;
+        uint32_t before = 0;
+        if (trace_host_callers || parameter_transaction_trace)
             for (int i = 0; i < sz; ++i) before = (before << 8) | ram[(o + i) & ram_mask];
+        if (trace_host_callers) {
             auto &row = parameter_memory_write_trace[parameter_memory_write_sequence % parameter_memory_write_trace.size()];
             row = {total_cycles, last_pc() & 0xffffff, a, before, v, static_cast<uint8_t>(sz)};
             ++parameter_memory_write_sequence;
@@ -636,6 +719,7 @@ void Asr10::write(uint32_t a, uint32_t v, int sz) {
         if (sz == 1) ram[o] = v;
         else if (sz == 2) { ram[o] = v >> 8; ram[(o + 1) & ram_mask] = v; }
         else { ram[o] = v >> 24; ram[(o + 1) & ram_mask] = v >> 16; ram[(o + 2) & ram_mask] = v >> 8; ram[(o + 3) & ram_mask] = v; }
+        if (parameter_transaction_trace) trace_parameter_memory("write", a, sz, before, v, "ram");
         return;
     }
     io_write(t, a, v, sz);
