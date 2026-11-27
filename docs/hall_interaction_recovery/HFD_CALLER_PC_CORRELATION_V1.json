@@ -1,0 +1,1208 @@
+{
+  "schema": "asr10-hfd-caller-pc-correlation-v1",
+  "status": "edit_associated_refresh_observed_semantics_unresolved",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": "1",
+    "parameter_action": "HI FREQ DAMPING 31 to 32, one scheduled panel tap",
+    "comparison_window_s": [
+      30.0,
+      30.6
+    ],
+    "no_new_capture": true
+  },
+  "findings": {
+    "time_matched_control": {
+      "control_log": {
+        "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/matched-caller-control/time_matched_no_edit/time_matched_no_edit.log",
+        "sha256": "b9e9234282d37f04a81fb4d6d1b3c7b8733e66ec4dd6c5edd80fc5aeb7495325"
+      },
+      "edit_log": {
+        "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/matched-caller-control/single_31_to32/single_31_to32.log",
+        "sha256": "ccf48c3096e6bb06093bf0bca5802fa2280cae7db48bc300ebbf3d386bc7db60"
+      },
+      "control_target_gpr_writes": 0,
+      "edit_target_gpr_writes": 88,
+      "no_edit_7c_7d": "zero writes; no-edit has zero host GPR writes in the matched interval",
+      "edit_7c_7d": "present only in the edit run; 0x7C 38 writes, 0x7D 40 writes; combined time 30.072\u201330.530s; tap begins 30.019s and completes 30.130s"
+    },
+    "register_activity": {
+      "0x6C": {
+        "count": 5,
+        "caller_counts": {
+          "0xfff97694": 3,
+          "0xfff9743e": 1,
+          "0xfff974fa": 1
+        },
+        "values_in_time_order": [
+          "0x000000",
+          "0x580000",
+          "0x580000",
+          "0x57FFFF",
+          "0x56FFFF"
+        ],
+        "start": {
+          "event": 5409,
+          "cycles": 481702008,
+          "frame": 967876,
+          "time_s": 30.071,
+          "caller_pc": "0xfff97694",
+          "value24": "0x000000"
+        },
+        "end": {
+          "event": 5787,
+          "cycles": 482318440,
+          "frame": 969107,
+          "time_s": 30.109,
+          "caller_pc": "0xfff97694",
+          "value24": "0x56FFFF"
+        }
+      },
+      "0x6D": {
+        "count": 5,
+        "caller_counts": {
+          "0xfff97694": 3,
+          "0xfff9743e": 1,
+          "0xfff974fa": 1
+        },
+        "values_in_time_order": [
+          "0x000000",
+          "0x280000",
+          "0x280000",
+          "0x280000",
+          "0x290000"
+        ],
+        "start": {
+          "event": 5410,
+          "cycles": 481703322,
+          "frame": 967878,
+          "time_s": 30.071,
+          "caller_pc": "0xfff97694",
+          "value24": "0x000000"
+        },
+        "end": {
+          "event": 5786,
+          "cycles": 482317058,
+          "frame": 969105,
+          "time_s": 30.109,
+          "caller_pc": "0xfff97694",
+          "value24": "0x290000"
+        }
+      },
+      "0x7C": {
+        "count": 38,
+        "caller_counts": {
+          "0xfff97694": 38
+        },
+        "values_in_time_order": [
+          "0x000000",
+          "0x3D0000",
+          "0x000000",
+          "0x010000",
+          "0x020000",
+          "0x040000",
+          "0x070000",
+          "0x090000",
+          "0x0A8000",
+          "0x0C0000",
+          "0x0E0000",
+          "0x100000",
+          "0x120000",
+          "0x138000",
+          "0x150000",
+          "0x168000",
+          "0x180000",
+          "0x190000",
+          "0x1B0000",
+          "0x1D0000",
+          "0x1F0000",
+          "0x200000",
+          "0x220000",
+          "0x240000",
+          "0x258000",
+          "0x270000",
+          "0x290000",
+          "0x2B0000",
+          "0x2D0000",
+          "0x2F0000",
+          "0x308000",
+          "0x320000",
+          "0x338000",
+          "0x350000",
+          "0x370000",
+          "0x390000",
+          "0x3B0000",
+          "0x3D0000"
+        ],
+        "start": {
+          "event": 5425,
+          "cycles": 481725696,
+          "frame": 967920,
+          "time_s": 30.072,
+          "caller_pc": "0xfff97694",
+          "value24": "0x000000"
+        },
+        "end": {
+          "event": 5858,
+          "cycles": 489055832,
+          "frame": 981640,
+          "time_s": 30.53,
+          "caller_pc": "0xfff97694",
+          "value24": "0x3D0000"
+        }
+      },
+      "0x7D": {
+        "count": 40,
+        "caller_counts": {
+          "0xfff97694": 38,
+          "0xfff9743e": 1,
+          "0xfff974fa": 1
+        },
+        "values_in_time_order": [
+          "0x000000",
+          "0x7FFFFF",
+          "0x7FFFFF",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00",
+          "0x7FFF00"
+        ],
+        "start": {
+          "event": 5426,
+          "cycles": 481727010,
+          "frame": 967923,
+          "time_s": 30.072,
+          "caller_pc": "0xfff97694",
+          "value24": "0x000000"
+        },
+        "end": {
+          "event": 5859,
+          "cycles": 489057230,
+          "frame": 981642,
+          "time_s": 30.53,
+          "caller_pc": "0xfff97694",
+          "value24": "0x7FFF00"
+        }
+      }
+    },
+    "caller_pc_activity": {
+      "0xFFF9743E": {
+        "count": 11,
+        "time_range_s": [
+          30.079,
+          30.08
+        ],
+        "event_range": [
+          5534,
+          5544
+        ],
+        "gpr_sequence": [
+          "0x5B",
+          "0x68",
+          "0x6A",
+          "0x6C",
+          "0x6D",
+          "0x6E",
+          "0x79",
+          "0x7B",
+          "0x7D",
+          "0xF4",
+          "0xF5"
+        ],
+        "values_by_gpr": {
+          "0x5B": [
+            "0x100000"
+          ],
+          "0x68": [
+            "0x000600"
+          ],
+          "0x6A": [
+            "0x000801"
+          ],
+          "0x6C": [
+            "0x580000"
+          ],
+          "0x6D": [
+            "0x280000"
+          ],
+          "0x6E": [
+            "0x2C0831"
+          ],
+          "0x79": [
+            "0x7FFFFF"
+          ],
+          "0x7B": [
+            "0x7FFFFF"
+          ],
+          "0x7D": [
+            "0x7FFFFF"
+          ],
+          "0xF4": [
+            "0x0000FF"
+          ],
+          "0xF5": [
+            "0xFFFFFF"
+          ]
+        }
+      },
+      "0xFFF974FA": {
+        "count": 99,
+        "time_range_s": [
+          30.08,
+          30.089
+        ],
+        "event_range": [
+          5545,
+          5643
+        ],
+        "gpr_sequence": [
+          "0x00",
+          "0x01",
+          "0x02",
+          "0x03",
+          "0x04",
+          "0x05",
+          "0x06",
+          "0x07",
+          "0x08",
+          "0x09",
+          "0x0A",
+          "0x0B",
+          "0x0C",
+          "0x0D",
+          "0x0E",
+          "0x0F",
+          "0x10",
+          "0x11",
+          "0x12",
+          "0x13",
+          "0x14",
+          "0x15",
+          "0x16",
+          "0x17",
+          "0x18",
+          "0x19",
+          "0x1A",
+          "0x1B",
+          "0x1C",
+          "0x1D",
+          "0x1E",
+          "0x1F",
+          "0x20",
+          "0x21",
+          "0x22",
+          "0x23",
+          "0x24",
+          "0x25",
+          "0x26",
+          "0x27",
+          "0x28",
+          "0x29",
+          "0x2A",
+          "0x2B",
+          "0x2C",
+          "0x2D",
+          "0x2E",
+          "0x2F",
+          "0x30",
+          "0x31",
+          "0x32",
+          "0x33",
+          "0x34",
+          "0x35",
+          "0x36",
+          "0x37",
+          "0x38",
+          "0x39",
+          "0x3A",
+          "0x3B",
+          "0x3C",
+          "0x3D",
+          "0x3E",
+          "0x3F",
+          "0x40",
+          "0x41",
+          "0x42",
+          "0x43",
+          "0x44",
+          "0x45",
+          "0x46",
+          "0x47",
+          "0x48",
+          "0x49",
+          "0x4A",
+          "0x4B",
+          "0x4C",
+          "0x4D",
+          "0x4E",
+          "0x4F",
+          "0x50",
+          "0x51",
+          "0x52",
+          "0x53",
+          "0x54",
+          "0x55",
+          "0x56",
+          "0x57",
+          "0x58",
+          "0x5B",
+          "0x68",
+          "0x6A",
+          "0x6C",
+          "0x6D",
+          "0x6E",
+          "0x79",
+          "0x7B",
+          "0x7D",
+          "0xF5"
+        ],
+        "values_by_gpr": {
+          "0x00": [
+            "0x040000"
+          ],
+          "0x01": [
+            "0x4ACB00"
+          ],
+          "0x02": [
+            "0x7C0000"
+          ],
+          "0x03": [
+            "0x400000"
+          ],
+          "0x04": [
+            "0xC00000"
+          ],
+          "0x05": [
+            "0x600000"
+          ],
+          "0x06": [
+            "0x850100"
+          ],
+          "0x07": [
+            "0x540000"
+          ],
+          "0x08": [
+            "0x856500"
+          ],
+          "0x09": [
+            "0xAC0000"
+          ],
+          "0x0A": [
+            "0x48E000"
+          ],
+          "0x0B": [
+            "0x440000"
+          ],
+          "0x0C": [
+            "0xBC0000"
+          ],
+          "0x0D": [
+            "0x164C00"
+          ],
+          "0x0E": [
+            "0x0D0600"
+          ],
+          "0x0F": [
+            "0x4A6700"
+          ],
+          "0x10": [
+            "0x106300"
+          ],
+          "0x11": [
+            "0x164D00"
+          ],
+          "0x12": [
+            "0x106300"
+          ],
+          "0x13": [
+            "0x106400"
+          ],
+          "0x14": [
+            "0x5BE000"
+          ],
+          "0x15": [
+            "0x7FFFFE"
+          ],
+          "0x16": [
+            "0x0D0700"
+          ],
+          "0x17": [
+            "0x262100"
+          ],
+          "0x18": [
+            "0x1C1300"
+          ],
+          "0x19": [
+            "0x000000"
+          ],
+          "0x1A": [
+            "0x240400"
+          ],
+          "0x1B": [
+            "0x0B1200"
+          ],
+          "0x1C": [
+            "0x000000"
+          ],
+          "0x1D": [
+            "0x240500"
+          ],
+          "0x1E": [
+            "0x1C1400"
+          ],
+          "0x1F": [
+            "0x283900"
+          ],
+          "0x20": [
+            "0x283900"
+          ],
+          "0x21": [
+            "0x276C00"
+          ],
+          "0x22": [
+            "0x276B00"
+          ],
+          "0x23": [
+            "0x04EA00"
+          ],
+          "0x24": [
+            "0x05E600"
+          ],
+          "0x25": [
+            "0x165E00"
+          ],
+          "0x26": [
+            "0x43D700"
+          ],
+          "0x27": [
+            "0x262200"
+          ],
+          "0x28": [
+            "0x100000"
+          ],
+          "0x29": [
+            "0x200000"
+          ],
+          "0x2A": [
+            "0x3DB200"
+          ],
+          "0x2B": [
+            "0x299200"
+          ],
+          "0x2C": [
+            "0xE00000"
+          ],
+          "0x2D": [
+            "0x381500"
+          ],
+          "0x2E": [
+            "0x3DB300"
+          ],
+          "0x2F": [
+            "0x381500"
+          ],
+          "0x30": [
+            "0x381600"
+          ],
+          "0x31": [
+            "0x780000"
+          ],
+          "0x32": [
+            "0x380000"
+          ],
+          "0x33": [
+            "0x343900"
+          ],
+          "0x34": [
+            "0x062800"
+          ],
+          "0x35": [
+            "0xC80000"
+          ],
+          "0x36": [
+            "0x700000"
+          ],
+          "0x37": [
+            "0x100000"
+          ],
+          "0x38": [
+            "0x3FD700"
+          ],
+          "0x39": [
+            "0x456300"
+          ],
+          "0x3A": [
+            "0x0BD200"
+          ],
+          "0x3B": [
+            "0x286200"
+          ],
+          "0x3C": [
+            "0x297200"
+          ],
+          "0x3D": [
+            "0x165500"
+          ],
+          "0x3E": [
+            "0x179800"
+          ],
+          "0x3F": [
+            "0x0CE600"
+          ],
+          "0x40": [
+            "0x000000"
+          ],
+          "0x41": [
+            "0x000000"
+          ],
+          "0x42": [
+            "0x062800"
+          ],
+          "0x43": [
+            "0x062800"
+          ],
+          "0x44": [
+            "0x343800"
+          ],
+          "0x45": [
+            "0x497600"
+          ],
+          "0x46": [
+            "0x780000"
+          ],
+          "0x47": [
+            "0x312B00"
+          ],
+          "0x48": [
+            "0x283A00"
+          ],
+          "0x49": [
+            "0x880000"
+          ],
+          "0x4A": [
+            "0x312C00"
+          ],
+          "0x4B": [
+            "0x299300"
+          ],
+          "0x4C": [
+            "0x4A6600"
+          ],
+          "0x4D": [
+            "0x4A6600"
+          ],
+          "0x4E": [
+            "0x497700"
+          ],
+          "0x4F": [
+            "0x456000"
+          ],
+          "0x50": [
+            "0x0F8000"
+          ],
+          "0x51": [
+            "0xFFFF00"
+          ],
+          "0x52": [
+            "0x456100"
+          ],
+          "0x53": [
+            "0x165D00"
+          ],
+          "0x54": [
+            "0x43D800"
+          ],
+          "0x55": [
+            "0x000100"
+          ],
+          "0x56": [
+            "0x000000"
+          ],
+          "0x57": [
+            "0x000000"
+          ],
+          "0x58": [
+            "0x000000"
+          ],
+          "0x5B": [
+            "0x100000"
+          ],
+          "0x68": [
+            "0x000600"
+          ],
+          "0x6A": [
+            "0x000801"
+          ],
+          "0x6C": [
+            "0x580000"
+          ],
+          "0x6D": [
+            "0x280000"
+          ],
+          "0x6E": [
+            "0x2C0831"
+          ],
+          "0x79": [
+            "0x7FFFFF"
+          ],
+          "0x7B": [
+            "0x7FFFFF"
+          ],
+          "0x7D": [
+            "0x7FFFFF"
+          ],
+          "0xF5": [
+            "0xFFFFFF"
+          ]
+        }
+      }
+    },
+    "rom_listing_correlation": {
+      "boot_rom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+      "boot_rom_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+      "boot_rom_base": "0xFFF80000",
+      "disassembly_files": [
+        {
+          "path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/dis-973e0-private.txt",
+          "sha256": "e531c26eeb04df685a7309644a71f049e92b783019e6b4d05be20ba6daca26ad",
+          "covers": "FFF973E0..FFF975B8"
+        },
+        {
+          "path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/dis-97600-private.txt",
+          "sha256": "e1aee71fbe4fd1a9593d0068bcef734a4af8892959a5306a5205447269839e8b",
+          "covers": "FFF97600..FFF9784A"
+        }
+      ],
+      "interpretations": {
+        "0xFFF97792": "common host-port store instruction `move.b D1,(A0,D4.w)` inside generic transfer helper FFF97776; does not identify the source parameter calculation",
+        "0xFFF97694": "return PC after BSR to host-port helper from generic host-exchange routine beginning FFF97662; next call is status wait FFF976FA and then host read helper FFF97718",
+        "0xFFF9743E": "return PC after a BSR to common host transfer helper inside the generic effect-record loader at FFF973F0; call occurs once during the observed reload block",
+        "0xFFF974FA": "return PC after the second common transfer-helper call in the generic effect-record loader; the following loop/control sequence transfers the record\u2019s 99-value GPR set."
+      }
+    },
+    "loader_block_alignment": {
+      "caller_0xFFF9743E_events": {
+        "count": 11,
+        "time_range_s": [
+          30.079,
+          30.08
+        ],
+        "event_range": [
+          5534,
+          5544
+        ],
+        "gpr_sequence": [
+          "0x5B",
+          "0x68",
+          "0x6A",
+          "0x6C",
+          "0x6D",
+          "0x6E",
+          "0x79",
+          "0x7B",
+          "0x7D",
+          "0xF4",
+          "0xF5"
+        ],
+        "values_by_gpr": {
+          "0x5B": [
+            "0x100000"
+          ],
+          "0x68": [
+            "0x000600"
+          ],
+          "0x6A": [
+            "0x000801"
+          ],
+          "0x6C": [
+            "0x580000"
+          ],
+          "0x6D": [
+            "0x280000"
+          ],
+          "0x6E": [
+            "0x2C0831"
+          ],
+          "0x79": [
+            "0x7FFFFF"
+          ],
+          "0x7B": [
+            "0x7FFFFF"
+          ],
+          "0x7D": [
+            "0x7FFFFF"
+          ],
+          "0xF4": [
+            "0x0000FF"
+          ],
+          "0xF5": [
+            "0xFFFFFF"
+          ]
+        }
+      },
+      "caller_0xFFF974FA_events": {
+        "count": 99,
+        "time_range_s": [
+          30.08,
+          30.089
+        ],
+        "event_range": [
+          5545,
+          5643
+        ],
+        "gpr_sequence": [
+          "0x00",
+          "0x01",
+          "0x02",
+          "0x03",
+          "0x04",
+          "0x05",
+          "0x06",
+          "0x07",
+          "0x08",
+          "0x09",
+          "0x0A",
+          "0x0B",
+          "0x0C",
+          "0x0D",
+          "0x0E",
+          "0x0F",
+          "0x10",
+          "0x11",
+          "0x12",
+          "0x13",
+          "0x14",
+          "0x15",
+          "0x16",
+          "0x17",
+          "0x18",
+          "0x19",
+          "0x1A",
+          "0x1B",
+          "0x1C",
+          "0x1D",
+          "0x1E",
+          "0x1F",
+          "0x20",
+          "0x21",
+          "0x22",
+          "0x23",
+          "0x24",
+          "0x25",
+          "0x26",
+          "0x27",
+          "0x28",
+          "0x29",
+          "0x2A",
+          "0x2B",
+          "0x2C",
+          "0x2D",
+          "0x2E",
+          "0x2F",
+          "0x30",
+          "0x31",
+          "0x32",
+          "0x33",
+          "0x34",
+          "0x35",
+          "0x36",
+          "0x37",
+          "0x38",
+          "0x39",
+          "0x3A",
+          "0x3B",
+          "0x3C",
+          "0x3D",
+          "0x3E",
+          "0x3F",
+          "0x40",
+          "0x41",
+          "0x42",
+          "0x43",
+          "0x44",
+          "0x45",
+          "0x46",
+          "0x47",
+          "0x48",
+          "0x49",
+          "0x4A",
+          "0x4B",
+          "0x4C",
+          "0x4D",
+          "0x4E",
+          "0x4F",
+          "0x50",
+          "0x51",
+          "0x52",
+          "0x53",
+          "0x54",
+          "0x55",
+          "0x56",
+          "0x57",
+          "0x58",
+          "0x5B",
+          "0x68",
+          "0x6A",
+          "0x6C",
+          "0x6D",
+          "0x6E",
+          "0x79",
+          "0x7B",
+          "0x7D",
+          "0xF5"
+        ],
+        "values_by_gpr": {
+          "0x00": [
+            "0x040000"
+          ],
+          "0x01": [
+            "0x4ACB00"
+          ],
+          "0x02": [
+            "0x7C0000"
+          ],
+          "0x03": [
+            "0x400000"
+          ],
+          "0x04": [
+            "0xC00000"
+          ],
+          "0x05": [
+            "0x600000"
+          ],
+          "0x06": [
+            "0x850100"
+          ],
+          "0x07": [
+            "0x540000"
+          ],
+          "0x08": [
+            "0x856500"
+          ],
+          "0x09": [
+            "0xAC0000"
+          ],
+          "0x0A": [
+            "0x48E000"
+          ],
+          "0x0B": [
+            "0x440000"
+          ],
+          "0x0C": [
+            "0xBC0000"
+          ],
+          "0x0D": [
+            "0x164C00"
+          ],
+          "0x0E": [
+            "0x0D0600"
+          ],
+          "0x0F": [
+            "0x4A6700"
+          ],
+          "0x10": [
+            "0x106300"
+          ],
+          "0x11": [
+            "0x164D00"
+          ],
+          "0x12": [
+            "0x106300"
+          ],
+          "0x13": [
+            "0x106400"
+          ],
+          "0x14": [
+            "0x5BE000"
+          ],
+          "0x15": [
+            "0x7FFFFE"
+          ],
+          "0x16": [
+            "0x0D0700"
+          ],
+          "0x17": [
+            "0x262100"
+          ],
+          "0x18": [
+            "0x1C1300"
+          ],
+          "0x19": [
+            "0x000000"
+          ],
+          "0x1A": [
+            "0x240400"
+          ],
+          "0x1B": [
+            "0x0B1200"
+          ],
+          "0x1C": [
+            "0x000000"
+          ],
+          "0x1D": [
+            "0x240500"
+          ],
+          "0x1E": [
+            "0x1C1400"
+          ],
+          "0x1F": [
+            "0x283900"
+          ],
+          "0x20": [
+            "0x283900"
+          ],
+          "0x21": [
+            "0x276C00"
+          ],
+          "0x22": [
+            "0x276B00"
+          ],
+          "0x23": [
+            "0x04EA00"
+          ],
+          "0x24": [
+            "0x05E600"
+          ],
+          "0x25": [
+            "0x165E00"
+          ],
+          "0x26": [
+            "0x43D700"
+          ],
+          "0x27": [
+            "0x262200"
+          ],
+          "0x28": [
+            "0x100000"
+          ],
+          "0x29": [
+            "0x200000"
+          ],
+          "0x2A": [
+            "0x3DB200"
+          ],
+          "0x2B": [
+            "0x299200"
+          ],
+          "0x2C": [
+            "0xE00000"
+          ],
+          "0x2D": [
+            "0x381500"
+          ],
+          "0x2E": [
+            "0x3DB300"
+          ],
+          "0x2F": [
+            "0x381500"
+          ],
+          "0x30": [
+            "0x381600"
+          ],
+          "0x31": [
+            "0x780000"
+          ],
+          "0x32": [
+            "0x380000"
+          ],
+          "0x33": [
+            "0x343900"
+          ],
+          "0x34": [
+            "0x062800"
+          ],
+          "0x35": [
+            "0xC80000"
+          ],
+          "0x36": [
+            "0x700000"
+          ],
+          "0x37": [
+            "0x100000"
+          ],
+          "0x38": [
+            "0x3FD700"
+          ],
+          "0x39": [
+            "0x456300"
+          ],
+          "0x3A": [
+            "0x0BD200"
+          ],
+          "0x3B": [
+            "0x286200"
+          ],
+          "0x3C": [
+            "0x297200"
+          ],
+          "0x3D": [
+            "0x165500"
+          ],
+          "0x3E": [
+            "0x179800"
+          ],
+          "0x3F": [
+            "0x0CE600"
+          ],
+          "0x40": [
+            "0x000000"
+          ],
+          "0x41": [
+            "0x000000"
+          ],
+          "0x42": [
+            "0x062800"
+          ],
+          "0x43": [
+            "0x062800"
+          ],
+          "0x44": [
+            "0x343800"
+          ],
+          "0x45": [
+            "0x497600"
+          ],
+          "0x46": [
+            "0x780000"
+          ],
+          "0x47": [
+            "0x312B00"
+          ],
+          "0x48": [
+            "0x283A00"
+          ],
+          "0x49": [
+            "0x880000"
+          ],
+          "0x4A": [
+            "0x312C00"
+          ],
+          "0x4B": [
+            "0x299300"
+          ],
+          "0x4C": [
+            "0x4A6600"
+          ],
+          "0x4D": [
+            "0x4A6600"
+          ],
+          "0x4E": [
+            "0x497700"
+          ],
+          "0x4F": [
+            "0x456000"
+          ],
+          "0x50": [
+            "0x0F8000"
+          ],
+          "0x51": [
+            "0xFFFF00"
+          ],
+          "0x52": [
+            "0x456100"
+          ],
+          "0x53": [
+            "0x165D00"
+          ],
+          "0x54": [
+            "0x43D800"
+          ],
+          "0x55": [
+            "0x000100"
+          ],
+          "0x56": [
+            "0x000000"
+          ],
+          "0x57": [
+            "0x000000"
+          ],
+          "0x58": [
+            "0x000000"
+          ],
+          "0x5B": [
+            "0x100000"
+          ],
+          "0x68": [
+            "0x000600"
+          ],
+          "0x6A": [
+            "0x000801"
+          ],
+          "0x6C": [
+            "0x580000"
+          ],
+          "0x6D": [
+            "0x280000"
+          ],
+          "0x6E": [
+            "0x2C0831"
+          ],
+          "0x79": [
+            "0x7FFFFF"
+          ],
+          "0x7B": [
+            "0x7FFFFF"
+          ],
+          "0x7D": [
+            "0x7FFFFF"
+          ],
+          "0xF5": [
+            "0xFFFFFF"
+          ]
+        }
+      },
+      "summary": "At 0xFFF9743E the loader emits 11 GPR/SPR writes, including 0x6C=0x580000, 0x6D=0x280000, 0x7D=0x7FFFFF. At 0xFFF974FA it emits 99 record values: GPR 0x00..0x58 plus 0x5B, 0x68, 0x6A, 0x6C, 0x6D, 0x6E, 0x79, 0x7B, 0x7D and SPR 0xF5. This aligns the observed 0x7D=0x7FFFFF with a broad effect-record/GPR upload; it does not identify the higher-level reason the HFD edit invoked the loader."
+    },
+    "interpretation_limits": [
+      "Matched idle proves the observed traffic is not periodic background activity in the tested window.",
+      "Static caller mapping shows that some 0x7D writes coincide with the generic effect-record/GPR loader; this favors an edit-triggered refresh component.",
+      "The 38-write 0x7C progression and repeated 0x7D=0x7FFF00 are emitted later through the generic host-exchange path. Neither PC identifies a dedicated HFD calculation routine.",
+      "The same edit window contains 0x6C/0x6D candidate updates, but those values also appear in the loader block. Existing traces cannot prove the 0x7C progression is an HFD coefficient, identify its DSP role, or decide whether a later host-exchange sequence is a computed parameter result or refresh/ramp following the loader.",
+      "A caller-PC field records the immediate return PC at the shared host writer; it is not a full stack trace or a higher-level editor/parameter dispatch chain.",
+      "The two 512-instruction ESPTRACE windows in the matched log target GPR 0x6E at cycles 482266780 and 482274352; they contain no near-A6 memory writes and do not cover the earlier 0x9743E/0x974FA loader writes."
+    ],
+    "provenance": {
+      "os_rom_pair_commit": "289ad20bfd6071a47eeea4bde3599e22c4be7faa",
+      "disassembly_report_path": "/home/gamer/worktrees/asr10-loader-disassembly-v2/docs/research/ASR10-OS353-loader-disassembly-timing.md",
+      "disassembly_report_sha256": "5c58a5d1dfbc9a459a6fefab1853656673d7b163f573241992c26d5d3c2a974b",
+      "rom_pair_hashes": {
+        "high": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb",
+        "low": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc"
+      },
+      "private_logs_not_copied": true
+    }
+  }
+}
