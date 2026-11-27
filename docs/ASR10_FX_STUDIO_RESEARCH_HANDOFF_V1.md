@@ -4,6 +4,8 @@ The companion `ASR10_FX_STUDIO_RESEARCH_HANDOFF_V1.json` is the machine-readable
 
 It contains the 50 factory effect descriptors from the Studio catalog snapshot, the 19 sparse legacy production mappings, the complete HALL DECAY 0–99/128-raw-state ordered write mapping, and evidence pointers for the original OS sweeps. It contains metadata and mapping evidence only; it does not copy ROM, firmware, microprograms, original project/checkpoint files, raw private captures, logs, or audio assets.
 
+The companion [FxESP descriptor crosswalk](hall_interaction_recovery/HALL_FXESP_DESCRIPTOR_CROSSWALK_V1.json) documents the effect-file parameter structure fields and the observed `A3+8` selector/handler relationship for eight HALL controls plus ROOM DECAY. Its schema and extraction cautions are included; the source guide, RAM dump, logs, and audio remain local and are identified by hashes only.
+
 ## Consumer rules
 
 - Treat the Studio `catalog/effects.json` as the authoritative effect catalog. Compare its SHA-256 to `target_project.catalog_sha256`; embedded descriptors are a handoff-time snapshot.

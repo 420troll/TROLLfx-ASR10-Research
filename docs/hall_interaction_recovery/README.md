@@ -4,6 +4,8 @@
 
 `HALL_EIGHT_CONTROL_AUTOMATED_DISCOVERY_V1.json` records the one-boot OS 3.53 Variation 1 pilot for all eight manual HALL controls. It includes LCD baselines and reversible one-step edits, dispatch and handler groups, ordered host register requests/commits, first DSP-use observations, matched idle comparisons, timing, and explicit contamination/evidence limitations. DECAY's first Up is retained as a mixed refresh batch; only its state-specific selector-03 group is attributed. The pilot WAV is captured-only, not causal audio validation.
 
+`HALL_FXESP_DESCRIPTOR_CROSSWALK_V1.json` links the local effect-file programming guide's parameter structure fields to the existing HALL RAM snapshot and run-03 dispatcher records. It records all eight Variation 1 descriptors, the `A3+8`/`FxESP` match, selector-to-handler fingerprints, observed ordered GPR destinations, the separate ROOM DECAY comparison, source hashes, confidence limits, and a cautious extraction recipe. Validate it with `python3 -m jsonschema -i docs/hall_interaction_recovery/HALL_FXESP_DESCRIPTOR_CROSSWALK_V1.json docs/hall_interaction_recovery/hall_fxesp_descriptor_crosswalk.schema.json`.
+
 The source log and WAV remain in private local storage. Their hashes, along with the CLI binary and correlator hashes, are recorded in the JSON. The report is a captured transition pilot, not a full-range map for every control.
 
 | HALL control | LCD before → Up → restored | Observed handler selector | Registers committed and first-used |

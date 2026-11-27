@@ -1,0 +1,1122 @@
+{
+  "schema": "openasr-fxesp-descriptor-crosswalk-v1",
+  "version": "1.0.0",
+  "generated_utc": "2026-11-27",
+  "purpose": "Machine-readable original OS parameter descriptor to dispatcher/handler cross-reference for HALL Variation 1, with one ROOM DECAY comparison. This is a one-step trace crosswalk, not a coefficient mapping or full-range claim.",
+  "guide_semantics": {
+    "source": "ES5510/effect-file programming guide, Section A(c), Section B(c), printed pages 3, 5-6.",
+    "fx_param_type": "One-byte encoding selects parameter display/data format; codes include 02 ParmNumeric99, 03 ParmNumeric99s, 00 ParmNumeric127, 17 ParmNumericW16.",
+    "fx_param_var": "Word offset into the selected VAR variable segment; compute storage address from FxVar1/FxVar2/FxVar3/FxVar4 plus this offset.",
+    "fx_display_text": "Word effect-relative pointer identifying the parameter label.",
+    "fxesp": "Longword at numeric descriptor byte offset +8, described only as related to the ESP program. The guide does not specify its populated bytecode semantics.",
+    "numeric_layout_bytes": [
+      "FxParmAttrib|FxDirectDial:1",
+      "FxParmType:1",
+      "FxLoLimit:1",
+      "FxHiLimit:1",
+      "FxParamVar:2",
+      "FxDisplayText:2",
+      "FxESP:4"
+    ],
+    "text_layout_bytes": [
+      "FxParmAttrib|FxDirectDial:1",
+      "FxParmType:1",
+      "FxTextParams:2",
+      "FxParamVar:2",
+      "FxDisplayText:2",
+      "FxESP:4"
+    ],
+    "list_semantics": "Header FxParamListStart/FxParamListLast bound a sequence of effect-relative word pointers to parameter/page structures; FxParamListCurr identifies the current page."
+  },
+  "descriptor_to_dispatch_observation": {
+    "effect_base": "02a400",
+    "a3_role": "A3 points to the active parameter structure in the captured dispatcher context.",
+    "observed_relation": "A3+8 is exactly the documented FxESP longword field for the numeric structures checked. The 71C2 dispatcher reads the first byte at A3+8 as selector; selector indexes the handler table rooted at 0x8048.",
+    "confidence": "high for field offset, bytes and selector-to-handler association; medium for interpretation of remaining FxESP bytes as handler operands; no complete handler semantic reconstruction claimed.",
+    "not_a_register_list": "FxESP is not a literal exhaustive list of GPR destinations. Handler-derived groups include destinations absent from its four bytes (examples: DECAY, DIFFUSION, PRE-DELAY)."
+  },
+  "hall_rom01_var1_descriptors": [
+    {
+      "parameter_id": "decay_time",
+      "manual_name": "DECAY TIME",
+      "manual_display_range": "0..99",
+      "pilot_display_transition": {
+        "before": "40",
+        "up": "41",
+        "down_restore": "40",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a4be",
+        "offset_from_effect_base": "00be",
+        "attribute_byte": "03",
+        "fx_param_type": {
+          "code": "02",
+          "name": "ParmNumeric99"
+        },
+        "raw_limit_bytes": {
+          "low": "00",
+          "high": "7f",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "0003",
+        "fx_display_text_effect_relative_offset": "021e",
+        "resolved_label_in_existing_ram_image": "DECAY TIME",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "036e5b7f",
+          "first_byte_selector": "03"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "03",
+        "handler_table_base": "00008048",
+        "handler_address": "fff9792c",
+        "a3_plus_8_read": "03",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "6e",
+            "value_24bit": "350000"
+          },
+          {
+            "gpr": "5b",
+            "value_24bit": "080035"
+          },
+          {
+            "gpr": "03",
+            "value_24bit": "350000"
+          },
+          {
+            "gpr": "04",
+            "value_24bit": "cb0000"
+          },
+          {
+            "gpr": "05",
+            "value_24bit": "6a0dff"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "6e",
+            "old_24bit": "340000",
+            "new_24bit": "350000",
+            "changed": true
+          },
+          {
+            "gpr": "5b",
+            "old_24bit": "080034",
+            "new_24bit": "080035",
+            "changed": true
+          },
+          {
+            "gpr": "03",
+            "old_24bit": "340000",
+            "new_24bit": "350000",
+            "changed": true
+          },
+          {
+            "gpr": "04",
+            "old_24bit": "cc0000",
+            "new_24bit": "cb0000",
+            "changed": true
+          },
+          {
+            "gpr": "05",
+            "old_24bit": "6adfff",
+            "new_24bit": "6a0dff",
+            "changed": true
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5499,
+            "frame": 904463,
+            "pc": "1f",
+            "reg": "6e",
+            "role": "mac_left",
+            "commit_value": "350000",
+            "used_value": "350000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5500,
+            "frame": 904466,
+            "pc": "20",
+            "reg": "5b",
+            "role": "mac_left",
+            "commit_value": "080035",
+            "used_value": "080035",
+            "value_match": true
+          },
+          {
+            "commit_event": 5501,
+            "frame": 904469,
+            "pc": "03",
+            "reg": "03",
+            "role": "ram_offset",
+            "commit_value": "350000",
+            "used_value": "350000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5502,
+            "frame": 904471,
+            "pc": "04",
+            "reg": "04",
+            "role": "ram_offset",
+            "commit_value": "cb0000",
+            "used_value": "cb0000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5503,
+            "frame": 904474,
+            "pc": "05",
+            "reg": "05",
+            "role": "ram_offset",
+            "commit_value": "6a0dff",
+            "used_value": "6a0dff",
+            "value_match": true
+          }
+        ],
+        "association_limit": "Terminal selector-03 transaction is isolated by state values, but its UP window contains a mixed refresh batch; 0x7c/0x7d writes remain unassigned."
+      }
+    },
+    {
+      "parameter_id": "low_freq_decay",
+      "manual_name": "LOW FREQ DECAY",
+      "manual_display_range": "-99..+99",
+      "pilot_display_transition": {
+        "before": "+6",
+        "up": "+7",
+        "down_restore": "+6",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a4d2",
+        "offset_from_effect_base": "00d2",
+        "attribute_byte": "04",
+        "fx_param_type": {
+          "code": "03",
+          "name": "ParmNumeric99s"
+        },
+        "raw_limit_bytes": {
+          "low": "80",
+          "high": "7f",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "0004",
+        "fx_display_text_effect_relative_offset": "0229",
+        "resolved_label_in_existing_ram_image": "LOW FREQ DECAY",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "056e5b7f",
+          "first_byte_selector": "05"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "05",
+        "handler_table_base": "00008048",
+        "handler_address": "fff97922",
+        "a3_plus_8_read": "05",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "6e",
+            "value_24bit": "340000"
+          },
+          {
+            "gpr": "5b",
+            "value_24bit": "090034"
+          },
+          {
+            "gpr": "03",
+            "value_24bit": "340000"
+          },
+          {
+            "gpr": "04",
+            "value_24bit": "cc0000"
+          },
+          {
+            "gpr": "05",
+            "value_24bit": "6adfff"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "6e",
+            "old_24bit": "340000",
+            "new_24bit": "340000",
+            "changed": false
+          },
+          {
+            "gpr": "5b",
+            "old_24bit": "080034",
+            "new_24bit": "090034",
+            "changed": true
+          },
+          {
+            "gpr": "03",
+            "old_24bit": "340000",
+            "new_24bit": "340000",
+            "changed": false
+          },
+          {
+            "gpr": "04",
+            "old_24bit": "cc0000",
+            "new_24bit": "cc0000",
+            "changed": false
+          },
+          {
+            "gpr": "05",
+            "old_24bit": "6adfff",
+            "new_24bit": "6adfff",
+            "changed": false
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5581,
+            "frame": 936459,
+            "pc": "1f",
+            "reg": "6e",
+            "role": "mac_left",
+            "commit_value": "340000",
+            "used_value": "340000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5582,
+            "frame": 936462,
+            "pc": "20",
+            "reg": "5b",
+            "role": "mac_left",
+            "commit_value": "090034",
+            "used_value": "090034",
+            "value_match": true
+          },
+          {
+            "commit_event": 5583,
+            "frame": 936465,
+            "pc": "03",
+            "reg": "03",
+            "role": "ram_offset",
+            "commit_value": "340000",
+            "used_value": "340000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5584,
+            "frame": 936472,
+            "pc": "04",
+            "reg": "04",
+            "role": "ram_offset",
+            "commit_value": "cc0000",
+            "used_value": "cc0000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5585,
+            "frame": 936474,
+            "pc": "05",
+            "reg": "05",
+            "role": "ram_offset",
+            "commit_value": "6adfff",
+            "used_value": "6adfff",
+            "value_match": true
+          }
+        ],
+        "association_limit": "All five registers are requested; only 0x5b changes in this adjacent step."
+      }
+    },
+    {
+      "parameter_id": "diffusion",
+      "manual_name": "DIFFUSION",
+      "manual_display_range": "0..99",
+      "pilot_display_transition": {
+        "before": "78",
+        "up": "79",
+        "down_restore": "78",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a4e6",
+        "offset_from_effect_base": "00e6",
+        "attribute_byte": "05",
+        "fx_param_type": {
+          "code": "02",
+          "name": "ParmNumeric99"
+        },
+        "raw_limit_bytes": {
+          "low": "00",
+          "high": "7f",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "0005",
+        "fx_display_text_effect_relative_offset": "0238",
+        "resolved_label_in_existing_ram_image": "DIFFUSION",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "0607090a",
+          "first_byte_selector": "06"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "06",
+        "handler_table_base": "00008048",
+        "handler_address": "fff97982",
+        "a3_plus_8_read": "06",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "07",
+            "value_24bit": "650000"
+          },
+          {
+            "gpr": "09",
+            "value_24bit": "9b0000"
+          },
+          {
+            "gpr": "0a",
+            "value_24bit": "304dff"
+          },
+          {
+            "gpr": "0b",
+            "value_24bit": "507c00"
+          },
+          {
+            "gpr": "0c",
+            "value_24bit": "af8400"
+          },
+          {
+            "gpr": "14",
+            "value_24bit": "4d6487"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "07",
+            "old_24bit": "640000",
+            "new_24bit": "650000",
+            "changed": true
+          },
+          {
+            "gpr": "09",
+            "old_24bit": "9c0000",
+            "new_24bit": "9b0000",
+            "changed": true
+          },
+          {
+            "gpr": "0a",
+            "old_24bit": "31dfff",
+            "new_24bit": "304dff",
+            "changed": true
+          },
+          {
+            "gpr": "0b",
+            "old_24bit": "4fb000",
+            "new_24bit": "507c00",
+            "changed": true
+          },
+          {
+            "gpr": "0c",
+            "old_24bit": "b05000",
+            "new_24bit": "af8400",
+            "changed": true
+          },
+          {
+            "gpr": "14",
+            "old_24bit": "4e63cd",
+            "new_24bit": "4d6487",
+            "changed": true
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5591,
+            "frame": 968400,
+            "pc": "07",
+            "reg": "07",
+            "role": "ram_offset",
+            "commit_value": "650000",
+            "used_value": "650000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5592,
+            "frame": 968402,
+            "pc": "09",
+            "reg": "09",
+            "role": "ram_offset",
+            "commit_value": "9b0000",
+            "used_value": "9b0000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5593,
+            "frame": 968405,
+            "pc": "0a",
+            "reg": "0a",
+            "role": "ram_offset",
+            "commit_value": "304dff",
+            "used_value": "304dff",
+            "value_match": true
+          },
+          {
+            "commit_event": 5594,
+            "frame": 968410,
+            "pc": "0b",
+            "reg": "0b",
+            "role": "ram_offset",
+            "commit_value": "507c00",
+            "used_value": "507c00",
+            "value_match": true
+          },
+          {
+            "commit_event": 5595,
+            "frame": 968412,
+            "pc": "0c",
+            "reg": "0c",
+            "role": "ram_offset",
+            "commit_value": "af8400",
+            "used_value": "af8400",
+            "value_match": true
+          },
+          {
+            "commit_event": 5596,
+            "frame": 968419,
+            "pc": "14",
+            "reg": "14",
+            "role": "ram_offset",
+            "commit_value": "4d6487",
+            "used_value": "4d6487",
+            "value_match": true
+          }
+        ],
+        "association_limit": "One clean handler transaction in the pilot; no formula or original audio-fidelity claim."
+      }
+    },
+    {
+      "parameter_id": "hi_freq_damping",
+      "manual_name": "HI FREQ DAMPING",
+      "manual_display_range": "0..99",
+      "pilot_display_transition": {
+        "before": "31",
+        "up": "32",
+        "down_restore": "31",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a4f6",
+        "offset_from_effect_base": "00f6",
+        "attribute_byte": "06",
+        "fx_param_type": {
+          "code": "02",
+          "name": "ParmNumeric99"
+        },
+        "raw_limit_bytes": {
+          "low": "00",
+          "high": "7f",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "0006",
+        "fx_display_text_effect_relative_offset": "0242",
+        "resolved_label_in_existing_ram_image": "HI FREQ DAMPING",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "0a6d6c00",
+          "first_byte_selector": "0a"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "0a",
+        "handler_table_base": "00008048",
+        "handler_address": "fff97a2c",
+        "a3_plus_8_read": "0a",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "6d",
+            "value_24bit": "290000"
+          },
+          {
+            "gpr": "6c",
+            "value_24bit": "56ffff"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "6d",
+            "old_24bit": "280000",
+            "new_24bit": "290000",
+            "changed": true
+          },
+          {
+            "gpr": "6c",
+            "old_24bit": "57ffff",
+            "new_24bit": "56ffff",
+            "changed": true
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5603,
+            "frame": 1000394,
+            "pc": "29",
+            "reg": "6d",
+            "role": "mac_right",
+            "commit_value": "290000",
+            "used_value": "290000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5604,
+            "frame": 1000399,
+            "pc": "28",
+            "reg": "6c",
+            "role": "mac_right",
+            "commit_value": "56ffff",
+            "used_value": "56ffff",
+            "value_match": true
+          }
+        ],
+        "association_limit": "One adjacent transaction only; does not establish full display-domain behavior."
+      }
+    },
+    {
+      "parameter_id": "hi_freq_bandwidth",
+      "manual_name": "HI FREQ BANDWIDTH",
+      "manual_display_range": "0..99",
+      "pilot_display_transition": {
+        "before": "86",
+        "up": "87",
+        "down_restore": "86",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a502",
+        "offset_from_effect_base": "0102",
+        "attribute_byte": "07",
+        "fx_param_type": {
+          "code": "02",
+          "name": "ParmNumeric99"
+        },
+        "raw_limit_bytes": {
+          "low": "00",
+          "high": "7f",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "0007",
+        "fx_display_text_effect_relative_offset": "0252",
+        "resolved_label_in_existing_ram_image": "HI FREQ BANDWIDTH",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "0a020000",
+          "first_byte_selector": "0a"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "0a",
+        "handler_table_base": "00008048",
+        "handler_address": "fff97a2c",
+        "a3_plus_8_read": "0a",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "02",
+            "value_24bit": "700000"
+          },
+          {
+            "gpr": "00",
+            "value_24bit": "0fffff"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "02",
+            "old_24bit": "6e0000",
+            "new_24bit": "700000",
+            "changed": true
+          },
+          {
+            "gpr": "00",
+            "old_24bit": "11ffff",
+            "new_24bit": "0fffff",
+            "changed": true
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5607,
+            "frame": 1032458,
+            "pc": "02",
+            "reg": "02",
+            "role": "ram_offset",
+            "commit_value": "700000",
+            "used_value": "700000",
+            "value_match": true
+          },
+          {
+            "commit_event": 5608,
+            "frame": 1032461,
+            "pc": "00",
+            "reg": "00",
+            "role": "ram_offset",
+            "commit_value": "0fffff",
+            "used_value": "0fffff",
+            "value_match": true
+          }
+        ],
+        "association_limit": "One adjacent transaction only; no formula or upper-range claim."
+      }
+    },
+    {
+      "parameter_id": "detune_rate",
+      "manual_name": "DETUNE RATE",
+      "manual_display_range": "0..99",
+      "pilot_display_transition": {
+        "before": "26",
+        "up": "27",
+        "down_restore": "26",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a50e",
+        "offset_from_effect_base": "010e",
+        "attribute_byte": "88",
+        "fx_param_type": {
+          "code": "00",
+          "name": "ParmNumeric127"
+        },
+        "raw_limit_bytes": {
+          "low": "00",
+          "high": "63",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "0008",
+        "fx_display_text_effect_relative_offset": "0264",
+        "resolved_label_in_existing_ram_image": "DETUNE RATE",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "0b6a00ff",
+          "first_byte_selector": "0b"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "0b",
+        "handler_table_base": "00008048",
+        "handler_address": "fff97a4e",
+        "a3_plus_8_read": "0b",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "6a",
+            "value_24bit": "000937"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "6a",
+            "old_24bit": "000873",
+            "new_24bit": "000937",
+            "changed": true
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5611,
+            "frame": 1064545,
+            "pc": "36",
+            "reg": "6a",
+            "role": "mac_right",
+            "commit_value": "000937",
+            "used_value": "000937",
+            "value_match": true
+          }
+        ],
+        "association_limit": "AMT remained at 9; one adjacent transaction only."
+      }
+    },
+    {
+      "parameter_id": "detune_amt",
+      "manual_name": "DETUNE AMT",
+      "manual_display_range": "0..99",
+      "pilot_display_transition": {
+        "before": "9",
+        "up": "10",
+        "down_restore": "9",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a51a",
+        "offset_from_effect_base": "011a",
+        "attribute_byte": "c0",
+        "fx_param_type": {
+          "code": "02",
+          "name": "ParmNumeric99"
+        },
+        "raw_limit_bytes": {
+          "low": "00",
+          "high": "7f",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "0009",
+        "fx_display_text_effect_relative_offset": "027f",
+        "resolved_label_in_existing_ram_image": "AMT",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "0c680080",
+          "first_byte_selector": "0c"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "0c",
+        "handler_table_base": "00008048",
+        "handler_address": "fff97a66",
+        "a3_plus_8_read": "0c",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "68",
+            "value_24bit": "000680"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "68",
+            "old_24bit": "000600",
+            "new_24bit": "000680",
+            "changed": true
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5613,
+            "frame": 1096628,
+            "pc": "37",
+            "reg": "68",
+            "role": "mac_left",
+            "commit_value": "000680",
+            "used_value": "000680",
+            "value_match": true
+          }
+        ],
+        "association_limit": "RATE remained at 26; label pointer resolves to AMT on a combined rate/amount page."
+      }
+    },
+    {
+      "parameter_id": "pre_delay_time",
+      "manual_name": "PRE-DELAY TIME",
+      "manual_display_range": "0..500 ms",
+      "pilot_display_transition": {
+        "before": "30",
+        "up": "31",
+        "down_restore": "30",
+        "variation": 1
+      },
+      "descriptor": {
+        "effect_base": "02a400",
+        "a3_address": "02a528",
+        "offset_from_effect_base": "0128",
+        "attribute_byte": "00",
+        "fx_param_type": {
+          "code": "17",
+          "name": "ParmNumericW16"
+        },
+        "raw_limit_bytes": {
+          "low": "01",
+          "high": "f4",
+          "interpretation": "descriptor limits; not asserted to equal the formatted display domain"
+        },
+        "fx_param_var_offset": "000c",
+        "fx_display_text_effect_relative_offset": "0270",
+        "resolved_label_in_existing_ram_image": "PRE-DELAY TIME",
+        "fxesp_field": {
+          "offset_from_a3": 8,
+          "byte_length": 4,
+          "bytes_hex": "07014a67",
+          "first_byte_selector": "07"
+        }
+      },
+      "dispatch_fingerprint": {
+        "dispatcher_pc": "0071c2",
+        "selector": "07",
+        "handler_table_base": "00008048",
+        "handler_address": "fff979cc",
+        "a3_plus_8_read": "07",
+        "observed_ordered_gpr_requests": [
+          {
+            "gpr": "01",
+            "value_24bit": "4e0a00"
+          },
+          {
+            "gpr": "08",
+            "value_24bit": "88a400"
+          }
+        ],
+        "observed_ordered_register_commits": [
+          {
+            "gpr": "01",
+            "old_24bit": "4dec00",
+            "new_24bit": "4e0a00",
+            "changed": true
+          },
+          {
+            "gpr": "08",
+            "old_24bit": "888600",
+            "new_24bit": "88a400",
+            "changed": true
+          }
+        ],
+        "first_dsp_uses": [
+          {
+            "commit_event": 5615,
+            "frame": 1128573,
+            "pc": "01",
+            "reg": "01",
+            "role": "ram_offset",
+            "commit_value": "4e0a00",
+            "used_value": "4e0a00",
+            "value_match": true
+          },
+          {
+            "commit_event": 5616,
+            "frame": 1128576,
+            "pc": "08",
+            "reg": "08",
+            "role": "ram_offset",
+            "commit_value": "88a400",
+            "used_value": "88a400",
+            "value_match": true
+          }
+        ],
+        "association_limit": "One adjacent transaction only; descriptor numeric bounds are separate from the manual display range."
+      }
+    }
+  ],
+  "room_rom03_var1_decay_comparison": {
+    "effect": "ROM-03 ROOM REVERB",
+    "variation": 1,
+    "parameter_id": "room_decay_time",
+    "manual_name": "DECAY TIME",
+    "display_transition": {
+      "before": "64",
+      "up": "65",
+      "down_restore": "64"
+    },
+    "descriptor_evidence": {
+      "a3_address": "02a4be",
+      "a3_plus_8_address": "02a4c6",
+      "logged_a3p8_word": "036e007f",
+      "dispatcher_read": {
+        "pc": "0071c8",
+        "address": "02a4c6",
+        "size_bytes": 1,
+        "value": "03"
+      },
+      "full_descriptor_ram_dump_available_for_this_room_run": false,
+      "distinction": "The selector and complete a3p8 longword are logged for ROOM; other descriptor fields are inferred from the documented common structure and same A3 offset, not read from a ROOM RAM dump."
+    },
+    "dispatch_fingerprint": {
+      "selector": "03",
+      "handler_address": "fff9792c",
+      "dispatch_id": 14,
+      "observed_ordered_register_commits": [
+        {
+          "gpr": "6e",
+          "old_24bit": "520000",
+          "new_24bit": "530000",
+          "changed": true
+        },
+        {
+          "gpr": "03",
+          "old_24bit": "4c0000",
+          "new_24bit": "4c0000",
+          "changed": false
+        },
+        {
+          "gpr": "04",
+          "old_24bit": "b40000",
+          "new_24bit": "b40000",
+          "changed": false
+        },
+        {
+          "gpr": "05",
+          "old_24bit": "52dfff",
+          "new_24bit": "52dfff",
+          "changed": false
+        },
+        {
+          "gpr": "7c",
+          "old_24bit": "5a0000",
+          "new_24bit": "000000",
+          "changed": true
+        },
+        {
+          "gpr": "7d",
+          "old_24bit": "7fff00",
+          "new_24bit": "7fff00",
+          "changed": false
+        },
+        {
+          "gpr": "7c",
+          "old_24bit": "000000",
+          "new_24bit": "010000",
+          "changed": true
+        },
+        {
+          "gpr": "7d",
+          "old_24bit": "7fff00",
+          "new_24bit": "7fff00",
+          "changed": false
+        },
+        {
+          "gpr": "7c",
+          "old_24bit": "010000",
+          "new_24bit": "020000",
+          "changed": true
+        },
+        {
+          "gpr": "7d",
+          "old_24bit": "7fff00",
+          "new_24bit": "7fff00",
+          "changed": false
+        },
+        {
+          "gpr": "7c",
+          "old_24bit": "020000",
+          "new_24bit": "040000",
+          "changed": true
+        },
+        {
+          "gpr": "7d",
+          "old_24bit": "7fff00",
+          "new_24bit": "7fff00",
+          "changed": false
+        },
+        {
+          "gpr": "7c",
+          "old_24bit": "040000",
+          "new_24bit": "070000",
+          "changed": true
+        },
+        {
+          "gpr": "7d",
+          "old_24bit": "7fff00",
+          "new_24bit": "7fff00",
+          "changed": false
+        },
+        {
+          "gpr": "7c",
+          "old_24bit": "070000",
+          "new_24bit": "090000",
+          "changed": true
+        },
+        {
+          "gpr": "7d",
+          "old_24bit": "7fff00",
+          "new_24bit": "7fff00",
+          "changed": false
+        }
+      ],
+      "decisive_coefficient_gpr_changed": [
+        "6e"
+      ],
+      "unchanged_refresh_gprs": [
+        "03",
+        "04",
+        "05"
+      ],
+      "interpretation": "Same selector/handler as HALL DECAY. FxESP byte 2 differs (ROOM 00 vs HALL 5B) and the decisive ROOM edit changes 6E while 03/04/05 are refreshed unchanged. Operand branch semantics remain unresolved."
+    }
+  },
+  "extraction_recipe": [
+    "Read the active effect base A1 and the fixed header fields. Interpret FxParamListStart/Last as relative word pointers and walk the bounded pointer array; reject pointers outside the loaded effect image.",
+    "For each pointed structure, read the common first 8 bytes according to its FxParmType: numeric parameters use limits; ParmString uses the FxTextParams pointer. Decode FxDisplayText relative to A1.",
+    "Select the current VAR base from FxCurrVar/FxVar1..FxVar4 and resolve raw storage as VAR_base + FxParamVar. Respect word alignment for word-valued parameters.",
+    "Read the 4-byte FxESP field at structure+8. Correlate its first byte against the 0x71C2 dispatcher selector and the 0x8048 handler table; retain the other bytes as handler-specific operands until disassembly proves their meaning.",
+    "Do not assume every structure is exactly 12 bytes. The guide allows multiple parameters per page and extended structures with control code between parameters; use list/page boundaries, attributes and validated OS reads, and do not scan blindly by fixed strides.",
+    "Validate aliases and displayed formatting through LCD evidence, then associate handler requests, actual register commits and first DSP use from the same controlled edit transaction."
+  ],
+  "provenance": {
+    "private_inputs_not_embedded": true,
+    "artifacts": [
+      {
+        "id": "effect_file_programming_guide_pdf",
+        "local_reference": "/home/gamer/research/private-results/es5510-reference-documents/es5510-programming-guide.pdf",
+        "sha256": "997f40169912eb7ad6a4fec34e04e50e6339842205ecd576d5b33fa5c67101b4"
+      },
+      {
+        "id": "prior_hall_os_ram_image",
+        "local_reference": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/os-ram-after-edge.bin",
+        "sha256": "310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e",
+        "campaign_branch": "research/asr10-full-factory-parameter-recovery",
+        "campaign_commit": "64d893ff6c396c366d13187db27e40601d41da14",
+        "use": "HALL effect header, labels, descriptor fields and FxESP words; snapshot is from an earlier capture than run-03."
+      },
+      {
+        "id": "hall_run03_raw_trace",
+        "local_reference": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log",
+        "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+      },
+      {
+        "id": "hall_compact_projection",
+        "local_reference": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-compact.json",
+        "sha256": "d1dfa9db167e59155b917b27544a7255f58c2958d308eb169d81b4d3acf52513",
+        "correlator_sha256": "acf7b81b8c93059628e317305bb09ef877ebdb532461630d4dc2d49a4d9bc6fd"
+      },
+      {
+        "id": "hall_pilot_cli",
+        "source_commit": "1c73269ea217157960375b04612e4637e26d056e",
+        "binary_sha256": "9484c7b3808d26c254035b4a3ce5eb41ac714789406289805d966ac0bf52407a",
+        "sha256": "9484c7b3808d26c254035b4a3ce5eb41ac714789406289805d966ac0bf52407a"
+      },
+      {
+        "id": "room_decay_raw_trace",
+        "local_reference": "/home/gamer/research/private-results/asr10-room-control-pilot-20261127/decay-probe/slot-03-decay-time.log",
+        "sha256": "f571f84af5c2acc9c3f77154254ebb44f8a2f516d22ec1fce14f7793d94eef5c"
+      },
+      {
+        "id": "room_decay_structured_summary",
+        "local_reference": "/home/gamer/research/private-results/asr10-room-control-pilot-20261127/decay-probe/room-decay-probe-summary.json",
+        "sha256": "31db51462c126abdc00a6f35b8344d09dd0c685c90bfee7f1d5270427f8bbcd3"
+      }
+    ],
+    "captures_preserved_unchanged": true
+  },
+  "confidence_and_limits": {
+    "high_confidence": [
+      "Guide field layout and FxESP offset +8.",
+      "HALL descriptor values from the existing effect-base RAM image; all eight FxESP words match the independent run-03 a3p8 records.",
+      "Observed A3+8 selector byte and selector-to-handler targets in the 68000 trace.",
+      "Ordered register requests/commits and DSP-use records for the cited one-step windows."
+    ],
+    "medium_confidence": [
+      "The record\u2019s bytes after the selector encode handler-specific operands/configuration; direct evidence is correlation, not full semantic disassembly.",
+      "ROOM\u2019s descriptor structure matches the HALL numeric layout, but ROOM does not have a matching full RAM dump in this evidence set."
+    ],
+    "not_established": [
+      "Exact arithmetic or reusable coefficient formulas.",
+      "Complete meaning of each FxESP operand or any extended control bytes.",
+      "Full display-domain mapping from these adjacent transitions.",
+      "Causal audio response or original Ensoniq fidelity.",
+      "That every dispatch event in the DECAY UP window belongs to the DECAY edit; the window is mixed and 0x7c/0x7d remain unassigned."
+    ],
+    "raw_or_proprietary_payloads_in_git": false
+  }
+}

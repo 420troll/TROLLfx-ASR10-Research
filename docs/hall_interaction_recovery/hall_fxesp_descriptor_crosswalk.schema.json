@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://420troll.github.io/TROLLfx-ASR10-Research/hall_fxesp_descriptor_crosswalk.schema.json",
+  "title": "OpenASR FxESP descriptor crosswalk",
+  "type": "object",
+  "required": [
+    "schema", "version", "generated_utc", "guide_semantics",
+    "descriptor_to_dispatch_observation", "hall_rom01_var1_descriptors",
+    "room_rom03_var1_decay_comparison", "extraction_recipe", "provenance",
+    "confidence_and_limits"
+  ],
+  "properties": {
+    "schema": {"const": "openasr-fxesp-descriptor-crosswalk-v1"},
+    "version": {"type": "string"},
+    "generated_utc": {"type": "string", "format": "date"},
+    "purpose": {"type": "string"},
+    "guide_semantics": {
+      "type": "object",
+      "required": ["source", "fx_param_type", "fx_param_var", "fx_display_text", "fxesp", "numeric_layout_bytes", "text_layout_bytes", "list_semantics"]
+    },
+    "descriptor_to_dispatch_observation": {
+      "type": "object",
+      "required": ["effect_base", "a3_role", "observed_relation", "confidence", "not_a_register_list"]
+    },
+    "hall_rom01_var1_descriptors": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {"$ref": "#/$defs/control"}
+    },
+    "room_rom03_var1_decay_comparison": {
+      "type": "object",
+      "required": ["effect", "variation", "parameter_id", "manual_name", "display_transition", "descriptor_evidence", "dispatch_fingerprint"]
+    },
+    "extraction_recipe": {
+      "type": "array",
+      "minItems": 5,
+      "items": {"type": "string"}
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["private_inputs_not_embedded", "artifacts", "captures_preserved_unchanged"],
+      "properties": {
+        "private_inputs_not_embedded": {"type": "boolean"},
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "sha256"],
+            "properties": {
+              "id": {"type": "string"},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          }
+        },
+        "captures_preserved_unchanged": {"type": "boolean"}
+      }
+    },
+    "confidence_and_limits": {
+      "type": "object",
+      "required": ["high_confidence", "medium_confidence", "not_established", "raw_or_proprietary_payloads_in_git"]
+    }
+  },
+  "$defs": {
+    "control": {
+      "type": "object",
+      "required": ["parameter_id", "manual_name", "manual_display_range", "pilot_display_transition", "descriptor", "dispatch_fingerprint"],
+      "properties": {
+        "parameter_id": {"type": "string"},
+        "manual_name": {"type": "string"},
+        "manual_display_range": {"type": "string"},
+        "pilot_display_transition": {
+          "type": "object",
+          "required": ["before", "up", "down_restore", "variation"]
+        },
+        "descriptor": {
+          "type": "object",
+          "required": ["effect_base", "a3_address", "offset_from_effect_base", "attribute_byte", "fx_param_type", "raw_limit_bytes", "fx_param_var_offset", "fx_display_text_effect_relative_offset", "resolved_label_in_existing_ram_image", "fxesp_field"],
+          "properties": {
+            "fxesp_field": {
+              "type": "object",
+              "required": ["offset_from_a3", "byte_length", "bytes_hex", "first_byte_selector"],
+              "properties": {
+                "offset_from_a3": {"const": 8},
+                "byte_length": {"const": 4},
+                "bytes_hex": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                "first_byte_selector": {"type": "string", "pattern": "^[0-9a-f]{2}$"}
+              }
+            }
+          }
+        },
+        "dispatch_fingerprint": {
+          "type": "object",
+          "required": ["dispatcher_pc", "selector", "handler_table_base", "handler_address", "a3_plus_8_read", "observed_ordered_gpr_requests", "observed_ordered_register_commits", "first_dsp_uses", "association_limit"],
+          "properties": {
+            "observed_ordered_gpr_requests": {
+              "type": "array",
+              "items": {"type": "object", "required": ["gpr", "value_24bit"]}
+            },
+            "observed_ordered_register_commits": {
+              "type": "array",
+              "items": {"type": "object", "required": ["gpr", "old_24bit", "new_24bit", "changed"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}
