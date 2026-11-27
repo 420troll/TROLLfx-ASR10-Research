@@ -186,6 +186,7 @@ private:
     uint64_t parameter_trace_memory_events = 0;
     uint32_t parameter_trace_handler_target = 0;
     bool parameter_trace_handler_pending = false;
+    bool parameter_trace_snapshot_read = false;
     bool parameter_transaction_trace_enabled = false;
     void trace_parameter_memory(const char *kind, uint32_t address, int size,
                                 uint32_t before, uint32_t value, const char *region);

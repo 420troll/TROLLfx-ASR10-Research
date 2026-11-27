@@ -294,6 +294,7 @@ void Asr10::reset() {
     parameter_trace_last_dispatch_cycle = parameter_trace_memory_events = 0;
     parameter_trace_handler_target = 0;
     parameter_trace_handler_pending = false;
+    parameter_trace_snapshot_read = false;
     esp.set_parameter_trace_context(0, 0);
     op_pins = 0xff;
     update_tin();
@@ -377,6 +378,13 @@ uint32_t Asr10::last_pc() const { return m68k_get_reg(NULL, M68K_REG_PPC); }
 
 void Asr10::record_parameter_instruction(uint32_t pc) {
     if (!trace_host_callers && !parameter_transaction_trace) return;
+    auto snapshot_read = [this](uint32_t address, int size) {
+        const bool previous = parameter_trace_snapshot_read;
+        parameter_trace_snapshot_read = true;
+        const uint32_t value = read(address, size);
+        parameter_trace_snapshot_read = previous;
+        return value;
+    };
     auto &row = parameter_instruction_trace[parameter_instruction_sequence % parameter_instruction_trace.size()];
     row.cycles = total_cycles;
     row.pc = pc & 0xffffff;
@@ -402,24 +410,25 @@ void Asr10::record_parameter_instruction(uint32_t pc) {
     if ((parameter_trace_dispatch || parameter_transaction_trace) && pc == 0x71c2) {
         const uint32_t a3 = row.registers[11] & 0xffffff;
         row.a3_plus8 = (a3 + 12 <= 0x40000 || (a3 >= 0xf80000 && a3 + 12 <= 0xffffff))
-            ? read(a3 + 8, 4) : 0xffffffff;
+            ? snapshot_read(a3 + 8, 4) : 0xffffffff;
     }
     ++parameter_instruction_sequence;
     if (transaction_dispatch) {
         const uint32_t a6 = m68k_get_reg(nullptr, M68K_REG_A6) & 0xffffff;
         const uint32_t sp = m68k_get_reg(nullptr, M68K_REG_SP) & 0xffffff;
         const uint8_t selector = static_cast<uint8_t>(row.a3_plus8 >> 24);
-        const uint32_t target = read(0xff8048 + static_cast<uint32_t>(selector) * 4, 4);
+        const uint32_t target = snapshot_read(0xff8048 + static_cast<uint32_t>(selector) * 4, 4);
         parameter_trace_handler_target = target & 0xffffff;
         parameter_trace_handler_pending = true;
+        const uint32_t stack_return = snapshot_read(sp, 4);
         fprintf(stderr, "ESP_PARAM_DISPATCH group=%llu dispatch=%llu cycles=%llu frame=%llu pc=%06x a3=%06x a3p8=%08x selector=%02x table_target=%08x a6=%06x sp=%06x stack_return=%08x state=",
                 (unsigned long long)parameter_trace_transaction_id,
                 (unsigned long long)parameter_trace_dispatch_id,
                 (unsigned long long)total_cycles, (unsigned long long)esp.host_frame_count(),
                 pc, row.registers[11] & 0xffffff, row.a3_plus8, selector, target, a6, sp,
-                read(sp, 4));
+                stack_return);
         for (int offset = 0; offset < 8; ++offset)
-            fprintf(stderr, "%s%02x", offset ? ":" : "", read(a6 + offset, 1) & 0xff);
+            fprintf(stderr, "%s%02x", offset ? ":" : "", snapshot_read(a6 + offset, 1) & 0xff);
         fprintf(stderr, " d=");
         for (int reg = 0; reg < 8; ++reg) fprintf(stderr, "%s%08x", reg ? ":" : "", row.registers[reg]);
         fprintf(stderr, " a=");
@@ -445,6 +454,8 @@ void Asr10::record_parameter_instruction(uint32_t pc) {
         total_cycles / cpu_clock <= parameter_trace_after_seconds + 0.5 &&
         parameter_dispatch_windows_emitted < 8) {
         ++parameter_dispatch_windows_emitted;
+        const bool previous = parameter_trace_snapshot_read;
+        parameter_trace_snapshot_read = true;
         const uint32_t a6 = m68k_get_reg(nullptr, M68K_REG_A6) & 0xffffff;
         const uint8_t selector = static_cast<uint8_t>(row.a3_plus8 >> 24);
         const uint32_t target = read(0xff8048 + static_cast<uint32_t>(selector) * 4, 4);
@@ -455,13 +466,14 @@ void Asr10::record_parameter_instruction(uint32_t pc) {
             fprintf(stderr, "%s%02x", offset ? ":" : "", read(a6 + offset, 1) & 0xff);
         fputc('\n', stderr);
         dump_parameter_trace_window(total_cycles, esp.host_frame_count(), 0xff, 0, a6);
+        parameter_trace_snapshot_read = previous;
     }
 }
 
 void Asr10::trace_parameter_memory(const char *kind, uint32_t address, int size,
                                   uint32_t before, uint32_t value, const char *region) {
     const bool is_write = std::strcmp(kind, "write") == 0;
-    if (!parameter_transaction_trace ||
+    if (!parameter_transaction_trace || parameter_trace_snapshot_read ||
         (parameter_trace_transaction_id == 0 && !is_write) ||
         total_cycles / cpu_clock < parameter_trace_after_seconds ||
         parameter_trace_memory_events >= parameter_memory_event_limit) return;
