@@ -82,6 +82,30 @@ class ReferenceTraceCompilerTests(unittest.TestCase):
         self.assertEqual(upward["clean_sample_count"], 1)
         self.assertEqual(upward["candidate_status"], "single clean-sized observation; unverified candidate")
 
+    def test_common_subsequence_is_a_candidate_and_full_traces_remain(self):
+        report = self.report()
+        trials = report["probes"][0]["trials"]
+        trials[0]["up_host_writes"] = writes(
+            (10, 2, "0x6e", "0x290000"),
+            (11, 2, "0x04", "0xCC0000"),
+            (12, 3, "0x7c", "0x100000"),
+        )
+        trials[1]["up_host_writes"] = writes(
+            (30, 4, "0x6e", "0x290000"),
+            (31, 4, "0x04", "0xCC0000"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.json"
+            source.write_text("{}\n")
+            result = MODULE.compile_report(report, source)
+        upward = next(x for x in result["transitions"] if x["direction"] == "up")
+        overlap = upward["cross_sample_common_subsequences"][0]
+        self.assertEqual(overlap["length"], 2)
+        self.assertEqual([x["write"]["register"] for x in overlap["matches"]], ["0x6e", "0x04"])
+        self.assertEqual(len(upward["observations"][0]["ordered_writes"]), 3)
+        self.assertEqual(len(upward["observations"][1]["ordered_writes"]), 2)
+        self.assertFalse(result["mapping_verified"])
+
     def test_rejects_unverified_selection_and_bad_order(self):
         report = self.report()
         report["selection_verified"] = False

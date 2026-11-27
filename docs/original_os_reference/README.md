@@ -2,7 +2,7 @@
 
 This directory documents the first small, reusable component of the original-OS reference workflow. It consumes a private JSON report from the existing `tools/parameter_controls/run_display_driven_probe.py` and compiles the observed transitions into ordered, traceable evidence.
 
-The compiler preserves every host write with its order, 68000 PC, cycle, frame, register class and 24-bit value. It keeps idle-baseline windows separate; groups forward/reverse display transitions; compares repeated sequences; and flags broad first-edit windows without dropping their writes. It leaves raw state null unless the source report actually contains it. It always emits `mapping_verified: false`: repeatability alone does not prove attribution, DSP application or audio response.
+The compiler preserves every host write with its order, 68000 PC, cycle, frame, register class and 24-bit value. It keeps idle-baseline windows separate; groups forward/reverse display transitions; compares repeated sequences; emits bounded longest-common-ordered-subsequence candidates for differing repeats; and flags broad first-edit windows without dropping their writes. It leaves raw state null unless the source report actually contains it. It always emits `mapping_verified: false`: repeatability alone does not prove attribution, DSP application or audio response.
 
 Raw GPR data should remain in the existing private results area, outside Git.
 
@@ -27,7 +27,7 @@ Then point the compiler at the generated `slot-01-decay-time-report.json`. The c
 
 ## Interpretation
 
-- `repeatable exact ordered sequence candidate`: at least two clean-sized reports for the same displayed edge had the same exact ordered `(PC, register, value)` sequence. This is a candidate, not an attribution claim.
+- `repeatable exact ordered sequence candidate`: at least two clean-sized reports for the same displayed edge had the same exact ordered `(PC, register, value)` sequence. This is a candidate, not an attribution claim. For differing traces, an ordered common-subsequence candidate may help locate stable writes, but it does not filter the full sequences or identify their cause.
 - `conflicting repeats`: keep both traces and inspect timing, initial state, variation, startup/live path and background writes.
 - `broad edit window`: full writes retained, not automatically assigned or filtered.
 - `single clean-sized observation`: insufficient to establish repeatability.

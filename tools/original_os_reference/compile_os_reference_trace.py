@@ -70,6 +70,39 @@ def _final_state(writes):
     return [{"register": register, "value24": state[register]} for register in sorted(state)]
 
 
+def _common_subsequence(left, right, max_cells=250_000):
+    """Return an exact ordered common subsequence candidate without mutating either trace."""
+    if len(left) * len(right) > max_cells:
+        return {"status": "skipped; pair exceeds bounded comparison budget", "matches": []}
+    # The bounded dynamic program is deliberately used only to propose overlap;
+    # source observations remain intact and the result is never promoted.
+    table = [[0] * (len(right) + 1) for _ in range(len(left) + 1)]
+    for i, lwrite in enumerate(left, 1):
+        lkey = (lwrite["pc"], lwrite["register"], lwrite["value24"])
+        for j, rwrite in enumerate(right, 1):
+            rkey = (rwrite["pc"], rwrite["register"], rwrite["value24"])
+            if lkey == rkey:
+                table[i][j] = table[i - 1][j - 1] + 1
+            else:
+                table[i][j] = max(table[i - 1][j], table[i][j - 1])
+    matches = []
+    i, j = len(left), len(right)
+    while i and j:
+        lwrite, rwrite = left[i - 1], right[j - 1]
+        if (lwrite["pc"], lwrite["register"], lwrite["value24"]) == (
+                rwrite["pc"], rwrite["register"], rwrite["value24"]):
+            matches.append({"left_index": i - 1, "right_index": j - 1, "write": lwrite})
+            i -= 1
+            j -= 1
+        elif table[i - 1][j] >= table[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    matches.reverse()
+    return {"status": "candidate only; inspect full traces and repeated controls",
+            "length": len(matches), "matches": matches}
+
+
 def compile_report(report, source_path, broad_write_threshold=64):
     if not report.get("selection_verified"):
         raise ValueError("source report does not verify the requested factory slot")
@@ -130,6 +163,16 @@ def compile_report(report, source_path, broad_write_threshold=64):
                  len(s["ordered_writes"]) <= broad_write_threshold]
         signatures = [_signature(s["ordered_writes"]) for s in clean]
         identical = bool(clean) and all(sig == signatures[0] for sig in signatures)
+        overlap = []
+        for left_index, left in enumerate(samples):
+            for right in samples[left_index + 1:]:
+                if not left["ordered_writes"] or not right["ordered_writes"]:
+                    continue
+                if _signature(left["ordered_writes"]) == _signature(right["ordered_writes"]):
+                    continue
+                candidate = _common_subsequence(left["ordered_writes"], right["ordered_writes"])
+                overlap.append({"sample_iterations": [left.get("iteration"), right.get("iteration")],
+                                "direction": direction, **candidate})
         if len(clean) >= 2 and identical:
             status = "repeatable exact ordered sequence candidate"
         elif len(clean) >= 2:
@@ -149,6 +192,7 @@ def compile_report(report, source_path, broad_write_threshold=64):
             "clean_sequences_identical": identical if len(clean) >= 2 else None,
             "candidate_status": status,
             "candidate_ordered_writes": clean[0]["ordered_writes"] if len(clean) >= 2 and identical else None,
+            "cross_sample_common_subsequences": overlap,
             "observations": samples,
         })
 
