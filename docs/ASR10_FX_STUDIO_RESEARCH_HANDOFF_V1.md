@@ -38,7 +38,7 @@ The research branch now includes a conservative evidence compiler at `tools/orig
 
 ## Original OS calculation trace and ES5510 pipeline update (2026-11-27)
 
-Machine-readable handoff SHA-256: `fc5cc17099c2ae4c06dc5217eaee4c10e7639f69277718db9783ad476596cdd8`.
+Machine-readable handoff SHA-256: `5a71596fdc318b41541926d502c89eb867a449ffdcf51a1ac0c974f00acec0fb`.
 
 HALL Variation 1's original OS 3.53 callback for the GPR `0x5B` DECAY/LFD packed value is now decoded. Dispatcher `0x71C2` reads selector byte 5 from the operation stream at `A3+8`; table `0xFFFF8048 + 0x14` resolves to callback `0xFFF97922`. The callback treats DECAY as unsigned `d` and LFD as signed 8-bit `r`, computes `t=r+d`, clamps `t` to `[0,127]`, then subtracts `d`. The 24-bit write is `((q & 0xff)<<16) | low`, where `q=clamp(t,0,127)-d`; `low=0` only for `t<0` (the `MOVEQ` lower-clamp branch clears the saved DECAY byte), otherwise `low=d`. There is no scale/multiply in this routine.
 
@@ -48,4 +48,4 @@ GPRs `0x6E/0x03/0x04/0x05` are re-emitted unchanged by LFD-only adjacent edits a
 
 Existing-trace descriptors also identify candidate HALL Variation 1 vector targets: DETUNE RATE selector 0x0B→0xFFF97A4E/GPR 0x6A; DETUNE AMT 0x0C→0xFFF97A66/GPR 0x68; PRE-DELAY 0x07→0xFFF979CC/GPRs 0x01/0x08. Captures correlate their candidate GPRs across 198/200, 198/200, and 1000/1002 steps, respectively, but handler invocations, exact write groups, transforms and audio semantics are not verified.
 
-The original CPU instruction trace currently identifies the dispatcher/callback only for DECAY/LFD. Existing HFD, DIFFUSION and BANDWIDTH captures do not contain the CPU windows needed to attribute their operation selectors or arithmetic; do not reuse the LFD callback assumption for them. No LFD, HFD, or HFBW production integration is claimed. See the machine-readable `original_firmware_parameter_engine`, `es5510_pipeline_cross_reference`, and `hall_joint_interaction_validation` sections for source commits, hashes, cases and limitations.
+The original CPU instruction trace currently identifies the dispatcher/callback only for DECAY/LFD. Existing HFD, DIFFUSION and BANDWIDTH captures do not contain the CPU windows needed to attribute their operation selectors or arithmetic; do not reuse the LFD callback assumption for them. A separate tracked artifact now cross-references 21 GPRs against the full captured 89-slot HALL schedule, including ALU/MAC consumers, implicit RAM offsets, RAM controls and pipeline timing. It labels musical interpretations conservatively. No LFD, HFD, or HFBW production integration is claimed. See the machine-readable `original_firmware_parameter_engine`, `es5510_pipeline_cross_reference`, and `hall_joint_interaction_validation` sections for source commits, hashes, cases and limitations.
