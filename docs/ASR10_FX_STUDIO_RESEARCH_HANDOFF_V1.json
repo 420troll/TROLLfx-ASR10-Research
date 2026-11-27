@@ -31428,6 +31428,12 @@
       "sha256": "2e58646e321c6d035100f07d4f014f0c688e77a9dd2922abd7d27d7642690ab4",
       "commit": "4e7266c",
       "visibility": "tracked_metadata"
+    },
+    {
+      "path": "docs/hall_interaction_recovery/HFD_DISPATCH_TRACE_V1.json",
+      "sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
+      "commit": "89e7228",
+      "visibility": "tracked_metadata"
     }
   ],
   "coverage_snapshot": {
@@ -32011,7 +32017,7 @@
     },
     "handler_attribution_boundary": {
       "existing_cpu_trace_example": "DECAY/LFD selector byte 5 at A3+8 -> table 0xFFFF8048+0x14 -> 0xFFF97922",
-      "HFD": "Existing 31->32 data identifies host writer/caller paths, but contains no HFD operation selector at A3+8, parameter-state RAM offset, or executed HFD calculation arithmetic.",
+      "HFD": "A matched no-edit/edit 31→32 CPU trace now observes operation selectors 0x02/0x0E/0x0F/0x03/0x05/0x06/0x0A. Selector 0x0A at A3=0x02A4F6 targets 0xFFF97A2C and emits 0x6D=0x280000 then 0x6C=0x57FFFF; preceding loader value was 0x6C=0x580000. This is direct single-transition OS edit-path evidence, not a complete HFD transform/range.",
       "DIFFUSION": "Existing captures are host-write logs through common trampoline only; no CPU windows/caller PCs establish handler selector, state offset, or calculation routine.",
       "BANDWIDTH": "Existing captures are host-write logs through common trampoline only; no CPU windows/caller PCs establish handler selector, state offset, or calculation routine.",
       "rule": "Do not generalize the LFD selector/callback to HFD, DIFFUSION or BANDWIDTH. Handler attribution is pending new appropriately gated CPU-instruction traces or independent static proof.",
@@ -32031,6 +32037,16 @@
         "0xFFF974FA": "ADD.L #0x1FF,D1 in small loader routine",
         "0xFFF97792": "BCLR bit 3 at 0xFFFF8435 then JMP 0xFFF942F0; event label is not proof this is the parameter write routine",
         "limit": "target routines outside the imported private OS payload; static call-site bytes do not reveal coefficient math"
+      },
+      "HFD_raw_state": "A6 literal context at selector 0x0A was 0x02A6F0; raw-state semantic ownership is not yet independently proven.",
+      "HFD_idle_control": "Matched no-edit window has zero target GPR writes and zero dispatcher snapshots.",
+      "HFD_7C_7D": "Selector 0x02 writes 0x7C=0x3D0000 and 0x7D=0x7FFF00 in the same operation sequence. Its broader musical role and whether it is an HFD coefficient remain unresolved.",
+      "HFD_dispatch_artifact": {
+        "path": "docs/hall_interaction_recovery/HFD_DISPATCH_TRACE_V1.json",
+        "sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
+        "source_commit": "89e7228",
+        "instrumentation_commit": "b7b6f47",
+        "scope": "one matched edit/control pair; no full sweep or interpolation"
       }
     },
     "observed_ordered_write_sequence": [
@@ -32183,7 +32199,7 @@
         },
         "log_sha256": "ccf48c3096e6bb06093bf0bca5802fa2280cae7db48bc300ebbf3d386bc7db60"
       },
-      "classification": "0x7C/0x7D are absent in matched idle and present only in the post-edit window; edit-associated transient/refresh writes are observed, but not a verified HFD coefficient group or background timer. CPU instruction handlers/semantic attribution remain unresolved.",
+      "classification": "Matched no-edit has no HFD-target writes/dispatches. In the 31→32 edit, selector 0x0A -> 0xFFF97A2C emits 0x6D=0x280000 then 0x6C=0x57FFFF (loader value for 0x6C was 0x580000), directly associating this one ordered pair with the OS edit path. Selector 0x02 emits 0x7C=0x3D0000/0x7D=0x7FFF00 in the same sequence, but their HFD role remains unproven. Not a full-range mapping.",
       "caller_pc_interpretation": {
         "0xFFF97792": "common host-port byte-store transport instruction, not parameter calculation",
         "0xFFF97694": "return site in generic host exchange helper",
@@ -32204,7 +32220,8 @@
         "sha256": "8b5a6cbe965ea99d1d513d179b8a5c51af4b94eedd0d23ce0b18211586f0d35f",
         "source_commit": "18b65c7",
         "visibility": "tracked_research_evidence"
-      }
+      },
+      "dispatch_artifact_sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c"
     }
   }
 }
