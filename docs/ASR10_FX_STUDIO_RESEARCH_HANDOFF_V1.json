@@ -31404,6 +31404,24 @@
       "sha256": "8b5a6cbe965ea99d1d513d179b8a5c51af4b94eedd0d23ce0b18211586f0d35f",
       "commit": "18b65c7",
       "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json",
+      "sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7",
+      "commit": null,
+      "visibility": "private_local_reference"
+    },
+    {
+      "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.md",
+      "sha256": "a13c6dba833cebc7d431527de5f2952b28b1084b6dd1e39b9968e3d55499f68c",
+      "commit": "0cb9223",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.json",
+      "sha256": "de01eca5f90f845daec5962b8d85d234cfdaec377cd305f8ad48affe0d45db84",
+      "commit": "0cb9223",
+      "visibility": "tracked_metadata"
     }
   ],
   "coverage_snapshot": {
@@ -31692,6 +31710,49 @@
       "cross_reference_json_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_cross_reference.json",
       "cross_reference_json_sha256": "6126725b6b6c5b7bf2fce462b9cb6ba7377cddefa410118646fa36f2f4dd4fc9",
       "payload_policy": "No microprogram bytes, checkpoint, ROM, firmware dump, trace log, extracted PDF pages or rendered images are included here."
+    },
+    "pc02_full_schedule_pipeline_audit": {
+      "status": "no DIL consumer of PC02 read result found in the 89-slot HALL Variation 1 schedule",
+      "read_timing": "PC02 delay read reaches DIL at PC04; PC04 has no DIL operand. PC03 issues a newer delay read that reaches DIL at PC05 before any later consumer.",
+      "full_schedule_dil_consumers_scanned": 36,
+      "pc02_result_consumed": false,
+      "modeled_address_events": [
+        {
+          "event": 5780,
+          "frame": 908482,
+          "gpr02": "0x6E0000",
+          "modeled_word": "0x4A8E",
+          "first_use_boundary_range": [
+            "0x4A8D",
+            "0x4A8E"
+          ]
+        },
+        {
+          "event": 5786,
+          "frame": 908521,
+          "gpr02": "0x700000",
+          "modeled_word": "0x4C67",
+          "first_use_boundary_range": [
+            "0x4C66",
+            "0x4C67"
+          ]
+        }
+      ],
+      "address_model_inputs": {
+        "checkpoint_frame": 855973,
+        "DBASE": "0xA9AB00",
+        "memshift": 8,
+        "memincrement": 256,
+        "DLENGTH": "0xFFFFFF"
+      },
+      "direct_bus_confirmation": "Blocked by source capture: HFBW probe contains 5865 ESPHOST events and zero ESPRAM events. Direct address/returned-data confirmation needs a focused ESPRAM trace.",
+      "interpretation": "GPR[2] is an implicit address offset for PC02, but the read result is not consumed as DIL in this exact instruction schedule. This alone does not explain audible HFBW behavior or rule out indirect timing/bus effects.",
+      "private_artifact": {
+        "path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json",
+        "sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7",
+        "visibility": "private_local_reference"
+      },
+      "private_report_sha256": "8070e3bce995e5b0c886d2d44286d1f70df3d60f6ab6d60b7737cec883b614c6"
     }
   },
   "original_firmware_parameter_engine": {
@@ -31953,6 +32014,23 @@
       "private_artifact_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/variation1_detune_predelay_handler_write_map.json",
       "private_artifact_sha256": "587191ce03ffc25b7b95595d60305c152f3c79959a3be203df595e52224e0d21",
       "provenance": "same private OS RAM snapshot used by HALL LFD trace; no firmware or capture data copied into handoff."
+    },
+    "handler_attribution_boundary": {
+      "existing_cpu_trace_example": "DECAY/LFD selector byte 5 at A3+8 -> table 0xFFFF8048+0x14 -> 0xFFF97922",
+      "HFD": "Existing 31->32 data identifies host writer/caller paths, but contains no HFD operation selector at A3+8, parameter-state RAM offset, or executed HFD calculation arithmetic.",
+      "DIFFUSION": "Existing captures are host-write logs through common trampoline only; no CPU windows/caller PCs establish handler selector, state offset, or calculation routine.",
+      "BANDWIDTH": "Existing captures are host-write logs through common trampoline only; no CPU windows/caller PCs establish handler selector, state offset, or calculation routine.",
+      "rule": "Do not generalize the LFD selector/callback to HFD, DIFFUSION or BANDWIDTH. Handler attribution is pending new appropriately gated CPU-instruction traces or independent static proof.",
+      "report": {
+        "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.md",
+        "sha256": "a13c6dba833cebc7d431527de5f2952b28b1084b6dd1e39b9968e3d55499f68c",
+        "commit": "0cb9223"
+      },
+      "machine_artifact": {
+        "path": "docs/firmware_parameter_engine/HALL_HFD_DIFFUSION_BANDWIDTH_TRACE_ATTRIBUTION_V1.json",
+        "sha256": "de01eca5f90f845daec5962b8d85d234cfdaec377cd305f8ad48affe0d45db84",
+        "commit": "0cb9223"
+      }
     }
   },
   "hall_joint_interaction_validation": {
