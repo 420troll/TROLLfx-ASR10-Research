@@ -1,0 +1,93 @@
+{
+  "schema": "asr10.original_os.parameter_handler_trace.v1",
+  "effect": "ROM-01 HALL REVERB",
+  "variation": 1,
+  "parameter": "HI FREQ DAMPING",
+  "display_transition": [31, 32],
+  "dispatch": {
+    "selector": "0x0A",
+    "descriptor_a3": "0x02A4F6",
+    "state_pointer_a6": "0x02A6F0",
+    "handler_entry": "0xFFF97A2C",
+    "observed_state_byte_offset": 0,
+    "observed_state_bytes": ["0x28", "0x29"]
+  },
+  "ordered_host_writes": [
+    {
+      "display": 31,
+      "gpr": "0x6D",
+      "value24": "0x280000",
+      "return_pc": "0xFFF97A38",
+      "interpretation": "consistent with zero-extended A6+0 byte in this sample"
+    },
+    {
+      "display": 31,
+      "gpr": "0x6C",
+      "value24": "0x57FFFF",
+      "return_pc": "0xFFF97A4C",
+      "interpretation": "captured companion output; transform unknown"
+    },
+    {
+      "display": 32,
+      "gpr": "0x6D",
+      "value24": "0x290000",
+      "return_pc": "0xFFF97A38",
+      "interpretation": "consistent with zero-extended A6+0 byte in this sample"
+    },
+    {
+      "display": 32,
+      "gpr": "0x6C",
+      "value24": "0x56FFFF",
+      "return_pc": "0xFFF97A4C",
+      "interpretation": "captured companion output; transform unknown"
+    }
+  ],
+  "handler_static_decode": [
+    {"pc": "0xFFF97A2C", "instruction": "beq.b 0xFFF97A3C"},
+    {"pc": "0xFFF97A2E", "instruction": "jsr 0xFFFF9F5A.w"},
+    {"pc": "0xFFF97A32", "instruction": "jsr 0xFFFF9FA8.w"},
+    {"pc": "0xFFF97A36", "instruction": "jsr 0xFFFFA008.w"},
+    {"pc": "0xFFF97A3A", "instruction": "bra.b 0xFFF97A40"},
+    {"pc": "0xFFF97A3C", "instruction": "jsr 0xFFFF9F5A.w"},
+    {"pc": "0xFFF97A40", "instruction": "jsr 0xFFFF9F6C.w"},
+    {"pc": "0xFFF97A44", "instruction": "jsr 0xFFFF9F54.w"},
+    {"pc": "0xFFF97A48", "instruction": "move.w (SP)+,(0xFFFF838E).w"},
+    {"pc": "0xFFF97A4C", "instruction": "tst.b (0xFFFF843F).w"},
+    {"pc": "0xFFF97A50", "instruction": "beq.b 0xFFF97A54"},
+    {"pc": "0xFFF97A52", "instruction": "bsr.b 0xFFF97A72"},
+    {"pc": "0xFFF97A54", "instruction": "jmp 0xFFF955DA.l"}
+  ],
+  "selector_02_separate_writes": {
+    "descriptor_a3": "0x02A49A",
+    "state_pointer_a6": "0x02A6EA",
+    "descriptor_bytes": "02 7C 7D",
+    "writes": [
+      {"gpr": "0x7C", "value24": "0x3D0000", "caller": "0xFFF97694"},
+      {"gpr": "0x7D", "value24": "0x7FFF00", "caller": "0xFFF97694"}
+    ],
+    "caller_static_decode": [
+      {"pc": "0xFFF97694", "instruction": "jsr 0xFFFF9B28.w"},
+      {"pc": "0xFFF97698", "instruction": "jmp 0xFFFF9BFA.w"}
+    ],
+    "scope": "A separate selector-0x02 path is observed to produce a 7C/7D pair. This does not attribute all later 7C/7D writes in the HFD gesture."
+  },
+  "conclusion": "Selector 0x0A reaches a wrapper that emits two ordered writes in the observed HFD transition. The visible body contains status branches and calls helper routines outside the imported payload; it does not expose HFD signedness, scaling, or coefficient arithmetic. Only this adjacent 31-to-32 transition is covered.",
+  "provenance": {
+    "os_version": "3.53",
+    "ghidra_version": "12.1.4",
+    "architecture": "Motorola 68000, big-endian",
+    "os_payload_sha256": "2f9db68847002ce0af4c9ab4f364f12d27088ef1f02edc5c4971012f6cb5ee90",
+    "hfd_31_to_32_trace_path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/single_31_to32/single_31_to32.log",
+    "hfd_31_to_32_trace_sha256": "cb9fc2482e6c83d3fcecf9ecf8dbf07e73894128506d77e092a9761113b89233",
+    "matched_no_edit_trace_path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/time_matched_no_edit/time_matched_no_edit.log",
+    "matched_no_edit_trace_sha256": "82c550da8cf7b39a67b7255baa14538f9c41f04f9eaa9f53849990f2dd53c169",
+    "private_payloads_in_repository": false,
+    "new_emulator_capture": false
+  },
+  "limits": [
+    "The private helper routines at 0xFFFF9F5A, 0xFFFF9FA8, 0xFFFFA008, 0xFFFF9F6C, and 0xFFFF9F54 are outside the imported OS payload.",
+    "The visible handler does not directly load the HFD state byte; the relationship between A6+0 and helper reads is supported by trace context and the two matching output states, not by a decoded load instruction.",
+    "Signedness, full-range mapping, coefficient units, extra HFD writes, and audio response are not resolved by this trace.",
+    "The selector-0x02 7C/7D pair is established for its captured descriptor only."
+  ]
+}
