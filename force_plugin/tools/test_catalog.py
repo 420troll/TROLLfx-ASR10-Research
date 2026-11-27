@@ -106,7 +106,7 @@ if generated_dir:
     generated=Path(generated_dir)
     final_tui_sha=hashlib.sha256((generated/"TUI.json").read_bytes()).hexdigest()
     qlinks_sha=hashlib.sha256((generated/"Q-Links.json").read_bytes()).hexdigest()
-    assert final_tui_sha=="7c067be5363a3df39e2427f94882553682abb05b9bdad49a5989df147dd98ee9", final_tui_sha
+    assert final_tui_sha=="b7cb76907c23bad478fbbf745d6f09ebe3bc22381c295034f5dbdbbadc69b392", final_tui_sha
     assert qlinks_sha=="d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5", qlinks_sha
     summary=validate_generated_skin(generated/"TUI.json",generated/"Q-Links.json","SDK-generated package")
     tui=json.loads((generated/"TUI.json").read_text())

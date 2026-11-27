@@ -19,6 +19,8 @@ The pinned SDK generated the pre-profile skin from the current `ui.json` and the
 - Q-Links SHA256: `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
 - Machine-readable layout report: [ASR10_TOUCHSCREEN_LAYOUT_REPORT_V1.json](force_simulator/ASR10_TOUCHSCREEN_LAYOUT_REPORT_V1.json)
 
+The current-source regeneration was repeated twice with the pinned SDK base commit `4521c247a2deae30efb9e93d53fc8f9390c51e81`, the same SDK parameter dump (`d842a8e014bb48e7a88c2c5fa281b9e2f6775ff2328b2bd9306a2cdbd26c5517`) and the same `ui.json` (`d4b41cbf1119014546f84e990fb83ab263232c55f983e11b9d63aabdafb54ba1`). Both final outputs were byte-identical. The TUI hash is now `b7cb76907c23bad478fbbf745d6f09ebe3bc22381c295034f5dbdbbadc69b392`; the Q-Link hash remains unchanged. The TUI difference from the earlier reviewed hash is limited to generated replacement strings reflecting current plugin value formatting and selector status text. The page geometry, parameter bindings, and locked Q-Link map remain unchanged; generated-skin structure checks and layout tests pass.
+
 Before and after previews use the same sample values and the repository's Pillow renderer. Knob and fader film strips are scaled to the generated component bounds in these previews.
 
 | Page | Before | After |
