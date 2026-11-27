@@ -28325,11 +28325,11 @@
       "parameter": "HI FREQ BANDWIDTH",
       "variation": 1,
       "manual_range": "0 to 99",
-      "capture_status": "full two-span directional map",
+      "capture_status": "0–99 OS map assembled from two spans with exact display-50 overlap; one 50→51 dispatch independently captured.",
       "display_coverage": 100,
       "spans": [
-        "0..50",
-        "50..99"
+        "0..50 lower-span capture",
+        "50..99 prior upper-span capture"
       ],
       "overlap_display": 50,
       "direction_dependent_points": 28,
@@ -31131,7 +31131,11 @@
           }
         },
         "startup_live_difference": "Display 86 has different startup and later live writes; use startup/live subrecords as captured."
-      }
+      },
+      "unresolved": [
+        "Two-span mapping still needs independent end-to-end QA; display 86 startup/live writes differ and must remain distinct.",
+        "No production VST/audio validation."
+      ]
     },
     {
       "parameter": "HI FREQ DAMPING",
@@ -31142,12 +31146,12 @@
       "raw_state_pairs": 128,
       "directional_duplicate_buckets": 28,
       "evidence_class": "full-range original OS register-pair capture + direct single-transition dispatcher corroboration; independent QA pass",
-      "candidate_group_confidence": "heuristic; 19 windows contain noncandidate writes, 2 terminal transitions unmatched",
+      "candidate_group_confidence": "0x6C/0x6D pair is independently corroborated by full-range OS capture plus direct selector-0x0A 31→32 dispatch; this establishes the pair map only, not the complete callback write set.",
       "old_plugin_supported_production_points": [
         31,
         32
       ],
-      "integration_blocker": "Index 30 and legacy index 49 already route the same HFD state; no full-range raw-pair persistence ABI; full map group not safely attributed.",
+      "integration_blocker": "No production full-range/state/audio integration. Additional 0x7C/0x7D callback writes remain semantically unassigned; HALL variation 1 only.",
       "evidence_pointer": {
         "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_HFD_OS_RANGE_MAP_V1.json",
         "sha256": "0de062aec251c927ec46d97be489231a12519d886d0915ca3c36bcbb2b292cfd",
@@ -31446,7 +31450,7 @@
     {
       "path": "docs/hall_interaction_recovery/HALL_HFD_REGISTER_PAIR_MAP_V1.json",
       "sha256": "4a8dce17a7c584ecf67491cd36333dfc1d985f7d7cae315e2728d0c0cb1f4841",
-      "commit": "pending",
+      "commit": "fb45854",
       "visibility": "tracked_metadata"
     },
     {
@@ -31497,14 +31501,36 @@
     "HALL_controls_full_range_in_production_and_hardware_confirmed": [
       "DECAY TIME"
     ],
-    "warning": "The 19 old plugin mappings are mostly sparse two-point implementations; the 50 captured microprogram packages do not imply 50 effect-specific parameter editors."
+    "warning": "The 19 old plugin mappings are mostly sparse two-point implementations; the 50 captured microprogram packages do not imply 50 effect-specific parameter editors.",
+    "latest_hall_os_recovery": {
+      "full_range_or_directional_os_capture_controls": [
+        "DECAY TIME",
+        "LOW FREQ DECAY",
+        "DIFFUSION",
+        "HI FREQ BANDWIDTH",
+        "HI FREQ DAMPING"
+      ],
+      "new_handler_dispatch_captures": [
+        "HI FREQ DAMPING 31→32",
+        "DIFFUSION 50→51",
+        "HI FREQ BANDWIDTH 50→51"
+      ],
+      "full_range_parameter_pair_maps_independently_reviewed": [
+        "HALL DECAY",
+        "HI FREQ DAMPING 0x6C/0x6D pair"
+      ],
+      "production_verified_controls_unchanged": [
+        "DECAY TIME"
+      ],
+      "note": "Original OS capture/dispatch evidence is not production integration, audio verification, or original signal-semantic proof."
+    }
   },
   "current_priority_state": {
-    "LFD": "+5/down exact edge exists in repeated private probe and is reviewed; canonical table needs updated overlay. Integration is blocked pending combined LFD+DECAY GPR semantics because all five LFD group registers overlap the full DECAY group.",
-    "DIFFUSION": "full directional evidence, exact six-GPR group, no overlap with DECAY/HFD; independent QA passed generator/header checks. Production VST prototype remains incomplete and uncommitted; no production audio/persistence/Force acceptance.",
-    "HI FREQ BANDWIDTH": "full 0..99 two-span directional map; exact 0x02 then 0x00 writes; startup/live 86 differ; next after DIFFUSION.",
-    "HI FREQ DAMPING": "full capture exists but 0..99 group is uncertain/heuristic; old plugin only maps 31/32.",
-    "DETUNE RATE / AMT / PRE-DELAY": "full Variation 1 ranges captured, but register grouping/correlation is heuristic; preserve separate Variation2 DETUNE RATE evidence."
+    "LFD": "Original OS GPR 0x5B routine decoded: signed LFD byte plus unsigned DECAY, add/clamp/subtract, with lower-branch low-byte clearing. 385/385 captured LFD windows and 197/197 DECAY raw-domain windows match. 6E/03/04/05 are re-emitted and vary with DECAY, but later callback producer instructions are outside the current CPU window; cached versus recomputed remains unresolved. No production integration.",
+    "DIFFUSION": "Full directional OS capture spans 0–99 (198 transitions); midpoint 50→51 dispatcher selector 0x06 targets 0xFFF97982 and emits six ordered writes. No full coefficient formula or production/audio integration.",
+    "HI FREQ BANDWIDTH": "Existing two-span OS map covers 0–99 with exact display-50 overlap (28 direction-dependent displays); a new 50→51 dispatcher selector 0x0A writes 0x02 then 0x00. GPR2 is an implicit PC02 delay-memory offset and GPR0 is an explicit microprogram operand; PC02 DIL result is not consumed in the decoded schedule. No audio/production integration.",
+    "HI FREQ DAMPING": "Full OS 0–99/128-pair-state 0x6C/0x6D map independently QA-accepted; selector 0x0A direct 31→32 dispatch confirms ordered 0x6D then 0x6C pair writes. Visible handler delegates to helpers outside imported payload. 0x7C/0x7D path remains unassigned; old production route remains 31/32 only.",
+    "DETUNE RATE / AMT / PRE-DELAY": "Existing display captures and selector/vector candidates remain descriptor/capture correlations; handler invocation, exact transformations and audio semantics unverified."
   },
   "original_os_reference_engine": {
     "status": "first reusable evidence-compiler milestone; not yet an arbitrary-state reference oracle",
@@ -34778,7 +34804,7 @@
         }
       ],
       "matched_no_edit": "zero dispatch snapshots and zero writes to observed group",
-      "range_reference": "Existing capture covers 0–87 with separate 86→87 evidence; 88–99 remains unverified.",
+      "range_reference": "The 50→51 dispatch artifact cites a lower-span capture through 87; separately, the existing two-span evidence_time_mod map covers 0–99 using lower 0..50 plus prior upper 50..99 and an exact overlap at 50 (28 direction-dependent displays).",
       "artifact": {
         "path": "docs/hall_interaction_recovery/HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json",
         "sha256": "bb277103a35f33742b508aebe08955a301a70cdba3c5057123c908481574434e"
@@ -34788,6 +34814,18 @@
       "RAM bytes at A6 are recorded as context; parameter raw-state ownership is not proven by these dispatch captures.",
       "The selected operation and ordered writes are directly associated with one controlled adjacent edit, but no full callback is assumed to be parameter-exclusive.",
       "No transformations, register consumer semantics, production integration, or audio response are claimed."
-    ]
+    ],
+    "dispatch_semantics": {
+      "selector_0A": "Shared handler target 0xFFF97A2C appears in HFD and BANDWIDTH contexts and in multiple HFD descriptor records. Treat it as a generic operation-table target; do not label it HFD-exclusive without further code/data proof.",
+      "hfd_0A_handler_body": "Visible body at 0xFFF97A2C is a status-branch/call wrapper into helper routines outside the imported OS payload. It does not disclose signedness/scaling or the 0x6C transform.",
+      "bandwidth_GPR_02": "The 50→51 dispatch directly writes GPR 0x02=0x410000 and GPR 0x00=0x3EFFFF. The independent microprogram cross-reference says PC02 consumes GPR[2] implicitly as a delay-memory offset, while PC27/54 consume GPR[0] in an explicit multiply/state update. The PC02 read result has no DIL consumer in the decoded 89-slot schedule, so this links the control to an address input but does not establish an audible contribution.",
+      "diffusion_0A06": "The 50→51 dispatch uses selector 0x06 to update the captured six-GPR group; the full display sweep exists, but no transform was derived."
+    },
+    "hfd_artifact": {
+      "path": "docs/hall_interaction_recovery/HFD_DISPATCH_TRACE_V1.json",
+      "sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
+      "source_commit": "89e7228",
+      "matched_pair": "31→32 HFD edit vs time-matched no-edit"
+    }
   }
 }
