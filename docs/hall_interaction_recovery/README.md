@@ -65,3 +65,7 @@ The decoded listing artifacts are private and remain outside Git. Their paths an
 ## GPR consumer and pipeline cross-reference
 
 `HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json` condenses the decoded consumers for the HALL GPRs implicated by existing OS capture evidence. It separates explicit ALU/MAC operand use from the per-slot implicit `GPR[PC]` RAM offset, records the decoded RAM control and lists only capture-level parameter correlations. It adds no new emulator data and embeds no instruction words or private assets. The timing fields describe the decoder/simulator pipeline model; they do not establish musical semantics or coefficient formulas. HFD 0x7C/0x7D remain edit-associated but semantically unresolved.
+
+## HFD operation-dispatch capture
+
+`HFD_DISPATCH_TRACE_V1.json` preserves a matched no-edit versus HFD 31→32 trace with instruction snapshots at the OS operation dispatcher. It records the `(A3+8)` stream bytes, selector-table target, A6 RAM context, and ordered host GPR writes with cycles and caller PCs. The edit run reaches selector `0x0A` and emits `0x6D=0x280000`, then `0x6C=0x57FFFF`; the preceding effect-record upload had `0x6C=0x580000`, `0x6D=0x280000`. This is direct evidence for the observed edit-path write group and transition. Selector `0x02` emits the observed `0x7C/0x7D` pair, but its broader musical role remains unassigned. Raw logs/audio remain private and are hash-bound in the JSON.
