@@ -40,6 +40,7 @@ def source_digest() -> str:
             "include/trollfx/es5510_factory_editor_v04.hpp",
             "docs/ASR10_FACTORY_EDITOR_REGISTRY_V03.json",
             "docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json",
+            "docs/ASR10_TOUCHSCREEN_FIRST_V1.md",
             "docs/ASR10_FORCE_DYNAMIC_EDITOR_V04.md",
             "docs/ASR10_FORCE_DYNAMIC_EDITOR_V41.md",
             "docs/ASR10_FACTORY_PARAMETER_RECOVERY_V03.json",
@@ -59,6 +60,7 @@ def source_digest() -> str:
             "force_plugin/patches/mpc_plugin_legacy_state_migration.patch",
             "force_plugin/src/ASR10VST2TestAPI.h",
             "tools/force_simulator/tests/test_native_integration.py",
+            "tools/force_simulator/tests/test_skin_layout.py",
             "force_plugin/tests/fixtures/README.md",
             "force_plugin/tests/fixtures/hall_decay_legacy_v2_0.chunk",
             "force_plugin/tests/fixtures/hall_decay_legacy_v2_1.chunk",
@@ -70,6 +72,21 @@ def source_digest() -> str:
     for rel in inputs:
         h.update(rel.encode()+b"\0"); h.update((ROOT/rel).read_bytes())
     return h.hexdigest()
+
+def unassign_hardware_qlinks(qlink_data: dict) -> None:
+    """Keep the SDK-required map structure while removing all control bindings."""
+    link_names=[f"Q-Link {number}" for number in range(1,17)]
+    screen=qlink_data.get("Screen Mode Q-Links")
+    if not isinstance(screen,dict) or not isinstance(screen.get("map"),list):
+        raise RuntimeError("SDK Q-Links.json lacks Screen Mode map entries")
+    for entry in screen["map"]:
+        if not isinstance(entry,dict): raise RuntimeError("SDK Screen Mode Q-Link entry is malformed")
+        qmap=entry.get("Q-Links")
+        if not isinstance(qmap,dict): raise RuntimeError("SDK Screen Mode Q-Link entry lacks Q-Links")
+        for name in link_names: qmap[name]=-1
+    program=qlink_data.get("Program Mode Q-Links")
+    if not isinstance(program,dict): raise RuntimeError("SDK Q-Links.json lacks Program Mode map")
+    for name in link_names: program[name]=-1
 
 def make_patched_sdk_overlay(base_sdk: Path) -> tuple[Path, str]:
     """Copy the pinned SDK to an isolated temp tree and apply the repository patch."""
@@ -254,15 +271,15 @@ def main():
         if len(tabs)!=2 or len(maps)!=2 or [t.get("tabName") for t in tabs] != ["MAIN","EFFECT"]:
             raise RuntimeError(f"ASR-10 editor requires static MAIN / EFFECT pages; got {[t.get('tabName') for t in tabs]}")
         generated_maps=[dict(item.get("Q-Links",{})) for item in maps]
-        print("SDK-generated Q-Link maps before locked assignments: "+json.dumps(generated_maps,sort_keys=True))
-        expected_maps=([0,1,2,3]+[-1]*12,[29,-1,-1,49]+[-1]*12)
-        for map_index,expected in enumerate(expected_maps):
-            qmap=maps[map_index].setdefault("Q-Links",{})
-            for number,value in enumerate(expected,1): qmap[f"Q-Link {number}"]=value
+        print("SDK-generated touch-cell Q-Link defaults: "+json.dumps(generated_maps,sort_keys=True))
+        # The SDK requires Q-Links.json, but its grid generator automatically
+        # binds parameter cells to hardware Qs and exposes no touch-only flag.
+        # This editor is touchscreen-first: keep the SDK schema file and leave
+        # all hardware Q-Links unassigned. Touch widgets still call their exact
+        # stable VST parameter indices through the SDK.
+        unassign_hardware_qlinks(qlink_data)
         staged_qlinks.write_text(json.dumps(qlink_data,indent=2)+"\n")
-        for map_index,expected in enumerate(expected_maps):
-            actual=[maps[map_index]["Q-Links"].get(f"Q-Link {number}") for number in range(1,17)]
-            if actual!=expected: raise RuntimeError(f"locked Q-Link map {map_index} did not serialize: {actual}")
+        print("Touchscreen-first: all Screen Mode and Program Mode hardware Q-Links unassigned")
         catalog_env=os.environ.copy(); catalog_env["TROLLFX_GENERATED_SKIN_DIR"]=str(staged_skins)
         catalog=run([sys.executable,ROOT/"force_plugin/tools/test_catalog.py"],cwd=ROOT,env=catalog_env,check=False)
         print(catalog.stdout,end="")

@@ -1,40 +1,31 @@
-# ASR-10 touchscreen layout review
+# ASR-10 touchscreen-first layout
 
-This review reflows the generated 1280×628 editor while retaining the two static pages and their existing host parameter bindings. It uses the pinned MPC SDK generator at base commit `4521c247a2deae30efb9e93d53fc8f9390c51e81`, then applies the repository's generated-skin profile.
+The editor keeps two static pages and uses the SDK's native touch controls. MAIN provides FX Slot, Wet / Dry, Input Gain, Output Gain, and touch-only Host Bypass. EFFECT provides HALL DECAY bound directly to stable VST parameter 29, the EDIT BANK selector at index54, and all eight touch EDIT SLOT controls at indices46–53. EDIT SLOT 4 / index49 remains visible and touch-accessible. The HALL EDIT SLOT 3 mirror at index48 remains non-writable for HALL and does not duplicate the direct index29 DSP route.
 
-## Changes
+The SDK generator requires `Q-Links.json` and automatically assigns hardware Qs to parameter widgets based on their grid cells; the schema has no per-control touch-only switch. The release pipeline therefore retains the required file but writes all Screen Mode and Program Mode assignments as `-1`. Touchscreen widgets continue to call their exact VST host parameter indices through the SDK.
 
-- MAIN places FX Slot and Wet / Dry in large horizontal fader panels across the first row. Input Gain, touch-only Host Bypass, and Output Gain occupy the second row as larger controls.
-- EFFECT gives `DECAY TIME @ 01` a 598×160 parameter widget with a 410 px name field. The knob and its SDK actions remain intact, and it remains bound to parameter 29. The fixed `HALL DECAY 0-99` text stays informational. EDIT SLOT 4 remains a touch-inert readout bound to parameter 49.
-- Both pages use the upper 530 px of the 628 px surface for controls. The layout has no out-of-bounds items, clipped labels, or overlapping labels in the generated-skin layout report.
-- The page count and fixed Q-Link assignments are unchanged: MAIN Q1–Q4 map to `[0,1,2,3]`; EFFECT Q1 maps to 29 and Q4 maps to 49; all other Q-Links are unassigned.
+The public 64-parameter list and saved chunks are unchanged. The dynamic edit-bank parameters 46–54 and their routing code remain in the plugin for existing host state and automation. They retain touch widgets and have no Q-Link assignment in this touchscreen skin. No DSP code changed. The HALL route still uses the ordinary index-29 callback, so removing Q-Link assignments does not shorten its OS-derived write path.
 
-The custom component profiles clone SDK-supported knob, fader, and toggle definitions and change only their component bounds and label positions. No parameter identity, order, or DSP code changed. Hardware scaling and touch behavior for the larger bounds still need a device check.
+## Generated skin evidence
 
-## Generated artifacts
+The pinned SDK base is `4521c247a2deae30efb9e93d53fc8f9390c51e81`. With the host-sim parameter dump SHA256 `d842a8e014bb48e7a88c2c5fa281b9e2f6775ff2328b2bd9306a2cdbd26c5517` and `ui.json` SHA256 `b4b4e90c9de5ba51233649b325eaf1151c90e2b8d19132bf60a3a9a6140538cc`, the generator emitted a two-page skin with fifteen direct host-parameter widgets. After `compact_skin.py` and assigning every Screen Mode and Program Mode Q-Link to `-1`, the final hashes are:
 
-The pinned SDK generated the pre-profile skin from the current `ui.json` and the SDK host-sim parameter dump. The generated output was then passed through `tools/force_simulator/compact_skin.py` and the existing locked Q-Link assignment step in `build_release.py`.
+- TUI: `ae7e47c65d5b9e7d52d7b11b6d2fbc807f7e6c0233efb58437c89393b1f15870`
+- Q-Links: `227a7a8cff63e0a1bc11b80acd784b52104f81c631c855fc96348e6db193d60a`
 
-- Final TUI SHA256: `7c067be5363a3df39e2427f94882553682abb05b9bdad49a5989df147dd98ee9`
-- Q-Links SHA256: `d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5`
-- Machine-readable layout report: [ASR10_TOUCHSCREEN_LAYOUT_REPORT_V1.json](force_simulator/ASR10_TOUCHSCREEN_LAYOUT_REPORT_V1.json)
+The generated 1280×628 layout report has no warnings or errors. The after previews show both static pages:
 
-The current-source regeneration was repeated twice with the pinned SDK base commit `4521c247a2deae30efb9e93d53fc8f9390c51e81`, the same SDK parameter dump (`d842a8e014bb48e7a88c2c5fa281b9e2f6775ff2328b2bd9306a2cdbd26c5517`) and the same `ui.json` (`d4b41cbf1119014546f84e990fb83ab263232c55f983e11b9d63aabdafb54ba1`). Both final outputs were byte-identical. The TUI hash is now `b7cb76907c23bad478fbbf745d6f09ebe3bc22381c295034f5dbdbbadc69b392`; the Q-Link hash remains unchanged. The TUI difference from the earlier reviewed hash is limited to generated replacement strings reflecting current plugin value formatting and selector status text. The page geometry, parameter bindings, and locked Q-Link map remain unchanged; generated-skin structure checks and layout tests pass.
+| Page | Touchscreen-first preview |
+|---|---|
+| MAIN | ![Touchscreen-first MAIN](force_simulator/screenshots/touchscreen-first-main.png) |
+| EFFECT | ![Touchscreen-first EFFECT](force_simulator/screenshots/touchscreen-first-effect.png) |
 
-Before and after previews use the same sample values and the repository's Pillow renderer. Knob and fader film strips are scaled to the generated component bounds in these previews.
+The previous layout previews remain as historical evidence. The new previews are generated from the final SDK TUI and Q-Link files with sample values; physical Force rendering and touch gestures remain unverified.
 
-| Page | Before | After |
-|---|---|---|
-| MAIN | ![Before MAIN layout](force_simulator/screenshots/asr10-layout-before-main.png) | ![After MAIN layout](force_simulator/screenshots/asr10-layout-after-main.png) |
-| EFFECT | ![Before EFFECT layout](force_simulator/screenshots/asr10-layout-before-effect.png) | ![After EFFECT layout](force_simulator/screenshots/asr10-layout-after-effect.png) |
+## Queue behavior
+
+The focused diagnostic `/tmp/asr10-v11-rapid-edit-queue-diagnostic.py` exercises VST2 callbacks independently of Q-Link data. After startup, the 0→99 request queued 290 remaining GPR events (58 complete five-register raw groups) after its first group. Pending count fell by five per processed frame and reached zero after 58 more frames. A new 0 target during that pending path was accepted after generation 1 applied; its 490 remaining events drained over 98 frames. The trace contained 158 complete ordered groups total, exactly matching both original OS step paths, with no duplicate index-48 mirror writes. Generation 2 applied raw 0/display 0; 10,000 more frames produced no writes or queue growth. This work leaves the callback and DSP queue unchanged, so touchscreen-only presentation does not reduce that expected HALL transition workload.
 
 ## Focused validation
 
-Using the pinned SDK generated directory as `TROLLFX_GENERATED_SKIN_DIR`:
-
-```sh
-python3 force_plugin/tools/test_catalog.py
-python3 -m unittest tools.force_simulator.tests.test_skin_layout -v
-```
-
-Both commands passed. The catalog test confirms exactly two generated pages, all seven widget bindings, the fixed Q-Link maps, and the HALL control's widened name area. The layout tests report no overlap, clipping, or bounds errors.
+`force_plugin/tools/test_catalog.py` checks the two pages, fifteen direct widget bindings, 64-parameter runtime sources, and all Screen Mode and Program Mode Q-Links unassigned. `tools.force_simulator.tests.test_skin_layout` checks touch hit zones, direct index-29 binding, EDIT BANK, all eight EDIT SLOT widgets including index49, page geometry, clipping, and idempotent skin profiling. Production host tests cover the 0–99 index-29 path, raw write groups and generations, audio values, and the index-48 mirror.

@@ -17,30 +17,15 @@ def compact_skin(path: Path) -> dict[str, int]:
     """Resize generated component definitions and arrange controls on two rows.
 
     The custom definitions are copies of SDK knob, fader, and toggle widgets,
-    preserving their actions and parameter handles. The EDIT SLOT 4 display is
-    the existing deliberate exception: a touch-inert Name/Value readout.
+    preserving their actions and parameter handles. The touchscreen layout
+    binds stable host parameters directly, including the existing dynamic
+    edit-bank selector and its eight touch controls.
     """
     path = Path(path)
     document = json.loads(path.read_text(encoding="utf-8"))
     page_data = document["pageData"]
     local = page_data["componentDefinitions"]["localComponentDefinitions"]
     definitions_by_key = {entry["key"]: entry["value"] for entry in local}
-    if "parameterReadoutWide" not in definitions_by_key and "knobUni" in definitions_by_key:
-        readout = copy.deepcopy(definitions_by_key["knobUni"])
-        readout["actions"] = []
-        readout["ignoreMousePresses"] = True
-        readout["disableCoarseDataWheel"] = True
-        readout["componentsData"] = [
-            child for child in readout.get("componentsData", [])
-            if child.get("componentData", {}).get("type") == "Label"
-            and child.get("componentData", {}).get("data", {}).get("type") in ("Name", "Value")
-        ]
-        for child in readout["componentsData"]:
-            label_type = child.get("componentData", {}).get("data", {}).get("type")
-            child["bounds"]["bounds"] = (
-                "104 12 470 36" if label_type == "Name" else "104 52 470 42"
-            )
-        local.append({"key": "parameterReadoutWide", "value": readout})
     if "faderPanelWide" not in definitions_by_key and "faderUni" in definitions_by_key:
         wide_fader = copy.deepcopy(definitions_by_key["faderUni"])
         for child in wide_fader.get("componentsData", []):
@@ -84,6 +69,22 @@ def compact_skin(path: Path) -> dict[str, int]:
                 child["bounds"]["bounds"] = "12 202 254 18"
                 component["data"]["textStyle"]["font"]["height"] = 17.0
         local.append({"key": "knobControlLarge", "value": large_knob})
+    if "knobControlCompact" not in definitions_by_key and "knobUni" in definitions_by_key:
+        compact_knob = copy.deepcopy(definitions_by_key["knobUni"])
+        for child in compact_knob.get("componentsData", []):
+            component = child.get("componentData", {})
+            kind = component.get("data", {}).get("type")
+            if component.get("type") == "Focus":
+                child["bounds"]["bounds"] = "0 0 278 154"
+            elif component.get("type") == "Knob":
+                child["bounds"]["bounds"] = "87 2 104 104"
+            elif component.get("type") == "Label" and kind == "Name":
+                child["bounds"]["bounds"] = "8 108 262 23"
+                component["data"]["textStyle"]["font"]["height"] = 16.0
+            elif component.get("type") == "Label" and kind == "Value":
+                child["bounds"]["bounds"] = "8 132 262 19"
+                component["data"]["textStyle"]["font"]["height"] = 14.0
+        local.append({"key": "knobControlCompact", "value": compact_knob})
     if "toggleControlLarge" not in definitions_by_key and "toggle" in definitions_by_key:
         large_toggle = copy.deepcopy(definitions_by_key["toggle"])
         for child in large_toggle.get("componentsData", []):
@@ -102,10 +103,7 @@ def compact_skin(path: Path) -> dict[str, int]:
         for component in tab.get("componentDefinition", {}).get("componentsData", []):
             data = component.get("componentData", {})
             name = data.get("name")
-            if name == "EDIT SLOT 4":
-                data["type"] = "parameterReadoutWide"
-                component["bounds"]["bounds"] = "23 320 598 180"
-            elif name == "FX Slot":
+            if name == "FX Slot":
                 data["type"] = "faderPanelWide"
                 component["bounds"]["bounds"] = "23 92 598 160"
             elif name == "Wet / Dry":
@@ -120,17 +118,26 @@ def compact_skin(path: Path) -> dict[str, int]:
                 component["bounds"]["bounds"] = "503 310 278 220"
             elif name == "DECAY TIME @ 01":
                 data["type"] = "knobParameterWide"
-                component["bounds"]["bounds"] = "343 92 598 160"
+                component["bounds"]["bounds"] = "23 88 598 160"
             elif name == "text 2":
-                component["bounds"]["bounds"] = "983 92 278 160"
-                data["data"]["textStyle"]["font"]["height"] = 25.0
+                component["bounds"]["bounds"] = "663 128 278 64"
+                data["data"]["textStyle"]["font"]["height"] = 22.0
+            elif name == "EDIT BANK" or (name and name.startswith("EDIT SLOT ")):
+                data["type"] = "knobControlCompact"
+                if name == "EDIT BANK":
+                    component["bounds"]["bounds"] = "983 88 278 154"
+                else:
+                    slot = int(name.rsplit(" ", 1)[1])
+                    column = (slot - 1) % 4
+                    row = (slot - 1) // 4
+                    component["bounds"]["bounds"] = f"{23 + column * 320} {272 + row * 174} 278 154"
             elif name == "text 0":
                 component["bounds"]["bounds"] = "23 24 598 48"
     definitions = list(page_data["componentDefinitions"]["localComponentDefinitions"])
     definitions.extend({"key": tab["tabName"], "value": tab["componentDefinition"]}
                       for tab in page_data.get("tabs", []) if tab.get("componentDefinition"))
     counts = {"headings": 0, "names": 0, "values": 0, "value_widths": 0,
-              "bank_readouts": 0, "fx_widgets": 0}
+              "fx_widgets": 0}
     for definition in definitions:
         key = definition.get("key", "")
         for entry in definition.get("value", {}).get("componentsData", []):
@@ -154,20 +161,13 @@ def compact_skin(path: Path) -> dict[str, int]:
             elif label_type == "Value":
                 font["height"] = 15.0
                 counts["values"] += 1
-                if key in ("parameterReadoutWide", "faderPanelWide", "knobParameterWide"):
+                if key in ("faderPanelWide", "knobParameterWide"):
                     counts["value_widths"] += 1
                 elif key in ("knobUni", "knobBi"):
                     x, y, width, height = _bounds(entry["bounds"]["bounds"])
                     if width < 166:
                         entry["bounds"]["bounds"] = f"{x} {y} 166 {height}"
                         counts["value_widths"] += 1
-    counts["bank_readouts"] = sum(
-        1
-        for tab in page_data.get("tabs", [])
-        for component in tab.get("componentDefinition", {}).get("componentsData", [])
-        if component.get("componentData", {}).get("name") == "EDIT SLOT 4"
-        and component.get("componentData", {}).get("type") == "parameterReadoutWide"
-    )
     counts["fx_widgets"] = sum(
         1
         for tab in page_data.get("tabs", [])

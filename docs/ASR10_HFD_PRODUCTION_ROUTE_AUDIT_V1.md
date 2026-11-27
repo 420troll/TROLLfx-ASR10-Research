@@ -1,5 +1,10 @@
 # HFD production route audit
 
+> Historical UI mapping snapshot. The touchscreen-first V1 contract in
+> [ASR10_TOUCHSCREEN_FIRST_V1.md](ASR10_TOUCHSCREEN_FIRST_V1.md) supersedes its
+> former index-49 widget and Q-Link assignments. The HFD VST parameter IDs,
+> state, and runtime behavior described here remain unchanged.
+
 ## Verified host route
 
 The existing HFD contract is VST2 parameter index 30, ID

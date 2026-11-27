@@ -1,4 +1,4 @@
-"""Pure-Python checks for the generated SDK skin readability profile."""
+"""Focused checks for the generated touchscreen-first SDK skin."""
 from __future__ import annotations
 
 import json
@@ -16,14 +16,17 @@ from compact_skin import compact_skin
 from render import layout_report
 from skin_model import load_skin
 
-SKIN = ROOT / "force_plugin/dist/TROLLfx - VST - ASR10 FX Collection/Plugin Skins"
 
-
+@unittest.skipUnless(os.environ.get("TROLLFX_GENERATED_SKIN_DIR"),
+                     "requires a generated touchscreen-first SDK skin")
 class GeneratedSkinLayoutTests(unittest.TestCase):
-    def test_profile_is_idempotent_and_preserves_page_and_qlink_maps(self):
+    def setUp(self):
+        self.generated = Path(os.environ["TROLLFX_GENERATED_SKIN_DIR"])
+
+    def test_profile_is_idempotent_and_preserves_touch_only_qlink_map(self):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "skin"
-            shutil.copytree(SKIN, target)
+            shutil.copytree(self.generated, target)
             tui = target / "TUI.json"
             qlinks_before = (target / "Q-Links.json").read_bytes()
             compact_skin(tui)
@@ -32,71 +35,57 @@ class GeneratedSkinLayoutTests(unittest.TestCase):
             self.assertEqual(tui.read_bytes(), first)
             self.assertEqual((target / "Q-Links.json").read_bytes(), qlinks_before)
 
-            document = json.loads(first)
-            tabs = document["pageData"]["tabs"]
-            self.assertEqual([tab["tabName"] for tab in tabs], ["BROWSE", "EDIT", "MIX"])
-            model = load_skin(target)
-            self.assertEqual(model["pages"][1]["qlinks"]["1"], 46)
-            self.assertEqual(model["pages"][1]["qlinks"]["8"], 53)
+        model = load_skin(self.generated)
+        self.assertEqual([page["name"] for page in model["pages"]], ["MAIN", "EFFECT"])
+        self.assertTrue(all(value == -1 for page in model["pages"]
+                            for value in page["qlinks"].values()))
 
-    def test_long_hall_room_and_unmapped_strings_fit_without_widget_overlap(self):
-        model = load_skin(SKIN)
+    def test_touch_widgets_include_hall_and_all_dynamic_bank_slots(self):
+        model = load_skin(self.generated)
+        main, effect = model["pages"]
+        self.assertEqual({zone["param"] for zone in main["hitzones"]}, {0, 1, 2, 3, 4})
+        self.assertEqual({zone["param"] for zone in effect["hitzones"]}, set(range(46, 55)) | {29})
+
+        qlinks = json.loads((self.generated / "Q-Links.json").read_text())
+        maps = qlinks["Screen Mode Q-Links"]["map"]
+        self.assertEqual(len(maps), 2)
+        self.assertTrue(all(value == -1 for entry in maps
+                            for value in entry["Q-Links"].values()))
+        self.assertTrue(all(value == -1
+                            for value in qlinks["Program Mode Q-Links"].values()))
+
+    def test_long_displays_fit_with_dynamic_slots_and_without_collisions(self):
+        model = load_skin(self.generated)
         names = {i: f"EDIT SLOT {i - 45}" for i in range(46, 54)}
         display = {
-            46: "REVERB MIX BUS1: 28", 47: "REVERB MIX BUS2: 28",
-            48: "DECAY TIME: 41", 49: "HI FREQ DAMPING: 31",
+            29: "HALL DECAY 0-99: 99",
+            46: "REVERB MIX BUS1 25/26:26", 47: "REVERB MIX BUS2 25/26:26",
+            48: "DECAY TIME 0-99: 41", 49: "HI FREQ DAMPING 31/32:32",
             50: "NO VERIFIED CONTROL", 51: "NO VERIFIED CONTROL",
             52: "NO VERIFIED CONTROL", 53: "NO VERIFIED CONTROL",
         }
-        report = layout_report(model, {}, lambda i: display.get(i, ""), lambda i: names.get(i, ""))
+        report = layout_report(model, {29: 1.0}, lambda i: display.get(i, ""),
+                               lambda i: names.get(i, ""))
         self.assertEqual(report["errors"], [])
         self.assertEqual(report["warnings"], [])
 
-    @unittest.skipUnless(os.environ.get("TROLLFX_GENERATED_SKIN_DIR"),
-                         "requires a generated MAIN/EFFECT SDK skin")
-    def test_edit_slot4_generated_value_is_read_only_and_not_a_touch_hit_zone(self):
-        generated=Path(os.environ["TROLLFX_GENERATED_SKIN_DIR"])
-        with tempfile.TemporaryDirectory() as temp:
-            target=Path(temp)/"skin"
-            shutil.copytree(generated,target)
-            compact_skin(target/"TUI.json")
-            model=load_skin(target)
+    def test_hall_control_keeps_wide_label_geometry_on_two_pages(self):
+        model = load_skin(self.generated)
+        report = layout_report(model, {29: 0.5},
+                               lambda i: {29: "HALL DECAY 0-99: 50"}.get(i, ""),
+                               lambda i: {29: "DECAY TIME @ 01"}.get(i, ""))
 
-        self.assertEqual([page["name"] for page in model["pages"]],["MAIN","EFFECT"])
-        effect=model["pages"][1]
-        self.assertEqual(effect["qlinks"]["1"],29)
-        self.assertEqual(effect["qlinks"]["4"],49)
-        self.assertFalse(any(zone["param"]==49 for zone in effect["hitzones"]))
-        readout=[item for item in effect["items"] if item.get("parent")=="EDIT SLOT 4"]
-        self.assertEqual([item["type"] for item in readout],["label","label"])
-        self.assertEqual([item["kind"] for item in readout],["name","value"])
-        report=layout_report(model,{49:0.0},lambda index:"NO VERIFIED CONTROL" if index==49 else "",
-                             lambda index:"EDIT SLOT 4" if index==49 else "")
-        self.assertEqual(report["errors"],[])
-        self.assertFalse(any(warning["page"]=="EFFECT"
-                             and warning["issue"]=="text clipped by widget bounds"
-                             for warning in report["warnings"]))
-
-    @unittest.skipUnless(os.environ.get("TROLLFX_GENERATED_SKIN_DIR"),
-                         "requires the pinned SDK generated MAIN/EFFECT skin")
-    def test_wide_hall_and_two_row_controls_fit_without_label_collisions(self):
-        generated=Path(os.environ["TROLLFX_GENERATED_SKIN_DIR"])
-        model=load_skin(generated)
-        display=lambda index: {29:"HALL DECAY 0-99",49:"NO VERIFIED CONTROL"}.get(index,"")
-        name=lambda index: {29:"DECAY TIME @ 01",49:"EDIT SLOT 4"}.get(index,"")
-        report=layout_report(model,{29:0.5,49:0.0},display,name)
-
-        self.assertEqual([page["name"] for page in report["pages"]],["MAIN","EFFECT"])
-        self.assertEqual(report["errors"],[])
-        self.assertEqual(report["warnings"],[])
-        self.assertEqual(report["pages"][0]["qlink_map"],
-                         {str(i):([0,1,2,3]+[-1]*12)[i-1] for i in range(1,17)})
-        self.assertEqual(report["pages"][1]["qlink_map"],
-                         {str(i):([29,-1,-1,49]+[-1]*12)[i-1] for i in range(1,17)})
-        hall_names=[item for item in model["pages"][1]["items"]
-                    if item.get("parent")=="DECAY TIME @ 01" and item.get("kind")=="name"]
-        self.assertEqual(len(hall_names),1)
-        self.assertEqual(hall_names[0]["w"],410)
+        self.assertEqual([page["name"] for page in report["pages"]], ["MAIN", "EFFECT"])
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(report["warnings"], [])
+        self.assertTrue(all(value == -1 for page in report["pages"]
+                            for value in page["qlink_map"].values()))
+        hall_names = [item for item in model["pages"][1]["items"]
+                      if item.get("parent") == "DECAY TIME @ 01" and item.get("kind") == "name"]
+        self.assertEqual(len(hall_names), 1)
+        self.assertEqual(hall_names[0]["w"], 410)
+        slot_names = {item.get("parent") for item in model["pages"][1]["items"] if item.get("kind") == "name"}
+        self.assertTrue({f"EDIT SLOT {i}" for i in range(1, 9)}.issubset(slot_names))
 
 
 if __name__ == "__main__":

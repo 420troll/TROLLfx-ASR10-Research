@@ -18,6 +18,18 @@ def candidate_fixture(parent):
     return package
 
 class ReleaseInfraTests(unittest.TestCase):
+    def test_touchscreen_first_qlink_normalizer_preserves_sdk_map_structure(self):
+        names=[f'Q-Link {number}' for number in range(1,17)]
+        qlinks={'Screen Mode Q-Links':{'version':4,'map':[
+            {'Tab':1,'SubTab':1,'Bank Direction':'Column','Q-Links':{name:index for index,name in enumerate(names)}},
+            {'Tab':2,'SubTab':1,'Bank Direction':'Column','Q-Links':{name:index+16 for index,name in enumerate(names)}},
+        ]},'Program Mode Q-Links':{name:index for index,name in enumerate(names)}}
+        build_release.unassign_hardware_qlinks(qlinks)
+        self.assertEqual([entry['Tab'] for entry in qlinks['Screen Mode Q-Links']['map']],[1,2])
+        self.assertTrue(all(value==-1 for entry in qlinks['Screen Mode Q-Links']['map']
+                            for value in entry['Q-Links'].values()))
+        self.assertTrue(all(value==-1 for value in qlinks['Program Mode Q-Links'].values()))
+
     def test_sdk_discovery_finds_valid_checkout(self):
         try: sdk=build_release.discover_sdk(None)
         except RuntimeError as exc: self.skipTest(str(exc))

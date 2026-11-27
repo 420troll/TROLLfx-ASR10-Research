@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Focused checks for factory labels, V4 metadata and V4.1 routed Q-Link maps."""
+"""Focused checks for the touchscreen-first static editor and factory catalog."""
 import json
 import hashlib
 import os
@@ -34,24 +34,23 @@ assert main["controls"][2]=="empty"
 assert [main["controls"][i]["param"] for i in (3,4)]==["Wet / Dry","Host Bypass"]
 assert [main["controls"][i]["param"] for i in (5,6)]==["Input Gain","Output Gain"]
 assert all(main["controls"][i]=="empty" for i in range(7,16))
-assert effect["controls"][0]=={"widget":"text","text":"HALL REVERB"}
+assert effect["controls"][0]=={"widget":"text","text":"EFFECT PARAMETERS"}
 assert effect["controls"][1]=={"param":"DECAY TIME @ 01","widget":"knob","overlay":"knob"}
 assert effect["controls"][2]=={"widget":"text","text":"HALL DECAY 0-99"}
-assert effect["controls"][4]=={"param":"EDIT SLOT 4","widget":"knob","overlay":"knob"}
-assert all(effect["controls"][i]=="empty" for i in (3,*range(5,16)))
-assert not any(isinstance(c,dict) and ("EDIT SLOT" in c or "BUS" in c)
-               for page in ui["pages"] for c in page["controls"])
+assert effect["controls"][3]=={"param":"EDIT BANK","widget":"knob"}
+assert [effect["controls"][i]["param"] for i in range(4,12)]==[f"EDIT SLOT {i}" for i in range(1,9)]
+assert all(effect["controls"][i]=="empty" for i in range(12,16))
 
 expected_skin_widgets={
     "MAIN":["text 0","FX Slot","Wet / Dry","Host Bypass","Input Gain","Output Gain"],
-    "EFFECT":["text 0","DECAY TIME @ 01","text 2","EDIT SLOT 4"],
+    "EFFECT":["text 0","DECAY TIME @ 01","text 2","EDIT BANK"]+[f"EDIT SLOT {i}" for i in range(1,9)],
 }
 expected_widget_parameters={
     "MAIN":[("FX Slot",0),("Wet / Dry",1),("Host Bypass",4),
             ("Input Gain",2),("Output Gain",3)],
-    "EFFECT":[("DECAY TIME @ 01",29),("EDIT SLOT 4",49)],
+    "EFFECT":[("DECAY TIME @ 01",29),("EDIT BANK",54)]+[(f"EDIT SLOT {i}",45+i) for i in range(1,9)],
 }
-expected_qmaps=([0,1,2,3]+[-1]*12,[29,-1,-1,49]+[-1]*12)
+expected_qmaps=([-1]*16,[-1]*16)
 
 def validate_generated_skin(tui_path,qlinks_path,source_label):
     tui=json.loads(Path(tui_path).read_text())
@@ -66,6 +65,9 @@ def validate_generated_skin(tui_path,qlinks_path,source_label):
         assert set(rows)=={f"Q-Link {number}" for number in range(1,17)},(source_label,rows)
         actual_qmaps.append([rows[f"Q-Link {number}"] for number in range(1,17)])
     assert tuple(actual_qmaps)==expected_qmaps,(source_label,actual_qmaps)
+    program_map=qlinks["Program Mode Q-Links"]
+    assert set(program_map)=={f"Q-Link {number}" for number in range(1,17)},(source_label,program_map)
+    assert all(value==-1 for value in program_map.values()),(source_label,program_map)
 
     for tab in tabs:
         page=tab["tabName"]
@@ -83,12 +85,8 @@ def validate_generated_skin(tui_path,qlinks_path,source_label):
                     bound.append((name,int(match.group(1))))
         assert bound==expected_widget_parameters[page],(source_label,page,bound)
 
-    # The fixed EDIT SLOT 4 widget is editable only when the selected bank has
-    # a verified route. Unsupported selections show this text and reject edits.
-    assert 'out = "NO VERIFIED CONTROL"' in src
-    assert "if (!control || control->point_count == 0" in src
-    native_tests=(ROOT.parent/"tools/force_simulator/tests/test_native_integration.py").read_text()
-    assert "test_vst2_unmapped_edit_slot4_is_display_only_and_rejects_changes" in native_tests
+    # Touch widgets bind directly to stable host indices, including the
+    # existing dynamic bank and all eight selector slots.
     return {"pages":len(tabs),"bound_widgets":sum(map(len,expected_widget_parameters.values())),
             "qmaps":actual_qmaps}
 
@@ -106,8 +104,8 @@ if generated_dir:
     generated=Path(generated_dir)
     final_tui_sha=hashlib.sha256((generated/"TUI.json").read_bytes()).hexdigest()
     qlinks_sha=hashlib.sha256((generated/"Q-Links.json").read_bytes()).hexdigest()
-    assert final_tui_sha=="b7cb76907c23bad478fbbf745d6f09ebe3bc22381c295034f5dbdbbadc69b392", final_tui_sha
-    assert qlinks_sha=="d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5", qlinks_sha
+    assert final_tui_sha=="ae7e47c65d5b9e7d52d7b11b6d2fbc807f7e6c0233efb58437c89393b1f15870", final_tui_sha
+    assert qlinks_sha=="227a7a8cff63e0a1bc11b80acd784b52104f81c631c855fc96348e6db193d60a", qlinks_sha
     summary=validate_generated_skin(generated/"TUI.json",generated/"Q-Links.json","SDK-generated package")
     tui=json.loads((generated/"TUI.json").read_text())
     qlinks=json.loads((generated/"Q-Links.json").read_text())
@@ -128,26 +126,23 @@ if generated_dir:
     hall=next(c for c in effect_components if c["componentData"]["name"]=="DECAY TIME @ 01")
     assert hall["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 29"}]
     assert hall["componentData"]["type"]=="knobParameterWide"
-    assert hall["bounds"]["bounds"]=="343 92 598 160"
+    assert hall["bounds"]["bounds"]=="23 88 598 160"
     assert "additionalInvalidatingHandles" not in hall["bounds"]
     hall_label=next(c for c in effect_components if c["componentData"].get("data",{}).get("text")=="HALL DECAY 0-99")
-    assert hall_label["bounds"]["bounds"]=="983 92 278 160"
+    assert hall_label["bounds"]["bounds"]=="663 128 278 64"
     assert "additionalInvalidatingHandles" not in hall_label["bounds"]
-    bank=next(c for c in effect_components if c["componentData"]["name"]=="EDIT SLOT 4")
-    assert bank["componentData"]["type"]=="parameterReadoutWide"
-    assert bank["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 49"}]
-    assert bank["bounds"]["bounds"]=="23 320 598 180"
-    readout=next(x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]
-                 if x["key"]=="parameterReadoutWide")
-    assert readout["ignoreMousePresses"] is True and readout["actions"]==[]
-    assert [c["componentData"]["type"] for c in readout["componentsData"]]==["Label","Label"]
-    assert [c["componentData"]["data"]["type"] for c in readout["componentsData"]]==["Name","Value"]
-    assert [c["bounds"]["bounds"] for c in readout["componentsData"]]==["104 12 470 36","104 52 470 42"]
-    assert all(c["componentData"]["type"]!="Knob" for c in readout["componentsData"])
-    bank_value=next(c for c in readout["componentsData"]
-                    if c["componentData"].get("type")=="Label"
-                    and c["componentData"].get("data",{}).get("type")=="Value")
-    assert bank_value["bounds"]["bounds"]=="104 52 470 42"
+    edit_widgets={c["componentData"]["name"]:c for c in effect_components
+                  if c["componentData"].get("name","").startswith("EDIT SLOT") or
+                  c["componentData"].get("name")=="EDIT BANK"}
+    assert set(edit_widgets)=={"EDIT BANK",*(f"EDIT SLOT {i}" for i in range(1,9))}
+    for slot in range(1,9):
+        widget=edit_widgets[f"EDIT SLOT {slot}"]
+        assert widget["handle remapping"]["map"]==[{"key":"Data","value":f"Parameter {45+slot}"}]
+        x=23+((slot-1)%4)*320; y=272+((slot-1)//4)*174
+        assert widget["bounds"]["bounds"]==f"{x} {y} 278 154"
+        assert widget["componentData"]["type"]=="knobControlCompact"
+    assert edit_widgets["EDIT BANK"]["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 54"}]
+    assert edit_widgets["EDIT BANK"]["bounds"]["bounds"]=="983 88 278 154"
     definitions={x["key"]:x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]}
     wide_fader=definitions["faderPanelWide"]
     fx_value=next(c for c in wide_fader["componentsData"]
@@ -160,6 +155,10 @@ if generated_dir:
                    and c["componentData"].get("data",{}).get("type")=="Name")
     assert hall_name["bounds"]["bounds"]=="168 24 410 38"
     assert hall_profile["actions"]==definitions["knobUni"]["actions"]
-    assert all(key in definitions for key in ("faderPanelWide","knobParameterWide","knobControlLarge","toggleControlLarge"))
-    print(f"generated SDK package {summary}: final TUI SHA256 {final_tui_sha}, Q-Links SHA256 {qlinks_sha}: PASS")
+    compact=definitions["knobControlCompact"]
+    compact_knob=next(c for c in compact["componentsData"] if c["componentData"].get("type")=="Knob")
+    assert compact_knob["bounds"]["bounds"]=="87 2 104 104"
+    assert compact["actions"]==definitions["knobUni"]["actions"]
+    assert all(key in definitions for key in ("faderPanelWide","knobParameterWide","knobControlLarge","toggleControlLarge","knobControlCompact"))
+    print(f"generated touchscreen package {summary}: final TUI SHA256 {final_tui_sha}, all-Q-unassigned Q-Links SHA256 {qlinks_sha}: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")

@@ -1,5 +1,11 @@
 # HALL V1.1 production index-29 integration
 
+> The earlier fixed Q-Link map described below is historical. The current
+> touchscreen-first skin leaves all Screen Mode and Program Mode Q-Links
+> unassigned while retaining direct touch controls; see
+> [ASR10_TOUCHSCREEN_FIRST_V1.md](ASR10_TOUCHSCREEN_FIRST_V1.md). VST parameters
+> and HALL DSP behavior are unchanged.
+
 Branch: `feature/asr10-force-pc-gui-simulator`
 Base: `e5bdee257781fde46829df61ac474a58613e9bff`
 Upstream HALL state evidence: Codex 1 `64d893ff6c396c366d13187db27e40601d41da14`

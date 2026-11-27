@@ -945,28 +945,94 @@ class NativePluginIntegration(unittest.TestCase):
   try:
    vst.reset_trace()
    for value in (0.0,1.0,0.0,1.0):vst.set(29,value)
+   self.assertEqual(vst.runtime_status()['parameter_writes_pending'],0,
+                    'parameter callbacks only update the host value; DSP work waits for process')
+   self.assertEqual(vst.text(29),'99')
+   self.assertEqual(vst.text(48),'DECAY TIME 0-99: 99')
+   self.assertAlmostEqual(vst.get(48),vst.get(29),places=6)
    vst.pump(12985)
    initialized=vst.runtime_status()
    self.assertEqual(initialized['initialization_complete'],1)
    self.assertEqual(initialized['parameter_writes_pending'],0)
    self.assertEqual(initialized['last_parameter_write_applied'],1)
-   # Latest edit is DECAY 41; its complete registered five-GPR group must be
-   # the final value, even if other startup controls were queued in the block.
+   self.assertEqual((initialized['hall_raw_code'],initialized['hall_display_value']),(52,40))
+   vst.reset_trace()
+   # Rapid callbacks before processing collapse to the latest host value.
+   # Once accepted, the complete OS-derived path is queued one five-GPR group
+   # per DSP frame; a new callback during that path becomes the next target.
    vst.set(29,0.0);vst.set(29,1.0)
    vst.process([0.0,0.0],1,1)
+   first=vst.runtime_status();first_generation=first['hall_decay_write_generation']
+   self.assertGreater(first_generation,0)
+   self.assertEqual(first['parameter_writes_pending'],290) # 58 remaining groups × five GPRs
+   self.assertEqual(first['hall_decay_write_applied_generation'],0)
+   self.assertEqual((first['hall_raw_code'],first['hall_display_value']),(127,99))
+   pending_depth=[first['parameter_writes_pending']]
+   # This later set must win, but must not splice into or duplicate the
+   # already queued original step path.
+   for value in (0.0,1.0,0.0):vst.set(29,value)
+   self.assertEqual(vst.text(29),'0')
+   self.assertEqual(vst.text(48),'DECAY TIME 0-99: 0')
+   self.assertAlmostEqual(vst.get(48),vst.get(29),places=6)
+   drained_first_frames=0
+   while vst.runtime_status()['hall_decay_write_applied_generation']!=first_generation:
+    vst.pump(1);drained_first_frames+=1
+    pending_depth.append(vst.runtime_status()['parameter_writes_pending'])
+    self.assertLess(drained_first_frames,1000)
+   self.assertEqual(drained_first_frames,58)
+   self.assertEqual(vst.runtime_status()['parameter_writes_pending'],0)
+   self.assertEqual(pending_depth,[290-5*i for i in range(59)])
+
+   # The first process after generation 1 drains schedules only the latest
+   # display target (zero), then acknowledges it after its own final group.
+   vst.process([0.0,0.0],1,1)
+   second=vst.runtime_status();second_generation=second['hall_decay_write_generation']
+   self.assertGreater(second_generation,first_generation)
+   self.assertEqual(second['parameter_writes_pending'],490) # 98 remaining groups × five GPRs
+   pending_depth_2=[second['parameter_writes_pending']]
+   drained_second_frames=0
+   while vst.runtime_status()['hall_decay_write_applied_generation']!=second_generation:
+    vst.pump(1);drained_second_frames+=1
+    pending_depth_2.append(vst.runtime_status()['parameter_writes_pending'])
+    self.assertLess(drained_second_frames,1000)
+   self.assertEqual(drained_second_frames,98)
+   self.assertEqual(pending_depth_2,[490-5*i for i in range(99)])
    status=vst.runtime_status()
    self.assertEqual(status['parameter_writes_pending'],0)
-   self.assertEqual(status['last_parameter_write_applied'],1)
+   self.assertEqual(status['hall_decay_write_applied_generation'],second_generation)
+   self.assertEqual((status['hall_raw_code'],status['hall_display_value']),(0,0))
+   self.assertEqual(vst.text(29),'0')
+   self.assertEqual(vst.text(48),'DECAY TIME 0-99: 0')
+   self.assertAlmostEqual(vst.get(48),vst.get(29),places=6)
+
+   # Full trace equals the two accepted raw paths. This catches a duplicate
+   # hidden index-48 route, a dropped group, or a group applied out of order.
    rows=vst.trace_since(0)
    groups=[]
-   for i in range(len(rows)-4):
+   for i in range(0,len(rows),5):
     g=rows[i:i+5]
-    if [r['gpr'] for r in g]==[3,4,5,0x5b,0x6e] and len({r['dsp_frame'] for r in g})==1:
-     groups.append(g)
-   self.assertTrue(groups,rows[-12:])
-   self.assertEqual(groups[-1][0]['dsp_frame'],12985)
-   self.assertEqual({r['gpr']:r['value24'] for r in groups[-1]},
-    {3:0x350000,4:0xcb0000,5:0x6a0dff,0x5b:0x080035,0x6e:0x350000})
+    self.assertEqual(len(g),5,rows[-12:])
+    self.assertEqual([r['gpr'] for r in g],[0x6e,0x5b,0x03,0x04,0x05])
+    self.assertEqual(len({r['dsp_frame'] for r in g}),1)
+    groups.append(g)
+   raw=52;first_path=[]
+   while _expected_hall_display(raw)!=99:
+    raw=_hall_decay_raw_step(raw,1);first_path.append(raw)
+   raw=127;second_path=[]
+   while _expected_hall_display(raw)!=0:
+    raw=_hall_decay_raw_step(raw,-1);second_path.append(raw)
+   expected=[write for code in first_path+second_path for write in _expected_hall_raw_group(code)]
+   actual=[(row['gpr'],row['value24']) for group in groups for row in group]
+   self.assertEqual(actual,expected)
+   self.assertEqual(len(first_path),59)
+   self.assertEqual(len(second_path),99)
+   trace_after=vst.trace_latest()
+   vst.pump(10000)
+   stable=vst.runtime_status()
+   self.assertEqual(stable['parameter_writes_pending'],0)
+   self.assertEqual(stable['hall_decay_write_generation'],second_generation)
+   self.assertEqual(stable['hall_decay_write_applied_generation'],second_generation)
+   self.assertEqual(vst.trace_latest(),trace_after)
   finally:vst.close()
  def test_hall_native_runtime_adapter_real_api_both_gate_states(self):
   root=HERE.parents[1]
