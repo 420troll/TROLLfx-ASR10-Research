@@ -1,0 +1,97 @@
+{
+  "schema": "trollfx.asr10.firmware_parameter_trace.v1",
+  "firmware": {
+    "version": "OS 3.53",
+    "processor": "Motorola 68000",
+    "effect": "ROM-01 HALL",
+    "variation": 1,
+    "source_commit": "64d893ff6c396c366d13187db27e40601d41da14",
+    "trace_harness_source": "src/asr10.cpp",
+    "trace_harness_source_sha256": "83495bc7808d8130fe3bb81b907408550b113c3b6dd837483b4976990a290b7f"
+  },
+  "parameter_state": {
+    "base_address_at_host_trace": "0x02A6ED",
+    "decay_byte_offset": 0,
+    "lfd_byte_offset": 1,
+    "decay_raw_domain_proven_here": [52, 53],
+    "lfd_raw_examples_proven_here": [6, 7, 8],
+    "scope_note": "LFD raw examples 6..8 correspond to captured display +4..+6 in the supplied runs; no full display/raw transform is asserted."
+  },
+  "lfd_state_edit": {
+    "observed_ram_address": "0x02A6EE",
+    "decrement": {
+      "pc": "0x005080",
+      "instruction_bytes": "5316",
+      "decoded_instruction": "subq.b #1,(A6)",
+      "cycles_first_loop": 448345454,
+      "transition": {"before": "0x08", "after": "0x07"}
+    },
+    "increment": {
+      "pc": "0x0050D8",
+      "instruction_bytes": "5216",
+      "decoded_instruction": "addq.b #1,(A6)",
+      "cycles_first_loop": 452702034,
+      "transition": {"before": "0x07", "after": "0x08"}
+    },
+    "repeat_count": 2,
+    "signedness": "The downstream GPR 0x5B routine sign-extends the LFD byte with EXT.W; the edit instruction itself changes the byte by exactly one."
+  },
+  "gpr_5b_transform": {
+    "dispatch": {
+      "dispatcher_pc": "0x0071C2",
+      "stream_pointer": "A3+8",
+      "observed_stream_byte": 5,
+      "table_base": "0xFFFF8048",
+      "entry_offset": "0x14",
+      "resolved_target": "0xFFF97922"
+    },
+    "routine": "0xFFF97922..0xFFF9795C",
+    "formula": "r=sign_extend_i8(lfd_raw); d=unsigned(decay_raw); q=clamp(r+d,0,127)-d; gpr5b=((q & 0xff)<<16)|(d & 0xff)",
+    "intermediate_clamp": {"minimum": 0, "maximum": 127, "signed_word": true},
+    "effective_lfd_byte_bounds": "[-d, 127-d]",
+    "crosscheck": [
+      {"decay_raw": 52, "lfd_raw": 8, "display_lfd": "+6", "calculated_q": 8, "observed_gpr5b": "0x080034"},
+      {"decay_raw": 52, "lfd_raw": 7, "display_lfd": "+5", "calculated_q": 7, "observed_gpr5b": "0x070034"},
+      {"decay_raw": 53, "lfd_raw": 8, "display_lfd": "+6", "calculated_q": 8, "observed_gpr5b": "0x080035"},
+      {"decay_raw": 53, "lfd_raw": 7, "display_lfd": "+5", "calculated_q": 7, "observed_gpr5b": "0x070035"},
+      {"decay_raw": 53, "lfd_raw": 6, "display_lfd": "+4", "calculated_q": 6, "observed_gpr5b": "0x060035"}
+    ],
+    "formula_limits": "Exact decoded code plus in-range live output agreement; no negative or positive saturation boundary sample has yet been captured."
+  },
+  "ordered_writes_decay_raw_52": {
+    "lfd_raw_8": [
+      {"gpr": "0x6E", "value_24bit": "0x340000"},
+      {"gpr": "0x5B", "value_24bit": "0x080034"},
+      {"gpr": "0x03", "value_24bit": "0x340000"},
+      {"gpr": "0x04", "value_24bit": "0xCC0000"},
+      {"gpr": "0x05", "value_24bit": "0x6ADFFF"}
+    ],
+    "lfd_raw_7": [
+      {"gpr": "0x6E", "value_24bit": "0x340000"},
+      {"gpr": "0x5B", "value_24bit": "0x070034"},
+      {"gpr": "0x03", "value_24bit": "0x340000"},
+      {"gpr": "0x04", "value_24bit": "0xCC0000"},
+      {"gpr": "0x05", "value_24bit": "0x6ADFFF"}
+    ]
+  },
+  "evidence": {
+    "raw_instruction_log_private_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log",
+    "raw_instruction_log_sha256": "7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713",
+    "parsed_cpu_trace_private_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-parsed-cpu-trace.json",
+    "parsed_cpu_trace_sha256": "628117f563bf71c87c9547dd9c24c991ac0e3bdc035da1c4527a8ee0217100ac",
+    "os_ram_snapshot_private_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/os-ram-after-edge.bin",
+    "os_ram_snapshot_sha256": "310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e",
+    "independent_joint_capture_hashes": [
+      "c6e6fdae6a857ce9d1ee37ea13d4d23e8e7503bd7fabbb6fc946b14471bfe161",
+      "4eef7b919cfceaa6200a53f4fa05218c03a00d1630740077c3b866a38bbf7ba8",
+      "1a5c450a387b67d71157797b051f4810808546e0ef7f572d252065ffb2dca4f5"
+    ],
+    "payload_policy": "No ROM, RAM, factory package, manual, or full trace payload is included in this repository."
+  },
+  "remaining": [
+    "Capture signed negative and positive saturation boundaries and verify the clamp against live GPR 0x5B output.",
+    "Capture low/mid/high DECAY values and edit both parameters in both orders from matched checkpoints.",
+    "Trace producer/reads for GPR 0x03, 0x04, 0x05 to establish recalculation versus cached re-emission.",
+    "Recover complete LFD display-to-raw conversion separately; this report only establishes raw-byte edit arithmetic and the GPR 0x5B joint clamp."
+  ]
+}
