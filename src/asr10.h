@@ -133,10 +133,18 @@ public:
     uint32_t read16(uint32_t a) {
         a &= 0xffffff;
         const PageType t = rmap[a >> 13];
-        if (a >= 0xf8 && t == P_RAM) { const uint32_t o = a & ram_mask; return (ram[o] << 8) | ram[(o + 1) & ram_mask]; }
+        if (a >= 0xf8 && t == P_RAM) {
+            const uint32_t o = a & ram_mask, value = (ram[o] << 8) | ram[(o + 1) & ram_mask];
+            if (parameter_transaction_trace_enabled && (a & 0xffffff) != (last_pc() & 0xffffff))
+                trace_parameter_memory("read", a, 2, value, value, "ram_fast");
+            return value;
+        }
         if (t == P_ROM && a >= 0xf8 && a != 0xf8258a) {          // (the instruction fetches; read() has the one patched word)
             const uint32_t m = (uint32_t)rom.size() - 1, o = a & m;
-            return (rom[o] << 8) | rom[(o + 1) & m];
+            const uint32_t value = (rom[o] << 8) | rom[(o + 1) & m];
+            if (parameter_transaction_trace_enabled && (a & 0xffffff) != (last_pc() & 0xffffff))
+                trace_parameter_memory("read", a, 2, value, value, "rom_fast");
+            return value;
         }
         return read(a, 2);
     }
@@ -144,7 +152,10 @@ public:
         a &= 0xffffff;
         if (a >= 0xf8 && rmap[a >> 13] == P_RAM) {
             const uint32_t o = a & ram_mask;
-            return ((uint32_t)ram[o] << 24) | (ram[(o + 1) & ram_mask] << 16) | (ram[(o + 2) & ram_mask] << 8) | ram[(o + 3) & ram_mask];
+            const uint32_t value = ((uint32_t)ram[o] << 24) | (ram[(o + 1) & ram_mask] << 16) | (ram[(o + 2) & ram_mask] << 8) | ram[(o + 3) & ram_mask];
+            if (parameter_transaction_trace_enabled && (a & 0xffffff) != (last_pc() & 0xffffff))
+                trace_parameter_memory("read", a, 4, value, value, "ram_fast");
+            return value;
         }
         return read(a, 4);
     }
@@ -175,6 +186,7 @@ private:
     uint64_t parameter_trace_memory_events = 0;
     uint32_t parameter_trace_handler_target = 0;
     bool parameter_trace_handler_pending = false;
+    bool parameter_transaction_trace_enabled = false;
     void trace_parameter_memory(const char *kind, uint32_t address, int size,
                                 uint32_t before, uint32_t value, const char *region);
     double otto_acc = 0, duart_acc = 0;

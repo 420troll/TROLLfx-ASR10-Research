@@ -146,6 +146,7 @@ void asr_instr_hook(unsigned int pc) { if (g_machine->on_instr) g_machine->on_in
 
 Asr10::Asr10() {
     g_machine = this;
+    parameter_transaction_trace_enabled = parameter_transaction_trace;
     set_ram_mb(2);
     if (getenv("ASR_NOFX")) fx_enabled = false;
     if (const char *e = getenv("ASR_SLOT")) voice_slot_offset = atoi(e);
