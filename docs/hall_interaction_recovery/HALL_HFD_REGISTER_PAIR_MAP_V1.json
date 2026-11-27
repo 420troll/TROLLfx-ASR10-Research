@@ -1,0 +1,2456 @@
+{
+  "schema": "trollfx.asr10.original_os.hall_hfd_register_pair_map.v1",
+  "classification": "OS_CAPTURED_FULL_RANGE_REGISTER_PAIR; not production integration or audio semantics",
+  "scope": {
+    "effect_slot": 1,
+    "effect": "HALL REVERB",
+    "variation": 1,
+    "os": "ASR-10 OS 3.53",
+    "parameter": "HI FREQ DAMPING",
+    "display_range": [
+      0,
+      99
+    ],
+    "pair_state_domain": [
+      0,
+      127
+    ]
+  },
+  "evidence": {
+    "range_map_private_path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/range-scan/extracted-range-map-v3.json",
+    "range_map_sha256": "a2303711810e29ecef41917bb7f672a2f3fa95278df6ca0dadcf4195637c01c5",
+    "raw_host_log_private_path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/range-scan/slot-01-hi-freq-damping.log",
+    "raw_host_log_sha256": "17c36a0177f771040482a9c2a042ecacfd2f77684f5a7d162f69ec1e096480e3",
+    "range_report_private_path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/range-scan/slot-01-hi-freq-damping-report.json",
+    "range_report_sha256": "b4b92126eeff29f78eb673578be801b226b518bbb8d839104ae323e155f1ac18",
+    "dispatch_artifact": "docs/hall_interaction_recovery/HFD_DISPATCH_TRACE_V1.json",
+    "dispatch_artifact_sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
+    "independent_qa": "PASS: 198 state-bearing transitions; 128/128 pair states; 100/100 display values; 28 directional duplicates; zero formula mismatches."
+  },
+  "observed_register_transform": {
+    "pair_state_code": "captured high byte of GPR 0x6D; register-pair state index, not asserted to be the firmware RAM raw parameter byte",
+    "0x6D": "pair_state_code << 16",
+    "0x6C": "0x7FFFFF - (pair_state_code << 16)",
+    "coverage": "formula matches every captured candidate pair state; direct dispatch confirms ordered writes to 0x6D then 0x6C for HFD 31→32."
+  },
+  "display_to_pair_states": [
+    {
+      "display": 0,
+      "up_pair_state_codes": [],
+      "down_pair_state_codes": [
+        0
+      ]
+    },
+    {
+      "display": 1,
+      "up_pair_state_codes": [
+        1
+      ],
+      "down_pair_state_codes": [
+        2
+      ]
+    },
+    {
+      "display": 2,
+      "up_pair_state_codes": [
+        3
+      ],
+      "down_pair_state_codes": [
+        3
+      ]
+    },
+    {
+      "display": 3,
+      "up_pair_state_codes": [
+        4
+      ],
+      "down_pair_state_codes": [
+        4
+      ]
+    },
+    {
+      "display": 4,
+      "up_pair_state_codes": [
+        5
+      ],
+      "down_pair_state_codes": [
+        6
+      ]
+    },
+    {
+      "display": 5,
+      "up_pair_state_codes": [
+        7
+      ],
+      "down_pair_state_codes": [
+        7
+      ]
+    },
+    {
+      "display": 6,
+      "up_pair_state_codes": [
+        8
+      ],
+      "down_pair_state_codes": [
+        8
+      ]
+    },
+    {
+      "display": 7,
+      "up_pair_state_codes": [
+        9
+      ],
+      "down_pair_state_codes": [
+        9
+      ]
+    },
+    {
+      "display": 8,
+      "up_pair_state_codes": [
+        10
+      ],
+      "down_pair_state_codes": [
+        11
+      ]
+    },
+    {
+      "display": 9,
+      "up_pair_state_codes": [
+        12
+      ],
+      "down_pair_state_codes": [
+        12
+      ]
+    },
+    {
+      "display": 10,
+      "up_pair_state_codes": [
+        13
+      ],
+      "down_pair_state_codes": [
+        13
+      ]
+    },
+    {
+      "display": 11,
+      "up_pair_state_codes": [
+        14
+      ],
+      "down_pair_state_codes": [
+        14
+      ]
+    },
+    {
+      "display": 12,
+      "up_pair_state_codes": [
+        15
+      ],
+      "down_pair_state_codes": [
+        16
+      ]
+    },
+    {
+      "display": 13,
+      "up_pair_state_codes": [
+        17
+      ],
+      "down_pair_state_codes": [
+        17
+      ]
+    },
+    {
+      "display": 14,
+      "up_pair_state_codes": [
+        18
+      ],
+      "down_pair_state_codes": [
+        18
+      ]
+    },
+    {
+      "display": 15,
+      "up_pair_state_codes": [
+        19
+      ],
+      "down_pair_state_codes": [
+        20
+      ]
+    },
+    {
+      "display": 16,
+      "up_pair_state_codes": [
+        21
+      ],
+      "down_pair_state_codes": [
+        21
+      ]
+    },
+    {
+      "display": 17,
+      "up_pair_state_codes": [
+        22
+      ],
+      "down_pair_state_codes": [
+        22
+      ]
+    },
+    {
+      "display": 18,
+      "up_pair_state_codes": [
+        23
+      ],
+      "down_pair_state_codes": [
+        23
+      ]
+    },
+    {
+      "display": 19,
+      "up_pair_state_codes": [
+        24
+      ],
+      "down_pair_state_codes": [
+        25
+      ]
+    },
+    {
+      "display": 20,
+      "up_pair_state_codes": [
+        26
+      ],
+      "down_pair_state_codes": [
+        26
+      ]
+    },
+    {
+      "display": 21,
+      "up_pair_state_codes": [
+        27
+      ],
+      "down_pair_state_codes": [
+        27
+      ]
+    },
+    {
+      "display": 22,
+      "up_pair_state_codes": [
+        28
+      ],
+      "down_pair_state_codes": [
+        29
+      ]
+    },
+    {
+      "display": 23,
+      "up_pair_state_codes": [
+        30
+      ],
+      "down_pair_state_codes": [
+        30
+      ]
+    },
+    {
+      "display": 24,
+      "up_pair_state_codes": [
+        31
+      ],
+      "down_pair_state_codes": [
+        31
+      ]
+    },
+    {
+      "display": 25,
+      "up_pair_state_codes": [
+        32
+      ],
+      "down_pair_state_codes": [
+        32
+      ]
+    },
+    {
+      "display": 26,
+      "up_pair_state_codes": [
+        33
+      ],
+      "down_pair_state_codes": [
+        34
+      ]
+    },
+    {
+      "display": 27,
+      "up_pair_state_codes": [
+        35
+      ],
+      "down_pair_state_codes": [
+        35
+      ]
+    },
+    {
+      "display": 28,
+      "up_pair_state_codes": [
+        36
+      ],
+      "down_pair_state_codes": [
+        36
+      ]
+    },
+    {
+      "display": 29,
+      "up_pair_state_codes": [
+        37
+      ],
+      "down_pair_state_codes": [
+        38
+      ]
+    },
+    {
+      "display": 30,
+      "up_pair_state_codes": [
+        39
+      ],
+      "down_pair_state_codes": [
+        39
+      ]
+    },
+    {
+      "display": 31,
+      "up_pair_state_codes": [
+        40
+      ],
+      "down_pair_state_codes": [
+        40
+      ]
+    },
+    {
+      "display": 32,
+      "up_pair_state_codes": [
+        41
+      ],
+      "down_pair_state_codes": [
+        41
+      ]
+    },
+    {
+      "display": 33,
+      "up_pair_state_codes": [
+        42
+      ],
+      "down_pair_state_codes": [
+        43
+      ]
+    },
+    {
+      "display": 34,
+      "up_pair_state_codes": [
+        44
+      ],
+      "down_pair_state_codes": [
+        44
+      ]
+    },
+    {
+      "display": 35,
+      "up_pair_state_codes": [
+        45
+      ],
+      "down_pair_state_codes": [
+        45
+      ]
+    },
+    {
+      "display": 36,
+      "up_pair_state_codes": [
+        46
+      ],
+      "down_pair_state_codes": [
+        47
+      ]
+    },
+    {
+      "display": 37,
+      "up_pair_state_codes": [
+        48
+      ],
+      "down_pair_state_codes": [
+        48
+      ]
+    },
+    {
+      "display": 38,
+      "up_pair_state_codes": [
+        49
+      ],
+      "down_pair_state_codes": [
+        49
+      ]
+    },
+    {
+      "display": 39,
+      "up_pair_state_codes": [
+        50
+      ],
+      "down_pair_state_codes": [
+        50
+      ]
+    },
+    {
+      "display": 40,
+      "up_pair_state_codes": [
+        51
+      ],
+      "down_pair_state_codes": [
+        52
+      ]
+    },
+    {
+      "display": 41,
+      "up_pair_state_codes": [
+        53
+      ],
+      "down_pair_state_codes": [
+        53
+      ]
+    },
+    {
+      "display": 42,
+      "up_pair_state_codes": [
+        54
+      ],
+      "down_pair_state_codes": [
+        54
+      ]
+    },
+    {
+      "display": 43,
+      "up_pair_state_codes": [
+        55
+      ],
+      "down_pair_state_codes": [
+        55
+      ]
+    },
+    {
+      "display": 44,
+      "up_pair_state_codes": [
+        56
+      ],
+      "down_pair_state_codes": [
+        57
+      ]
+    },
+    {
+      "display": 45,
+      "up_pair_state_codes": [
+        58
+      ],
+      "down_pair_state_codes": [
+        58
+      ]
+    },
+    {
+      "display": 46,
+      "up_pair_state_codes": [
+        59
+      ],
+      "down_pair_state_codes": [
+        59
+      ]
+    },
+    {
+      "display": 47,
+      "up_pair_state_codes": [
+        60
+      ],
+      "down_pair_state_codes": [
+        61
+      ]
+    },
+    {
+      "display": 48,
+      "up_pair_state_codes": [
+        62
+      ],
+      "down_pair_state_codes": [
+        62
+      ]
+    },
+    {
+      "display": 49,
+      "up_pair_state_codes": [
+        63
+      ],
+      "down_pair_state_codes": [
+        63
+      ]
+    },
+    {
+      "display": 50,
+      "up_pair_state_codes": [
+        64
+      ],
+      "down_pair_state_codes": [
+        64
+      ]
+    },
+    {
+      "display": 51,
+      "up_pair_state_codes": [
+        65
+      ],
+      "down_pair_state_codes": [
+        66
+      ]
+    },
+    {
+      "display": 52,
+      "up_pair_state_codes": [
+        67
+      ],
+      "down_pair_state_codes": [
+        67
+      ]
+    },
+    {
+      "display": 53,
+      "up_pair_state_codes": [
+        68
+      ],
+      "down_pair_state_codes": [
+        68
+      ]
+    },
+    {
+      "display": 54,
+      "up_pair_state_codes": [
+        69
+      ],
+      "down_pair_state_codes": [
+        70
+      ]
+    },
+    {
+      "display": 55,
+      "up_pair_state_codes": [
+        71
+      ],
+      "down_pair_state_codes": [
+        71
+      ]
+    },
+    {
+      "display": 56,
+      "up_pair_state_codes": [
+        72
+      ],
+      "down_pair_state_codes": [
+        72
+      ]
+    },
+    {
+      "display": 57,
+      "up_pair_state_codes": [
+        73
+      ],
+      "down_pair_state_codes": [
+        73
+      ]
+    },
+    {
+      "display": 58,
+      "up_pair_state_codes": [
+        74
+      ],
+      "down_pair_state_codes": [
+        75
+      ]
+    },
+    {
+      "display": 59,
+      "up_pair_state_codes": [
+        76
+      ],
+      "down_pair_state_codes": [
+        76
+      ]
+    },
+    {
+      "display": 60,
+      "up_pair_state_codes": [
+        77
+      ],
+      "down_pair_state_codes": [
+        77
+      ]
+    },
+    {
+      "display": 61,
+      "up_pair_state_codes": [
+        78
+      ],
+      "down_pair_state_codes": [
+        78
+      ]
+    },
+    {
+      "display": 62,
+      "up_pair_state_codes": [
+        79
+      ],
+      "down_pair_state_codes": [
+        80
+      ]
+    },
+    {
+      "display": 63,
+      "up_pair_state_codes": [
+        81
+      ],
+      "down_pair_state_codes": [
+        81
+      ]
+    },
+    {
+      "display": 64,
+      "up_pair_state_codes": [
+        82
+      ],
+      "down_pair_state_codes": [
+        82
+      ]
+    },
+    {
+      "display": 65,
+      "up_pair_state_codes": [
+        83
+      ],
+      "down_pair_state_codes": [
+        84
+      ]
+    },
+    {
+      "display": 66,
+      "up_pair_state_codes": [
+        85
+      ],
+      "down_pair_state_codes": [
+        85
+      ]
+    },
+    {
+      "display": 67,
+      "up_pair_state_codes": [
+        86
+      ],
+      "down_pair_state_codes": [
+        86
+      ]
+    },
+    {
+      "display": 68,
+      "up_pair_state_codes": [
+        87
+      ],
+      "down_pair_state_codes": [
+        87
+      ]
+    },
+    {
+      "display": 69,
+      "up_pair_state_codes": [
+        88
+      ],
+      "down_pair_state_codes": [
+        89
+      ]
+    },
+    {
+      "display": 70,
+      "up_pair_state_codes": [
+        90
+      ],
+      "down_pair_state_codes": [
+        90
+      ]
+    },
+    {
+      "display": 71,
+      "up_pair_state_codes": [
+        91
+      ],
+      "down_pair_state_codes": [
+        91
+      ]
+    },
+    {
+      "display": 72,
+      "up_pair_state_codes": [
+        92
+      ],
+      "down_pair_state_codes": [
+        93
+      ]
+    },
+    {
+      "display": 73,
+      "up_pair_state_codes": [
+        94
+      ],
+      "down_pair_state_codes": [
+        94
+      ]
+    },
+    {
+      "display": 74,
+      "up_pair_state_codes": [
+        95
+      ],
+      "down_pair_state_codes": [
+        95
+      ]
+    },
+    {
+      "display": 75,
+      "up_pair_state_codes": [
+        96
+      ],
+      "down_pair_state_codes": [
+        96
+      ]
+    },
+    {
+      "display": 76,
+      "up_pair_state_codes": [
+        97
+      ],
+      "down_pair_state_codes": [
+        98
+      ]
+    },
+    {
+      "display": 77,
+      "up_pair_state_codes": [
+        99
+      ],
+      "down_pair_state_codes": [
+        99
+      ]
+    },
+    {
+      "display": 78,
+      "up_pair_state_codes": [
+        100
+      ],
+      "down_pair_state_codes": [
+        100
+      ]
+    },
+    {
+      "display": 79,
+      "up_pair_state_codes": [
+        101
+      ],
+      "down_pair_state_codes": [
+        102
+      ]
+    },
+    {
+      "display": 80,
+      "up_pair_state_codes": [
+        103
+      ],
+      "down_pair_state_codes": [
+        103
+      ]
+    },
+    {
+      "display": 81,
+      "up_pair_state_codes": [
+        104
+      ],
+      "down_pair_state_codes": [
+        104
+      ]
+    },
+    {
+      "display": 82,
+      "up_pair_state_codes": [
+        105
+      ],
+      "down_pair_state_codes": [
+        105
+      ]
+    },
+    {
+      "display": 83,
+      "up_pair_state_codes": [
+        106
+      ],
+      "down_pair_state_codes": [
+        107
+      ]
+    },
+    {
+      "display": 84,
+      "up_pair_state_codes": [
+        108
+      ],
+      "down_pair_state_codes": [
+        108
+      ]
+    },
+    {
+      "display": 85,
+      "up_pair_state_codes": [
+        109
+      ],
+      "down_pair_state_codes": [
+        109
+      ]
+    },
+    {
+      "display": 86,
+      "up_pair_state_codes": [
+        110
+      ],
+      "down_pair_state_codes": [
+        111
+      ]
+    },
+    {
+      "display": 87,
+      "up_pair_state_codes": [
+        112
+      ],
+      "down_pair_state_codes": [
+        112
+      ]
+    },
+    {
+      "display": 88,
+      "up_pair_state_codes": [
+        113
+      ],
+      "down_pair_state_codes": [
+        113
+      ]
+    },
+    {
+      "display": 89,
+      "up_pair_state_codes": [
+        114
+      ],
+      "down_pair_state_codes": [
+        114
+      ]
+    },
+    {
+      "display": 90,
+      "up_pair_state_codes": [
+        115
+      ],
+      "down_pair_state_codes": [
+        116
+      ]
+    },
+    {
+      "display": 91,
+      "up_pair_state_codes": [
+        117
+      ],
+      "down_pair_state_codes": [
+        117
+      ]
+    },
+    {
+      "display": 92,
+      "up_pair_state_codes": [
+        118
+      ],
+      "down_pair_state_codes": [
+        118
+      ]
+    },
+    {
+      "display": 93,
+      "up_pair_state_codes": [
+        119
+      ],
+      "down_pair_state_codes": [
+        119
+      ]
+    },
+    {
+      "display": 94,
+      "up_pair_state_codes": [
+        120
+      ],
+      "down_pair_state_codes": [
+        121
+      ]
+    },
+    {
+      "display": 95,
+      "up_pair_state_codes": [
+        122
+      ],
+      "down_pair_state_codes": [
+        122
+      ]
+    },
+    {
+      "display": 96,
+      "up_pair_state_codes": [
+        123
+      ],
+      "down_pair_state_codes": [
+        123
+      ]
+    },
+    {
+      "display": 97,
+      "up_pair_state_codes": [
+        124
+      ],
+      "down_pair_state_codes": [
+        125
+      ]
+    },
+    {
+      "display": 98,
+      "up_pair_state_codes": [
+        126
+      ],
+      "down_pair_state_codes": [
+        126
+      ]
+    },
+    {
+      "display": 99,
+      "up_pair_state_codes": [
+        127
+      ],
+      "down_pair_state_codes": []
+    }
+  ],
+  "pair_states": [
+    {
+      "pair_state_code": 0,
+      "gpr_6c": "0x7FFFFF",
+      "gpr_6d": "0x000000",
+      "display_values": [
+        0
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 1,
+      "gpr_6c": "0x7EFFFF",
+      "gpr_6d": "0x010000",
+      "display_values": [
+        1
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 2,
+      "gpr_6c": "0x7DFFFF",
+      "gpr_6d": "0x020000",
+      "display_values": [
+        1
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 3,
+      "gpr_6c": "0x7CFFFF",
+      "gpr_6d": "0x030000",
+      "display_values": [
+        2
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 4,
+      "gpr_6c": "0x7BFFFF",
+      "gpr_6d": "0x040000",
+      "display_values": [
+        3
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 5,
+      "gpr_6c": "0x7AFFFF",
+      "gpr_6d": "0x050000",
+      "display_values": [
+        4
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 6,
+      "gpr_6c": "0x79FFFF",
+      "gpr_6d": "0x060000",
+      "display_values": [
+        4
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 7,
+      "gpr_6c": "0x78FFFF",
+      "gpr_6d": "0x070000",
+      "display_values": [
+        5
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 8,
+      "gpr_6c": "0x77FFFF",
+      "gpr_6d": "0x080000",
+      "display_values": [
+        6
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 9,
+      "gpr_6c": "0x76FFFF",
+      "gpr_6d": "0x090000",
+      "display_values": [
+        7
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 10,
+      "gpr_6c": "0x75FFFF",
+      "gpr_6d": "0x0A0000",
+      "display_values": [
+        8
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 11,
+      "gpr_6c": "0x74FFFF",
+      "gpr_6d": "0x0B0000",
+      "display_values": [
+        8
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 12,
+      "gpr_6c": "0x73FFFF",
+      "gpr_6d": "0x0C0000",
+      "display_values": [
+        9
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 13,
+      "gpr_6c": "0x72FFFF",
+      "gpr_6d": "0x0D0000",
+      "display_values": [
+        10
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 14,
+      "gpr_6c": "0x71FFFF",
+      "gpr_6d": "0x0E0000",
+      "display_values": [
+        11
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 15,
+      "gpr_6c": "0x70FFFF",
+      "gpr_6d": "0x0F0000",
+      "display_values": [
+        12
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 16,
+      "gpr_6c": "0x6FFFFF",
+      "gpr_6d": "0x100000",
+      "display_values": [
+        12
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 17,
+      "gpr_6c": "0x6EFFFF",
+      "gpr_6d": "0x110000",
+      "display_values": [
+        13
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 18,
+      "gpr_6c": "0x6DFFFF",
+      "gpr_6d": "0x120000",
+      "display_values": [
+        14
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 19,
+      "gpr_6c": "0x6CFFFF",
+      "gpr_6d": "0x130000",
+      "display_values": [
+        15
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 20,
+      "gpr_6c": "0x6BFFFF",
+      "gpr_6d": "0x140000",
+      "display_values": [
+        15
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 21,
+      "gpr_6c": "0x6AFFFF",
+      "gpr_6d": "0x150000",
+      "display_values": [
+        16
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 22,
+      "gpr_6c": "0x69FFFF",
+      "gpr_6d": "0x160000",
+      "display_values": [
+        17
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 23,
+      "gpr_6c": "0x68FFFF",
+      "gpr_6d": "0x170000",
+      "display_values": [
+        18
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 24,
+      "gpr_6c": "0x67FFFF",
+      "gpr_6d": "0x180000",
+      "display_values": [
+        19
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 25,
+      "gpr_6c": "0x66FFFF",
+      "gpr_6d": "0x190000",
+      "display_values": [
+        19
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 26,
+      "gpr_6c": "0x65FFFF",
+      "gpr_6d": "0x1A0000",
+      "display_values": [
+        20
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 27,
+      "gpr_6c": "0x64FFFF",
+      "gpr_6d": "0x1B0000",
+      "display_values": [
+        21
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 28,
+      "gpr_6c": "0x63FFFF",
+      "gpr_6d": "0x1C0000",
+      "display_values": [
+        22
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 29,
+      "gpr_6c": "0x62FFFF",
+      "gpr_6d": "0x1D0000",
+      "display_values": [
+        22
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 30,
+      "gpr_6c": "0x61FFFF",
+      "gpr_6d": "0x1E0000",
+      "display_values": [
+        23
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 31,
+      "gpr_6c": "0x60FFFF",
+      "gpr_6d": "0x1F0000",
+      "display_values": [
+        24
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 32,
+      "gpr_6c": "0x5FFFFF",
+      "gpr_6d": "0x200000",
+      "display_values": [
+        25
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 33,
+      "gpr_6c": "0x5EFFFF",
+      "gpr_6d": "0x210000",
+      "display_values": [
+        26
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 34,
+      "gpr_6c": "0x5DFFFF",
+      "gpr_6d": "0x220000",
+      "display_values": [
+        26
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 35,
+      "gpr_6c": "0x5CFFFF",
+      "gpr_6d": "0x230000",
+      "display_values": [
+        27
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 36,
+      "gpr_6c": "0x5BFFFF",
+      "gpr_6d": "0x240000",
+      "display_values": [
+        28
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 37,
+      "gpr_6c": "0x5AFFFF",
+      "gpr_6d": "0x250000",
+      "display_values": [
+        29
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 38,
+      "gpr_6c": "0x59FFFF",
+      "gpr_6d": "0x260000",
+      "display_values": [
+        29
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 39,
+      "gpr_6c": "0x58FFFF",
+      "gpr_6d": "0x270000",
+      "display_values": [
+        30
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 40,
+      "gpr_6c": "0x57FFFF",
+      "gpr_6d": "0x280000",
+      "display_values": [
+        31
+      ],
+      "directions": [
+        "down",
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 41,
+      "gpr_6c": "0x56FFFF",
+      "gpr_6d": "0x290000",
+      "display_values": [
+        32
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 42,
+      "gpr_6c": "0x55FFFF",
+      "gpr_6d": "0x2A0000",
+      "display_values": [
+        33
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 43,
+      "gpr_6c": "0x54FFFF",
+      "gpr_6d": "0x2B0000",
+      "display_values": [
+        33
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 44,
+      "gpr_6c": "0x53FFFF",
+      "gpr_6d": "0x2C0000",
+      "display_values": [
+        34
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 45,
+      "gpr_6c": "0x52FFFF",
+      "gpr_6d": "0x2D0000",
+      "display_values": [
+        35
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 46,
+      "gpr_6c": "0x51FFFF",
+      "gpr_6d": "0x2E0000",
+      "display_values": [
+        36
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 47,
+      "gpr_6c": "0x50FFFF",
+      "gpr_6d": "0x2F0000",
+      "display_values": [
+        36
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 48,
+      "gpr_6c": "0x4FFFFF",
+      "gpr_6d": "0x300000",
+      "display_values": [
+        37
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 49,
+      "gpr_6c": "0x4EFFFF",
+      "gpr_6d": "0x310000",
+      "display_values": [
+        38
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 50,
+      "gpr_6c": "0x4DFFFF",
+      "gpr_6d": "0x320000",
+      "display_values": [
+        39
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 51,
+      "gpr_6c": "0x4CFFFF",
+      "gpr_6d": "0x330000",
+      "display_values": [
+        40
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 52,
+      "gpr_6c": "0x4BFFFF",
+      "gpr_6d": "0x340000",
+      "display_values": [
+        40
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 53,
+      "gpr_6c": "0x4AFFFF",
+      "gpr_6d": "0x350000",
+      "display_values": [
+        41
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 54,
+      "gpr_6c": "0x49FFFF",
+      "gpr_6d": "0x360000",
+      "display_values": [
+        42
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 55,
+      "gpr_6c": "0x48FFFF",
+      "gpr_6d": "0x370000",
+      "display_values": [
+        43
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 56,
+      "gpr_6c": "0x47FFFF",
+      "gpr_6d": "0x380000",
+      "display_values": [
+        44
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 57,
+      "gpr_6c": "0x46FFFF",
+      "gpr_6d": "0x390000",
+      "display_values": [
+        44
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 58,
+      "gpr_6c": "0x45FFFF",
+      "gpr_6d": "0x3A0000",
+      "display_values": [
+        45
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 59,
+      "gpr_6c": "0x44FFFF",
+      "gpr_6d": "0x3B0000",
+      "display_values": [
+        46
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 60,
+      "gpr_6c": "0x43FFFF",
+      "gpr_6d": "0x3C0000",
+      "display_values": [
+        47
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 61,
+      "gpr_6c": "0x42FFFF",
+      "gpr_6d": "0x3D0000",
+      "display_values": [
+        47
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 62,
+      "gpr_6c": "0x41FFFF",
+      "gpr_6d": "0x3E0000",
+      "display_values": [
+        48
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 63,
+      "gpr_6c": "0x40FFFF",
+      "gpr_6d": "0x3F0000",
+      "display_values": [
+        49
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 64,
+      "gpr_6c": "0x3FFFFF",
+      "gpr_6d": "0x400000",
+      "display_values": [
+        50
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 65,
+      "gpr_6c": "0x3EFFFF",
+      "gpr_6d": "0x410000",
+      "display_values": [
+        51
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 66,
+      "gpr_6c": "0x3DFFFF",
+      "gpr_6d": "0x420000",
+      "display_values": [
+        51
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 67,
+      "gpr_6c": "0x3CFFFF",
+      "gpr_6d": "0x430000",
+      "display_values": [
+        52
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 68,
+      "gpr_6c": "0x3BFFFF",
+      "gpr_6d": "0x440000",
+      "display_values": [
+        53
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 69,
+      "gpr_6c": "0x3AFFFF",
+      "gpr_6d": "0x450000",
+      "display_values": [
+        54
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 70,
+      "gpr_6c": "0x39FFFF",
+      "gpr_6d": "0x460000",
+      "display_values": [
+        54
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 71,
+      "gpr_6c": "0x38FFFF",
+      "gpr_6d": "0x470000",
+      "display_values": [
+        55
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 72,
+      "gpr_6c": "0x37FFFF",
+      "gpr_6d": "0x480000",
+      "display_values": [
+        56
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 73,
+      "gpr_6c": "0x36FFFF",
+      "gpr_6d": "0x490000",
+      "display_values": [
+        57
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 74,
+      "gpr_6c": "0x35FFFF",
+      "gpr_6d": "0x4A0000",
+      "display_values": [
+        58
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 75,
+      "gpr_6c": "0x34FFFF",
+      "gpr_6d": "0x4B0000",
+      "display_values": [
+        58
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 76,
+      "gpr_6c": "0x33FFFF",
+      "gpr_6d": "0x4C0000",
+      "display_values": [
+        59
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 77,
+      "gpr_6c": "0x32FFFF",
+      "gpr_6d": "0x4D0000",
+      "display_values": [
+        60
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 78,
+      "gpr_6c": "0x31FFFF",
+      "gpr_6d": "0x4E0000",
+      "display_values": [
+        61
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 79,
+      "gpr_6c": "0x30FFFF",
+      "gpr_6d": "0x4F0000",
+      "display_values": [
+        62
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 80,
+      "gpr_6c": "0x2FFFFF",
+      "gpr_6d": "0x500000",
+      "display_values": [
+        62
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 81,
+      "gpr_6c": "0x2EFFFF",
+      "gpr_6d": "0x510000",
+      "display_values": [
+        63
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 82,
+      "gpr_6c": "0x2DFFFF",
+      "gpr_6d": "0x520000",
+      "display_values": [
+        64
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 83,
+      "gpr_6c": "0x2CFFFF",
+      "gpr_6d": "0x530000",
+      "display_values": [
+        65
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 84,
+      "gpr_6c": "0x2BFFFF",
+      "gpr_6d": "0x540000",
+      "display_values": [
+        65
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 85,
+      "gpr_6c": "0x2AFFFF",
+      "gpr_6d": "0x550000",
+      "display_values": [
+        66
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 86,
+      "gpr_6c": "0x29FFFF",
+      "gpr_6d": "0x560000",
+      "display_values": [
+        67
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 87,
+      "gpr_6c": "0x28FFFF",
+      "gpr_6d": "0x570000",
+      "display_values": [
+        68
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 88,
+      "gpr_6c": "0x27FFFF",
+      "gpr_6d": "0x580000",
+      "display_values": [
+        69
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 89,
+      "gpr_6c": "0x26FFFF",
+      "gpr_6d": "0x590000",
+      "display_values": [
+        69
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 90,
+      "gpr_6c": "0x25FFFF",
+      "gpr_6d": "0x5A0000",
+      "display_values": [
+        70
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 91,
+      "gpr_6c": "0x24FFFF",
+      "gpr_6d": "0x5B0000",
+      "display_values": [
+        71
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 92,
+      "gpr_6c": "0x23FFFF",
+      "gpr_6d": "0x5C0000",
+      "display_values": [
+        72
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 93,
+      "gpr_6c": "0x22FFFF",
+      "gpr_6d": "0x5D0000",
+      "display_values": [
+        72
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 94,
+      "gpr_6c": "0x21FFFF",
+      "gpr_6d": "0x5E0000",
+      "display_values": [
+        73
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 95,
+      "gpr_6c": "0x20FFFF",
+      "gpr_6d": "0x5F0000",
+      "display_values": [
+        74
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 96,
+      "gpr_6c": "0x1FFFFF",
+      "gpr_6d": "0x600000",
+      "display_values": [
+        75
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 97,
+      "gpr_6c": "0x1EFFFF",
+      "gpr_6d": "0x610000",
+      "display_values": [
+        76
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 98,
+      "gpr_6c": "0x1DFFFF",
+      "gpr_6d": "0x620000",
+      "display_values": [
+        76
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 99,
+      "gpr_6c": "0x1CFFFF",
+      "gpr_6d": "0x630000",
+      "display_values": [
+        77
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 100,
+      "gpr_6c": "0x1BFFFF",
+      "gpr_6d": "0x640000",
+      "display_values": [
+        78
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 101,
+      "gpr_6c": "0x1AFFFF",
+      "gpr_6d": "0x650000",
+      "display_values": [
+        79
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 102,
+      "gpr_6c": "0x19FFFF",
+      "gpr_6d": "0x660000",
+      "display_values": [
+        79
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 103,
+      "gpr_6c": "0x18FFFF",
+      "gpr_6d": "0x670000",
+      "display_values": [
+        80
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 104,
+      "gpr_6c": "0x17FFFF",
+      "gpr_6d": "0x680000",
+      "display_values": [
+        81
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 105,
+      "gpr_6c": "0x16FFFF",
+      "gpr_6d": "0x690000",
+      "display_values": [
+        82
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 106,
+      "gpr_6c": "0x15FFFF",
+      "gpr_6d": "0x6A0000",
+      "display_values": [
+        83
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 107,
+      "gpr_6c": "0x14FFFF",
+      "gpr_6d": "0x6B0000",
+      "display_values": [
+        83
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 108,
+      "gpr_6c": "0x13FFFF",
+      "gpr_6d": "0x6C0000",
+      "display_values": [
+        84
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 109,
+      "gpr_6c": "0x12FFFF",
+      "gpr_6d": "0x6D0000",
+      "display_values": [
+        85
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 110,
+      "gpr_6c": "0x11FFFF",
+      "gpr_6d": "0x6E0000",
+      "display_values": [
+        86
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 111,
+      "gpr_6c": "0x10FFFF",
+      "gpr_6d": "0x6F0000",
+      "display_values": [
+        86
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 112,
+      "gpr_6c": "0x0FFFFF",
+      "gpr_6d": "0x700000",
+      "display_values": [
+        87
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 113,
+      "gpr_6c": "0x0EFFFF",
+      "gpr_6d": "0x710000",
+      "display_values": [
+        88
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 114,
+      "gpr_6c": "0x0DFFFF",
+      "gpr_6d": "0x720000",
+      "display_values": [
+        89
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 115,
+      "gpr_6c": "0x0CFFFF",
+      "gpr_6d": "0x730000",
+      "display_values": [
+        90
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 116,
+      "gpr_6c": "0x0BFFFF",
+      "gpr_6d": "0x740000",
+      "display_values": [
+        90
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 117,
+      "gpr_6c": "0x0AFFFF",
+      "gpr_6d": "0x750000",
+      "display_values": [
+        91
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 118,
+      "gpr_6c": "0x09FFFF",
+      "gpr_6d": "0x760000",
+      "display_values": [
+        92
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 119,
+      "gpr_6c": "0x08FFFF",
+      "gpr_6d": "0x770000",
+      "display_values": [
+        93
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 120,
+      "gpr_6c": "0x07FFFF",
+      "gpr_6d": "0x780000",
+      "display_values": [
+        94
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 121,
+      "gpr_6c": "0x06FFFF",
+      "gpr_6d": "0x790000",
+      "display_values": [
+        94
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 122,
+      "gpr_6c": "0x05FFFF",
+      "gpr_6d": "0x7A0000",
+      "display_values": [
+        95
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 123,
+      "gpr_6c": "0x04FFFF",
+      "gpr_6d": "0x7B0000",
+      "display_values": [
+        96
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 124,
+      "gpr_6c": "0x03FFFF",
+      "gpr_6d": "0x7C0000",
+      "display_values": [
+        97
+      ],
+      "directions": [
+        "up"
+      ]
+    },
+    {
+      "pair_state_code": 125,
+      "gpr_6c": "0x02FFFF",
+      "gpr_6d": "0x7D0000",
+      "display_values": [
+        97
+      ],
+      "directions": [
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 126,
+      "gpr_6c": "0x01FFFF",
+      "gpr_6d": "0x7E0000",
+      "display_values": [
+        98
+      ],
+      "directions": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "pair_state_code": 127,
+      "gpr_6c": "0x00FFFF",
+      "gpr_6d": "0x7F0000",
+      "display_values": [
+        99
+      ],
+      "directions": [
+        "up"
+      ]
+    }
+  ],
+  "coverage": {
+    "planned_transitions": 200,
+    "captured_pair_transitions": 198,
+    "pair_states": 128,
+    "display_values": 100,
+    "directional_duplicate_displays": [
+      1,
+      4,
+      8,
+      12,
+      15,
+      19,
+      22,
+      26,
+      29,
+      33,
+      36,
+      40,
+      44,
+      47,
+      51,
+      54,
+      58,
+      62,
+      65,
+      69,
+      72,
+      76,
+      79,
+      83,
+      86,
+      90,
+      94,
+      97
+    ],
+    "missing_step_done_markers": 2,
+    "other_register_writes": "19 transitions also include non-pair writes. The map is for the 0x6C/0x6D pair only; 0x7C/0x7D and other callback effects remain unassigned."
+  },
+  "limits": [
+    "The dispatch trace covers HFD 31→32 only; complete pair state coverage comes from the existing full-range OS capture, with direct callback corroboration at one transition.",
+    "No production VST integration, saved-state behavior, Force audio verification, other HALL variation coverage, or original-signal semantic proof is claimed."
+  ]
+}
