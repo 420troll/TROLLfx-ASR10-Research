@@ -1,0 +1,626 @@
+{
+  "schema": "trollfx.asr10.hall_gpr_pipeline_cross_reference.v1",
+  "scope": {
+    "program": "ROM-01 HALL REVERB",
+    "program_word_count": 89,
+    "variation": 1,
+    "purpose": "Decoded instruction-consumer cross-reference; no musical semantics inferred from the instruction listing."
+  },
+  "provenance": {
+    "decoded_listing_private_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall-program-private.lst",
+    "decoded_listing_sha256": "569ff6c8f77e9ec5695bf64d956c7d86a6bb67339b3dbeec79bea2c12f0ef374",
+    "pc02_pipeline_analysis_private_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_cross_reference.json",
+    "pc02_pipeline_analysis_sha256": "6126725b6b6c5b7bf2fce462b9cb6ba7377cddefa410118646fa36f2f4dd4fc9",
+    "variation1_os_write_map_private_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/variation1_detune_predelay_handler_write_map.json",
+    "variation1_os_write_map_sha256": "587191ce03ffc25b7b95595d60305c152f3c79959a3be203df595e52224e0d21",
+    "decoder_source_commit": "e29cb8aa507abe10e2117cba374ee0c61d2a90f4",
+    "decoder_source_blob": "6298510e2a86a7c98f103928c454e2ba310f1162"
+  },
+  "pipeline_model": {
+    "ram_read_latency": "A RAM read issued at instruction slot p reaches DIL two instruction slots later (p+2) in the referenced simulator model.",
+    "alu_mac_result_latency": "ALU and MAC results are committed through a one-instruction-slot pipeline; operands for the current slot are read before the prior slot result is committed per the simulator cycle ordering.",
+    "implicit_offset": "Every instruction slot uses the GPR whose index equals the PC as its address offset when that instruction performs a RAM access. This address role is separate from explicit ALU/MAC operand use.",
+    "timing_provenance": "Simulator source cycle-order comments and PC02 cross-reference; this is emulator/model evidence, not a new hardware capture."
+  },
+  "gpr_consumers": [
+    {
+      "gpr": "0x00",
+      "explicit_consumers": [
+        {
+          "pc": "0x27",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5f*g00 -> g5f",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x27]"
+        },
+        {
+          "pc": "0x54",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5f*g00 -> g5f",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x54]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x00",
+        "ram_control": "rdD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DIFFUSION"
+        ],
+        "status": "OS capture correlation only; no exclusive semantic assignment."
+      }
+    },
+    {
+      "gpr": "0x01",
+      "explicit_consumers": [],
+      "implicit_offset_slot": {
+        "pc": "0x01",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL PRE-DELAY TIME"
+        ],
+        "status": "Strong transition correlation; ordering/function not proven."
+      }
+    },
+    {
+      "gpr": "0x02",
+      "explicit_consumers": [],
+      "implicit_offset_slot": {
+        "pc": "0x02",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL HI FREQ BANDWIDTH"
+        ],
+        "status": "Capture-correlated implicit delay address offset; instruction schedule does not show the slot-02 returned sample consumed by adjacent arithmetic."
+      }
+    },
+    {
+      "gpr": "0x03",
+      "explicit_consumers": [
+        {
+          "pc": "0x11",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5d*g03 -> g5d",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x11]"
+        },
+        {
+          "pc": "0x1B",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5d*g03 -> g5d",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x1B]"
+        },
+        {
+          "pc": "0x2E",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5d*g03 -> g5d",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x2E]"
+        },
+        {
+          "pc": "0x48",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5d*g03 -> g5d",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x48]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x03",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DECAY TIME",
+          "HALL LOW FREQ DECAY"
+        ],
+        "status": "Observed in joint DECAY/LFD five-register transactions; no separate coefficient semantics inferred."
+      }
+    },
+    {
+      "gpr": "0x04",
+      "explicit_consumers": [
+        {
+          "pc": "0x10",
+          "alu_operation": "MOV MACH,DIL -> MACH",
+          "mac_operation": "MAC+ DIL*g04 -> ZERO+DOL",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x10]"
+        },
+        {
+          "pc": "0x1A",
+          "alu_operation": "MOV MACH,DIL -> MACH",
+          "mac_operation": "MAC+ DIL*g04 -> ZERO+DOL",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x1A]"
+        },
+        {
+          "pc": "0x2D",
+          "alu_operation": "MOV MACH,DIL -> MACH",
+          "mac_operation": "MAC+ DIL*g04 -> ZERO+DOL",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x2D]"
+        },
+        {
+          "pc": "0x47",
+          "alu_operation": "MOV MACH,DIL -> MACH",
+          "mac_operation": "MAC+ DIL*g04 -> ZERO+DOL",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x47]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x04",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DECAY TIME",
+          "HALL LOW FREQ DECAY"
+        ],
+        "status": "Observed in joint DECAY/LFD five-register transactions; no separate coefficient semantics inferred."
+      }
+    },
+    {
+      "gpr": "0x05",
+      "explicit_consumers": [
+        {
+          "pc": "0x0F",
+          "alu_operation": "MOV g5d,DIL -> g5d",
+          "mac_operation": "MAC DIL*g05 -> ZERO",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x0F]"
+        },
+        {
+          "pc": "0x19",
+          "alu_operation": "MOV g5d,DIL -> g5d",
+          "mac_operation": "MAC DIL*g05 -> ZERO",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x19]"
+        },
+        {
+          "pc": "0x2C",
+          "alu_operation": "MOV g5d,DIL -> g5d",
+          "mac_operation": "MAC DIL*g05 -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x2C]"
+        },
+        {
+          "pc": "0x46",
+          "alu_operation": "MOV g5d,DIL -> g5d",
+          "mac_operation": "MAC DIL*g05 -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x46]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x05",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DECAY TIME",
+          "HALL LOW FREQ DECAY"
+        ],
+        "status": "Observed in joint DECAY/LFD five-register transactions; no separate coefficient semantics inferred."
+      }
+    },
+    {
+      "gpr": "0x07",
+      "explicit_consumers": [
+        {
+          "pc": "0x21",
+          "alu_operation": "MOV g5d,MACH -> g5d",
+          "mac_operation": "MAC+ DIL*g07 -> ZERO+DOL",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x21]"
+        },
+        {
+          "pc": "0x4E",
+          "alu_operation": "MOV g5d,MACH -> g5d",
+          "mac_operation": "MAC+ DIL*g07 -> ZERO+DOL",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x4E]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x07",
+        "ram_control": "rdD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DIFFUSION"
+        ],
+        "status": "OS capture correlation only; no exclusive semantic assignment."
+      }
+    },
+    {
+      "gpr": "0x08",
+      "explicit_consumers": [],
+      "implicit_offset_slot": {
+        "pc": "0x08",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL PRE-DELAY TIME"
+        ],
+        "status": "Strong transition correlation; ordering/function not proven."
+      }
+    },
+    {
+      "gpr": "0x09",
+      "explicit_consumers": [
+        {
+          "pc": "0x23",
+          "alu_operation": "SUB g5f,g67 -> g5f",
+          "mac_operation": "MAC+ g5d*g09 -> g5d",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x23]"
+        },
+        {
+          "pc": "0x50",
+          "alu_operation": "SUB g5f,g66 -> g5f",
+          "mac_operation": "MAC+ g5d*g09 -> g5d",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x50]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x09",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DIFFUSION"
+        ],
+        "status": "OS capture correlation only; no exclusive semantic assignment."
+      }
+    },
+    {
+      "gpr": "0x0A",
+      "explicit_consumers": [
+        {
+          "pc": "0x22",
+          "alu_operation": "MOV g5f,g63 -> g5f",
+          "mac_operation": "MAC DIL*g0a -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x22]"
+        },
+        {
+          "pc": "0x4F",
+          "alu_operation": "MOV g5f,g60 -> g5f",
+          "mac_operation": "MAC DIL*g0a -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x4F]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x0A",
+        "ram_control": "rdD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DIFFUSION"
+        ],
+        "status": "OS capture correlation only; no exclusive semantic assignment."
+      }
+    },
+    {
+      "gpr": "0x0B",
+      "explicit_consumers": [
+        {
+          "pc": "0x26",
+          "alu_operation": "MOV MACH,g67 -> MACH",
+          "mac_operation": "MAC+ g5e*g0b -> +DOL",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x26]"
+        },
+        {
+          "pc": "0x53",
+          "alu_operation": "MOV MACH,g66 -> MACH",
+          "mac_operation": "MAC+ g5e*g0b -> +DOL",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x53]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x0B",
+        "ram_control": "rdD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DIFFUSION"
+        ],
+        "status": "OS capture correlation only; no exclusive semantic assignment."
+      }
+    },
+    {
+      "gpr": "0x0C",
+      "explicit_consumers": [
+        {
+          "pc": "0x25",
+          "alu_operation": "MOV MACH,g5d -> MACH",
+          "mac_operation": "MAC+ g5d*g0c -> +DOL",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x25]"
+        },
+        {
+          "pc": "0x52",
+          "alu_operation": "MOV MACH,g5d -> MACH",
+          "mac_operation": "MAC+ g5d*g0c -> +DOL",
+          "ram_control": "wrD",
+          "implicit_offset_register": "GPR[0x52]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x0C",
+        "ram_control": "dumpD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DIFFUSION"
+        ],
+        "status": "OS capture correlation only; no exclusive semantic assignment."
+      }
+    },
+    {
+      "gpr": "0x14",
+      "explicit_consumers": [
+        {
+          "pc": "0x24",
+          "alu_operation": "MOV g5e,DIL -> g5e",
+          "mac_operation": "MAC DIL*g14 -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x24]"
+        },
+        {
+          "pc": "0x51",
+          "alu_operation": "MOV g5e,DIL -> g5e",
+          "mac_operation": "MAC DIL*g14 -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x51]"
+        }
+      ],
+      "implicit_offset_slot": {
+        "pc": "0x14",
+        "ram_control": "rdD",
+        "note": "The slot uses GPR[PC] as its RAM offset if the decoded RAM control accesses memory; this is independent of explicit ALU/MAC use."
+      },
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DIFFUSION"
+        ],
+        "status": "OS capture correlation only; no exclusive semantic assignment."
+      }
+    },
+    {
+      "gpr": "0x5B",
+      "explicit_consumers": [
+        {
+          "pc": "0x20",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5b*g65 -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x20]"
+        },
+        {
+          "pc": "0x4D",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g5b*g62 -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x4D]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DECAY TIME",
+          "HALL LOW FREQ DECAY"
+        ],
+        "status": "Observed in joint DECAY/LFD five-register transactions; both parameters affect this destination in tested grid."
+      }
+    },
+    {
+      "gpr": "0x68",
+      "explicit_consumers": [
+        {
+          "pc": "0x37",
+          "alu_operation": "ADD g15,MACH -> g15",
+          "mac_operation": "MAC g68*g15 -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x37]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DETUNE AMT"
+        ],
+        "status": "Strong OS transition correlation over captured range; exact handler transaction and coefficient semantics unconfirmed."
+      }
+    },
+    {
+      "gpr": "0x6A",
+      "explicit_consumers": [
+        {
+          "pc": "0x36",
+          "alu_operation": "MOV g59,g24 -> g59",
+          "mac_operation": "MAC g1c*g6a -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x36]"
+        },
+        {
+          "pc": "0x39",
+          "alu_operation": "MOV g41,g59 -> g41",
+          "mac_operation": "MAC g15*g6a -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x39]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DETUNE RATE"
+        ],
+        "status": "Strong OS transition correlation over captured range; exact handler transaction and coefficient semantics unconfirmed."
+      }
+    },
+    {
+      "gpr": "0x6C",
+      "explicit_consumers": [
+        {
+          "pc": "0x28",
+          "alu_operation": "MOV g5d,DIL -> g5d",
+          "mac_operation": "MAC DIL*g6c -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x28]"
+        },
+        {
+          "pc": "0x55",
+          "alu_operation": "MOV g5d,DIL -> g5d",
+          "mac_operation": "MAC DIL*g6c -> ZERO",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x55]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL HI FREQ DAMPING (candidate group)"
+        ],
+        "status": "Consumer identified; association with HFD is a candidate grouping, not a recovered formula or confirmed complete transaction."
+      }
+    },
+    {
+      "gpr": "0x6D",
+      "explicit_consumers": [
+        {
+          "pc": "0x29",
+          "alu_operation": "MOV g63,g5f -> g63",
+          "mac_operation": "MAC+ g64*g6d -> g64",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x29]"
+        },
+        {
+          "pc": "0x56",
+          "alu_operation": "MOV g60,g5f -> g60",
+          "mac_operation": "MAC+ g61*g6d -> g61",
+          "ram_control": "rdD",
+          "implicit_offset_register": "GPR[0x56]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL HI FREQ DAMPING (candidate group)"
+        ],
+        "status": "Consumer identified; association with HFD is a candidate grouping, not a recovered formula or confirmed complete transaction."
+      }
+    },
+    {
+      "gpr": "0x6E",
+      "explicit_consumers": [
+        {
+          "pc": "0x1F",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g6e*g64 -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x1F]"
+        },
+        {
+          "pc": "0x4C",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC+ g6e*g61 -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x4C]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL DECAY TIME"
+        ],
+        "status": "OS transition capture correlated; shared five-GPR block; exact musical role beyond operation dataflow not inferred."
+      }
+    },
+    {
+      "gpr": "0x7C",
+      "explicit_consumers": [
+        {
+          "pc": "0x04",
+          "alu_operation": "ADD g6b,MACH -> g6b",
+          "mac_operation": "MAC g7c*SER0R -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x04]"
+        },
+        {
+          "pc": "0x0C",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC g7c*SER0L -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x0C]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL HI FREQ DAMPING (edit-associated activity only)"
+        ],
+        "status": "Present in edit window and absent in matched no-edit interval; purpose and coefficient relationship unresolved."
+      }
+    },
+    {
+      "gpr": "0x7D",
+      "explicit_consumers": [
+        {
+          "pc": "0x01",
+          "alu_operation": "MOV ZERO,ZERO -> ZERO",
+          "mac_operation": "MAC g7d*SER0R -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x01]"
+        },
+        {
+          "pc": "0x08",
+          "alu_operation": "MOV g69,g79 -> g69",
+          "mac_operation": "MAC+ g7d*SER0L -> +DOL",
+          "ram_control": "dumpD",
+          "implicit_offset_register": "GPR[0x08]"
+        }
+      ],
+      "implicit_offset_slot": null,
+      "observed_parameter_correlations": {
+        "parameters": [
+          "HALL HI FREQ DAMPING (edit-associated activity only)"
+        ],
+        "status": "Present in edit window and absent in matched no-edit interval; loader writes also observed; purpose and coefficient relationship unresolved."
+      }
+    }
+  ],
+  "correlation_limits": [
+    "Explicit operations describe decoded dataflow only; they do not establish musical parameter meaning or coefficient formulas.",
+    "An OS capture correlated with a GPR is not proof that the GPR is exclusively consumed by that parameter.",
+    "The PC02 HFBW-correlated GPR is an implicit delay-line address offset in this program image, not an explicit ALU/MAC operand. Its returned sample is not shown consumed by adjacent arithmetic in the available schedule analysis.",
+    "GPR 0x7C/0x7D writes are edit-associated in the matched HFD trace, but their semantic purpose remains unresolved; do not label their ramps HFD coefficients.",
+    "No instruction bytes, original program payload, ROM, firmware, or proprietary assets are embedded in this artifact."
+  ]
+}
