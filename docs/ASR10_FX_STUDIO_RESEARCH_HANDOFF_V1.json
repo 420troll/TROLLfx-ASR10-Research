@@ -1,0 +1,5676 @@
+{
+  "schema": "trollfx-asr10-research-to-fx-studio-handoff-v1",
+  "handoff_version": "1.0.0",
+  "generated_utc": "2026-11-27",
+  "source_repository": {
+    "url": "https://github.com/420troll/TROLLfx-ASR10-Research",
+    "local_worktree": "/home/gamer/worktrees/asr10-touchscreen-first",
+    "source_commit": "21b42cc6a63e574fe3d77994a04a4bb58cbdea03",
+    "scope": "DSP research/evidence; not the ASRemu/FX Studio implementation repository"
+  },
+  "target_project": {
+    "name": "TROLLfx ASR-10 FX Studio / ASRemu",
+    "local_path": "/home/gamer/TROLLfx-ASR10-FX-Studio",
+    "catalog_path": "catalog/effects.json",
+    "catalog_sha256": "a332389a725a8399c5d71502b512adced026d54526274bbd3de78bfcb816ca10",
+    "current_git_state": "new project has no baseline commit yet; handoff is copied as local metadata; do not copy asset build directory"
+  },
+  "consumer_contract": {
+    "effect_identity": "Use target catalog/effects.json as the sole slot/name/category/runtime identity source. The embedded 50 descriptors are a snapshot for cross-check only.",
+    "parameter_identity": "Use effect-slot-qualified internal parameter IDs in Studio. Old VST2 host indices/IDs in production_parameter_mappings are provenance only; do not import them as Studio host IDs.",
+    "mapping_semantics": "A mapping is a display-state/transition to an ordered list of exact 24-bit GPR writes. Preserve direction, startup-vs-live phase, variation, write order, and pending-vs-applied acknowledgment. Never interpolate between captured points.",
+    "evidence_classes": [
+      "MANUAL_DOCUMENTED",
+      "OS_CAPTURED",
+      "REGISTER_GROUP_VERIFIED",
+      "NATIVE_AUDIO_AB_TESTED",
+      "PRODUCTION_VST_VERIFIED",
+      "FORCE_HARDWARE_VERIFIED"
+    ],
+    "promotion_rule": "Only claim a full-range control when every in-domain state/transition is supported and state persistence, register application, and relevant audio behavior pass. Mark absent/unverified mappings unavailable rather than guessing.",
+    "proprietary_data": "No ROM, firmware, EFE, program/checkpoint, raw capture payload, log, WAV, or factory package is copied into this handoff. Absolute private artifact references are pointers only."
+  },
+  "effect_descriptors": [
+    {
+      "slot": 1,
+      "name": "HALL REVERB",
+      "category": "Reverb",
+      "runtime": "ROM-01 HALL",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 2,
+      "name": "44KHZ REVERB",
+      "category": "Reverb",
+      "runtime": "ROM-02 REVERB",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 3,
+      "name": "ROOM REVERB",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 44100.0,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 4,
+      "name": "DUAL DELAYS",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 5,
+      "name": "44KHZ DELAYS",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 6,
+      "name": "CHORUS+REVRB",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 44100.0,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 7,
+      "name": "PHASER+REVRB",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 8,
+      "name": "FLANGER+REV",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 9,
+      "name": "ROT.SPKR+REV",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 10,
+      "name": "CHOR+REV+DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 11,
+      "name": "CMP+DIST+REV",
+      "category": "Dynamics",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 12,
+      "name": "DIST+CHO+REV",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 13,
+      "name": "WAH+DIST+REV",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 14,
+      "name": "SMALL ROOM",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 15,
+      "name": "LARGE ROOM",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 16,
+      "name": "HALL REVERB2",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 17,
+      "name": "SMALL PLATE",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 18,
+      "name": "LARGE PLATE",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 19,
+      "name": "REVRSE REVRB",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 20,
+      "name": "REVRSE REVB2",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 21,
+      "name": "GATED REVERB",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 22,
+      "name": "NLIN REVRB 1",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 23,
+      "name": "NLIN REVRB 2",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 24,
+      "name": "NLIN REVRB 3",
+      "category": "Reverb",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 25,
+      "name": "MULTITAP DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 26,
+      "name": "EQ+DELAY LFO",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 27,
+      "name": "VCF+DISTORT",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 28,
+      "name": "GUITAR AMP1",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 29,
+      "name": "GUITAR AMP2",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 30,
+      "name": "GUITAR AMP3",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 31,
+      "name": "SPKR CABINET",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 32,
+      "name": "TUNABLE SPKR",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 33,
+      "name": "EQ+CHOR+DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 34,
+      "name": "EQ+VIBR+DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 35,
+      "name": "EQ+FLNGR+DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 36,
+      "name": "EQ+TREM+DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 37,
+      "name": "PHASER+DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 38,
+      "name": "8-VOICE CHOR",
+      "category": "Modulation",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 39,
+      "name": "PITCH SHIFT",
+      "category": "Modulation",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 40,
+      "name": "PITCH+DDL",
+      "category": "Delay",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 41,
+      "name": "FAST PITCHSH",
+      "category": "Modulation",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 42,
+      "name": "EQ+CMPRESSOR",
+      "category": "Dynamics",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 43,
+      "name": "EXPANDER",
+      "category": "Dynamics",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 44,
+      "name": "KEYED EXPNDR",
+      "category": "Dynamics",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 45,
+      "name": "INVRS EXPNDR",
+      "category": "Dynamics",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 46,
+      "name": "DE-ESSER",
+      "category": "Dynamics",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 47,
+      "name": "DUCKER",
+      "category": "Dynamics",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 48,
+      "name": "RUMBLE FILTR",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 49,
+      "name": "PARAM EQ",
+      "category": "EQ",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    },
+    {
+      "slot": 50,
+      "name": "VAN DER POL",
+      "category": "Other",
+      "factory_sample_rate_hz": 29761.895,
+      "package": {
+        "source": "user-local validated package set",
+        "available_at_runtime": true
+      }
+    }
+  ],
+  "production_parameter_mappings": [
+    {
+      "effect_slot": 1,
+      "effect_name": "HALL REVERB",
+      "control_id": "reverb_mix_bus1",
+      "manual_label": "REVERB MIX BUS1",
+      "old_plugin_host_identity": {
+        "index_v4": 27,
+        "id_v4": "factory_v4_slot1_reverb_mix_bus1",
+        "index_v3": 8,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 28,
+          "text": "28",
+          "writes": [
+            [
+              124,
+              "0x3D0000"
+            ]
+          ]
+        },
+        {
+          "value": 29,
+          "text": "29",
+          "writes": [
+            [
+              124,
+              "0x3F0000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 1,
+      "effect_name": "HALL REVERB",
+      "control_id": "reverb_mix_bus2",
+      "manual_label": "REVERB MIX BUS2",
+      "old_plugin_host_identity": {
+        "index_v4": 28,
+        "id_v4": "factory_v4_slot1_reverb_mix_bus2",
+        "index_v3": 9,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 28,
+          "text": "28",
+          "writes": [
+            [
+              122,
+              "0x3D0000"
+            ]
+          ]
+        },
+        {
+          "value": 29,
+          "text": "29",
+          "writes": [
+            [
+              122,
+              "0x3F0000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 1,
+      "effect_name": "HALL REVERB",
+      "control_id": "decay_time",
+      "manual_label": "DECAY TIME",
+      "old_plugin_host_identity": {
+        "index_v4": 29,
+        "id_v4": "factory_v4_slot1_decay_time",
+        "index_v3": 12,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 40,
+          "text": "40",
+          "writes": [
+            [
+              3,
+              "0x340000"
+            ],
+            [
+              4,
+              "0xCC0000"
+            ],
+            [
+              5,
+              "0x6ADFFF"
+            ],
+            [
+              91,
+              "0x080034"
+            ],
+            [
+              110,
+              "0x340000"
+            ]
+          ]
+        },
+        {
+          "value": 41,
+          "text": "41",
+          "writes": [
+            [
+              3,
+              "0x350000"
+            ],
+            [
+              4,
+              "0xCB0000"
+            ],
+            [
+              5,
+              "0x6A0DFF"
+            ],
+            [
+              91,
+              "0x080035"
+            ],
+            [
+              110,
+              "0x350000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": {
+        "minimum": "0",
+        "maximum": "99",
+        "baseline": "40",
+        "restored_exactly": true,
+        "evidence": "separate live LCD range scan; does not extend register-write points"
+      },
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 1,
+      "effect_name": "HALL REVERB",
+      "control_id": "hi_freq_damping",
+      "manual_label": "HI FREQ DAMPING",
+      "old_plugin_host_identity": {
+        "index_v4": 30,
+        "id_v4": "factory_v4_slot1_hi_freq_damping",
+        "index_v3": 13,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 31,
+          "text": "31",
+          "writes": [
+            [
+              108,
+              "0x57FFFF"
+            ],
+            [
+              109,
+              "0x280000"
+            ]
+          ]
+        },
+        {
+          "value": 32,
+          "text": "32",
+          "writes": [
+            [
+              108,
+              "0x56FFFF"
+            ],
+            [
+              109,
+              "0x290000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 2,
+      "effect_name": "44KHZ REVERB",
+      "control_id": "reverb_mix_bus1",
+      "manual_label": "REVERB MIX BUS1",
+      "old_plugin_host_identity": {
+        "index_v4": 31,
+        "id_v4": "factory_v4_slot2_reverb_mix_bus1",
+        "index_v3": 10,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 25,
+          "text": "25",
+          "writes": [
+            [
+              124,
+              "0x350000"
+            ]
+          ]
+        },
+        {
+          "value": 26,
+          "text": "26",
+          "writes": [
+            [
+              124,
+              "0x370000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 2,
+      "effect_name": "44KHZ REVERB",
+      "control_id": "reverb_mix_bus2",
+      "manual_label": "REVERB MIX BUS2",
+      "old_plugin_host_identity": {
+        "index_v4": 32,
+        "id_v4": "factory_v4_slot2_reverb_mix_bus2",
+        "index_v3": 11,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 25,
+          "text": "25",
+          "writes": [
+            [
+              122,
+              "0x350000"
+            ]
+          ]
+        },
+        {
+          "value": 26,
+          "text": "26",
+          "writes": [
+            [
+              122,
+              "0x370000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 3,
+      "effect_name": "ROOM REVERB",
+      "control_id": "decay_time",
+      "manual_label": "DECAY TIME",
+      "old_plugin_host_identity": {
+        "index_v4": 33,
+        "id_v4": "factory_v4_slot3_decay_time",
+        "index_v3": 14,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 64,
+          "text": "64",
+          "writes": [
+            [
+              110,
+              "0x520000"
+            ]
+          ]
+        },
+        {
+          "value": 65,
+          "text": "65",
+          "writes": [
+            [
+              110,
+              "0x530000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 3,
+      "effect_name": "ROOM REVERB",
+      "control_id": "diffusion",
+      "manual_label": "DIFFUSION",
+      "old_plugin_host_identity": {
+        "index_v4": 34,
+        "id_v4": "factory_v4_slot3_diffusion",
+        "index_v3": 15,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 50,
+          "text": "50",
+          "writes": [
+            [
+              7,
+              "0x400000"
+            ],
+            [
+              9,
+              "0xC00000"
+            ],
+            [
+              10,
+              "0x5FFFFF"
+            ],
+            [
+              11,
+              "0x330000"
+            ],
+            [
+              12,
+              "0xCD0000"
+            ],
+            [
+              18,
+              "0x6BADFF"
+            ]
+          ]
+        },
+        {
+          "value": 51,
+          "text": "51",
+          "writes": [
+            [
+              7,
+              "0x410000"
+            ],
+            [
+              9,
+              "0xBF0000"
+            ],
+            [
+              10,
+              "0x5EFDFF"
+            ],
+            [
+              11,
+              "0x33CC00"
+            ],
+            [
+              12,
+              "0xCC3400"
+            ],
+            [
+              18,
+              "0x6B0A2A"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": {
+        "minimum": "0",
+        "maximum": "99",
+        "baseline": "50",
+        "restored_exactly": true,
+        "evidence": "separate live LCD range scan; does not extend register-write points"
+      },
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 3,
+      "effect_name": "ROOM REVERB",
+      "control_id": "hi_freq_damping",
+      "manual_label": "HI FREQ DAMPING",
+      "old_plugin_host_identity": {
+        "index_v4": 35,
+        "id_v4": "factory_v4_slot3_hi_freq_damping",
+        "index_v3": 16,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 9,
+          "text": "9",
+          "writes": [
+            [
+              108,
+              "0x73FFFF"
+            ],
+            [
+              109,
+              "0x0C0000"
+            ]
+          ]
+        },
+        {
+          "value": 10,
+          "text": "10",
+          "writes": [
+            [
+              108,
+              "0x72FFFF"
+            ],
+            [
+              109,
+              "0x0D0000"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": {
+        "minimum": "0",
+        "maximum": "99",
+        "baseline": "9",
+        "restored_exactly": true,
+        "evidence": "separate live LCD range scan; does not extend register-write points"
+      },
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 4,
+      "effect_name": "DUAL DELAYS",
+      "control_id": "delay_time_l",
+      "manual_label": "BS1 TIME L",
+      "old_plugin_host_identity": {
+        "index_v4": 36,
+        "id_v4": "factory_v4_slot4_delay_time_l",
+        "index_v3": 17,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 350,
+          "text": "350",
+          "writes": [
+            [
+              11,
+              "0x290500"
+            ]
+          ]
+        },
+        {
+          "value": 351,
+          "text": "351",
+          "writes": [
+            [
+              11,
+              "0x292300"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 5,
+      "effect_name": "44KHZ DELAYS",
+      "control_id": "delay_time_l",
+      "manual_label": "BS1 TIME L",
+      "old_plugin_host_identity": {
+        "index_v4": 37,
+        "id_v4": "factory_v4_slot5_delay_time_l",
+        "index_v3": 24,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 350,
+          "text": "350",
+          "writes": [
+            [
+              11,
+              "0x3C2900"
+            ]
+          ]
+        },
+        {
+          "value": 351,
+          "text": "351",
+          "writes": [
+            [
+              11,
+              "0x3C5500"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 6,
+      "effect_name": "CHORUS+REVRB",
+      "control_id": "chorus_rate",
+      "manual_label": "CHORUS RATE",
+      "old_plugin_host_identity": {
+        "index_v4": 38,
+        "id_v4": "factory_v4_slot6_chorus_rate",
+        "index_v3": 18,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 24,
+          "text": "24",
+          "writes": [
+            [
+              144,
+              "0x0007F7"
+            ],
+            [
+              145,
+              "0x000C91"
+            ],
+            [
+              146,
+              "0x000B11"
+            ]
+          ]
+        },
+        {
+          "value": 25,
+          "text": "25",
+          "writes": [
+            [
+              144,
+              "0x000836"
+            ],
+            [
+              145,
+              "0x000CF5"
+            ],
+            [
+              146,
+              "0x000B69"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 7,
+      "effect_name": "PHASER+REVRB",
+      "control_id": "phase_rate",
+      "manual_label": "PHASE RATE",
+      "old_plugin_host_identity": {
+        "index_v4": 39,
+        "id_v4": "factory_v4_slot7_phase_rate",
+        "index_v3": 19,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 20,
+          "text": "20",
+          "writes": [
+            [
+              142,
+              "0x0003D7"
+            ]
+          ]
+        },
+        {
+          "value": 21,
+          "text": "21",
+          "writes": [
+            [
+              142,
+              "0x00049C"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 8,
+      "effect_name": "FLANGER+REV",
+      "control_id": "flange_rate",
+      "manual_label": "FLANGE RATE",
+      "old_plugin_host_identity": {
+        "index_v4": 40,
+        "id_v4": "factory_v4_slot8_flange_rate",
+        "index_v3": 25,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": 20,
+          "text": "20",
+          "writes": [
+            [
+              132,
+              "0x0003D7"
+            ],
+            [
+              133,
+              "0x0003D7"
+            ]
+          ]
+        },
+        {
+          "value": 21,
+          "text": "21",
+          "writes": [
+            [
+              132,
+              "0x00049C"
+            ],
+            [
+              133,
+              "0x00049C"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 28,
+      "effect_name": "GUITAR AMP1",
+      "control_id": "preamp_gain",
+      "manual_label": "PREAMP GAIN",
+      "old_plugin_host_identity": {
+        "index_v4": 41,
+        "id_v4": "factory_v4_slot28_preamp_gain",
+        "index_v3": 20,
+        "id_v3": "preserved"
+      },
+      "display_format": "signed integer",
+      "units": "dB display",
+      "verified_display_points": [
+        {
+          "value": 12,
+          "text": "+12",
+          "writes": [
+            [
+              112,
+              "0x020100"
+            ]
+          ]
+        },
+        {
+          "value": 13,
+          "text": "+13",
+          "writes": [
+            [
+              112,
+              "0x023F00"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 39,
+      "effect_name": "PITCH SHIFT",
+      "control_id": "quality",
+      "manual_label": "QUALITY",
+      "old_plugin_host_identity": {
+        "index_v4": 42,
+        "id_v4": "factory_v4_slot39_quality",
+        "index_v3": 26,
+        "id_v3": "preserved"
+      },
+      "display_format": "text",
+      "units": "mode",
+      "verified_display_points": [
+        {
+          "value": 0,
+          "text": "LONG/SMOOTHER",
+          "writes": [
+            [
+              4,
+              "0x0667DE"
+            ],
+            [
+              7,
+              "0x0667DE"
+            ],
+            [
+              10,
+              "0x002F1F"
+            ],
+            [
+              97,
+              "0x044446"
+            ],
+            [
+              100,
+              "0x044446"
+            ],
+            [
+              160,
+              "0x7FFFEE"
+            ]
+          ]
+        },
+        {
+          "value": 1,
+          "text": "SHORT/COARSER",
+          "writes": [
+            [
+              4,
+              "0x03CFE1"
+            ],
+            [
+              7,
+              "0x03CFE1"
+            ],
+            [
+              10,
+              "0x004F40"
+            ],
+            [
+              97,
+              "0x028978"
+            ],
+            [
+              100,
+              "0x028978"
+            ],
+            [
+              160,
+              "0x7FFFCF"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 41,
+      "effect_name": "FAST PITCHSH",
+      "control_id": "voice1_fine",
+      "manual_label": "VOICE1 FINE",
+      "old_plugin_host_identity": {
+        "index_v4": 43,
+        "id_v4": "factory_v4_slot41_voice1_fine",
+        "index_v3": 21,
+        "id_v3": "preserved"
+      },
+      "display_format": "signed integer",
+      "units": "display steps",
+      "verified_display_points": [
+        {
+          "value": -11,
+          "text": "-11",
+          "writes": [
+            [
+              96,
+              "0xFF36EA"
+            ]
+          ]
+        },
+        {
+          "value": -10,
+          "text": "-10",
+          "writes": [
+            [
+              96,
+              "0xFF4547"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 42,
+      "effect_name": "EQ+CMPRESSOR",
+      "control_id": "comp_ratio",
+      "manual_label": "COMP RATIO",
+      "old_plugin_host_identity": {
+        "index_v4": 44,
+        "id_v4": "factory_v4_slot42_comp_ratio",
+        "index_v3": 22,
+        "id_v3": "preserved"
+      },
+      "display_format": "N/1",
+      "units": "ratio",
+      "verified_display_points": [
+        {
+          "value": 4,
+          "text": "4/1",
+          "writes": [
+            [
+              139,
+              "0x1FFFFF"
+            ]
+          ]
+        },
+        {
+          "value": 5,
+          "text": "5/1",
+          "writes": [
+            [
+              139,
+              "0x199999"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    },
+    {
+      "effect_slot": 49,
+      "effect_name": "PARAM EQ",
+      "control_id": "bass_fc",
+      "manual_label": "BASS FC",
+      "old_plugin_host_identity": {
+        "index_v4": 45,
+        "id_v4": "factory_v4_slot49_bass_fc",
+        "index_v3": 23,
+        "id_v3": "preserved"
+      },
+      "display_format": "integer",
+      "units": "Hz display",
+      "verified_display_points": [
+        {
+          "value": 100,
+          "text": "100",
+          "writes": [
+            [
+              87,
+              "0x7D5E06"
+            ],
+            [
+              88,
+              "0x82A1FA"
+            ]
+          ]
+        },
+        {
+          "value": 101,
+          "text": "101",
+          "writes": [
+            [
+              87,
+              "0x7D574A"
+            ],
+            [
+              88,
+              "0x82A8B6"
+            ]
+          ]
+        }
+      ],
+      "documented_range_metadata": null,
+      "interpolation": "forbidden",
+      "evidence_flags": {
+        "DOCUMENTED": true,
+        "OS_OBSERVED": true,
+        "REGISTER_VERIFIED": true,
+        "AUDIO_VERIFIED": false,
+        "RUNTIME_READY": true
+      },
+      "old_plugin_state_contract": "host chunk restores this effect-qualified stable parameter ID",
+      "consumer_warning": "Old VST host IDs/indices are provenance only; ASRemu has its own identity and must assign internal IDs. Only listed values are supported by this sparse mapping."
+    }
+  ],
+  "hall_decay": {
+    "effect_slot": 1,
+    "effect_name": "HALL REVERB",
+    "variation": 1,
+    "manual_range": "0 to 99",
+    "display_values": {
+      "minimum": 0,
+      "maximum": 99
+    },
+    "raw_state_domain": {
+      "minimum": 0,
+      "maximum": 127,
+      "count": 128,
+      "duplicate_raw_codes": [
+        2,
+        6,
+        11,
+        16,
+        20,
+        25,
+        29,
+        34,
+        38,
+        43,
+        47,
+        52,
+        57,
+        61,
+        66,
+        70,
+        75,
+        80,
+        84,
+        89,
+        93,
+        98,
+        102,
+        107,
+        111,
+        116,
+        121,
+        125
+      ],
+      "display_formula": "display(raw) = raw - count(duplicate_raw_codes <= raw)",
+      "directional_step": "For direction +/-1, if adjacent raw has the same displayed value, skip one extra raw code in that direction. Keep raw identity because duplicate display states are directional."
+    },
+    "coefficient_formula": {
+      "coefficient_raw": "clamp(raw,12,76)",
+      "d2": "coefficient_raw << 8",
+      "d3": "-d2",
+      "d5": "(d2*d3 + 0x3fffffff) arithmetic_shift_right 7",
+      "gpr03": "(d2 << 8) & 0xFFFFFF",
+      "gpr04": "(-gpr03) & 0xFFFFFF",
+      "tag": "8 when raw<=119 else 127-raw",
+      "gpr5": "d5 & 0xFFFFFF",
+      "exact_write_order": [
+        "0x6E",
+        "0x5B",
+        "0x03",
+        "0x04",
+        "0x05"
+      ]
+    },
+    "raw_states": [
+      {
+        "raw_code": 0,
+        "display_value": 0,
+        "step_down_raw": 0,
+        "step_up_raw": 1,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x000000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080000"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 1,
+        "display_value": 1,
+        "step_down_raw": 0,
+        "step_up_raw": 3,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x010000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080001"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 2,
+        "display_value": 1,
+        "step_down_raw": 0,
+        "step_up_raw": 3,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x020000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080002"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 3,
+        "display_value": 2,
+        "step_down_raw": 2,
+        "step_up_raw": 4,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x030000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080003"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 4,
+        "display_value": 3,
+        "step_down_raw": 3,
+        "step_up_raw": 5,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x040000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080004"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 5,
+        "display_value": 4,
+        "step_down_raw": 4,
+        "step_up_raw": 7,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x050000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080005"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 6,
+        "display_value": 4,
+        "step_down_raw": 4,
+        "step_up_raw": 7,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x060000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080006"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 7,
+        "display_value": 5,
+        "step_down_raw": 6,
+        "step_up_raw": 8,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x070000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080007"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 8,
+        "display_value": 6,
+        "step_down_raw": 7,
+        "step_up_raw": 9,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x080000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080008"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 9,
+        "display_value": 7,
+        "step_down_raw": 8,
+        "step_up_raw": 10,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x090000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080009"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 10,
+        "display_value": 8,
+        "step_down_raw": 9,
+        "step_up_raw": 12,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x0A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08000A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 11,
+        "display_value": 8,
+        "step_down_raw": 9,
+        "step_up_raw": 12,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x0B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08000B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 12,
+        "display_value": 9,
+        "step_down_raw": 11,
+        "step_up_raw": 13,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08000C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 13,
+        "display_value": 10,
+        "step_down_raw": 12,
+        "step_up_raw": 14,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x0D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08000D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0D0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF30000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7EADFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 14,
+        "display_value": 11,
+        "step_down_raw": 13,
+        "step_up_raw": 15,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x0E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08000E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0E0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF20000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7E77FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 15,
+        "display_value": 12,
+        "step_down_raw": 14,
+        "step_up_raw": 17,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x0F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08000F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x0F0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF10000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7E3DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 16,
+        "display_value": 12,
+        "step_down_raw": 14,
+        "step_up_raw": 17,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x100000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080010"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x100000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xF00000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7DFFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 17,
+        "display_value": 13,
+        "step_down_raw": 16,
+        "step_up_raw": 18,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x110000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080011"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x110000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xEF0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7DBDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 18,
+        "display_value": 14,
+        "step_down_raw": 17,
+        "step_up_raw": 19,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x120000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080012"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x120000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xEE0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7D77FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 19,
+        "display_value": 15,
+        "step_down_raw": 18,
+        "step_up_raw": 21,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x130000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080013"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x130000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xED0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7D2DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 20,
+        "display_value": 15,
+        "step_down_raw": 18,
+        "step_up_raw": 21,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x140000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080014"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x140000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xEC0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7CDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 21,
+        "display_value": 16,
+        "step_down_raw": 20,
+        "step_up_raw": 22,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x150000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080015"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x150000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xEB0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7C8DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 22,
+        "display_value": 17,
+        "step_down_raw": 21,
+        "step_up_raw": 23,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x160000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080016"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x160000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xEA0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7C37FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 23,
+        "display_value": 18,
+        "step_down_raw": 22,
+        "step_up_raw": 24,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x170000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080017"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x170000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE90000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7BDDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 24,
+        "display_value": 19,
+        "step_down_raw": 23,
+        "step_up_raw": 26,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x180000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080018"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x180000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE80000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7B7FFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 25,
+        "display_value": 19,
+        "step_down_raw": 23,
+        "step_up_raw": 26,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x190000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080019"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x190000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE70000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7B1DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 26,
+        "display_value": 20,
+        "step_down_raw": 25,
+        "step_up_raw": 27,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x1A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08001A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x1A0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE60000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7AB7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 27,
+        "display_value": 21,
+        "step_down_raw": 26,
+        "step_up_raw": 28,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x1B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08001B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x1B0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE50000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7A4DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 28,
+        "display_value": 22,
+        "step_down_raw": 27,
+        "step_up_raw": 30,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x1C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08001C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x1C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x79DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 29,
+        "display_value": 22,
+        "step_down_raw": 27,
+        "step_up_raw": 30,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x1D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08001D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x1D0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE30000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x796DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 30,
+        "display_value": 23,
+        "step_down_raw": 29,
+        "step_up_raw": 31,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x1E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08001E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x1E0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE20000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x78F7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 31,
+        "display_value": 24,
+        "step_down_raw": 30,
+        "step_up_raw": 32,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x1F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08001F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x1F0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE10000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x787DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 32,
+        "display_value": 25,
+        "step_down_raw": 31,
+        "step_up_raw": 33,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x200000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080020"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x200000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xE00000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x77FFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 33,
+        "display_value": 26,
+        "step_down_raw": 32,
+        "step_up_raw": 35,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x210000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080021"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x210000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xDF0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x777DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 34,
+        "display_value": 26,
+        "step_down_raw": 32,
+        "step_up_raw": 35,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x220000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080022"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x220000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xDE0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x76F7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 35,
+        "display_value": 27,
+        "step_down_raw": 34,
+        "step_up_raw": 36,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x230000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080023"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x230000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xDD0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x766DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 36,
+        "display_value": 28,
+        "step_down_raw": 35,
+        "step_up_raw": 37,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x240000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080024"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x240000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xDC0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x75DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 37,
+        "display_value": 29,
+        "step_down_raw": 36,
+        "step_up_raw": 39,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x250000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080025"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x250000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xDB0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x754DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 38,
+        "display_value": 29,
+        "step_down_raw": 36,
+        "step_up_raw": 39,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x260000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080026"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x260000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xDA0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x74B7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 39,
+        "display_value": 30,
+        "step_down_raw": 38,
+        "step_up_raw": 40,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x270000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080027"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x270000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD90000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x741DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 40,
+        "display_value": 31,
+        "step_down_raw": 39,
+        "step_up_raw": 41,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x280000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080028"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x280000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD80000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x737FFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 41,
+        "display_value": 32,
+        "step_down_raw": 40,
+        "step_up_raw": 42,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x290000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080029"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x290000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD70000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x72DDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 42,
+        "display_value": 33,
+        "step_down_raw": 41,
+        "step_up_raw": 44,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x2A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08002A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x2A0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD60000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x7237FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 43,
+        "display_value": 33,
+        "step_down_raw": 41,
+        "step_up_raw": 44,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x2B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08002B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x2B0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD50000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x718DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 44,
+        "display_value": 34,
+        "step_down_raw": 43,
+        "step_up_raw": 45,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x2C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08002C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x2C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x70DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 45,
+        "display_value": 35,
+        "step_down_raw": 44,
+        "step_up_raw": 46,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x2D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08002D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x2D0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD30000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x702DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 46,
+        "display_value": 36,
+        "step_down_raw": 45,
+        "step_up_raw": 48,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x2E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08002E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x2E0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD20000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6F77FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 47,
+        "display_value": 36,
+        "step_down_raw": 45,
+        "step_up_raw": 48,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x2F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08002F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x2F0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD10000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6EBDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 48,
+        "display_value": 37,
+        "step_down_raw": 47,
+        "step_up_raw": 49,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x300000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080030"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x300000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xD00000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6DFFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 49,
+        "display_value": 38,
+        "step_down_raw": 48,
+        "step_up_raw": 50,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x310000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080031"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x310000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCF0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6D3DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 50,
+        "display_value": 39,
+        "step_down_raw": 49,
+        "step_up_raw": 51,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x320000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080032"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x320000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCE0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6C77FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 51,
+        "display_value": 40,
+        "step_down_raw": 50,
+        "step_up_raw": 53,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x330000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080033"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x330000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCD0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6BADFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 52,
+        "display_value": 40,
+        "step_down_raw": 50,
+        "step_up_raw": 53,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x340000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080034"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x340000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCC0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6ADFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 53,
+        "display_value": 41,
+        "step_down_raw": 52,
+        "step_up_raw": 54,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x350000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080035"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x350000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCB0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6A0DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 54,
+        "display_value": 42,
+        "step_down_raw": 53,
+        "step_up_raw": 55,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x360000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080036"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x360000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCA0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6937FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 55,
+        "display_value": 43,
+        "step_down_raw": 54,
+        "step_up_raw": 56,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x370000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080037"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x370000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC90000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x685DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 56,
+        "display_value": 44,
+        "step_down_raw": 55,
+        "step_up_raw": 58,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x380000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080038"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x380000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC80000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x677FFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 57,
+        "display_value": 44,
+        "step_down_raw": 55,
+        "step_up_raw": 58,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x390000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080039"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x390000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC70000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x669DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 58,
+        "display_value": 45,
+        "step_down_raw": 57,
+        "step_up_raw": 59,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x3A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08003A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x3A0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC60000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x65B7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 59,
+        "display_value": 46,
+        "step_down_raw": 58,
+        "step_up_raw": 60,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x3B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08003B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x3B0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC50000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x64CDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 60,
+        "display_value": 47,
+        "step_down_raw": 59,
+        "step_up_raw": 62,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x3C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08003C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x3C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x63DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 61,
+        "display_value": 47,
+        "step_down_raw": 59,
+        "step_up_raw": 62,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x3D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08003D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x3D0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC30000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x62EDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 62,
+        "display_value": 48,
+        "step_down_raw": 61,
+        "step_up_raw": 63,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x3E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08003E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x3E0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC20000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x61F7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 63,
+        "display_value": 49,
+        "step_down_raw": 62,
+        "step_up_raw": 64,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x3F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08003F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x3F0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC10000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x60FDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 64,
+        "display_value": 50,
+        "step_down_raw": 63,
+        "step_up_raw": 65,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x400000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080040"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x400000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xC00000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x5FFFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 65,
+        "display_value": 51,
+        "step_down_raw": 64,
+        "step_up_raw": 67,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x410000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080041"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x410000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xBF0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x5EFDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 66,
+        "display_value": 51,
+        "step_down_raw": 64,
+        "step_up_raw": 67,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x420000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080042"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x420000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xBE0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x5DF7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 67,
+        "display_value": 52,
+        "step_down_raw": 66,
+        "step_up_raw": 68,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x430000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080043"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x430000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xBD0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x5CEDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 68,
+        "display_value": 53,
+        "step_down_raw": 67,
+        "step_up_raw": 69,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x440000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080044"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x440000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xBC0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x5BDFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 69,
+        "display_value": 54,
+        "step_down_raw": 68,
+        "step_up_raw": 71,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x450000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080045"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x450000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xBB0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x5ACDFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 70,
+        "display_value": 54,
+        "step_down_raw": 68,
+        "step_up_raw": 71,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x460000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080046"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x460000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xBA0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x59B7FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 71,
+        "display_value": 55,
+        "step_down_raw": 70,
+        "step_up_raw": 72,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x470000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080047"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x470000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB90000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x589DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 72,
+        "display_value": 56,
+        "step_down_raw": 71,
+        "step_up_raw": 73,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x480000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080048"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x480000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB80000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x577FFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 73,
+        "display_value": 57,
+        "step_down_raw": 72,
+        "step_up_raw": 74,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x490000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080049"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x490000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB70000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x565DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 74,
+        "display_value": 58,
+        "step_down_raw": 73,
+        "step_up_raw": 76,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x4A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08004A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4A0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB60000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x5537FF"
+          }
+        ]
+      },
+      {
+        "raw_code": 75,
+        "display_value": 58,
+        "step_down_raw": 73,
+        "step_up_raw": 76,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x4B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08004B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4B0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB50000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x540DFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 76,
+        "display_value": 59,
+        "step_down_raw": 75,
+        "step_up_raw": 77,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08004C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 77,
+        "display_value": 60,
+        "step_down_raw": 76,
+        "step_up_raw": 78,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x4D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08004D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 78,
+        "display_value": 61,
+        "step_down_raw": 77,
+        "step_up_raw": 79,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x4E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08004E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 79,
+        "display_value": 62,
+        "step_down_raw": 78,
+        "step_up_raw": 81,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x4F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08004F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 80,
+        "display_value": 62,
+        "step_down_raw": 78,
+        "step_up_raw": 81,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x500000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080050"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 81,
+        "display_value": 63,
+        "step_down_raw": 80,
+        "step_up_raw": 82,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x510000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080051"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 82,
+        "display_value": 64,
+        "step_down_raw": 81,
+        "step_up_raw": 83,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x520000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080052"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 83,
+        "display_value": 65,
+        "step_down_raw": 82,
+        "step_up_raw": 85,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x530000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080053"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 84,
+        "display_value": 65,
+        "step_down_raw": 82,
+        "step_up_raw": 85,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x540000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080054"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 85,
+        "display_value": 66,
+        "step_down_raw": 84,
+        "step_up_raw": 86,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x550000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080055"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 86,
+        "display_value": 67,
+        "step_down_raw": 85,
+        "step_up_raw": 87,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x560000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080056"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 87,
+        "display_value": 68,
+        "step_down_raw": 86,
+        "step_up_raw": 88,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x570000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080057"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 88,
+        "display_value": 69,
+        "step_down_raw": 87,
+        "step_up_raw": 90,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x580000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080058"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 89,
+        "display_value": 69,
+        "step_down_raw": 87,
+        "step_up_raw": 90,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x590000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080059"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 90,
+        "display_value": 70,
+        "step_down_raw": 89,
+        "step_up_raw": 91,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x5A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08005A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 91,
+        "display_value": 71,
+        "step_down_raw": 90,
+        "step_up_raw": 92,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x5B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08005B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 92,
+        "display_value": 72,
+        "step_down_raw": 91,
+        "step_up_raw": 94,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x5C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08005C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 93,
+        "display_value": 72,
+        "step_down_raw": 91,
+        "step_up_raw": 94,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x5D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08005D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 94,
+        "display_value": 73,
+        "step_down_raw": 93,
+        "step_up_raw": 95,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x5E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08005E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 95,
+        "display_value": 74,
+        "step_down_raw": 94,
+        "step_up_raw": 96,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x5F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08005F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 96,
+        "display_value": 75,
+        "step_down_raw": 95,
+        "step_up_raw": 97,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x600000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080060"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 97,
+        "display_value": 76,
+        "step_down_raw": 96,
+        "step_up_raw": 99,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x610000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080061"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 98,
+        "display_value": 76,
+        "step_down_raw": 96,
+        "step_up_raw": 99,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x620000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080062"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 99,
+        "display_value": 77,
+        "step_down_raw": 98,
+        "step_up_raw": 100,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x630000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080063"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 100,
+        "display_value": 78,
+        "step_down_raw": 99,
+        "step_up_raw": 101,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x640000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080064"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 101,
+        "display_value": 79,
+        "step_down_raw": 100,
+        "step_up_raw": 103,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x650000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080065"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 102,
+        "display_value": 79,
+        "step_down_raw": 100,
+        "step_up_raw": 103,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x660000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080066"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 103,
+        "display_value": 80,
+        "step_down_raw": 102,
+        "step_up_raw": 104,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x670000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080067"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 104,
+        "display_value": 81,
+        "step_down_raw": 103,
+        "step_up_raw": 105,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x680000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080068"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 105,
+        "display_value": 82,
+        "step_down_raw": 104,
+        "step_up_raw": 106,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x690000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080069"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 106,
+        "display_value": 83,
+        "step_down_raw": 105,
+        "step_up_raw": 108,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x6A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08006A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 107,
+        "display_value": 83,
+        "step_down_raw": 105,
+        "step_up_raw": 108,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x6B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08006B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 108,
+        "display_value": 84,
+        "step_down_raw": 107,
+        "step_up_raw": 109,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x6C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08006C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 109,
+        "display_value": 85,
+        "step_down_raw": 108,
+        "step_up_raw": 110,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x6D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08006D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 110,
+        "display_value": 86,
+        "step_down_raw": 109,
+        "step_up_raw": 112,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x6E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08006E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 111,
+        "display_value": 86,
+        "step_down_raw": 109,
+        "step_up_raw": 112,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x6F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x08006F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 112,
+        "display_value": 87,
+        "step_down_raw": 111,
+        "step_up_raw": 113,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x700000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080070"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 113,
+        "display_value": 88,
+        "step_down_raw": 112,
+        "step_up_raw": 114,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x710000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080071"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 114,
+        "display_value": 89,
+        "step_down_raw": 113,
+        "step_up_raw": 115,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x720000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080072"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 115,
+        "display_value": 90,
+        "step_down_raw": 114,
+        "step_up_raw": 117,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x730000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080073"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 116,
+        "display_value": 90,
+        "step_down_raw": 114,
+        "step_up_raw": 117,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x740000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080074"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 117,
+        "display_value": 91,
+        "step_down_raw": 116,
+        "step_up_raw": 118,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x750000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080075"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 118,
+        "display_value": 92,
+        "step_down_raw": 117,
+        "step_up_raw": 119,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x760000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080076"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 119,
+        "display_value": 93,
+        "step_down_raw": 118,
+        "step_up_raw": 120,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x770000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080077"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 120,
+        "display_value": 94,
+        "step_down_raw": 119,
+        "step_up_raw": 122,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x780000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x070078"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 121,
+        "display_value": 94,
+        "step_down_raw": 119,
+        "step_up_raw": 122,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x790000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x060079"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 122,
+        "display_value": 95,
+        "step_down_raw": 121,
+        "step_up_raw": 123,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x7A0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x05007A"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 123,
+        "display_value": 96,
+        "step_down_raw": 122,
+        "step_up_raw": 124,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x7B0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x04007B"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 124,
+        "display_value": 97,
+        "step_down_raw": 123,
+        "step_up_raw": 126,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x7C0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x03007C"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 125,
+        "display_value": 97,
+        "step_down_raw": 123,
+        "step_up_raw": 126,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x7D0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x02007D"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 126,
+        "display_value": 98,
+        "step_down_raw": 125,
+        "step_up_raw": 127,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x7E0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x01007E"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      },
+      {
+        "raw_code": 127,
+        "display_value": 99,
+        "step_down_raw": 126,
+        "step_up_raw": 127,
+        "ordered_register_writes": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x7F0000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x00007F"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x4C0000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xB40000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x52DFFF"
+          }
+        ]
+      }
+    ],
+    "startup_default": {
+      "display": 40,
+      "raw_code": 52
+    },
+    "persistence": {
+      "old_plugin_extension": "HDC1 version 1; 7 bytes: magic/version/flags/raw. Raw code preserves duplicate display identity after it matches the host parameter display.",
+      "legacy_migration": "Old extension-free VST2 chunks map only pre-expansion DECAY plain 0/1 to 40/41; all 64 preexisting host IDs and ordering remain unchanged.",
+      "source": {
+        "path": "/home/gamer/worktrees/asr10-touchscreen-first/force_plugin/src/ASR10FXCollection.cpp",
+        "sha256": "31eb8d49daf1d891bc4b3eb141022b488a954d990399257dfd0fe5b639d1bca2",
+        "commit": "cf455326480414ed36fa9e3480b49565f8164661",
+        "visibility": "tracked_metadata"
+      }
+    },
+    "validation": {
+      "all_100_display_values": true,
+      "all_128_raw_states": true,
+      "directional_duplicates": 28,
+      "production_audio": "passed in previous native VST tests",
+      "physical_force": "user-confirmed full 0..99 operation on installed Force",
+      "scope_limit": "HALL ROM-01 Variation 1 only; not a mapping for other variations/algorithms"
+    },
+    "evidence_source": {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/include/trollfx/es5510_hall_decay_control.hpp",
+      "sha256": "ccef56850c87104ce4a3ba5d6183fdaf0587ad63f31263c94431cc8326dfbdfd",
+      "commit": "cf455326480414ed36fa9e3480b49565f8164661",
+      "visibility": "tracked_metadata"
+    }
+  },
+  "hall_full_range_os_captures": [
+    {
+      "parameter": "DECAY TIME",
+      "variation": 1,
+      "manual_range": "0 to 99",
+      "capture_status": "full production implementation",
+      "display_coverage": 100,
+      "raw_state_count": 128,
+      "evidence_class": "original OS capture + register mapping + production audio + Force verified",
+      "mapping": "Embedded in hall_decay.raw_states; exact source formula and ordered five-write group included.",
+      "unresolved": [
+        "Other HALL variations are not covered by this implementation."
+      ]
+    },
+    {
+      "parameter": "LOW FREQ DECAY",
+      "variation": 1,
+      "manual_range": "-99 to +99",
+      "capture_status": "full display traversal; direct +5/down edge recovered",
+      "display_coverage": 199,
+      "direction_dependent_points": 29,
+      "evidence_class": "OS captured; temporary research-runtime audio A/B; not production VST/Force",
+      "ordered_group": [
+        "0x6E=0x340000",
+        "0x5B=direction/display-dependent",
+        "0x03=0x340000",
+        "0x04=0xCC0000",
+        "0x05=0x6ADFFF"
+      ],
+      "edge_recovery": {
+        "from_display": "+6",
+        "to_display": "+5",
+        "down_group": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x340000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x070034"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x340000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCC0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6ADFFF"
+          }
+        ],
+        "restore_to_plus6_group": [
+          {
+            "gpr": "0x6E",
+            "value24": "0x340000"
+          },
+          {
+            "gpr": "0x5B",
+            "value24": "0x080034"
+          },
+          {
+            "gpr": "0x03",
+            "value24": "0x340000"
+          },
+          {
+            "gpr": "0x04",
+            "value24": "0xCC0000"
+          },
+          {
+            "gpr": "0x05",
+            "value24": "0x6ADFFF"
+          }
+        ],
+        "first_broad_516_write_window": "unassigned; do not use"
+      },
+      "integration_blocker": "The five-write group overlaps the full HALL DECAY group (0x6E,0x5B,0x03,0x04,0x05). Combined DECAY/LFD semantics and write ordering are not recovered. Do not integrate as an independent knob until interaction semantics are established.",
+      "audio_replay": {
+        "frames": 65536,
+        "delta_rms": 0.000365244,
+        "peak": 0.000976562,
+        "scope": "native research runtime GPR replay; not production VST or Force"
+      },
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-time-mod-control-evidence/docs/parameter_recovery/evidence_time_mod.json",
+        "sha256": "b43f45d4a1559abe0eb7cae8a5b9a4de0f237b38b98b0f1df02233ad4bf8941a",
+        "commit": "1d37a8cea37bf02d59086515bf0332345b11ee9d",
+        "json_pointer": "/additional_capture_hall_low_freq_decay/raw_point_observations/point_by_display",
+        "edge_overlay_pointer": "/additional_hall_edge_recovery_missing_downward_edges/captures/low_freq_decay_plus6_to_plus5"
+      },
+      "private_edge_capture": {
+        "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-edge-recovery/lfd-plus6-to-plus5/lfd-plus6-to-plus5.json",
+        "sha256": "1744e1dbe63a3e7c3766ab5c093b56397cfae0c865565cfa457c434088693432",
+        "not_copied": true
+      }
+    },
+    {
+      "parameter": "DIFFUSION",
+      "variation": 1,
+      "manual_range": "0 to 99",
+      "capture_status": "full directional map",
+      "display_coverage": 100,
+      "completed_transitions": 198,
+      "direction_dependent_points": 28,
+      "evidence_class": "OS captured exact six-register group; sparse native research audio; not production VST/Force",
+      "ordered_registers": [
+        "0x07",
+        "0x09",
+        "0x0A",
+        "0x0B",
+        "0x0C",
+        "0x14"
+      ],
+      "exact_group_source": "/additional_capture_hall_diffusion/directional_mapping/point_by_display; retains display+direction keys",
+      "recovered_missing_edge": {
+        "transition": "78 down to 77",
+        "target_group": "six GPR write group; exclude first 517-write broad initialization/edit burst"
+      },
+      "integration_blocker": "Development is prototyping an effect-qualified state/persistence route. Preserve directional map and all six ordered writes; startup 78 initialization differs from later live edits.",
+      "boundary_evidence": {
+        "0_up": "unobserved; do not fabricate a transition",
+        "99_down": "unobserved; do not fabricate a transition",
+        "outward_saturation": "captured by QA, but it does not substitute for the missing in-domain edge"
+      },
+      "independent_qa": {
+        "focused_generator_tests": "7/7 passed",
+        "directional_cases_preserved": 28,
+        "missing_in_domain_edges": 0,
+        "header_compile": "C++17 -Wall -Wextra -Werror passed",
+        "native_audio_scope": "only inherited 78 up to 79; delta RMS 0.0009023 normalized, peak 0.00241",
+        "not_verified": [
+          "production VST integration",
+          "saved-state persistence",
+          "Force touchscreen/audio"
+        ]
+      },
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-time-mod-control-evidence/docs/parameter_recovery/evidence_time_mod.json",
+        "sha256": "b43f45d4a1559abe0eb7cae8a5b9a4de0f237b38b98b0f1df02233ad4bf8941a",
+        "commit": "1d37a8cea37bf02d59086515bf0332345b11ee9d",
+        "json_pointer": "/additional_capture_hall_diffusion"
+      },
+      "private_full_capture": {
+        "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.json",
+        "sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681",
+        "not_copied": true
+      }
+    },
+    {
+      "parameter": "HI FREQ BANDWIDTH",
+      "variation": 1,
+      "manual_range": "0 to 99",
+      "capture_status": "full two-span directional map",
+      "display_coverage": 100,
+      "spans": [
+        "0..50",
+        "50..99"
+      ],
+      "overlap_display": 50,
+      "direction_dependent_points": 28,
+      "evidence_class": "OS captured exact 2-register candidate group; not production VST/Force",
+      "ordered_registers": [
+        "0x02",
+        "0x00"
+      ],
+      "startup_live_caveat": "Startup display 86 writes 0x02=0x6E0000,0x00=0x11FFFF; later live 86 is 0x02=0x6F0000,0x00=0x10FFFF. Keep startup and live tables separate.",
+      "integration_blocker": "No production VST route/state/audio-range verification yet.",
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-time-mod-control-evidence/docs/parameter_recovery/evidence_time_mod.json",
+        "sha256": "b43f45d4a1559abe0eb7cae8a5b9a4de0f237b38b98b0f1df02233ad4bf8941a",
+        "commit": "1d37a8cea37bf02d59086515bf0332345b11ee9d",
+        "json_pointer": "/additional_capture_hall_bandwidth_lower_span/two_span_os_map"
+      },
+      "lower_span_source": {
+        "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_BANDWIDTH_LOWER_SPAN_VERIFIED_CAPTURE.json",
+        "sha256": "18fea4081e626433e74a18c925b8b6cbc1fb25fec8f4e41b8520f5ddd78167ba",
+        "commit": "0c91c565a1de851e90c81dd38e06e64c3bb70066",
+        "visibility": "tracked_metadata"
+      }
+    },
+    {
+      "parameter": "HI FREQ DAMPING",
+      "variation": 1,
+      "manual_range": "0 to 99",
+      "capture_status": "full display/raw OS sweep; current production limited to 31/32",
+      "display_coverage": 100,
+      "raw_state_pairs": 128,
+      "directional_duplicate_buckets": 28,
+      "evidence_class": "OS captured; exact full original register grouping unresolved; production endpoint 31/32 applied/audio-tested natively; no full-range Force verification",
+      "candidate_group_confidence": "heuristic; 19 windows contain noncandidate writes, 2 terminal transitions unmatched",
+      "old_plugin_supported_production_points": [
+        31,
+        32
+      ],
+      "integration_blocker": "Index 30 and legacy index 49 already route the same HFD state; no full-range raw-pair persistence ABI; full map group not safely attributed.",
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_HFD_OS_RANGE_MAP_V1.json",
+        "sha256": "0de062aec251c927ec46d97be489231a12519d886d0915ca3c36bcbb2b292cfd",
+        "commit": "8eab5ec3909ece0d7309761e29c81e584da5f8ad",
+        "visibility": "tracked_metadata"
+      },
+      "production_gate_report": {
+        "path": "/home/gamer/worktrees/asr10-hfd-full-production-21b42cc/docs/ASR10_HFD_FULL_PRODUCTION_INTEGRATION_GATE_V1.md",
+        "sha256": "a2247257a5826c15116fa6692c152fe86c007467aed58b78b1f48702a20c3c84",
+        "commit": "6aef1d79aff9ed4cdf1c9afeed55fb5068260430",
+        "visibility": "tracked_metadata"
+      }
+    },
+    {
+      "parameter": "DETUNE RATE",
+      "variation": 1,
+      "manual_range": "0 to 99",
+      "capture_status": "full OS display sweep",
+      "display_coverage": 100,
+      "completed_transitions": 198,
+      "target_register_candidate": "0x6A",
+      "candidate_confidence": "frequency heuristic; review exact transaction windows before production",
+      "production_status": "not integrated; no full paired VST/state/Force verification",
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_VARIATION1_FULL_SWEEPS.json",
+        "sha256": "3c429d605fc28d625a701add0d57b8b8cc9bf76d0cd5facbb5d15e9c56c5d370",
+        "commit": "9a7fbef674523c125ec784ff11bdb45014a595ab",
+        "json_pointer": "/os_range_sweep_campaign/controls/DETUNE RATE"
+      }
+    },
+    {
+      "parameter": "DETUNE AMT",
+      "variation": 1,
+      "manual_range": "0 to 99",
+      "capture_status": "full OS display/raw sweep",
+      "display_coverage": 100,
+      "raw_state_codes": 128,
+      "directional_duplicate_buckets": 28,
+      "target_register_candidate": "0x68",
+      "candidate_confidence": "frequency heuristic; review exact transaction windows before production",
+      "production_status": "not integrated; no full paired VST/state/Force verification",
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_VARIATION1_FULL_SWEEPS.json",
+        "sha256": "3c429d605fc28d625a701add0d57b8b8cc9bf76d0cd5facbb5d15e9c56c5d370",
+        "commit": "9a7fbef674523c125ec784ff11bdb45014a595ab",
+        "json_pointer": "/os_range_sweep_campaign/controls/DETUNE AMT"
+      }
+    },
+    {
+      "parameter": "PRE-DELAY TIME",
+      "variation": 1,
+      "manual_range": "0 to 500",
+      "capture_status": "full OS displayed range",
+      "display_coverage": 501,
+      "range": "0..500 ms",
+      "candidate_registers": [
+        "0x01",
+        "0x08"
+      ],
+      "candidate_confidence": "frequency heuristic only; exact coefficient group/order review required",
+      "production_status": "not integrated; no full paired VST/state/Force verification",
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_VARIATION1_FULL_SWEEPS.json",
+        "sha256": "3c429d605fc28d625a701add0d57b8b8cc9bf76d0cd5facbb5d15e9c56c5d370",
+        "commit": "9a7fbef674523c125ec784ff11bdb45014a595ab",
+        "json_pointer": "/os_range_sweep_campaign/controls/PRE-DELAY TIME"
+      }
+    },
+    {
+      "parameter": "DETUNE RATE",
+      "variation": 2,
+      "manual_range": "0 to 99",
+      "capture_status": "separate full Variation 2 OS sweep",
+      "display_coverage": 100,
+      "target_register_candidate": "0x6A",
+      "mapping_summary": "Unique monotonic GPR values across 0..99; separate variation-specific map; do not reuse Variation 1 mapping without proof.",
+      "production_status": "not integrated",
+      "evidence_pointer": {
+        "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_VARIATION2_DETUNE_RATE_OS_CAPTURE.json",
+        "sha256": "79b737e4809edba9aead286d7a6844d083ee8178a4a6828752f530ab1b8f6abe",
+        "commit": "cd92e4c421885a153dddd9b120cbb78dbb6ac6fa",
+        "visibility": "tracked_metadata"
+      }
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/docs/ASR10_ROM_EFFECT_CATALOG.json",
+      "sha256": "8836f10ef5409a576af973d00521f55ef1e92f116edb146d6d288f2a23ed192a",
+      "commit": "985804c14ba299f493e45c46d200047dfe123f8e",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json",
+      "sha256": "e65e7829a67076af74c584bf6718b37dfb2f9280b07b0efcef6995add099874b",
+      "commit": "e29cb8aa507abe10e2117cba374ee0c61d2a90f4",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json",
+      "sha256": "aa7129d90cbd3eb8ec63741ab5fc71ebb7d337060bc562ef3be70fc084153d24",
+      "commit": "48ca6182b9343ff86a8425081febcac9c26537ff",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/include/trollfx/es5510_factory_editor_v04.hpp",
+      "sha256": "01eb7ab0040ef81a6ca129d637171759fbe6d1a53cfe64977db175fc6a56ded9",
+      "commit": "48ca6182b9343ff86a8425081febcac9c26537ff",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/include/trollfx/es5510_hall_decay_control.hpp",
+      "sha256": "ccef56850c87104ce4a3ba5d6183fdaf0587ad63f31263c94431cc8326dfbdfd",
+      "commit": "cf455326480414ed36fa9e3480b49565f8164661",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/src/hall_decay_native_adapter.cpp",
+      "sha256": "8c83df7715daf0ee2b7b07877aa4f00212d946e88d9c8bff459f01fff5d421a3",
+      "commit": "cf455326480414ed36fa9e3480b49565f8164661",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-touchscreen-first/force_plugin/src/ASR10FXCollection.cpp",
+      "sha256": "31eb8d49daf1d891bc4b3eb141022b488a954d990399257dfd0fe5b639d1bca2",
+      "commit": "b4f1f1bb3422b52f7ebad688c4307a1e74db96a6",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_VARIATION1_FULL_SWEEPS.json",
+      "sha256": "3c429d605fc28d625a701add0d57b8b8cc9bf76d0cd5facbb5d15e9c56c5d370",
+      "commit": "e85a78fbcf57a3a2b0446e42f03a7d66e4eb5c71",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_HFD_OS_RANGE_MAP_V1.json",
+      "sha256": "0de062aec251c927ec46d97be489231a12519d886d0915ca3c36bcbb2b292cfd",
+      "commit": "8eab5ec3909ece0d7309761e29c81e584da5f8ad",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-capture-pipeline/docs/parameter_recovery/evidence/HALL_VARIATION2_DETUNE_RATE_OS_CAPTURE.json",
+      "sha256": "79b737e4809edba9aead286d7a6844d083ee8178a4a6828752f530ab1b8f6abe",
+      "commit": "cd92e4c421885a153dddd9b120cbb78dbb6ac6fa",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-time-mod-control-evidence/docs/parameter_recovery/evidence_time_mod.json",
+      "sha256": "b43f45d4a1559abe0eb7cae8a5b9a4de0f237b38b98b0f1df02233ad4bf8941a",
+      "commit": "176d2c4a7ec48e672dc901b260fb49691a45a346",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/TROLLfx-ASR10-FX-Studio/catalog/effects.json",
+      "sha256": "a332389a725a8399c5d71502b512adced026d54526274bbd3de78bfcb816ca10",
+      "commit": null,
+      "visibility": "tracked_metadata"
+    }
+  ],
+  "coverage_snapshot": {
+    "factory_effects_described": 50,
+    "old_plugin_discrete_production_parameter_mappings": 19,
+    "old_plugin_mapped_effect_slots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      28,
+      39,
+      41,
+      42,
+      49
+    ],
+    "HALL_variation1_full_display_captures": 8,
+    "HALL_variation2_full_display_captures": 1,
+    "HALL_controls_full_range_in_production_and_hardware_confirmed": [
+      "DECAY TIME"
+    ],
+    "warning": "The 19 old plugin mappings are mostly sparse two-point implementations; the 50 captured microprogram packages do not imply 50 effect-specific parameter editors."
+  },
+  "current_priority_state": {
+    "LFD": "+5/down exact edge exists in repeated private probe and is reviewed; canonical table needs updated overlay. Integration is blocked pending combined LFD+DECAY GPR semantics because all five LFD group registers overlap the full DECAY group.",
+    "DIFFUSION": "full directional evidence, exact six-GPR group, no overlap with DECAY/HFD; development implementation and independent QA are in progress.",
+    "HI FREQ BANDWIDTH": "full 0..99 two-span directional map; exact 0x02 then 0x00 writes; startup/live 86 differ; next after DIFFUSION.",
+    "HI FREQ DAMPING": "full capture exists but 0..99 group is uncertain/heuristic; old plugin only maps 31/32.",
+    "DETUNE RATE / AMT / PRE-DELAY": "full Variation 1 ranges captured, but register grouping/correlation is heuristic; preserve separate Variation2 DETUNE RATE evidence."
+  }
+}
