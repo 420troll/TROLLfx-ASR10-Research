@@ -21,6 +21,29 @@ class ExistingHandlerFingerprintGroupTests(unittest.TestCase):
         self.assertEqual(selector0a["handler"], "fff97a2c")
         self.assertIn("not proof of a shared coefficient transform", selector0a["interpretation_limit"])
 
+    def test_fff97998_argument_paths_and_existing_output_values_match(self):
+        group = next(g for g in self.data["cross_effect_handler_groups"]
+                     if g["group_id"] == "shared_nonlinear_three_register_emitter")
+        contract = group["routine_call_contract"]
+        callers = {x.get("selector"): x for x in contract["caller_patterns"] if "selector" in x}
+        self.assertEqual(callers["03"]["call_pc"], "fff9797c")
+        self.assertEqual(callers["03"]["return_pc"], "fff97980")
+        self.assertEqual(callers["06"]["first_call"]["return_pc"], "fff97988")
+        self.assertEqual(callers["06"]["second_call"]["return_pc"], "fff97996")
+        self.assertIn("does not explicitly clear D3 upper word", contract["outputs_24bit_when_observed_D3_upper_word_is_zero"]["condition"])
+
+        def outputs(x):
+            q = (0x3fffffff - x * x) & 0xffffffff
+            if q & 0x80000000:
+                q -= 0x100000000
+            return [f"{(x << 8) & 0xffffff:06x}", f"{(-x << 8) & 0xffffff:06x}", f"{(q >> 7) & 0xffffff:06x}"]
+
+        checks = contract["capture_formula_checks"]
+        self.assertEqual(outputs(0x4100) + outputs(0x33cc), checks[0]["observed_gprs"])
+        self.assertEqual(outputs(0x4000) + outputs(0x3300), checks[1]["observed_gprs"])
+        self.assertEqual(outputs(0x3500), checks[2]["observed_gprs"])
+        self.assertEqual(outputs(0x4c00), checks[3]["observed_gprs"])
+
     def test_room_refresh_batch_retains_order_and_attribution_limits(self):
         room = self.data["room_decay_update_pass"]
         self.assertEqual(len(room["dispatches"]), 14)

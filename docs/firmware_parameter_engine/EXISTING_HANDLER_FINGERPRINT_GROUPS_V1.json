@@ -72,7 +72,163 @@
           "12"
         ]
       },
-      "evidence_level": "high for static call graph and exact shared routine; exact downstream coefficient semantics are not inferred beyond assembly arithmetic; applies to captured HALL and ROOM only."
+      "evidence_level": "high for static call graph and exact shared routine; exact downstream coefficient semantics are not inferred beyond assembly arithmetic; applies to captured HALL and ROOM only.",
+      "routine_call_contract": {
+        "entry": "fff97998",
+        "input": "D2 low word is x; A2 points to three destination-register bytes. Callers set x; routine contains no input clamp.",
+        "instructions": [
+          "97998 save D3/D5",
+          "9799c copy D2 word to D3",
+          "9799e NEG.W D3 (low word)",
+          "979a0 copy D3 word to D5",
+          "979a2 MULS.W D2,D5 (signed low-word product -x*x)",
+          "9799a4 add.l #0x3fffffff,D5",
+          "9799aa ASR.L #7,D5",
+          "9799ac ASL.L #8,D3",
+          "9799ae ASL.L #8,D2",
+          "9799b0 read destination and JSR 8030 with D2",
+          "9799b6 move D3 to D2; 9799ba read destination and JSR 8030",
+          "9799be move D5 to D2; 9799c2 read destination and JSR 8030",
+          "9799c6 restore D3/D5; RTS"
+        ],
+        "outputs_24bit_when_observed_D3_upper_word_is_zero": {
+          "first": "(x << 8) & 0xffffff",
+          "second": "((-x as 16-bit signed) << 8) & 0xffffff",
+          "third": "arithmetic_shift_right_7(0x3fffffff - x*x) & 0xffffff",
+          "condition": "The OS dispatch snapshots used for these captures show D3 upper word zero. The helper writes D3 after a word-sized MOVE/NEG followed by a long shift, so this context is part of the observed 24-bit second-output relation; the routine does not explicitly clear D3 upper word."
+        },
+        "caller_patterns": [
+          {
+            "selector": "03",
+            "handler": "fff9792c",
+            "call_pc": "fff9797c",
+            "return_pc": "fff97980",
+            "x_source": "clamped byte[A6] << 8; DECAY caller clamps using operation-stream low/high bounds before BSR",
+            "a2_destinations": [
+              "03",
+              "04",
+              "05"
+            ],
+            "calls": 1,
+            "effect_parameter": "HALL/ROOM DECAY"
+          },
+          {
+            "selector": "05",
+            "handler": "fff97922",
+            "wrapper": "A6 -= 1; BSR fff9792c; A6 += 1",
+            "effect_parameter": "HALL LFD; shared DECAY/LFD core"
+          },
+          {
+            "selector": "06",
+            "handler": "fff97982",
+            "first_call": {
+              "call_pc": "fff97986",
+              "return_pc": "fff97988",
+              "x_source": "unsigned byte[A6] << 8",
+              "a2_destinations": [
+                "07",
+                "09",
+                "0a"
+              ]
+            },
+            "branch": "TST.B (A2); zero skips second call, nonzero leaves A2 unchanged and enables second group",
+            "second_call": {
+              "call_pc": "fff97994",
+              "return_pc": "fff97996",
+              "x_source": "unsigned byte[A6] * 0x00cc",
+              "a2_destinations": [
+                "0b",
+                "0c",
+                "14"
+              ]
+            },
+            "effect_parameter": "HALL/ROOM DIFFUSION"
+          },
+          {
+            "all_helper_write_calls": [
+              {
+                "pc": "fff979b2",
+                "return_pc": "fff979b6",
+                "output": "D2"
+              },
+              {
+                "pc": "fff979ba",
+                "return_pc": "fff979be",
+                "output": "D3"
+              },
+              {
+                "pc": "fff979c2",
+                "return_pc": "fff979c6",
+                "output": "D5"
+              }
+            ]
+          }
+        ],
+        "capture_formula_checks": [
+          {
+            "effect": "ROM-01 HALL DIFFUSION",
+            "display_transition": "50→51",
+            "a6_raw_byte": "41",
+            "x_first": "4100",
+            "x_second": "33cc",
+            "observed_gprs": [
+              "410000",
+              "bf0000",
+              "5efdff",
+              "33cc00",
+              "cc3400",
+              "6b0a2a"
+            ],
+            "formula_matches_all": true
+          },
+          {
+            "effect": "ROM-03 ROOM DIFFUSION",
+            "refresh_state_raw_byte": "40",
+            "x_first": "4000",
+            "x_second": "3300",
+            "observed_gprs": [
+              "400000",
+              "c00000",
+              "5fffff",
+              "330000",
+              "cd0000",
+              "6badff"
+            ],
+            "formula_matches_all": true
+          },
+          {
+            "effect": "ROM-01 HALL DECAY",
+            "display_transition": "40→41",
+            "decay_raw_byte": "35",
+            "x": "3500",
+            "observed_gprs": [
+              "350000",
+              "cb0000",
+              "6a0dff"
+            ],
+            "formula_matches_all": true
+          },
+          {
+            "effect": "ROM-03 ROOM DECAY",
+            "raw_byte": "52/53",
+            "caller_clamp": "4c",
+            "x": "4c00",
+            "observed_gprs": [
+              "4c0000",
+              "b40000",
+              "52dfff"
+            ],
+            "formula_matches_all": true
+          }
+        ],
+        "limits": [
+          "Formula checks match existing ordered GPR snapshots; no capture was repeated.",
+          "The arithmetic computes coefficient-like register values, but this analysis does not assign original musical/audio semantics to each coefficient.",
+          "The room diffusion values are part of a full ROOM DECAY refresh pass, not an isolated DIFFUSION edit.",
+          "For the second output, D3 upper-word context matters because the routine uses word-sized NEG then long-sized shift without clearing the upper word; captured dispatcher snapshots have high word zero.",
+          "No conclusion about original audio fidelity or production implementation follows."
+        ]
+      }
     },
     {
       "group_id": "selector_03_shared_decay_core",
