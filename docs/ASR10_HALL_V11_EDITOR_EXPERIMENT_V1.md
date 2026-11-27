@@ -48,6 +48,16 @@ host callback cannot distinguish a historical binary 0/1 lane from a new
 display 0/1 lane. The verified migration covers saved chunks only. Do not
 claim old automation semantic compatibility without a target-host test.
 
+The appended `factory_edit_slot_3` parameter at index 48 also retains its
+identity and position. For HALL it addresses the same decay control as index
+29, so its formatted value is `DECAY TIME 0-99: <display>` and its normalized
+record mirrors index 29. The hidden duplicate rejects writes while HALL is
+selected to prevent two independent values from competing for one DSP control.
+This preserves the parameter record and index; it does not claim playback
+compatibility for a legacy HALL Q3 automation lane. The original Q3 mapping
+continues to route for other effects where it remains a distinct supported
+parameter.
+
 ## Generated Force skin and Q-Links
 
 The generated skin has two tabs. MAIN visibly contains the on-screen bypass

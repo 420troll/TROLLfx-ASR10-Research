@@ -151,11 +151,69 @@ class NativePluginIntegration(unittest.TestCase):
    self.assertTrue(ok,f'{slot} param {p} did not route: {shown}, trace={rows}')
   out=Path.home()/'.cache/trollfx-asr10-force-simulator/reports/native-sequence.json'
   out.parent.mkdir(parents=True,exist_ok=True);out.write_text(__import__('json').dumps(report,indent=2)+'\n')
- def test_routed_change_leaves_other_hall_controls_unchanged(self):
-  self.select(1);before=self.v.get(29)
-  self.v.set(48,1.0);self.v.pump(256)
-  self.assertEqual(self.v.get(29),before)
-  self.assertEqual(self.v.get(48),1.0)
+ def test_hall_edit_slot3_keeps_legacy_identity_and_mirrors_index29(self):
+  # Parameter 48 retains its EDIT SLOT 3 identity/index for saved chunks and
+  # the other effect routes. On HALL, that hidden slot addresses the same
+  # decay control as stable index 29, so V1.1 keeps it as a mirror and rejects
+  # duplicate HALL writes. A legacy HALL Q3 automation lane is not an
+  # independent route; preserving its ID does not claim playback compatibility.
+  vst=_new_vst_bridge()
+  try:
+   self.assertEqual(vst.num_params,64)
+   ids=_mpcp_parameter_ids(vst.save_state())
+   self.assertEqual(ids[29],'factory_v4_slot1_decay_time')
+   self.assertEqual(ids[48],'factory_edit_slot_3')
+   self.assertEqual(vst.text(48,name=True),'EDIT SLOT 3')
+   vst.pump(12985)
+   startup=vst.runtime_status()
+   self.assertEqual((startup['hall_raw_code'],startup['hall_display_value']),(52,40))
+   self.assertEqual(vst.text(29),'40')
+   self.assertAlmostEqual(vst.get(29),40/99.0,places=6)
+   self.assertAlmostEqual(vst.get(48),40/99.0,places=6)
+   self.assertEqual(vst.text(48),'DECAY TIME 0-99: 40')
+
+   vst.reset_trace()
+   vst.set(48,1.0)
+   self.assertAlmostEqual(vst.get(48),40/99.0,places=6)
+   self.assertAlmostEqual(vst.get(29),40/99.0,places=6)
+   self.assertEqual(vst.text(48),'DECAY TIME 0-99: 40')
+   vst.pump(256)
+   unchanged=vst.runtime_status()
+   self.assertEqual((unchanged['hall_raw_code'],unchanged['hall_display_value']),(52,40))
+   self.assertEqual(vst.trace_since(0),[])
+
+   vst.set(29,41/99.0)
+   for _ in range(128):
+    vst.pump(1)
+    status=vst.runtime_status()
+    if status['hall_decay_write_generation'] and status['hall_decay_write_applied_generation']==status['hall_decay_write_generation']:
+     break
+   status=vst.runtime_status()
+   self.assertEqual((status['hall_raw_code'],status['hall_display_value']),(53,41))
+   self.assertEqual(vst.text(29),'41')
+   self.assertAlmostEqual(vst.get(29),41/99.0,places=6)
+   self.assertAlmostEqual(vst.get(48),41/99.0,places=6)
+   self.assertEqual(vst.text(48),'DECAY TIME 0-99: 41')
+   saved=vst.save_state()
+   self.assertEqual(_mpcp_parameter_ids(saved),ids)
+
+   reloaded=_new_vst_bridge()
+   try:
+    reloaded.restore_state(saved)
+    reloaded.pump(12985)
+    for _ in range(128):
+     status=reloaded.runtime_status()
+     if status['hall_decay_write_generation'] and status['hall_decay_write_applied_generation']==status['hall_decay_write_generation']:
+      break
+     reloaded.pump(1)
+    status=reloaded.runtime_status()
+    self.assertEqual((status['hall_raw_code'],status['hall_display_value']),(53,41))
+    self.assertEqual(reloaded.text(29),'41')
+    self.assertEqual(reloaded.text(48),'DECAY TIME 0-99: 41')
+    self.assertAlmostEqual(reloaded.get(48),41/99.0,places=6)
+    self.assertEqual(_mpcp_parameter_ids(reloaded.save_state()),ids)
+   finally:reloaded.close()
+  finally:vst.close()
  def test_unmapped_effect_control_does_not_claim_verified_write(self):
   slot=10;self.select(slot);self.v.reset_trace();self.v.set(46,.91);self.v.pump(256)
   self.assertIn('NO VERIFIED CONTROL',self.v.text(46))

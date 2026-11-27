@@ -399,9 +399,24 @@ public:
         if (index == hall_decay_full_range_parameter_index_) {
             hall_decay_full_range_changed_.store(true, std::memory_order_release);
             hall_full_control_enabled_.store(true, std::memory_order_release);
-            for (std::size_t i = 0; i < kV4ControlCount; ++i)
-                if (kV4Controls[i].parameter_index == index)
+            const auto selected = static_cast<std::uint8_t>(std::clamp(getInt(Fx), 0, 49) + 1);
+            for (std::size_t i = 0; i < kV4ControlCount; ++i) {
+                if (kV4Controls[i].parameter_index == index) {
                     v4_control_changed_[i].store(false, std::memory_order_release);
+                    // Index 48 is the legacy EDIT SLOT 3 representation of
+                    // this same HALL control. Keep its serialized/display
+                    // mirror synchronized without allowing it to schedule a
+                    // second DSP write or changing its public identity.
+                    if (kV4Controls[i].slot == selected &&
+                        !applying_routed_edit_slot_.load(std::memory_order_acquire)) {
+                        for (std::size_t ordinal = 0; ordinal < kDynamicEditSlotCount; ++ordinal) {
+                            if (dynamicEditControl(selected, ordinal) != &kV4Controls[i]) continue;
+                            syncEditSlotFromControl(ordinal, kV4Controls[i]);
+                            break;
+                        }
+                    }
+                }
+            }
             return;
         }
         if (index == edit_bank_parameter_index_) {
