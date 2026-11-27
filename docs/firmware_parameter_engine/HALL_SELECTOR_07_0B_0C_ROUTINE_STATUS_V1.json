@@ -1,0 +1,69 @@
+{
+  "schema": "openasr.hall_selector_07_0b_0c_routine_status.v1",
+  "scope": "Static/read-only analysis of existing HALL Variation 1 captures and the existing original-OS disassembly; no new emulator sweep.",
+  "dispatch": {
+    "dispatcher_pc": "0071c2",
+    "operation_stream": "A3+8",
+    "handler_table_base": "ffff8048"
+  },
+  "selector_07_predelay": {
+    "parameter": "PRE-DELAY TIME",
+    "display_range": "0..500",
+    "handler_entry": "fff979cc",
+    "evidence_class": "static instruction sequence plus matched original OS transaction observations",
+    "instructions": [
+      {"pc": "fff979cc", "mnemonic": "MOVE.W (A6),D2", "effect": "loads the parameter word into D2 low word"},
+      {"pc": "fff979ce", "mnemonic": "MULS.W #$001e,D2", "effect": "signed word multiply by decimal 30"},
+      {"pc": "fff979d2", "mnemonic": "MOVE.B (A2)+,D1", "effect": "reads the destination GPR byte from the operation stream"},
+      {"pc": "fff979d4", "mnemonic": "ADD.W (A2)+,D2", "effect": "adds the next operation-stream word to D2 low word"},
+      {"pc": "fff979d6", "mnemonic": "ADDQ.W #1,D2", "effect": "adds one to D2 low word"},
+      {"pc": "fff979d8", "mnemonic": "ASL.L #8,D2", "effect": "shifts the resulting longword left by 8 bits"},
+      {"pc": "fff979da", "mnemonic": "JSR $8030.W", "effect": "calls the existing host-write helper with D1 destination and D2 value"},
+      {"pc": "fff979de", "mnemonic": "RTS", "effect": "returns"}
+    ],
+    "observed_formula": "For the captured valid positive inputs: output = ((raw_word * 30 + operation_word_offset + 1) << 8) masked to 24 bits. The multiply is signed-word; ADD.W modifies the low word while preserving the upper word. This is an instruction-level expression, not an inferred time-unit conversion.",
+    "checks": [
+      {"effect": "ROM-03 ROOM REVERB", "variation": 1, "display": 1, "operation_word": "07011624", "destination": "01", "offset_word": "1624", "calculation": "(1*30 + 0x1624 + 1)<<8", "observed_gpr01": "164300", "matches": true},
+      {"effect": "ROM-01 HALL REVERB", "variation": 1, "display_before_up": 30, "display_after_up": 31, "operation_word": "07014a67", "destination": "01", "offset_word": "4a67", "calculation": "(31*30 + 0x4a67 + 1)<<8", "observed_gpr01": "4e0a00", "matches": true}
+    ],
+    "gpr08_attribution": {
+      "observation": "HALL pilot grouped GPR01 and GPR08 writes in the same bounded selector-07 dispatch window; both committed values were later used as RAM offsets by the DSP.",
+      "static_constraint": "The captured 0xfff979cc handler body contains one JSR $8030 write call, and the run-03 transaction records one handler-entry event for dispatch 28. The handler sequence therefore directly explains one write, GPR01 in the observed operation word 07014a67.",
+      "status": "unresolved attribution",
+      "limitation": "The second GPR08 request is temporally associated with the same dispatch window but is not explained by the single visible handler call. Do not attribute it to selector 07's arithmetic without a bounded CPU trace through helper $8030 and the surrounding dispatcher/refresh path."
+    }
+  },
+  "selector_0b_detune_rate": {
+    "parameter": "DETUNE RATE",
+    "display_range": "0..99",
+    "handler_entry": "fff97a4e",
+    "observed_gpr": "6a",
+    "evidence_class": "descriptor/vector target plus display-transition/GPR correlation; handler-entry snapshot only",
+    "static_body_status": "not present in the existing disassembly artifact; available REA listing inspection reports not-in-listing at fff97a4e",
+    "transformation": null,
+    "unknowns": ["handler instructions and calls", "arithmetic or lookup behavior", "write ordering beyond correlated GPR identity", "whether any helper is outside the available OS payload"]
+  },
+  "selector_0c_detune_amount": {
+    "parameter": "DETUNE AMT",
+    "display_range": "0..99",
+    "handler_entry": "fff97a66",
+    "observed_gpr": "68",
+    "evidence_class": "descriptor/vector target plus display-transition/GPR correlation; handler-entry snapshot only",
+    "static_body_status": "not present in the existing disassembly artifact; available REA listing inspection reports not-in-listing at fff97a66",
+    "transformation": null,
+    "unknowns": ["handler instructions and calls", "arithmetic or lookup behavior", "write ordering beyond correlated GPR identity", "whether any helper is outside the available OS payload"]
+  },
+  "provenance": {
+    "disassembly": {"path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v2-hall-decay-cpu-full/disassembly.log", "sha256": "fca39c85d9a16ea9cda8e61b3df91388a07de1d66e76aaa822e281d04c110dd0"},
+    "hall_compact_capture": {"path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-compact.json", "sha256": "d1dfa9db167e59155b917b27544a7255f58c2958d308eb169d81b4d3acf52513"},
+    "hall_raw_log": {"path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log", "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"},
+    "detune_predelay_crosswalk": {"path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/variation1_detune_predelay_handler_write_map.json", "sha256": "587191ce03ffc25b7b95595d60305c152f3c79959a3be203df595e52224e0d21"},
+    "payload_sha256": "2f9db68847002ce0af4c9ab4f364f12d27088ef1f02edc5c4971012f6cb5ee90"
+  },
+  "limits": [
+    "The 979CC disassembly is direct evidence for one operation-stream-selected GPR write; the GPR08 transaction association is not a recovered calculation.",
+    "No coefficients, musical units, audio effect, or original-faithfulness claims are inferred for DETUNE RATE or DETUNE AMT.",
+    "The 97A4E/97A66 not-in-listing result is limited to available analyzed artifacts; it does not prove the routines or helpers are absent from firmware."
+  ],
+  "private_firmware_embedded": false
+}

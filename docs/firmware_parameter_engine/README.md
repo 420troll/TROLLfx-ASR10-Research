@@ -15,3 +15,10 @@ python3 -m unittest tests.parameter_controls.test_existing_handler_fingerprint_g
 ```
 
 The all-50 index was generated from the private dataset at `/home/gamer/research/private-results/asr10-resumable-discovery-20261127/factory-parameter-discovery-v1.json` (SHA-256 `30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484`). Raw traces and ROM/firmware payloads remain private.
+
+The focused HALL handler follow-up is in `HALL_SELECTOR_07_0B_0C_ROUTINE_STATUS_V1.json`. Selector 07's `FFF979CC` body establishes one formula-driven GPR01 write; the separately correlated HALL GPR08 write remains unattributed. Selector 0B/0C target and GPR identities are retained as observations because their handler bodies are not listed in the existing disassembly. Validate with:
+
+```sh
+python3 -m jsonschema -i docs/firmware_parameter_engine/HALL_SELECTOR_07_0B_0C_ROUTINE_STATUS_V1.json docs/firmware_parameter_engine/hall_selector_07_0b_0c_routine_status.schema.json
+python3 -m unittest tests.parameter_controls.test_hall_selector_07_0b_0c_routine_status
+```
