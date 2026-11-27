@@ -69,3 +69,7 @@ The decoded listing artifacts are private and remain outside Git. Their paths an
 ## HFD operation-dispatch capture
 
 `HFD_DISPATCH_TRACE_V1.json` preserves a matched no-edit versus HFD 31→32 trace with instruction snapshots at the OS operation dispatcher. It records the `(A3+8)` stream bytes, selector-table target, A6 RAM context, and ordered host GPR writes with cycles and caller PCs. The edit run reaches selector `0x0A` and emits `0x6D=0x280000`, then `0x6C=0x57FFFF`; the preceding effect-record upload had `0x6C=0x580000`, `0x6D=0x280000`. This is direct evidence for the observed edit-path write group and transition. Selector `0x02` emits the observed `0x7C/0x7D` pair, but its broader musical role remains unassigned. Raw logs/audio remain private and are hash-bound in the JSON.
+
+## Mid-range DIFFUSION and BANDWIDTH dispatch probes
+
+`HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json` and `HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json` each contain a separate matched no-edit/edit pair at display 50→51. They record the 0x71C2 dispatch snapshot, `(A3+8)` selector and table target, A6 RAM context, and complete ordered GPR group with host cycles/caller PCs. The pre-existing display sweeps are referenced by hash and were reused. The DIFFUSION evidence covers 0–99. BANDWIDTH evidence currently covers 0–87; the available captures do not support a claim for 88–99. Neither probe infers a coefficient formula.

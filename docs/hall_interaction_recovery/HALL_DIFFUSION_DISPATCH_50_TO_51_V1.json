@@ -1,0 +1,143 @@
+{
+  "schema": "trollfx.asr10.original_os.parameter_dispatch_capture.v1",
+  "scope": {
+    "parameter": "DIFFUSION",
+    "transition": "50\u219251",
+    "parameter_family": "diffusion",
+    "original_os": "ASR-10 OS 3.53",
+    "factory_slot": 1,
+    "effect": "HALL REVERB",
+    "variation": 1,
+    "emulator_instrumentation_commit": "b7b6f47dd57a67e2950c0d47745414e391ced911",
+    "instrumented_source_sha256": "eb3a1ce00a071135bd7f03342713c9ed1380f6623ed74f707e1871015530654b",
+    "instrumented_cli_sha256": "4f40c2ef23e8ba38d3dd52caf55f86fcf510163f62be56e7f3feeeb4b7400eed",
+    "capture_driver_commit": "1d37a8cea37bf02d59086515bf0332345b11ee9d",
+    "capture_driver_sha256": "0e75aed34a3b6c61c9b5822ea578348a9247af0ae9d73cf92515dfd9b2d46f72",
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "selector_inventory_sha256": "214b6c2f5b563f8a2245ae0bfb932ab76092cb4810dba96a614cc6acc9bbd1f8"
+  },
+  "provenance": {
+    "edit_log_private_path": "/home/gamer/research/private-results/asr10-hall-midpoint-dispatch-20261127/diffusion/single_50_to51/single_50_to51.log",
+    "edit_log_sha256": "9d3d0a3688fba8ed671649c0d6bb9c58cfc08795e0e556a217f30061b2b95f64",
+    "no_edit_log_private_path": "/home/gamer/research/private-results/asr10-hall-midpoint-dispatch-20261127/diffusion/time_matched_no_edit/time_matched_no_edit.log",
+    "no_edit_log_sha256": "dd1e4515184349a6410923fe2df31eae1ea9a10955ff5c9b619e7c6a5fcf951a",
+    "raw_logs_and_audio_not_embedded": true,
+    "range_reference": {
+      "evidence_json": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.json",
+      "evidence_json_sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681",
+      "raw_log_sha256": "9896d81406572b76ff34d007cb8e9adf5b3b8faa25a39b0090c972e2b038b57f",
+      "coverage": "Existing display-gated range capture includes 198 up/down transitions spanning display 0\u201399; reused, not repeated."
+    }
+  },
+  "setup": {
+    "observed_default": "78",
+    "setup_sequence": "28 downward steps to display 50",
+    "single_edit": "50\u219251"
+  },
+  "matched_run": {
+    "no_edit": {
+      "parameter_tap": false,
+      "dispatch_snapshots_in_target_window": 0,
+      "writes_to_observed_group_in_window": 0
+    },
+    "edit": {
+      "tap_begin": {
+        "time_s": 30.019,
+        "cycles": 480889808,
+        "display_before": 50
+      },
+      "tap_done": {
+        "time_s": 30.041,
+        "cycles": 481242156,
+        "display_after": 51
+      },
+      "dispatcher_snapshot": {
+        "dispatch_pc": "0x0071C2",
+        "cycle": 480904374,
+        "a3": "0x02A4E6",
+        "a3_plus_8_bytes": "0607090a",
+        "selector_byte": "0x06",
+        "handler_table_entry_address": "0xFF8060",
+        "handler_table_target": "0xFFF97982",
+        "a6_state_address": "0x02A6EF",
+        "a6_following_8_bytes": [
+          "0x41",
+          "0x28",
+          "0x6E",
+          "0x1A",
+          "0x0C",
+          "0x00",
+          "0x00",
+          "0x00"
+        ]
+      },
+      "ordered_gpr_writes": [
+        {
+          "event": 6026,
+          "cycles": 480905160,
+          "frame": 966671,
+          "time_s": 30.02,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x07",
+          "value": "0x410000"
+        },
+        {
+          "event": 6027,
+          "cycles": 480906508,
+          "frame": 966673,
+          "time_s": 30.021,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x09",
+          "value": "0xBF0000"
+        },
+        {
+          "event": 6028,
+          "cycles": 480909202,
+          "frame": 966678,
+          "time_s": 30.021,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x0A",
+          "value": "0x5EFDFF"
+        },
+        {
+          "event": 6029,
+          "cycles": 480910856,
+          "frame": 966681,
+          "time_s": 30.021,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x0B",
+          "value": "0x33CC00"
+        },
+        {
+          "event": 6030,
+          "cycles": 480912204,
+          "frame": 966684,
+          "time_s": 30.021,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x0C",
+          "value": "0xCC3400"
+        },
+        {
+          "event": 6031,
+          "cycles": 480913552,
+          "frame": 966686,
+          "time_s": 30.021,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x14",
+          "value": "0x6B0A2A"
+        }
+      ]
+    }
+  },
+  "interpretation_limits": [
+    "This is one adjacent OS edit in a matched emulator run, not a full parameter mapping or coefficient formula.",
+    "The RAM bytes at A6 are recorded as raw context only; no byte is named as a parameter raw state.",
+    "The table-selected operation and ordered GPR writes are correlated in this controlled transition; no musical semantics are inferred from the microcode PC alone."
+  ]
+}

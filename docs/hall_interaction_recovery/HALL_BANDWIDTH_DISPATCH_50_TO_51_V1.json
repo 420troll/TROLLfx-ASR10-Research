@@ -1,0 +1,105 @@
+{
+  "schema": "trollfx.asr10.original_os.parameter_dispatch_capture.v1",
+  "scope": {
+    "parameter": "HI FREQ BANDWIDTH",
+    "transition": "50\u219251",
+    "parameter_family": "bandwidth",
+    "original_os": "ASR-10 OS 3.53",
+    "factory_slot": 1,
+    "effect": "HALL REVERB",
+    "variation": 1,
+    "emulator_instrumentation_commit": "b7b6f47dd57a67e2950c0d47745414e391ced911",
+    "instrumented_source_sha256": "eb3a1ce00a071135bd7f03342713c9ed1380f6623ed74f707e1871015530654b",
+    "instrumented_cli_sha256": "4f40c2ef23e8ba38d3dd52caf55f86fcf510163f62be56e7f3feeeb4b7400eed",
+    "capture_driver_commit": "1d37a8cea37bf02d59086515bf0332345b11ee9d",
+    "capture_driver_sha256": "0e75aed34a3b6c61c9b5822ea578348a9247af0ae9d73cf92515dfd9b2d46f72",
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "selector_inventory_sha256": "214b6c2f5b563f8a2245ae0bfb932ab76092cb4810dba96a614cc6acc9bbd1f8"
+  },
+  "provenance": {
+    "edit_log_private_path": "/home/gamer/research/private-results/asr10-hall-midpoint-dispatch-20261127/bandwidth/single_50_to51/single_50_to51.log",
+    "edit_log_sha256": "1ea426a1caac2e9e8bfd45a7f6fa6c956d8b0c100f81a0b4bda86ad6d3e068fa",
+    "no_edit_log_private_path": "/home/gamer/research/private-results/asr10-hall-midpoint-dispatch-20261127/bandwidth/time_matched_no_edit/time_matched_no_edit.log",
+    "no_edit_log_sha256": "89fff3fda90ce43a43e6c2aee53aa267f3f3d3e09676e457da905e240afbcdc3",
+    "raw_logs_and_audio_not_embedded": true,
+    "range_reference": {
+      "evidence_json": "/home/gamer/research/private-results/asr10-time-mod-control/hall-bandwidth-lower-span/hall-bandwidth-lower-span-verified.json",
+      "evidence_json_sha256": "18fea4081e626433e74a18c925b8b6cbc1fb25fec8f4e41b8520f5ddd78167ba",
+      "raw_log_sha256": "97d713e5a8605650b8effc2083ea303093876a49ce3c3df22ff7827099f2fab8",
+      "additional_adjacent_evidence_json": "/home/gamer/research/private-results/asr10-factory-dsp-parameter-mapping-v5/probes/slot-01-var1-hi-freq-bandwidth-evidence.json",
+      "additional_adjacent_evidence_sha256": "a42a9412e5a5841061551e10cbdc3e4f899cc8b25b0f4a6a9cc498a25c6dc729",
+      "coverage": "Existing sweep validates 86 down to 0, then up through 86; separate adjacent probe validates 86\u219287. No coverage claim for 88\u201399."
+    }
+  },
+  "setup": {
+    "observed_default": "86",
+    "setup_sequence": "36 downward steps to display 50",
+    "single_edit": "50\u219251"
+  },
+  "matched_run": {
+    "no_edit": {
+      "parameter_tap": false,
+      "dispatch_snapshots_in_target_window": 0,
+      "writes_to_observed_group_in_window": 0
+    },
+    "edit": {
+      "tap_begin": {
+        "time_s": 30.019,
+        "cycles": 480889944,
+        "display_before": 50
+      },
+      "tap_done": {
+        "time_s": 30.041,
+        "cycles": 481242270,
+        "display_after": 51
+      },
+      "dispatcher_snapshot": {
+        "dispatch_pc": "0x0071C2",
+        "cycle": 480904358,
+        "a3": "0x02A502",
+        "a3_plus_8_bytes": "0a020000",
+        "selector_byte": "0x0A",
+        "handler_table_entry_address": "0xFF8070",
+        "handler_table_target": "0xFFF97A2C",
+        "a6_state_address": "0x02A6F1",
+        "a6_following_8_bytes": [
+          "0x41",
+          "0x1A",
+          "0x0C",
+          "0x00",
+          "0x00",
+          "0x00",
+          "0x1E",
+          "0x28"
+        ]
+      },
+      "ordered_gpr_writes": [
+        {
+          "event": 5930,
+          "cycles": 480904946,
+          "frame": 966670,
+          "time_s": 30.02,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x02",
+          "value": "0x410000"
+        },
+        {
+          "event": 5931,
+          "cycles": 480906328,
+          "frame": 966673,
+          "time_s": 30.021,
+          "host_writer_pc": "0xFFF97792",
+          "caller_pc": "0xFFF97694",
+          "gpr": "0x00",
+          "value": "0x3EFFFF"
+        }
+      ]
+    }
+  },
+  "interpretation_limits": [
+    "This is one adjacent OS edit in a matched emulator run, not a full parameter mapping or coefficient formula.",
+    "The RAM bytes at A6 are recorded as raw context only; no byte is named as a parameter raw state.",
+    "The table-selected operation and ordered GPR writes are correlated in this controlled transition; no musical semantics are inferred from the microcode PC alone."
+  ]
+}
