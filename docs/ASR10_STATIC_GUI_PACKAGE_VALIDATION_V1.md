@@ -1,3 +1,8 @@
+> Historical GUI validation snapshot. The current touchscreen-first contract
+> is in [ASR10_TOUCHSCREEN_FIRST_V1.md](ASR10_TOUCHSCREEN_FIRST_V1.md); it uses
+> SDK availability flags to gate dynamic controls and leaves every hardware
+> Q-Link unassigned.
+
 # Static GUI package validation V1
 
 Status: focused SDK-generated skin validation only. No candidate was built or

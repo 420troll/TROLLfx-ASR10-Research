@@ -2,8 +2,10 @@
 
 > Historical UI mapping snapshot. The touchscreen-first V1 contract in
 > [ASR10_TOUCHSCREEN_FIRST_V1.md](ASR10_TOUCHSCREEN_FIRST_V1.md) supersedes its
-> former index-49 widget and Q-Link assignments. The HFD VST parameter IDs,
-> state, and runtime behavior described here remain unchanged.
+> former fixed-Q index-49 assignment. The current EFFECT page conditionally
+> shows the verified dynamic slot4/index49 touchscreen control only when the
+> availability flag is on; all hardware Q-Links are unassigned. HFD IDs, state,
+> and runtime behavior remain unchanged.
 
 ## Verified host route
 

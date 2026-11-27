@@ -743,6 +743,30 @@ class NativePluginIntegration(unittest.TestCase):
   different_point_rms=math.sqrt(sum((a-b)**2 for a,b in zip(outputs[31],outputs[32]))/len(outputs[31]))
   self.assertGreater(different_point_rms,1e-8)
 
+ def test_hall_touch_visibility_flags_hide_duplicate_decay_and_unmapped_slots(self):
+  vst=_new_vst_bridge()
+  try:
+   self.assertEqual(vst.num_params,64)
+   self.assertEqual([vst.text(index,name=True) for index in range(55,64)],
+                    ['SLOT 1 ON','SLOT 2 ON','SLOT 3 ON','SLOT 4 ON',
+                     'SLOT 5 ON','SLOT 6 ON','SLOT 7 ON','SLOT 8 ON','BANK SELECT ON'])
+   # HALL slot 3 mirrors direct decay index29 and rejects duplicate writes;
+   # slot 4 is the verified two-choice HFD path, and empty slots stay hidden.
+   expected=[1,1,0,1,0,0,0,0,0]
+   self.assertEqual([round(vst.get(index)) for index in range(55,64)],expected)
+   vst.set(0,0.0)  # HALL
+   vst.set(54,0.0) # first and only edit bank
+   vst.pump(1)
+   self.assertEqual([round(vst.get(index)) for index in range(55,64)],expected)
+   # ROOM has three verified dynamic slots, so the availability gates expose
+   # exactly those; the selector remains hidden because this effect has one bank.
+   vst.set(0,2.0/49.0)
+   vst.pump(1)
+   self.assertEqual([round(vst.get(index)) for index in range(55,64)],
+                    [1,1,1,0,0,0,0,0,0])
+   self.assertEqual(round(vst.get(63)),0)
+  finally:vst.close()
+
  def test_vst2_fixed_edit_slot4_formats_and_routes_hall_hfd(self):
   input_audio=_deterministic_noise(131072,seed=0x49A510)
   expected={31:[(0x6c,0x57ffff),(0x6d,0x280000)],

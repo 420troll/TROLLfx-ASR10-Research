@@ -17,8 +17,8 @@ ui=json.loads((ROOT/"ui.json").read_text())
 assert ui["kit"]["theme"]=="cyan" and "backgroundImage" not in ui
 assert [p["name"] for p in ui["pages"]]==["MAIN","EFFECT"]
 assert all(len(p["controls"])==16 for p in ui["pages"])
-assert all(not (isinstance(c,dict) and "visibleWhen" in c)
-           for page in ui["pages"] for c in page["controls"])
+assert all(isinstance(c.get("visibleWhen"),dict)
+           for c in ui["pages"][1]["controls"][1:12] if isinstance(c,dict) and c.get("param"))
 src=(ROOT/"src/ASR10FXCollection.cpp").read_text()
 header=(ROOT.parent/"include/trollfx/es5510_factory_editor_v04.hpp").read_text()
 provider=(ROOT/"src/ES5510FactoryPackageProvider.cpp").read_text()
@@ -34,11 +34,12 @@ assert main["controls"][2]=="empty"
 assert [main["controls"][i]["param"] for i in (3,4)]==["Wet / Dry","Host Bypass"]
 assert [main["controls"][i]["param"] for i in (5,6)]==["Input Gain","Output Gain"]
 assert all(main["controls"][i]=="empty" for i in range(7,16))
-assert effect["controls"][0]=={"widget":"text","text":"EFFECT PARAMETERS"}
-assert effect["controls"][1]=={"param":"DECAY TIME @ 01","widget":"knob","overlay":"knob"}
-assert effect["controls"][2]=={"widget":"text","text":"HALL DECAY 0-99"}
-assert effect["controls"][3]=={"param":"EDIT BANK","widget":"knob"}
+assert effect["controls"][0]=={"widget":"text","text":"ACTIVE FX EDIT"}
+assert effect["controls"][1]=={"param":"DECAY TIME @ 01","widget":"knob","overlay":"knob","visibleWhen":{"param":"FX Slot","index":0}}
+assert effect["controls"][2]=={"widget":"text","text":"HALL DECAY 0-99","visibleWhen":{"param":"FX Slot","index":0}}
+assert effect["controls"][3]=={"param":"EDIT BANK","widget":"knob","visibleWhen":{"param":"BANK SELECT ON","choice":"On"}}
 assert [effect["controls"][i]["param"] for i in range(4,12)]==[f"EDIT SLOT {i}" for i in range(1,9)]
+assert all(effect["controls"][i]["visibleWhen"]=={"param":f"SLOT {i-3} ON","choice":"On"} for i in range(4,12))
 assert all(effect["controls"][i]=="empty" for i in range(12,16))
 
 expected_skin_widgets={
@@ -77,8 +78,13 @@ def validate_generated_skin(tui_path,qlinks_path,source_label):
         bound=[]
         for entry in components:
             bounds=entry.get("bounds",{})
-            assert "additionalInvalidatingHandles" not in bounds,(source_label,page,entry["componentData"].get("name"))
             name=entry["componentData"].get("name")
+            expected_handle=None
+            if page=="EFFECT" and name in ("DECAY TIME @ 01","text 2"): expected_handle="IndexedEnabling/0/50/Parameter 0"
+            elif page=="EFFECT" and name=="EDIT BANK": expected_handle="IndexedEnabling/1/2/Parameter 63"
+            elif page=="EFFECT" and name and name.startswith("EDIT SLOT "): expected_handle=f"IndexedEnabling/1/2/Parameter {54+int(name.rsplit(" ",1)[1])}"
+            handles=bounds.get("additionalInvalidatingHandles",[])
+            assert handles==([expected_handle] if expected_handle else []),(source_label,page,name,handles)
             for mapping in entry.get("handle remapping",{}).get("map",[]):
                 match=re.fullmatch(r"Parameter (\d+)",str(mapping.get("value","")))
                 if match:
@@ -104,7 +110,7 @@ if generated_dir:
     generated=Path(generated_dir)
     final_tui_sha=hashlib.sha256((generated/"TUI.json").read_bytes()).hexdigest()
     qlinks_sha=hashlib.sha256((generated/"Q-Links.json").read_bytes()).hexdigest()
-    assert final_tui_sha=="ae7e47c65d5b9e7d52d7b11b6d2fbc807f7e6c0233efb58437c89393b1f15870", final_tui_sha
+    assert final_tui_sha=="606c77c7ef3d01b85c3b360b284b4588f32b38517387d213a15962d094394e7e", final_tui_sha
     assert qlinks_sha=="227a7a8cff63e0a1bc11b80acd784b52104f81c631c855fc96348e6db193d60a", qlinks_sha
     summary=validate_generated_skin(generated/"TUI.json",generated/"Q-Links.json","SDK-generated package")
     tui=json.loads((generated/"TUI.json").read_text())
@@ -127,10 +133,10 @@ if generated_dir:
     assert hall["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 29"}]
     assert hall["componentData"]["type"]=="knobParameterWide"
     assert hall["bounds"]["bounds"]=="23 88 598 160"
-    assert "additionalInvalidatingHandles" not in hall["bounds"]
+    assert hall["bounds"]["additionalInvalidatingHandles"]==["IndexedEnabling/0/50/Parameter 0"]
     hall_label=next(c for c in effect_components if c["componentData"].get("data",{}).get("text")=="HALL DECAY 0-99")
     assert hall_label["bounds"]["bounds"]=="663 128 278 64"
-    assert "additionalInvalidatingHandles" not in hall_label["bounds"]
+    assert hall_label["bounds"]["additionalInvalidatingHandles"]==["IndexedEnabling/0/50/Parameter 0"]
     edit_widgets={c["componentData"]["name"]:c for c in effect_components
                   if c["componentData"].get("name","").startswith("EDIT SLOT") or
                   c["componentData"].get("name")=="EDIT BANK"}
@@ -141,8 +147,10 @@ if generated_dir:
         x=23+((slot-1)%4)*320; y=272+((slot-1)//4)*174
         assert widget["bounds"]["bounds"]==f"{x} {y} 278 154"
         assert widget["componentData"]["type"]=="knobControlCompact"
+        assert widget["bounds"]["additionalInvalidatingHandles"]==[f"IndexedEnabling/1/2/Parameter {54+slot}"]
     assert edit_widgets["EDIT BANK"]["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 54"}]
     assert edit_widgets["EDIT BANK"]["bounds"]["bounds"]=="983 88 278 154"
+    assert edit_widgets["EDIT BANK"]["bounds"]["additionalInvalidatingHandles"]==["IndexedEnabling/1/2/Parameter 63"]
     definitions={x["key"]:x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]}
     wide_fader=definitions["faderPanelWide"]
     fx_value=next(c for c in wide_fader["componentsData"]

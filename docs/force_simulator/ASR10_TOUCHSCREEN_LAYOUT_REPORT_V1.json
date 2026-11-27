@@ -36,7 +36,7 @@
     {
       "name": "EFFECT",
       "items": 32,
-      "touch_targets": 10,
+      "touch_targets": 4,
       "qlink_map": {
         "Q-Link 1": -1,
         "Q-Link 2": -1,
@@ -63,30 +63,84 @@
   ],
   "errors": [],
   "warnings": [],
-  "source_ui_sha256": "b4b4e90c9de5ba51233649b325eaf1151c90e2b8d19132bf60a3a9a6140538cc",
-  "final_tui_sha256": "ae7e47c65d5b9e7d52d7b11b6d2fbc807f7e6c0233efb58437c89393b1f15870",
+  "source_ui_sha256": "71bee2fb4131ea1bca63c46b4e5c3d8ef6339997d22755504798646f86d278f9",
+  "final_tui_sha256": "606c77c7ef3d01b85c3b360b284b4588f32b38517387d213a15962d094394e7e",
   "qlinks_sha256": "227a7a8cff63e0a1bc11b80acd784b52104f81c631c855fc96348e6db193d60a",
   "sdk_base_commit": "4521c247a2deae30efb9e93d53fc8f9390c51e81",
   "host_sim_params_sha256": "d842a8e014bb48e7a88c2c5fa281b9e2f6775ff2328b2bd9306a2cdbd26c5517",
   "touchscreen_first": true,
-  "dynamic_edit_bank": "EDIT BANK index54 and EDIT SLOT 1-8 indices46-53 are touch-accessible; index48 is read-only mirror for HALL",
+  "dynamic_edit_bank": "existing availability bools gate slots and bank; HALL slot3 alias hidden; HALL slot4 HFD remains routed; unsupported slots hidden",
   "hardware_q_links": "all Screen Mode and Program Mode assignments are -1",
+  "visibility_scenarios": {
+    "HALL": {
+      "selected_fx_slot": 1,
+      "visible_dynamic_slots": [
+        1,
+        2,
+        4
+      ],
+      "hidden_dynamic_slots": [
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "bank_selector_visible": false,
+      "visible_effect_touch_parameters": [
+        29,
+        46,
+        47,
+        49
+      ]
+    },
+    "ROOM": {
+      "selected_fx_slot": 3,
+      "visible_dynamic_slots": [
+        1,
+        2,
+        3
+      ],
+      "hidden_dynamic_slots": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "bank_selector_visible": false,
+      "visible_effect_touch_parameters": [
+        46,
+        47,
+        48
+      ]
+    }
+  },
   "preview_values": {
     "parameter_0": 0.0,
     "parameter_1": 0.62,
     "parameter_2": 0.5,
     "parameter_3": 0.5,
     "parameter_4": 0,
-    "parameter_29": 0.5050505,
+    "parameter_29": 0.5050505050505051,
     "parameter_54": 0,
     "parameter_46": 0.5,
     "parameter_47": 0.5,
     "parameter_48": 0.41414141414141414,
-    "parameter_49": 0.31313131313131315,
+    "parameter_49": 0,
     "parameter_50": 0.5,
     "parameter_51": 0.5,
     "parameter_52": 0.5,
-    "parameter_53": 0.5
+    "parameter_53": 0.5,
+    "parameter_55": 1,
+    "parameter_56": 1,
+    "parameter_57": 0,
+    "parameter_58": 1,
+    "parameter_59": 0,
+    "parameter_60": 0,
+    "parameter_61": 0,
+    "parameter_62": 0,
+    "parameter_63": 0
   },
-  "preview_note": "Pillow preview of pinned SDK generated two-page skin. Hardware Force rendering and touch behavior are unverified."
+  "preview_note": "Pillow previews of pinned SDK generated two-page skin with Hall and Room visibility states. Hardware Force rendering and touch behavior remain unverified."
 }

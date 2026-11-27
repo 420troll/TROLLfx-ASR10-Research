@@ -67,7 +67,8 @@ def load_skin(skin_dir: Path) -> dict:
                     "font": ts.get("font", {}).get("name", "Titillium Web"),
                     "style": ts.get("font", {}).get("style", "Regular"),
                     "size": float(ts.get("font", {}).get("height", 24)),
-                    "align": ts.get("justification", "left")})
+                    "align": ts.get("justification", "left"),
+                    "conditions": top_conditions})
                 continue
             local = definitions.get(ctype)
             if local is None:

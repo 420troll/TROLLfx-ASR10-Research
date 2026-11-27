@@ -569,7 +569,12 @@ private:
             setNormalised(edit_bank_available_index_, bank_count > 1 ? 1.0f : 0.0f);
         for (std::size_t i = 0; i < kDynamicEditSlotCount; ++i) {
             const auto* control = dynamicEditControl(slot, bank * kDynamicEditSlotCount + i);
-            const float available = control ? 1.0f : 0.0f;
+            // The EFFECT page uses these non-automatable booleans only to gate
+            // touchscreen edit affordances. HALL slot 3 is a legacy mirror of
+            // the direct index-29 decay control; its setter intentionally
+            // rejects duplicate writes, so do not advertise it as editable.
+            const bool hall_decay_alias = slot == 1 && bank == 0 && i == 2;
+            const float available = control && !hall_decay_alias ? 1.0f : 0.0f;
             if (getNormalised(edit_slot_available_indices_[i]) != available)
                 setNormalised(edit_slot_available_indices_[i], available);
             const float value = control ? getNormalised(control->parameter_index) : 0.0f;
