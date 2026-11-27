@@ -29,5 +29,5 @@ The JSON records exact source paths, commits, hashes, evidence pointers, and exp
 ## Snapshot identity
 
 - Research handoff commit: `c4976697845d1228d9dae633b4d69b2fe548f7fd`
-- JSON SHA-256: `RECOMPUTE`
+- JSON SHA-256: `f420233fd8715bc05578847bb829109401990de1e65babe4e404d7ed9cf82689`
 - Studio catalog SHA-256 at handoff: `a332389a725a8399c5d71502b512adced026d54526274bbd3de78bfcb816ca10`
