@@ -6,6 +6,19 @@
 
 The source log and WAV remain in private local storage. Their hashes, along with the CLI binary and correlator hashes, are recorded in the JSON. The report is a captured transition pilot, not a full-range map for every control.
 
+| HALL control | LCD before → Up → restored | Observed handler selector | Registers committed and first-used |
+| --- | --- | --- | --- |
+| DECAY TIME | 40 → 41 → 40 | `0x03` → `0xFFF9792C` | `0x6E, 0x5B, 0x03, 0x04, 0x05` |
+| LOW FREQ DECAY | +6 → +7 → +6 | `0x05` → `0xFFF97922` | Shared five-register group; only `0x5B` changed in this step |
+| DIFFUSION | 78 → 79 → 78 | `0x06` → `0xFFF97982` | `0x07, 0x09, 0x0A, 0x0B, 0x0C, 0x14` |
+| HI FREQ DAMPING | 31 → 32 → 31 | `0x0A` → `0xFFF97A2C` | `0x6D, 0x6C` |
+| HI FREQ BANDWIDTH | 86 → 87 → 86 | `0x0A` → `0xFFF97A2C` | `0x02, 0x00` |
+| DETUNE RATE | 26 → 27 → 26 (AMT held at 9) | `0x0B` → `0xFFF97A4E` | `0x6A` |
+| DETUNE AMT | 9 → 10 → 9 (RATE held at 26) | `0x0C` → `0xFFF97A66` | `0x68` |
+| PRE-DELAY TIME | 30 → 31 → 30 | `0x07` → `0xFFF979CC` | `0x01, 0x08` |
+
+Each non-DECAY control had a clean single-handler Up/Down pair against a matched idle window. DECAY's initial Up triggered a mixed refresh batch; the state-specific selector-`0x03` dispatch is isolated and the reverse transition is clean. The observed `0x7C/0x7D` writes remain unassigned.
+
 The companion JSON records three short, deterministic ASR-10 OS 3.53 interaction probes. The probes answer a narrow question that separate one-parameter sweeps cannot: whether DECAY TIME and LOW FREQ DECAY independently write their overlapping GPRs.
 
 ## Finding: DECAY and LFD share a joint five-register block
