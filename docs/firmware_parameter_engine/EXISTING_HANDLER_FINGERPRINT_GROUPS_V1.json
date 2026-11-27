@@ -871,14 +871,15 @@
       "ROM-01 HALL",
       "ROM-03 ROOM"
     ],
-    "other_factory_slots": "No existing parameter dispatcher trace or descriptor-to-handler mapping was found in the indexed all-50-effect assets; their summary.json files describe ES5510 program/register state, not original OS parameter-handler execution.",
+    "other_factory_slots": "All 50 slots now have LCD/edit observations in the combined discovery dataset. ROM-02..50 include bounded dispatcher/write windows; ROM-01 HALL is pre-collated. These are cycle-correlated observations, not exhaustive variation coverage or proof that every write was caused by the selected field edit. Static instruction-level arithmetic analysis remains concentrated in HALL/ROOM.",
     "next_capture_inputs_needed": [
       "one selected edit transaction per representative non-reverb effect, including LCD parameter identity/variation",
       "A3+8 bytes, handler table target and A6 state per dispatch",
       "ordered host GPR writes grouped by dispatcher sequence",
       "matched no-edit window and a bounded post-display tail",
       "OS/effect-file provenance hash"
-    ]
+    ],
+    "all_50_parameter_transaction_windows": "PASS_A_ALL50_HANDLER_FINGERPRINT_INDEX_V1.json covers bounded transaction-window dispatch/GPR evidence from ROM-02 through ROM-50; HALL is covered by the separately indexed compact eight-control capture. These associations do not replace static per-handler analysis."
   },
   "provenance": {
     "room_summary": {
@@ -910,5 +911,11 @@
       "sha256": "fca39c85d9a16ea9cda8e61b3df91388a07de1d66e76aaa822e281d04c110dd0"
     }
   },
-  "private_roms_and_raw_payloads_embedded": false
+  "private_roms_and_raw_payloads_embedded": false,
+  "pass_a_all50_dataset_index": {
+    "path": "docs/firmware_parameter_engine/PASS_A_ALL50_HANDLER_FINGERPRINT_INDEX_V1.json",
+    "sha256": "2f47cd79994433c77dfe0702b5f7eb024920d5be7e38294071f2655e31cd9937",
+    "dataset_sha256": "30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484",
+    "coverage": "Cycle-window dispatch/write fingerprint index across parameter probes for 50 factory slots. It adds observed transaction-window evidence; it does not upgrade all associations to isolated causal proof or static handler disassembly."
+  }
 }
