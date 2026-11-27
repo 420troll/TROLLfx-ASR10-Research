@@ -1,5 +1,11 @@
 # HALL joint parameter interaction evidence
 
+## Automated eight-control HALL pilot
+
+`HALL_EIGHT_CONTROL_AUTOMATED_DISCOVERY_V1.json` records the one-boot OS 3.53 Variation 1 pilot for all eight manual HALL controls. It includes LCD baselines and reversible one-step edits, dispatch and handler groups, ordered host register requests/commits, first DSP-use observations, matched idle comparisons, timing, and explicit contamination/evidence limitations. DECAY's first Up is retained as a mixed refresh batch; only its state-specific selector-03 group is attributed. The pilot WAV is captured-only, not causal audio validation.
+
+The source log and WAV remain in private local storage. Their hashes, along with the CLI binary and correlator hashes, are recorded in the JSON. The report is a captured transition pilot, not a full-range map for every control.
+
 The companion JSON records three short, deterministic ASR-10 OS 3.53 interaction probes. The probes answer a narrow question that separate one-parameter sweeps cannot: whether DECAY TIME and LOW FREQ DECAY independently write their overlapping GPRs.
 
 ## Finding: DECAY and LFD share a joint five-register block

@@ -1,0 +1,4108 @@
+{
+  "schema": "openasr-hall-compact-parameter-transactions-v1",
+  "provenance": {
+    "source_log": "private local capture; excluded from Git",
+    "source_log_sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991",
+    "correlator_sha256": "acf7b81b8c93059628e317305bb09ef877ebdb532461630d4dc2d49a4d9bc6fd",
+    "pilot_source_commit": "1c73269ea217157960375b04612e4637e26d056e",
+    "pilot_cli_binary_sha256": "9484c7b3808d26c254035b4a3ce5eb41ac714789406289805d966ac0bf52407a",
+    "pilot_exit_code": 0,
+    "pilot_audio_file": "private local capture; excluded from Git",
+    "pilot_audio_sha256": "c2c6a74310188f1352b9ebe4aaa18cc1b0712398f542cd97e2c601920218fcc0",
+    "pilot_audio_metrics_status": "CAPTURED_ONLY"
+  },
+  "scope": {
+    "factory_effect": "HALL REVERB",
+    "rom_slot": 1,
+    "variation": 1,
+    "pilot_complete": true,
+    "all_controls_restored": true,
+    "simulated_elapsed_seconds": 8.771
+  },
+  "limitations": {
+    "memory_trace": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+    "audio": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+    "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+  },
+  "controls": [
+    {
+      "action_id": "hall_pilot_1",
+      "manual_name": "DECAY TIME",
+      "selected_lcd": "DECAY TIME=40",
+      "idle_lcd": "DECAY TIME=40",
+      "before_up_lcd": "DECAY TIME=40",
+      "after_up_lcd": "DECAY TIME=41",
+      "after_down_lcd": "DECAY TIME=40",
+      "restored_lcd": "DECAY TIME=40",
+      "values": {
+        "before": "40",
+        "up": "41",
+        "down": "40"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.11,
+        "down_button_to_display_seconds": 0.022,
+        "pilot_report_control_elapsed_seconds": 1.132,
+        "up_cycles": [
+          446135512,
+          447897422
+        ],
+        "down_cycles": [
+          451902156,
+          452254518
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 1,
+          "selector": "02",
+          "table_target": "fff978f4",
+          "handler_target": "f978f4",
+          "ordered_gpr_requests": [
+            {
+              "event": 5469,
+              "reg": "7c",
+              "before": "000000",
+              "requested": "3d0000"
+            },
+            {
+              "event": 5470,
+              "reg": "7d",
+              "before": "7fffff",
+              "requested": "7fff00"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5469,
+              "reg": "7c",
+              "old": "000000",
+              "new": "3d0000",
+              "changed": true
+            },
+            {
+              "event": 5470,
+              "reg": "7d",
+              "old": "7fffff",
+              "new": "7fff00",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5469,
+              "frame": 904349,
+              "pc": "04",
+              "reg": "7c",
+              "role": "mac_left",
+              "commit_value": "3d0000",
+              "used_value": "3d0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5470,
+              "frame": 904352,
+              "pc": "01",
+              "reg": "7d",
+              "role": "mac_left",
+              "commit_value": "7fff00",
+              "used_value": "7fff00",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 2,
+          "selector": "0e",
+          "table_target": "fff978c6",
+          "handler_target": "f978c6",
+          "ordered_gpr_requests": [
+            {
+              "event": 5471,
+              "reg": "7a",
+              "before": "000000",
+              "requested": "3d0000"
+            },
+            {
+              "event": 5472,
+              "reg": "7b",
+              "before": "7fffff",
+              "requested": "7fff00"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5471,
+              "reg": "7a",
+              "old": "000000",
+              "new": "3d0000",
+              "changed": true
+            },
+            {
+              "event": 5472,
+              "reg": "7b",
+              "old": "7fffff",
+              "new": "7fff00",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5471,
+              "frame": 904355,
+              "pc": "05",
+              "reg": "7a",
+              "role": "mac_left",
+              "commit_value": "3d0000",
+              "used_value": "3d0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5472,
+              "frame": 904358,
+              "pc": "02",
+              "reg": "7b",
+              "role": "mac_left",
+              "commit_value": "7fff00",
+              "used_value": "7fff00",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 3,
+          "selector": "0f",
+          "table_target": "fff978de",
+          "handler_target": "f978de",
+          "ordered_gpr_requests": [
+            {
+              "event": 5473,
+              "reg": "78",
+              "before": "000000",
+              "requested": "000000"
+            },
+            {
+              "event": 5474,
+              "reg": "79",
+              "before": "7fffff",
+              "requested": "7fff00"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5473,
+              "reg": "78",
+              "old": "000000",
+              "new": "000000",
+              "changed": false
+            },
+            {
+              "event": 5474,
+              "reg": "79",
+              "old": "7fffff",
+              "new": "7fff00",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5473,
+              "frame": 904361,
+              "pc": "06",
+              "reg": "78",
+              "role": "mac_left",
+              "commit_value": "000000",
+              "used_value": "000000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5474,
+              "frame": 904364,
+              "pc": "03",
+              "reg": "79",
+              "role": "mac_left",
+              "commit_value": "7fff00",
+              "used_value": "7fff00",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 4,
+          "selector": "03",
+          "table_target": "fff9792c",
+          "handler_target": "f9792c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5475,
+              "reg": "6e",
+              "before": "2c0831",
+              "requested": "340000"
+            },
+            {
+              "event": 5476,
+              "reg": "5b",
+              "before": "100000",
+              "requested": "080034"
+            },
+            {
+              "event": 5477,
+              "reg": "03",
+              "before": "400000",
+              "requested": "340000"
+            },
+            {
+              "event": 5478,
+              "reg": "04",
+              "before": "c00000",
+              "requested": "cc0000"
+            },
+            {
+              "event": 5479,
+              "reg": "05",
+              "before": "600000",
+              "requested": "6adfff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5475,
+              "reg": "6e",
+              "old": "2c0831",
+              "new": "340000",
+              "changed": true
+            },
+            {
+              "event": 5476,
+              "reg": "5b",
+              "old": "100000",
+              "new": "080034",
+              "changed": true
+            },
+            {
+              "event": 5477,
+              "reg": "03",
+              "old": "400000",
+              "new": "340000",
+              "changed": true
+            },
+            {
+              "event": 5478,
+              "reg": "04",
+              "old": "c00000",
+              "new": "cc0000",
+              "changed": true
+            },
+            {
+              "event": 5479,
+              "reg": "05",
+              "old": "600000",
+              "new": "6adfff",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5475,
+              "frame": 904370,
+              "pc": "1f",
+              "reg": "6e",
+              "role": "mac_left",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5476,
+              "frame": 904372,
+              "pc": "20",
+              "reg": "5b",
+              "role": "mac_left",
+              "commit_value": "080034",
+              "used_value": "080034",
+              "value_match": true
+            },
+            {
+              "commit_event": 5477,
+              "frame": 904375,
+              "pc": "03",
+              "reg": "03",
+              "role": "ram_offset",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5478,
+              "frame": 904378,
+              "pc": "04",
+              "reg": "04",
+              "role": "ram_offset",
+              "commit_value": "cc0000",
+              "used_value": "cc0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5479,
+              "frame": 904380,
+              "pc": "05",
+              "reg": "05",
+              "role": "ram_offset",
+              "commit_value": "6adfff",
+              "used_value": "6adfff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 5,
+          "selector": "05",
+          "table_target": "fff97922",
+          "handler_target": "f97922",
+          "ordered_gpr_requests": [
+            {
+              "event": 5480,
+              "reg": "6e",
+              "before": "340000",
+              "requested": "340000"
+            },
+            {
+              "event": 5481,
+              "reg": "5b",
+              "before": "080034",
+              "requested": "080034"
+            },
+            {
+              "event": 5482,
+              "reg": "03",
+              "before": "340000",
+              "requested": "340000"
+            },
+            {
+              "event": 5483,
+              "reg": "04",
+              "before": "cc0000",
+              "requested": "cc0000"
+            },
+            {
+              "event": 5484,
+              "reg": "05",
+              "before": "6adfff",
+              "requested": "6adfff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5480,
+              "reg": "6e",
+              "old": "340000",
+              "new": "340000",
+              "changed": false
+            },
+            {
+              "event": 5481,
+              "reg": "5b",
+              "old": "080034",
+              "new": "080034",
+              "changed": false
+            },
+            {
+              "event": 5482,
+              "reg": "03",
+              "old": "340000",
+              "new": "340000",
+              "changed": false
+            },
+            {
+              "event": 5483,
+              "reg": "04",
+              "old": "cc0000",
+              "new": "cc0000",
+              "changed": false
+            },
+            {
+              "event": 5484,
+              "reg": "05",
+              "old": "6adfff",
+              "new": "6adfff",
+              "changed": false
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5480,
+              "frame": 904384,
+              "pc": "1f",
+              "reg": "6e",
+              "role": "mac_left",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5481,
+              "frame": 904386,
+              "pc": "20",
+              "reg": "5b",
+              "role": "mac_left",
+              "commit_value": "080034",
+              "used_value": "080034",
+              "value_match": true
+            },
+            {
+              "commit_event": 5482,
+              "frame": 904389,
+              "pc": "03",
+              "reg": "03",
+              "role": "ram_offset",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5483,
+              "frame": 904392,
+              "pc": "04",
+              "reg": "04",
+              "role": "ram_offset",
+              "commit_value": "cc0000",
+              "used_value": "cc0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5484,
+              "frame": 904394,
+              "pc": "05",
+              "reg": "05",
+              "role": "ram_offset",
+              "commit_value": "6adfff",
+              "used_value": "6adfff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 6,
+          "selector": "06",
+          "table_target": "fff97982",
+          "handler_target": "f97982",
+          "ordered_gpr_requests": [
+            {
+              "event": 5485,
+              "reg": "07",
+              "before": "540000",
+              "requested": "640000"
+            },
+            {
+              "event": 5486,
+              "reg": "09",
+              "before": "ac0000",
+              "requested": "9c0000"
+            },
+            {
+              "event": 5487,
+              "reg": "0a",
+              "before": "48e000",
+              "requested": "31dfff"
+            },
+            {
+              "event": 5488,
+              "reg": "0b",
+              "before": "440000",
+              "requested": "4fb000"
+            },
+            {
+              "event": 5489,
+              "reg": "0c",
+              "before": "bc0000",
+              "requested": "b05000"
+            },
+            {
+              "event": 5490,
+              "reg": "14",
+              "before": "5be000",
+              "requested": "4e63cd"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5485,
+              "reg": "07",
+              "old": "540000",
+              "new": "640000",
+              "changed": true
+            },
+            {
+              "event": 5486,
+              "reg": "09",
+              "old": "ac0000",
+              "new": "9c0000",
+              "changed": true
+            },
+            {
+              "event": 5487,
+              "reg": "0a",
+              "old": "48e000",
+              "new": "31dfff",
+              "changed": true
+            },
+            {
+              "event": 5488,
+              "reg": "0b",
+              "old": "440000",
+              "new": "4fb000",
+              "changed": true
+            },
+            {
+              "event": 5489,
+              "reg": "0c",
+              "old": "bc0000",
+              "new": "b05000",
+              "changed": true
+            },
+            {
+              "event": 5490,
+              "reg": "14",
+              "old": "5be000",
+              "new": "4e63cd",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5485,
+              "frame": 904401,
+              "pc": "07",
+              "reg": "07",
+              "role": "ram_offset",
+              "commit_value": "640000",
+              "used_value": "640000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5486,
+              "frame": 904403,
+              "pc": "09",
+              "reg": "09",
+              "role": "ram_offset",
+              "commit_value": "9c0000",
+              "used_value": "9c0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5487,
+              "frame": 904406,
+              "pc": "0a",
+              "reg": "0a",
+              "role": "ram_offset",
+              "commit_value": "31dfff",
+              "used_value": "31dfff",
+              "value_match": true
+            },
+            {
+              "commit_event": 5488,
+              "frame": 904409,
+              "pc": "0b",
+              "reg": "0b",
+              "role": "ram_offset",
+              "commit_value": "4fb000",
+              "used_value": "4fb000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5489,
+              "frame": 904411,
+              "pc": "0c",
+              "reg": "0c",
+              "role": "ram_offset",
+              "commit_value": "b05000",
+              "used_value": "b05000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5490,
+              "frame": 904414,
+              "pc": "14",
+              "reg": "14",
+              "role": "ram_offset",
+              "commit_value": "4e63cd",
+              "used_value": "4e63cd",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 7,
+          "selector": "0a",
+          "table_target": "fff97a2c",
+          "handler_target": "f97a2c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5491,
+              "reg": "6d",
+              "before": "280000",
+              "requested": "280000"
+            },
+            {
+              "event": 5492,
+              "reg": "6c",
+              "before": "580000",
+              "requested": "57ffff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5491,
+              "reg": "6d",
+              "old": "280000",
+              "new": "280000",
+              "changed": false
+            },
+            {
+              "event": 5492,
+              "reg": "6c",
+              "old": "580000",
+              "new": "57ffff",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5491,
+              "frame": 904419,
+              "pc": "29",
+              "reg": "6d",
+              "role": "mac_right",
+              "commit_value": "280000",
+              "used_value": "280000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5492,
+              "frame": 904422,
+              "pc": "28",
+              "reg": "6c",
+              "role": "mac_right",
+              "commit_value": "57ffff",
+              "used_value": "57ffff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 8,
+          "selector": "0a",
+          "table_target": "fff97a2c",
+          "handler_target": "f97a2c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5493,
+              "reg": "02",
+              "before": "7c0000",
+              "requested": "6e0000"
+            },
+            {
+              "event": 5494,
+              "reg": "00",
+              "before": "040000",
+              "requested": "11ffff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5493,
+              "reg": "02",
+              "old": "7c0000",
+              "new": "6e0000",
+              "changed": true
+            },
+            {
+              "event": 5494,
+              "reg": "00",
+              "old": "040000",
+              "new": "11ffff",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5493,
+              "frame": 904425,
+              "pc": "02",
+              "reg": "02",
+              "role": "ram_offset",
+              "commit_value": "6e0000",
+              "used_value": "6e0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5494,
+              "frame": 904430,
+              "pc": "00",
+              "reg": "00",
+              "role": "ram_offset",
+              "commit_value": "11ffff",
+              "used_value": "11ffff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 9,
+          "selector": "0b",
+          "table_target": "fff97a4e",
+          "handler_target": "f97a4e",
+          "ordered_gpr_requests": [
+            {
+              "event": 5495,
+              "reg": "6a",
+              "before": "000801",
+              "requested": "000873"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5495,
+              "reg": "6a",
+              "old": "000801",
+              "new": "000873",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5495,
+              "frame": 904433,
+              "pc": "36",
+              "reg": "6a",
+              "role": "mac_right",
+              "commit_value": "000873",
+              "used_value": "000873",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 10,
+          "selector": "0c",
+          "table_target": "fff97a66",
+          "handler_target": "f97a66",
+          "ordered_gpr_requests": [
+            {
+              "event": 5496,
+              "reg": "68",
+              "before": "000600",
+              "requested": "000600"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5496,
+              "reg": "68",
+              "old": "000600",
+              "new": "000600",
+              "changed": false
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5496,
+              "frame": 904437,
+              "pc": "37",
+              "reg": "68",
+              "role": "mac_left",
+              "commit_value": "000600",
+              "used_value": "000600",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 11,
+          "selector": "07",
+          "table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "ordered_gpr_requests": [
+            {
+              "event": 5497,
+              "reg": "01",
+              "before": "4acb00",
+              "requested": "4dec00"
+            },
+            {
+              "event": 5498,
+              "reg": "08",
+              "before": "856500",
+              "requested": "888600"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5497,
+              "reg": "01",
+              "old": "4acb00",
+              "new": "4dec00",
+              "changed": true
+            },
+            {
+              "event": 5498,
+              "reg": "08",
+              "old": "856500",
+              "new": "888600",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5497,
+              "frame": 904440,
+              "pc": "01",
+              "reg": "01",
+              "role": "ram_offset",
+              "commit_value": "4dec00",
+              "used_value": "4dec00",
+              "value_match": true
+            },
+            {
+              "commit_event": 5498,
+              "frame": 904443,
+              "pc": "08",
+              "reg": "08",
+              "role": "ram_offset",
+              "commit_value": "888600",
+              "used_value": "888600",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        },
+        {
+          "dispatch_id": 12,
+          "selector": "00",
+          "table_target": "fff97a84",
+          "handler_target": null,
+          "ordered_gpr_requests": [],
+          "ordered_gpr_commits": [],
+          "first_dsp_uses": [],
+          "first_dsp_use_value_match": null
+        },
+        {
+          "dispatch_id": 13,
+          "selector": "00",
+          "table_target": "fff97a84",
+          "handler_target": null,
+          "ordered_gpr_requests": [],
+          "ordered_gpr_commits": [],
+          "first_dsp_uses": [],
+          "first_dsp_use_value_match": null
+        },
+        {
+          "dispatch_id": 14,
+          "selector": "03",
+          "table_target": "fff9792c",
+          "handler_target": "f9792c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5499,
+              "reg": "6e",
+              "before": "340000",
+              "requested": "350000"
+            },
+            {
+              "event": 5500,
+              "reg": "5b",
+              "before": "080034",
+              "requested": "080035"
+            },
+            {
+              "event": 5501,
+              "reg": "03",
+              "before": "340000",
+              "requested": "350000"
+            },
+            {
+              "event": 5502,
+              "reg": "04",
+              "before": "cc0000",
+              "requested": "cb0000"
+            },
+            {
+              "event": 5503,
+              "reg": "05",
+              "before": "6adfff",
+              "requested": "6a0dff"
+            },
+            {
+              "event": 5504,
+              "reg": "7c",
+              "before": "3d0000",
+              "requested": "000000"
+            },
+            {
+              "event": 5505,
+              "reg": "7d",
+              "before": "7fff00",
+              "requested": "7fff00"
+            },
+            {
+              "event": 5506,
+              "reg": "7c",
+              "before": "000000",
+              "requested": "010000"
+            },
+            {
+              "event": 5507,
+              "reg": "7d",
+              "before": "7fff00",
+              "requested": "7fff00"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5499,
+              "reg": "6e",
+              "old": "340000",
+              "new": "350000",
+              "changed": true
+            },
+            {
+              "event": 5500,
+              "reg": "5b",
+              "old": "080034",
+              "new": "080035",
+              "changed": true
+            },
+            {
+              "event": 5501,
+              "reg": "03",
+              "old": "340000",
+              "new": "350000",
+              "changed": true
+            },
+            {
+              "event": 5502,
+              "reg": "04",
+              "old": "cc0000",
+              "new": "cb0000",
+              "changed": true
+            },
+            {
+              "event": 5503,
+              "reg": "05",
+              "old": "6adfff",
+              "new": "6a0dff",
+              "changed": true
+            },
+            {
+              "event": 5504,
+              "reg": "7c",
+              "old": "3d0000",
+              "new": "000000",
+              "changed": true
+            },
+            {
+              "event": 5505,
+              "reg": "7d",
+              "old": "7fff00",
+              "new": "7fff00",
+              "changed": false
+            },
+            {
+              "event": 5506,
+              "reg": "7c",
+              "old": "000000",
+              "new": "010000",
+              "changed": true
+            },
+            {
+              "event": 5507,
+              "reg": "7d",
+              "old": "7fff00",
+              "new": "7fff00",
+              "changed": false
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5499,
+              "frame": 904463,
+              "pc": "1f",
+              "reg": "6e",
+              "role": "mac_left",
+              "commit_value": "350000",
+              "used_value": "350000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5500,
+              "frame": 904466,
+              "pc": "20",
+              "reg": "5b",
+              "role": "mac_left",
+              "commit_value": "080035",
+              "used_value": "080035",
+              "value_match": true
+            },
+            {
+              "commit_event": 5501,
+              "frame": 904469,
+              "pc": "03",
+              "reg": "03",
+              "role": "ram_offset",
+              "commit_value": "350000",
+              "used_value": "350000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5502,
+              "frame": 904471,
+              "pc": "04",
+              "reg": "04",
+              "role": "ram_offset",
+              "commit_value": "cb0000",
+              "used_value": "cb0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5503,
+              "frame": 904474,
+              "pc": "05",
+              "reg": "05",
+              "role": "ram_offset",
+              "commit_value": "6a0dff",
+              "used_value": "6a0dff",
+              "value_match": true
+            },
+            {
+              "commit_event": 5504,
+              "frame": 904542,
+              "pc": "04",
+              "reg": "7c",
+              "role": "mac_left",
+              "commit_value": "000000",
+              "used_value": "000000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5505,
+              "frame": 904547,
+              "pc": "01",
+              "reg": "7d",
+              "role": "mac_left",
+              "commit_value": "7fff00",
+              "used_value": "7fff00",
+              "value_match": true
+            },
+            {
+              "commit_event": 5506,
+              "frame": 904908,
+              "pc": "04",
+              "reg": "7c",
+              "role": "mac_left",
+              "commit_value": "010000",
+              "used_value": "010000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5507,
+              "frame": 904910,
+              "pc": "01",
+              "reg": "7d",
+              "role": "mac_left",
+              "commit_value": "7fff00",
+              "used_value": "7fff00",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 15,
+          "selector": "03",
+          "table_target": "fff9792c",
+          "handler_target": "f9792c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5550,
+              "reg": "6e",
+              "before": "350000",
+              "requested": "340000"
+            },
+            {
+              "event": 5551,
+              "reg": "5b",
+              "before": "080035",
+              "requested": "080034"
+            },
+            {
+              "event": 5552,
+              "reg": "03",
+              "before": "350000",
+              "requested": "340000"
+            },
+            {
+              "event": 5553,
+              "reg": "04",
+              "before": "cb0000",
+              "requested": "cc0000"
+            },
+            {
+              "event": 5554,
+              "reg": "05",
+              "before": "6a0dff",
+              "requested": "6adfff"
+            },
+            {
+              "event": 5555,
+              "reg": "7c",
+              "before": "258000",
+              "requested": "270000"
+            },
+            {
+              "event": 5556,
+              "reg": "7d",
+              "before": "7fff00",
+              "requested": "7fff00"
+            },
+            {
+              "event": 5557,
+              "reg": "7c",
+              "before": "270000",
+              "requested": "290000"
+            },
+            {
+              "event": 5558,
+              "reg": "7d",
+              "before": "7fff00",
+              "requested": "7fff00"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5550,
+              "reg": "6e",
+              "old": "350000",
+              "new": "340000",
+              "changed": true
+            },
+            {
+              "event": 5551,
+              "reg": "5b",
+              "old": "080035",
+              "new": "080034",
+              "changed": true
+            },
+            {
+              "event": 5552,
+              "reg": "03",
+              "old": "350000",
+              "new": "340000",
+              "changed": true
+            },
+            {
+              "event": 5553,
+              "reg": "04",
+              "old": "cb0000",
+              "new": "cc0000",
+              "changed": true
+            },
+            {
+              "event": 5554,
+              "reg": "05",
+              "old": "6a0dff",
+              "new": "6adfff",
+              "changed": true
+            },
+            {
+              "event": 5555,
+              "reg": "7c",
+              "old": "258000",
+              "new": "270000",
+              "changed": true
+            },
+            {
+              "event": 5556,
+              "reg": "7d",
+              "old": "7fff00",
+              "new": "7fff00",
+              "changed": false
+            },
+            {
+              "event": 5557,
+              "reg": "7c",
+              "old": "270000",
+              "new": "290000",
+              "changed": true
+            },
+            {
+              "event": 5558,
+              "reg": "7d",
+              "old": "7fff00",
+              "new": "7fff00",
+              "changed": false
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5550,
+              "frame": 912562,
+              "pc": "1f",
+              "reg": "6e",
+              "role": "mac_left",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5551,
+              "frame": 912566,
+              "pc": "20",
+              "reg": "5b",
+              "role": "mac_left",
+              "commit_value": "080034",
+              "used_value": "080034",
+              "value_match": true
+            },
+            {
+              "commit_event": 5552,
+              "frame": 912569,
+              "pc": "03",
+              "reg": "03",
+              "role": "ram_offset",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5553,
+              "frame": 912571,
+              "pc": "04",
+              "reg": "04",
+              "role": "ram_offset",
+              "commit_value": "cc0000",
+              "used_value": "cc0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5554,
+              "frame": 912576,
+              "pc": "05",
+              "reg": "05",
+              "role": "ram_offset",
+              "commit_value": "6adfff",
+              "used_value": "6adfff",
+              "value_match": true
+            },
+            {
+              "commit_event": 5555,
+              "frame": 912768,
+              "pc": "04",
+              "reg": "7c",
+              "role": "mac_left",
+              "commit_value": "270000",
+              "used_value": "270000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5556,
+              "frame": 912771,
+              "pc": "01",
+              "reg": "7d",
+              "role": "mac_left",
+              "commit_value": "7fff00",
+              "used_value": "7fff00",
+              "value_match": true
+            },
+            {
+              "commit_event": 5557,
+              "frame": 913126,
+              "pc": "04",
+              "reg": "7c",
+              "role": "mac_left",
+              "commit_value": "290000",
+              "used_value": "290000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5558,
+              "frame": 913128,
+              "pc": "01",
+              "reg": "7d",
+              "role": "mac_left",
+              "commit_value": "7fff00",
+              "used_value": "7fff00",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          444373602,
+          446135512
+        ],
+        "register_activity_deltas": {
+          "8d": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "4a": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "02": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "5c": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "3a": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "8f": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "74": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "1f": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "39": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "42": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "81": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "14": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "21": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "1a": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "58": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "12": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "63": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "1d": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "7c": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "7f": {
+            "action_count": 223,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 223,
+            "action_per_mcycle": 126.5671912867286,
+            "full_idle_per_mcycle": 0.0
+          },
+          "3e": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "85": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "1e": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "2f": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "47": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "3b": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6a": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "16": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "18": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "55": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "5b": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "30": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "26": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "1c": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "27": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "64": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "2c": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "35": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "4c": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "65": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "37": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "40": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "f5": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "34": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "3d": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "78": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "00": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "43": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "32": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "56": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6f": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "09": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "83": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "08": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "50": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "38": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "46": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "04": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "4b": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "2d": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "f4": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "69": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "28": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "4f": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "07": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "68": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "1b": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "77": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "3c": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "17": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "71": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "4d": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "05": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "20": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0a": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "86": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "52": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "8c": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "75": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "44": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "67": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "66": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "84": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "41": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "80": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "51": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "4e": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6b": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0b": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "24": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "87": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "8e": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "7b": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "2b": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "45": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "19": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "53": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "06": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "48": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "89": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "8b": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "76": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "2a": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "7e": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "61": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "70": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "13": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "03": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "10": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "5d": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "7a": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "62": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0c": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "33": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6d": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "79": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0f": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "15": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "29": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "5f": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "88": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "2e": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6c": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "5a": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "60": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "57": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "25": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "82": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "8a": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "01": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "11": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "49": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "5e": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "72": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "22": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "3f": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0e": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "7d": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0d": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "31": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "73": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "54": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6e": {
+            "action_count": 3,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 3,
+            "action_per_mcycle": 1.702697640628636,
+            "full_idle_per_mcycle": 0.0
+          },
+          "59": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 0.5675658802095453,
+            "full_idle_per_mcycle": 0.0
+          },
+          "23": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          },
+          "36": {
+            "action_count": 2,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 2,
+            "action_per_mcycle": 1.1351317604190907,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 14,
+        "handler_count_delta": 12
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": true,
+        "contamination_details": [
+          "UP window contains 14 dispatches; temporal association is mixed"
+        ],
+        "memory_trace_capped": true,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    },
+    {
+      "action_id": "hall_pilot_2",
+      "manual_name": "LOW FREQ DECAY",
+      "selected_lcd": "LOW FREQ DECAY=+6",
+      "idle_lcd": "LOW FREQ DECAY=+6",
+      "before_up_lcd": "LOW FREQ DECAY=+6",
+      "after_up_lcd": "LOW FREQ DECAY=+7",
+      "after_down_lcd": "LOW FREQ DECAY=+6",
+      "restored_lcd": "LOW FREQ DECAY=+6",
+      "values": {
+        "before": "+6",
+        "up": "+7",
+        "down": "+6"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.022,
+        "down_button_to_display_seconds": 0.022,
+        "pilot_report_control_elapsed_seconds": 1.044,
+        "up_cycles": [
+          464747964,
+          465100282
+        ],
+        "down_cycles": [
+          469104544,
+          469456998
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 16,
+          "selector": "05",
+          "table_target": "fff97922",
+          "handler_target": "f97922",
+          "ordered_gpr_requests": [
+            {
+              "event": 5581,
+              "reg": "6e",
+              "before": "340000",
+              "requested": "340000"
+            },
+            {
+              "event": 5582,
+              "reg": "5b",
+              "before": "080034",
+              "requested": "090034"
+            },
+            {
+              "event": 5583,
+              "reg": "03",
+              "before": "340000",
+              "requested": "340000"
+            },
+            {
+              "event": 5584,
+              "reg": "04",
+              "before": "cc0000",
+              "requested": "cc0000"
+            },
+            {
+              "event": 5585,
+              "reg": "05",
+              "before": "6adfff",
+              "requested": "6adfff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5581,
+              "reg": "6e",
+              "old": "340000",
+              "new": "340000",
+              "changed": false
+            },
+            {
+              "event": 5582,
+              "reg": "5b",
+              "old": "080034",
+              "new": "090034",
+              "changed": true
+            },
+            {
+              "event": 5583,
+              "reg": "03",
+              "old": "340000",
+              "new": "340000",
+              "changed": false
+            },
+            {
+              "event": 5584,
+              "reg": "04",
+              "old": "cc0000",
+              "new": "cc0000",
+              "changed": false
+            },
+            {
+              "event": 5585,
+              "reg": "05",
+              "old": "6adfff",
+              "new": "6adfff",
+              "changed": false
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5581,
+              "frame": 936459,
+              "pc": "1f",
+              "reg": "6e",
+              "role": "mac_left",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5582,
+              "frame": 936462,
+              "pc": "20",
+              "reg": "5b",
+              "role": "mac_left",
+              "commit_value": "090034",
+              "used_value": "090034",
+              "value_match": true
+            },
+            {
+              "commit_event": 5583,
+              "frame": 936465,
+              "pc": "03",
+              "reg": "03",
+              "role": "ram_offset",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5584,
+              "frame": 936472,
+              "pc": "04",
+              "reg": "04",
+              "role": "ram_offset",
+              "commit_value": "cc0000",
+              "used_value": "cc0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5585,
+              "frame": 936474,
+              "pc": "05",
+              "reg": "05",
+              "role": "ram_offset",
+              "commit_value": "6adfff",
+              "used_value": "6adfff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 17,
+          "selector": "05",
+          "table_target": "fff97922",
+          "handler_target": "f97922",
+          "ordered_gpr_requests": [
+            {
+              "event": 5586,
+              "reg": "6e",
+              "before": "340000",
+              "requested": "340000"
+            },
+            {
+              "event": 5587,
+              "reg": "5b",
+              "before": "090034",
+              "requested": "080034"
+            },
+            {
+              "event": 5588,
+              "reg": "03",
+              "before": "340000",
+              "requested": "340000"
+            },
+            {
+              "event": 5589,
+              "reg": "04",
+              "before": "cc0000",
+              "requested": "cc0000"
+            },
+            {
+              "event": 5590,
+              "reg": "05",
+              "before": "6adfff",
+              "requested": "6adfff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5586,
+              "reg": "6e",
+              "old": "340000",
+              "new": "340000",
+              "changed": false
+            },
+            {
+              "event": 5587,
+              "reg": "5b",
+              "old": "090034",
+              "new": "080034",
+              "changed": true
+            },
+            {
+              "event": 5588,
+              "reg": "03",
+              "old": "340000",
+              "new": "340000",
+              "changed": false
+            },
+            {
+              "event": 5589,
+              "reg": "04",
+              "old": "cc0000",
+              "new": "cc0000",
+              "changed": false
+            },
+            {
+              "event": 5590,
+              "reg": "05",
+              "old": "6adfff",
+              "new": "6adfff",
+              "changed": false
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5586,
+              "frame": 944560,
+              "pc": "1f",
+              "reg": "6e",
+              "role": "mac_left",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5587,
+              "frame": 944563,
+              "pc": "20",
+              "reg": "5b",
+              "role": "mac_left",
+              "commit_value": "080034",
+              "used_value": "080034",
+              "value_match": true
+            },
+            {
+              "commit_event": 5588,
+              "frame": 944569,
+              "pc": "03",
+              "reg": "03",
+              "role": "ram_offset",
+              "commit_value": "340000",
+              "used_value": "340000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5589,
+              "frame": 944573,
+              "pc": "04",
+              "reg": "04",
+              "role": "ram_offset",
+              "commit_value": "cc0000",
+              "used_value": "cc0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5590,
+              "frame": 944576,
+              "pc": "05",
+              "reg": "05",
+              "role": "ram_offset",
+              "commit_value": "6adfff",
+              "used_value": "6adfff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          464395646,
+          464747964
+        ],
+        "register_activity_deltas": {
+          "5b": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8383449043193933,
+            "full_idle_per_mcycle": 0.0
+          },
+          "03": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8383449043193933,
+            "full_idle_per_mcycle": 0.0
+          },
+          "05": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8383449043193933,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6e": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8383449043193933,
+            "full_idle_per_mcycle": 0.0
+          },
+          "04": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8383449043193933,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 1,
+        "handler_count_delta": 1
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": false,
+        "contamination_details": [],
+        "memory_trace_capped": false,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    },
+    {
+      "action_id": "hall_pilot_3",
+      "manual_name": "DIFFUSION",
+      "selected_lcd": "DIFFUSION=78",
+      "idle_lcd": "DIFFUSION=78",
+      "before_up_lcd": "DIFFUSION=78",
+      "after_up_lcd": "DIFFUSION=79",
+      "after_down_lcd": "DIFFUSION=78",
+      "restored_lcd": "DIFFUSION=78",
+      "values": {
+        "before": "78",
+        "up": "79",
+        "down": "78"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.022,
+        "down_button_to_display_seconds": 0.022,
+        "pilot_report_control_elapsed_seconds": 1.044,
+        "up_cycles": [
+          481919138,
+          482271360
+        ],
+        "down_cycles": [
+          486275068,
+          486627372
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 18,
+          "selector": "06",
+          "table_target": "fff97982",
+          "handler_target": "f97982",
+          "ordered_gpr_requests": [
+            {
+              "event": 5591,
+              "reg": "07",
+              "before": "640000",
+              "requested": "650000"
+            },
+            {
+              "event": 5592,
+              "reg": "09",
+              "before": "9c0000",
+              "requested": "9b0000"
+            },
+            {
+              "event": 5593,
+              "reg": "0a",
+              "before": "31dfff",
+              "requested": "304dff"
+            },
+            {
+              "event": 5594,
+              "reg": "0b",
+              "before": "4fb000",
+              "requested": "507c00"
+            },
+            {
+              "event": 5595,
+              "reg": "0c",
+              "before": "b05000",
+              "requested": "af8400"
+            },
+            {
+              "event": 5596,
+              "reg": "14",
+              "before": "4e63cd",
+              "requested": "4d6487"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5591,
+              "reg": "07",
+              "old": "640000",
+              "new": "650000",
+              "changed": true
+            },
+            {
+              "event": 5592,
+              "reg": "09",
+              "old": "9c0000",
+              "new": "9b0000",
+              "changed": true
+            },
+            {
+              "event": 5593,
+              "reg": "0a",
+              "old": "31dfff",
+              "new": "304dff",
+              "changed": true
+            },
+            {
+              "event": 5594,
+              "reg": "0b",
+              "old": "4fb000",
+              "new": "507c00",
+              "changed": true
+            },
+            {
+              "event": 5595,
+              "reg": "0c",
+              "old": "b05000",
+              "new": "af8400",
+              "changed": true
+            },
+            {
+              "event": 5596,
+              "reg": "14",
+              "old": "4e63cd",
+              "new": "4d6487",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5591,
+              "frame": 968400,
+              "pc": "07",
+              "reg": "07",
+              "role": "ram_offset",
+              "commit_value": "650000",
+              "used_value": "650000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5592,
+              "frame": 968402,
+              "pc": "09",
+              "reg": "09",
+              "role": "ram_offset",
+              "commit_value": "9b0000",
+              "used_value": "9b0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5593,
+              "frame": 968405,
+              "pc": "0a",
+              "reg": "0a",
+              "role": "ram_offset",
+              "commit_value": "304dff",
+              "used_value": "304dff",
+              "value_match": true
+            },
+            {
+              "commit_event": 5594,
+              "frame": 968410,
+              "pc": "0b",
+              "reg": "0b",
+              "role": "ram_offset",
+              "commit_value": "507c00",
+              "used_value": "507c00",
+              "value_match": true
+            },
+            {
+              "commit_event": 5595,
+              "frame": 968412,
+              "pc": "0c",
+              "reg": "0c",
+              "role": "ram_offset",
+              "commit_value": "af8400",
+              "used_value": "af8400",
+              "value_match": true
+            },
+            {
+              "commit_event": 5596,
+              "frame": 968419,
+              "pc": "14",
+              "reg": "14",
+              "role": "ram_offset",
+              "commit_value": "4d6487",
+              "used_value": "4d6487",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 19,
+          "selector": "06",
+          "table_target": "fff97982",
+          "handler_target": "f97982",
+          "ordered_gpr_requests": [
+            {
+              "event": 5597,
+              "reg": "07",
+              "before": "650000",
+              "requested": "640000"
+            },
+            {
+              "event": 5598,
+              "reg": "09",
+              "before": "9b0000",
+              "requested": "9c0000"
+            },
+            {
+              "event": 5599,
+              "reg": "0a",
+              "before": "304dff",
+              "requested": "31dfff"
+            },
+            {
+              "event": 5600,
+              "reg": "0b",
+              "before": "507c00",
+              "requested": "4fb000"
+            },
+            {
+              "event": 5601,
+              "reg": "0c",
+              "before": "af8400",
+              "requested": "b05000"
+            },
+            {
+              "event": 5602,
+              "reg": "14",
+              "before": "4d6487",
+              "requested": "4e63cd"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5597,
+              "reg": "07",
+              "old": "650000",
+              "new": "640000",
+              "changed": true
+            },
+            {
+              "event": 5598,
+              "reg": "09",
+              "old": "9b0000",
+              "new": "9c0000",
+              "changed": true
+            },
+            {
+              "event": 5599,
+              "reg": "0a",
+              "old": "304dff",
+              "new": "31dfff",
+              "changed": true
+            },
+            {
+              "event": 5600,
+              "reg": "0b",
+              "old": "507c00",
+              "new": "4fb000",
+              "changed": true
+            },
+            {
+              "event": 5601,
+              "reg": "0c",
+              "old": "af8400",
+              "new": "b05000",
+              "changed": true
+            },
+            {
+              "event": 5602,
+              "reg": "14",
+              "old": "4d6487",
+              "new": "4e63cd",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5597,
+              "frame": 976502,
+              "pc": "07",
+              "reg": "07",
+              "role": "ram_offset",
+              "commit_value": "640000",
+              "used_value": "640000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5598,
+              "frame": 976504,
+              "pc": "09",
+              "reg": "09",
+              "role": "ram_offset",
+              "commit_value": "9c0000",
+              "used_value": "9c0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5599,
+              "frame": 976507,
+              "pc": "0a",
+              "reg": "0a",
+              "role": "ram_offset",
+              "commit_value": "31dfff",
+              "used_value": "31dfff",
+              "value_match": true
+            },
+            {
+              "commit_event": 5600,
+              "frame": 976510,
+              "pc": "0b",
+              "reg": "0b",
+              "role": "ram_offset",
+              "commit_value": "4fb000",
+              "used_value": "4fb000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5601,
+              "frame": 976514,
+              "pc": "0c",
+              "reg": "0c",
+              "role": "ram_offset",
+              "commit_value": "b05000",
+              "used_value": "b05000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5602,
+              "frame": 976519,
+              "pc": "14",
+              "reg": "14",
+              "role": "ram_offset",
+              "commit_value": "4e63cd",
+              "used_value": "4e63cd",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          481566916,
+          481919138
+        ],
+        "register_activity_deltas": {
+          "07": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8391185104848646,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0b": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8391185104848646,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0c": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8391185104848646,
+            "full_idle_per_mcycle": 0.0
+          },
+          "14": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8391185104848646,
+            "full_idle_per_mcycle": 0.0
+          },
+          "0a": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8391185104848646,
+            "full_idle_per_mcycle": 0.0
+          },
+          "09": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8391185104848646,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 1,
+        "handler_count_delta": 1
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": false,
+        "contamination_details": [],
+        "memory_trace_capped": true,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    },
+    {
+      "action_id": "hall_pilot_4",
+      "manual_name": "HI FREQ DAMPING",
+      "selected_lcd": "HI FREQ DAMPING=31",
+      "idle_lcd": "HI FREQ DAMPING=31",
+      "before_up_lcd": "HI FREQ DAMPING=31",
+      "after_up_lcd": "HI FREQ DAMPING=32",
+      "after_down_lcd": "HI FREQ DAMPING=31",
+      "restored_lcd": "HI FREQ DAMPING=31",
+      "values": {
+        "before": "31",
+        "up": "32",
+        "down": "31"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.022,
+        "down_button_to_display_seconds": 0.022,
+        "pilot_report_control_elapsed_seconds": 1.044,
+        "up_cycles": [
+          499120482,
+          499472856
+        ],
+        "down_cycles": [
+          503477776,
+          503830236
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 20,
+          "selector": "0a",
+          "table_target": "fff97a2c",
+          "handler_target": "f97a2c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5603,
+              "reg": "6d",
+              "before": "280000",
+              "requested": "290000"
+            },
+            {
+              "event": 5604,
+              "reg": "6c",
+              "before": "57ffff",
+              "requested": "56ffff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5603,
+              "reg": "6d",
+              "old": "280000",
+              "new": "290000",
+              "changed": true
+            },
+            {
+              "event": 5604,
+              "reg": "6c",
+              "old": "57ffff",
+              "new": "56ffff",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5603,
+              "frame": 1000394,
+              "pc": "29",
+              "reg": "6d",
+              "role": "mac_right",
+              "commit_value": "290000",
+              "used_value": "290000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5604,
+              "frame": 1000399,
+              "pc": "28",
+              "reg": "6c",
+              "role": "mac_right",
+              "commit_value": "56ffff",
+              "used_value": "56ffff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 21,
+          "selector": "0a",
+          "table_target": "fff97a2c",
+          "handler_target": "f97a2c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5605,
+              "reg": "6d",
+              "before": "290000",
+              "requested": "280000"
+            },
+            {
+              "event": 5606,
+              "reg": "6c",
+              "before": "56ffff",
+              "requested": "57ffff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5605,
+              "reg": "6d",
+              "old": "290000",
+              "new": "280000",
+              "changed": true
+            },
+            {
+              "event": 5606,
+              "reg": "6c",
+              "old": "56ffff",
+              "new": "57ffff",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5605,
+              "frame": 1008501,
+              "pc": "29",
+              "reg": "6d",
+              "role": "mac_right",
+              "commit_value": "280000",
+              "used_value": "280000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5606,
+              "frame": 1008503,
+              "pc": "28",
+              "reg": "6c",
+              "role": "mac_right",
+              "commit_value": "57ffff",
+              "used_value": "57ffff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          498768108,
+          499120482
+        ],
+        "register_activity_deltas": {
+          "6c": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.83789382871608,
+            "full_idle_per_mcycle": 0.0
+          },
+          "6d": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.83789382871608,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 1,
+        "handler_count_delta": 1
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": false,
+        "contamination_details": [],
+        "memory_trace_capped": false,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    },
+    {
+      "action_id": "hall_pilot_5",
+      "manual_name": "HI FREQ BANDWIDTH",
+      "selected_lcd": "HI FREQ BANDWIDTH=86",
+      "idle_lcd": "HI FREQ BANDWIDTH=86",
+      "before_up_lcd": "HI FREQ BANDWIDTH=86",
+      "after_up_lcd": "HI FREQ BANDWIDTH=87",
+      "after_down_lcd": "HI FREQ BANDWIDTH=86",
+      "restored_lcd": "HI FREQ BANDWIDTH=86",
+      "values": {
+        "before": "86",
+        "up": "87",
+        "down": "86"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.022,
+        "down_button_to_display_seconds": 0.022,
+        "pilot_report_control_elapsed_seconds": 1.045,
+        "up_cycles": [
+          516356002,
+          516708386
+        ],
+        "down_cycles": [
+          520712638,
+          521065002
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 22,
+          "selector": "0a",
+          "table_target": "fff97a2c",
+          "handler_target": "f97a2c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5607,
+              "reg": "02",
+              "before": "6e0000",
+              "requested": "700000"
+            },
+            {
+              "event": 5608,
+              "reg": "00",
+              "before": "11ffff",
+              "requested": "0fffff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5607,
+              "reg": "02",
+              "old": "6e0000",
+              "new": "700000",
+              "changed": true
+            },
+            {
+              "event": 5608,
+              "reg": "00",
+              "old": "11ffff",
+              "new": "0fffff",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5607,
+              "frame": 1032458,
+              "pc": "02",
+              "reg": "02",
+              "role": "ram_offset",
+              "commit_value": "700000",
+              "used_value": "700000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5608,
+              "frame": 1032461,
+              "pc": "00",
+              "reg": "00",
+              "role": "ram_offset",
+              "commit_value": "0fffff",
+              "used_value": "0fffff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 23,
+          "selector": "0a",
+          "table_target": "fff97a2c",
+          "handler_target": "f97a2c",
+          "ordered_gpr_requests": [
+            {
+              "event": 5609,
+              "reg": "02",
+              "before": "700000",
+              "requested": "6f0000"
+            },
+            {
+              "event": 5610,
+              "reg": "00",
+              "before": "0fffff",
+              "requested": "10ffff"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5609,
+              "reg": "02",
+              "old": "700000",
+              "new": "6f0000",
+              "changed": true
+            },
+            {
+              "event": 5610,
+              "reg": "00",
+              "old": "0fffff",
+              "new": "10ffff",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5609,
+              "frame": 1040557,
+              "pc": "02",
+              "reg": "02",
+              "role": "ram_offset",
+              "commit_value": "6f0000",
+              "used_value": "6f0000",
+              "value_match": true
+            },
+            {
+              "commit_event": 5610,
+              "frame": 1040561,
+              "pc": "00",
+              "reg": "00",
+              "role": "ram_offset",
+              "commit_value": "10ffff",
+              "used_value": "10ffff",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          516003618,
+          516356002
+        ],
+        "register_activity_deltas": {
+          "02": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8378132945877224,
+            "full_idle_per_mcycle": 0.0
+          },
+          "00": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8378132945877224,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 1,
+        "handler_count_delta": 1
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": false,
+        "contamination_details": [],
+        "memory_trace_capped": true,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    },
+    {
+      "action_id": "hall_pilot_6",
+      "manual_name": "DETUNE RATE",
+      "selected_lcd": "DETUNE RATE=26 AMT=9",
+      "idle_lcd": "DETUNE RATE=26 AMT=9",
+      "before_up_lcd": "DETUNE RATE=26 AMT=9",
+      "after_up_lcd": "DETUNE RATE=27 AMT=9",
+      "after_down_lcd": "DETUNE RATE=26 AMT=9",
+      "restored_lcd": "DETUNE RATE=26 AMT=9",
+      "values": {
+        "before": "26",
+        "up": "27",
+        "down": "26"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.022,
+        "down_button_to_display_seconds": 0.022,
+        "pilot_report_control_elapsed_seconds": 1.044,
+        "up_cycles": [
+          533607038,
+          533959426
+        ],
+        "down_cycles": [
+          537963730,
+          538316086
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 24,
+          "selector": "0b",
+          "table_target": "fff97a4e",
+          "handler_target": "f97a4e",
+          "ordered_gpr_requests": [
+            {
+              "event": 5611,
+              "reg": "6a",
+              "before": "000873",
+              "requested": "000937"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5611,
+              "reg": "6a",
+              "old": "000873",
+              "new": "000937",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5611,
+              "frame": 1064545,
+              "pc": "36",
+              "reg": "6a",
+              "role": "mac_right",
+              "commit_value": "000937",
+              "used_value": "000937",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 25,
+          "selector": "0b",
+          "table_target": "fff97a4e",
+          "handler_target": "f97a4e",
+          "ordered_gpr_requests": [
+            {
+              "event": 5612,
+              "reg": "6a",
+              "before": "000937",
+              "requested": "000873"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5612,
+              "reg": "6a",
+              "old": "000937",
+              "new": "000873",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5612,
+              "frame": 1072647,
+              "pc": "36",
+              "reg": "6a",
+              "role": "mac_right",
+              "commit_value": "000873",
+              "used_value": "000873",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          533254650,
+          533607038
+        ],
+        "register_activity_deltas": {
+          "6a": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8377810822161935,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 1,
+        "handler_count_delta": 1
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": false,
+        "contamination_details": [],
+        "memory_trace_capped": true,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    },
+    {
+      "action_id": "hall_pilot_7",
+      "manual_name": "DETUNE AMT",
+      "selected_lcd": "DETUNE RATE=26 AMT=9",
+      "idle_lcd": "DETUNE RATE=26 AMT=9",
+      "before_up_lcd": "DETUNE RATE=26 AMT=9",
+      "after_up_lcd": "DETUNE RATE=26 AMT=10",
+      "after_down_lcd": "DETUNE RATE=26 AMT=9",
+      "restored_lcd": "DETUNE RATE=26 AMT=9",
+      "values": {
+        "before": "9",
+        "up": "10",
+        "down": "9"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.021,
+        "down_button_to_display_seconds": 0.021,
+        "pilot_report_control_elapsed_seconds": 1.042,
+        "up_cycles": [
+          550856602,
+          551193014
+        ],
+        "down_cycles": [
+          555197388,
+          555533770
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 26,
+          "selector": "0c",
+          "table_target": "fff97a66",
+          "handler_target": "f97a66",
+          "ordered_gpr_requests": [
+            {
+              "event": 5613,
+              "reg": "68",
+              "before": "000600",
+              "requested": "000680"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5613,
+              "reg": "68",
+              "old": "000600",
+              "new": "000680",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5613,
+              "frame": 1096628,
+              "pc": "37",
+              "reg": "68",
+              "role": "mac_left",
+              "commit_value": "000680",
+              "used_value": "000680",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 27,
+          "selector": "0c",
+          "table_target": "fff97a66",
+          "handler_target": "f97a66",
+          "ordered_gpr_requests": [
+            {
+              "event": 5614,
+              "reg": "68",
+              "before": "000680",
+              "requested": "000600"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5614,
+              "reg": "68",
+              "old": "000680",
+              "new": "000600",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5614,
+              "frame": 1104702,
+              "pc": "37",
+              "reg": "68",
+              "role": "mac_left",
+              "commit_value": "000600",
+              "used_value": "000600",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          550520190,
+          550856602
+        ],
+        "register_activity_deltas": {
+          "68": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.9725455691235747,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 1,
+        "handler_count_delta": 1
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": false,
+        "contamination_details": [],
+        "memory_trace_capped": true,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    },
+    {
+      "action_id": "hall_pilot_8",
+      "manual_name": "PRE-DELAY TIME",
+      "selected_lcd": "PRE-DELAY TIME=30",
+      "idle_lcd": "PRE-DELAY TIME=30",
+      "before_up_lcd": "PRE-DELAY TIME=30",
+      "after_up_lcd": "PRE-DELAY TIME=31",
+      "after_down_lcd": "PRE-DELAY TIME=30",
+      "restored_lcd": "PRE-DELAY TIME=30",
+      "values": {
+        "before": "30",
+        "up": "31",
+        "down": "30"
+      },
+      "variation": 1,
+      "timing": {
+        "up_button_to_display_seconds": 0.022,
+        "down_button_to_display_seconds": 0.022,
+        "pilot_report_control_elapsed_seconds": 1.044,
+        "up_cycles": [
+          568028612,
+          568380950
+        ],
+        "down_cycles": [
+          572384808,
+          572737102
+        ]
+      },
+      "up_dispatch_handler_registers": [
+        {
+          "dispatch_id": 28,
+          "selector": "07",
+          "table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "ordered_gpr_requests": [
+            {
+              "event": 5615,
+              "reg": "01",
+              "before": "4dec00",
+              "requested": "4e0a00"
+            },
+            {
+              "event": 5616,
+              "reg": "08",
+              "before": "888600",
+              "requested": "88a400"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5615,
+              "reg": "01",
+              "old": "4dec00",
+              "new": "4e0a00",
+              "changed": true
+            },
+            {
+              "event": 5616,
+              "reg": "08",
+              "old": "888600",
+              "new": "88a400",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5615,
+              "frame": 1128573,
+              "pc": "01",
+              "reg": "01",
+              "role": "ram_offset",
+              "commit_value": "4e0a00",
+              "used_value": "4e0a00",
+              "value_match": true
+            },
+            {
+              "commit_event": 5616,
+              "frame": 1128576,
+              "pc": "08",
+              "reg": "08",
+              "role": "ram_offset",
+              "commit_value": "88a400",
+              "used_value": "88a400",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "down_dispatch_handler_registers": [
+        {
+          "dispatch_id": 29,
+          "selector": "07",
+          "table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "ordered_gpr_requests": [
+            {
+              "event": 5617,
+              "reg": "01",
+              "before": "4e0a00",
+              "requested": "4dec00"
+            },
+            {
+              "event": 5618,
+              "reg": "08",
+              "before": "88a400",
+              "requested": "888600"
+            }
+          ],
+          "ordered_gpr_commits": [
+            {
+              "event": 5617,
+              "reg": "01",
+              "old": "4e0a00",
+              "new": "4dec00",
+              "changed": true
+            },
+            {
+              "event": 5618,
+              "reg": "08",
+              "old": "88a400",
+              "new": "888600",
+              "changed": true
+            }
+          ],
+          "first_dsp_uses": [
+            {
+              "commit_event": 5617,
+              "frame": 1136674,
+              "pc": "01",
+              "reg": "01",
+              "role": "ram_offset",
+              "commit_value": "4dec00",
+              "used_value": "4dec00",
+              "value_match": true
+            },
+            {
+              "commit_event": 5618,
+              "frame": 1136678,
+              "pc": "08",
+              "reg": "08",
+              "role": "ram_offset",
+              "commit_value": "888600",
+              "used_value": "888600",
+              "value_match": true
+            }
+          ],
+          "first_dsp_use_value_match": true
+        }
+      ],
+      "matched_idle": {
+        "window_cycles": [
+          567676274,
+          568028612
+        ],
+        "register_activity_deltas": {
+          "01": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8381837894294684,
+            "full_idle_per_mcycle": 0.0
+          },
+          "08": {
+            "action_count": 1,
+            "matched_idle_count": 0,
+            "full_idle_count": 0,
+            "matched_idle_count_delta": 1,
+            "action_per_mcycle": 2.8381837894294684,
+            "full_idle_per_mcycle": 0.0
+          }
+        },
+        "dispatch_count_delta": 1,
+        "handler_count_delta": 1
+      },
+      "limitations": {
+        "up_window_mixed_or_contaminated": false,
+        "contamination_details": [],
+        "memory_trace_capped": true,
+        "memory_trace_note": "Memory-read tracing is capped per dispatch; absence of a row is not evidence of no access.",
+        "audio_evidence": "The pilot WAV is captured-only. Its short RMS/peak windows are descriptive and do not establish parameter-caused audio response.",
+        "causality": "Cycle-window correlation establishes temporal association, not proof that every nearby event was caused by the edit."
+      }
+    }
+  ]
+}
