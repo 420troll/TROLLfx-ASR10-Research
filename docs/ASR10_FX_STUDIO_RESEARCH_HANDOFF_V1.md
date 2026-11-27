@@ -25,3 +25,9 @@ It contains the 50 factory effect descriptors from the Studio catalog snapshot, 
 | Detune rate/amount, pre-delay | Full variation 1 display captures; separate variation 2 rate capture | Not integrated | Register grouping/correlation still heuristic |
 
 The JSON records exact source paths, commits, hashes, evidence pointers, and explicit uncertainty. Revalidate referenced file hashes when consuming a local evidence artifact.
+
+## Snapshot identity
+
+- Research handoff commit: `c4976697845d1228d9dae633b4d69b2fe548f7fd`
+- JSON SHA-256: `03d6ab93c27348f94587945190833337b3e7355637b9c033a243b47f04494950`
+- Studio catalog SHA-256 at handoff: `a332389a725a8399c5d71502b512adced026d54526274bbd3de78bfcb816ca10`
