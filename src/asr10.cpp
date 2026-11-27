@@ -34,6 +34,7 @@ struct ParameterInstructionTrace {
     uint64_t cycles = 0;
     uint32_t pc = 0;
     uint32_t registers[16]{};
+    uint32_t a3_plus8 = 0;
 };
 struct ParameterMemoryWriteTrace {
     uint64_t cycles = 0;
@@ -43,6 +44,10 @@ struct ParameterMemoryWriteTrace {
 std::array<ParameterInstructionTrace, 4096> parameter_instruction_trace{};
 std::array<ParameterMemoryWriteTrace, 2048> parameter_memory_write_trace{};
 uint64_t parameter_instruction_sequence = 0, parameter_memory_write_sequence = 0;
+const double parameter_trace_after_seconds = [] { const char *v = std::getenv("ESP_PARAMETER_TRACE_AFTER"); return v ? std::atof(v) : 29.9; }();
+bool parameter_trace_window_emitted = false;
+unsigned parameter_dispatch_windows_emitted = 0;
+const bool parameter_trace_dispatch = std::getenv("ESP_PARAMETER_TRACE_DISPATCH") != nullptr;
 
 void dump_parameter_trace_window(uint64_t cycles, uint64_t frame, uint8_t gpr,
                                  uint32_t value, uint32_t a6) {
@@ -63,8 +68,8 @@ void dump_parameter_trace_window(uint64_t cycles, uint64_t frame, uint8_t gpr,
         ? selected_count % selected_instructions.size() : 0;
     for (unsigned i = 0; i < instruction_count; ++i) {
         const auto &row = selected_instructions[(instruction_start + i) % selected_instructions.size()];
-        fprintf(stderr, "ESPINS cycles=%llu pc=%06x d=",
-                (unsigned long long)row.cycles, row.pc);
+        fprintf(stderr, "ESPINS cycles=%llu pc=%06x a3p8=%08x d=",
+                (unsigned long long)row.cycles, row.pc, row.a3_plus8);
         for (int i = 0; i < 8; ++i) fprintf(stderr, "%s%08x", i ? ":" : "", row.registers[i]);
         fprintf(stderr, " a=");
         for (int i = 8; i < 16; ++i) fprintf(stderr, "%s%08x", i == 8 ? "" : ":", row.registers[i]);
@@ -368,7 +373,28 @@ void Asr10::record_parameter_instruction(uint32_t pc) {
     row.pc = pc & 0xffffff;
     for (int reg = 0; reg < 16; ++reg)
         row.registers[reg] = m68k_get_reg(nullptr, static_cast<m68k_register_t>(M68K_REG_D0 + reg));
+    if (parameter_trace_dispatch) {
+        const uint32_t a3 = row.registers[11] & 0xffffff;
+        row.a3_plus8 = (a3 + 12 <= 0x40000 || (a3 >= 0xf80000 && a3 + 12 <= 0xffffff))
+            ? read(a3 + 8, 4) : 0xffffffff;
+    }
     ++parameter_instruction_sequence;
+    if (parameter_trace_dispatch && pc == 0x71c2 &&
+        total_cycles / cpu_clock >= parameter_trace_after_seconds &&
+        total_cycles / cpu_clock <= parameter_trace_after_seconds + 0.5 &&
+        parameter_dispatch_windows_emitted < 8) {
+        ++parameter_dispatch_windows_emitted;
+        const uint32_t a6 = m68k_get_reg(nullptr, M68K_REG_A6) & 0xffffff;
+        const uint8_t selector = static_cast<uint8_t>(row.a3_plus8 >> 24);
+        const uint32_t target = read(0xff8048 + static_cast<uint32_t>(selector) * 4, 4);
+        fprintf(stderr, "ESPTRACE_TRIGGER type=dispatch pc=%06x cycles=%llu a3=%08x a3p8=%08x selector=%02x table_target=%08x a6=%06x state=",
+                pc, (unsigned long long)total_cycles, row.registers[11], row.a3_plus8,
+                selector, target, a6);
+        for (int offset = 0; offset < 8; ++offset)
+            fprintf(stderr, "%s%02x", offset ? ":" : "", read(a6 + offset, 1) & 0xff);
+        fputc('\n', stderr);
+        dump_parameter_trace_window(total_cycles, esp.host_frame_count(), 0xff, 0, a6);
+    }
 }
 
 void Asr10::rebuild_map() {
@@ -479,7 +505,8 @@ void Asr10::io_write(PageType t, uint32_t a, uint32_t v, int sz) {
                     caller_pc = read32(sp);
                     const uint8_t gpr = static_cast<uint8_t>(v);
                     if (port == 0xa0 && (gpr == 0x03 || gpr == 0x04 || gpr == 0x05 ||
-                                         gpr == 0x5b || gpr == 0x6e)) {
+                                         gpr == 0x5b || gpr == 0x6e || gpr == 0x6c ||
+                                         gpr == 0x6d || gpr == 0x7c || gpr == 0x7d)) {
                         const uint32_t a2 = m68k_get_reg(nullptr, M68K_REG_A2);
                         const uint32_t a6 = m68k_get_reg(nullptr, M68K_REG_A6);
                         fprintf(stderr, "ESPCALL cycles=%llu frame=%llu pc=%06x sp=%06x gpr=%02x regs=",
@@ -497,10 +524,17 @@ void Asr10::io_write(PageType t, uint32_t a, uint32_t v, int sz) {
                         fprintf(stderr, " a6mem=");
                         for (int offset = -8; offset < 24; ++offset)
                             fprintf(stderr, "%s%02x", offset == -8 ? "" : ":", read(a6 + offset, 1) & 0xff);
+                        const uint32_t a3 = m68k_get_reg(nullptr, M68K_REG_A3);
+                        fprintf(stderr, " a3p8=%08x", (a3 + 12 <= 0x40000 || (a3 >= 0xf80000 && a3 + 12 <= 0xffffff))
+                            ? read(a3 + 8, 4) : 0xffffffff);
                         fputc('\n', stderr);
-                        if (gpr == 0x6e && a6 >= 0x10000 && a6 < 0x40000)
+                        const bool hfd_gpr = (gpr == 0x7c || gpr == 0x7d);
+                        if (hfd_gpr && !parameter_trace_window_emitted &&
+                            total_cycles / cpu_clock >= parameter_trace_after_seconds) {
+                            parameter_trace_window_emitted = true;
                             dump_parameter_trace_window(total_cycles, esp.host_frame_count(), gpr,
                                                         esp.register_value(gpr), a6);
+                        }
                     }
                 }
                 esp.set_host_context(total_cycles, last_pc(), caller_pc);
