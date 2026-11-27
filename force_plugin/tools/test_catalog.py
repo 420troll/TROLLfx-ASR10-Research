@@ -106,7 +106,7 @@ if generated_dir:
     generated=Path(generated_dir)
     final_tui_sha=hashlib.sha256((generated/"TUI.json").read_bytes()).hexdigest()
     qlinks_sha=hashlib.sha256((generated/"Q-Links.json").read_bytes()).hexdigest()
-    assert final_tui_sha=="15bb2709eeaac46f5aff63430d5555d39e15f1f65f10694932311f6eaf62be12", final_tui_sha
+    assert final_tui_sha=="7c067be5363a3df39e2427f94882553682abb05b9bdad49a5989df147dd98ee9", final_tui_sha
     assert qlinks_sha=="d3ba66f9a515048e7a85930450fd68d230c56272356ef4d57eeb0b4e3cf0ade5", qlinks_sha
     summary=validate_generated_skin(generated/"TUI.json",generated/"Q-Links.json","SDK-generated package")
     tui=json.loads((generated/"TUI.json").read_text())
@@ -114,33 +114,32 @@ if generated_dir:
     tabs=tui["pageData"]["tabs"];maps=qlinks["Screen Mode Q-Links"]["map"]
     main_components=tabs[0]["componentDefinition"]["componentsData"]
     bypass=next(c for c in main_components if c["componentData"]["name"]=="Host Bypass")
-    assert bypass["componentData"]["type"]=="toggle"
+    assert bypass["componentData"]["type"]=="toggleControlLarge"
     assert bypass["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 4"}]
-    assert bypass["bounds"]["bounds"]=="23 196 278 107"
+    assert bypass["bounds"]["bounds"]=="503 310 278 220"
     main_by_name={c["componentData"]["name"]:c for c in main_components}
-    for name,bounds in (("FX Slot","343 45 598 107"),("Wet / Dry","983 45 278 107"),
-                        ("Input Gain","343 196 278 107"),("Output Gain","663 196 278 107")):
+    for name,bounds in (("FX Slot","23 92 598 160"),("Wet / Dry","663 92 598 160"),
+                        ("Input Gain","23 310 278 220"),("Output Gain","983 310 278 220")):
         assert main_by_name[name]["bounds"]["bounds"]==bounds
     fx=main_by_name["FX Slot"]
-    assert fx["componentData"]["type"]=="faderBankWide"
+    assert fx["componentData"]["type"]=="faderPanelWide"
     assert fx["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 0"}]
     effect_components=tabs[1]["componentDefinition"]["componentsData"]
     hall=next(c for c in effect_components if c["componentData"]["name"]=="DECAY TIME @ 01")
     assert hall["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 29"}]
-    assert hall["bounds"]["bounds"]=="343 45 278 107"
+    assert hall["componentData"]["type"]=="knobParameterWide"
+    assert hall["bounds"]["bounds"]=="343 92 598 160"
     assert "additionalInvalidatingHandles" not in hall["bounds"]
     hall_label=next(c for c in effect_components if c["componentData"].get("data",{}).get("text")=="HALL DECAY 0-99")
-    assert hall_label["bounds"]["bounds"]=="663 45 278 107"
+    assert hall_label["bounds"]["bounds"]=="983 92 278 160"
     assert "additionalInvalidatingHandles" not in hall_label["bounds"]
     bank=next(c for c in effect_components if c["componentData"]["name"]=="EDIT SLOT 4")
     assert bank["componentData"]["type"]=="parameterReadoutWide"
     assert bank["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 49"}]
-    assert bank["bounds"]["bounds"]=="23 196 598 107"
+    assert bank["bounds"]["bounds"]=="23 320 598 180"
     readout=next(x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]
                  if x["key"]=="parameterReadoutWide")
     assert readout["ignoreMousePresses"] is True and readout["actions"]==[]
-    assert not any(x["key"]=="knobBankWide"
-                   for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"])
     assert [c["componentData"]["type"] for c in readout["componentsData"]]==["Label","Label"]
     assert [c["componentData"]["data"]["type"] for c in readout["componentsData"]]==["Name","Value"]
     assert [c["bounds"]["bounds"] for c in readout["componentsData"]]==["104 12 470 36","104 52 470 42"]
@@ -149,11 +148,18 @@ if generated_dir:
                     if c["componentData"].get("type")=="Label"
                     and c["componentData"].get("data",{}).get("type")=="Value")
     assert bank_value["bounds"]["bounds"]=="104 52 470 42"
-    wide_fader=next(x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]
-                    if x["key"]=="faderBankWide")
+    definitions={x["key"]:x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]}
+    wide_fader=definitions["faderPanelWide"]
     fx_value=next(c for c in wide_fader["componentsData"]
                   if c["componentData"].get("type")=="Label"
                   and c["componentData"].get("data",{}).get("type")=="Value")
-    assert fx_value["bounds"]["bounds"]=="150 8 430 34"
+    assert fx_value["bounds"]["bounds"]=="300 8 280 38"
+    hall_profile=definitions["knobParameterWide"]
+    hall_name=next(c for c in hall_profile["componentsData"]
+                   if c["componentData"].get("type")=="Label"
+                   and c["componentData"].get("data",{}).get("type")=="Name")
+    assert hall_name["bounds"]["bounds"]=="168 24 410 38"
+    assert hall_profile["actions"]==definitions["knobUni"]["actions"]
+    assert all(key in definitions for key in ("faderPanelWide","knobParameterWide","knobControlLarge","toggleControlLarge"))
     print(f"generated SDK package {summary}: final TUI SHA256 {final_tui_sha}, Q-Links SHA256 {qlinks_sha}: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")

@@ -1,4 +1,4 @@
-"""Apply readable text and static readout profiles to SDK-generated TUI JSON."""
+"""Apply the readable two-page layout to SDK-generated TUI JSON."""
 from __future__ import annotations
 
 import json
@@ -14,13 +14,11 @@ def _bounds(raw: str) -> tuple[int, int, int, int]:
 
 
 def compact_skin(path: Path) -> dict[str, int]:
-    """Compact labels and make the route-gated EDIT SLOT 4 widget read-only.
+    """Resize generated component definitions and arrange controls on two rows.
 
-    The SDK generator gives knob value labels 30 px text in a 156 px column.
-    Long verified labels and the unmapped message are then clipped by the stock
-    label bounds. The profile widens those values and replaces the fixed
-    EDIT SLOT 4 knob artwork/actions with a touch-inert Name/Value readout.
-    The existing top-level Parameter 49 binding and Q4 map are unchanged.
+    The custom definitions are copies of SDK knob, fader, and toggle widgets,
+    preserving their actions and parameter handles. The EDIT SLOT 4 display is
+    the existing deliberate exception: a touch-inert Name/Value readout.
     """
     path = Path(path)
     document = json.loads(path.read_text(encoding="utf-8"))
@@ -43,28 +41,91 @@ def compact_skin(path: Path) -> dict[str, int]:
                 "104 12 470 36" if label_type == "Name" else "104 52 470 42"
             )
         local.append({"key": "parameterReadoutWide", "value": readout})
-    if "faderBankWide" not in definitions_by_key and "faderUni" in definitions_by_key:
+    if "faderPanelWide" not in definitions_by_key and "faderUni" in definitions_by_key:
         wide_fader = copy.deepcopy(definitions_by_key["faderUni"])
         for child in wide_fader.get("componentsData", []):
             component = child.get("componentData", {})
-            if component.get("type") == "Label" and component.get("data", {}).get("type") == "Value":
-                child["bounds"]["bounds"] = "150 8 430 34"
-        local.append({"key": "faderBankWide", "value": wide_fader})
+            kind = component.get("data", {}).get("type")
+            if component.get("type") == "Focus":
+                child["bounds"]["bounds"] = "0 0 598 160"
+            elif component.get("type") == "Label" and kind == "Name":
+                child["bounds"]["bounds"] = "18 8 260 38"
+            elif component.get("type") == "Label" and kind == "Value":
+                child["bounds"]["bounds"] = "300 8 280 38"
+            elif component.get("type") == "Knob":
+                child["bounds"]["bounds"] = "18 58 562 84"
+        local.append({"key": "faderPanelWide", "value": wide_fader})
+    if "knobParameterWide" not in definitions_by_key and "knobUni" in definitions_by_key:
+        wide_knob = copy.deepcopy(definitions_by_key["knobUni"])
+        for child in wide_knob.get("componentsData", []):
+            component = child.get("componentData", {})
+            kind = component.get("data", {}).get("type")
+            if component.get("type") == "Focus":
+                child["bounds"]["bounds"] = "0 0 598 160"
+            elif component.get("type") == "Knob":
+                child["bounds"]["bounds"] = "12 12 136 136"
+            elif component.get("type") == "Label" and kind == "Name":
+                child["bounds"]["bounds"] = "168 24 410 38"
+            elif component.get("type") == "Label" and kind == "Value":
+                child["bounds"]["bounds"] = "168 72 410 48"
+        local.append({"key": "knobParameterWide", "value": wide_knob})
+    if "knobControlLarge" not in definitions_by_key and "knobUni" in definitions_by_key:
+        large_knob = copy.deepcopy(definitions_by_key["knobUni"])
+        for child in large_knob.get("componentsData", []):
+            component = child.get("componentData", {})
+            kind = component.get("data", {}).get("type")
+            if component.get("type") == "Focus":
+                child["bounds"]["bounds"] = "0 0 278 220"
+            elif component.get("type") == "Knob":
+                child["bounds"]["bounds"] = "54 4 170 170"
+            elif component.get("type") == "Label" and kind == "Name":
+                child["bounds"]["bounds"] = "12 174 254 24"
+            elif component.get("type") == "Label" and kind == "Value":
+                child["bounds"]["bounds"] = "12 202 254 18"
+                component["data"]["textStyle"]["font"]["height"] = 17.0
+        local.append({"key": "knobControlLarge", "value": large_knob})
+    if "toggleControlLarge" not in definitions_by_key and "toggle" in definitions_by_key:
+        large_toggle = copy.deepcopy(definitions_by_key["toggle"])
+        for child in large_toggle.get("componentsData", []):
+            component = child.get("componentData", {})
+            kind = component.get("data", {}).get("type")
+            if component.get("type") == "Focus":
+                child["bounds"]["bounds"] = "0 0 278 220"
+            elif component.get("type") == "Label" and kind == "Name":
+                child["bounds"]["bounds"] = "15 18 248 34"
+            elif component.get("type") == "Label" and kind == "Value":
+                child["bounds"]["bounds"] = "15 58 248 38"
+            elif component.get("type") == "Button":
+                child["bounds"]["bounds"] = "95 112 88 72"
+        local.append({"key": "toggleControlLarge", "value": large_toggle})
     for tab in page_data.get("tabs", []):
         for component in tab.get("componentDefinition", {}).get("componentsData", []):
             data = component.get("componentData", {})
             name = data.get("name")
-            if name not in ("EDIT SLOT 4", "FX Slot"):
-                continue
-            data["type"] = "parameterReadoutWide" if name == "EDIT SLOT 4" else "faderBankWide"
-            x, y, _, height = _bounds(component["bounds"]["bounds"])
-            component["bounds"]["bounds"] = f"{x} {y} 598 {height}"
-    if not any(
-        component.get("componentData", {}).get("type") == "knobBankWide"
-        for tab in page_data.get("tabs", [])
-        for component in tab.get("componentDefinition", {}).get("componentsData", [])
-    ):
-        local[:] = [entry for entry in local if entry.get("key") != "knobBankWide"]
+            if name == "EDIT SLOT 4":
+                data["type"] = "parameterReadoutWide"
+                component["bounds"]["bounds"] = "23 320 598 180"
+            elif name == "FX Slot":
+                data["type"] = "faderPanelWide"
+                component["bounds"]["bounds"] = "23 92 598 160"
+            elif name == "Wet / Dry":
+                data["type"] = "faderPanelWide"
+                component["bounds"]["bounds"] = "663 92 598 160"
+            elif name in ("Input Gain", "Output Gain"):
+                data["type"] = "knobControlLarge"
+                x = 23 if name == "Input Gain" else 983
+                component["bounds"]["bounds"] = f"{x} 310 278 220"
+            elif name == "Host Bypass":
+                data["type"] = "toggleControlLarge"
+                component["bounds"]["bounds"] = "503 310 278 220"
+            elif name == "DECAY TIME @ 01":
+                data["type"] = "knobParameterWide"
+                component["bounds"]["bounds"] = "343 92 598 160"
+            elif name == "text 2":
+                component["bounds"]["bounds"] = "983 92 278 160"
+                data["data"]["textStyle"]["font"]["height"] = 25.0
+            elif name == "text 0":
+                component["bounds"]["bounds"] = "23 24 598 48"
     definitions = list(page_data["componentDefinitions"]["localComponentDefinitions"])
     definitions.extend({"key": tab["tabName"], "value": tab["componentDefinition"]}
                       for tab in page_data.get("tabs", []) if tab.get("componentDefinition"))
@@ -93,7 +154,7 @@ def compact_skin(path: Path) -> dict[str, int]:
             elif label_type == "Value":
                 font["height"] = 15.0
                 counts["values"] += 1
-                if key in ("parameterReadoutWide", "faderBankWide"):
+                if key in ("parameterReadoutWide", "faderPanelWide", "knobParameterWide"):
                     counts["value_widths"] += 1
                 elif key in ("knobUni", "knobBi"):
                     x, y, width, height = _bounds(entry["bounds"]["bounds"])
@@ -112,7 +173,7 @@ def compact_skin(path: Path) -> dict[str, int]:
         for tab in page_data.get("tabs", [])
         for component in tab.get("componentDefinition", {}).get("componentsData", [])
         if component.get("componentData", {}).get("name") == "FX Slot"
-        and component.get("componentData", {}).get("type") == "faderBankWide"
+        and component.get("componentData", {}).get("type") == "faderPanelWide"
     )
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return counts

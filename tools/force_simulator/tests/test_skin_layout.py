@@ -77,6 +77,27 @@ class GeneratedSkinLayoutTests(unittest.TestCase):
                              and warning["issue"]=="text clipped by widget bounds"
                              for warning in report["warnings"]))
 
+    @unittest.skipUnless(os.environ.get("TROLLFX_GENERATED_SKIN_DIR"),
+                         "requires the pinned SDK generated MAIN/EFFECT skin")
+    def test_wide_hall_and_two_row_controls_fit_without_label_collisions(self):
+        generated=Path(os.environ["TROLLFX_GENERATED_SKIN_DIR"])
+        model=load_skin(generated)
+        display=lambda index: {29:"HALL DECAY 0-99",49:"NO VERIFIED CONTROL"}.get(index,"")
+        name=lambda index: {29:"DECAY TIME @ 01",49:"EDIT SLOT 4"}.get(index,"")
+        report=layout_report(model,{29:0.5,49:0.0},display,name)
+
+        self.assertEqual([page["name"] for page in report["pages"]],["MAIN","EFFECT"])
+        self.assertEqual(report["errors"],[])
+        self.assertEqual(report["warnings"],[])
+        self.assertEqual(report["pages"][0]["qlink_map"],
+                         {str(i):([0,1,2,3]+[-1]*12)[i-1] for i in range(1,17)})
+        self.assertEqual(report["pages"][1]["qlink_map"],
+                         {str(i):([29,-1,-1,49]+[-1]*12)[i-1] for i in range(1,17)})
+        hall_names=[item for item in model["pages"][1]["items"]
+                    if item.get("parent")=="DECAY TIME @ 01" and item.get("kind")=="name"]
+        self.assertEqual(len(hall_names),1)
+        self.assertEqual(hall_names[0]["w"],410)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
