@@ -117,6 +117,21 @@ class NativePluginIntegration(unittest.TestCase):
    self.v.pump(256)
    if f'{slot:02}' in self.v.text(0) and 'READY' in self.v.text(0): break
   self.assertIn('READY',self.v.text(0),f'{slot} failed package load: {self.v.text(0)}')
+ def test_fx_slot_host_parameter_selects_all_50_catalog_effects(self):
+  vst=_new_vst_bridge()
+  try:
+   self.assertEqual(vst.num_params,64)
+   self.assertEqual(vst.text(0,name=True),'FX Slot')
+   for slot,name in enumerate(EFFECT_NAMES,start=1):
+    vst.set(0,(slot-1)/49.0)
+    self.assertAlmostEqual(vst.get(0),(slot-1)/49.0,places=5)
+    for _ in range(100):
+     vst.pump(256)
+     display=vst.text(0)
+     if display.endswith('/ READY'):
+      break
+    self.assertEqual(display,f'{slot:02d} {name} / READY',f'catalog slot {slot} did not load: {display}')
+  finally:vst.close()
  def group(self,slot,param):
   # Firmware writes own the DSP through frame 12,983 (HALL) or each other
   # effect's validated terminal event. Make the edit only after that schedule.

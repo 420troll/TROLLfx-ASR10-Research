@@ -40,6 +40,23 @@ class GeneratedSkinLayoutTests(unittest.TestCase):
         self.assertTrue(all(value == -1 for page in model["pages"]
                             for value in page["qlinks"].values()))
 
+    def test_fx_slot_keeps_the_sdk_long_choice_menu_overlay(self):
+        tui = json.loads((self.generated / "TUI.json").read_text())
+        components = tui["pageData"]["tabs"][0]["componentDefinition"]["componentsData"]
+        fx = next(item for item in components if item["componentData"].get("name") == "FX Slot")
+        self.assertEqual(fx["componentData"]["type"], "sliderPanelWide")
+        self.assertEqual(fx["handle remapping"]["map"], [{"key": "Data", "value": "Parameter 0"}])
+        definitions = {item["key"]: item["value"]
+                       for item in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]}
+        menu = definitions["sliderPanelWide"]
+        self.assertEqual(menu["actions"], definitions["sliderWithFocusMenu"]["actions"])
+        self.assertTrue(any(action.get("handler") == "Show Overlay" and
+                            action.get("additionalData") == "menu overlay"
+                            for action in menu["actions"]))
+        self.assertEqual([item["componentData"]["type"] for item in menu["componentsData"]],
+                         ["Focus", "Slider"])
+        self.assertEqual(menu["componentsData"][1]["bounds"]["bounds"], "15 15 568 130")
+
     def test_touch_widgets_bind_stable_parameters_and_gate_dynamic_controls(self):
         model = load_skin(self.generated)
         main, effect = model["pages"]

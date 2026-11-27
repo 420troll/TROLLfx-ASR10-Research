@@ -40,6 +40,18 @@ def compact_skin(path: Path) -> dict[str, int]:
             elif component.get("type") == "Knob":
                 child["bounds"]["bounds"] = "18 58 562 84"
         local.append({"key": "faderPanelWide", "value": wide_fader})
+    if "sliderPanelWide" not in definitions_by_key and "sliderWithFocusMenu" in definitions_by_key:
+        # Keep the SDK's generic choice-menu actions intact. In particular,
+        # do not substitute a fader/knob definition here: its overlay action
+        # opens a continuous knob editor rather than the FX Slot choice menu.
+        wide_slider = copy.deepcopy(definitions_by_key["sliderWithFocusMenu"])
+        for child in wide_slider.get("componentsData", []):
+            component = child.get("componentData", {})
+            if component.get("type") == "Focus":
+                child["bounds"]["bounds"] = "0 0 598 160"
+            elif component.get("type") == "Slider":
+                child["bounds"]["bounds"] = "15 15 568 130"
+        local.append({"key": "sliderPanelWide", "value": wide_slider})
     if "knobParameterWide" not in definitions_by_key and "knobUni" in definitions_by_key:
         wide_knob = copy.deepcopy(definitions_by_key["knobUni"])
         for child in wide_knob.get("componentsData", []):
@@ -104,7 +116,7 @@ def compact_skin(path: Path) -> dict[str, int]:
             data = component.get("componentData", {})
             name = data.get("name")
             if name == "FX Slot":
-                data["type"] = "faderPanelWide"
+                data["type"] = "sliderPanelWide"
                 component["bounds"]["bounds"] = "23 92 598 160"
             elif name == "Wet / Dry":
                 data["type"] = "faderPanelWide"
@@ -137,7 +149,7 @@ def compact_skin(path: Path) -> dict[str, int]:
     definitions.extend({"key": tab["tabName"], "value": tab["componentDefinition"]}
                       for tab in page_data.get("tabs", []) if tab.get("componentDefinition"))
     counts = {"headings": 0, "names": 0, "values": 0, "value_widths": 0,
-              "fx_widgets": 0}
+              "fx_menu_widgets": 0}
     for definition in definitions:
         key = definition.get("key", "")
         for entry in definition.get("value", {}).get("componentsData", []):
@@ -168,12 +180,12 @@ def compact_skin(path: Path) -> dict[str, int]:
                     if width < 166:
                         entry["bounds"]["bounds"] = f"{x} {y} 166 {height}"
                         counts["value_widths"] += 1
-    counts["fx_widgets"] = sum(
+    counts["fx_menu_widgets"] = sum(
         1
         for tab in page_data.get("tabs", [])
         for component in tab.get("componentDefinition", {}).get("componentsData", [])
         if component.get("componentData", {}).get("name") == "FX Slot"
-        and component.get("componentData", {}).get("type") == "faderPanelWide"
+        and component.get("componentData", {}).get("type") == "sliderPanelWide"
     )
     path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return counts

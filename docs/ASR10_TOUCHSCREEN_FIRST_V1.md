@@ -13,4 +13,10 @@ The MPC SDK requires a `Q-Links.json`; `gen_ui.py` binds parameter widgets to ha
 
 The plugin's public parameter ABI remains 64 entries, with all IDs, order, saved chunks, and legacy meanings unchanged. Parameters 46–54 retain their existing identities, ordering, runtime, saved-state behavior, and automation meaning. Existing availability booleans 55–63 gate only screen visibility; they remain non-automatable and do not change DSP support. On HALL, the slot3 availability flag is false to avoid showing the non-writable index48 mirror of index29. Hardware Q-Link maps remain fully unassigned.
 
+## FX Slot selection
+
+FX Slot is a 50-choice host parameter: normalized values `0/49` through `49/49` map to catalog slots 1–50. The touch skin uses the SDK generic slider with its long-choice `menu` overlay. The wide-screen postprocessor must preserve the SDK `Show Overlay: menu overlay` actions. The prior compactor replaced those actions with a knob overlay, leaving the generated skin without the 50-choice menu action. The current generated component remains a menu slider bound to VST index0; the VST callback, provider, and runtime still load the selected package asynchronously.
+
+Focused native VST coverage selects every one of the 50 catalog indices and waits for that package to reach `READY`. This verifies the host-parameter-to-runtime path for the local validated package set. Physical Force touch interaction remains unverified until a new candidate is independently accepted and exercised on-device.
+
 No DSP changes are included. Focused validation covers generated package structure, direct index-29 VST callbacks, generation-matched ordered writes, HALL audio at low/mid/high values, the index-48 mirror, state restoration, and queue stabilization. The physical Force renderer and touch interaction have not been tested in this task.

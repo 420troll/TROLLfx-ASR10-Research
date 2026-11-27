@@ -29,7 +29,7 @@ assert "append_verified_parameters(d)" in provider
 registry=json.loads((ROOT.parent/"docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json").read_text())
 assert registry["documented_parameter_count"]==594 and registry["runtime_ready_control_count"]==19
 main,effect=ui["pages"]
-assert main["controls"][1]=={"param":"FX Slot","widget":"fader","overlay":"menu"}
+assert main["controls"][1]=={"param":"FX Slot","widget":"slider","overlay":"menu"}
 assert main["controls"][2]=="empty"
 assert [main["controls"][i]["param"] for i in (3,4)]==["Wet / Dry","Host Bypass"]
 assert [main["controls"][i]["param"] for i in (5,6)]==["Input Gain","Output Gain"]
@@ -110,7 +110,7 @@ if generated_dir:
     generated=Path(generated_dir)
     final_tui_sha=hashlib.sha256((generated/"TUI.json").read_bytes()).hexdigest()
     qlinks_sha=hashlib.sha256((generated/"Q-Links.json").read_bytes()).hexdigest()
-    assert final_tui_sha=="606c77c7ef3d01b85c3b360b284b4588f32b38517387d213a15962d094394e7e", final_tui_sha
+    assert final_tui_sha=="53ff59094add56cfae17747ade4274126f1d05b666be3bc4309b796497e36517", final_tui_sha
     assert qlinks_sha=="227a7a8cff63e0a1bc11b80acd784b52104f81c631c855fc96348e6db193d60a", qlinks_sha
     summary=validate_generated_skin(generated/"TUI.json",generated/"Q-Links.json","SDK-generated package")
     tui=json.loads((generated/"TUI.json").read_text())
@@ -126,7 +126,7 @@ if generated_dir:
                         ("Input Gain","23 310 278 220"),("Output Gain","983 310 278 220")):
         assert main_by_name[name]["bounds"]["bounds"]==bounds
     fx=main_by_name["FX Slot"]
-    assert fx["componentData"]["type"]=="faderPanelWide"
+    assert fx["componentData"]["type"]=="sliderPanelWide"
     assert fx["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 0"}]
     effect_components=tabs[1]["componentDefinition"]["componentsData"]
     hall=next(c for c in effect_components if c["componentData"]["name"]=="DECAY TIME @ 01")
@@ -152,6 +152,15 @@ if generated_dir:
     assert edit_widgets["EDIT BANK"]["bounds"]["bounds"]=="983 88 278 154"
     assert edit_widgets["EDIT BANK"]["bounds"]["additionalInvalidatingHandles"]==["IndexedEnabling/1/2/Parameter 63"]
     definitions={x["key"]:x["value"] for x in tui["pageData"]["componentDefinitions"]["localComponentDefinitions"]}
+    menu_slider=definitions["sliderPanelWide"]
+    generic_menu=definitions["sliderWithFocusMenu"]
+    assert menu_slider["actions"]==generic_menu["actions"]
+    assert any(action.get("handler")=="Show Overlay" and action.get("additionalData")=="menu overlay"
+               for action in menu_slider["actions"])
+    menu_child=next(c for c in menu_slider["componentsData"] if c["componentData"].get("type")=="Slider")
+    assert menu_child["bounds"]["bounds"]=="15 15 568 130"
+    assert not any(c["componentData"].get("type")=="Knob" for c in menu_slider["componentsData"])
+    assert all(key in definitions for key in ("sliderPanelWide","sliderWithFocusMenu","faderPanelWide"))
     wide_fader=definitions["faderPanelWide"]
     fx_value=next(c for c in wide_fader["componentsData"]
                   if c["componentData"].get("type")=="Label"
@@ -167,6 +176,6 @@ if generated_dir:
     compact_knob=next(c for c in compact["componentsData"] if c["componentData"].get("type")=="Knob")
     assert compact_knob["bounds"]["bounds"]=="87 2 104 104"
     assert compact["actions"]==definitions["knobUni"]["actions"]
-    assert all(key in definitions for key in ("faderPanelWide","knobParameterWide","knobControlLarge","toggleControlLarge","knobControlCompact"))
+    assert all(key in definitions for key in ("sliderPanelWide","sliderWithFocusMenu","faderPanelWide","knobParameterWide","knobControlLarge","toggleControlLarge","knobControlCompact"))
     print(f"generated touchscreen package {summary}: final TUI SHA256 {final_tui_sha}, all-Q-unassigned Q-Links SHA256 {qlinks_sha}: PASS")
 print("50 effect labels, 594 descriptors, 19 verified routes and static MAIN/EFFECT source layout: PASS")
