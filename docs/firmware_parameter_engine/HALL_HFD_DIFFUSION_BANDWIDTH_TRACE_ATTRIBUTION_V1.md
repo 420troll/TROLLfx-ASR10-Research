@@ -16,6 +16,28 @@ The separate HALL DECAY/LFD instruction trace establishes a concrete example of 
 
 The HFD matched trace's two 6E-triggered windows include the following later ordered HALL writes: `6E=00340000`, `5B=00080034`, `03=00340000`, `04=00CC0000`, `05=006ADFFF`. These confirm the DECAY/LFD branch is running in those windows; they cannot be attributed to HFD. Static decode of the observed callback-site neighborhood identifies `0xFFF97694` as a call to `0xFFFF9B28.w` followed by a jump through `0xFFFF9BFA.w`. The target routines are outside the imported OS payload, so their behavior is not decoded here. `0xFFF9743E` decodes as `bne.b 0xFFF97452`; `0xFFF974FA` is `add.l #0x1ff,D1` within the small `FUN_fff974f8` routine. These return-PC observations are not evidence that either instruction calculates HFD coefficients. The payload also decodes `0xFFF97792` as `bclr.b #3,(0xFFFF8435).w` followed by `jmp 0xFFF942F0.l`; this establishes code bytes at that address, not a coefficient routine. The captured event PC label must not be treated as proof that this instruction itself is the parameter writer.
 
+## DECAY/LFD multi-selector and five-write snapshot review
+
+The existing LFD edge CPU trace contains three distinct `(A3+8)` dispatches in its 6E-triggered instruction windows. Each sequence reaches the table lookup at `0xFFFF8048`:
+
+| Descriptor A3 | A6 at dispatch | `(A3+8)` selector | Table offset | Observed target | Interpretation supported by this trace |
+|---:|---:|---:|---:|---|---|
+| `0x02A4B2` | `0x02A6EC` | `0x0F` | `0x3C` | `0xFFF978DE` | Target observed; operation identity not established here. |
+| `0x02A4BE` | `0x02A6ED` | `0x03` | `0x0C` | `0xFFF9792C` | Direct entry into the shared DECAY/LFD arithmetic body with the DECAY state base. |
+| `0x02A4D2` | `0x02A6EE` | `0x05` | `0x14` | `0xFFF97922` | LFD descriptor; wrapper adjusts A6 and enters the shared DECAY/LFD body. |
+
+The 6E-triggered instruction window ending at cycle `448347448` is aligned to the LFD edit (`A6=0x02A6EE`). It shows the selector-5 table target `0xFFF97922`, then the first host trampoline at `0xFF8030` before the 6E write. The corresponding ESPCALL snapshots for the same transition are:
+
+| Cycles | GPR | Value | A2 | A3 | A6 | Return PC in stack snapshot |
+|---:|---:|---:|---:|---:|---:|---:|
+| `448347448` | `6E` | `00340000` | `02A4DC` | `02A4D2` | `02A6ED` | `FFF97938` |
+| `448348868` | `5B` | `00070034` | `02A4DD` | `02A4D2` | `02A6ED` | `FFF97960` |
+| `448350494` | `03` | `00340000` | `02A4E2` | `02A4D2` | `02A6ED` | `FFF979B6` |
+| `448351842` | `04` | `00CC0000` | `02A4E3` | `02A4D2` | `02A6ED` | `FFF979BE` |
+| `448353190` | `05` | `006ADFFF` | `02A4E4` | `02A4D2` | `02A6ED` | `FFF979C6` |
+
+The 6E and 5B snapshots share descriptor A3 and their return PCs match the selector-5 wrapper/core path: that pair is directly attributable to selector 5. The 03/04/05 snapshots retain the same A3 context while A2 advances through adjacent stream bytes, which is consistent with the same outer update operation. Their distinct return PCs are not covered by this CPU window, however, so the current evidence does not establish whether these three writes are issued by that callback body or by an additional callback invoked from the same update. Do not call the five values one atomic callback group yet. The trace also shows a separate selector-3 dispatch to the same core for the DECAY descriptor; this is evidence of shared core use, not evidence that one parameter edit invokes both selector paths. No conclusion is made about whether the other coefficient writes are recalculated or copied from cached state.
+
 ## Evidence provenance
 
 These raw files remain private and are not copied into this repository. Paths and hashes identify the exact local inputs:
@@ -30,6 +52,8 @@ These raw files remain private and are not copied into this repository. Paths an
 | BANDWIDTH lower-span log | `/home/gamer/research/private-results/asr10-time-mod-control/hall-bandwidth-lower-span/hall-bandwidth-lower-span.log` | `97d713e5a8605650b8effc2083ea303093876a49ce3c3df22ff7827099f2fab8` | Display path and ordered host-write stream. |
 | BANDWIDTH lower-span report | `/home/gamer/research/private-results/asr10-time-mod-control/hall-bandwidth-lower-span/hall-bandwidth-lower-span-verified.json` | `18fea4081e626433e74a18c925b8b6cbc1fb25fec8f4e41b8520f5ddd78167ba` | Verified path `86 down to 0, up to 50, up to 86`; expected transitions completed. |
 | DECAY/LFD dispatcher report | Repository artifact `HALL_LFD_EXECUTION_TRACE_V1.md` | `ff61415dadcf1232f5f1e00ec362c65344cb7060d64a4f1ccd9f01b0c3d2be22` | Selector 5/table target 0xFFF97922 for the DECAY/LFD stream only. |
+| LFD edge instruction log | `/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log` | `7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713` | 6E-triggered instruction windows, table selectors/targets and the five ESPCALL register snapshots for the LFD edge transition. |
+| LFD edge parsed trace | `/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-parsed-cpu-trace.json` | `628117f563bf71c87c9547dd9c24c991ac0e3bdc035da1c4527a8ee0217100ac` | Parsed 12 windows / 6,144 instruction snapshots; three distinct selector/target pairs listed above. |
 
 ## Next evidence needed
 
