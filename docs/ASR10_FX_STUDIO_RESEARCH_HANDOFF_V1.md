@@ -31,3 +31,7 @@ The JSON records exact source paths, commits, hashes, evidence pointers, and exp
 - Research handoff commit: `897b96f8668242ee303b91dbc43de80a51ddcd9e`
 - JSON SHA-256: `1cc8a8e4df25e83aa3a436778c214b90025e11612ccd2b01367d3c06b5c73262`
 - Studio catalog SHA-256 at handoff: `d28305bb0a23e10daecdf33a0f61423c06c5c44533d15b8ad4aa11536f8faf5c`
+
+## Original-OS reference compiler increment
+
+The research branch now includes a conservative evidence compiler at `tools/original_os_reference/compile_os_reference_trace.py` (commit `afeded6e65d50b6121d82763b79ef421ea24b1c6`). It consumes private outputs from the existing discovery-v2 display-driven runner, preserves ordered writes with PC/cycle/frame, separates idle baselines, and labels broad/conflicting windows. It never declares a mapping verified. Its focused `unittest` suite passes 4/4. The matching schema, run example hashes, and unsupported capabilities are recorded in the JSON. The current JSON SHA-256 is `8338f1325ca4e7e50763cdc2645c684fb1729259b1eb34e72613495f659f5e73`.

@@ -31308,6 +31308,24 @@
       "tracked_file_commit": "285ecf174c70eb31935de677de605979d88f4e44",
       "tracked_file_sha256": "a332389a725a8399c5d71502b512adced026d54526274bbd3de78bfcb816ca10",
       "working_tree_state": "modified at handoff snapshot"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-hardware-functional-gap/tools/original_os_reference/compile_os_reference_trace.py",
+      "sha256": "dafbc1671aa9bdd88ba9ff4921cb7984b4939ca0cac9f10c6b25d8a84bc9943e",
+      "commit": "afeded6e65d50b6121d82763b79ef421ea24b1c6",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-hardware-functional-gap/tests/original_os_reference/test_compile_os_reference_trace.py",
+      "sha256": "2a31ad2017cb9ec63b57547c43f3c769cc797de835715ce91f8517ad23b6753d",
+      "commit": "afeded6e65d50b6121d82763b79ef421ea24b1c6",
+      "visibility": "tracked_metadata"
+    },
+    {
+      "path": "/home/gamer/worktrees/asr10-automated-parameter-discovery-v2/tools/parameter_controls/run_display_driven_probe.py",
+      "sha256": "0e75aed34a3b6c61c9b5822ea578348a9247af0ae9d73cf92515dfd9b2d46f72",
+      "commit": "e29cb8aa507abe10e2117cba374ee0c61d2a90f4",
+      "visibility": "tracked_metadata"
     }
   ],
   "coverage_snapshot": {
@@ -31341,5 +31359,56 @@
     "HI FREQ BANDWIDTH": "full 0..99 two-span directional map; exact 0x02 then 0x00 writes; startup/live 86 differ; next after DIFFUSION.",
     "HI FREQ DAMPING": "full capture exists but 0..99 group is uncertain/heuristic; old plugin only maps 31/32.",
     "DETUNE RATE / AMT / PRE-DELAY": "full Variation 1 ranges captured, but register grouping/correlation is heuristic; preserve separate Variation2 DETUNE RATE evidence."
+  },
+  "original_os_reference_engine": {
+    "status": "first reusable evidence-compiler milestone; not yet an arbitrary-state reference oracle",
+    "schema": "asr10-original-os-parameter-transition-evidence-v1",
+    "compiler": {
+      "path": "/home/gamer/worktrees/asr10-hardware-functional-gap/tools/original_os_reference/compile_os_reference_trace.py",
+      "sha256": "dafbc1671aa9bdd88ba9ff4921cb7984b4939ca0cac9f10c6b25d8a84bc9943e",
+      "commit": "afeded6e65d50b6121d82763b79ef421ea24b1c6"
+    },
+    "focused_tests": {
+      "path": "/home/gamer/worktrees/asr10-hardware-functional-gap/tests/original_os_reference/test_compile_os_reference_trace.py",
+      "commit": "afeded6e65d50b6121d82763b79ef421ea24b1c6",
+      "command": "python3 -m unittest discover -s tests/original_os_reference -v",
+      "result": "4/4 PASS"
+    },
+    "source_capture_runner": {
+      "path": "/home/gamer/worktrees/asr10-automated-parameter-discovery-v2/tools/parameter_controls/run_display_driven_probe.py",
+      "sha256": "0e75aed34a3b6c61c9b5822ea578348a9247af0ae9d73cf92515dfd9b2d46f72",
+      "commit": "e29cb8aa507abe10e2117cba374ee0c61d2a90f4"
+    },
+    "runner_capabilities": [
+      "display-gated factory slot/variation selection",
+      "repeatable up/down UI edits",
+      "panel display capture",
+      "host-write capture tagged with 68000 PC/cycles/frame",
+      "private JSON report output"
+    ],
+    "compiler_capabilities": [
+      "retains every ordered GPR/SPR write with PC/cycles/frame/value",
+      "keeps idle baselines separate",
+      "groups up/down transitions",
+      "preserves broad first-edit windows",
+      "compares exact repeated sequences and emits bounded common-subsequence candidates without filtering source writes",
+      "always sets mapping_verified=false"
+    ],
+    "private_example": {
+      "source_report": "/home/gamer/research/private-results/asr10-parameter-discovery-v2/slot-03-decay-time-report.json",
+      "source_sha256": "d18a0adf2eff48ed1ce9c48964b7e9a80c0b528868f0f0f87289467d1d24e770",
+      "compiled_artifact": "/tmp/asr10-rom03-decay-transition-evidence.json",
+      "compiled_sha256": "f8fe1c7ca15959b3bbe3f2dc9fa6b907484b60e7a849d7af99d3eaa214c36805",
+      "finding": "ROOM DECAY 64↔65: upward samples 608 and 12 writes; downward samples 50 and 4 writes. Broad/conflicting samples remain preserved; no map is promoted."
+    },
+    "not_yet_supported": [
+      "arbitrary internal raw-state assignment",
+      "joint parameter vector setting",
+      "deterministic internal checkpoint restore as a public CLI operation",
+      "full instruction-level PC/register trace capture on demand",
+      "SPR access/write capture in this compiler",
+      "automatic routine attribution or coefficient formula derivation"
+    ],
+    "consumer_rule": "Treat compiled sequences and common subsequences only as review candidates. Correlate repeated traces with instruction-level evidence, controlled baselines, and audio/register execution before promoting mappings."
   }
 }
