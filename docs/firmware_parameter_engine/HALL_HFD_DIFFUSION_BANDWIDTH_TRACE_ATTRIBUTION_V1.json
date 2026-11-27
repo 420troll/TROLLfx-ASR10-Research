@@ -1,0 +1,96 @@
+{
+  "schema": "trollfx-asr10-hall-edit-handler-attribution-v1",
+  "scope": "existing-capture-evidence-only",
+  "os_version": "3.53",
+  "effect": "ROM-01 HALL REVERB",
+  "variation": 1,
+  "controls": {
+    "HI FREQ DAMPING": {
+      "display_coverage": "full 0-99 sweep exists",
+      "host_write_trampoline_pc": "0xFFF97792",
+      "immediate_callers": {
+        "0xFFF97694": {"gpr_7c_count": 38, "gpr_7d_count": 38},
+        "0xFFF9743E": {"gpr_7d_count": 1},
+        "0xFFF974FA": {"gpr_7d_count": 1}
+      },
+      "other_observed_writes_per_matched_edit": {"gpr_6c": 5, "gpr_6d": 5},
+      "cpu_window_scope": "two windows were triggered on co-emitted GPR 0x6E; their decoded stream is the separate HALL DECAY/LFD path",
+      "selector_byte": null,
+      "selector_table_base": null,
+      "handler_target": null,
+      "raw_state_address": null,
+      "arithmetic": null,
+      "provenance": [
+        {
+          "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/matched-caller-control/single_31_to32/single_31_to32.log",
+          "sha256": "ccf48c3096e6bb06093bf0bca5802fa2280cae7db48bc300ebbf3d386bc7db60"
+        },
+        {
+          "path": "/home/gamer/research/private-results/asr10-hfd-sweep-20261126/range-scan/slot-01-hi-freq-damping.log",
+          "sha256": "17c36a0177f771040482a9c2a042ecacfd2f77684f5a7d162f69ec1e096480e3"
+        }
+      ]
+    },
+    "DIFFUSION": {
+      "display_coverage": "198/198 transitions, 78 down to 0, up to 99, down to 78",
+      "host_write_trampoline_pc": "0xFFF97792",
+      "immediate_callers": null,
+      "cpu_instruction_windows": false,
+      "selector_byte": null,
+      "selector_table_base": null,
+      "handler_target": null,
+      "raw_state_address": null,
+      "arithmetic": null,
+      "provenance": [
+        {
+          "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.log",
+          "sha256": "9896d81406572b76ff34d007cb8e9adf5b3b8faa25a39b0090c972e2b038b57f"
+        },
+        {
+          "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.json",
+          "sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681"
+        }
+      ]
+    },
+    "HI FREQ BANDWIDTH": {
+      "display_coverage": "verified path 86 down to 0, up to 50, up to 86",
+      "host_write_trampoline_pc": "0xFFF97792",
+      "immediate_callers": null,
+      "cpu_instruction_windows": false,
+      "selector_byte": null,
+      "selector_table_base": null,
+      "handler_target": null,
+      "raw_state_address": null,
+      "arithmetic": null,
+      "startup_group_only": [
+        {"gpr": "0x02", "value24": "0x6E0000"},
+        {"gpr": "0x00", "value24": "0x11FFFF"}
+      ],
+      "provenance": [
+        {
+          "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-bandwidth-lower-span/hall-bandwidth-lower-span.log",
+          "sha256": "97d713e5a8605650b8effc2083ea303093876a49ce3c3df22ff7827099f2fab8"
+        },
+        {
+          "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-bandwidth-lower-span/hall-bandwidth-lower-span-verified.json",
+          "sha256": "18fea4081e626433e74a18c925b8b6cbc1fb25fec8f4e41b8520f5ddd78167ba"
+        }
+      ]
+    }
+  },
+  "separate_dispatcher_example": {
+    "parameter_path": "HALL DECAY/LFD only",
+    "selector_offset": "A3+8",
+    "selector_byte": "0x05",
+    "table_base": "0xFFFF8048",
+    "table_byte_offset": "0x14",
+    "target": "0xFFF97922",
+    "evidence_artifact": "HALL_LFD_EXECUTION_TRACE_V1.md",
+    "scope_warning": "This does not establish any of the three controls above uses this selector or target."
+  },
+  "next_capture_requirements": [
+    "HFD one-edit CPU trace with A3+8 selector observation, table target, live raw-state address and execution through the host-write trampoline",
+    "DIFFUSION one-edit CPU trace with the same fields",
+    "BANDWIDTH one-edit CPU trace with the same fields"
+  ]
+}
