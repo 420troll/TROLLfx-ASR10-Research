@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://420troll.github.io/TROLLfx-ASR10-Research/existing_handler_fingerprint_groups.schema.json",
+  "title": "Existing original OS handler fingerprint groups",
+  "type": "object",
+  "required": [
+    "schema", "generated_utc", "scope", "dispatch_model",
+    "cross_effect_handler_groups", "hall_descriptor_target_index",
+    "room_decay_update_pass", "broad_pass_a_priorities", "coverage_gap",
+    "provenance", "private_roms_and_raw_payloads_embedded"
+  ],
+  "properties": {
+    "schema": {"const": "openasr.parameter_handler_fingerprint_index.v1"},
+    "generated_utc": {"type": "string", "format": "date"},
+    "scope": {"type": "string"},
+    "dispatch_model": {"type": "object", "required": ["dispatcher_pc", "operation_stream", "handler_table_base", "target_rule"]},
+    "cross_effect_handler_groups": {
+      "type": "array", "minItems": 3,
+      "items": {"type": "object", "required": ["group_id"]}
+    },
+    "hall_descriptor_target_index": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": {"type": "object", "required": ["parameter", "selector", "handler_target", "evidence", "ordered_gprs"]}
+    },
+    "room_decay_update_pass": {
+      "type": "object",
+      "required": ["effect", "variation", "selected_edit", "edit_transaction_dispatches_are_refresh_pass", "lcd_inventory_pages", "dispatches", "unlabelled_entries_note"],
+      "properties": {"dispatches": {"type": "array", "minItems": 14, "maxItems": 14, "items": {"type": "object", "required": ["dispatch", "a3", "a3_plus_8", "selector", "handler_target", "operation_bytes", "a6", "ordered_gpr_commits"]}}}
+    },
+    "broad_pass_a_priorities": {"type": "array", "minItems": 4},
+    "coverage_gap": {"type": "object", "required": ["factory_slots_with_parameter_dispatch_cpu_traces_in_index", "other_factory_slots", "next_capture_inputs_needed"]},
+    "provenance": {"type": "object", "additionalProperties": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}},
+    "private_roms_and_raw_payloads_embedded": {"const": false}
+  }
+}

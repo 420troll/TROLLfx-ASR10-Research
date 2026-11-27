@@ -1,0 +1,758 @@
+{
+  "schema": "openasr.parameter_handler_fingerprint_index.v1",
+  "generated_utc": "2026-11-27",
+  "scope": "Existing artifacts only. Index of observed A3+8 selector/table-target fingerprints and code sharing; no new emulator capture.",
+  "dispatch_model": {
+    "dispatcher_pc": "0071c2",
+    "operation_stream": "A3+8",
+    "handler_table_base": "ffff8048",
+    "target_rule": "selector indexes a 32-bit handler target; observed target values below are from instrumented dispatch records or descriptor/vector snapshot, with evidence class stated per record."
+  },
+  "cross_effect_handler_groups": [
+    {
+      "group_id": "shared_nonlinear_three_register_emitter",
+      "exact_shared_subroutine": "fff97998",
+      "static_operation_fingerprint": [
+        "save D3/D5",
+        "D3=-x",
+        "D5=-x*x",
+        "D5 += 0x3fffffff",
+        "D5 arithmetic-shift-right 7",
+        "D3 <<= 8; D2 <<= 8",
+        "ordered host writes x, -x, D5"
+      ],
+      "callers": [
+        {
+          "handler": "fff9792c",
+          "selectors": [
+            "03",
+            "05"
+          ],
+          "effects": [
+            "ROM-01 HALL DECAY/LFD",
+            "ROM-03 ROOM DECAY"
+          ],
+          "calls": "selector03 coefficient branch calls once; selector05 wrapper enters selector03 core"
+        },
+        {
+          "handler": "fff97982",
+          "selector": "06",
+          "effects": [
+            "ROM-01 HALL DIFFUSION",
+            "ROM-03 ROOM DIFFUSION"
+          ],
+          "calls": "calls once for raw<<8 and conditionally a second time for raw*0xcc"
+        }
+      ],
+      "observed_output_groups": {
+        "hall_decay": [
+          "03",
+          "04",
+          "05"
+        ],
+        "hall_diffusion": [
+          "07",
+          "09",
+          "0a",
+          "0b",
+          "0c",
+          "14"
+        ],
+        "room_decay": [
+          "03",
+          "04",
+          "05"
+        ],
+        "room_diffusion": [
+          "07",
+          "09",
+          "0a",
+          "0b",
+          "0c",
+          "12"
+        ]
+      },
+      "evidence_level": "high for static call graph and exact shared routine; exact downstream coefficient semantics are not inferred beyond assembly arithmetic; applies to captured HALL and ROOM only."
+    },
+    {
+      "group_id": "selector_03_shared_decay_core",
+      "handler": "fff9792c",
+      "operation_fingerprint": [
+        "primary write from unsigned byte[A6]",
+        "optional packed second destination: clamp(unsigned DECAY + signed byte[A6+1],0,127)-DECAY",
+        "independent optional bounded coefficient path calls fff97998"
+      ],
+      "bindings": [
+        {
+          "effect": "ROM-01 HALL",
+          "parameter": "DECAY TIME",
+          "selector": "03",
+          "fxesp": "036e5b7f",
+          "writes": [
+            "6e",
+            "5b",
+            "03",
+            "04",
+            "05"
+          ]
+        },
+        {
+          "effect": "ROM-01 HALL",
+          "parameter": "LOW FREQ DECAY",
+          "selector": "05",
+          "entry_wrapper": "fff97922",
+          "fxesp": "056e5b7f",
+          "writes": [
+            "6e",
+            "5b",
+            "03",
+            "04",
+            "05"
+          ]
+        },
+        {
+          "effect": "ROM-03 ROOM",
+          "parameter": "DECAY TIME",
+          "selector": "03",
+          "fxesp": "036e007f",
+          "writes": [
+            "6e",
+            "03",
+            "04",
+            "05"
+          ]
+        }
+      ],
+      "provenance_basis": "HALL RAM/FxESP crosswalk + run-03 one-step edits + ROOM selected 64→65 run. ROOM tail bytes after FxESP unavailable; its observed optional destination byte is zero."
+    },
+    {
+      "group_id": "selector_0a_shared_entry_operand_specific_groups",
+      "handler": "fff97a2c",
+      "selector": "0a",
+      "static_operation_fingerprint": [
+        "status-dependent branch",
+        "calls helpers ffff9f5a, ffff9fa8, ffffa008 on one path",
+        "calls ffff9f5a on other path",
+        "then calls ffff9f6c and ffff9f54",
+        "remaining helper bodies are outside imported OS payload"
+      ],
+      "bindings": [
+        {
+          "effect": "ROM-01 HALL",
+          "parameter": "HI FREQ DAMPING",
+          "fxesp": "0a6d6c00",
+          "observed_group": [
+            "6d",
+            "6c"
+          ]
+        },
+        {
+          "effect": "ROM-01 HALL",
+          "parameter": "HI FREQ BANDWIDTH",
+          "fxesp": "0a020000",
+          "observed_group": [
+            "02",
+            "00"
+          ]
+        },
+        {
+          "effect": "ROM-03 ROOM",
+          "parameter": "HI FREQ DAMPING",
+          "fxesp": "0a6d6c00",
+          "observed_group": [
+            "6d",
+            "6c"
+          ]
+        },
+        {
+          "effect": "ROM-03 ROOM",
+          "parameter": "HI FREQ BANDWIDTH",
+          "fxesp": "0a020000",
+          "observed_group": [
+            "02",
+            "00"
+          ]
+        }
+      ],
+      "interpretation_limit": "Same exact ROM entry target, but operand streams select different output GPR pairs. This is shared dispatch code, not proof of a shared coefficient transform."
+    }
+  ],
+  "hall_descriptor_target_index": [
+    {
+      "parameter": "DECAY TIME",
+      "selector": "03",
+      "handler_target": "fff9792c",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "6e",
+        "5b",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "parameter": "LOW FREQ DECAY",
+      "selector": "05",
+      "handler_target": "fff97922",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "6e",
+        "5b",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "parameter": "DIFFUSION",
+      "selector": "06",
+      "handler_target": "fff97982",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "07",
+        "09",
+        "0a",
+        "0b",
+        "0c",
+        "14"
+      ]
+    },
+    {
+      "parameter": "HI FREQ DAMPING",
+      "selector": "0a",
+      "handler_target": "fff97a2c",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "6d",
+        "6c"
+      ]
+    },
+    {
+      "parameter": "HI FREQ BANDWIDTH",
+      "selector": "0a",
+      "handler_target": "fff97a2c",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "02",
+        "00"
+      ]
+    },
+    {
+      "parameter": "DETUNE RATE",
+      "selector": "0b",
+      "handler_target": "fff97a4e",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "6a"
+      ]
+    },
+    {
+      "parameter": "DETUNE AMT",
+      "selector": "0c",
+      "handler_target": "fff97a66",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "68"
+      ]
+    },
+    {
+      "parameter": "PRE-DELAY TIME",
+      "selector": "07",
+      "handler_target": "fff979cc",
+      "evidence": "HALL run-03 descriptor/dispatch crosswalk; transition capture evidence per control",
+      "ordered_gprs": [
+        "01",
+        "08"
+      ]
+    }
+  ],
+  "room_decay_update_pass": {
+    "effect": "ROM-03 ROOM REVERB",
+    "variation": 1,
+    "selected_edit": "DECAY TIME 64→65",
+    "edit_transaction_dispatches_are_refresh_pass": "The selected decay edit is followed by a complete operation dispatch/write pass; dispatches on other descriptors are not claimed to be caused by the decay parameter individually.",
+    "lcd_inventory_pages": [
+      "REVERB MIX BUS1=39    ",
+      "REVERB MIX BUS2=39    ",
+      "REVERB MIX BUS3=0     ",
+      "DECAY TIME=64         ",
+      "LOW FREQ DECAY=+6     ",
+      "DIFFUSION=50          ",
+      "HI FREQ DAMPING=9     ",
+      "HI FREQ BANDWIDTH=84  ",
+      "DETUNE RATE=26 AMT=8  ",
+      "PRE-DELAY TIME=1      ",
+      "BUS1 MIXMOD=WHEEL +0  "
+    ],
+    "dispatches": [
+      {
+        "dispatch": 1,
+        "cycles": 499993940,
+        "a3": "02a49a",
+        "a3_plus_8": "027c7d00",
+        "selector": "02",
+        "handler_target": "fff978f4",
+        "operation_bytes": "027c7d00",
+        "a6": "02a6e2",
+        "lcd_parameter_association": "REVERB MIX BUS1",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "7c",
+            "new_24bit": "5a0000",
+            "changed": true
+          },
+          {
+            "gpr": "7d",
+            "new_24bit": "7fff00",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 2,
+        "cycles": 499997136,
+        "a3": "02a4a6",
+        "a3_plus_8": "0e7a7b00",
+        "selector": "0e",
+        "handler_target": "fff978c6",
+        "operation_bytes": "0e7a7b00",
+        "a6": "02a6e3",
+        "lcd_parameter_association": "REVERB MIX BUS2",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "7a",
+            "new_24bit": "5a0000",
+            "changed": true
+          },
+          {
+            "gpr": "7b",
+            "new_24bit": "7fff00",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 3,
+        "cycles": 500000374,
+        "a3": "02a4b2",
+        "a3_plus_8": "0f787900",
+        "selector": "0f",
+        "handler_target": "fff978de",
+        "operation_bytes": "0f787900",
+        "a6": "02a6e4",
+        "lcd_parameter_association": "REVERB MIX BUS3",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "78",
+            "new_24bit": "000000",
+            "changed": false
+          },
+          {
+            "gpr": "79",
+            "new_24bit": "7fff00",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 4,
+        "cycles": 500004920,
+        "a3": "02a4be",
+        "a3_plus_8": "036e007f",
+        "selector": "03",
+        "handler_target": "fff9792c",
+        "operation_bytes": "036e007f",
+        "a6": "02a6e5",
+        "lcd_parameter_association": "DECAY TIME",
+        "association_basis": "Directly selected 64→65 transition",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "6e",
+            "new_24bit": "520000",
+            "changed": true
+          },
+          {
+            "gpr": "03",
+            "new_24bit": "4c0000",
+            "changed": true
+          },
+          {
+            "gpr": "04",
+            "new_24bit": "b40000",
+            "changed": true
+          },
+          {
+            "gpr": "05",
+            "new_24bit": "52dfff",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 5,
+        "cycles": 500011074,
+        "a3": "02a4d2",
+        "a3_plus_8": "015b00ff",
+        "selector": "01",
+        "handler_target": "fff9787c",
+        "operation_bytes": "015b00ff",
+        "a6": "02a6e6",
+        "lcd_parameter_association": "LOW FREQ DECAY",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "5b",
+            "new_24bit": "080000",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 6,
+        "cycles": 500012834,
+        "a3": "02a4de",
+        "a3_plus_8": "0607090a",
+        "selector": "06",
+        "handler_target": "fff97982",
+        "operation_bytes": "0607090a",
+        "a6": "02a6e7",
+        "lcd_parameter_association": "DIFFUSION",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "07",
+            "new_24bit": "400000",
+            "changed": true
+          },
+          {
+            "gpr": "09",
+            "new_24bit": "c00000",
+            "changed": true
+          },
+          {
+            "gpr": "0a",
+            "new_24bit": "5fffff",
+            "changed": true
+          },
+          {
+            "gpr": "0b",
+            "new_24bit": "330000",
+            "changed": true
+          },
+          {
+            "gpr": "0c",
+            "new_24bit": "cd0000",
+            "changed": true
+          },
+          {
+            "gpr": "12",
+            "new_24bit": "6badff",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 7,
+        "cycles": 500023174,
+        "a3": "02a4ee",
+        "a3_plus_8": "0a6d6c00",
+        "selector": "0a",
+        "handler_target": "fff97a2c",
+        "operation_bytes": "0a6d6c00",
+        "a6": "02a6e8",
+        "lcd_parameter_association": "HI FREQ DAMPING",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "6d",
+            "new_24bit": "0c0000",
+            "changed": true
+          },
+          {
+            "gpr": "6c",
+            "new_24bit": "73ffff",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 8,
+        "cycles": 500026316,
+        "a3": "02a4fa",
+        "a3_plus_8": "0a020000",
+        "selector": "0a",
+        "handler_target": "fff97a2c",
+        "operation_bytes": "0a020000",
+        "a6": "02a6e9",
+        "lcd_parameter_association": "HI FREQ BANDWIDTH",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "02",
+            "new_24bit": "6c0000",
+            "changed": true
+          },
+          {
+            "gpr": "00",
+            "new_24bit": "13ffff",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 9,
+        "cycles": 500030542,
+        "a3": "02a506",
+        "a3_plus_8": "0b6a00ff",
+        "selector": "0b",
+        "handler_target": "fff97a4e",
+        "operation_bytes": "0b6a00ff",
+        "a6": "02a6ea",
+        "lcd_parameter_association": "DETUNE RATE",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "6a",
+            "new_24bit": "000873",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 10,
+        "cycles": 500032328,
+        "a3": "02a512",
+        "a3_plus_8": "0c680080",
+        "selector": "0c",
+        "handler_target": "fff97a66",
+        "operation_bytes": "0c680080",
+        "a6": "02a6eb",
+        "lcd_parameter_association": "DETUNE AMT",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "68",
+            "new_24bit": "000580",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 11,
+        "cycles": 500035428,
+        "a3": "02a534",
+        "a3_plus_8": "07011624",
+        "selector": "07",
+        "handler_target": "fff979cc",
+        "operation_bytes": "07011624",
+        "a6": "02a6ee",
+        "lcd_parameter_association": "PRE-DELAY TIME",
+        "association_basis": "LCD inventory order + descriptor position; not an isolated control edit",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "01",
+            "new_24bit": "164300",
+            "changed": true
+          },
+          {
+            "gpr": "08",
+            "new_24bit": "50dd00",
+            "changed": true
+          }
+        ]
+      },
+      {
+        "dispatch": 12,
+        "cycles": 500038806,
+        "a3": "02a520",
+        "a3_plus_8": "0000e003",
+        "selector": "00",
+        "handler_target": "fff97a84",
+        "operation_bytes": "0000e003",
+        "a6": "02a6ec",
+        "lcd_parameter_association": null,
+        "association_basis": null,
+        "ordered_gpr_commits": []
+      },
+      {
+        "dispatch": 13,
+        "cycles": 500039092,
+        "a3": "02a52a",
+        "a3_plus_8": "00000017",
+        "selector": "00",
+        "handler_target": "fff97a84",
+        "operation_bytes": "00000017",
+        "a6": "02a6ed",
+        "lcd_parameter_association": null,
+        "association_basis": null,
+        "ordered_gpr_commits": []
+      },
+      {
+        "dispatch": 14,
+        "cycles": 500046662,
+        "a3": "02a4be",
+        "a3_plus_8": "036e007f",
+        "selector": "03",
+        "handler_target": "fff9792c",
+        "operation_bytes": "036e007f",
+        "a6": "02a6e5",
+        "lcd_parameter_association": "DECAY TIME",
+        "association_basis": "Directly selected 64→65 transition",
+        "ordered_gpr_commits": [
+          {
+            "gpr": "6e",
+            "new_24bit": "530000",
+            "changed": true
+          },
+          {
+            "gpr": "03",
+            "new_24bit": "4c0000",
+            "changed": false
+          },
+          {
+            "gpr": "04",
+            "new_24bit": "b40000",
+            "changed": false
+          },
+          {
+            "gpr": "05",
+            "new_24bit": "52dfff",
+            "changed": false
+          },
+          {
+            "gpr": "7c",
+            "new_24bit": "000000",
+            "changed": true
+          },
+          {
+            "gpr": "7d",
+            "new_24bit": "7fff00",
+            "changed": false
+          },
+          {
+            "gpr": "7c",
+            "new_24bit": "010000",
+            "changed": true
+          },
+          {
+            "gpr": "7d",
+            "new_24bit": "7fff00",
+            "changed": false
+          },
+          {
+            "gpr": "7c",
+            "new_24bit": "020000",
+            "changed": true
+          },
+          {
+            "gpr": "7d",
+            "new_24bit": "7fff00",
+            "changed": false
+          },
+          {
+            "gpr": "7c",
+            "new_24bit": "040000",
+            "changed": true
+          },
+          {
+            "gpr": "7d",
+            "new_24bit": "7fff00",
+            "changed": false
+          },
+          {
+            "gpr": "7c",
+            "new_24bit": "070000",
+            "changed": true
+          },
+          {
+            "gpr": "7d",
+            "new_24bit": "7fff00",
+            "changed": false
+          },
+          {
+            "gpr": "7c",
+            "new_24bit": "090000",
+            "changed": true
+          },
+          {
+            "gpr": "7d",
+            "new_24bit": "7fff00",
+            "changed": false
+          }
+        ]
+      }
+    ],
+    "unlabelled_entries_note": "The final two selector-00 descriptors at A3 02a520/02a52a have no LCD label assigned by this index; they may be control/auxiliary records and are retained without semantic guess."
+  },
+  "broad_pass_a_priorities": [
+    {
+      "priority": 1,
+      "routine_family": "fff97998 three-register nonlinear emitter",
+      "why": "Exact shared subroutine called by distinct captured selector-03 decay and selector-06 diffusion handlers in HALL and ROOM; reconstructing the caller inputs and bounded stream operands can yield reusable verified arithmetic."
+    },
+    {
+      "priority": 2,
+      "routine_family": "fff97a2c selector-0a helper wrapper",
+      "why": "Exact entry reused for HFD and bandwidth descriptor operations in both reverb programs, but helper bodies are unavailable and payload arguments choose different GPR pairs; recover/import helper routine bodies and trace their reads."
+    },
+    {
+      "priority": 3,
+      "routine_family": "simple per-parameter handler entries (selectors 01/07/0b/0c)",
+      "why": "ROM-03 transaction exposes exact entry targets and write groups; pre-delay target fff979cc has visible multiply/add/scale instructions, while the other handler bodies are not present in the current disassembly artifact."
+    },
+    {
+      "priority": 4,
+      "routine_family": "mix/bypass pair handlers (selectors 02/0e/0f)",
+      "why": "ROOM refresh shows three distinct exact targets producing adjacent 7c/7d, 7a/7b, 78/79 pairs; disassembly and second-effect-family comparison would establish whether they share lower-level code."
+    }
+  ],
+  "coverage_gap": {
+    "factory_slots_with_parameter_dispatch_cpu_traces_in_index": [
+      "ROM-01 HALL",
+      "ROM-03 ROOM"
+    ],
+    "other_factory_slots": "No existing parameter dispatcher trace or descriptor-to-handler mapping was found in the indexed all-50-effect assets; their summary.json files describe ES5510 program/register state, not original OS parameter-handler execution.",
+    "next_capture_inputs_needed": [
+      "one selected edit transaction per representative non-reverb effect, including LCD parameter identity/variation",
+      "A3+8 bytes, handler table target and A6 state per dispatch",
+      "ordered host GPR writes grouped by dispatcher sequence",
+      "matched no-edit window and a bounded post-display tail",
+      "OS/effect-file provenance hash"
+    ]
+  },
+  "provenance": {
+    "room_summary": {
+      "path": "/home/gamer/research/private-results/asr10-room-control-pilot-20261127/decay-probe/room-decay-probe-summary.json",
+      "sha256": "31db51462c126abdc00a6f35b8344d09dd0c685c90bfee7f1d5270427f8bbcd3"
+    },
+    "room_transactions": {
+      "path": "/home/gamer/research/private-results/asr10-room-control-pilot-20261127/decay-probe/slot-03-decay-time-transactions.json",
+      "sha256": "da87281a1c6c89c301b1522a55f5d7c92d83ed7a1617df9d77add900f7a4450b"
+    },
+    "hall_crosswalk": {
+      "path": "docs/hall_interaction_recovery/HALL_FXESP_DESCRIPTOR_CROSSWALK_V1.json",
+      "sha256": "b137c08a09590328ad7c23a02ea55a0b671bfc18500afb83bca36c4330e96e32"
+    },
+    "hall_diffusion_dispatch": {
+      "path": "docs/hall_interaction_recovery/HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json",
+      "sha256": "af9c2bc9984d64bf8f95c4f4ae4153a6418e5fa4462839f4120274a2a8115caa"
+    },
+    "hall_bandwidth_dispatch": {
+      "path": "docs/hall_interaction_recovery/HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json",
+      "sha256": "bb277103a35f33742b508aebe08955a301a70cdba3c5057123c908481574434e"
+    },
+    "hfd_handler": {
+      "path": "docs/firmware_parameter_engine/HALL_HFD_SELECTOR0A_HANDLER_V1.json",
+      "sha256": "baa9ad2307bb16696c5b59bc98e2f7e74cf9959770e849daf45f15cfe7d2a49a"
+    },
+    "os_disassembly": {
+      "path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v2-hall-decay-cpu-full/disassembly.log",
+      "sha256": "fca39c85d9a16ea9cda8e61b3df91388a07de1d66e76aaa822e281d04c110dd0"
+    }
+  },
+  "private_roms_and_raw_payloads_embedded": false
+}
