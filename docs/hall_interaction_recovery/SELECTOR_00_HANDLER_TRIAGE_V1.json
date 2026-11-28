@@ -1,0 +1,62 @@
+{
+  "schema": "asr10.selector_handler_triage.v1",
+  "target": {
+    "selector": "0x00",
+    "runtime_table_target": "0xFFF97A84",
+    "classification": "empty_return_leaf; no calculation or host-write instruction in its two-byte body"
+  },
+  "static_evidence": {
+    "source_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "source_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "address": "0xFFF97A84",
+    "bytes": "4E75",
+    "disassembly": "RTS",
+    "next_address": "0xFFF97A86",
+    "next_instruction": "MOVEQ #0,D2",
+    "command": "asr10-cli --disk /home/gamer/OpenASR-run/floppies/os353.img --seconds 0.2 --dis 0xfff97a84 5 --hexdump 0xfff97a84 12",
+    "emulator_source_commit": "d199d234accc2bfbfc838962db7e743d4df0bd5d",
+    "emulator_binary_sha256": "2cf560375d35012e60927987da8890fbd9264759c00b6e2cee64209db971a84b",
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "bootrom_low_sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+    "bootrom_high_sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+  },
+  "runtime_samples": [
+    {
+      "sample_id": "slot31_selector00_then_selector02",
+      "trace_path": "/home/gamer/research/private-results/asr10-no-display-triage-20261128/memory-traces/lcd_unchanged_register_changed.log",
+      "trace_sha256": "6ad76e5b39af739ae87dad377b3512ca5b368c8130c55d013b9dc434c294fc0c",
+      "context": "Bounded SPKR CABINET slot31 BUS1 MIX no-display replay; group 29.",
+      "dispatches": [
+        {"dispatch": 620, "cycles": 1357688954, "selector": "0x00", "a3p8": "0x00000000", "resolved_target": "0xFFF97A84", "a6": "0x02A59C", "same_dispatch_host_requests": 0},
+        {"dispatch": 621, "cycles": 1357699318, "selector": "0x02", "resolved_target": "0xFFF978F4", "a6": "0x02A58A", "host_requests": [{"cycles": 1357699964, "reg": "0x7C", "old": "0x000000", "requested": "0x7FFF00"}, {"cycles": 1357701362, "reg": "0x7D", "old": "0x000000", "requested": "0x000000"}]}
+      ],
+      "reach_status": "Runtime dispatch snapshot resolves selector 0 to this target; exact PC execution at 0xFFF97A84 was not separately logged.",
+      "causality_status": "Selector 0 has no host request carrying dispatch 620; following requests carry dispatch 621. This is sequence association, not proof of parameter semantics."
+    },
+    {
+      "sample_id": "old_dispatch_id_later_host_activity",
+      "trace_path": "/home/gamer/research/private-results/asr10-no-display-triage-20261128/memory-traces/no_host_write.log",
+      "trace_sha256": "15c1c283dfda597541e14dc159600f8c8ac3d8c2eac6bf07dbf9d4ab87216f6a",
+      "context": "Separate bounded replay trace; group 11. This artifact does not assign an effect/parameter context to this earlier group.",
+      "dispatch": {"dispatch": 171, "cycles": 765475622, "selector": "0x00", "a3p8": "0x00000000", "resolved_target": "0xFFF97A84", "a6": "0xFA1D40"},
+      "later_host_activity": {"same_dispatch_id_requests": 624, "first_request_cycles": 907072970, "delta_cycles": 141597348, "first_request": {"pc": "0xFFF97792", "caller": "0xFFF97694", "reg": "0x7F", "old": "0x7FFF00", "requested": "0x7FFF00"}},
+      "reach_status": "Runtime dispatch snapshot resolves selector 0 to this target; exact PC execution at 0xFFF97A84 was not separately logged.",
+      "causality_status": "Requests retain dispatch ID 171 despite starting 141597348 cycles after its snapshot. Dispatch ID alone is not a sufficient causal join for delayed host activity."
+    }
+  ],
+  "interpretation": {
+    "supported": [
+      "Boot-ROM bytes at the resolved target decode as RTS, so this entry itself performs no arithmetic or host write before returning.",
+      "Runtime dispatch snapshots in the cited samples resolve selector 0 to 0xFFF97A84.",
+      "The neighboring selector 0x02 entry resolves to a different target and carries immediate GPR 0x7C/0x7D requests in sample 1."
+    ],
+    "unsupported": [
+      "That selector 0 is reached/executed for all 47 effects solely from the aggregate count.",
+      "That selector 0 semantically causes later host writes or gates them.",
+      "That the aggregate's 12 host-write transactions belong to this RTS handler.",
+      "Any effect parameter, calculation, or musical meaning for selector 0."
+    ],
+    "aggregate_context": "The task supplied the ranking context '47 effects, 12 host-write transactions'. This focused artifact does not independently reconstruct or alter the shared aggregate.",
+    "remaining_gap": "Current instrumentation records target resolution and event labels, not instruction-level entry/return at the indirect call. A decisive causal test needs a short trace around that indirect call plus event-boundary reconciliation; no new capture was run here."
+  }
+}
