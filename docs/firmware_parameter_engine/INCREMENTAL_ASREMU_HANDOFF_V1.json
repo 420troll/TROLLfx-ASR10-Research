@@ -367,7 +367,14 @@
       "artifact": "docs/hall_interaction_recovery/HALL_LFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json",
       "sha256": "ede519f0a3f0801e3ee55e3f78b366d139d2a9d0794765e794221441b18dce19",
       "coverage": "199 display values; directional arrival raw bytes and segment-start states kept separate; 53 display values have two distinct directional raw bytes.",
-      "limitation": "This is an observation table, not a signed-linear formula."
+      "limitation": "This is an observation table, not a signed-linear formula.",
+      "targeted_reverse_transition_resolution": {
+        "display": 5,
+        "down_arrival_raw_hex": [
+          "0x07"
+        ],
+        "interpretation": "The previously missing +5 downward/reverse arrival is recorded as raw 0x07; +6 downward arrival is raw 0x08. These are direction-specific observations, not a general signed arithmetic rule."
+      }
     },
     "unresolved_no_display_observations": {
       "audit_commit": "f4cfa14a84a72f05777af255bfc8f65cbdabeb51",
