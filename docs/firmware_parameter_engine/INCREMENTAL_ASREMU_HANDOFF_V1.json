@@ -973,6 +973,19 @@
         "No cross-variation claim.",
         "ROM and raw captures remain local."
       ]
+    },
+    "hall_hfd_register_association_review": {
+      "commit": "6eab24e7bf85418d1921326e6c597eeec0fb9437",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HFD_02_0A_ASSOCIATION_REVIEW_V1.json",
+      "sha256": "b32b2968db2f9d3f678d2993fbc6340090a51e8a7205a743608714d98a292ba6",
+      "finding": "Observed HFD display31/raw40\u219232/raw41 includes selector0A/FFF97A2C ordered 6D then 6C writes. Selector02/FFF978F4 emits 7C/7D in the same callback, but matched no-edit HALL setup has 37 writes each to 7C/7D before editor entry; stable idle is quiet.",
+      "limits": [
+        "7C/7D are not established as HFD coefficients; their role remains unknown.",
+        "Strict callback exclusivity is not shown.",
+        "No plugin claim.",
+        "No new emulator rerun; report reanalyzes matched existing traces."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
