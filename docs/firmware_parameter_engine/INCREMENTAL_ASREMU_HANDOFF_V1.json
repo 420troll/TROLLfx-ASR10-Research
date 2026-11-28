@@ -876,6 +876,15 @@
         "Flat RAM dumps are excluded because they do not match CPU-mapped ESP_PARAM_MEM."
       ],
       "validation": "JSON parse, focused validator functions, and git diff --check passed; pytest unavailable in environment."
+    },
+    "no_display_classifier_limits": {
+      "commit": "ec4e2e2fa7fa656d789c27c989139347a6b93bf0",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/NO_DISPLAY_CLASSIFIER_LIMITS_V1.json",
+      "sha256": "2e7ad5af85d345164ab22bf4e145b76d5b04675fc2a1816e6917fbed52199d71",
+      "audit_rows": 233,
+      "conclusion": "Observation-window labels are computable; causal/raw-state classification is not. All 233 lack a Down trace and raw-state/dispatcher/cursor fields. Bounded replays show mixed changed and unchanged commits can occur in one window.",
+      "minimum_next_capture": "Capture pre-edit and post-edit CPU-mapped raw parameter byte, selected parameter/cursor identity, dispatcher selector/handler, and separated ordered writes for matched Up, Down, and idle windows."
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
