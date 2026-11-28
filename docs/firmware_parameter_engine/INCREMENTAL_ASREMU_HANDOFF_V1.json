@@ -1123,6 +1123,21 @@
         "No complete coefficient formula/frequency response.",
         "No production integration or hardware claim."
       ]
+    },
+    "hall_bandwidth_gpr02_gpr00_microprogram_cross_reference": {
+      "commit": "88b134f",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_BANDWIDTH_MICROPROGRAM_GPR02_GPR00_CROSS_REFERENCE_V1.json",
+      "sha256": "9cf4dcf55b868eb47d758d3e5574b4f5f31460fb6e095cd6d2949ec663b08700",
+      "findings": {
+        "gpr02": "At PC02, RAM control 101b uses GPR2 as an implicit address-offset input independently of explicit ALU/MAC operands. Under the modeled two-slot RAM pipeline, read arrives PC04; PC03 read arrives PC05 first. Full 89-slot schedule has no DIL arithmetic consumer.",
+        "gpr00": "Explicit MAC multiplier at PCs 0x27 and 0x54. Selector-0A captured values 0x410000 and 0x3EFFFF sum to 0x7FFFFF for this state."
+      },
+      "limits": [
+        "This does not establish the audible meaning of GPR02 or GPR00.",
+        "Direct ESPRAM bus trace is absent; reconstructed memory addresses carry \u00b11-word phase ambiguity.",
+        "Bandwidth identification is based on existing selector-0A captures, not a new sweep."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
