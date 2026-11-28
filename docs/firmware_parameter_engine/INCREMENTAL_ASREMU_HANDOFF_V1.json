@@ -939,6 +939,15 @@
         "Semantics and broad parameter causality unresolved.",
         "Effect reach counts were not recomputed."
       ]
+    },
+    "hall_lfd_signed_stepper_formatter_gap": {
+      "commit": "a2ea2dfcbe7c9b4287cbe3d7793283a780030d0c",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_LFD_SIGNED_STEPPER_FORMATTER_GAP_V1.json",
+      "sha256": "e3c2d6798c79c7391f1463a1540932102a4efaaa05b3f3bf0ade479a41444126",
+      "evidence": "Observed raw step routine at PC 0050D8 is ADDQ.B #1,(A6); D1=FFFFFF80 and D2=7F indicate descriptor bounds -128..127. Logged raw byte at A6=2A6EE changes 07\u219208. Existing directional table has 199 labels, 386 transitions, 498 raw writes, 53 duplicate display states.",
+      "conclusion": "Supports a signed-byte stateful stepper; display conversion routine/table remains unknown.",
+      "next_capture": "From restored HALL Variation 1 checkpoint, trace duplicate directional raw states through LCD ASCII emission and memory reads. Do not infer formatter from panel timing PCs."
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
@@ -1247,6 +1256,31 @@
       "limits": [
         "All-byte handler coverage is not an established legal parameter domain.",
         "Field meaning is unassigned; BUS1 MIX is temporal overlap only."
+      ]
+    },
+    "selector07_executable_reference": {
+      "commit": "6b9c8ed592d5b1ac62b4bb66249bebaa2b24d59a",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR07_HALL_PREDELAY_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "70d5e5b1ce4c43060684ab8e70d3852ba28fa75bb2c32361209260e3d374dde2",
+      "executable": "tools/original_os_reference/selector07_predelay_reference.py",
+      "arithmetic": "MULS.W signed 16x16\u219232; ADD.W modifies only low word with 16-bit wrap; ADDQ.W; ASL.L 8 with 32-bit wrap; emit low 24 bits.",
+      "validated_streams": [
+        "01:4A67",
+        "08:8501"
+      ],
+      "validated_raw_words": [
+        "001E",
+        "001F"
+      ],
+      "results_match": [
+        "raw 30: 01=4DEC00, 08=888600",
+        "raw 31: 01=4E0A00, 08=88A400",
+        "down to raw 30 restores first pair; DSP-use independently matches both outputs."
+      ],
+      "limits": [
+        "Rejects all other raw words/operation args by design.",
+        "Full 0..500 range and other variations unverified."
       ]
     }
   },
