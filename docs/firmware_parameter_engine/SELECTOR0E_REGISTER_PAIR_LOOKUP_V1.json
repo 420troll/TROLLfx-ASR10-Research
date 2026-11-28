@@ -1,0 +1,90 @@
+{
+  "schema": "asr10.original_os_selector_mapping.v1",
+  "selector": "0x0E",
+  "title": "Conditional two-register ROM table lookup",
+  "classification": {
+    "calculator": false,
+    "parameter_copy": false,
+    "operation": "conditional lookup of complementary table entries, shifted left by 8, emitted in inline destination order",
+    "evidence_scope": "handler semantics statically decoded; one active-table runtime input/output pair independently corroborated"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "handler_entry": "0xFFF978C6",
+    "handler_range": {
+      "start": "0xFFF978C6",
+      "end_exclusive": "0xFFF97920",
+      "length_bytes": 90,
+      "sha256": "3f6a96d688f9b3834a4d017a0e17d24822fbd2b90d08a1dbb5f71f55ae336338"
+    },
+    "note": "Runtime trace provenance is a separate emulator capture. Static instruction decode and ROM table words were read from the correctly mapped boot ROM above."
+  },
+  "handler_behavior": {
+    "flag_address": "0x000008",
+    "if_flag_byte_zero": {
+      "behavior": "D2 is initialized to zero, then the host-write helper is invoked twice; A2 supplies two consecutive destination bytes",
+      "zero_output_confirmed": false,
+      "reason": "No zero-flag runtime sample or helper register-preservation proof is included.",
+      "runtime_example_present": false
+    },
+    "if_flag_byte_nonzero": {
+      "raw_state_source": "byte at A6",
+      "raw_state_name_or_legal_domain": "not established by this artifact",
+      "table_base": "0xFFFbab02",
+      "destination_source": "two consecutive bytes at A2",
+      "first_index": "2*r",
+      "second_index": "0xFE - 2*r = 2*(127-r)",
+      "word_output_transform": "unsigned 16-bit ROM table word shifted left by 8",
+      "ordering": "first lookup to first A2 destination, second lookup to second A2 destination"
+    }
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+    "trace_sha256": "a681d982e428aaab7306530df97a8ce099c9062db01a0931f20b202205384eb6",
+    "effect_scope": "slot 03 ROOM Variation 1 transaction capture; exact selected field name not established here",
+    "dispatch": {
+      "pc": "0x000071C2",
+      "descriptor_a3_plus_8": "0x0E7A7B00",
+      "selector": "0x0E",
+      "table_target": "0xFFF978C6",
+      "a6": "0x0002A6E3",
+      "raw_byte_at_a6": "0x32",
+      "flag_byte_at_0x000008": "0xFF"
+    },
+    "outputs": [
+      {
+        "destination_gpr": "0x7A",
+        "index": "0x64",
+        "rom_address": "0xFFFBAB66",
+        "rom_word": "0x5A00",
+        "output": "0x5A0000",
+        "runtime_host_request_commit_and_dsp_use_match": true
+      },
+      {
+        "destination_gpr": "0x7B",
+        "index": "0x9A",
+        "rom_address": "0xFFFBAB9C",
+        "rom_word": "0x7FFF",
+        "output": "0x7FFF00",
+        "runtime_host_request_commit_and_dsp_use_match": true
+      }
+    ]
+  },
+  "triage_counts_from_coordinator": {
+    "effects": 38,
+    "field_labels": 13,
+    "writes": 97,
+    "observed_gpr_targets": ["0x7A", "0x7B"],
+    "counts_are_not_evidence_of_uniform_semantics": true
+  },
+  "limits": [
+    "Only one active-table runtime input/output pair is shown.",
+    "No selector-0E runtime sample with flag byte 0 is included.",
+    "The parameter meaning, display range, raw-state domain, and effect-wide applicability remain unverified.",
+    "No new emulator capture or parameter sweep was performed.",
+    "An adjacent independent entry at 0xFFF978DE references table base 0xFFFBAA02; this is not attributed to selector 0x0E here."
+  ]
+}
