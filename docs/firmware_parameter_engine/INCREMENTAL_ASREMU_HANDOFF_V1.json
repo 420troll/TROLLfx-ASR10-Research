@@ -631,6 +631,43 @@
         "Three raw points only; no complete 128-state direct sweep.",
         "No DSP first-use timing or direct audio test; normal OS raw-to-register samples are separately documented."
       ]
+    },
+    "selector0b_0c_detune_probe": {
+      "commit": "0e8ed15125960d6e6d2815acb83efadc37a2761f",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_DETUNE_DIRECT_CALL_V1.json",
+      "sha256": "4a12ece513c05445d67285ee1e816198802fc1afae141b4cd1d2c2848edbd2bb",
+      "results": [
+        {
+          "selector": "0B",
+          "raw": "1A",
+          "gpr": "6A",
+          "value_24": "000873"
+        },
+        {
+          "selector": "0B",
+          "raw": "1B",
+          "gpr": "6A",
+          "value_24": "000937"
+        },
+        {
+          "selector": "0C",
+          "raw": "0C",
+          "gpr": "68",
+          "value_24": "000600"
+        },
+        {
+          "selector": "0C",
+          "raw": "0D",
+          "gpr": "68",
+          "value_24": "000680"
+        }
+      ],
+      "limitations": [
+        "Every call reached the private sentinel and matched existing OS output captures.",
+        "Complete normal panel handler-entry D/A/stack state is unavailable, so direct context is not claimed byte-identical to every OS invocation.",
+        "Runs took place with UI display NO INST OR BANK FILES; no selected HALL audio or DSP-use confirmation."
+      ]
     }
   }
 }
