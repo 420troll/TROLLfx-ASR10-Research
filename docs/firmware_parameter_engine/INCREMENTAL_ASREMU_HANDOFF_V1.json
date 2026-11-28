@@ -1388,6 +1388,30 @@
         "Only three existing samples validated.",
         "No legal raw domain or parameter semantics asserted."
       ]
+    },
+    "selector18_signed_scale_bias_reference": {
+      "commit": "d1daeac01d3746e533a98e874289b8eae5409411",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR18_SIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "c7636d2a5009d29265d1f7b5fde7614e9abb41c7081b1cec9ad12a7d16b76476",
+      "executable": "tools/original_os_reference/selector18_signed_scale_bias_reference.py",
+      "validated_tuple": {
+        "raw_word": "015E",
+        "destination_gpr": "0B",
+        "bias_word": "0000",
+        "steps": [
+          "signed MULS.W product 3C28",
+          "ADD.W -> 3C28",
+          "ADDQ.W -> 3C29",
+          "ASL.L -> 003C2900",
+          "low24 host -> 3C2900"
+        ],
+        "runtime_request_commit_dsp_use_match": true
+      },
+      "limits": [
+        "Function intentionally accepts only this captured tuple.",
+        "Negative raw inputs, other biases, legal range, and panel-field causality unknown."
+      ]
     }
   },
   "firmware_decode_corrections": [
