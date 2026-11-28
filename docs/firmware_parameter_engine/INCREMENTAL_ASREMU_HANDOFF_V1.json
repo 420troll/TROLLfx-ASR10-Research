@@ -1706,6 +1706,20 @@
         "Does not assign parameter semantics or HFD causality.",
         "No ROM table payload committed."
       ]
+    },
+    "selector06_diffusion_verified_case": {
+      "commit": "82ba52a",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR06_DIFFUSION_VERIFIED_CASE_V1.json",
+      "sha256": "daa8154802ab2428b8f79438cc7d12d59ec6dedb76d7be9672b40b181ab2d0a5",
+      "executable": "tools/original_os_reference/selector06_diffusion_verified_case.py",
+      "accepted_input": "raw 0x41 with exact ordered target list 07/09/0A/0B/0C/14.",
+      "scope": "Returns six captured outputs for this one direct-call tuple; agrees with the OS display 50\u219251 sweep observation.",
+      "limits": [
+        "Raw byte was not directly captured in that display sweep.",
+        "Direct call has no DSP-use timing measurement.",
+        "No formula, display range, or domain extrapolation."
+      ]
     }
   },
   "firmware_decode_corrections": [
