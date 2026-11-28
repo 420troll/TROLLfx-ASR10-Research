@@ -1,0 +1,64 @@
+{
+  "schema": "asr10.original_os_selector_mapping.v1",
+  "selector": "0x19",
+  "title": "Repeated raw byte negated into a 24-bit host value",
+  "classification": {
+    "kind": "generic arithmetic transform",
+    "lookup_table": false,
+    "trampoline_or_dispatch": false,
+    "formula": "output24 = (-(uint8(raw_at_A6) * 0x010101)) & 0xFFFFFF",
+    "writes_per_handler_entry": 1,
+    "evidence_scope": "correct boot-ROM static decode plus one directly correlated runtime read/request/commit/DSP-use sample"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "handler_start": "0xFFF9789C",
+    "handler_end_exclusive": "0xFFF978AE",
+    "handler_length_bytes": 18,
+    "handler_sha256": "bd7bf624a26927de8d741ec7069a84f81299d31b4ae667c4fe1f02debccb8a65",
+    "host_write_helper": "0xFFFF8030"
+  },
+  "static_handler": {
+    "input": "byte at A6",
+    "byte_replication": "three MOVE.B reads and two ASL.L #8 operations form raw*0x010101 in D2 low 24 bits; any remaining upper byte is outside the host's low-24-bit payload",
+    "operation": "NEG.L D2",
+    "host_observed_width": 24,
+    "target_source": "one byte from (A2)+",
+    "clamp_in_handler": false,
+    "table_in_handler": false,
+    "legal_raw_domain": "not established"
+  },
+  "runtime_sample": {
+    "transaction_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-38/slot-38-variation-1-transactions.json",
+    "transaction_sha256": "212a5537065d63767a59b65a73f6c570bc5338189aa9aa171b43e5a55122f836",
+    "effect_scope": "factory slot 38, Variation 1; parameter semantics not inferred",
+    "dispatch_index": 6,
+    "descriptor_a3_plus_8_prefix": "0x198A00FF",
+    "handler_target": "0xFFF9789C",
+    "a6": "0x0002A65F",
+    "raw_byte_at_a6": "0x11",
+    "target_gpr": "0x8A",
+    "pre_negation_repeated_value": "0x111111",
+    "expected_low24_output": "0xEEEEEF",
+    "host_request_value": "0xEEEEEF",
+    "register_commit_match": true,
+    "dsp_first_use_value": "0xEEEEEF",
+    "dsp_first_use_match": true,
+    "dsp_first_use_frame": 2771833
+  },
+  "coordinator_triage": {
+    "effects": 13,
+    "field_labels": 13,
+    "write_occurrences": 83,
+    "interpretation": "handler reuse counts only; no uniform parameter semantics inferred"
+  },
+  "limits": [
+    "Musical parameter names, units, and legal raw range are not established.",
+    "Only one raw input is presented as the explicit sample.",
+    "The observed descriptor prefix includes trailing bytes not consumed by this handler; their meaning is not assigned here.",
+    "No new capture or sweep was run."
+  ]
+}
