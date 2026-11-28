@@ -1379,6 +1379,40 @@
         "observed": "One HFD Up/Down cycle: raw A6 28\u219229; formatter PC004A3E reads raw, calls lookup at 004A4A, 004A50 reads ROM F825D2=20 and writes LCD digits \"32\"; Down restores raw28/display31.",
         "conclusion": "Original OS formatter path is directly verified for display31\u219432 and uses the ROM table lookup."
       }
+    },
+    "hall_diffusion_selector06_full_raw_register_map": {
+      "commit": "8e8cce9be11a0766fdddab40d6c49ff8aa7c9fb5",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_DIFFUSION_SELECTOR06_DIRECT_MAP_V1.json",
+      "sha256": "fad07b0d07de4b1285f1ce3780512c9d7a57329e5f49a8544828d174a7253283",
+      "executable": "tools/hall_diffusion_direct_map.py",
+      "coverage": {
+        "raw_bytes": "00..7F",
+        "direct_original_68000_values": 128,
+        "existing_os_directional_transition_rows": 198,
+        "transition_matches": 198,
+        "raw_domain_states_spanned": 128,
+        "canonical_output_digest": "dd92221fe6f6cd893c4a62980c154e528a23d2f22e439948bca87bbf7d3e9a8f"
+      },
+      "operation_streams": {
+        "FxESP": "06 07 09 0A",
+        "direct_call_A2_tail": "07 09 0A 0B 0C 14"
+      },
+      "ordered_gpr_group": [
+        "07",
+        "09",
+        "0A",
+        "0B",
+        "0C",
+        "14"
+      ],
+      "limits": [
+        "First triple targets are directly specified in captured FxESP.",
+        "Second triple direct-call tail is seeded from runtime group; full-system A2 tail bytes not captured.",
+        "Matched OS register writes, but no direct ES5510/audio, production VST or acoustic-fidelity claim.",
+        "Later same-dispatch-key 7C/7D writes were excluded and not attributed.",
+        "Directional display/raw observations remain separate from this raw-keyed register map."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
