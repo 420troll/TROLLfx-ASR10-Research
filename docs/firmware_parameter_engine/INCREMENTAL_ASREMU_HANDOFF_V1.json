@@ -1412,6 +1412,29 @@
         "Function intentionally accepts only this captured tuple.",
         "Negative raw inputs, other biases, legal range, and panel-field causality unknown."
       ]
+    },
+    "selector14_piecewise_bound_reference": {
+      "commit": "fc4ab9b4b8fadddbfece9c93e4ca0d1c51487262",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR14_PIECEWISE_BOUND_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "89db0db4fab9e468211fac5ec728faf327d96cb7f94813bb2b1e689ee2c8178c",
+      "executable": "tools/original_os_reference/selector14_piecewise_bound_reference.py",
+      "mapping": "Exact byte candidate/bound transform using 16-bit bound arithmetic, signed BLE, selected word interpreted unsigned by MULU.W 0x0202, then low24 output.",
+      "validation": "All 65,536 candidate/bound byte pairs tested.",
+      "runtime_example": {
+        "effect_slot": 8,
+        "candidate": 19,
+        "bound_input": 19,
+        "streamed_gpr": "8D",
+        "computed_bound": 50,
+        "selected_word": 25,
+        "output": "003232",
+        "request_commit_dsp_use_match": true
+      },
+      "edge_case": "Candidate 128 as signed word -128; computed bound -2 (FFFE), then unsigned multiply semantics are preserved.",
+      "limits": [
+        "Exhaustive handler-byte arithmetic does not establish legal parameter states or musical meaning."
+      ]
     }
   },
   "firmware_decode_corrections": [
