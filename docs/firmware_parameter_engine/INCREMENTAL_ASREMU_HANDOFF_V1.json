@@ -317,6 +317,47 @@
         "artifact": "docs/hall_interaction_recovery/HALL_HFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json",
         "sha256": "7ec3b3c3193c38db192eb92f4deeb84558f7618f0b26c7448025c2c6685a2d12"
       }
+    },
+    {
+      "parameter_group": "Selector 01 generic unsigned byte emitter",
+      "effect_variation": "Runtime example: ROM-40 PITCH+DDL Variation 1; panel label BUS1 MIX; temporal field association only",
+      "selector": "01",
+      "mapping": "output = uint8(raw_at_A6) << 16; destination GPR byte is read from the FxESP operation stream",
+      "evidence_status": "Full correct-boot-ROM handler body plus existing runtime requests, commits, and DSP-use matches for raw 0x9D/0x9E and reverse.",
+      "runtime_examples": [
+        {
+          "raw": "9D",
+          "gpr": "89",
+          "value_24": "9D0000"
+        },
+        {
+          "raw": "9E",
+          "gpr": "89",
+          "value_24": "9E0000"
+        },
+        {
+          "raw": "9D",
+          "gpr": "89",
+          "value_24": "9D0000",
+          "direction": "reverse"
+        }
+      ],
+      "limitations": [
+        "The parameter meaning and legal raw domain/upstream clamp are unproven.",
+        "Do not infer same behavior or semantics for adjacent selector handlers.",
+        "All-50 counts are coverage indicators, not causality proof."
+      ],
+      "coverage_summary": {
+        "observed_effects": 28,
+        "field_labels": 41,
+        "write_occurrences": 181
+      },
+      "source": {
+        "commit": "2f424f75e6df60145aa076465cb50d042a214799",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR01_RAW_Q23_EMITTER_V1.json",
+        "sha256": "717948bd0446ccd10d4e49821c4dfa23199d5d26e329dcea8462aa7afc2a69f3"
+      }
     }
   ],
   "raw_state_evidence": {
