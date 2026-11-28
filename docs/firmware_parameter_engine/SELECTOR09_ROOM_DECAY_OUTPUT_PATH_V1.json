@@ -1,0 +1,106 @@
+{
+  "schema": "asr10.selector09.room_decay_output_path.v1",
+  "scope": {
+    "effect": "ROM-14 SMALL ROOM",
+    "variation": 1,
+    "display_parameter": "DECAY DEFINITION",
+    "observed_transition": "26 -> 27 -> 26",
+    "claim_boundary": "one ROM-14 Variation-1 operation record and adjacent tested context bytes only"
+  },
+  "provenance": {
+    "body_sha256": "bdcbf57bbeccfec396605d1eff6e9a5fce4944609d9d8dc3dc9cbd27209b8c4f",
+    "context_22_trace_sha256": "7682c8ff337d12722bb8e6fe302b4934a5df867800ce2b91274a2be2d5a8b215",
+    "context_23_trace_sha256": "8033dd095635e4468b26e95d7b81b5cce275c71db6f087f89f094e433a1d7e0c",
+    "captured_selector09_context_address": "0x02ba1a",
+    "aligned_operation_address": "0x02b75e",
+    "source_os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "source_hi_rom_sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb",
+    "source_lo_rom_sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+    "instrumentation_base_commit": "75e9741",
+    "targeted_asr10_instrumentation_source_sha256": "bc6bcdf8000502ffcd2b5c1d4b4f5cb8122e103f0cd2cb0a32a4fbabd815ce4f",
+    "context22_cli_source_sha256": "f1cdae610947be1a4eb777495dd675df52c8085119da9880ae7dda8d4ae8b36b",
+    "context22_cli_binary_sha256": "92af46c0d320b3ff2cd77a1bca669e11a7932ea273f0ff7787b145c530f2d151",
+    "context23_cli_source_sha256": "58af99e26ad3b15dcf92c1549f6d6f32b3c217cceecd04ea490797c4467f0789",
+    "context23_cli_binary_sha256": "bfc05cf28cb399bf26fcc100479f5a1ab4c22b5b201a3b2b64fdffbb099a70e5",
+    "memory_read_method": "in-emulator CPU-mapped read() at dispatch; not flat RAM snapshot"
+  },
+  "executed_path": [
+    {
+      "pc": "0x02bb38",
+      "instruction": "MOVE.B (A6),D2",
+      "observed_input": "A6[0]=0x22 at display 26; A6[0]=0x23 after increment to display 27"
+    },
+    {
+      "pc": "0x02bb3a",
+      "instruction": "BSR 0x02bb40"
+    },
+    {
+      "pc": "0x02bb40",
+      "instruction": "SWAP D2",
+      "result_for_0x23": "0x00230000"
+    },
+    {
+      "pc": "0x02bb42",
+      "instruction": "MOVE.B (A2)+,D1",
+      "data": "GPR ID 0x71"
+    },
+    {
+      "pc": "0x02bb44",
+      "instruction": "JSR 0x8030.W",
+      "resolved_target": "0xfff97662"
+    },
+    {
+      "pc": "0x02bb48",
+      "instruction": "NEG.L D2",
+      "result_for_0x22": "0xffde0000"
+    },
+    {
+      "pc": "0x02bb4a",
+      "instruction": "MOVE.B (A2),D1",
+      "data": "GPR ID 0x72"
+    },
+    {
+      "pc": "0x02bb4c",
+      "instruction": "JSR 0x8030.W",
+      "resolved_target": "0xfff97662"
+    },
+    {
+      "pc": "0xfff97662",
+      "instruction": "shared host-write preparation; caller 0xfff97694 invokes emitter 0xfff97792"
+    }
+  ],
+  "bounded_observations": [
+    {
+      "display": 26,
+      "context_byte": "0x22",
+      "gpr71": "0x220000",
+      "gpr72": "0xde0000",
+      "registers_first_used_at_dsp_pc": [
+        "0x06",
+        "0x07"
+      ]
+    },
+    {
+      "display": 27,
+      "context_byte": "0x23",
+      "gpr71": "0x230000",
+      "gpr72": "0xdd0000",
+      "registers_first_used_at_dsp_pc": [
+        "0x06",
+        "0x07"
+      ]
+    }
+  ],
+  "bounded_transform": {
+    "input": "the observed selector09 operation context byte A6[0] = x",
+    "first_output": "GPR 0x71 receives x in the high byte: x << 16",
+    "second_output": "GPR 0x72 receives the 24-bit host value of the negated first value: (-(x << 16)) & 0xFFFFFF",
+    "mechanism_classification": "shared inline interpreter arithmetic and output-list dispatch; no coefficient lookup is observed on this path",
+    "formula_scope": "verified only for x=0x22 and x=0x23 in ROM-14 SMALL ROOM Variation 1; not a general ROOM parameter model"
+  },
+  "uncertainties": [
+    "The context byte directly changes with the displayed DECAY DEFINITION transition, but this evidence alone does not prove that A6[0] is the canonical raw parameter representation in every variation or algorithm.",
+    "The shared host routine at 0xfff97662/0xfff97792 transports the calculated values; it is not evidence that the output arithmetic is universal across selector09 consumers.",
+    "No behavior outside these two adjacent states is inferred."
+  ]
+}
