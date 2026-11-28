@@ -1,0 +1,218 @@
+{
+  "schema": "asr10.original_os.selector_executable_reference.v1",
+  "title": "Selector 0A paired raw-byte transform reference",
+  "status": "exact boot-ROM instruction transform; HFD and bandwidth runtime samples agree",
+  "instruction_source": {
+    "handler": "0xFFF97A2C",
+    "code_image": "interleaved boot ROM",
+    "code_image_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler_bytes_sha256": "398344e1104b46d83c27bc450d01c71562b8d087fdf06159d73fe0800d1431f7",
+    "instructions": [
+      "MOVEQ #0,D2",
+      "MOVE.B (A6),D2b",
+      "SWAP D2",
+      "MOVE.B (A2)+,D1b",
+      "JSR 0xFFFF8030",
+      "MOVEQ #0,D2",
+      "MOVE.B (A6),D2b",
+      "SWAP D2",
+      "NEG.L D2",
+      "ADD.L #0x7FFFFF,D2",
+      "MOVE.B (A2)+,D1b",
+      "JSR 0xFFFF8030"
+    ],
+    "semantics": {
+      "input": "unsigned byte from RAM[A6]",
+      "first": "raw << 16",
+      "second": "uint32(-uint32(raw << 16) + 0x7FFFFF) then low 24 bits",
+      "destination_order": "first and second streamed GPR bytes from A2 in order",
+      "legal_descriptor_raw_domain": "0x00..0x7F",
+      "instruction_byte_domain": "0x00..0xFF"
+    }
+  },
+  "direct_hfd_samples": [
+    {
+      "raw": "0x00",
+      "writes": [
+        {
+          "register": "0x6D",
+          "value": "0x000000"
+        },
+        {
+          "register": "0x6C",
+          "value": "0x7FFFFF"
+        }
+      ],
+      "sentinel_reached": true,
+      "log_sha256": "d68236eafe6345d11641a74aac4e236d508b47d089b764d5ab8ceca0c49d3c08"
+    },
+    {
+      "raw": "0x29",
+      "writes": [
+        {
+          "register": "0x6D",
+          "value": "0x290000"
+        },
+        {
+          "register": "0x6C",
+          "value": "0x56FFFF"
+        }
+      ],
+      "sentinel_reached": true,
+      "log_sha256": "7b7125e4ce02704d7bec333576226aa5fb144165c8bc124b0619c3615ace2dd4"
+    },
+    {
+      "raw": "0x7F",
+      "writes": [
+        {
+          "register": "0x6D",
+          "value": "0x7F0000"
+        },
+        {
+          "register": "0x6C",
+          "value": "0x00FFFF"
+        }
+      ],
+      "sentinel_reached": true,
+      "log_sha256": "ec32802c8526222efc97a9bcf0dad3ff234395e779df77774fbdffca614d98cf"
+    }
+  ],
+  "runtime_samples": [
+    {
+      "control": "HFD",
+      "raw": "0x29",
+      "destinations": [
+        "0x6D",
+        "0x6C"
+      ],
+      "writes": [
+        {
+          "gpr": "0x6D",
+          "value24": "0x290000"
+        },
+        {
+          "gpr": "0x6C",
+          "value24": "0x56FFFF"
+        }
+      ],
+      "evidence_class": "normal OS runtime trace",
+      "display_association": "32 in run-03 transaction 7; display mapping not generalized",
+      "dsp_use_observed": true,
+      "source_log_sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+    },
+    {
+      "control": "HFD",
+      "raw": "0x28",
+      "destinations": [
+        "0x6D",
+        "0x6C"
+      ],
+      "writes": [
+        {
+          "gpr": "0x6D",
+          "value24": "0x280000"
+        },
+        {
+          "gpr": "0x6C",
+          "value24": "0x57FFFF"
+        }
+      ],
+      "evidence_class": "normal OS runtime trace",
+      "display_association": "31 in run-03 transaction 8; display mapping not generalized",
+      "dsp_use_observed": true,
+      "source_log_sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+    },
+    {
+      "control": "HI FREQ BANDWIDTH",
+      "raw": "0x70",
+      "destinations": [
+        "0x02",
+        "0x00"
+      ],
+      "writes": [
+        {
+          "gpr": "0x02",
+          "value24": "0x700000"
+        },
+        {
+          "gpr": "0x00",
+          "value24": "0x0FFFFF"
+        }
+      ],
+      "evidence_class": "normal OS runtime trace",
+      "display_association": "86->87 transition only; raw transition direction-specific",
+      "dsp_use_observed": true,
+      "source_log_sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+    },
+    {
+      "control": "HI FREQ BANDWIDTH",
+      "raw": "0x6F",
+      "destinations": [
+        "0x02",
+        "0x00"
+      ],
+      "writes": [
+        {
+          "gpr": "0x02",
+          "value24": "0x6F0000"
+        },
+        {
+          "gpr": "0x00",
+          "value24": "0x10FFFF"
+        }
+      ],
+      "evidence_class": "normal OS runtime trace",
+      "display_association": "87->86 transition only; raw transition direction-specific",
+      "dsp_use_observed": true,
+      "source_log_sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+    }
+  ],
+  "provenance": {
+    "repository_artifacts": [
+      {
+        "path": "docs/firmware_parameter_engine/HALL_SELECTOR0A_HFD_DIRECT_CALL_V1.json",
+        "sha256": "a95b36be7d725ba0c9329e15aefd41bad421456452efa1220f3f7b29256ccb1a",
+        "role": "bounded direct HFD raw 00/29/7F host writes"
+      },
+      {
+        "path": "/home/gamer/worktrees/asr10-parameter-engine-hall-trace/docs/firmware_parameter_engine/HALL_SELECTOR0A_BOOTROM_REVALIDATION_V1.json",
+        "sha256": "0eb17adeeacf71185de3614d3163e9eaa83dcc65845a346e8858ea5e430f2c71",
+        "role": "correct interleaved boot-ROM disassembly, legal raw bounds and HFD/BANDWIDTH runtime examples"
+      }
+    ],
+    "private_log_sources": [
+      {
+        "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log",
+        "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-direct-fff97a2c-probe-20261128/raw00.log",
+        "sha256": "d68236eafe6345d11641a74aac4e236d508b47d089b764d5ab8ceca0c49d3c08"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-direct-fff97a2c-probe-20261128/raw29.log",
+        "sha256": "7b7125e4ce02704d7bec333576226aa5fb144165c8bc124b0619c3615ace2dd4"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-direct-fff97a2c-probe-20261128/raw7f.log",
+        "sha256": "ec32802c8526222efc97a9bcf0dad3ff234395e779df77774fbdffca614d98cf"
+      }
+    ]
+  },
+  "implementation_hashes": [
+    {
+      "path": "tools/original_os_reference/selector0a_paired_raw_reference.py",
+      "sha256": "ae6df058f00de5df1c511597fb4eb0f7a3051d2b3790048c8722f4b39c5bee88"
+    },
+    {
+      "path": "tests/parameter_controls/test_selector0a_paired_raw_reference.py",
+      "sha256": "0ff7fbf90dbc33cabe5a9409d0a008604428d6037d91df0f64d6b7f37025f88d"
+    }
+  ],
+  "limits": [
+    "The 68k static transform is exact for raw-byte inputs; FxESP descriptor legality restricts these examples to 0..0x7F. Arithmetic at 0x80..0xFF tests instruction semantics, not legal parameter states.",
+    "HFD direct synthetic calls cover only raw 00,29,7F. HFD runtime observation evidence includes 128 captured pairs, but this reference does not revalidate each full pair independently.",
+    "Bandwidth runtime comparisons cover two adjacent transitions only; no full raw/display conversion is claimed.",
+    "No display-to-raw formula, parameter-unit meaning, DSP coefficient interpretation, audio fidelity, or cross-variation applicability is claimed."
+  ]
+}

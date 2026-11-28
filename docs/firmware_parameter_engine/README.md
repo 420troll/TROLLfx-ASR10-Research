@@ -106,6 +106,8 @@ python3 -m json.tool docs/firmware_parameter_engine/SELECTOR08_MASKED_COMPLEMENT
 python3 tools/original_os_reference/selector08_reference.py 0x00
 ```
 
+`SELECTOR0A_PAIRED_RAW_EXECUTABLE_REFERENCE_V1.json` records the exact selector-0A byte transform from corrected interleaved boot-ROM instructions at `FFF97A2C`: first streamed GPR receives `raw<<16`; second receives the low 24 bits of 32-bit `-raw<<16 + 0x7FFFFF`, in stream order. The legal descriptor raw domain is `00..7F`; exhaustive `00..FF` arithmetic tests describe instruction behavior only. The direct HFD probes at raw `00/29/7F` and two HFD plus two BANDWIDTH runtime examples are kept distinct. No display conversion or DSP coefficient meaning is inferred. Run `python3 -m unittest tests.parameter_controls.test_selector0a_paired_raw_reference` and `python3 tools/original_os_reference/selector0a_paired_raw_reference.py 0x29 0x6d 0x6c`.
+
 `SELECTOR07_HALL_PREDELAY_EXECUTABLE_REFERENCE_V1.json` implements the exact 68000 word/long arithmetic for the two runtime-captured HALL Variation 1 streams at raw words `001E` and `001F`. It preserves the signed 16×16 multiplication, low-word-only additions and increment, 32-bit shift wrap, and 24-bit host value. The initial/up/down trace has both ordered GPR writes and DSP-use matches; the separate synthetic direct call reproduces only the GPR08 case at raw `001E`. This is not a full 0..500 model. Validate with:
 
 ```sh
