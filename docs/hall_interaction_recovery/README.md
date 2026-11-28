@@ -97,14 +97,19 @@ The decoded listing artifacts are private and remain outside Git. Their paths an
 # HFD display lookup checkpoint
 
 `HALL_HFD_ROM_DISPLAY_LOOKUP_CANDIDATE_V1.json` and
-`../../tools/hall_hfd_display_reference.py` record a local-ROM-backed candidate
+`../../tools/hall_hfd_display_reference.py` record a local-ROM-backed reference
 for the HALL Variation 1 HI FREQ DAMPING display conversion. The ROM table
 reproduces all 198 captured directional arrivals (128 pair-state codes and 100
-display values); the HFD dispatch trace directly anchors raw bytes `0x28` and
-`0x29` to displays 31 and 32. This is separate from selector 0A's raw-to-GPR
-calculation. The HFD formatter caller itself has not yet been captured, so the
-reference explicitly does not claim that full execution path or production/audio
-behavior.
+display values). A targeted Up/Down CPU trace now captures raw A6 bytes `0x28`
+and `0x29`, the executed `0x004A3E` to `0x004A4A` lookup path, and LCD values 31
+and 32. This is separate from selector 0A's raw-to-GPR calculation. The CPU
+formatter path is directly verified for those two states; the other 126 state
+codes are matched to the ROM table through the existing full-range capture.
+No production or audio behavior is claimed.
+
+The hash-bound trace and focused regression are in
+`HALL_HFD_DISPLAY_CONVERSION_RUNTIME_TRACE_V1.json` and
+`tests/parameter_controls/test_hall_hfd_display_reference.py`.
 
 Run locally with the proprietary OS ROM pair present:
 

@@ -451,18 +451,31 @@ void Asr10::io_write(PageType t, uint32_t a, uint32_t v, int sz) {
 }
 
 uint32_t Asr10::read(uint32_t a, int sz) {
+    static const bool hfd_cpu_trace = std::getenv("ASR_HFD_CPU_TRACE") != nullptr;
     a &= 0xffffff;
     if (a < 0xf8 && a + sz > 0xf0) { uint32_t v = 0; for (int i = 0; i < sz; i++) v = (v << 8) | ((a + i >= 0xf0 && a + i < 0xf8) ? imp.sysreg_read8(a + i) : read(a + i, 1)); return v; }
     PageType t = rmap[a >> 13];
     if (t == P_RAM) {
         uint32_t o = a & ram_mask;
-        if (sz == 1) return ram[o];
-        if (sz == 2) return (ram[o] << 8) | ram[(o + 1) & ram_mask];
-        return ((uint32_t)ram[o] << 24) | (ram[(o + 1) & ram_mask] << 16) | (ram[(o + 2) & ram_mask] << 8) | ram[(o + 3) & ram_mask];
+        uint32_t value;
+        if (sz == 1) value = ram[o];
+        else if (sz == 2) value = (ram[o] << 8) | ram[(o + 1) & ram_mask];
+        else value = ((uint32_t)ram[o] << 24) | (ram[(o + 1) & ram_mask] << 16) | (ram[(o + 2) & ram_mask] << 8) | ram[(o + 3) & ram_mask];
+        if (hfd_cpu_trace &&
+            ((a == 0x02a6f0 && sz == 1) || (a >= 0xff80b0 && a < 0xff80d0)))
+            fprintf(stderr, "HFD_RAM_READ pc=%06x cycles=%llu address=%06x size=%d value=%08x\n",
+                    last_pc(), (unsigned long long)cycles(), a, sz, value);
+        return value;
     }
     if (t == P_ROM) {
         uint32_t m = (uint32_t)rom.size() - 1, o = a & m;
-        if (sz == 1) return rom[o];
+        if (sz == 1) {
+            uint32_t value = rom[o];
+            if (hfd_cpu_trace && a >= 0xf825a9 && a < 0xf82629)
+                fprintf(stderr, "HFD_ROM_READ pc=%06x cycles=%llu address=%06x size=1 value=%02x\n",
+                        last_pc(), (unsigned long long)cycles(), a, value);
+            return value;
+        }
         if (sz == 2) {
             uint16_t w = (rom[o] << 8) | rom[(o + 1) & m];
             // The Load page lights an indicator for the type of the file shown, from a table in the
@@ -481,6 +494,7 @@ uint32_t Asr10::read(uint32_t a, int sz) {
 }
 
 void Asr10::write(uint32_t a, uint32_t v, int sz) {
+    static const bool hfd_cpu_trace = std::getenv("ASR_HFD_CPU_TRACE") != nullptr;
     a &= 0xffffff;
     if (a < 0xf8 && a + sz > 0xf0) {
         for (int i = 0; i < sz; i++) {
@@ -493,9 +507,15 @@ void Asr10::write(uint32_t a, uint32_t v, int sz) {
     PageType t = wmap[a >> 13];
     if (t == P_RAM) {
         uint32_t o = a & ram_mask;
+        uint32_t before = 0;
+        for (int i = 0; i < sz; ++i) before = (before << 8) | ram[(o + i) & ram_mask];
         if (sz == 1) ram[o] = v;
         else if (sz == 2) { ram[o] = v >> 8; ram[(o + 1) & ram_mask] = v; }
         else { ram[o] = v >> 24; ram[(o + 1) & ram_mask] = v >> 16; ram[(o + 2) & ram_mask] = v >> 8; ram[(o + 3) & ram_mask] = v; }
+        if (hfd_cpu_trace &&
+            ((a <= 0x02a6f0 && a + sz > 0x02a6f0) || (a >= 0xff80b0 && a < 0xff80d0)))
+            fprintf(stderr, "HFD_RAM_WRITE pc=%06x cycles=%llu address=%06x size=%d before=%08x after=%08x\n",
+                    last_pc(), (unsigned long long)cycles(), a, sz, before, v);
         return;
     }
     io_write(t, a, v, sz);

@@ -1,6 +1,6 @@
 {
   "schema": "asr10-original-os-hall-hfd-rom-display-lookup-candidate-v1",
-  "status": "rom-table-correlation-verified-hfd-formatter-caller-unverified",
+  "status": "hfd-31-to-32-runtime-path-verified-full-capture-table-correlated",
   "scope": {
     "effect": "ROM-01 HALL REVERB",
     "variation": 1,
@@ -46,6 +46,13 @@
     "rom_lookup_results": [31, 32],
     "interpretation": "This ties raw bytes 0x28 and 0x29 to the captured HFD states. Selector 0x0A is the raw-to-register handler; it is not the display conversion routine."
   },
+  "runtime_formatter_trace": {
+    "artifact": "HALL_HFD_DISPLAY_CONVERSION_RUNTIME_TRACE_V1.json",
+    "artifact_sha256": "3b0cfcef557775951f43352c95131355c78f76cc06050b74be1a270294515f95",
+    "status": "one-up-one-down-cpu-and-memory-trace-passed",
+    "verified_raw_to_rom_lookup_to_lcd_path": true,
+    "limit": "Executed formatter path is directly verified for raw 0x29 and 0x28 only; the other 126 raw bytes are correlated against the full OS capture's pair-state code map and local ROM table, not individually traced through the formatter."
+  },
   "coverage_validation": {
     "directional_arrivals_checked": 198,
     "distinct_pair_state_codes_checked": 128,
@@ -86,7 +93,7 @@
   },
   "limits": [
     "The HFD full-range capture records displayed values and 0x6C/0x6D pair states, not a direct A6 byte read at every state. The 31-to-32 dispatch capture directly anchors A6 byte values 0x28 and 0x29 to the same pair-state codes.",
-    "The HFD formatter's executed caller and lookup instruction path have not been captured. The ROM-table match across all observed directional states is strong conversion evidence, but this artifact remains a candidate reference until an HFD CPU formatting trace confirms the caller.",
+    "The HFD formatter path is directly captured for raw bytes 0x29 and 0x28. Other raw values are not individually CPU-traced; full-range consistency is established by correlating captured pair-state codes against the exact local ROM lookup table.",
     "This describes original OS display conversion only. It does not establish production plugin integration, ES5510 audio meaning, audio response, or applicability to other HALL variations/effects.",
     "The selector-0A raw-byte-to-GPR transform is separate and is not treated as the display converter."
   ]
