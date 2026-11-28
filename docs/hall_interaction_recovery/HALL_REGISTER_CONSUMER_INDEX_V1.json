@@ -1,0 +1,140 @@
+{
+  "schema": "trollfx.asr10.hall_register_consumer_index.v1",
+  "scope": {
+    "program": "ROM-01 HALL REVERB, Variation 1",
+    "active_instruction_slots": "0x00..0x58 inclusive (89 words)",
+    "purpose": "Compact index from OS-correlated HALL registers to decoded microprogram consumers and their existing evidence artifacts."
+  },
+  "shared_pipeline_model": {
+    "delay_read": "RAM request at slot N reaches DIL at N+2.",
+    "alu_mac": "ALU and MAC results commit one slot after issue. Current MAC operands are read before the preceding ALU result commits in the same slot.",
+    "accumulator": "MAC replaces the internal accumulator; MAC+ adds to it. ZERO is a write-ignored destination but does not suppress the accumulator update.",
+    "implicit_address": "Each RAM-accessing instruction uses GPR[PC] as its address offset, separately from explicit ALU/MAC operands.",
+    "evidence_source": "The source listing, schedule audit, and model hashes are pinned in the linked cross-reference artifacts; this is simulator/static model timing, not a new hardware trace."
+  },
+  "artifact_commits": {
+    "decoded_gpr_cross_reference": {
+      "path": "docs/hall_interaction_recovery/HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json",
+      "sha256": "e4ca688bdbf7877b97884653bf39df947936af0a8012d73113195c94d6d020a3",
+      "commit": "935109dbb8e2437f1a93c97c1d000421101130a0"
+    },
+    "joint_decay_lfd_os_evidence": {
+      "path": "docs/hall_interaction_recovery/HALL_JOINT_PARAMETER_EVIDENCE_V1.json",
+      "sha256": "f2ac429a1ebc64a16b0abbdd01f75ae91a2113b0182b64e718ab2ff07e38f338",
+      "commit": "db4cdedf4e2898d93875395fa895e2849f0579a5"
+    },
+    "joint_decay_lfd_six_probe_grid": {
+      "path": "docs/hall_interaction_recovery/HALL_JOINT_GRID_V2.json",
+      "sha256": "f589732e7e675e934bafd7028582a9ec8d43fb5be00b573100da59f20cc365ef",
+      "commit": "db4cdedf4e2898d93875395fa895e2849f0579a5"
+    },
+    "decay_lfd_consumer_cross_reference": {
+      "path": "docs/hall_interaction_recovery/HALL_DECAY_LFD_GPR_CONSUMERS_V1.json",
+      "sha256": "a80e7e69199018ac0e4a8ab885c211cd07023c4ab90525af79d4b1f48bc7a195",
+      "commit": "d49f96bd0fc7012aa843b4ab86e7f2e4bc51ec0f"
+    },
+    "hfd_os_dispatch_trace": {
+      "path": "docs/hall_interaction_recovery/HFD_DISPATCH_TRACE_V1.json",
+      "sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
+      "commit": "7e738434d7577fc7aa68b5fc20c08cb163050346"
+    },
+    "hfd_association_review": {
+      "path": "docs/hall_interaction_recovery/HFD_02_0A_ASSOCIATION_REVIEW_V1.json",
+      "sha256": "b32b2968db2f9d3f678d2993fbc6340090a51e8a7205a743608714d98a292ba6",
+      "commit": "6eab24e7bf85418d1921326e6c597eeec0fb9437"
+    },
+    "hfd_consumer_cross_reference": {
+      "path": "docs/hall_interaction_recovery/HALL_HFD_6C_6D_MICROPROGRAM_USE_V1.json",
+      "sha256": "e4a98eeb4b6e01feedb5ea04fcf156d1a7e70d0074d4fe18c6b3819ec3eea5dc",
+      "commit": "1111f8f9d4962b6f68557b66de6520b843040912"
+    },
+    "diffusion_selector06_dispatch": {
+      "path": "docs/hall_interaction_recovery/HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json",
+      "sha256": "af9c2bc9984d64bf8f95c4f4ae4153a6418e5fa4462839f4120274a2a8115caa",
+      "commit": "8a36a21ff581e62ec0df67c9e97253580f640b23"
+    },
+    "diffusion_consumer_cross_reference": {
+      "path": "docs/hall_interaction_recovery/HALL_DIFFUSION_GPR_CONSUMERS_V1.json",
+      "sha256": "0c7ce4338f2f991fc6f28980873f5f7841fa7fbe41c99d56f0de3e69b0c73e5c",
+      "commit": "6715bb7ebd9afbdc204179650dca5697c85b6ac0"
+    },
+    "bandwidth_selector0a_dispatch": {
+      "path": "docs/hall_interaction_recovery/HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json",
+      "sha256": "bb277103a35f33742b508aebe08955a301a70cdba3c5057123c908481574434e",
+      "commit": "8a36a21ff581e62ec0df67c9e97253580f640b23"
+    },
+    "ser0_7c_7d_consumer_cross_reference": {
+      "path": "docs/hall_interaction_recovery/HALL_GPR_7C_7D_MICROPROGRAM_USE_V1.json",
+      "sha256": "15a4ff6a8e5c32700ee4adc03bf50644932071461970af15a3016227975c6e3b",
+      "commit": "e509d5e623d1ce5d153375a534a6a70eddcf8c99"
+    }
+  },
+  "families": {
+    "DECAY_LOW_FREQ_DECAY": {
+      "registers": [
+        {"gpr": "0x6E", "pc_consumers": [{"pc": "0x1F", "op": "MAC+ g6e*g64 -> +DOL", "commit_pc": "0x20"}, {"pc": "0x4C", "op": "MAC+ g6e*g61 -> +DOL", "commit_pc": "0x4D"}]},
+        {"gpr": "0x5B", "pc_consumers": [{"pc": "0x20", "op": "MAC+ g5b*g65 -> +DOL", "commit_pc": "0x21"}, {"pc": "0x4D", "op": "MAC+ g5b*g62 -> +DOL", "commit_pc": "0x4E"}]},
+        {"gpr": "0x03", "pc_consumers": [{"pc": "0x11", "op": "MAC+ g5d*g03 -> g5d", "commit_pc": "0x12"}, {"pc": "0x1B", "op": "MAC+ g5d*g03 -> g5d", "commit_pc": "0x1C"}, {"pc": "0x2E", "op": "MAC+ g5d*g03 -> g5d", "commit_pc": "0x2F"}, {"pc": "0x48", "op": "MAC+ g5d*g03 -> g5d", "commit_pc": "0x49"}], "implicit_offset_pc": "0x03"},
+        {"gpr": "0x04", "pc_consumers": [{"pc": "0x10", "op": "MAC+ DIL*g04 -> ZERO+DOL", "commit_pc": "0x11"}, {"pc": "0x1A", "op": "MAC+ DIL*g04 -> ZERO+DOL", "commit_pc": "0x1B"}, {"pc": "0x2D", "op": "MAC+ DIL*g04 -> ZERO+DOL", "commit_pc": "0x2E"}, {"pc": "0x47", "op": "MAC+ DIL*g04 -> ZERO+DOL", "commit_pc": "0x48"}], "implicit_offset_pc": "0x04"},
+        {"gpr": "0x05", "pc_consumers": [{"pc": "0x0F", "op": "MAC DIL*g05 -> ZERO", "commit_pc": "0x10"}, {"pc": "0x19", "op": "MAC DIL*g05 -> ZERO", "commit_pc": "0x1A"}, {"pc": "0x2C", "op": "MAC DIL*g05 -> ZERO", "commit_pc": "0x2D"}, {"pc": "0x46", "op": "MAC DIL*g05 -> ZERO", "commit_pc": "0x47"}], "implicit_offset_pc": "0x05"}
+      ],
+      "os_write_group_order": ["0x6E", "0x5B", "0x03", "0x04", "0x05"],
+      "evidence_limit": "Small interaction grid only. Sampled captures correlate 6E/03/04/05 with DECAY raw state and the high/low bytes of 5B with LFD/DECAY, respectively; no complete joint formula."
+    },
+    "HI_FREQ_DAMPING": {
+      "registers": [
+        {"gpr": "0x6C", "pc_consumers": [{"pc": "0x28", "op": "MAC DIL*g6c -> ZERO", "DIL_request_pc": "0x26"}, {"pc": "0x55", "op": "MAC DIL*g6c -> ZERO", "DIL_request_pc": "0x53"}]},
+        {"gpr": "0x6D", "pc_consumers": [{"pc": "0x29", "op": "MAC+ g64*g6d -> g64", "result_commit_pc": "0x2A"}, {"pc": "0x56", "op": "MAC+ g61*g6d -> g61", "result_commit_pc": "0x57"}]}
+      ],
+      "accumulator_path": "At each 6C slot, the DIL*6C product seeds internal MAC state; the following 6D MAC+ combines prior g64/g61 multiplied by 6D and writes the state GPR. The resulting state contributes at PCs 1F/4C via g6e into DOL.",
+      "evidence_limit": "One matched adjacent HFD transition dispatches selector 0A and writes 6D then 6C; topology is consistent with a recursive filter section. No full HFD formula or measured acoustic response."
+    },
+    "DIFFUSION": {
+      "registers": [
+        {"gpr": "0x07", "pc_consumers": [{"pc": "0x21", "op": "MAC+ DIL*g07 -> ZERO+DOL", "DIL_request_pc": "0x1F"}, {"pc": "0x4E", "op": "MAC+ DIL*g07 -> ZERO+DOL", "DIL_request_pc": "0x4C"}], "implicit_offset_pc": "0x07"},
+        {"gpr": "0x09", "pc_consumers": [{"pc": "0x23", "op": "MAC+ g5d*g09 -> g5d"}, {"pc": "0x50", "op": "MAC+ g5d*g09 -> g5d"}], "implicit_offset_pc": "0x09"},
+        {"gpr": "0x0A", "pc_consumers": [{"pc": "0x22", "op": "MAC DIL*g0a -> ZERO", "DIL_request_pc": "0x20"}, {"pc": "0x4F", "op": "MAC DIL*g0a -> ZERO", "DIL_request_pc": "0x4D"}], "implicit_offset_pc": "0x0A"},
+        {"gpr": "0x0B", "pc_consumers": [{"pc": "0x26", "op": "MAC+ g5e*g0b -> +DOL"}, {"pc": "0x53", "op": "MAC+ g5e*g0b -> +DOL"}], "implicit_offset_pc": "0x0B"},
+        {"gpr": "0x0C", "pc_consumers": [{"pc": "0x25", "op": "MAC+ g5d*g0c -> +DOL"}, {"pc": "0x52", "op": "MAC+ g5d*g0c -> +DOL"}], "implicit_offset_pc": "0x0C"},
+        {"gpr": "0x14", "pc_consumers": [{"pc": "0x24", "op": "MAC DIL*g14 -> ZERO", "DIL_request_pc": "0x22"}, {"pc": "0x51", "op": "MAC DIL*g14 -> ZERO", "DIL_request_pc": "0x4F"}], "implicit_offset_pc": "0x14"}
+      ],
+      "selector06_os_write_order": ["0x07", "0x09", "0x0A", "0x0B", "0x0C", "0x14"],
+      "evidence_limit": "Single 50->51 selector-06 transition tied to this ordered group; no acoustic diffusion interpretation or coefficient formula."
+    },
+    "HI_FREQ_BANDWIDTH": {
+      "registers": [
+        {"gpr": "0x02", "pc_consumers": [], "implicit_offset_pc": "0x02", "pipeline_caveat": "PC02 read arrives at PC04, whose arithmetic operands do not select DIL; PC03's read replaces it at PC05 before the available later DIL consumers. No PC02-returned sample consumer is identified in the audited schedule."},
+        {"gpr": "0x00", "pc_consumers": [{"pc": "0x27", "op": "MAC+ g5f*g00 -> g5f", "commit_pc": "0x28"}, {"pc": "0x54", "op": "MAC+ g5f*g00 -> g5f", "commit_pc": "0x55"}], "implicit_offset_pc": "0x00"}
+      ],
+      "selector0A_os_write_order": ["0x02", "0x00"],
+      "evidence_limit": "One 50->51 dispatch capture and existing display sweep through 0..87; 88..99 and full raw/register mapping are not established."
+    },
+    "DETUNE_RATE_AND_AMOUNT": {
+      "registers": [
+        {"gpr": "0x6A", "pc_consumers": [{"pc": "0x36", "op": "MAC g1c*g6a -> +DOL"}, {"pc": "0x39", "op": "MAC g15*g6a -> +DOL"}]},
+        {"gpr": "0x68", "pc_consumers": [{"pc": "0x37", "op": "MAC g68*g15 -> +DOL"} ]}
+      ],
+      "evidence_limit": "Sweep candidate mappings are frequency heuristics; exact transaction attribution and coefficient semantics unconfirmed."
+    },
+    "PRE_DELAY_TIME": {
+      "registers": [
+        {"gpr": "0x01", "pc_consumers": [], "implicit_offset_pc": "0x01", "RAM_mode": "dumpD", "DIL_arrival_consumer": {"pc": "0x03", "op": "MOV g66,DIL -> g66"}},
+        {"gpr": "0x08", "pc_consumers": [], "implicit_offset_pc": "0x08", "RAM_mode": "dumpD", "DIL_arrival_consumer": {"pc": "0x0A", "op": "MOV g67,DIL -> g67"}}
+      ],
+      "evidence_limit": "Candidate register offsets correlate with full-range sweep transitions; exact ordered group and transaction attribution remain unverified."
+    },
+    "OS_SELECTOR_02_WRITES_DSP_GPRS_7C_7D": {
+      "registers": [
+        {"gpr": "0x7D", "pc_consumers": [{"pc": "0x01", "op": "MAC g7d*SER0R -> +DOL"}, {"pc": "0x08", "op": "MAC+ g7d*SER0L -> +DOL"}]},
+        {"gpr": "0x7C", "pc_consumers": [{"pc": "0x04", "op": "MAC g7c*SER0R -> +DOL"}, {"pc": "0x0C", "op": "MAC g7c*SER0L -> +DOL"}]}
+      ],
+      "evidence_limit": "Selector-02 writes are observed in HFD edit/setup traces and also occur during pre-editor setup. Their semantic role is unresolved; static topology is a separate SER0-to-DOL path, not the 6C/6D recursive state path. Do not label these HFD coefficients."
+    }
+  },
+  "global_non_claims": [
+    "No complete original parameter calculation formulas.",
+    "No acoustic interpretation beyond decoded operand/destination topology.",
+    "OS-correlated register sets are not production mappings solely by virtue of appearing in this index.",
+    "No additional capture, audio rerun, plugin integration, or hardware claim."
+  ]
+}
