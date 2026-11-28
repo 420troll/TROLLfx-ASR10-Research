@@ -1310,6 +1310,30 @@
       "limits": [
         "Legal parameter range and field semantics unknown; BUS1 MIX is temporal association only."
       ]
+    },
+    "selector09_inline_initialization_capture": {
+      "commit": "59160e4",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR09_INLINE_OPERATION_CAPTURE_V1.json",
+      "sha256": "e49884815b4f37c236d82799c9d5caed776a36eb7336107cd61b9a841ed9d96a",
+      "capture_scope": "ROM-10 CHOR+REV+DDL Variation 1 initialization; selector09 dispatch111, not a later panel edit.",
+      "downstream": "A2 stream address 02A586 branches to 02A6FE; 92-byte operation body hash is in the artifact and exact bytes remain private.",
+      "observed_transaction": {
+        "gpr": "06",
+        "old": "400000",
+        "new": "FC0000",
+        "commit_cycle": 684396548,
+        "first_dsp_use_cycle": 684397016,
+        "first_dsp_use_frame": 1393430,
+        "dsp_pc": "06",
+        "value_match": true
+      },
+      "limitations": [
+        "Single initialization transaction; no reusable formula or cross-effect semantics claim.",
+        "No causal association to later panel edits.",
+        "Replay exited before reverse UI action; target transaction/output/use and RAM dump were captured.",
+        "Raw inline bytes are private, not committed."
+      ]
     }
   },
   "firmware_decode_corrections": [
