@@ -1,0 +1,93 @@
+{
+  "schema": "asr10-original-os-hall-hfd-rom-display-lookup-candidate-v1",
+  "status": "rom-table-correlation-verified-hfd-formatter-caller-unverified",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "parameter": "HI FREQ DAMPING",
+    "display_domain": [0, 99],
+    "captured_pair_state_domain": [0, 127],
+    "effect_parameter_state_byte_address": "0x02A6F0",
+    "descriptor": {
+      "a3": "0x02A4F6",
+      "fx_param_type": "0x02 ParmNumeric99",
+      "fx_param_var_offset": "0x0006"
+    }
+  },
+  "candidate_conversion": {
+    "kind": "unsigned-byte ROM lookup",
+    "rule": "display = OS_ROM[0x25A9 + raw_state_byte]",
+    "raw_byte_domain": [0, 127],
+    "rom_cpu_address": "0xFFF825A9",
+    "interleaved_rom_file_offset": "0x25A9",
+    "table_length_bytes": 128,
+    "table_sha256": "a17d37574b143a0bfd771798ff0d8ce41eaea93c6fa014933219329cf5533d99",
+    "table_payload_in_git": false
+  },
+  "raw_to_pair_state_equality": {
+    "directly_cross_checked_values": [
+      {"a6_raw_byte": "0x28", "pair_state_code": 40},
+      {"a6_raw_byte": "0x29", "pair_state_code": 41}
+    ],
+    "all_128_raw_bytes_directly_read": false,
+    "full_range_interpretation": "The ROM table is exhaustively checked against all 128 captured pair-state codes. Treating every pair-state code as the HFD raw byte follows the captured descriptor's 0x00..0x7F bound, but only codes 40 and 41 have direct A6-byte cross-checks in the retained dispatch trace."
+  },
+  "direct_anchor": {
+    "display_transition": "31 to 32",
+    "raw_memory_address": "0x02A6F0",
+    "raw_before_after": ["0x28", "0x29"],
+    "selector_0a_operation_handler": "0xFFF97A2C",
+    "ordered_host_writes": [
+      {"gpr": "0x6D", "value": "0x280000"},
+      {"gpr": "0x6C", "value": "0x57FFFF"},
+      {"gpr": "0x6D", "value": "0x290000"},
+      {"gpr": "0x6C", "value": "0x56FFFF"}
+    ],
+    "rom_lookup_results": [31, 32],
+    "interpretation": "This ties raw bytes 0x28 and 0x29 to the captured HFD states. Selector 0x0A is the raw-to-register handler; it is not the display conversion routine."
+  },
+  "coverage_validation": {
+    "directional_arrivals_checked": 198,
+    "distinct_pair_state_codes_checked": 128,
+    "display_values_checked": 100,
+    "mismatches": 0,
+    "duplicate_displays_are_preserved": true
+  },
+  "provenance": {
+    "hfd_register_pair_map": {
+      "path": "HALL_HFD_REGISTER_PAIR_MAP_V1.json",
+      "sha256": "4a8dce17a7c584ecf67491cd36333dfc1d985f7d7cae315e2728d0c0cb1f4841",
+      "private_range_map_sha256": "a2303711810e29ecef41917bb7f672a2f3fa95278df6ca0dadcf4195637c01c5",
+      "private_raw_host_log_sha256": "17c36a0177f771040482a9c2a042ecacfd2f77684f5a7d162f69ec1e096480e3"
+    },
+    "hfd_dispatch_trace": {
+      "path": "HFD_DISPATCH_TRACE_V1.json",
+      "sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
+      "private_edit_log_sha256": "6546b4a9969506b2c8f0bfa1ed9b788971daeabc60b4f5c6f21a36c356b00105",
+      "private_no_edit_log_sha256": "82c550da8cf7b39a67b7255baa14538f9c41f04f9eaa9f53849990f2dd53c169"
+    },
+    "descriptor_crosswalk": {
+      "path": "HALL_FXESP_DESCRIPTOR_CROSSWALK_V1.json",
+      "sha256": "b137c08a09590328ad7c23a02ea55a0b671bfc18500afb83bca36c4330e96e32"
+    },
+    "local_os_rom": {
+      "low_chip_sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "high_chip_sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb",
+      "interleave_order": "high,low",
+      "table_sha256": "a17d37574b143a0bfd771798ff0d8ce41eaea93c6fa014933219329cf5533d99"
+    },
+    "related_executed_code_evidence": {
+      "note": "The local LFD formatter trace executes the same 0xFFF825A9 table lookup through code at 0x004A4A, after signed-magnitude handling. This establishes that the OS uses this ROM table for LFD display formatting; it does not prove HFD calls the same routine.",
+      "lfd_converter_artifact_commit": "3f87990"
+    },
+    "reference_tool": "../../tools/hall_hfd_display_reference.py",
+    "reference_tool_sha256": "7388c237f6537a2a323bc96dd9550dedee23da5f3d571c4e697429d87487ffdf",
+    "lfd_executed_lookup_log_sha256": "4d04fb8751feca436397832bc4c2c64cd215622ce5313f57f38f1f7ca840258f"
+  },
+  "limits": [
+    "The HFD full-range capture records displayed values and 0x6C/0x6D pair states, not a direct A6 byte read at every state. The 31-to-32 dispatch capture directly anchors A6 byte values 0x28 and 0x29 to the same pair-state codes.",
+    "The HFD formatter's executed caller and lookup instruction path have not been captured. The ROM-table match across all observed directional states is strong conversion evidence, but this artifact remains a candidate reference until an HFD CPU formatting trace confirms the caller.",
+    "This describes original OS display conversion only. It does not establish production plugin integration, ES5510 audio meaning, audio response, or applicability to other HALL variations/effects.",
+    "The selector-0A raw-byte-to-GPR transform is separate and is not treated as the display converter."
+  ]
+}

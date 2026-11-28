@@ -94,3 +94,21 @@ The decoded listing artifacts are private and remain outside Git. Their paths an
 ## Mid-range DIFFUSION and BANDWIDTH dispatch probes
 
 `HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json` and `HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json` each contain a separate matched no-edit/edit pair at display 50→51. They record the 0x71C2 dispatch snapshot, `(A3+8)` selector and table target, A6 RAM context, and complete ordered GPR group with host cycles/caller PCs. The pre-existing display sweeps are referenced by hash and were reused. The DIFFUSION evidence covers 0–99. BANDWIDTH evidence currently covers 0–87; the available captures do not support a claim for 88–99. Neither probe infers a coefficient formula.
+# HFD display lookup checkpoint
+
+`HALL_HFD_ROM_DISPLAY_LOOKUP_CANDIDATE_V1.json` and
+`../../tools/hall_hfd_display_reference.py` record a local-ROM-backed candidate
+for the HALL Variation 1 HI FREQ DAMPING display conversion. The ROM table
+reproduces all 198 captured directional arrivals (128 pair-state codes and 100
+display values); the HFD dispatch trace directly anchors raw bytes `0x28` and
+`0x29` to displays 31 and 32. This is separate from selector 0A's raw-to-GPR
+calculation. The HFD formatter caller itself has not yet been captured, so the
+reference explicitly does not claim that full execution path or production/audio
+behavior.
+
+Run locally with the proprietary OS ROM pair present:
+
+```sh
+python3 tools/hall_hfd_display_reference.py --validate
+python3 -m unittest tests/parameter_controls/test_hall_hfd_display_reference.py -v
+```
