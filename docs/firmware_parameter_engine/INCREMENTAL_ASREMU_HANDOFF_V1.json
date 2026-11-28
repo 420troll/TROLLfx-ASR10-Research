@@ -947,7 +947,32 @@
       "sha256": "e3c2d6798c79c7391f1463a1540932102a4efaaa05b3f3bf0ade479a41444126",
       "evidence": "Observed raw step routine at PC 0050D8 is ADDQ.B #1,(A6); D1=FFFFFF80 and D2=7F indicate descriptor bounds -128..127. Logged raw byte at A6=2A6EE changes 07\u219208. Existing directional table has 199 labels, 386 transitions, 498 raw writes, 53 duplicate display states.",
       "conclusion": "Supports a signed-byte stateful stepper; display conversion routine/table remains unknown.",
-      "next_capture": "From restored HALL Variation 1 checkpoint, trace duplicate directional raw states through LCD ASCII emission and memory reads. Do not infer formatter from panel timing PCs."
+      "status": "RESOLVED: formatter and table recovered in hall_lfd_display_converter below."
+    },
+    "hall_lfd_display_converter": {
+      "commit": "3f87990b715f17e679e598ceca19706bbd22c942",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_LFD_SIGNED_DISPLAY_CONVERTER_V1.json",
+      "sha256": "0fc43b289e09c67bc7e3cf18e3767c3c1ae679b5288f7a09f2e61a4185249703",
+      "executable": "tools/hall_lfd_reference.py",
+      "mapping": "Interpret A6+1 byte as signed int8; emit sign; NEG.B if negative; index verified local OS table at FFF825A9 by magnitude; output signed table value.",
+      "rom_table": {
+        "length": 129,
+        "sha256": "6f882f04dc5d38461e83c854aaf392b6d8805d7b6780061c96c8ae20fe0ed250",
+        "payload_in_git": false
+      },
+      "runtime_examples": [
+        "Up +7\u2192+8: raw 09\u21920A; table[10]=8",
+        "Down +9\u2192+8: raw 0C\u21920B; table[11]=8",
+        "Down -3\u2192-4: raw FC\u2192FB; sign -, NEG.B magnitude 5, table[5]=4"
+      ],
+      "coverage": "Executable reference validates all 386 recorded directional arrivals (199 display labels; 252 distinct arrival raw bytes) and four path-start states with zero mismatches.",
+      "conclusion": "Display mapping is deterministic sign-plus-table lookup; edit stepper is stateful and duplicate display states arise from table collisions.",
+      "limits": [
+        "Display conversion only: does not recover joint DECAY/LFD DSP coefficients.",
+        "No cross-variation claim.",
+        "ROM and raw captures remain local."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
