@@ -1,0 +1,72 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x16",
+  "title": "Repeated-byte broadcast to one GPR",
+  "classification": {
+    "calculator": false,
+    "parameter_copy": false,
+    "operation": "byte-packing transform: unsigned input byte repeated across the 24-bit output",
+    "evidence_scope": "correct-image static decode plus one runtime request/commit/DSP-use match"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "handler_entry": "0xFFF9788A",
+    "handler_range": {
+      "start": "0xFFF9788A",
+      "end_exclusive": "0xFFF9789C",
+      "length_bytes": 18,
+      "sha256": "fd18d9730fb72753786b2b19f88d732b88bc18df14cc1b1320cc55439cad8715"
+    }
+  },
+  "handler_behavior": {
+    "input": "unsigned byte at A6",
+    "operation": "copy input into D2 low byte; shift D2 left by 8; repeat low-byte copy and shift; repeat low-byte copy",
+    "equation": "output24 = uint8(A6[0]) * 0x010101",
+    "destination": "one byte consumed from A2",
+    "explicit_clamp": false,
+    "rom_table_access": false,
+    "parameter_state_write": false,
+    "initial_d2_dependency": false
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+    "trace_sha256": "2bfc84b7f0374b8b8a0171c4684dadf28d4368390570129518c2222dc3794fb0",
+    "panel_action": {
+      "label": "BUS1 REVERB MIX",
+      "display_transition": "25 -> 26",
+      "causality": "temporal transaction correlation only"
+    },
+    "dispatch": {
+      "cycles": 631223248,
+      "selector": "0x16",
+      "target": "0xFFF9788A",
+      "descriptor_a3": "0x02A58A",
+      "a6": "0x02A7D1",
+      "a2": "0x02A593",
+      "stream_prefix": "16 88 00 FF",
+      "input_raw_byte": "0x7F",
+      "runtime_reads": [
+        {"pc": "0xFFF9788A", "address": "0x02A7D1", "value": "0x7F"},
+        {"pc": "0xFFF9788E", "address": "0x02A7D1", "value": "0x7F"},
+        {"pc": "0xFFF97892", "address": "0x02A7D1", "value": "0x7F"}
+      ],
+      "destination_gpr": "0x88",
+      "host_request": "0x7F7F7F",
+      "register_commit": "0x7F7F7F",
+      "dsp_first_use": "0x7F7F7F",
+      "dsp_value_match": true
+    }
+  },
+  "coverage_context": {
+    "coordinator_triage_effect_count": 7,
+    "coordinator_triage_field_label_count": 5,
+    "coordinator_triage_write_count": 14,
+    "counts_prove_common_semantics": false,
+    "field_display_raw_mapping": "not established",
+    "descriptor_domain": "not established",
+    "additional_runtime_samples_or_sweeps": false
+  }
+}
