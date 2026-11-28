@@ -1367,11 +1367,18 @@
       "mapping_candidate": "OS ROM bytes at offset 0x25A9 (length 128) match the first 128 entries in the captured HFD display\u2192pair-state table.",
       "validation": "All 198 directional arrivals, 128 pair-state codes and 100 display values match the candidate table with zero mismatches. HFD raw A6=0x28\u21920x29 is directly observed for display31\u219232; selector0A writes match raw-to-register output.",
       "limitations": [
-        "HFD formatter caller execution is not captured.",
-        "Only states 0x28 and 0x29 directly bind the A6 raw byte to the pair-state codes.",
-        "Do not call the candidate fully recovered; no production/audio claim.",
+        "Full 128-state/directional table remains correlated to table bytes, but only raw 0x28/0x29 were directly CPU traced through the formatter.",
+        "No production audio integration or audio behavior claim.",
         "OS ROM/table payload remains local."
-      ]
+      ],
+      "runtime_formatter_trace": {
+        "commit": "d2f62bf709809b30749986384a2a330a2b8bcd5c",
+        "branch": "research/asr10-hardware-functional-gap",
+        "artifact": "docs/hall_interaction_recovery/HALL_HFD_DISPLAY_CONVERSION_RUNTIME_TRACE_V1.json",
+        "sha256": "3b0cfcef557775951f43352c95131355c78f76cc06050b74be1a270294515f95",
+        "observed": "One HFD Up/Down cycle: raw A6 28\u219229; formatter PC004A3E reads raw, calls lookup at 004A4A, 004A50 reads ROM F825D2=20 and writes LCD digits \"32\"; Down restores raw28/display31.",
+        "conclusion": "Original OS formatter path is directly verified for display31\u219432 and uses the ROM table lookup."
+      }
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
