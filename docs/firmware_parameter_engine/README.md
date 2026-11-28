@@ -118,6 +118,8 @@ python3 tools/original_os_reference/selector08_reference.py 0x00
 
 `HALL_DETUNE_PREDELAY_MICROPROGRAM_CROSS_REFERENCE_V1.md` records explicit MAC uses of GPR6A/68 and implicit RAM-offset uses of GPR01/08. Under the two-slot model, the PC01 and PC08 reads reach the first DIL-consuming instructions at PC03 and PC0A, respectively. The DETUNE/PRE-DELAY labels remain capture associations; no coefficient formula or musical signal interpretation is claimed. Hash provenance and exact instruction words are in the JSON companion.
 
+`EFFECT_DESCRIPTOR_FIELDS_AND_SELECTOR1C_1D_HELPERS_V1.md` cross-references the guide-defined parameter layout with the verified HALL DECAY record and the selector-1C/1D metadata trace. It distinguishes effect-header offsets `+0x36/+0x38` from helper `A1+0x36/+0x38`: in the sampled helper A1 is the OS metadata base from global pointer `0x0E92`, not the effect-file base. The helper fields are described by their observed table/common-structure use; no undocumented source field names are guessed.
+
 `SELECTOR07_HALL_PREDELAY_EXECUTABLE_REFERENCE_V1.json` implements the exact 68000 word/long arithmetic for the two runtime-captured HALL Variation 1 streams at raw words `001E` and `001F`. It preserves the signed 16×16 multiplication, low-word-only additions and increment, 32-bit shift wrap, and 24-bit host value. The initial/up/down trace has both ordered GPR writes and DSP-use matches; the separate synthetic direct call reproduces only the GPR08 case at raw `001E`. This is not a full 0..500 model. Validate with:
 
 ```sh
