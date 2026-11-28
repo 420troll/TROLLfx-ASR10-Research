@@ -1,0 +1,264 @@
+{
+  "schema": "asr10.original_os.parameter_mapping.v1",
+  "effect": "ROM-01 HALL REVERB",
+  "variation": 1,
+  "parameters": [
+    {
+      "name": "DETUNE RATE",
+      "display_range": [
+        0,
+        99
+      ],
+      "raw_state_range": [
+        0,
+        99
+      ],
+      "descriptor": {
+        "a3": "0x02A50E",
+        "type": "0x00",
+        "low": "0x00",
+        "high": "0x63",
+        "fx_param_var_offset": "0x0008",
+        "state_address": "0x02A6F2",
+        "selector": "0x0B",
+        "target_gpr": "0x6A"
+      },
+      "mapping": {
+        "kind": "rom_u16_lookup",
+        "formula": "GPR6A = BE_U16(boot_rom[0xFFF856D6 + 2*raw])",
+        "table_address": "0xFFF856D6",
+        "table_values_u16": [
+          39,
+          41,
+          44,
+          46,
+          49,
+          52,
+          56,
+          60,
+          66,
+          71,
+          79,
+          87,
+          98,
+          112,
+          131,
+          157,
+          197,
+          262,
+          393,
+          786,
+          983,
+          1180,
+          1376,
+          1573,
+          1769,
+          1966,
+          2163,
+          2359,
+          2556,
+          2753,
+          2949,
+          3146,
+          3342,
+          3539,
+          3736,
+          3932,
+          4129,
+          4325,
+          4522,
+          4719,
+          4915,
+          5112,
+          5308,
+          5505,
+          5702,
+          5898,
+          6095,
+          6291,
+          6488,
+          6685,
+          6881,
+          7078,
+          7274,
+          7471,
+          7668,
+          7864,
+          8061,
+          8258,
+          8454,
+          8651,
+          8847,
+          9044,
+          9241,
+          9437,
+          9634,
+          9830,
+          10027,
+          10224,
+          10420,
+          10617,
+          10813,
+          11010,
+          11207,
+          11403,
+          11600,
+          11796,
+          11993,
+          12190,
+          12386,
+          12583,
+          12780,
+          12976,
+          13173,
+          13369,
+          13566,
+          13763,
+          13959,
+          14156,
+          14352,
+          14549,
+          14746,
+          14942,
+          15139,
+          15335,
+          15532,
+          15729,
+          16384,
+          24576,
+          32768,
+          40999
+        ],
+        "byte_order": "big-endian",
+        "table_bytes": 200,
+        "table_sha256": "d0e783c5da7e386371220942f237b36235825783fb10dae456bdb114554f5d90"
+      },
+      "handler": {
+        "entry": "0xFFF97A4E",
+        "instructions": [
+          "MOVEQ #0,D2",
+          "MOVE.B (A6),D2b",
+          "MOVEA.L #0xFFF856D6,A0",
+          "ADD.W D2w,D2w",
+          "MOVE.W (A0,D2w),D2w",
+          "MOVE.B (A2)+,D1b",
+          "JSR 0xFFFF8030",
+          "RTS"
+        ],
+        "directly_established": "Lookup value selected by raw byte is sent to the GPR number read from (A2)."
+      },
+      "runtime_checks": [
+        {
+          "display_transition": [
+            26,
+            27
+          ],
+          "raw_transition": [
+            "0x1A",
+            "0x1B"
+          ],
+          "gpr": "0x6A",
+          "value24": [
+            "0x000873",
+            "0x000937"
+          ],
+          "evidence": "existing run-03 dispatch/instruction log plus repeated v05 probe; raw state and table entries agree exactly"
+        }
+      ],
+      "coverage": "The static table and handler establish the complete 0..99 transform for this descriptor/variation. Existing dynamic evidence checks raw 0x1A/0x1B only; no complete 100-state runtime sweep is claimed."
+    },
+    {
+      "name": "DETUNE AMT",
+      "display_range": [
+        0,
+        127
+      ],
+      "raw_state_range": [
+        0,
+        127
+      ],
+      "descriptor": {
+        "a3": "0x02A51A",
+        "type": "0x02",
+        "low": "0x00",
+        "high": "0x7F",
+        "fx_param_var_offset": "0x0009",
+        "state_address": "0x02A6F3",
+        "selector": "0x0C",
+        "target_gpr": "0x68",
+        "multiplier_word": "0x0080"
+      },
+      "mapping": {
+        "kind": "signed_raw_times_signed_constant",
+        "formula": "GPR68 = sign_extend_i8(raw) * sign_extend_i16(0x0080)",
+        "legal_domain_note": "Descriptor restricts raw to 0..127, so legal values are nonnegative; multiplication output is 24-bit host payload."
+      },
+      "handler": {
+        "entry": "0xFFF97A66",
+        "instructions": [
+          "MOVE.B (A6),D2b",
+          "EXT.W D2w",
+          "MOVE.B (A2)+,D1b",
+          "MULS.W (A2)+,D2",
+          "JSR 0xFFFF8030",
+          "RTS"
+        ],
+        "directly_established": "Raw byte is sign-extended to 16 bits, multiplied by the signed word carried by the descriptor stream, then written to the stream-selected GPR."
+      },
+      "runtime_checks": [
+        {
+          "display_transition": [
+            9,
+            10
+          ],
+          "raw_transition": [
+            "0x0C",
+            "0x0D"
+          ],
+          "gpr": "0x68",
+          "value24": [
+            "0x000600",
+            "0x000680"
+          ],
+          "evidence": "existing paired v05 probes; initial run-03 instruction dispatch confirms raw 0x0C, target GPR 0x68, multiplier 0x0080 and output 0x000600"
+        }
+      ],
+      "coverage": "Exact arithmetic is statically recovered for legal descriptor domain 0..127. Existing dynamic evidence confirms raw 0x0C and adjacent 0x0D only; no complete runtime sweep is claimed."
+    }
+  ],
+  "shared_dispatch": {
+    "pc": "0x0071C2",
+    "dispatch_table_base": "0xFFFF8048",
+    "selector_0B_target": "0xFFF97A4E",
+    "selector_0C_target": "0xFFF97A66",
+    "state_base": "0x02A6EA"
+  },
+  "provenance": {
+    "os_version": "3.53",
+    "architecture": "Motorola 68000 big-endian",
+    "ghidra_version": "12.1.4",
+    "code_image": {
+      "path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+      "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+      "mapping_base": "0xFFF80000",
+      "kind": "interleaved boot ROM, not floppy OS payload"
+    },
+    "dispatch_log": {
+      "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log",
+      "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+    },
+    "descriptor_report": {
+      "path": "/home/gamer/research/private-results/asr10-pass-b-fxesp-descriptor-analysis-20261127/REPORT.md",
+      "sha256": "0a3a7021acf44151b45cb9d6bfdf876a18f970700d419d2d71f3071249a88a06"
+    },
+    "detune_rate_probe": {
+      "path": "/home/gamer/research/private-results/asr10-factory-dsp-parameter-mapping-v5/probes/slot-01-var1-detune-rate.log",
+      "sha256": "8299a171016d76fd8db7326d83bf4d9431cf503795a5d4159005fa55d30ab7ab"
+    },
+    "detune_amount_probe": {
+      "path": "/home/gamer/research/private-results/asr10-factory-dsp-parameter-mapping-v5/probes/slot-01-var1-detune-amt.log",
+      "sha256": "3c9c01183ed2df2f94dcce4bba95bf6bb5ece1122c35043ab29095f769b939e7"
+    },
+    "boot_rom_note": "Earlier handler/import reports that mapped the OS floppy payload at 0xFFF80000 are not valid source attribution for FFF97xxx code. This artifact uses the locally mapped interleaved boot ROM."
+  }
+}
