@@ -1,0 +1,63 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x18",
+  "title": "Signed scale, streamed word bias, increment, and Q23 shift",
+  "classification": {
+    "calculator": true,
+    "parameter_copy": false,
+    "operation": "signed 16-bit multiplication by 0x2C, low-word stream bias and increment, then longword shift left 8",
+    "evidence_scope": "correct-image instruction decode and one runtime request/commit/DSP-use match"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "architecture": "Motorola 68000 big-endian",
+    "handler_entry": "0xFFF979E0",
+    "handler_end_exclusive": "0xFFF979F4",
+    "handler_length_bytes": 20,
+    "handler_sha256": "185483a05bc63adc08078ddb0e36f603366fb964a454980c42530e4d00b9ffa9"
+  },
+  "handler_behavior": {
+    "raw_source": "16-bit word at A6",
+    "scale_operation": "signed MULS.W by immediate 0x002C",
+    "operation_stream": ["one destination GPR byte", "one 16-bit bias word"],
+    "post_multiply_operations": ["ADD.W stream bias to D2 low word", "ADDQ.W #1 to D2 low word", "ASL.L #8,D2"],
+    "explicit_clamp": false,
+    "rom_table_access": false,
+    "parameter_state_write": false,
+    "legal_raw_domain_and_bias_semantics": "not established"
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+    "trace_sha256": "7fb7201e5a4ad0da3d1f18afdc264d7cbdddfb002aafb78aa79a73a7e73c3f35",
+    "transaction_context": "slot 05, Variation 1; panel label BUS1 DELAY MIX 25 -> 26; temporal correlation only",
+    "dispatch": {
+      "cycles": 551684966,
+      "selector": "0x18",
+      "target": "0xFFF979E0",
+      "descriptor_a3": "0x02A4C0",
+      "a6": "0x02A5B4",
+      "stream_prefix": "18 0B 00 00",
+      "raw_word_at_a6": "0x015E",
+      "destination_gpr": "0x0B",
+      "bias_word": "0x0000"
+    },
+    "sample_calculation": "(350 * 44 + 0 + 1) << 8 = 0x3C2900",
+    "output": {
+      "host_request": "0x3C2900",
+      "register_commit": "0x3C2900",
+      "dsp_first_use": "0x3C2900",
+      "dsp_value_match": true
+    }
+  },
+  "coverage_context": {
+    "coordinator_triage_effect_count": 2,
+    "coordinator_triage_field_label_count": 6,
+    "coordinator_triage_write_count": 15,
+    "counts_prove_uniform_semantics": false,
+    "raw_display_mapping_and_variation_dependencies": "not established",
+    "additional_runtime_samples_or_sweeps": false
+  }
+}
