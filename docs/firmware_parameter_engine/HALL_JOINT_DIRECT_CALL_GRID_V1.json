@@ -1,0 +1,805 @@
+{
+  "schema": "asr10.hall_selector03_05_direct_call_grid.v1",
+  "firmware_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+  "code_range_sha256": {
+    "selector05_wrapper": "f98bd540889c028d0385147d3979e73c83d0a0b0cb451e74b593063e4f7e20c2",
+    "selector03_joint_handler": "f38632e68b5af396247f27b8ed5f82ed8860f802e734dc07ae8c6e015321befc",
+    "selector03_coefficient_path": "2cad94a901705e5f17723091e57f85334459c4ba2b54cb048d3720f716572dec",
+    "shared_coefficient_helper": "ef706de6146b97093922a2533160d177ad82eca2a144bf0f45c54dc18212bb23"
+  },
+  "operation_stream_scope": {
+    "enabled": "nonzero coefficient flag",
+    "decay_floor": "0x0C",
+    "decay_ceiling": "0x4C",
+    "coefficient_destinations": [
+      "0x03",
+      "0x04",
+      "0x05"
+    ]
+  },
+  "grid": {
+    "decay_raw_bytes": [
+      "0x00",
+      "0x34",
+      "0x35",
+      "0x7F"
+    ],
+    "lfd_raw_bytes": [
+      "0x80",
+      "0xCB",
+      "0xCC",
+      "0x00",
+      "0x06",
+      "0x07",
+      "0x08",
+      "0x4C",
+      "0x7F"
+    ]
+  },
+  "direct_original_68000_calls_per_pair": [
+    "selector 0x03 handler 0xFFF9792C",
+    "selector 0x05 wrapper 0xFFF97922"
+  ],
+  "grid_cases": [
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": -128,
+      "lfd_raw_byte": "0x80",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": -53,
+      "lfd_raw_byte": "0xCB",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": -52,
+      "lfd_raw_byte": "0xCC",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": 0,
+      "lfd_raw_byte": "0x00",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x000000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": 6,
+      "lfd_raw_byte": "0x06",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x060000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x060000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": 7,
+      "lfd_raw_byte": "0x07",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x070000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x070000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": 8,
+      "lfd_raw_byte": "0x08",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x080000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x080000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": 76,
+      "lfd_raw_byte": "0x4C",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x4C0000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x4C0000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x00",
+      "lfd_raw_signed": 127,
+      "lfd_raw_byte": "0x7F",
+      "direct_selector03": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x7F0000",
+        "0x6E": "0x000000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x0C0000",
+        "0x04": "0xF40000",
+        "0x05": "0x7EDFFF",
+        "0x5B": "0x7F0000",
+        "0x6E": "0x000000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": -128,
+      "lfd_raw_byte": "0x80",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0xCC0000",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0xCC0000",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": -53,
+      "lfd_raw_byte": "0xCB",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0xCC0000",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0xCC0000",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": -52,
+      "lfd_raw_byte": "0xCC",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0xCC0034",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0xCC0034",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": 0,
+      "lfd_raw_byte": "0x00",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x000034",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x000034",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": 6,
+      "lfd_raw_byte": "0x06",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x060034",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x060034",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": 7,
+      "lfd_raw_byte": "0x07",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x070034",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x070034",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": 8,
+      "lfd_raw_byte": "0x08",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x080034",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x080034",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": 76,
+      "lfd_raw_byte": "0x4C",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x4B0034",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x4B0034",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x34",
+      "lfd_raw_signed": 127,
+      "lfd_raw_byte": "0x7F",
+      "direct_selector03": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x4B0034",
+        "0x6E": "0x340000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x340000",
+        "0x04": "0xCC0000",
+        "0x05": "0x6ADFFF",
+        "0x5B": "0x4B0034",
+        "0x6E": "0x340000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": -128,
+      "lfd_raw_byte": "0x80",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0xCB0000",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0xCB0000",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": -53,
+      "lfd_raw_byte": "0xCB",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0xCB0035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0xCB0035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": -52,
+      "lfd_raw_byte": "0xCC",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0xCC0035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0xCC0035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": 0,
+      "lfd_raw_byte": "0x00",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x000035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x000035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": 6,
+      "lfd_raw_byte": "0x06",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x060035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x060035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": 7,
+      "lfd_raw_byte": "0x07",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x070035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x070035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": 8,
+      "lfd_raw_byte": "0x08",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x080035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x080035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": 76,
+      "lfd_raw_byte": "0x4C",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x4A0035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x4A0035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x35",
+      "lfd_raw_signed": 127,
+      "lfd_raw_byte": "0x7F",
+      "direct_selector03": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x4A0035",
+        "0x6E": "0x350000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x350000",
+        "0x04": "0xCB0000",
+        "0x05": "0x6A0DFF",
+        "0x5B": "0x4A0035",
+        "0x6E": "0x350000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": -128,
+      "lfd_raw_byte": "0x80",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x810000",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x810000",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": -53,
+      "lfd_raw_byte": "0xCB",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0xCB007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0xCB007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": -52,
+      "lfd_raw_byte": "0xCC",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0xCC007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0xCC007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": 0,
+      "lfd_raw_byte": "0x00",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": 6,
+      "lfd_raw_byte": "0x06",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": 7,
+      "lfd_raw_byte": "0x07",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": 8,
+      "lfd_raw_byte": "0x08",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": true
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": 76,
+      "lfd_raw_byte": "0x4C",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    },
+    {
+      "decay_raw": "0x7F",
+      "lfd_raw_signed": 127,
+      "lfd_raw_byte": "0x7F",
+      "direct_selector03": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "selector05_wrapper": {
+        "0x03": "0x4C0000",
+        "0x04": "0xB40000",
+        "0x05": "0x52DFFF",
+        "0x5B": "0x00007F",
+        "0x6E": "0x7F0000"
+      },
+      "matches_independent_os_capture": false
+    }
+  ],
+  "zero_flag_gate": {
+    "coefficient_flag": "0x00",
+    "writes": {
+      "0x5B": "0x080034",
+      "0x6E": "0x340000"
+    },
+    "suppressed_gprs": [
+      "0x03",
+      "0x04",
+      "0x05"
+    ]
+  },
+  "existing_os_validation": {
+    "decay_sweep_log_sha256": "eedb43a1278cd7f179a8b596c583882a8935e19c1c7e9be1247e9a0df9f2a8cd",
+    "decay_sweep_checked_groups": 210,
+    "decay_sweep_distinct_decay_raw_bytes": 128,
+    "decay_sweep_raw_min_max": [
+      0,
+      127
+    ],
+    "decay_sweep_coefficient_triple_mismatches": 0,
+    "decay_sweep_note": "Read-only correlated GPR6E/5B/03/04/05 groups from the already captured range log; not a new sweep.",
+    "lfd_sweep_log_sha256": "878f885b556200f93126a131d5385bf841ac698a9bf5b5fbe68c232c57d42b57",
+    "lfd_sweep_completed_steps_at_decay_0x34": 385,
+    "lfd_sweep_5b_formula_mismatches": 0,
+    "joint_grid_evidence_sha256": "f2ac429a1ebc64a16b0abbdd01f75ae91a2113b0182b64e718ab2ff07e38f338",
+    "joint_grid_full_groups_checked": [
+      "0x34/0x08",
+      "0x34/0x07",
+      "0x35/0x08",
+      "0x35/0x07",
+      "0x35/0x06"
+    ],
+    "joint_grid_scope": "HALL Variation 1 only; three matched-checkpoint captures and a small parameter interaction grid."
+  },
+  "interpretation": "Direct calls show the 03/04/05 coefficient triple is the shared 0xFFF97998 calculation applied to the stream-clamped DECAY raw (0x0C..0x4C). Selector 0x03 and selector 0x05 wrapper paths agree for sampled pairs; the 6E/5B pair is computed separately from raw DECAY plus signed LFD. This is bounded to the tested HALL Variation-1 operation stream.",
+  "limits": [
+    "The grid is a direct 68000 execution of the verified OS handlers with the captured Variation-1 operation-stream bounds; it is not a new panel sweep.",
+    "Only listed values are directly sampled; no cross-variation or all-50 effect generalization."
+  ]
+}
