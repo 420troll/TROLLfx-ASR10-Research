@@ -2036,6 +2036,24 @@
         "same_bytes_on_up_and_down": true
       },
       "body_gap": "CLOSED for this single ROM-14 transaction; no formula/generalization claim."
+    },
+    "detune_rate_private_rom_oracle": {
+      "commit": "38cf2853e567c32b00663cfd60ea1637f55540b9",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_DETUNE_RATE_ROM_ORACLE_V1.json",
+      "sha256": "76fa76f53b839f0577404426f0f0ea9490c82955ec4b59e12e758febf29e55b1",
+      "executable": "tools/original_os_reference/hall_detune_rate_rom.py",
+      "mapping": "Verify both private ROM chip hashes, interleave high/low ROM image, then read 100 BE words at CPU FFF856D6 / image offset 0x56D6 as GPR6A outputs.",
+      "validation": "All 100 ROM table words match captured GPR6A reference outputs exactly; modified-chip hash rejection tested.",
+      "raw_display_anchors": {
+        "raw_1A": "display/index 26",
+        "raw_1B": "display/index 27"
+      },
+      "limits": [
+        "Raw/display index alignment is directly confirmed only at 0x1A and 0x1B.",
+        "No variation or legal-range generalization beyond available evidence.",
+        "Private ROM chip bytes are not committed."
+      ]
     }
   },
   "firmware_decode_corrections": [
