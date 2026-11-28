@@ -564,6 +564,46 @@
         "This confirms packed state for these samples, not the complete joint coefficient formula or display-to-raw conversion.",
         "Direct DSP first-use timing is unmeasured; normal trace timing remains separate."
       ]
+    },
+    "selector0a_hfd_probe": {
+      "routine": "FFF97A2C selector-0A HFD raw-to-register calculation",
+      "commit": "2c74aa0c45ca68ca51fddc73b1d24ec93f8c8a03",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR0A_HFD_DIRECT_CALL_V1.json",
+      "sha256": "a95b36be7d725ba0c9329e15aefd41bad421456452efa1220f3f7b29256ccb1a",
+      "descriptor_operation_bytes": "0A 6D 6C 00",
+      "direct_test_points": [
+        {
+          "raw": "00",
+          "ordered_writes": [
+            "6D=000000",
+            "6C=7FFFFF"
+          ]
+        },
+        {
+          "raw": "29",
+          "ordered_writes": [
+            "6D=290000",
+            "6C=56FFFF"
+          ],
+          "comparison": "matches original OS HFD 31->32 capture"
+        },
+        {
+          "raw": "7F",
+          "ordered_writes": [
+            "6D=7F0000",
+            "6C=00FFFF"
+          ]
+        }
+      ],
+      "equations_tested": [
+        "GPR6D = raw << 16",
+        "GPR6C = 0x7FFFFF - (raw << 16)"
+      ],
+      "limitations": [
+        "Three raw points only; no complete 128-state direct sweep.",
+        "No DSP first-use timing or direct audio test; normal OS raw-to-register samples are separately documented."
+      ]
     }
   }
 }
