@@ -1,0 +1,244 @@
+{
+  "schema": "openasr.asremu_incremental_calculation_handoff.v1",
+  "generated_utc_date": "2026-11-28",
+  "source_repository": "https://github.com/420troll/TROLLfx-ASR10-Research",
+  "evidence_policy": "Each mapping separates static original-OS calculation evidence, runtime invocation evidence, DSP commit/use evidence, and unverified display conversion. Linked source commits contain the complete evidence and checksums.",
+  "all50_selector_triage": {
+    "commit": "8f9a14e",
+    "branch": "research/asr10-hardware-functional-gap",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR_COVERAGE_TRIAGE_ALL50_V1.json",
+    "artifact_sha256": "b3c7ec39ce413291b30e3c5e6483719ac705547d787f2401ff40ce89fbfbe4bb",
+    "summary": {
+      "factory_effects_with_selector_observation": 49,
+      "selectors_ranked": 26,
+      "highest_observed_write_volume_selector": "09",
+      "highest_observed_write_volume": 694,
+      "highest_field_name_reach": 78
+    },
+    "limitation": "Observed reach and write volume prioritize investigation; neither proves per-field causality nor shared formula reuse."
+  },
+  "calculations": [
+    {
+      "parameter_group": "HALL DECAY and LOW FREQ DECAY",
+      "effect_variation": "ROM-01 HALL REVERB, Variation 1",
+      "selector": "03",
+      "evidence_status": "runtime confirmed for one joint state; no complete multidimensional formula/domain claim",
+      "observed_state": {
+        "lcd_decay_before": 40,
+        "lcd_decay_after_up": 41,
+        "lcd_lfd": "+6",
+        "raw_decay": "0x34",
+        "raw_lfd": "0x08"
+      },
+      "writes_and_first_use": [
+        {
+          "gpr": "6E",
+          "value_24": "340000",
+          "request_cycle": 447513966,
+          "commit_cycle": 447513966,
+          "first_use_cycle": 447514396,
+          "first_use_frame": 904370,
+          "request_frame": 904369,
+          "dsp_pc": "1F"
+        },
+        {
+          "gpr": "5B",
+          "value_24": "080034",
+          "request_cycle": 447515386,
+          "commit_cycle": 447515386,
+          "first_use_cycle": 447515472,
+          "first_use_frame": 904372,
+          "request_frame": 904371,
+          "dsp_pc": "20"
+        },
+        {
+          "gpr": "03",
+          "value_24": "340000",
+          "request_cycle": 447517012,
+          "commit_cycle": 447517012,
+          "first_use_cycle": 447517098,
+          "first_use_frame": 904375,
+          "request_frame": 904374,
+          "dsp_pc": "03"
+        },
+        {
+          "gpr": "04",
+          "value_24": "CC0000",
+          "request_cycle": 447518360,
+          "commit_cycle": 447518360,
+          "first_use_cycle": 447518722,
+          "first_use_frame": 904378,
+          "request_frame": 904377,
+          "dsp_pc": "04"
+        },
+        {
+          "gpr": "05",
+          "value_24": "6ADFFF",
+          "request_cycle": 447519708,
+          "commit_cycle": 447519708,
+          "first_use_cycle": 447519794,
+          "first_use_frame": 904380,
+          "request_frame": 904379,
+          "dsp_pc": "05"
+        }
+      ],
+      "shared_helper": {
+        "routine": "FFF97998",
+        "input_d2": "0x3400",
+        "candidate_outputs": [
+          "340000",
+          "CC0000",
+          "6ADFFF"
+        ],
+        "status": "Executed instruction trace confirms exact arithmetic and outputs for this input only."
+      },
+      "source": {
+        "commit": "7e87c643562991e1895a1aec7aa84c12432b48ca",
+        "branch": "research/asr10-hardware-functional-gap",
+        "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json",
+        "sha256": "bd3cf0f789fcd8e643eda0ab79ac0c57b0f1d6479b474d14777038755529394e"
+      }
+    },
+    {
+      "parameter_group": "HALL PRE-DELAY TIME",
+      "effect_variation": "ROM-01 HALL REVERB, Variation 1",
+      "selector": "07",
+      "mapping": "GPR = ((raw_word * 30 + signed_operation_offset + 1) << 8) & 0xFFFFFF, under captured legal-domain word semantics",
+      "observed_second_write": {
+        "destination_gpr": "08",
+        "raw_word": "001E",
+        "offset_word": "8501",
+        "value_24": "888600",
+        "request_cycle": 455267930,
+        "commit_cycle": 455267930,
+        "first_use_cycle": 455268434,
+        "first_use_frame": 918807
+      },
+      "limitations": [
+        "Offset 0x8501 is directly present in the hashed descriptor capture; the second runtime trace's operand-read event was beyond its capped memory-event window.",
+        "No complete-domain acoustic or unit conversion claim."
+      ],
+      "source": {
+        "commit": "7e87c643562991e1895a1aec7aa84c12432b48ca",
+        "branch": "research/asr10-hardware-functional-gap",
+        "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json"
+      }
+    },
+    {
+      "parameter_group": "HALL DETUNE RATE and DETUNE AMOUNT",
+      "effect_variation": "ROM-01 HALL REVERB, Variation 1",
+      "selectors": [
+        {
+          "selector": "0B",
+          "parameter": "DETUNE RATE",
+          "raw_domain": [
+            0,
+            99
+          ],
+          "mapping": "GPR6A = big_endian_u16(boot_rom[FFF856D6 + 2*raw])",
+          "runtime_examples": [
+            {
+              "raw": "1A",
+              "gpr6a": "000873"
+            },
+            {
+              "raw": "1B",
+              "gpr6a": "000937"
+            }
+          ]
+        },
+        {
+          "selector": "0C",
+          "parameter": "DETUNE AMOUNT",
+          "raw_domain": [
+            0,
+            127
+          ],
+          "mapping": "GPR68 = sign_extend_i8(raw) * sign_extend_i16(0x0080)",
+          "runtime_examples": [
+            {
+              "raw": "0C",
+              "gpr68": "000600"
+            },
+            {
+              "raw": "0D",
+              "gpr68": "000680"
+            }
+          ]
+        }
+      ],
+      "evidence_status": "Correct boot-ROM decode; static calculation plus runtime examples. No complete dynamic sweep or variation generalization.",
+      "source": {
+        "commit": "44c7e4777355be76410cfa9d0619da237d624ed2",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/HALL_DETUNE_RATE_AMOUNT_MAPPING_V1.json",
+        "sha256": "390fb66a592abb90b3d8de2d3ec113bfbd8a0814eac71a5065744960883186e1"
+      }
+    },
+    {
+      "parameter_group": "HALL HI FREQ DAMPING and HI FREQ BANDWIDTH",
+      "effect_variation": "ROM-01 HALL REVERB, Variation 1",
+      "selector": "0A",
+      "mapping": "ordered outputs raw<<16 and 0x7FFFFF-(raw<<16)",
+      "targets": {
+        "HFD": [
+          "6D",
+          "6C"
+        ],
+        "BANDWIDTH": [
+          "02",
+          "00"
+        ]
+      },
+      "runtime_examples": {
+        "HFD_raw_29": [
+          "290000",
+          "56FFFF"
+        ],
+        "HFD_raw_28": [
+          "280000",
+          "57FFFF"
+        ],
+        "BANDWIDTH_raw_70": [
+          "700000",
+          "0FFFFF"
+        ],
+        "BANDWIDTH_raw_6F": [
+          "6F0000",
+          "10FFFF"
+        ]
+      },
+      "other_register_observation": "0x7C/0x7D writes are on selector-02 return/operation-stream path; not selector-0A outputs.",
+      "evidence_status": "Correct boot-ROM decode with runtime commit/DSP-use examples; mapping is raw-to-register only, not display-to-raw or fidelity proof.",
+      "source": {
+        "commit": "574d54c460a39fbc6d2d281475b4de95ffc97420",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR0A_BOOTROM_REVALIDATION_V1.json",
+        "sha256": "0eb17adeeacf71185de3614d3163e9eaa83dcc65845a346e8858ea5e430f2c71"
+      }
+    }
+  ],
+  "raw_state_evidence": {
+    "hall_lfd_display_to_raw": {
+      "commit": "aa40f23189ac18ab447052758e3af10b57e217f4",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_LFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json",
+      "sha256": "ede519f0a3f0801e3ee55e3f78b366d139d2a9d0794765e794221441b18dce19",
+      "coverage": "199 display values; directional arrival raw bytes and segment-start states kept separate; 53 display values have two distinct directional raw bytes.",
+      "limitation": "This is an observation table, not a signed-linear formula."
+    },
+    "unresolved_no_display_observations": {
+      "audit_commit": "f4cfa14a84a72f05777af255bfc8f65cbdabeb51",
+      "counts": {
+        "total": 233,
+        "no_correlated_host_write": 151,
+        "commits_without_changed_registers": 66,
+        "changed_registers_with_unchanged_lcd": 16
+      },
+      "limitation": "No raw RAM snapshot, cursor/underline evidence, or down-trace is present to prove whether a case is display-only, saturated, or a navigation/timing issue.",
+      "private_machine_artifact_sha256": "95aa90186d077e1f336f1f9b93705dc05b6e9d3697bc6ab56d40541afe28fcb9",
+      "summary_path": "docs/hall_interaction_recovery/NO_DISPLAY_AND_LFD_RAW_AUDIT_V1.md"
+    }
+  },
+  "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only."
+}

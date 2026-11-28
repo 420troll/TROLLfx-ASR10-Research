@@ -32,9 +32,12 @@ python3 -m unittest tests.parameter_controls.test_hall_selector03_bounded_runtim
 
 The all-50 index was generated from the private dataset at `/home/gamer/research/private-results/asr10-resumable-discovery-20261127/factory-parameter-discovery-v1.json` (SHA-256 `30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484`). Raw traces and ROM/firmware payloads remain private.
 
-The focused HALL handler follow-up is in `HALL_SELECTOR_07_0B_0C_ROUTINE_STATUS_V1.json`. Its previous static `FFF979CC` attribution is superseded by the active bounded runtime trace investigation; a new trace reports the same parameter callback dispatching both GPR01 and GPR08 through selector 07, with operand verification still in progress. Selector 0B/0C target and GPR identities remain observations pending boot-ROM-backed execution evidence. Validate the artifact schema/tests with:
+The previous static selector-07 / selector-0B/0C interpretations in `HALL_SELECTOR_07_0B_0C_ROUTINE_STATUS_V1.json` are historical and superseded. The current bounded runtime report confirms selector 07 runs twice for HALL PRE-DELAY, targeting GPR01 and GPR08; it also captures the second raw word, descriptor offset and DSP first-use. The separate `research/asr10-parameter-engine-hall-trace` branch contains the corrected boot-ROM selector-0A decode for HFD/BANDWIDTH and the selector-0B/0C DETUNE mappings. An aggregate, machine-readable handoff points to these exact commits and hash-bound artifacts at `INCREMENTAL_ASREMU_HANDOFF_V1.json`.
+
+Validate the aggregate handoff and current trace with:
 
 ```sh
-python3 -m jsonschema -i docs/firmware_parameter_engine/HALL_SELECTOR_07_0B_0C_ROUTINE_STATUS_V1.json docs/firmware_parameter_engine/hall_selector_07_0b_0c_routine_status.schema.json
-python3 -m unittest tests.parameter_controls.test_hall_selector_07_0b_0c_routine_status
+python3 -m json.tool docs/firmware_parameter_engine/INCREMENTAL_ASREMU_HANDOFF_V1.json >/dev/null
+python3 -m jsonschema -i docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json docs/firmware_parameter_engine/hall_selector03_bounded_runtime_trace.schema.json
+python3 -m unittest tests.parameter_controls.test_hall_selector03_bounded_runtime_trace tests.parameter_controls.test_existing_handler_fingerprint_groups tests.parameter_controls.test_pass_a_all50_handler_fingerprint_index tests.parameter_controls.test_selector_coverage_triage
 ```
