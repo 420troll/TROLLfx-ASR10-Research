@@ -36,6 +36,8 @@ python3 -m unittest tests.parameter_controls.test_hall_selector03_bounded_runtim
 python3 -m json.tool docs/firmware_parameter_engine/FFF97998_DIRECT_CALL_PROBE_V1.json >/dev/null
 ```
 
+`HALL_SELECTOR07_PREDLAY_DIRECT_CALL_V1.json` provides a fixed selector-07 counterpart: raw `0x001e` with the captured operation bytes `07 08 85 01` yields GPR08=`0x888600` and reaches its private sentinel, matching the normal OS write. It makes no DSP first-use claim for the direct call. Both fixed probes are indexed in the ASRemu handoff.
+
 `HALL_SELECTOR07_PREDLAY_DIRECT_CALL_V1.json` extends that experiment only for the fixed captured selector-07 PRE-DELAY operation: raw word `0x001e`, operation bytes `07:08:85:01`, and GPR08 result `0x888600`. The separate `--probe-fff979cc <seconds>` option runs FFF979CC against private RAM inputs and a terminal sentinel, leaving the existing FFF97998 probe unchanged. The direct host write matches the normal OS request/commit value. Only the normal OS transaction has a first-DSP-use observation; the direct probe makes no first-use claim. Validate both records with:
 
 ```sh

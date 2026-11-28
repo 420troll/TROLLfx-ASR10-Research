@@ -422,6 +422,23 @@
       "Each probe still boots/navigates the OS; existing .esp files do not checkpoint 68000 state.",
       "The probe mutates a disposable emulator process and terminates at a private RAM sentinel."
     ],
-    "commit": "c2bacb14a9db393861281a95bb6bf162683d9ce1"
+    "commit": "c2bacb14a9db393861281a95bb6bf162683d9ce1",
+    "additional_probe": {
+      "routine": "FFF979CC selector 07 PRE-DELAY",
+      "commit": "e63364f5dd4bdaa32d2b335506c5d80facaa595d",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR07_PREDLAY_DIRECT_CALL_V1.json",
+      "sha256": "17db7630ce32b92976aa5e9b0f7465bfa23f4852b88da2060e0018b6e8f56df3",
+      "test_input": {
+        "raw_word": "001E",
+        "operation_bytes": "07 08 85 01"
+      },
+      "result": {
+        "destination_gpr": "08",
+        "value_24": "888600",
+        "terminal_sentinel_reached": true
+      },
+      "comparison": "Matches the normal OS HALL Variation 1 selector-07 runtime output. Direct DSP first-use is not measured; normal-path first-use is recorded separately."
+    }
   }
 }
