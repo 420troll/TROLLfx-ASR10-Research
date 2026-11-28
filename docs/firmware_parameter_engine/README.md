@@ -127,3 +127,11 @@ python3 -m unittest tests.parameter_controls.test_selector16_byte_broadcast_refe
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR16_BYTE_BROADCAST_EXECUTABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector16_byte_broadcast_reference.py 0x7f 0x88
 ```
+
+`SELECTOR19_REPEATED_BYTE_NEGATION_EXECUTABLE_REFERENCE_V1.json` models selector `19`'s repeated-byte construction followed by full-width `NEG.L`, then the host helper's low-24-bit output. Tests exhaust all 256 possible input bytes and check initial-D2 independence. The slot-38 runtime sample raw `11` to GPR `8A` matches request, commit, and DSP first use at `EEEEEF`. The effect field's meaning and its legal raw range remain unverified. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector19_repeated_byte_negation_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR19_REPEATED_BYTE_NEGATION_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector19_repeated_byte_negation_reference.py 0x11 0x8a
+```
