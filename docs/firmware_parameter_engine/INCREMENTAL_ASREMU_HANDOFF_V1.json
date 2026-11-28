@@ -1435,6 +1435,31 @@
       "limits": [
         "Exhaustive handler-byte arithmetic does not establish legal parameter states or musical meaning."
       ]
+    },
+    "selector15_unsigned_scale_bias_reference": {
+      "commit": "4e75f2cd48352ac387e076f1e890c803b8c4bafa",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR15_UNSIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "7d295abf25486aa3b7b814817997ff94acc27c4ee326a0136f766c4cdde32cae",
+      "executable": "tools/original_os_reference/selector15_unsigned_scale_bias_reference.py",
+      "validated_tuple": {
+        "raw": "19",
+        "destination_gpr": "68",
+        "scale": "01FC",
+        "bias": "0000",
+        "intermediates": [
+          "MULU.W/LSR.L -> 319C",
+          "ADD.W -> 319C",
+          "ADDQ.W -> 319D",
+          "ASL.L -> 006400"
+        ],
+        "output": "006400",
+        "runtime_request_commit_dsp_use_match": true
+      },
+      "limits": [
+        "The executable accepts only the one captured tuple.",
+        "Bias meaning, field semantics, and legal range remain unknown."
+      ]
     }
   },
   "firmware_decode_corrections": [
