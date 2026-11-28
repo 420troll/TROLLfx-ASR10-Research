@@ -1,0 +1,65 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x15",
+  "title": "Unsigned raw-scale product with bias and Q23 shift",
+  "classification": {
+    "calculator": true,
+    "parameter_copy": false,
+    "operation": "unsigned multiply, logical right shift 7, low-word bias plus one, longword left shift 8",
+    "evidence_scope": "correct-image instruction decode and one runtime request/commit/DSP-use match"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "architecture": "Motorola 68000 big-endian",
+    "handler_entry": "0xFFF979F4",
+    "handler_end_exclusive": "0xFFF97A0A",
+    "handler_length_bytes": 22,
+    "handler_sha256": "2c602c32717a04a742c88b57aa3c524221590ec1aa8f91eb284a66ca35f25063"
+  },
+  "handler_behavior": {
+    "raw_source": "unsigned byte at A6",
+    "scale_source": "unsigned 16-bit word consumed from A2 after destination byte",
+    "post_multiply": ["LSR.L #7", "ADD.W next A2 word to D2 low word", "ADDQ.W #1", "ASL.L #8"],
+    "destination_source": "first byte consumed from A2",
+    "explicit_clamp": false,
+    "rom_table_access": false,
+    "parameter_state_write": false,
+    "bias_semantics_and_legal_domain": "not established"
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+    "trace_sha256": "2bfc84b7f0374b8b8a0171c4684dadf28d4368390570129518c2222dc3794fb0",
+    "transaction_context": "slot 08, Variation 1; panel label BUS1 REVERB MIX 25 -> 26; temporal correlation only",
+    "dispatch": {
+      "cycles": 631202058,
+      "selector": "0x15",
+      "target": "0xFFF979F4",
+      "descriptor_a3": "0x02A540",
+      "a6": "0x02A7CE",
+      "stream_prefix": "15 68 01 FC",
+      "raw_byte_at_a6": "0x19",
+      "destination_gpr": "0x68",
+      "scale_word": "0x01FC",
+      "bias_word": "0x0000"
+    },
+    "calculation": "(25 * 508) >> 7 = 99; + 0 + 1 = 100; << 8 = 0x006400",
+    "output": {
+      "host_request": "0x006400",
+      "register_commit": "0x006400",
+      "dsp_first_use": "0x006400",
+      "dsp_value_match": true
+    },
+    "later_same_transaction_group_writes_attributed_to_selector": false
+  },
+  "coverage_context": {
+    "coordinator_triage_effect_count": 1,
+    "coordinator_triage_field_label_count": 2,
+    "coordinator_triage_write_count": 3,
+    "counts_prove_field_semantics": false,
+    "display_raw_mapping_and_variation_dependencies": "not established",
+    "new_capture_or_sweep": false
+  }
+}
