@@ -1,0 +1,163 @@
+{
+  "schema": "asr10.selector0b.retained_capture_rom_summary.v1",
+  "status": "audited-retained-captures-no-new-sweeps",
+  "scope": {
+    "capture_root_relative": ".",
+    "variation": 1,
+    "selector": "0x0B",
+    "primary_destination_gpr": "0x6A",
+    "raw_snapshot_rule": "requires executed ESP_PARAM_MEM read at PC FFF97A50, address equal to dispatch A6, size 1",
+    "display_labels_used_as_raw": false,
+    "raw_alignment_claim": "No LCD/display string was used as a raw index; only handler memory reads were compared."
+  },
+  "source_manifest": {
+    "summary_catalog_sha256": "30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484",
+    "transaction_files_scanned": 92,
+    "unique_transaction_file_contents": 91,
+    "identical_copy_file_count": 1,
+    "manifest_sha256": "4038175711dfa42320cc091da91e7a276974d7363f09e8e08c5099ffe04fc40c"
+  },
+  "rom_table": {
+    "cpu_address": "0xFFF856D6",
+    "entry_count": 100,
+    "slice_sha256": "d0e783c5da7e386371220942f237b36235825783fb10dae456bdb114554f5d90",
+    "rom_tool": "tools/original_os_reference/hall_detune_rate_rom.py"
+  },
+  "totals": {
+    "selector0b_dispatches": 49,
+    "records_with_gpr6a_destination": 32,
+    "records_with_other_destination": 17,
+    "gpr6a_records_with_direct_raw_and_output": 30,
+    "gpr6a_exact_rom_matches": 30,
+    "gpr6a_rom_mismatches": 0,
+    "gpr6a_missing_raw_or_output": 2,
+    "gpr6a_raw_indices_outside_0_to_99": 0,
+    "other_destination_records_with_direct_raw_and_output": 17
+  },
+  "effect_summaries": [
+    {
+      "slot": 2,
+      "effect": "44KHZ REVERB",
+      "variation": 1,
+      "selector0b_gpr6a_transactions": 3,
+      "direct_raw_output_comparisons": 3,
+      "rom_matches": 3,
+      "rom_mismatches": 0,
+      "missing_raw_or_output": 0,
+      "observed_raw_index_count": 2,
+      "observed_raw_indices": [
+        20,
+        21
+      ],
+      "non_6a_selector0b_transactions": 0
+    },
+    {
+      "slot": 3,
+      "effect": "ROOM REVERB",
+      "variation": 1,
+      "selector0b_gpr6a_transactions": 6,
+      "direct_raw_output_comparisons": 6,
+      "rom_matches": 6,
+      "rom_mismatches": 0,
+      "missing_raw_or_output": 0,
+      "observed_raw_index_count": 2,
+      "observed_raw_indices": [
+        26,
+        27
+      ],
+      "non_6a_selector0b_transactions": 0
+    },
+    {
+      "slot": 6,
+      "effect": "CHORUS+REVRB",
+      "variation": 1,
+      "selector0b_gpr6a_transactions": 6,
+      "direct_raw_output_comparisons": 6,
+      "rom_matches": 6,
+      "rom_mismatches": 0,
+      "missing_raw_or_output": 0,
+      "observed_raw_index_count": 2,
+      "observed_raw_indices": [
+        36,
+        37
+      ],
+      "non_6a_selector0b_transactions": 0
+    },
+    {
+      "slot": 7,
+      "effect": "PHASER+REVRB",
+      "variation": 1,
+      "selector0b_gpr6a_transactions": 6,
+      "direct_raw_output_comparisons": 6,
+      "rom_matches": 6,
+      "rom_mismatches": 0,
+      "missing_raw_or_output": 0,
+      "observed_raw_index_count": 2,
+      "observed_raw_indices": [
+        36,
+        37
+      ],
+      "non_6a_selector0b_transactions": 6
+    },
+    {
+      "slot": 8,
+      "effect": "FLANGER+REV",
+      "variation": 1,
+      "selector0b_gpr6a_transactions": 6,
+      "direct_raw_output_comparisons": 4,
+      "rom_matches": 4,
+      "rom_mismatches": 0,
+      "missing_raw_or_output": 2,
+      "observed_raw_index_count": 1,
+      "observed_raw_indices": [
+        36
+      ],
+      "non_6a_selector0b_transactions": 6
+    },
+    {
+      "slot": 10,
+      "effect": "CHOR+REV+DDL",
+      "variation": 1,
+      "selector0b_gpr6a_transactions": 3,
+      "direct_raw_output_comparisons": 3,
+      "rom_matches": 3,
+      "rom_mismatches": 0,
+      "missing_raw_or_output": 0,
+      "observed_raw_index_count": 2,
+      "observed_raw_indices": [
+        36,
+        37
+      ],
+      "non_6a_selector0b_transactions": 0
+    },
+    {
+      "slot": 12,
+      "effect": "DIST+CHO+REV",
+      "variation": 1,
+      "selector0b_gpr6a_transactions": 2,
+      "direct_raw_output_comparisons": 2,
+      "rom_matches": 2,
+      "rom_mismatches": 0,
+      "missing_raw_or_output": 0,
+      "observed_raw_index_count": 2,
+      "observed_raw_indices": [
+        30,
+        31
+      ],
+      "non_6a_selector0b_transactions": 2
+    }
+  ],
+  "limitations": [
+    "Captured file copies with byte-identical contents are reported as aliases and counted once in transaction results.",
+    "Only selector-0B operations targeting GPR 0x6A count as DETUNE RATE candidates. Other selector-0B destination registers are listed separately and not assigned DETUNE RATE semantics.",
+    "A match verifies the selector output against the local ROM table at the directly read raw byte. It does not prove display/raw identity, parameter name, DSP first-use, audio response, or Ensoniq fidelity.",
+    "The table comparison domain is its verified 100-word slice. Raw values outside 0..99 are reported without extrapolating adjacent ROM words."
+  ],
+  "generated_utc_date": "2026-11-28",
+  "generator": {
+    "path": "tools/original_os_reference/audit_selector0b_captured_transactions.py",
+    "sha256": "fe9faa97596e2828374ebd746c98f4290cf0fc2124018aa6d2e621eba4a96290",
+    "mode": "--compact"
+  },
+  "interpretation": "30/30 selector-0B\u2192GPR6A transactions with direct handler raw reads match the private OS ROM table across seven factory effects. This is cross-effect transform agreement, not proof of display identity or audio semantics."
+}
