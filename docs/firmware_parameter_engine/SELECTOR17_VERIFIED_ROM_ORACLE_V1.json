@@ -1,0 +1,99 @@
+{
+  "schema": "asr10.original_os.selector_local_rom_oracle.v1",
+  "title": "Selector 17 verified local-ROM complementary lookup oracle",
+  "status": "slot-44 raw 0x43 pair reproduced from hash-verified local OS table and matches captured DSP-use values",
+  "selector": {
+    "number": "0x17",
+    "entry": "0xFFF978E4",
+    "shared_table_body": "0xFFF97900",
+    "table_base": "0xFFFBAA02",
+    "table_bytes": 256,
+    "table_words": 128,
+    "table_file_offset": "0x3AA02",
+    "table_extraction": "image bytes [0x3AA02,0x3AB02), corresponding to logical address FFFBAA02 under the verified interleaved image mapping",
+    "formula": [
+      "i1 = raw",
+      "i2 = 127 - raw",
+      "v1 = BE16(table[2*i1 : 2*i1+2]) << 8",
+      "v2 = BE16(table[2*i2 : 2*i2+2]) << 8"
+    ],
+    "destination_order": "two sequential GPR target bytes consumed from A2; output 1 then output 2",
+    "index_domain": "0..127 is required to keep both complementary indices within the 128-word table; descriptor legal range is not established"
+  },
+  "required_input_hashes": {
+    "os_image_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "table_sha256": "fb9b4a640c185c4f5be2d43f4e12d840603c5a4b2322f8fb23142a65bda94cbf"
+  },
+  "slot44_runtime_sample": {
+    "effect_slot": 44,
+    "variation": 1,
+    "panel_context": "OUTPUT MIX 51->52; temporal correlation only",
+    "raw": "0x43",
+    "descriptor_a3": "0x02A59A",
+    "operation_stream": [
+      "0x17",
+      "0x72",
+      "0x71",
+      "0x00"
+    ],
+    "a6": "0x02A75F",
+    "table_offsets": [
+      "0x86",
+      "0x78"
+    ],
+    "table_addresses": [
+      "0xFFFBAA88",
+      "0xFFFBAA7A"
+    ],
+    "table_words": [
+      "0x5E57",
+      "0x5681"
+    ],
+    "outputs": [
+      {
+        "destination_gpr": "0x72",
+        "output": "0x5E5700",
+        "runtime_host_request_commit_and_dsp_use_match": "0x5E5700"
+      },
+      {
+        "destination_gpr": "0x71",
+        "output": "0x568100",
+        "runtime_host_request_commit_and_dsp_use_match": "0x568100"
+      }
+    ],
+    "provenance_transaction_json_sha256": "9a19c7591924744250d139f150293f3b261e59bbe06ebd1a5e3ff2226f2f7c37",
+    "application_status": "both writes match host request, commit, and DSP use"
+  },
+  "oracle_behavior": {
+    "input": "required --rom path plus raw and two streamed destination bytes",
+    "verification": "rejects image unless full-file SHA-256 matches expected OS image; independently rejects table unless extracted 256-byte SHA-256 matches",
+    "output_policy": "reports table words and derived outputs for the requested lookup only; does not copy table bytes into the repository"
+  },
+  "provenance": {
+    "source_mapping_artifact": {
+      "path": "/home/gamer/worktrees/asr10-parameter-engine-hall-trace/docs/firmware_parameter_engine/SELECTOR17_COMPLEMENTARY_TABLE_LOOKUP_V1.json",
+      "sha256": "a664c68da7fefb55224f57e811139b65a43e8df86c45924c9927447153e9dbb9"
+    },
+    "private_runtime_transaction": {
+      "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "sha256": "9a19c7591924744250d139f150293f3b261e59bbe06ebd1a5e3ff2226f2f7c37"
+    },
+    "private_rom_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "private_assets_committed": false
+  },
+  "implementation_hashes": [
+    {
+      "path": "tools/original_os_reference/selector17_verified_rom_oracle.py",
+      "sha256": "bdffea9a4578fa74551e7aac3eafb9b76b897f24e4ae16004e54e68695a8e70a"
+    },
+    {
+      "path": "tests/parameter_controls/test_selector17_verified_rom_oracle.py",
+      "sha256": "a4f00561e3ed09fa48119ed06e7da8cafeda5d640dc83128d9b0f72dbbce329e"
+    }
+  ],
+  "limits": [
+    "The allowed index range is a table-address safety requirement, not a claim about the effect descriptor legal range or display range.",
+    "Only slot-44 raw 0x43 is compared with captured request/commit/DSP-use evidence.",
+    "No field semantic, coefficient interpretation, audio quality, or cross-effect selector-17 semantics is asserted."
+  ]
+}
