@@ -644,7 +644,37 @@
         "selector06_dispatch_cycle": 480904374,
         "panel_done_cycle": 481242156
       },
-      "limitation": "The 198-transition display sweep includes no raw RAM-state events. Only this directly observed pair is mapped; display values 0..49 and 52..99 remain unknown."
+      "limitation": "The 198-transition display sweep includes no raw RAM-state events. Only this directly observed pair is mapped; display values 0..49 and 52..99 remain unknown.",
+      "superseded_status": "This earlier partial table only mapped display 50->51; replaced for coverage by the complete supplemental artifact below."
+    },
+    "hall_diffusion_display_raw_complete": {
+      "commit": "5e21b43bb4890cffb94f025f2f718dfe64ba4c06",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_DIFFUSION_DIRECTIONAL_DISPLAY_RAW_V1.json",
+      "sha256": "5be9a59d85c6eb055c6b4efe3780ce90251a6bf3a03bda2c20b8cee112fd370d",
+      "capture": {
+        "display_transitions": 198,
+        "transitions_with_selector06_a6_snapshot": "198/198",
+        "raw_address": "02A6EF",
+        "directional_arrivals_cover_raw_states": 128,
+        "display_values_with_direction_dependent_duplicates": 28,
+        "known_display_50_to_51_raw_transition": [
+          "40",
+          "41"
+        ],
+        "final_display_and_raw": [
+          "78",
+          "64"
+        ]
+      },
+      "provenance": {
+        "private_trace_path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-raw-supplement-20261128/diffusion-198-cpu-transaction-trace.log",
+        "private_trace_sha256": "db8f548e2e13726b75360115a15fdaa545167aeac72df198ea007980d3608041"
+      },
+      "limitations": [
+        "This is original OS display/raw observation evidence only; it does not state a general conversion formula or DSP/audio behavior.",
+        "No production-plugin or physical Force validation is claimed."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
