@@ -1,0 +1,33 @@
+{
+  "schema": "asr10.original_os.local_table_oracle.v1",
+  "selector": "0x10",
+  "utility": "tools/firmware_parameter_engine/selector10_oracle.py",
+  "purpose": "Query one verified local OS 3.53 selector-10 table entry without storing firmware/table bytes in Git.",
+  "firmware": {
+    "version": "OS 3.53",
+    "required_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "table_address": "0xFFFBA902",
+    "table_offset": "0x3A902",
+    "table_entries": 256,
+    "table_word_endianness": "big-endian",
+    "table_sha256": "51b710b77d325ef283b7347367dfeef5187894e2406bd5e15883f48ac1696ce8"
+  },
+  "transformation": "output = uint16_be(image[table_offset + 2*raw : table_offset + 2*raw + 2]) << 8",
+  "known_runtime_examples": [
+    {"raw": "0x6E", "destination_gpr": "0x89", "table_word": "0x4E79", "output": "0x4E7900", "captured_request_commit_and_first_dsp_use_match": true},
+    {"raw": "0x60", "destination_gpr": "0x8F", "table_word": "0x3472", "output": "0x347200", "captured_request_commit_and_first_dsp_use_match": true},
+    {"raw": "0x2A", "destination_gpr": "0x99", "table_word": "0x05E2", "output": "0x05E200", "captured_request_commit_and_first_dsp_use_match": true}
+  ],
+  "runtime_evidence": {
+    "source": "SELECTOR10_TABLE_TO_GPR_V1.json",
+    "capture_sha256": "e399b58ac6d5009c73a5510620b91de6bb9898bac3ddaab9dbac833c8b3134c0",
+    "capture_path_private": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json"
+  },
+  "usage": "python3 tools/firmware_parameter_engine/selector10_oracle.py --boot-rom /path/to/private/bootrom-interleaved-private.bin --sha256 fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf --raw 0x6e --destination-gpr 0x89",
+  "offline_verification": "python3 tools/firmware_parameter_engine/selector10_oracle.py --boot-rom /path/to/private/bootrom-interleaved-private.bin --sha256 fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf --verify-captures",
+  "limits": [
+    "This verifies the recovered table transform and three existing runtime examples only; it does not establish all legal musical ranges or semantics.",
+    "No firmware, ROM table payload, or extracted table bytes are stored in the repository."
+  ]
+}
