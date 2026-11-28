@@ -1,0 +1,130 @@
+{
+  "schema": "asr10.no_display_triage_replay.v1",
+  "status": "partial_replay_triage",
+  "scope": "Three representative no-display observations only; not a classification of all 233 observations.",
+  "provenance": {
+    "accepted_dataset": {
+      "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/factory-parameter-discovery-v1.json",
+      "sha256": "30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484"
+    },
+    "focused_audit": {
+      "path": "/home/gamer/research/private-results/asr10-no-display-lfd-analysis-20261128/focused-audit-v1.json",
+      "sha256": "95aa90186d077e1f336f1f9b93705dc05b6e9d3697bc6ab56d40541afe28fcb9"
+    },
+    "batch_b_compact": {
+      "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1-compact.json",
+      "sha256": "172e3220421059a9533edfd1c030809badb5ba348ac346b8a402aba9c05d9465"
+    },
+    "replay_source_commit": "5e21b43bb4890cffb94f025f2f718dfe64ba4c06",
+    "capture_flags": ["ESP_CALLER_TRACE=1", "ESP_PARAMETER_TRACE_TRANSACTION=1", "ESP_PARAMETER_TRACE_MEMORY_LIMIT=32"],
+    "audio_analysis_performed": false,
+    "excluded_evidence": "Flat --dump-ram snapshots disagree with CPU-mapped ESP_PARAM_MEM reads at nominal A6 offsets; excluded pending explanation of memory mirroring."
+  },
+  "cases": [
+    {
+      "case_id": "no_correlated_host_write",
+      "source_observation": {
+        "slot": 14,
+        "effect": "SMALL ROOM",
+        "variation": "VAR=1 WOOD ROOM",
+        "page": 23,
+        "control": "MOD SRC1",
+        "field_id": "p23-u-1-mod_src1",
+        "probe_id": "effect_pilot_23",
+        "observation_cycle": 1206693006,
+        "action_window_cycles": [1190673954, 1206693006],
+        "source_log": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-pilot.log",
+        "source_log_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597"
+      },
+      "replay": {
+        "log": "/home/gamer/research/private-results/asr10-no-display-triage-20261128/memory-traces/no_host_write.log",
+        "sha256": "15c1c283dfda597541e14dc159600f8c8ac3d8c2eac6bf07dbf9d4ab87216f6a",
+        "process_exit": 0,
+        "idle_windows": [{"phase": "pre", "host_requests": 0}, {"phase": "post_restore", "host_requests": 0}],
+        "selector": "0x1A",
+        "table_target": "0xFFFB78BE",
+        "a6": "0x02BA2A",
+        "actions": [
+          {"input": "Up", "display": "OFF", "raw_read": "0x0B", "dispatches": [194, 202], "host_requests": []},
+          {"input": "Down", "display": "PATCH", "raw_read": "0x0A", "dispatches": [203], "host_requests": [{"reg": "0x7C", "old": "0x750000", "requested": "0x5C0000", "changed": true}, {"reg": "0x7D", "old": "0x7FFF00", "requested": "0x7FFF00", "changed": false}]},
+          {"input": "Up_restore", "display": "OFF", "raw_read": "0x0B", "dispatches": [204], "host_requests": [{"reg": "0x7C", "old": "0x000000", "requested": "0x750000", "changed": true}, {"reg": "0x7D", "old": "0x7FFF00", "requested": "0x7FFF00", "changed": false}]}
+        ],
+        "restored": true,
+        "interpretation": "The no-change Up is reproduced for the target selector dispatches. A subsequent Down and restoring Up do issue writes. The whole tap window also contains unrelated host activity; no parameter semantic conclusion is drawn."
+      }
+    },
+    {
+      "case_id": "host_commit_unchanged_register",
+      "source_observation": {
+        "slot": 14,
+        "effect": "SMALL ROOM",
+        "variation": "VAR=1 WOOD ROOM",
+        "page": 13,
+        "control": "PRIMARY SEND LEV",
+        "field_id": "p13-u-1-primary_send_lev",
+        "probe_id": "effect_pilot_13",
+        "observation_cycle": 1019729536,
+        "action_window_cycles": [1003712484, 1019729536],
+        "source_log": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-pilot.log",
+        "source_log_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+        "source_counts": {"host_requests": 1, "host_commits": 1, "changed_commits": 0}
+      },
+      "replay": {
+        "log": "/home/gamer/research/private-results/asr10-no-display-triage-20261128/memory-traces/same_register_value.log",
+        "sha256": "8d2710d8cad72bc45bf888a2a02f33126a5e1dc306651a9c3f032c788a3f2411",
+        "process_exit": 0,
+        "idle_windows": [{"phase": "pre", "host_requests": 0}, {"phase": "post_restore", "host_requests": 0}],
+        "selector": "0x01",
+        "table_target": "0xFFF9787C",
+        "a6": "0x02BA1D",
+        "actions": [
+          {"input": "Up_no_display_change", "display": "+99", "raw_read": "0x7F", "dispatches": [184, 202], "target_commits": [{"dispatch": 184, "reg": "0x8A", "old": "0x600000", "requested": "0x7F0000", "changed": true}, {"dispatch": 202, "reg": "0x8A", "old": "0x7F0000", "requested": "0x7F0000", "changed": false}]},
+          {"input": "Down", "display": "+98", "raw_read": "0x7E", "dispatches": [203], "target_commits": [{"dispatch": 203, "reg": "0x8A", "old": "0x7F0000", "requested": "0x7E0000", "changed": true}]},
+          {"input": "Up_restore", "display": "+99", "raw_read": "0x7F", "dispatches": [204], "target_commits": [{"dispatch": 204, "reg": "0x8A", "old": "0x7E0000", "requested": "0x7F0000", "changed": true}]}
+        ],
+        "restored": true,
+        "interpretation": "One target dispatch in the replay tap window changes the register, followed by a repeated same-value commit. This does not strictly reproduce a window containing only an unchanged commit; the sub-dispatch difference is preserved rather than hidden."
+      }
+    },
+    {
+      "case_id": "register_changed_lcd_unchanged",
+      "source_observation": {
+        "slot": 31,
+        "effect": "SPKR CABINET",
+        "variation": "VAR=1 4-12 GUITAR AMP",
+        "page": 1,
+        "control": "BUS1 MIX",
+        "field_id": "p01-u-1-bus1_mix",
+        "probe_id": "effect_pilot_1",
+        "observation_cycle": 1253608412,
+        "action_window_cycles": [1237590564, 1253608412],
+        "source_log": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-31/slot-31-variation-1-pilot.log",
+        "source_log_sha256": "024df4c5a1e502d854c22a965ae1aca7bdc3812c4c33fb8afdaad1dd75ad96da",
+        "source_counts": {"host_requests": 7, "host_commits": 7, "changed_commits": 3}
+      },
+      "replay": {
+        "log": "/home/gamer/research/private-results/asr10-no-display-triage-20261128/memory-traces/lcd_unchanged_register_changed.log",
+        "sha256": "6ad76e5b39af739ae87dad377b3512ca5b368c8130c55d013b9dc434c294fc0c",
+        "process_exit": 0,
+        "idle_windows": [{"phase": "pre", "host_requests": 0}, {"phase": "post_restore", "host_requests": 0}],
+        "selector": "0x02",
+        "table_target": "0xFFF978F4",
+        "a6": "0x02A58A",
+        "actions": [
+          {"input": "Up_no_display_change", "display": "99", "raw_read": "0x7F", "dispatches": [610, 621], "target_commits": [{"dispatch": 610, "reg": "0x7C", "old": "0x000000", "requested": "0x7FFF00", "changed": true}, {"dispatch": 610, "reg": "0x7D", "old": "0x000000", "requested": "0x000000", "changed": false}, {"dispatch": 621, "reg": "0x7C", "old": "0x7FFF00", "requested": "0x7FFF00", "changed": false}, {"dispatch": 621, "reg": "0x7D", "old": "0x000000", "requested": "0x000000", "changed": false}]},
+          {"input": "Down", "display": "98", "raw_read": "0x7E", "dispatches": [622], "target_commits": [{"dispatch": 622, "reg": "0x7C", "old": "0x7FFF00", "requested": "0x7FFF00", "changed": false}, {"dispatch": 622, "reg": "0x7D", "old": "0x000000", "requested": "0x000000", "changed": false}]},
+          {"input": "Up_restore", "display": "99", "raw_read": "0x7F", "dispatches": [623], "target_commits": [{"dispatch": 623, "reg": "0x7C", "old": "0x7FFF00", "requested": "0x7FFF00", "changed": false}, {"dispatch": 623, "reg": "0x7D", "old": "0x000000", "requested": "0x000000", "changed": false}]}
+        ],
+        "restored": true,
+        "interpretation": "The Up window contains a changed 0x7C commit at dispatch 610 and later repeated unchanged 0x7C/0x7D commits at dispatch 621. Temporal association with the input is observed; direct parameter causality is not proven. The replay does not reproduce the source window's seven commits/three changes exactly."
+      }
+    }
+  ],
+  "limitations": {
+    "direct_initial_raw_snapshot": "Not captured at field-selected idle before first dispatcher invocation. Post-action A6 bytes are direct CPU-mapped ESP_PARAM_MEM reads. Any initial value inferred from the no-change action/restoration is labeled inference, not direct observation.",
+    "flat_ram_dump": "Excluded because it mismatched the CPU-mapped snapshots at the same nominal A6 offsets; mirroring is unexplained.",
+    "causality": "Dispatcher and register commits are temporally associated with input windows. This artifact does not prove all requests are caused semantically by the displayed field.",
+    "audio": "No audio rendering or listening test was performed.",
+    "coverage": "Three representative observations only; no general classification of the remaining 230 no-display observations is asserted."
+  }
+}
