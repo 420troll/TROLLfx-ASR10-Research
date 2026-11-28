@@ -1043,6 +1043,29 @@
         "No plugin claim.",
         "No new emulator rerun; report reanalyzes matched existing traces."
       ]
+    },
+    "hall_gpr_7c_7d_microprogram_use": {
+      "commit": "e509d5e623d1ce5d153375a534a6a70eddcf8c99",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_GPR_7C_7D_MICROPROGRAM_USE_V1.json",
+      "sha256": "15a4ff6a8e5c32700ee4adc03bf50644932071461970af15a3016227975c6e3b",
+      "scope": "ROM-01 HALL Variation 1 decoded 89-instruction microprogram.",
+      "consumers": {
+        "7D": [
+          "PC01: MAC g7d\u00d7SER0R\u2192+DOL",
+          "PC08: MAC+ g7d\u00d7SER0L\u2192+DOL"
+        ],
+        "7C": [
+          "PC04: MAC g7c\u00d7SER0R\u2192+DOL",
+          "PC0C: MAC+ g7c\u00d7SER0L\u2192+DOL"
+        ]
+      },
+      "contrast": "HFD candidate registers 6C/6D have different DIL and g64/g61 operands at PCs 28/29 and 55/56.",
+      "limits": [
+        "Topology supports coefficients multiplying SER0 left/right into DOL; musical purpose and SER0 source unknown.",
+        "No audible function or HFD relationship inferred.",
+        "No proprietary instruction bytes or microprogram payload committed."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
@@ -1612,6 +1635,19 @@
       "limits": [
         "The model proves this helper\u2019s bit-level arithmetic, not that callers accept every input.",
         "Caller legality/domain remains unproven beyond captured contexts."
+      ]
+    },
+    "selector02_complementary_pair_reference": {
+      "commit": "f532366",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR02_COMPLEMENTARY_PAIR_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "74b40b7b6800274ce8f6f7ed3b97148ddfcaf226fad6390421b15608c32a01e4",
+      "executable": "tools/original_os_reference/selector02_complementary_pair_reference.py",
+      "mapping": "Complementary lookup pair from the evidenced operation stream; 0..127 raw offset mapping, exact ordered destinations preserved.",
+      "validation": "Exhaustive 0..127 mapping/ordering tests; captured raw 0x24 values match request, commit and DSP-use. A raw 0x12 table sample is also checked.",
+      "limits": [
+        "Does not assign parameter semantics or HFD causality.",
+        "No ROM table payload committed."
       ]
     }
   },
