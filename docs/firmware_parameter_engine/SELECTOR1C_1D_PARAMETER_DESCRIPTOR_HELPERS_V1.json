@@ -1,0 +1,96 @@
+{
+  "schema": "trollfx.asr10.original_os.selector_behavior.v1",
+  "source_image": {
+    "path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "format": "raw interleaved boot ROM",
+    "mapped_base": "0xFFF80000",
+    "architecture": "m68k, big-endian"
+  },
+  "dispatch": {
+    "pc": "0x000071C2",
+    "table_base": "0xFFFF8048",
+    "selectors": {
+      "0x1C": "0xFFFB792C",
+      "0x1D": "0xFFFB799C"
+    },
+    "static_ranges": [
+      {
+        "selector": "0x1C",
+        "start": "0xFFFB792C",
+        "end_exclusive": "0xFFFB799C",
+        "file_offset": "0x3792C",
+        "sha256": "65300d00b787ec8e68518f99433e95e051f544e921b7169c96351fcd74487eb5"
+      },
+      {
+        "selector": "0x1D",
+        "start": "0xFFFB799C",
+        "end_exclusive": "0xFFFB7A14",
+        "file_offset": "0x3799C",
+        "sha256": "ca01b9974170485d0a6b4ec173a3217cf9326666b5da94f0944f54d568b609b2"
+      }
+    ]
+  },
+  "classification": {
+    "supported": "parameter descriptor/type lookup and OS metadata/value-field preparation",
+    "not_established": [
+      "ES5510 coefficient calculation",
+      "complete rendered LCD formatter",
+      "semantic identity of every A6/A2 field across all effects"
+    ],
+    "host_write_calls_in_entry_bodies": 0,
+    "sampled_runtime_host_requests": 0,
+    "sampled_runtime_dsp_use_events": 0
+  },
+  "shared_helpers": {
+    "0xFFFB789C": "A2 = A1 + word(A1+0x38) - 0x0E",
+    "0xFFFB78A8": "read selector index from byte (A6); index the word table based at A1 + word(A1+0x36); return A2 = A1 + selected_word",
+    "0xFFFB7A9E": "if A0 is within [0,0xF7FFFF], copy bytes A2+1..A2+3 to A0+1..A0+3",
+    "0xFFFB7AC2": "branches on descriptor type byte and may retrieve A1-relative word data; output is OS-side metadata/value field, not a host-write call in sampled path"
+  },
+  "paired_runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-no-display-triage-20261128/memory-traces/lcd_unchanged_register_changed.log",
+    "trace_sha256": "6ad76e5b39af739ae87dad377b3512ca5b368c8130c55d013b9dc434c294fc0c",
+    "companion_log_sha256": "613fab1be398422184eee56e22bc43db69a0f05610da7f08f838effc231af62a",
+    "group": 11,
+    "cases": [
+      {
+        "selector": "0x1C",
+        "dispatch": 165,
+        "descriptor_A3": "0x00FA1B38",
+        "argument_A2": "0x00FA1B41",
+        "record_A6": "0x00FA1D33",
+        "data_base_A1": "0xFFFA1908",
+        "A6_first_eight_bytes": "00 00 00 00 00 FF FF 40",
+        "table_reads": [
+          {"address": "0xFFFA1940", "word": "0x00B0", "role": "word(A1+0x38)"},
+          {"address": "0xFFFA19AE", "word": "0x023A", "role": "word(common_struct+4)"},
+          {"address": "0xFFFA193E", "word": "0x0074", "role": "word(A1+0x36)"},
+          {"address": "0xFFFA197E", "word": "0x00BC", "role": "index-zero table word"}
+        ],
+        "host_requests": 0,
+        "dsp_use_events": 0
+      },
+      {
+        "selector": "0x1D",
+        "dispatch": 169,
+        "descriptor_A3": "0x00FA1B60",
+        "argument_A2": "0x00FA1B69",
+        "record_A6": "0x00FA1D3D",
+        "data_base_A1": "0xFFFA1908",
+        "A6_first_eight_bytes": "01 00 00 7F 00 FF FF 3F",
+        "host_requests": 0,
+        "dsp_use_events": 0
+      }
+    ],
+    "repeated_counts_in_trace": {
+      "selector_0x1C_dispatch_windows": 19,
+      "selector_0x1D_dispatch_windows": 19,
+      "groups": "11..29 inclusive",
+      "each_window_zero_host_requests_and_zero_dsp_use": true
+    },
+    "runtime_limit": "one capture of paired metadata operations; conditional paths and human-readable display output are not exhaustively observed"
+  },
+  "report": "SELECTOR1C_1D_PARAMETER_DESCRIPTOR_HELPERS_V1.md",
+  "private_capture_payload_in_repository": false
+}
