@@ -2182,6 +2182,20 @@
         "No variation or legal-range generalization beyond available evidence.",
         "Private ROM chip bytes are not committed."
       ]
+    },
+    "selector09_room_bounded_output_path": {
+      "commit": "8e8fa3c3610f91dc0fdffc53a275708c00f7fb11",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR09_ROOM_DECAY_OUTPUT_PATH_V1.json",
+      "sha256": "739065e31ef9ac9340e80ede96dd27b6fd9755e199af04a72741f1fefbdd226f",
+      "validation_command": "python3 tools/firmware_parameter_engine/validate_selector09_room_decay_output_path.py --context22-log <private-targeted-instructions-log> --context23-log <private-complete-path-log>",
+      "scope": "ROM-14 SMALL ROOM Variation 1, display 26->27->26 only; input context byte x=0x22/0x23.",
+      "observed": "Ordered GPR 71=x<<16 and GPR 72=(-x<<16)&0xFFFFFF; both values matched host commit and first DSP consumption for the two captured states.",
+      "limits": [
+        "Two adjacent states only; no general ROOM decay mapping.",
+        "Full original OS transaction, other variations and audio behavior remain unestablished.",
+        "Private source traces, ROMs and captures stay outside Git."
+      ]
     }
   },
   "firmware_decode_corrections": [
