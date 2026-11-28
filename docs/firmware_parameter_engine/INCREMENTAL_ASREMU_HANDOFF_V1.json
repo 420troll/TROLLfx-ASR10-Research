@@ -533,6 +533,39 @@
           "No display-to-raw table is linked to the sampled A6 byte."
         ]
       }
+    },
+    {
+      "parameter_group": "Selector 0F conditional complementary ROM table pair",
+      "mapping": "For active-flag path raw=r indexes table at 0xFFFBAA02: outputs BE16(table[r])<<8 and BE16(table[127-r])<<8 to consecutive FxESP stream targets.",
+      "runtime_example": {
+        "selector_target": "FFF978DE",
+        "A6": "02A6EC",
+        "raw": "00",
+        "targets": [
+          "78",
+          "79"
+        ],
+        "table_words": [
+          "0000",
+          "7FFF"
+        ],
+        "ordered_outputs": [
+          "78=000000",
+          "79=7FFF00"
+        ],
+        "runtime_pc_inside_handler": true
+      },
+      "evidence_status": "Correct boot-ROM table/handler decode and one existing CPU trace executing both host calls with matching requests.",
+      "limitations": [
+        "Parameter meaning and edit causality are not assigned.",
+        "The flag-zero branch is decoded but lacks a runtime sample."
+      ],
+      "source": {
+        "commit": "ed32e07855c4b44e8ad7c547ce4398267ce7c637",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR0F_COMPLEMENTARY_TABLE_LOOKUP_V1.json",
+        "sha256": "666b3f15a925cbed95786691f076106fcd16449b194ff514fd988a63141c3b34"
+      }
     }
   ],
   "raw_state_evidence": {
@@ -562,6 +595,23 @@
       "limitation": "No raw RAM snapshot, cursor/underline evidence, or down-trace is present to prove whether a case is display-only, saturated, or a navigation/timing issue.",
       "private_machine_artifact_sha256": "95aa90186d077e1f336f1f9b93705dc05b6e9d3697bc6ab56d40541afe28fcb9",
       "summary_path": "docs/hall_interaction_recovery/NO_DISPLAY_AND_LFD_RAW_AUDIT_V1.md"
+    },
+    "hall_diffusion_display_raw": {
+      "commit": "a4653677ef92fadbb2a26da03b9c1c1db18b11e3",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_DIFFUSION_DISPLAY_RAW_PARTIAL_V1.json",
+      "sha256": "de00d1f44fb12cd96fd481f8ef8fdc2b5fbf25ba127998ecfbce20cf503d2664",
+      "direct_observation": {
+        "display_transition": "50->51",
+        "raw_address": "02A6EF",
+        "raw_before": "40",
+        "raw_after": "41",
+        "panel_begin_cycle": 480889808,
+        "raw_write_cycle": 480903024,
+        "selector06_dispatch_cycle": 480904374,
+        "panel_done_cycle": 481242156
+      },
+      "limitation": "The 198-transition display sweep includes no raw RAM-state events. Only this directly observed pair is mapped; display values 0..49 and 52..99 remain unknown."
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
