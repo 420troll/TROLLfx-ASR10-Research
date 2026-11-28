@@ -1278,6 +1278,100 @@
         "Do not treat bytes after selector as literal GPR write list.",
         "Exact coefficient semantics remain under investigation."
       ]
+    },
+    "hall_variation1_descriptor_inventory": {
+      "commit": "3e5400b12a15ad2930178707b3921feb6b0a8e8b",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_VARIATION1_DESCRIPTOR_INVENTORY_V1.json",
+      "sha256": "42c8c92906e8bf8b7a2e46f4831bc29f52297ce340f4d91d67a6aea0d872f0a4",
+      "validator": "tools/validate_hall_variation1_descriptors.py",
+      "parameters": {
+        "DECAY TIME": {
+          "A3": "02A4BE",
+          "type": "02 Numeric99",
+          "VAR_offset": "03",
+          "raw": "34",
+          "FxESP": "03 6E 5B 7F",
+          "handler": "FFF9792C"
+        },
+        "LOW FREQ DECAY": {
+          "A3": "02A4D2",
+          "type": "03 Numeric99s",
+          "VAR_offset": "04",
+          "raw": "08",
+          "FxESP": "05 6E 5B 7F",
+          "handler": "FFF97922"
+        },
+        "DIFFUSION": {
+          "A3": "02A4E6",
+          "type": "02",
+          "VAR_offset": "05",
+          "raw": "64",
+          "FxESP": "06 07 09 0A",
+          "handler": "FFF97982"
+        },
+        "HI FREQ DAMPING": {
+          "A3": "02A4F6",
+          "type": "02",
+          "VAR_offset": "06",
+          "raw": "28",
+          "FxESP": "0A 6D 6C 00",
+          "handler": "FFF97A2C"
+        },
+        "HI FREQ BANDWIDTH": {
+          "A3": "02A502",
+          "type": "02",
+          "VAR_offset": "07",
+          "raw": "6E",
+          "FxESP": "0A 02 00 00",
+          "handler": "FFF97A2C"
+        },
+        "DETUNE RATE": {
+          "A3": "02A50E",
+          "type": "00 Numeric127",
+          "VAR_offset": "08",
+          "raw": "1A",
+          "FxESP": "0B 6A 00 FF",
+          "handler": "FFF97A4E"
+        },
+        "DETUNE AMT": {
+          "A3": "02A51A",
+          "type": "02",
+          "VAR_offset": "09",
+          "raw": "0C",
+          "label_fragment": " AMT",
+          "FxESP": "0C 68 00 80",
+          "handler": "FFF97A66"
+        },
+        "PRE-DELAY TIME": {
+          "A3": "02A528",
+          "type": "17 NumericW16",
+          "VAR_offset": "0C",
+          "raw_word": "001E",
+          "FxESP": "07 01 4A 67",
+          "handler": "FFF979CC"
+        }
+      },
+      "limits": [
+        "One Variation 1 state plus dispatch observations, not complete mappings.",
+        "Descriptor types/limits are not substituted for manual display ranges or raw conversion.",
+        "FxESP bytes after selector are not interpreted as a literal GPR list."
+      ]
+    },
+    "hall_hfd_rom_display_lookup_candidate": {
+      "commit": "b758e9bb80b97efcd750f4d32a2d9d5bdee1648d",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/hall_interaction_recovery/HALL_HFD_ROM_DISPLAY_LOOKUP_CANDIDATE_V1.json",
+      "sha256": "055fc9ddb3549d0566e354f92ff4b7558a3ebdc40eea63ef190a672a5090b425",
+      "executable": "tools/hall_hfd_display_reference.py",
+      "mapping_candidate": "OS ROM bytes at offset 0x25A9 (length 128) match the first 128 entries in the captured HFD display\u2192pair-state table.",
+      "validation": "All 198 directional arrivals, 128 pair-state codes and 100 display values match the candidate table with zero mismatches. HFD raw A6=0x28\u21920x29 is directly observed for display31\u219232; selector0A writes match raw-to-register output.",
+      "limitations": [
+        "HFD formatter caller execution is not captured.",
+        "Only states 0x28 and 0x29 directly bind the A6 raw byte to the pair-state codes.",
+        "Do not call the candidate fully recovered; no production/audio claim.",
+        "OS ROM/table payload remains local."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
