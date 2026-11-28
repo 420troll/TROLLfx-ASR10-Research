@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "title": "Bounded direct-call probe for HALL selector-0A HFD handler FFF97A2C",
+  "status": "three requested raw values emitted expected ordered host writes",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "parameter": "HI FREQ DAMPING",
+    "handler": "FFF97A2C",
+    "operation_stream": ["0A", "6D", "6C", "00"],
+    "accepted_raw_bytes": ["0x00", "0x29", "0x7f"],
+    "comparison_formula": {
+      "GPR_6D": "raw << 16",
+      "GPR_6C": "0x7fffff - (raw << 16)"
+    },
+    "limits": "The three direct inputs are tested points, not evidence of every intermediate raw value, display conversion, direction-sensitive state, or audio response. Raw bytes are not asserted to be LCD display values."
+  },
+  "provenance": {
+    "source_before_probe_change": {
+      "commit": "183490e",
+      "path": "src/cli.cpp",
+      "sha256": "94edd0822fd18ce296b434d0c66d3b8d4023652517e05c27c33011ac703c9b63"
+    },
+    "built_cli_sha256": "02873cbb824dfcd604fe3a2437176aef41a0f4ea88587ea81f7f4f9efa081ca5",
+    "boot_rom_sha256": {
+      "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    },
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "existing_normal_raw29_evidence": {
+      "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/hall-eight-control-pilot.log",
+      "sha256": "d2d96a347a28c41be200a31847bd03398757a734a32d3d5fc75526e093ef0d74",
+      "entry": "HALL selector-0A handler with raw byte 0x29 and operation stream 0A:6D:6C:00",
+      "writes": ["GPR 6D=290000", "GPR 6C=56FFFF"]
+    },
+    "independent_hfd_capture": {
+      "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/single_31_to32/single_31_to32.log",
+      "sha256": "cb9fc2482e6c83d3fcecf9ecf8dbf07e73894128506d77e092a9761113b89233",
+      "observation": "HFD display 31→32; handler observes raw 0x29 and emits 6D=290000 followed by 6C=56FFFF."
+    },
+    "direct_logs": [
+      {"raw": "0x00", "path": "/home/gamer/research/private-results/asr10-direct-fff97a2c-probe-20261128/raw00.log", "sha256": "d68236eafe6345d11641a74aac4e236d508b47d089b764d5ab8ceca0c49d3c08"},
+      {"raw": "0x29", "path": "/home/gamer/research/private-results/asr10-direct-fff97a2c-probe-20261128/raw29.log", "sha256": "7b7125e4ce02704d7bec333576226aa5fb144165c8bc124b0619c3615ace2dd4"},
+      {"raw": "0x7f", "path": "/home/gamer/research/private-results/asr10-direct-fff97a2c-probe-20261128/raw7f.log", "sha256": "ec32802c8526222efc97a9bcf0dad3ff234395e779df77774fbdffca614d98cf"}
+    ]
+  },
+  "method": {
+    "option": "--probe-fff97a2c <seconds>:<raw-hex-byte>",
+    "constraints": "Only raw values 00, 29, and 7f are accepted. This fixed HFD probe is mutually exclusive with the existing FFF97998, FFF979CC, and FFF9792C probes; their options and behavior are preserved.",
+    "context": "Uses captured HALL selector-0A handler D/A values for the raw-29 case, private A6 raw storage, and the captured descriptor operation bytes. The normal trace takes the not-equal path at the handler's entry BEQ (execution continues at FFF97A2E); the probe preserves current SR and clears only Z to reproduce this branch. A0-A7 and D0-D7 are then installed from the captured handler context with scratch substitutions for A2/A3/A6/A7.",
+    "private_memory": {
+      "raw": "0x1ff100, one byte read through A6",
+      "operation_stream_at_A3_plus_8": "0x1ff110 contains 0A 6D 6C 00; A2 points at byte 6D",
+      "terminal": "0x1ff000 contains BRA.S -2; private stack return at 0x1fef00 points there"
+    },
+    "safety": "Each direct invocation runs in a disposable emulator instance, mutates only transient emulator CPU/RAM/ES5510 state, and ends at the private sentinel rather than returning to the OS dispatcher. No disk write-back is requested and no physical device is involved."
+  },
+  "results": [
+    {
+      "raw": "0x00",
+      "expected": {"6D": "0x000000", "6C": "0x7fffff"},
+      "observed_ordered_host_writes": [{"register": "0x6D", "value": "0x000000", "frame": 905187}, {"register": "0x6C", "value": "0x7fffff", "frame": 905190}],
+      "sentinel_reached": true,
+      "evidence_class": "direct original-handler call only; no separate panel capture cited"
+    },
+    {
+      "raw": "0x29",
+      "expected": {"6D": "0x290000", "6C": "0x56ffff"},
+      "observed_ordered_host_writes": [{"register": "0x6D", "value": "0x290000", "frame": 905187}, {"register": "0x6C", "value": "0x56ffff", "frame": 905190}],
+      "sentinel_reached": true,
+      "comparison": "Matches the existing original OS HFD 31→32 capture and the selector-0A pilot transaction."
+    },
+    {
+      "raw": "0x7f",
+      "expected": {"6D": "0x7f0000", "6C": "0x00ffff"},
+      "observed_ordered_host_writes": [{"register": "0x6D", "value": "0x7f0000", "frame": 905187}, {"register": "0x6C", "value": "0x00ffff", "frame": 905190}],
+      "sentinel_reached": true,
+      "evidence_class": "direct original-handler call only; no separate panel capture cited"
+    }
+  ],
+  "dsp_use": {
+    "direct_runs": "Not measured; no DSP first-use claim is made for these direct-call writes.",
+    "normal_raw29": "The existing captured normal transaction includes independent commit/use evidence; those frames are not transferred to the direct calls."
+  },
+  "interpretation_limit": "The measured calls verify the two requested output expressions at raw 00, 29, and 7f through the actual original host-write path. The imported OS payload omits helper bodies at 0xffff9xxx, so this artifact does not claim which helper implements the complement expression or prove the formula at all 128 raw values."
+}

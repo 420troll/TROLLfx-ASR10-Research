@@ -61,3 +61,9 @@ python3 -m json.tool docs/firmware_parameter_engine/INCREMENTAL_ASREMU_HANDOFF_V
 python3 -m jsonschema -i docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json docs/firmware_parameter_engine/hall_selector03_bounded_runtime_trace.schema.json
 python3 -m unittest tests.parameter_controls.test_hall_selector03_bounded_runtime_trace tests.parameter_controls.test_existing_handler_fingerprint_groups tests.parameter_controls.test_pass_a_all50_handler_fingerprint_index tests.parameter_controls.test_selector_coverage_triage
 ```
+
+`HALL_SELECTOR0A_HFD_DIRECT_CALL_V1.json` records three bounded direct calls to original handler `FFF97A2C` with the captured HALL selector-0A operation bytes `0A:6D:6C:00`. At raw `00`, `29`, and `7F`, the original host path emitted ordered GPR 6D/6C writes matching the two stated expressions. The raw-29 result agrees with existing normal OS HFD evidence. Raw 00 and 7F are direct-call-only observations; this is not a complete-domain sweep, display mapping, audio test, or DSP first-use measurement. The probe uses private RAM and a terminal sentinel and is mutually exclusive with the existing direct probes. Validate the artifact with:
+
+```sh
+python3 -m json.tool docs/firmware_parameter_engine/HALL_SELECTOR0A_HFD_DIRECT_CALL_V1.json >/dev/null
+```
