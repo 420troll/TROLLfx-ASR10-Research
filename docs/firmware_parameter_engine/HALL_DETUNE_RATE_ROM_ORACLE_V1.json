@@ -1,0 +1,65 @@
+{
+  "schema": "asr10-original-os-hall-detune-rate-rom-oracle-v1",
+  "status": "local-rom-table-matches-all-captured-output-rows",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "parameter": "DETUNE RATE",
+    "handler": "0xFFF97A4E",
+    "destination_gpr": "0x6A",
+    "query_key": "captured display index 0..99",
+    "manual_display_range": [0, 99]
+  },
+  "rom_table": {
+    "cpu_address": "0xFFF856D6",
+    "cpu_image_base": "0xFFF80000",
+    "interleaved_image_offset": "0x56D6",
+    "entry_type": "unsigned big-endian 16-bit words",
+    "entry_count": 100,
+    "slice_length_bytes": 200,
+    "slice_sha256": "d0e783c5da7e386371220942f237b36235825783fb10dae456bdb114554f5d90",
+    "payload_committed": false,
+    "runtime_rule": "GPR6A = big_endian_u16(OS_ROM[0x56D6 + 2*raw_byte])",
+    "reference_query_rule": "GPR6A = table[display_index] for the captured 0..99 display-index map"
+  },
+  "validation": {
+    "rom_words_compared_to_captured_map": 100,
+    "matching_words": 100,
+    "mismatches": 0,
+    "unique_captured_outputs": 100,
+    "direct_raw_alignment": [
+      {"raw": "0x1A", "display_index": 26, "gpr6a": "0x0873"},
+      {"raw": "0x1B", "display_index": 27, "gpr6a": "0x0937"}
+    ],
+    "raw_display_alignment_beyond_0x1A_0x1B": "not established"
+  },
+  "provenance": {
+    "captured_output_artifact": {
+      "path": "HALL_DETUNE_REFERENCE_TABLES_V1.json",
+      "sha256": "0467832be6f0ea5250b1d6158b0a62e0268131bd8fdc9b95750f2704a79762a3",
+      "private_rate_capture_sha256": "a2f4887320f204b6640bfe753f109790c29af397128409661a998de9951657b3"
+    },
+    "direct_call_artifact": {
+      "path": "HALL_DETUNE_DIRECT_CALL_V1.json",
+      "sha256": "4a12ece513c05445d67285ee1e816198802fc1afae141b4cd1d2c2848edbd2bb",
+      "private_runtime_logs_embedded": false
+    },
+    "original_os_rom_chips": {
+      "low_chip_sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "high_chip_sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb",
+      "interleave_order": "high,low",
+      "interleaved_image_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf"
+    },
+    "tool": "../../tools/original_os_reference/hall_detune_rate_rom.py",
+    "tool_sha256": "2f5ecd0ff32850238971ccc1fb59102d2d9e988dc6c1a08497eb6da3212e268d"
+  },
+  "limitations": [
+    "The executable reads the private local OS ROM image and commits no ROM or table payload.",
+    "All 100 display-index output words match the original OS capture, but raw-byte/display-index identity is directly confirmed only at 0x1A and 0x1B.",
+    "This is original OS lookup behavior only; no production plugin integration, DSP first-use, audio response, or Ensoniq fidelity claim is made."
+  ],
+  "commands": [
+    "python3 tools/original_os_reference/hall_detune_rate_rom.py --validate",
+    "python3 tools/original_os_reference/hall_detune_rate_rom.py --index 26"
+  ]
+}
