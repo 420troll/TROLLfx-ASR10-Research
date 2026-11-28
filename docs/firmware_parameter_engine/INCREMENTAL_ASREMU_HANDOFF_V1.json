@@ -850,15 +850,21 @@
         "sha256": "b378d38bc807bd6cabc3828b66323aa0ba92e869b4c88f61e9ff910024cf0081"
       },
       "limitations": [
-        "The direct grid is a direct original-CPU handler oracle; it does not assert every byte pair is reachable through editor navigation.",
-        "LFD display conversion is separate and stateful; no cross-variation claim.",
-        "No acoustic/production plugin claim."
+        "Strict oracle is limited to HALL Variation 1 selector03/05 layout; other variations/effects are rejected.",
+        "LFD display state stepping is directional and table-based.",
+        "No acoustic or production plugin claim."
       ],
       "exhaustive_source": {
         "commit": "dfe7732",
         "branch": "research/asr10-parameter-engine-hall-trace",
         "artifact": "docs/firmware_parameter_engine/HALL_JOINT_EXHAUSTIVE_DIRECT_CALL_V1.json",
         "sha256": "ab87984d43c2a3ada2ec3a6f2363d7f4dcaa286bc27b3458ae00a6f74c48fa67"
+      },
+      "portable_executable_reference": "tools/firmware_parameter_engine/hall_joint_reference.py",
+      "portable_differential_source": {
+        "commit": "55cca06",
+        "artifact": "docs/firmware_parameter_engine/HALL_JOINT_PORTABLE_REFERENCE_DIFFERENTIAL_V1.json",
+        "sha256": "6a2068378c6e3892db5d47cffa963019c8485d938c1a81e595f7366796b82d88"
       }
     }
   ],
@@ -1759,6 +1765,28 @@
         "Raw byte was not directly captured in that display sweep.",
         "Direct call has no DSP-use timing measurement.",
         "No formula, display range, or domain extrapolation."
+      ]
+    },
+    "hall_joint_portable_reference": {
+      "commit": "55cca06",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/HALL_JOINT_PORTABLE_REFERENCE_DIFFERENTIAL_V1.json",
+      "sha256": "6a2068378c6e3892db5d47cffa963019c8485d938c1a81e595f7366796b82d88",
+      "executable": "tools/firmware_parameter_engine/hall_joint_reference.py",
+      "schema": "ROM01_HALL_VARIATION_1_DECAY_LFD_STREAM_V1",
+      "mapping": "Ordered GPR 6E/5B/03/04/05; signed int8 LFD packing; low-byte clear for negative branch; exact 16/32-bit FFF97998 arithmetic; DECAY clamp 0C..4C; nonzero coefficient enable gate.",
+      "differential_validation": {
+        "original_cpu_harness": "Musashi 68000 direct execution",
+        "enabled_pairs": 32768,
+        "zero_enable_cases": 9,
+        "mismatches": 0,
+        "canonical_sha256": "e7356800e4d2a53e30416cf9441fe4ff97829f3ef1019c1050f9d6f740fd7fb1",
+        "runtime_seconds": 18.445
+      },
+      "strict_limits": [
+        "Accepts only HALL Variation 1 layout and the evidenced selector03/05 operation entries.",
+        "Rejects unvalidated layouts, variations, and domains.",
+        "No production/audio or other-variation claim."
       ]
     }
   },
