@@ -1485,6 +1485,30 @@
         "The executable accepts only the one captured tuple.",
         "Bias meaning, field semantics, and legal range remain unknown."
       ]
+    },
+    "selector0d_offset_scale_reference": {
+      "commit": "80034b26bd1fc688aa8bc7593fb829a5598192f8",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR0D_OFFSET_SCALE_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "f820b4891fdb4dd35d366b95083100ac28c7b253d0941b54a223e745c3e350e9",
+      "executable": "tools/original_os_reference/selector0d_offset_scale_reference.py",
+      "validated_tuple": {
+        "raw": "18",
+        "multiplier": "07F7",
+        "destination_gpr": "90",
+        "steps": [
+          "zero-extend raw",
+          "ADDQ.W 8 -> 20",
+          "signed MULS.W -> FEE0",
+          "ASR.L 5 -> 07F7",
+          "host low24 -> 0007F7"
+        ],
+        "runtime_request_commit_dsp_use_match": true
+      },
+      "limits": [
+        "Only captured tuple accepted by model.",
+        "Only positive multiplier observed; other tuples, legal range, and field meaning unknown."
+      ]
     }
   },
   "firmware_decode_corrections": [
