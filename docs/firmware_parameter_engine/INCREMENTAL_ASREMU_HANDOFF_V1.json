@@ -128,7 +128,17 @@
         "commit": "7e87c643562991e1895a1aec7aa84c12432b48ca",
         "branch": "research/asr10-hardware-functional-gap",
         "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json"
-      }
+      },
+      "evidence_status": "Full descriptor-supported Variation1 raw domain 0..500 is now executed through original 68000 handler; exact reference matches 501 raw words and both operation streams; OS runtime anchors 30/31/30 have DSP-use matches.",
+      "full_domain_source": {
+        "commit": "b89f39b",
+        "artifact": "docs/hall_interaction_recovery/HALL_PREDELAY_SELECTOR07_DIRECT_DOMAIN_V1.json",
+        "sha256": "06f09fa3bdddaa03571383bd58219681e901cfe35f69d1974b480d3cbd9eb8c7"
+      },
+      "limits": [
+        "Full map applies to HALL Variation1 captured stream only.",
+        "Direct calls are not full-system ES5510/audio validation."
+      ]
     },
     {
       "parameter_group": "HALL DETUNE RATE and DETUNE AMOUNT",
@@ -1445,6 +1455,57 @@
         "Only selector0B targeting GPR6A is counted as DETUNE RATE candidate; other destinations are not mislabeled.",
         "ROM match validates transform at observed raw values, not display/raw identity, DSP use, audio, or fidelity.",
         "Two GPR6A rows lack a direct raw/output value pair."
+      ]
+    },
+    "hall_predelay_selector07_full_domain": {
+      "commit": "b89f39b",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_PREDELAY_SELECTOR07_DIRECT_DOMAIN_V1.json",
+      "sha256": "06f09fa3bdddaa03571383bd58219681e901cfe35f69d1974b480d3cbd9eb8c7",
+      "executable_reference": "tools/selector07_predelay_reference.py",
+      "direct_probe": "tools/hall_predelay_direct_probe.cpp",
+      "runner_validator": "tools/hall_predelay_direct_map.py",
+      "coverage": {
+        "descriptor_supported_raw_words": "0..500",
+        "original_68000_direct_calls": 1002,
+        "raw_values": 501,
+        "portable_reference_mismatches": 0,
+        "canonical_ordered_rows_sha256": "36c46f6f38d864e7fb4e4423f3cc56d81845fddbb47b59a90f5a122806083e18"
+      },
+      "streams": [
+        "GPR01 offset 4A67",
+        "GPR08 offset 8501"
+      ],
+      "runtime_anchors": [
+        {
+          "raw": "001E",
+          "ordered_writes": [
+            "01=4DEC00",
+            "08=888600"
+          ],
+          "dsp_use_match": true
+        },
+        {
+          "raw": "001F",
+          "ordered_writes": [
+            "01=4E0A00",
+            "08=88A400"
+          ],
+          "dsp_use_match": true
+        },
+        {
+          "raw": "001E",
+          "ordered_writes": [
+            "01=4DEC00",
+            "08=888600"
+          ],
+          "dsp_use_match": true
+        }
+      ],
+      "limitations": [
+        "Direct probe uses original 68000 handler with captured operation records and host-write stub, not full OS dispatcher/ES5510.",
+        "Dispatch IDs persist into later unrelated background writes; only immediate GPR01/GPR08 events are joined.",
+        "No GUI/audio/physical/other-variation or other-effect claim."
       ]
     }
   },
