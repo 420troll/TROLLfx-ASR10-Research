@@ -12,6 +12,10 @@ SHA-256: `95aa90186d077e1f336f1f9b93705dc05b6e9d3697bc6ab56d40541afe28fcb9`
 
 It contains row-level classifications for the 233 no-display observations, all parsed HALL LFD display-step and direct memory-write records, and source hashes.
 
+Sanitized display-to-raw observation table: [HALL_LFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json](HALL_LFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json), SHA-256 `ede519f0a3f0801e3ee55e3f78b366d139d2a9d0794765e794221441b18dce19`. The table has a row for each displayed value from −99 through +99, separate up/down arrival observations, and separate path-start states. Empty directional entries mean unobserved. It is a lookup evidence table; it does not assert a signed-linear formula.
+
+Focused artifact validation: `python3 tests/test_hall_lfd_display_raw_evidence.py` (4 checks).
+
 ## 233 no-display observations
 
 The accepted dataset is `factory-parameter-discovery-v1.json`, SHA-256 `30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484`.
