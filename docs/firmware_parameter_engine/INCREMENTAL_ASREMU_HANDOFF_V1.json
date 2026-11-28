@@ -694,6 +694,39 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR0D_OFFSET_SCALE_ASR5_V1.json",
         "sha256": "3acc16a7f511a06ae36d0b0b7ce20c73ed48f4af60fc85768374cd08faf30fc1"
       }
+    },
+    {
+      "parameter_group": "Selector 08 masked complementary ROM lookup",
+      "mapping": "i=(uint8(A6[0])+0x80)&0xFE; table_base=FFFBAA02; output words table[i] and table[0xFE-i], each shifted left 8 to sequential operation-stream targets. Tail branches to shared FFF97900 push/table code.",
+      "runtime_example": {
+        "effect_slot": 25,
+        "raw": "00",
+        "targets": [
+          "08",
+          "00"
+        ],
+        "index": "80",
+        "table_words": [
+          "5B11",
+          "59F2"
+        ],
+        "outputs": [
+          "08=5B1100",
+          "00=59F200"
+        ],
+        "host_request_commit_first_dsp_use_match": true
+      },
+      "evidence_status": "Correct boot-ROM decode and one runtime request/commit/DSP-use match; stack write confirms shared branch target FFF97900.",
+      "limitations": [
+        "Second table read is not present in the transaction memory log; its value is from ROM table evidence plus output match.",
+        "Effect field meaning and causality are not assigned."
+      ],
+      "source": {
+        "commit": "80784c4be845b9acfe3db9a297876d8d8d7356b8",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR08_MASKED_COMPLEMENTARY_TABLE_LOOKUP_V1.json",
+        "sha256": "8b0f68291d800ea09268972f9d64a3cb4bdbdbddfd45d10a6472a19e83fe1774"
+      }
     }
   ],
   "raw_state_evidence": {
@@ -957,5 +990,16 @@
         "No DSP first-use claim."
       ]
     }
-  }
+  },
+  "firmware_decode_corrections": [
+    {
+      "affected_selectors": [
+        "0F",
+        "17"
+      ],
+      "correction": "BRA.W at FFF978C2 with extension 0x003C targets shared FFF97900 push/table code, not FFF97902.",
+      "evidence": "Selector-0F PC/A7 trace and selector-0x17 transaction stack-write evidence; details and hashes in source commit 80784c4.",
+      "source_commit": "80784c4be845b9acfe3db9a297876d8d8d7356b8"
+    }
+  ]
 }
