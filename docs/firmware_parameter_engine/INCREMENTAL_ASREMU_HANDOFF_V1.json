@@ -1197,6 +1197,33 @@
         "The ROOM runtime sample does not identify which field caused the observed selector.",
         "No DSP-use or audio claim for the direct calls."
       ]
+    },
+    "selector0f_conditional_branches": {
+      "routine": "FFF978DE selector 0F conditional complementary lookup",
+      "status": "Both bounded direct-call branches reached the terminal sentinel; active branch matches one existing runtime transaction pair.",
+      "commit": "18583f74b2e9f556e38d4202b67ae5a2d3975636",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR0F_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json",
+      "sha256": "11ab3d71f23b0a4dc7fdc1b76df67ba861702469d49c366c0ed1a67e24d3a756",
+      "example": {
+        "raw": "00",
+        "operation_stream": "78:79:00",
+        "flag": "nonzero",
+        "ordered_writes": [
+          "78=000000",
+          "79=7FFF00"
+        ],
+        "zero_flag_ordered_writes": [
+          "78=000000",
+          "79=000000"
+        ],
+        "terminal_sentinel": true
+      },
+      "branch_target": "BRA.W at FFF978F0 resolves to shared body FFF97900.",
+      "limitations": [
+        "One runtime sample confirms values only; no edited-field causality.",
+        "No direct-call DSP-use or audio behavior is claimed."
+      ]
     }
   },
   "firmware_decode_corrections": [
