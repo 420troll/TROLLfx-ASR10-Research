@@ -259,6 +259,64 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR09_INDIRECT_PARAMETER_DISPATCH_V1.json",
         "sha256": "e11c142419d8161cae5b146876d4ede0aa700c65bef9a680d9f29122e669d907"
       }
+    },
+    {
+      "parameter_group": "Selector 0E conditional paired ROM lookup",
+      "runtime_example": "ROM-03 ROOM REVERB Variation 1; selector 0E, state raw 0x32, flag byte 0xFF, stream destinations 7A/7B",
+      "evidence_status": "Correct boot-ROM decode; one existing runtime example confirms commits and DSP use. Do not generalize across all observed effects yet.",
+      "active_flag_path": {
+        "formula": "GPR[A2[0]] = BE_U16(ROM[table_base + 2*r]) << 8; GPR[A2[1]] = BE_U16(ROM[table_base + 2*(127-r)]) << 8",
+        "observed_raw": "32",
+        "observed_table_words": [
+          "5A00",
+          "7FFF"
+        ],
+        "observed_outputs": [
+          "5A0000",
+          "7FFF00"
+        ],
+        "targets": [
+          "7A",
+          "7B"
+        ]
+      },
+      "zero_flag_path_limitation": "The handler initializes D2 to zero and calls the write helper twice. Zero output is not claimed until helper preservation or runtime writes for this branch are directly established.",
+      "coverage_summary": {
+        "triage_effects": 38,
+        "triage_field_labels": 13,
+        "triage_write_occurrences": 97,
+        "runtime_correlated_examples": 1
+      },
+      "source": {
+        "commit": "d576d4f1f4ccdd673684e2605eef89767b61b1b0",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR0E_REGISTER_PAIR_LOOKUP_V1.json",
+        "sha256": "4a60e4067b1f09d230017bacaa1087affb17427f1a645648fdc02c3ecb1c185d"
+      }
+    },
+    {
+      "parameter_group": "Selector 0A raw-state / HFD display-state correlation",
+      "effect_variation": "ROM-01 HALL REVERB, Variation 1",
+      "mapping": "Captured raw pair: GPR6D = raw<<16; GPR6C = ((0x7F-raw)<<16)|0xFFFF. This is correlation over the captured 128-pair evidence and is consistent with the boot-ROM selector-0A raw-to-register formula.",
+      "coverage": {
+        "display_rows": 100,
+        "captured_raw_pairs": 128,
+        "display_values_with_direction_distinct_raw_codes": 28,
+        "runtime_sample": {
+          "display": 31,
+          "raw": 40
+        }
+      },
+      "limitations": [
+        "The selector-0A runtime example confirms raw 40/display 31 only; this table is OS capture evidence, not production VST or physical validation.",
+        "The to-maximum segment-start raw state is unknown because the source capture lacks its pre-step pair."
+      ],
+      "source": {
+        "commit": "06dde2e6f6d1fa4acedef56e3df2bfaa066b12d6",
+        "branch": "research/asr10-hall-interaction-recovery",
+        "artifact": "docs/hall_interaction_recovery/HALL_HFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json",
+        "sha256": "7ec3b3c3193c38db192eb92f4deeb84558f7618f0b26c7448025c2c6685a2d12"
+      }
     }
   ],
   "raw_state_evidence": {
