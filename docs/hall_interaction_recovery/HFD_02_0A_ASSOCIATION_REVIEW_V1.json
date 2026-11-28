@@ -1,0 +1,98 @@
+{
+  "schema": "trollfx.asr10.hfd_association_review.v1",
+  "scope": "One matched HALL Variation 1 no-edit/edit pair; HFD display 31 to 32; no new emulator run.",
+  "parent_evidence": "HFD_DISPATCH_TRACE_V1.json",
+  "trace_provenance": {
+    "edit": {
+      "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/accepted-pair/single_31_to32/single_31_to32.log",
+      "sha256": "6546b4a9969506b2c8f0bfa1ed9b788971daeabc60b4f5c6f21a36c356b00105"
+    },
+    "matched_no_edit": {
+      "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/accepted-pair/time_matched_no_edit/time_matched_no_edit.log",
+      "sha256": "82c550da8cf7b39a67b7255baa14538f9c41f04f9eaa9f53849990f2dd53c169"
+    },
+    "no_edit_load_setup_window_s": [26.2, 26.8],
+    "no_edit_setup_sequence_s": [26.325, 26.750],
+    "no_edit_steady_control_window_s": [30.0, 30.6],
+    "edit_window_s": [30.0, 30.6]
+  },
+  "observed_edit_dispatches": [
+    {
+      "cycle": 482258310,
+      "selector": "0x02",
+      "handler": "0xFFF978F4",
+      "a3_plus_8": "027c7d00",
+      "a6": "0x02A6EA",
+      "ordered_host_writes": [
+        {"cycle": 482258936, "gpr": "0x7C", "value": "0x3D0000"},
+        {"cycle": 482260334, "gpr": "0x7D", "value": "0x7FFF00"}
+      ],
+      "meaning": "Selector/handler and ordered writes observed in the HFD edit run; purpose not assigned."
+    },
+    {
+      "cycle": 482295864,
+      "selector": "0x0A",
+      "handler": "0xFFF97A2C",
+      "a3_plus_8": "0A6D6C00",
+      "a6": "0x02A6F0",
+      "a6_first_byte": "0x28",
+      "ordered_host_writes": [
+        {"cycle": 482296452, "gpr": "0x6D", "value": "0x280000"},
+        {"cycle": 482297834, "gpr": "0x6C", "value": "0x57FFFF"}
+      ],
+      "mapping_cross_reference": {"display": 31, "raw": 40, "source": "HALL_HFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json"}
+    },
+    {
+      "cycle": 482299006,
+      "selector": "0x0A",
+      "handler": "0xFFF97A2C",
+      "a3_plus_8": "0A020000",
+      "a6": "0x02A6F1",
+      "ordered_host_writes": [
+        {"cycle": 482299594, "gpr": "0x02", "value": "0x6E0000"},
+        {"cycle": 482302276, "gpr": "0x00", "value": "0x11FFFF"},
+        {"cycle": 482304062, "gpr": "0x6A", "value": "0x000873"},
+        {"cycle": 482305862, "gpr": "0x68", "value": "0x000600"},
+        {"cycle": 482307694, "gpr": "0x01", "value": "0x4DEC00"},
+        {"cycle": 482309240, "gpr": "0x08", "value": "0x888600"}
+      ],
+      "meaning": "A distinct operation in the same callback stream; not the 0x6C/0x6D HFD pair."
+    },
+    {
+      "host_update_cycle": 482320156,
+      "selector": "0x0A",
+      "handler": "0xFFF97A2C",
+      "a3_plus_8": "0A6D6C00",
+      "a6": "0x02A6F0",
+      "a6_first_byte": "0x29",
+      "dispatch_status": "No separate ESPTRACE_TRIGGER was recorded for this later raw-state update; ESPCALL/ESPHOST records retain the same A3+8 operation bytes and callback caller.",
+      "ordered_host_writes": [
+        {"cycle": 482320156, "gpr": "0x6D", "value": "0x290000"},
+        {"cycle": 482321538, "gpr": "0x6C", "value": "0x56FFFF"}
+      ],
+      "mapping_cross_reference": {"display": 32, "raw": 41, "source": "HALL_HFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json"}
+    }
+  ],
+  "matched_control_observations": {
+    "steady_window": {
+      "window_s": [30.0, 30.6],
+      "target_writes": 0,
+      "dispatch_snapshots": 0,
+      "interpretation": "No 0x6C/0x6D/0x7C/0x7D host commits in this bounded no-edit interval."
+    },
+    "pre_editor_load_setup": {
+      "window_s": [26.2, 26.8],
+      "hall_rom_selection_time_s": 26.112,
+      "edit_page_tap_time_s": 27.169,
+      "gpr_7c_setup_sequence": {"count": 37, "first_value": "0x3D0000", "second_value": "0x000000", "last_value": "0x3D0000", "time_s": [26.325, 26.750]},
+      "gpr_7d_setup_sequence": {"count": 37, "first_value": "0x7FFF00", "last_value": "0x7FFF00", "time_s": [26.325, 26.750]},
+      "interpretation": "The same 0x7C/0x7D pair is repeatedly written during HALL loading/setup before opening the edit page or changing HFD."
+    }
+  },
+  "conclusions": {
+    "hfd_register_evidence": "For the observed adjacent HFD states 31/raw 40 and 32/raw 41, selector 0x0A at handler 0xFFF97A2C emits the ordered pair 0x6D then 0x6C with the recorded values.",
+    "strict_exclusivity": "Not established. The callback stream also contains selector 0x02 writes to 0x7C/0x7D and a distinct selector 0x0A operation writing other GPRs.",
+    "7c_7d_association": "0x7C/0x7D are not established as HFD coefficients. Their repeated pre-editor HALL load/setup writes in the no-edit run show they can occur without an HFD edit. Their broader semantic role remains unresolved.",
+    "claim_boundary": "Observed dispatch plus subsequent host commits, not transaction-window proximity. This is bounded emulator evidence for one adjacent transition, not a complete HFD mapping, formula, plugin integration, or hardware result."
+  }
+}
