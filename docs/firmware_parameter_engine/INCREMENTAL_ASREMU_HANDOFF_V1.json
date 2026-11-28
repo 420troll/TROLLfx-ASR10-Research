@@ -795,7 +795,7 @@
     {
       "parameter_group": "HALL DECAY/LFD selector 03+05 joint state and coefficient gating",
       "effect_variation": "ROM-01 HALL REVERB, Variation 1",
-      "evidence_status": "Direct original 68000 execution of both selector entry paths over 36 pairs, cross-checked against independent OS captures; further full 128x256 direct grid is underway.",
+      "evidence_status": "Exhaustive 32,768-pair original 68000 direct-call grid plus nine zero-enable probes; both entry paths matched with zero formula mismatches. Independent OS capture checks are also recorded.",
       "mapping": {
         "gpr6e": "raw DECAY byte in high byte (raw<<16).",
         "gpr5b": "selector05 computes packed upper byte from signed LFD + unsigned DECAY with clamp; lower byte retains DECAY when sum is nonnegative; see SELECTORS05_06 boot-ROM report for exact bounded formula.",
@@ -829,7 +829,19 @@
         "decay_os_capture_groups": 210,
         "decay_triple_mismatches": 0,
         "lfd_os_steps": 385,
-        "packed_5b_mismatches": 0
+        "packed_5b_mismatches": 0,
+        "full_raw_pairs": 32768,
+        "zero_enable_probes": 9,
+        "formula_mismatches": 0,
+        "both_entry_paths_match": true,
+        "coefficient_triples_unique": 65,
+        "coefficient_triple_invariant_across_all_lfd_bytes_for_fixed_decay": true,
+        "zero_enable_suppresses_only": [
+          "03",
+          "04",
+          "05"
+        ],
+        "execution_seconds_including_compile": 24.558
       },
       "source": {
         "commit": "4aa0904",
@@ -838,10 +850,16 @@
         "sha256": "b378d38bc807bd6cabc3828b66323aa0ba92e869b4c88f61e9ff910024cf0081"
       },
       "limitations": [
-        "Not yet exhaustive across the 128x256 raw cross product; a bounded exhaustive direct-call grid is running.",
-        "LFD display is table-based and state stepping is directional; raw byte is not an invertible display value.",
+        "The direct grid is a direct original-CPU handler oracle; it does not assert every byte pair is reachable through editor navigation.",
+        "LFD display conversion is separate and stateful; no cross-variation claim.",
         "No acoustic/production plugin claim."
-      ]
+      ],
+      "exhaustive_source": {
+        "commit": "dfe7732",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/HALL_JOINT_EXHAUSTIVE_DIRECT_CALL_V1.json",
+        "sha256": "ab87984d43c2a3ada2ec3a6f2363d7f4dcaa286bc27b3458ae00a6f74c48fa67"
+      }
     }
   ],
   "raw_state_evidence": {
