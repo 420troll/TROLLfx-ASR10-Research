@@ -1,0 +1,85 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x17",
+  "title": "Unconditional complementary ROM table lookup",
+  "classification": {
+    "calculator": false,
+    "parameter_copy": false,
+    "operation": "two complementary entries from a shared ROM table, shifted left eight bits and emitted to consecutive GPR destinations",
+    "evidence_scope": "correct-image static decode plus one runtime raw-index/table/output sample with DSP use confirmation"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "handler_entry": "0xFFF978E4",
+    "handler_end_exclusive": "0xFFF97920",
+    "handler_length_bytes": 60,
+    "handler_sha256": "afcf5c48b28068af2fc29acf8750f088c26db66678375149eebec55c675a490e",
+    "hash_span_note": "contiguous span includes adjacent selector-0E setup FFF978F4..FFF97900; selector 0x17 BRA.W skips those bytes and reaches FFF97902",
+    "table_base": "0xFFFBAA02",
+    "table_end_exclusive": "0xFFFBAB02",
+    "table_length_bytes": 256,
+    "table_sha256": "fb9b4a640c185c4f5be2d43f4e12d840603c5a4b2322f8fb23142a65bda94cbf"
+  },
+  "handler_behavior": {
+    "raw_source": "unsigned byte at A6",
+    "first_index": "r",
+    "second_index": "127-r",
+    "byte_offsets": ["2*r", "0xFE - 2*r"],
+    "output_transform": "uint16(table[index]) << 8",
+    "destination_order": "two consecutive bytes consumed from A2",
+    "tests_global_flag_at_0x000008": false,
+    "explicit_clamp": false,
+    "parameter_state_write": false
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+    "trace_sha256": "9a19c7591924744250d139f150293f3b261e59bbe06ebd1a5e3ff2226f2f7c37",
+    "effect_context": "slot 44, Variation 1 transaction; user-facing label OUTPUT MIX; temporal correlation only",
+    "panel_transition": "OUTPUT MIX 51 -> 52",
+    "dispatch": {
+      "cycles": 1804310926,
+      "selector": "0x17",
+      "target": "0xFFF978E4",
+      "descriptor_a3": "0x02A59A",
+      "descriptor_prefix": "17 72 71 00",
+      "a6": "0x02A75F",
+      "raw_byte_at_a6": "0x43",
+      "active_table_setup_a1": "0xFFFBAA02"
+    },
+    "outputs": [
+      {
+        "destination_gpr": "0x72",
+        "index": "0x43",
+        "table_address": "0xFFFBAA88",
+        "table_word": "0x5E57",
+        "output": "0x5E5700",
+        "runtime_host_request_commit_and_dsp_use": "0x5E5700",
+        "dsp_value_match": true
+      },
+      {
+        "destination_gpr": "0x71",
+        "index": "0x3C",
+        "table_address": "0xFFFBAA7A",
+        "table_word": "0x5681",
+        "output": "0x568100",
+        "runtime_host_request_commit_and_dsp_use": "0x568100",
+        "dsp_value_match": true
+      }
+    ]
+  },
+  "coverage_context": {
+    "coordinator_triage_effect_count": 6,
+    "coordinator_triage_field_label_count": 6,
+    "coordinator_triage_write_count": 14,
+    "counts_prove_uniform_field_semantics": false,
+    "display_raw_domain_and_variation_dependencies": "not established",
+    "new_capture_or_sweep": false
+  },
+  "relation_to_other_entries": {
+    "selector_0f": "entry at FFF978DE tests flag 0x000008 then enters shared FFF978E4 table setup when nonzero",
+    "selector_0e": "separate conditional lookup entry uses table base FFFBAB02; not applicable here"
+  }
+}
