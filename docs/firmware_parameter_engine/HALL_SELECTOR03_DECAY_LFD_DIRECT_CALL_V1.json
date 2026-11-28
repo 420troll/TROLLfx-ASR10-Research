@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "title": "Bounded direct-call probe for HALL selector-03 DECAY/LFD handler FFF9792C",
+  "status": "two captured raw-state pairs reproduce all five ordered host writes",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "handler": "FFF9792C",
+    "operation_stream": "fixed to the captured HALL selector-03 operation record",
+    "accepted_probe_pairs": [["0x34", "0x08"], ["0x35", "0x07"]],
+    "not_claimed": "This does not establish the complete raw domain, all DECAY/LFD combinations, display conversion, or variation-general behavior."
+  },
+  "provenance": {
+    "source_before_probe_change": {
+      "commit": "4a4e1a5fe5c65d01e40d17fc1d0286d40105ea64",
+      "path": "src/cli.cpp",
+      "sha256": "c3aac829b5e74e5c9e1fce621581bfa30063c7c28dd993e979babc5cc0da1cc1"
+    },
+    "built_cli_sha256": "97c114c6bf48310885bc2da9187b5c6c95f1d24ec67dd5ade379f9182876aa28",
+    "boot_rom_sha256": {
+      "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    },
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "normal_baseline_trace": {
+      "path": "/home/gamer/research/private-results/asr10-selector03-bounded-trace-20261128/run-04/selector03-bounded.log",
+      "sha256": "8612f53eb475b17ecef91033cbbcafc36a619f6a5a2a71f0243d251ea18f1e27",
+      "machine_summary": "HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json"
+    },
+    "normal_alternate_trace": {
+      "path": "/home/gamer/research/private-results/asr10-hall-joint-decay-lfd/decay41_then_lfd_plus5_to_plus4/decay41_then_lfd_plus5_to_plus4.log",
+      "sha256": "1a5c450a387b67d71157797b051f4810808546e0ef7f572d252065ffb2dca4f5",
+      "additional_mapping_evidence": "HALL_LFD_EXECUTION_TRACE_V1.json"
+    },
+    "direct_logs": [
+      {
+        "raw_pair": ["0x34", "0x08"],
+        "path": "/home/gamer/research/private-results/asr10-direct-fff9792c-probe-20261128/decay34_lfd08.log",
+        "sha256": "a909a3f60db1ac74583082d64911abe5353dffeee53a7d82d7f0271a381a3735"
+      },
+      {
+        "raw_pair": ["0x35", "0x07"],
+        "path": "/home/gamer/research/private-results/asr10-direct-fff9792c-probe-20261128/decay35_lfd07.log",
+        "sha256": "bad2fcd29586b0326480aac08fd6b36e079961a271fe1d7027a0f459f74ff05f"
+      }
+    ]
+  },
+  "method": {
+    "option": "--probe-fff9792c <seconds>:<decay-raw-hex>:<lfd-raw-hex>",
+    "constraints": "Only 34:08 and 35:07 are accepted. The existing FFF97998 and FFF979CC options are unchanged; direct probes are mutually exclusive.",
+    "normal_handler_entry_context": {
+      "D0-D7": ["0000000c", "0000007c", "007fff00", "00007fff", "0000fff8", "00000010", "00000007", "0000ffff"],
+      "A0-A7": ["fff9792c", "0002a400", "A3+9", "A3", "000081b0", "ffff8a38", "raw pair", "private stack"]
+    },
+    "probe_memory": {
+      "raw_pair_at_A6": "Two bytes at 0x1ff100: DECAY raw then LFD raw.",
+      "operation_stream_at_A3_plus_8": "03 6e 5b 7f 13 0c 4c 03 04 05 00 ff at 0x1ff110; A2 begins at the 6e destination byte.",
+      "terminal": "0x1ff000 contains BRA.S -2; private stack return at 0x1fef00 points there.",
+      "observability": "The run logs the raw and complete operation bytes from emulated RAM. Instruction snapshots show the handler loading DECAY from (A6), selecting destination 6e, and subsequent host transactions. Completion requires executing the RAM sentinel."
+    },
+    "safety": "Each run boots and navigates a disposable emulator process, mutates its guest CPU/RAM/ES5510 and transient OS communication state, then stops at the sentinel instead of returning to the live dispatcher. No disk write-back is requested; no physical hardware or ROM assets are modified."
+  },
+  "results": [
+    {
+      "raw_decay": "0x34",
+      "raw_lfd": "0x08",
+      "direct_begin_cycles": 448000002,
+      "direct_begin_frame": 905186,
+      "ordered_direct_host_writes": [
+        {"register": "0x6e", "value": "0x340000", "cycles": 448000474, "frame": 905187},
+        {"register": "0x5b", "value": "0x080034", "cycles": 448001894, "frame": 905190},
+        {"register": "0x03", "value": "0x340000", "cycles": 448003520, "frame": 905193},
+        {"register": "0x04", "value": "0xcc0000", "cycles": 448004868, "frame": 905195},
+        {"register": "0x05", "value": "0x6adfff", "cycles": 448006216, "frame": 905198}
+      ],
+      "terminal_cycles": 448007148,
+      "terminal_frame": 905200,
+      "comparison": "All five destinations, payloads and ordering match the normal HALL selector-03 trace for the captured DECAY 40-to-41 edit at raw bytes 34:08."
+    },
+    {
+      "raw_decay": "0x35",
+      "raw_lfd": "0x07",
+      "direct_begin_cycles": 448000002,
+      "direct_begin_frame": 905186,
+      "ordered_direct_host_writes": [
+        {"register": "0x6e", "value": "0x350000", "cycles": 448000474, "frame": 905187},
+        {"register": "0x5b", "value": "0x070035", "cycles": 448001894, "frame": 905190},
+        {"register": "0x03", "value": "0x350000", "cycles": 448003524, "frame": 905193},
+        {"register": "0x04", "value": "0xcb0000", "cycles": 448004872, "frame": 905195},
+        {"register": "0x05", "value": "0x6a0dff", "cycles": 448006220, "frame": 905198}
+      ],
+      "terminal_cycles": 448007152,
+      "terminal_frame": 905200,
+      "comparison": "The entire five-write sequence matches an existing original OS capture for raw DECAY 35/LFD 07, including the jointly packed 0x5b word."
+    }
+  ],
+  "dsp_use": {
+    "direct_runs": "Not instrumented for first DSP use; no direct-probe DSP-use claim is made.",
+    "normal_runs": "Existing baseline and alternate OS traces contain their own commit and DSP-use evidence. Those timings are not transferred to direct-call writes."
+  }
+}
