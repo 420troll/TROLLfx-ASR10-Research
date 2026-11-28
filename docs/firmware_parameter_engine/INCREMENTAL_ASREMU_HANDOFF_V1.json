@@ -358,6 +358,52 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR01_RAW_Q23_EMITTER_V1.json",
         "sha256": "717948bd0446ccd10d4e49821c4dfa23199d5d26e329dcea8462aa7afc2a69f3"
       }
+    },
+    {
+      "parameter_group": "Selector 02 complementary ROM table pair; explains HFD-capture 7C/7D writes",
+      "effect_variation": "ROM-01 HALL REVERB, Variation 1",
+      "mapping": "For raw state r, outputs table[r]<<8 and table[127-r]<<8 to sequential operation-stream targets.",
+      "hfd_capture_attribution": {
+        "selector02_descriptor_a3": "02A49A",
+        "selector02_state_a6": "02A6EA",
+        "selector02_operation_bytes": "02 7C 7D",
+        "selector02_return_pcs": [
+          "FFF9790E",
+          "FFF97920"
+        ],
+        "selector0a_hfd_return_pcs": [
+          "FFF97A38",
+          "FFF97A4C"
+        ],
+        "hfd_tap_start_seconds": 30.019,
+        "selector02_dispatch_seconds": 30.105,
+        "hfd_display_change_seconds": 30.129,
+        "matched_no_edit_selector02_dispatches": 0,
+        "edited_trace_selector02_dispatches": 38,
+        "classification": "Edit-run/state-refresh associated and state-dependent. The selector-02 value reads A6=02A6EA, distinct from HFD selector-0A state A6=02A6F0; timing alone does not prove direct HFD causality."
+      },
+      "runtime_samples": [
+        {
+          "raw": "24",
+          "gpr7c": "3D0000",
+          "gpr7d": "7FFF00"
+        },
+        {
+          "raw": "12",
+          "gpr7c": "1D0000",
+          "gpr7d": "7FFF00"
+        }
+      ],
+      "limitations": [
+        "Do not attribute 7C/7D outputs to selector-0A HFD; they are separate selector-02 writes.",
+        "Raw-to-display meaning and cause of the selector-02 refresh in the HFD edit run remain unresolved."
+      ],
+      "source": {
+        "commit": "6dd2ffd94a4c77baa4a9811f0494aaa14fb6c6b4",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR02_COMPLEMENTARY_TABLE_PAIR_V1.json",
+        "sha256": "c18acc7ff8d8214c4f78a245ac2dbf50e18a9d3b4940a56517d7f6be883f7b49"
+      }
     }
   ],
   "raw_state_evidence": {
