@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "selector": "14",
+  "title": "Piecewise bound, signed clamp, and unsigned 0x0202 scale",
+  "classification": "exact handler-width reference over byte-sized execution inputs; one runtime example",
+  "source_evidence": {
+    "branch": "research/asr10-parameter-engine-hall-trace",
+    "commit": "819b35068da1e4cfa0f9f09e830b821341f07cc1",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR14_PIECEWISE_CLAMP_BYTE_SCALE_V1.json",
+    "artifact_sha256": "4fcf72d9dad07d80e23fe2c6e6c52816aa80a1a6ef3277dbd23998f8d5a5b5c0",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF97B10",
+    "handler_sha256": "aa98ea529081f2e9d077efe5632cc693c50b19a99daab11631831053db08b97b"
+  },
+  "handler": {
+    "instructions": [
+      "FFF97B10 MOVEQ #0,D0",
+      "FFF97B12 MOVE.B (1,A6),D0b",
+      "FFF97B16 SUB.W #0x0040,D0",
+      "FFF97B1A BPL.S FFF97B20",
+      "FFF97B1C NEG.W D0",
+      "FFF97B1E BRA.S FFF97B22",
+      "FFF97B20 ADDQ.W #1,D0",
+      "FFF97B22 ADD.W D0,D0",
+      "FFF97B24 NEG.W D0",
+      "FFF97B26 ADD.W #0x0080,D0",
+      "FFF97B2A MOVEQ #0,D2",
+      "FFF97B2C MOVE.B (A6),D2b",
+      "FFF97B2E CMP.W D0,D2",
+      "FFF97B30 BLE.S FFF97B34",
+      "FFF97B32 MOVE.W D0,D2",
+      "FFF97B34 MULU.W #0x0202,D2",
+      "FFF97B38 MOVE.B (A2)+,D1b",
+      "FFF97B3A JSR $8030",
+      "FFF97B3E RTS"
+    ],
+    "word_semantics": [
+      "D0 is initialized to zero, then the bound byte at A6+1 is zero-extended.",
+      "SUB.W, NEG.W, ADDQ.W, ADD.W, NEG.W, and ADD.W wrap the low 16-bit D0 word; BPL uses its signed result.",
+      "CMP.W followed by BLE is a signed compare: retain the unsigned byte candidate if it is <= signed D0, otherwise copy D0's word into zero-initialized D2.",
+      "MULU.W treats the selected low word as unsigned and writes a 32-bit product; host output is its low 24 bits."
+    ],
+    "piecewise_bound": "For input v in 0..63: 128-2*(64-v). For v in 64..255: 128-2*(v-63), interpreted through 16-bit operations.",
+    "selected_word": "candidate if signed16(candidate)<=signed16(bound_word), otherwise bound_word",
+    "scale": "selected_word_unsigned * 0x0202",
+    "feasible_handler_inputs": "all 256 candidate bytes x all 256 bound-input bytes",
+    "legal_parameter_states": "not established"
+  },
+  "runtime_sample": {
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+    "sha256": "2bfc84b7f0374b8b8a0171c4684dadf28d4368390570129518c2222dc3794fb0",
+    "effect_slot": 8,
+    "variation": 1,
+    "transaction_context": "BUS1 REVERB MIX 25->26 temporal grouping only; no causality claim",
+    "dispatch": {"cycles": 631216710, "target": "FFF97B10", "candidate": "19", "bound_input_a6_plus_1": "19", "destination_gpr": "8D"},
+    "calculation": {"bound_signed": 50, "selected": 25, "unsigned_product": "00003232", "output24": "003232"},
+    "request_commit_and_dsp_use_match": true
+  },
+  "limits": {
+    "feasible_handler_inputs": "all byte pairs (256 x 256)",
+    "legal_parameter_states": "not established",
+    "display_mapping_or_field_semantics": "not established",
+    "variation_dependencies": "not established",
+    "cross_effect_applicability": "not established"
+  },
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector14_piecewise_bound_reference.py",
+    "source_sha256": "b7d9e8a5266714eab30a1c7d74d01727c38b951b7899d05bdee01cf122a5b7da",
+    "focused_test": "tests/parameter_controls/test_selector14_piecewise_bound_reference.py",
+    "focused_test_sha256": "73a1044ddc76f0c1c6fdc766ff90a722e7f16ab2348f5dd2aa78badd5106a791"
+  },
+  "proprietary_payloads_embedded": false
+}

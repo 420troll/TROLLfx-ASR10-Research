@@ -143,3 +143,11 @@ python3 -m unittest tests.parameter_controls.test_selector18_signed_scale_bias_r
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR18_SIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector18_signed_scale_bias_reference.py 0x015e 0x0b 0x0000
 ```
+
+`SELECTOR14_PIECEWISE_BOUND_EXECUTABLE_REFERENCE_V1.json` implements the decoded 16-bit piecewise bound and signed `BLE`, followed by unsigned `MULU.W 0x0202` and low-24-bit host output. Tests exhaust all 65,536 byte-input pairs, including negative bound words and the unsigned multiplication that follows. The captured slot-08 example (candidate/bound `19/19`, destination `8D`) produces `003232`, matching request, commit, and DSP use. These are feasible byte inputs to the handler; legal parameter states, field meaning, and display mapping are unknown. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector14_piecewise_bound_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR14_PIECEWISE_BOUND_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector14_piecewise_bound_reference.py 0x19 0x19 0x8d
+```
