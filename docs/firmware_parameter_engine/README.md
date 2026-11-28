@@ -81,3 +81,10 @@ python3 -m unittest tests.parameter_controls.test_hall_detune_direct_call_probe
 python3 -m json.tool docs/firmware_parameter_engine/HALL_DIFFUSION_SELECTOR06_DIRECT_CALL_V1.json >/dev/null
 python3 -m unittest tests.parameter_controls.test_hall_diffusion_selector06_direct_call
 ```
+
+`SELECTOR0E_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json` records both branches of original selector `0E` at raw `0x32` with operation destinations `7A/7B`. A nonzero flag follows the complementary table path and reproduces the existing ROOM runtime sample (`5A0000`, `7FFF00`); a zero flag emits two zero writes in a controlled direct call. The zero branch has no normal OS runtime example, and the ROOM sample does not establish a named edited-field cause. No broader domain, audio, or direct DSP-use claim is made. The bounded executable oracle is `tools/original_os_reference/selector0e_reference.py`; run it with `active` or `zero`. Validate using:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector0e_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR0E_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json >/dev/null
+```

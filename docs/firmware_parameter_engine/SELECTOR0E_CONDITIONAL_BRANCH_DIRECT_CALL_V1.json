@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "title": "Selector 0E conditional complementary lookup: bounded active and zero branch calls",
+  "classification": "bounded handler behavior reference; no parameter-field causality claim",
+  "firmware": {
+    "os": "3.53",
+    "correctly_mapped_bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF978C6",
+    "handler_code_sha256_from_existing_bootrom_artifact": "3f6a96d688f9b3834a4d017a0e17d24822fbd2b90d08a1dbb5f71f55ae336338"
+  },
+  "branch_decode": {
+    "flag_address": "000008",
+    "conditional_instructions": [
+      {"pc": "FFF978C6", "instruction": "TST.B $0008.W"},
+      {"pc": "FFF978CA", "instruction": "BNE FFF978F4", "meaning": "nonzero flag enters complementary ROM lookup"},
+      {"pc": "FFF978CE", "instruction": "MOVEQ #0,D2", "meaning": "zero flag prepares zero output"},
+      {"pc": "FFF978D0", "instruction": "MOVE.B (A2)+,D1"},
+      {"pc": "FFF978D2", "instruction": "JSR $8030.W"},
+      {"pc": "FFF978D6", "instruction": "MOVE.B (A2)+,D1"},
+      {"pc": "FFF978D8", "instruction": "JSR $8030.W"},
+      {"pc": "FFF978DC", "instruction": "RTS"}
+    ],
+    "active_lookup_instructions": [
+      {"pc": "FFF978F4", "instruction": "MOVEQ #0,D2"},
+      {"pc": "FFF978F6", "instruction": "MOVE.B (A6),D2"},
+      {"pc": "FFF978F8", "instruction": "ADD.W D2,D2"},
+      {"pc": "FFF978FA", "instruction": "MOVEA.L #FFFBAB02,A1"},
+      {"pc": "FFF97900", "instruction": "MOVE.W D2,-(A7)"},
+      {"pc": "FFF97902", "instruction": "MOVE.W (A1,D2.W),D2"},
+      {"pc": "FFF97906", "instruction": "LSL.L #8,D2"},
+      {"pc": "FFF97908", "instruction": "MOVE.B (A2)+,D1"},
+      {"pc": "FFF9790A", "instruction": "JSR $8030.W"},
+      {"pc": "FFF9790E", "instruction": "MOVE.W #00FE,D2"},
+      {"pc": "FFF97912", "instruction": "SUB.W (A7)+,D2"},
+      {"pc": "FFF97914", "instruction": "MOVE.W (A1,D2.W),D2"},
+      {"pc": "FFF97918", "instruction": "LSL.L #8,D2"},
+      {"pc": "FFF9791A", "instruction": "MOVE.B (A2)+,D1"},
+      {"pc": "FFF9791C", "instruction": "JSR $8030.W"},
+      {"pc": "FFF97920", "instruction": "RTS"}
+    ],
+    "active_formula": "For this handler: first table word index = 2*r; second = 0xFE-2*r = 2*(127-r); each unsigned 16-bit word is shifted left by 8 and written to the next A2 GPR destination. Legal raw domain is not established here; runtime support is only raw 0x32."
+  },
+  "runtime_sample": {
+    "effect": "ROM-03 ROOM REVERB",
+    "variation": 1,
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+    "sha256": "a681d982e428aaab7306530df97a8ce099c9062db01a0931f20b202205384eb6",
+    "transaction_id": 1,
+    "descriptor_a3_plus_8": "0E7A7B00",
+    "handler_entry_register_snapshot": {
+      "raw_a6": "0x32",
+      "flag_byte_at_000008": "0xFF",
+      "a2_destination_pointer": "0x0002A4AF",
+      "d_registers": ["00000038", "00000078", "007FFF00", "00007FFF", "0000FFF8", "00000010", "00000007", "0000FFFF"],
+      "a_registers": ["FFFC3001", "0002A400", "0002A4AF", "0002A4A6", "000081B0", "FFFF8A38", "0002A6E3", "00001E6C"]
+    },
+    "observed_runtime_writes_and_use": [
+      {"gpr": "7A", "table_index": "0x64", "rom_word": "0x5A00", "value24": "0x5A0000", "commit_and_dsp_use_match": true},
+      {"gpr": "7B", "table_index": "0x9A", "rom_word": "0x7FFF", "value24": "0x7FFF00", "commit_and_dsp_use_match": true}
+    ],
+    "field_causality": "Not established: selector call occurs inside a broader ROOM Variation 1 action transaction; do not name a specific edited field from this sample."
+  },
+  "direct_calls": {
+    "cli_option": "--probe-fff978c6 <seconds>:zero|active",
+    "source_commit_before_probe": "bf3f949",
+    "source_sha256": "8dd447b32f2829ba1f9c1f976a0d8728aedbf58fdd97b1bf716e866da4cea109",
+    "built_cli_sha256": "f87728ad567ddd6fab511cafb4a9c04873ceef9e2bad167c3834b4295a897780",
+    "private_ram": {"raw": "0x1FF100", "operation_stream": "0x1FF110", "stack": "0x1FEF00", "terminal_sentinel": "0x1FF000"},
+    "operation_stream": ["0E", "7A", "7B", "00"],
+    "active": {
+      "flag": "FF",
+      "log": "/home/gamer/research/private-results/asr10-selector0e-direct-20261128/active.log",
+      "sha256": "41f416b27d960b6e24118941e6c0754e19953dbcf57dce28ed92570222cf7f3e",
+      "ordered_writes": [{"gpr": "7A", "value24": "5A0000", "frame": 833514}, {"gpr": "7B", "value24": "7FFF00", "frame": 833517}],
+      "sentinel_reached": true,
+      "matches_runtime_sample": true
+    },
+    "zero": {
+      "flag": "00",
+      "log": "/home/gamer/research/private-results/asr10-selector0e-direct-20261128/zero.log",
+      "sha256": "6c932734cd035fbe59839fcce0cc2ca91226351d6fcb3c09abe93e55b336ab1d",
+      "ordered_writes": [{"gpr": "7A", "value24": "000000", "frame": 833514}, {"gpr": "7B", "value24": "000000", "frame": 833517}],
+      "sentinel_reached": true,
+      "interpretation": "The original handler plus host helper emitted two zero writes for this controlled raw/stream/context. No normal-OS zero-flag sample is available, so no claim is made about original field semantics or how the OS uses this branch."
+    }
+  },
+  "limitations": [
+    "Only raw byte 0x32 and operation stream 0E:7A:7B:00 are directly exercised.",
+    "Zero-flag branch is verified as handler behavior only, not as a documented parameter mode or a normal OS transaction.",
+    "Active branch matches one ROOM runtime sample, but specific panel-field causality is not established.",
+    "No physical DSP first-use measurement is made for either direct call; the active OS sample has its own separate request/commit/DSP-use evidence.",
+    "No complete raw domain, display conversion, or audio behavior is claimed."
+  ],
+  "firmware_or_rom_bytes_embedded": false
+}
