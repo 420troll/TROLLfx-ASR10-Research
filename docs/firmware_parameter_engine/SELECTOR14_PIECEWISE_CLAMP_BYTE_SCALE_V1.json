@@ -1,0 +1,68 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x14",
+  "title": "Two-state piecewise bound and 0x0202 scale",
+  "classification": {
+    "calculator": true,
+    "parameter_copy": false,
+    "operation": "derive a symmetric bound from A6+1, clamp A6 raw byte, multiply by 0x0202",
+    "evidence_scope": "correct-image instruction decode and one runtime request/commit/DSP-use match"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "architecture": "Motorola 68000 big-endian",
+    "handler_entry": "0xFFF97B10",
+    "handler_end_exclusive": "0xFFF97B40",
+    "handler_length_bytes": 48,
+    "handler_sha256": "aa98ea529081f2e9d077efe5632cc693c50b19a99daab11631831053db08b97b"
+  },
+  "handler_behavior": {
+    "input_candidate": "unsigned byte at A6",
+    "bound_state": "unsigned byte at A6+1",
+    "bound_piecewise": {
+      "if_v_less_than_64": "128 - 2*(64-v)",
+      "if_v_greater_or_equal_64": "128 - 2*(v-63)"
+    },
+    "selected_value": "min(candidate, bound)",
+    "scale": "unsigned 16-bit multiply by 0x0202",
+    "destination": "one byte consumed from A2",
+    "rom_table_access": false,
+    "explicit_display_clamp": false,
+    "parameter_state_write": false,
+    "field_meaning_and_legal_domain": "not established"
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+    "trace_sha256": "2bfc84b7f0374b8b8a0171c4684dadf28d4368390570129518c2222dc3794fb0",
+    "transaction_context": "slot 08, Variation 1; panel label BUS1 REVERB MIX 25 -> 26; temporal correlation only",
+    "dispatch": {
+      "cycles": 631216710,
+      "selector": "0x14",
+      "target": "0xFFF97B10",
+      "descriptor_a3": "0x02A530",
+      "a6": "0x02A7CD",
+      "state_candidate": "0x19",
+      "state_bound_input_a6_plus_1": "0x19",
+      "destination_gpr": "0x8D"
+    },
+    "calculation": {
+      "bound": "128 - 2*(64-25) = 50",
+      "selected": "min(25,50) = 25",
+      "output": "25 * 0x0202 = 0x3232"
+    },
+    "output24": "0x003232",
+    "host_request_commit_dsp_use_match": true,
+    "other_same_group_gpr_writes_attributed": false
+  },
+  "coverage_context": {
+    "coordinator_triage_effect_count": 1,
+    "coordinator_triage_field_label_count": 2,
+    "coordinator_triage_write_count": 3,
+    "counts_prove_field_semantics": false,
+    "display_raw_mapping_and_variation_dependencies": "not established",
+    "new_capture_or_sweep": false
+  }
+}
