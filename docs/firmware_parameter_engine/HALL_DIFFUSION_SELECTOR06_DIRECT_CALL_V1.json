@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "title": "HALL selector-06 DIFFUSION bounded direct-call check",
+  "status": "raw 0x41 direct call reached the private sentinel and reproduced the existing display-50-to-51 six-GPR tuple",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "parameter": "DIFFUSION",
+    "display_transition_in_reference": "50 to 51",
+    "direct_raw_byte": "0x41",
+    "handler": "FFF97982",
+    "shared_emitter": "FFF97998",
+    "limits": "One direct raw input and one matched six-write tuple only. No full-domain mapping or direct DSP first-use result is claimed."
+  },
+  "provenance": {
+    "source_commit_before_probe": "7c64354",
+    "probe_source_path": "src/cli.cpp",
+    "probe_source_sha256": "8118c3878338dad85f473dcf0fde737a2018b4113fcc9a42c54206ad8585a8f8",
+    "built_cli_sha256": "a8bf50824ba36329fbcf290443cea844804d0ab7c0034e2f1cc0eaa44354ddca",
+    "reference_hall_pilot": {
+      "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log",
+      "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991",
+      "evidence": "Selector-06 dispatch and FFF97982 entry snapshots, raw 0x64/0x65 neighboring display transitions, A3+8=06:07:09:0A, A2=02A4EF, A6=02A6EF, stack and D/A registers. The raw 0x41 point itself is not an entry snapshot in this pilot."
+    },
+    "reference_full_sweep": {
+      "log_path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.log",
+      "log_sha256": "9896d81406572b76ff34d007cb8e9adf5b3b8faa25a39b0090c972e2b038b57f",
+      "report_path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.json",
+      "report_sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681",
+      "evidence": "The original OS display transition DIFFUSION=50 to 51 emitted ordered GPR writes matching the direct call tuple below. The sweep report does not itself expose the raw byte for this transition."
+    },
+    "single_edit_capture": {
+      "path": "/home/gamer/research/private-results/asr10-factory-dsp-parameter-mapping-v5/probes/slot-01-var1-diffusion-evidence.json",
+      "sha256": "f9dfcd35fe8d27ae7feac98321e715f9f60c25f94e107a583f718e3e474c0282",
+      "evidence": "Original OS display 78 to 79 has a matched selector-06 handler entry and six ordered writes; it records the descriptor prefix but not the raw 0x41 descriptor state."
+    },
+    "direct_log": {
+      "path": "/home/gamer/research/private-results/asr10-diffusion-direct-probe-20261128/raw41.log",
+      "sha256": "903fd92f30de7fa1128b2b02a53b13dd8f359a3c2856953a94167facfc185688"
+    },
+    "private_firmware_embedded": false
+  },
+  "captured_call_context": {
+    "handler_entry_reference": "Run-03 selector-06 dispatch group 5 (raw 0x65) captures D0-D7 and A0-A7 at FFF97982. For this direct call the stable captured D/A context is reused; A2, A3, A6 and A7 are replaced with private operation/raw/stack locations. The substituted raw byte is 0x41.",
+    "descriptor_prefix_directly_captured": [
+      "06",
+      "07",
+      "09",
+      "0A"
+    ],
+    "a2_first_operand_directly_observed": "07",
+    "remaining_target_bytes": {
+      "values": [
+        "0B",
+        "0C",
+        "14"
+      ],
+      "status": "corroborated by the accepted original OS six-write tuple and the captured handler's three sequential target-byte host calls; not separately recorded as a bytewise RAM snapshot"
+    },
+    "conditional": "FFF97982 calls FFF97998 for the first three target bytes, then tests the next A2 byte. The existing normal OS capture has the second three writes; the direct private stream places target 0B at that branch test, causing the same second-call path."
+  },
+  "direct_operation_stream": [
+    "06",
+    "07",
+    "09",
+    "0A",
+    "0B",
+    "0C",
+    "14",
+    "00"
+  ],
+  "direct_ordered_host_writes": [
+    {
+      "gpr": "07",
+      "value24": "410000",
+      "frame": 833515
+    },
+    {
+      "gpr": "09",
+      "value24": "BF0000",
+      "frame": 833517
+    },
+    {
+      "gpr": "0A",
+      "value24": "5EFDFF",
+      "frame": 833520
+    },
+    {
+      "gpr": "0B",
+      "value24": "33CC00",
+      "frame": 833523
+    },
+    {
+      "gpr": "0C",
+      "value24": "CC3400",
+      "frame": 833525
+    },
+    {
+      "gpr": "14",
+      "value24": "6B0A2A",
+      "frame": 833528
+    }
+  ],
+  "reference_os_ordered_host_writes_for_display_50_to_51": [
+    {
+      "gpr": "07",
+      "value24": "410000"
+    },
+    {
+      "gpr": "09",
+      "value24": "BF0000"
+    },
+    {
+      "gpr": "0A",
+      "value24": "5EFDFF"
+    },
+    {
+      "gpr": "0B",
+      "value24": "33CC00"
+    },
+    {
+      "gpr": "0C",
+      "value24": "CC3400"
+    },
+    {
+      "gpr": "14",
+      "value24": "6B0A2A"
+    }
+  ],
+  "comparison": "Exact six-register and ordering match. This associates raw 0x41 with a matching captured display-50-to-51 output tuple for this tested input, but the full sweep did not directly capture that transition's raw byte.",
+  "dsp_use": "Not measured in the direct call. The original OS pilot has separate host-commit and DSP-use evidence for its raw 0x65 display-78/79 edit; that timing is not transferred to this direct raw-0x41 call.",
+  "direct_run": {
+    "raw_byte": "0x41",
+    "operation_stream_at_private_a3_plus_8": [
+      "06",
+      "07",
+      "09",
+      "0A",
+      "0B",
+      "0C",
+      "14",
+      "00"
+    ],
+    "begin_frame": 833513,
+    "done_frame": 833532,
+    "terminal_sentinel_reached": true,
+    "display_during_direct_call": "NO INST OR BANK FILES ",
+    "meaning": "The direct emulator call validates CPU handler and host-write behavior only; a selectable HALL program was not active in this disposable probe process."
+  }
+}

@@ -74,3 +74,10 @@ python3 -m json.tool docs/firmware_parameter_engine/HALL_SELECTOR0A_HFD_DIRECT_C
 python3 -m json.tool docs/firmware_parameter_engine/HALL_DETUNE_DIRECT_CALL_V1.json >/dev/null
 python3 -m unittest tests.parameter_controls.test_hall_detune_direct_call_probe
 ```
+
+`HALL_DIFFUSION_SELECTOR06_DIRECT_CALL_V1.json` records a bounded selector-06 call to HALL handler `FFF97982` with raw byte `0x41`. The private call emits the six ordered GPR writes `07/09/0A/0B/0C/14` and exactly matches the original OS full-sweep tuple for the display transition `50→51`. The sweep does not directly tie that display state to raw `0x41`; the artifact preserves that uncertainty. The pilot directly captures entry registers and descriptor prefix `06:07:09:0A`; the second trio is corroborated by the observed second-call writes but is not an independent bytewise RAM snapshot. Direct DSP first use is unmeasured. Validate with:
+
+```sh
+python3 -m json.tool docs/firmware_parameter_engine/HALL_DIFFUSION_SELECTOR06_DIRECT_CALL_V1.json >/dev/null
+python3 -m unittest tests.parameter_controls.test_hall_diffusion_selector06_direct_call
+```
