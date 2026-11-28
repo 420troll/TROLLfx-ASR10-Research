@@ -382,5 +382,39 @@
       "summary_path": "docs/hall_interaction_recovery/NO_DISPLAY_AND_LFD_RAW_AUDIT_V1.md"
     }
   },
-  "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only."
+  "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
+  "direct_handler_execution": {
+    "routine": "FFF97998",
+    "status": "Bounded direct call tested against normal OS edit; useful routine-level oracle prototype, not a CPU checkpoint system.",
+    "probe_commit": "c2bacb14a9db393861281a95bb6bf162683d9ce1",
+    "branch": "research/asr10-hardware-functional-gap",
+    "artifact": "docs/firmware_parameter_engine/FFF97998_DIRECT_CALL_PROBE_V1.json",
+    "artifact_sha256": "8559903b28e9e9f5003efe9ff37b861a962a5b0a10fdab365c7ec82922249168",
+    "validated_inputs": [
+      {
+        "d2": "3400",
+        "ordered_writes": [
+          "03=340000",
+          "04=CC0000",
+          "05=6ADFFF"
+        ],
+        "comparison": "matches independently captured normal selector-03 HALL edit"
+      },
+      {
+        "d2": "4000",
+        "ordered_writes": [
+          "03=400000",
+          "04=C00000",
+          "05=5FFFFF"
+        ],
+        "comparison": "matches executable reference; legality/reachability as HALL state not established"
+      }
+    ],
+    "limits": [
+      "Direct transactions have no measured DSP first-use timing.",
+      "Each probe still boots/navigates the OS; existing .esp files do not checkpoint 68000 state.",
+      "The probe mutates a disposable emulator process and terminates at a private RAM sentinel."
+    ],
+    "commit": "c2bacb14a9db393861281a95bb6bf162683d9ce1"
+  }
 }
