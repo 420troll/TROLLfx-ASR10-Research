@@ -666,6 +666,34 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR18_SIGNED_SCALE_PLUS_STREAM_BIAS_V1.json",
         "sha256": "b51e1e47a347922d0a31f8c32b9a7b2ad64d68ca4cce6bb8b0c273b1213c0d1e"
       }
+    },
+    {
+      "parameter_group": "Selector 0D unsigned-byte offset scale",
+      "mapping": "raw = uint8(A6[0]); value = ASR32(((raw + 8) * sign_extend_i16(stream_word)), 5); write one streamed GPR.",
+      "runtime_example": {
+        "effect_slot": 6,
+        "raw": "18",
+        "stream_multiplier": "07F7",
+        "target_gpr": "90",
+        "value_24": "0007F7",
+        "host_request_commit_next_frame_dsp_use_match": true
+      },
+      "evidence_status": "Correct boot-ROM handler and one existing runtime request/commit/DSP-use match.",
+      "limitations": [
+        "Other GPR 0x91/0x92 writes in the same transaction window are unattributed to this single-write handler.",
+        "Field meaning, causality, and legal range are not asserted."
+      ],
+      "coverage_summary": {
+        "triage_effects": 3,
+        "triage_field_labels": 4,
+        "triage_write_occurrences": 9
+      },
+      "source": {
+        "commit": "cfda734a6047594c1a4134a346f028d3db17ad84",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR0D_OFFSET_SCALE_ASR5_V1.json",
+        "sha256": "3acc16a7f511a06ae36d0b0b7ce20c73ed48f4af60fc85768374cd08faf30fc1"
+      }
     }
   ],
   "raw_state_evidence": {
