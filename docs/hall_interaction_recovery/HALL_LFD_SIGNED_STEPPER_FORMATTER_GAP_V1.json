@@ -1,0 +1,63 @@
+{
+  "schema": "asr10-hall-lfd-signed-stepper-formatter-gap-v1",
+  "parameter": {
+    "effect": "HALL REVERB",
+    "variation": 1,
+    "name": "LOW FREQ DECAY",
+    "display_range": [-99, 99],
+    "raw_location": "A6+1",
+    "raw_address": "0x02A6EE",
+    "raw_width_bits": 8
+  },
+  "finding": {
+    "raw_domain_representation": "signed 8-bit byte",
+    "observed_descriptor_min_register": "0xFFFFFF80",
+    "observed_descriptor_max_register": "0x0000007F",
+    "interpretation": "The captured OS callback sign-extends the lower and upper raw bounds as -128 and +127. Existing sweep evidence shows that not every byte in this domain is a stable selectable state.",
+    "stepper": "stateful raw-byte stepper; captured code compares the current A6 byte against bounds and increments/decrements it, while display values can have direction-dependent duplicate raw arrivals",
+    "display_conversion": "unresolved",
+    "formula_or_lookup_delivered": false
+  },
+  "direct_evidence": {
+    "private_ram_snapshot": {
+      "path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/os-ram-after-edge.bin",
+      "sha256": "310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e",
+      "mapping": "16 MiB captured address image; low 24-bit address indexes the image",
+      "relevant_pc": "0x0050D8",
+      "bytes_at_pc": "52166006",
+      "disassembly": "0050D8 addq.b #1,(A6); 0050DA bra 0x0050E2",
+      "context": "005020 loads callback entry 0xFFF825A9; 00502C reads descriptor bytes at A3+3 and A3+2; 005038 sign-extends those bytes; 0050D8 increments the byte at A6 when the captured branch is taken."
+    },
+    "private_instruction_trace": {
+      "path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log",
+      "sha256": "7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713",
+      "observation": "ESPINS at PC 0x0050D8 has D1=0xFFFFFF80, D2=0x0000007F, A6=0x0002A6EE; the matched ESPMEM record at the same cycle/address is byte 0x07 -> 0x08.",
+      "matched_trace_cycles": [452702034, 461432556]
+    },
+    "directional_mapping_table": {
+      "path": "HALL_LFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json",
+      "sha256": "ede519f0a3f0801e3ee55e3f78b366d139d2a9d0794765e794221441b18dce19",
+      "coverage": "199 display labels; 386 directional transitions; 498 ordered raw-byte writes; 53 labels have multiple observed raw arrivals across directions",
+      "example": "display -97 arrives as raw 0x83 on an up path and 0x84 on a down path"
+    }
+  },
+  "display_conversion_gap": {
+    "why_unresolved": [
+      "The existing instruction windows center on raw stepping and DSP host writes, not on the code that converts raw state into signed LCD text.",
+      "Panel probe PC stamps identify serial/panel timing and include interrupt return PCs; they do not establish the formatter caller or lookup source.",
+      "Captured RAM code around 0x012FBE/0x013094 copies descriptor/editor bytes; no verified numeric conversion table or arithmetic routine has been tied to LFD display output."
+    ],
+    "smallest_next_capture": [
+      "Restore HALL variation 1 to a deterministic editor checkpoint with LOW FREQ DECAY selected.",
+      "Run one transition across a known directional duplicate (for example display -97, using separate restored runs for raw arrivals 0x83 and 0x84).",
+      "Capture CPU instruction/call-stack windows from the raw A6+1 update through the emitted LCD ASCII bytes, and log reads from RAM/ROM used by that path.",
+      "Record pre/post A6+1, display text, direction, selector/descriptor and exact trace boundaries. Do not repeat a range sweep."
+    ]
+  },
+  "claims_withheld": [
+    "No signed-linear display conversion formula is asserted.",
+    "No lookup-table address or bytes are claimed as the LFD display mapping.",
+    "No claim that all 256 raw bytes are stable selectable states.",
+    "No display semantics are inferred from DSP coefficients or host-write output."
+  ]
+}
