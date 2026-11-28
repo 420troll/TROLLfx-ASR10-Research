@@ -754,6 +754,37 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR14_PIECEWISE_CLAMP_BYTE_SCALE_V1.json",
         "sha256": "4fcf72d9dad07d80e23fe2c6e6c52816aa80a1a6ef3277dbd23998f8d5a5b5c0"
       }
+    },
+    {
+      "parameter_group": "Selector 15 unsigned scaled value with stream bias",
+      "mapping": "raw=uint8(A6[0]); scaled=(raw*uint16(scale_word))>>7; add next FxESP word to D2 low word, add 1 to low word, shift long left 8; write one streamed GPR.",
+      "runtime_example": {
+        "effect_slot": 8,
+        "field_label": "BUS1 REVERB MIX",
+        "display_transition": "25->26",
+        "raw": "19",
+        "scale_word": "01FC",
+        "bias_word": "0000",
+        "target_gpr": "68",
+        "output_24": "006400",
+        "request_commit_dsp_first_use_match": true
+      },
+      "evidence_status": "Correct boot-ROM decode and one existing runtime request/commit/DSP-use match.",
+      "limitations": [
+        "Panel label is temporal only.",
+        "Bias semantics, legal range, and causality are unknown; later same-window writes are not attributed."
+      ],
+      "coverage_summary": {
+        "triage_effects": 1,
+        "triage_field_labels": 2,
+        "triage_write_occurrences": 3
+      },
+      "source": {
+        "commit": "92c2eb5d95a1432d3ca256dc8b591af79a35d893",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR15_UNSIGNED_SCALE_BIAS_V1.json",
+        "sha256": "5525b4677b98a1bd020627b3de6e6f8e08765739031987dfa76ae1b1ac9e7de6"
+      }
     }
   ],
   "raw_state_evidence": {
@@ -830,6 +861,21 @@
         "This is original OS display/raw observation evidence only; it does not state a general conversion formula or DSP/audio behavior.",
         "No production-plugin or physical Force validation is claimed."
       ]
+    },
+    "no_display_replay_triage": {
+      "commit": "0954ed9",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/NO_DISPLAY_TRIAGE_REPLAY_V1.json",
+      "sha256": "ac916693a6f0b7381af4e76e453c5554a579d27a5481600249a1f5265785ef79",
+      "cases": 3,
+      "observations": "Each selected tap has direct post-action A6 reads, zero host parameter requests in matched idle windows, and reverse/restore actions returning to the captured post-edit raw/display endpoint.",
+      "limits": [
+        "Initial field-selected raw state before first dispatcher is not directly captured.",
+        "For slot31 BUS1 MIX, dispatch 610 changes GPR 7C; dispatch 621 repeats unchanged 7C/7D commits. Direct parameter causality remains unproven.",
+        "Slot14 PRIMARY SEND includes an earlier changed GPR 8A commit before a repeated unchanged commit; not an unchanged-only replay.",
+        "Flat RAM dumps are excluded because they do not match CPU-mapped ESP_PARAM_MEM."
+      ],
+      "validation": "JSON parse, focused validator functions, and git diff --check passed; pytest unavailable in environment."
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
