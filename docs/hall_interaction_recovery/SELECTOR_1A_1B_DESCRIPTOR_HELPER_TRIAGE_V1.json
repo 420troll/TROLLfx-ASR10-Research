@@ -1,0 +1,75 @@
+{
+  "schema": "asr10.selector_1a_1b_triage.v1",
+  "scope": "Selectors 0x1A and 0x1B only; one existing bounded runtime trace; no new capture.",
+  "fingerprint_context": "The task reports 22 effects per selector in the fingerprint index. This investigation does not recompute those aggregate counts.",
+  "static_provenance": {
+    "bootrom_interleaved_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "bootrom_interleaved_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "bootrom_base": "0xFFF80000",
+    "emulator_source_commit": "d199d234accc2bfbfc838962db7e743d4df0bd5d",
+    "emulator_binary_sha256": "2cf560375d35012e60927987da8890fbd9264759c00b6e2cee64209db971a84b",
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "disassembly_command": "asr10-cli --disk /home/gamer/OpenASR-run/floppies/os353.img --seconds 0.2 --dis 0xfffb78be 20 --hexdump 0xfffb78be 32; asr10-cli --disk /home/gamer/OpenASR-run/floppies/os353.img --seconds 0.2 --dis 0xfffb78ca 100"
+  },
+  "code": {
+    "selector_1a": {"entry": "0xFFFB78BE", "bytes": "6100000A4E75", "instructions": ["BSR 0xFFFB78CA", "RTS"]},
+    "selector_1b": {"entry": "0xFFFB78C4", "bytes": "610000044E75", "instructions": ["BSR 0xFFFB78CA", "RTS"]},
+    "shared_helper": {
+      "entry": "0xFFFB78CA",
+      "relevant_instructions": [
+        "LEA 1(A6),A6",
+        "MOVEA.L $0E92.W,A1",
+        "CMPI.B #$FF,6(A6)",
+        "MOVE.B -1(A6),D0",
+        "CMP.B 6(A6),D0",
+        "special-case compare against $0B and branches to helpers $FFFB7A14/$FFFB7A60",
+        "when sentinel path is selected, MOVE.B -1(A6),D0; LEA 6(A6),A0; BSR $FFFB7B58",
+        "LEA -1(A6),A6; RTS"
+      ],
+      "copy_helper": {
+        "entry": "0xFFFB7B58",
+        "instructions": ["CMPA.L #0,A0", "BLT return", "CMPA.L #$F7FFFF,A0", "BGT return", "MOVE.B D0,(A0)", "RTS"],
+        "interpretation": "Conditional one-byte state copy into a bounded low-memory destination; no numeric scaling is visible in this helper."
+      }
+    }
+  },
+  "runtime_trace": {
+    "path": "/home/gamer/research/private-results/asr10-no-display-triage-20261128/memory-traces/no_host_write.log",
+    "sha256": "15c1c283dfda597541e14dc159600f8c8ac3d8c2eac6bf07dbf9d4ab87216f6a",
+    "process_exit": 0,
+    "samples": [
+      {
+        "selector": "0x1A",
+        "dispatch": 164,
+        "cycles": 765470884,
+        "a3p8": "0x1A00001C",
+        "resolved_target": "0xFFFB78BE",
+        "a6": "0xFA1D32",
+        "instruction_pc_low24_sequence": ["0xFB78BE", "0xFB78CA", "0xFB791A", "0xFB7922", "0xFB7B58", "0xFB7B6A", "0xFB7926"],
+        "direct_ram_context": {"byte_at_a6": "0x0B", "sentinel_at_a6_plus_7": "0xFF", "copy_destination": "0xFA1D39", "destination_is_outside_helper_writable_range": true},
+        "host_requests_with_dispatch_id": 0,
+        "reach": "CPU memory trace observes execution at selector entry and shared-helper PCs (24-bit low address shown).",
+        "causality": "No host-request event is tagged with this dispatch. The helper follows a sentinel path; its candidate destination lies above the helper's writable upper bound, so its conditional store does not execute in this sample."
+      },
+      {
+        "selector": "0x1B",
+        "dispatch": 168,
+        "cycles": 765473388,
+        "a3p8": "0x1B00001C",
+        "resolved_target": "0xFFFB78C4",
+        "a6": "0xFA1D3C",
+        "instruction_pc_low24_sequence": ["0xFB78C4", "0xFB78CA", "0xFB791A", "0xFB7922", "0xFB7B58", "0xFB7B6A", "0xFB7926"],
+        "direct_ram_context": {"byte_at_a6": "0x0B", "sentinel_at_a6_plus_7": "0xFF", "copy_destination": "0xFA1D43", "destination_is_outside_helper_writable_range": true},
+        "host_requests_with_dispatch_id": 0,
+        "reach": "CPU memory trace observes execution at selector entry and shared-helper PCs (24-bit low address shown).",
+        "causality": "No host-request event is tagged with this dispatch. The helper follows a sentinel path; its candidate destination lies above the helper's writable upper bound, so its conditional store does not execute in this sample."
+      }
+    ]
+  },
+  "classification": {
+    "best_supported": "descriptor/state comparison and conditional byte synchronization helper",
+    "not_supported": ["no-op leaf", "display formatter", "numeric display-to-raw conversion", "DSP coefficient calculation", "host-write transaction"],
+    "execution_vs_causality": "Unlike a table-target-only snapshot, this trace records memory accesses at the selector entry and helper PCs, establishing execution. It records no host request under either selector dispatch ID; it does not prove that all later events in broader windows are unrelated.",
+    "limits": "One trace supplies one ROM-backed state and a sentinel branch for each selector. It does not characterize other descriptors, writable-memory destination cases, variations, or effects."
+  }
+}
