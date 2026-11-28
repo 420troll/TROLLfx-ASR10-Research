@@ -1169,6 +1169,22 @@
         "This is direct dataflow/pipeline evidence, not musical parameter semantics or coefficient formula.",
         "Only sampled state correlation is in current evidence; no new capture."
       ]
+    },
+    "hall_detune_predelay_microprogram_consumers": {
+      "commit": "1468a52",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_DETUNE_PREDELAY_MICROPROGRAM_CROSS_REFERENCE_V1.json",
+      "sha256": "75d00185a389b22b1021ac697747fc706d6171160637593e79fff9c7f4f5fd2b",
+      "consumers": {
+        "6A": "Explicit MAC multiplier at HALL program PCs 36 and 39.",
+        "68": "Explicit MAC multiplier at PC37.",
+        "01": "Implicit RAM offset at PC01; modeled two-slot DIL arrival consumed first at PC03.",
+        "08": "Implicit RAM offset at PC08; modeled two-slot DIL arrival consumed first at PC0A."
+      },
+      "limits": [
+        "Associations are based on captured OS write correlations.",
+        "No signal interpretation or additional coefficient formula inferred."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
