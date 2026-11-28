@@ -901,6 +901,18 @@
         "No complete display conversion proof for raw state.",
         "No DSP audio or production VST claim."
       ]
+    },
+    "selector00_noop_leaf": {
+      "commit": "d1a0f24a955a23a2f4c66e886b0d2fcb7b816f57",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/SELECTOR_00_HANDLER_TRIAGE_V1.json",
+      "sha256": "b254fdf35b448eb85c9b738daa22e607d5b3e7cc2526dab7164ff20e710edd77",
+      "conclusion": "Resolved target FFF97A84 is RTS (bytes 4E 75), a no-op leaf rather than a calculation or write gate.",
+      "limits": [
+        "Runtime evidence establishes target resolution, not execution at the PC.",
+        "Observed dispatch-ID correlation is invalid for delayed writes; one retained ID reappeared 141597348 cycles later.",
+        "Do not infer aggregate 47-effect applicability from the ranking alone."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
@@ -1131,6 +1143,33 @@
       "dsp_use": "ESP_PARAM_DSP_USE confirms both GPR outputs applied for checked values.",
       "limitations": [
         "Only raw 30 and 31 are runtime matched; full 0..500 domain and other variations are not established."
+      ]
+    },
+    "selector0e_conditional_branches": {
+      "routine": "FFF978C6 selector 0E conditional complementary lookup",
+      "status": "Both zero and nonzero conditional branches reproduced by direct calls; active branch matches one existing ROOM runtime output.",
+      "commit": "7730ab88a23e86e69ec0b19d9334b9fba00880b8",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR0E_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "example": {
+        "raw": "32",
+        "operation_stream": "0E:7A:7B:00",
+        "flag": "nonzero",
+        "ordered_writes": [
+          "7A=5A0000",
+          "7B=7FFF00"
+        ],
+        "zero_flag_ordered_writes": [
+          "7A=000000",
+          "7B=000000"
+        ],
+        "terminal_sentinel": true
+      },
+      "limitations": [
+        "Zero-branch evidence is direct-call only.",
+        "The ROOM runtime sample does not identify which field caused the observed selector.",
+        "No DSP-use or audio claim for the direct calls."
       ]
     }
   },
