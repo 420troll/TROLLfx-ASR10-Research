@@ -90,7 +90,7 @@
           "CC0000",
           "6ADFFF"
         ],
-        "status": "Executed instruction trace confirms exact arithmetic and outputs for this input only."
+        "status": "Exact-width executable instruction model differentially matches all 65,536 input words; runtime call at D2=3400 matches normal OS request/commit/DSP-use. Direct-only D2=4000 outputs also match but have no measured DSP first-use."
       },
       "source": {
         "commit": "7e87c643562991e1895a1aec7aa84c12432b48ca",
@@ -1508,6 +1508,40 @@
       "limits": [
         "Only captured tuple accepted by model.",
         "Only positive multiplier observed; other tuples, legal range, and field meaning unknown."
+      ]
+    },
+    "fff97998_exact_width_shared_helper": {
+      "commit": "7319e9c66a4dc428f899ca0e2efb4ea37a0495d4",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/FFF97998_EXACT_WIDTH_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "f7ea6042aa9087da72b4a489a60350983e8af5dbf820f02fe39abdbd1aeffa79",
+      "executable": "tools/original_os_reference/recovered_calculations.py",
+      "model": "Preserves NEG.W wrap before signed MULS.W, 32-bit ADD wrap, arithmetic ASR, long shifts, and low24 host packing.",
+      "validation": "Exhaustive instruction-step differential over 65,536 input words plus signed/rounding boundaries 0000,0001,7FFF,8000,8001,FFFF; upper-word context and ordered output writes covered.",
+      "runtime_matches": [
+        {
+          "d2": "3400",
+          "outputs": [
+            "03=340000",
+            "04=CC0000",
+            "05=6ADFFF"
+          ],
+          "normal_os_dsp_use": true
+        },
+        {
+          "d2": "4000",
+          "outputs": [
+            "400000",
+            "C00000",
+            "5FFFFF"
+          ],
+          "probe_only": true,
+          "dsp_first_use_measured": false
+        }
+      ],
+      "limits": [
+        "The model proves this helper\u2019s bit-level arithmetic, not that callers accept every input.",
+        "Caller legality/domain remains unproven beyond captured contexts."
       ]
     }
   },
