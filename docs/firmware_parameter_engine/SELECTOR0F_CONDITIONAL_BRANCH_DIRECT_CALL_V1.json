@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "title": "Selector 0F conditional complementary lookup: bounded active and zero branch calls",
+  "classification": "bounded handler behavior reference; no parameter-field causality claim",
+  "firmware": {
+    "os": "3.53",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler_entry": "FFF978DE",
+    "runtime_trace": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log",
+    "runtime_trace_sha256": "7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713"
+  },
+  "branch_decode": {
+    "flag_address": "000008",
+    "zero_branch": {"pc": "FFF978E2", "instruction": "BEQ FFF978CE", "behavior": "shared zero-output two-write path"},
+    "active_branch": {
+      "entry_instructions": [
+        "FFF978E4 MOVEQ #0,D2",
+        "FFF978E6 MOVE.B (A6),D2",
+        "FFF978E8 ADD.W D2,D2",
+        "FFF978EA MOVEA.L #FFFBAA02,A1",
+        "FFF978F0 BRA.W FFF97900 (bytes 60 00 00 0E)"
+      ],
+      "active_branch_target": "FFF97900",
+      "target_correction": "The branch target is the shared push/table body FFF97900, not FFF97902.",
+      "table_base": "FFFBAA02",
+      "first_word_offset": "2*r",
+      "second_word_offset": "0xFE-2*r = 2*(127-r)",
+      "output_transform": "unsigned 16-bit table word shifted left 8; write to next A2 operation destination",
+      "runtime_domain_evidence": "Only raw 0x00 is directly supported here; no full-domain claim."
+    }
+  },
+  "runtime_sample": {
+    "effect_context": "HALL context; parameter field causality not assigned",
+    "dispatch_pc": "0071C2",
+    "selector": "0F",
+    "handler_target": "FFF978DE",
+    "raw_a6": "00",
+    "flag_nonzero": true,
+    "operation_prefix": ["0F", "3C", "00", "FF"],
+    "ordered_outputs": [
+      {"gpr": "78", "table_index": "00", "rom_word": "0000", "value24": "000000", "runtime_host_request": "GPR 78 <- 000000"},
+      {"gpr": "79", "table_index": "FE", "rom_word": "7FFF", "value24": "7FFF00", "runtime_host_request": "GPR 79 <- 7FFF00"}
+    ],
+    "field_causality": "Not established: this invocation is observed in a broader parameter transaction, without a uniquely identified edited-field cause.",
+    "dsp_use_claim": false
+  },
+  "direct_calls": {
+    "cli_option": "--probe-fff978de <seconds>:zero|active",
+    "source_sha256": "ef0febc34d28ece339461e5f538c50ab94ecfaf8e84428b8737bf6606930cf4d",
+    "cli_sha256": "c079c37d6aaed91fd0aa647f9de2364d5d40af5698ac58e510d378ce9bf9abe4",
+    "raw_input": "00",
+    "operation_stream": ["0F", "78", "79", "00"],
+    "register_context": "Captured dispatch-like D-register values; A2/A3/A6/A7 redirected to isolated private RAM for the operation bytes, raw byte, and sentinel stack. This is a bounded helper invocation, not restoration of full OS state.",
+    "private_ram": {"raw": "1FF100", "operation_stream": "1FF110", "stack": "1FEF00", "terminal_sentinel": "1FF000"},
+    "active": {
+      "flag": "FF",
+      "log": "/home/gamer/research/private-results/asr10-selector0f-direct-20261128/active.log",
+      "sha256": "a8b9c20c2581a5963275fe7b3d32deaae451fce03fcca683f3ac9aed9a6b1437",
+      "ordered_writes": [
+        {"gpr": "78", "value24": "000000", "cycles": 448000580, "frame": 833514, "host_pc": "FFF97792"},
+        {"gpr": "79", "value24": "7FFF00", "cycles": 448001978, "frame": 833517, "host_pc": "FFF97792"}
+      ],
+      "sentinel_reached": true,
+      "matches_runtime_sample": true
+    },
+    "zero": {
+      "flag": "00",
+      "log": "/home/gamer/research/private-results/asr10-selector0f-direct-20261128/zero.log",
+      "sha256": "ca1092eaa87523a94adb0b1ad3d71c8060b87c38c7d04fe88dd2a5a34e5cd2fd",
+      "ordered_writes": [
+        {"gpr": "78", "value24": "000000", "cycles": 448000502, "frame": 833514, "host_pc": "FFF97792"},
+        {"gpr": "79", "value24": "000000", "cycles": 448001846, "frame": 833517, "host_pc": "FFF97792"}
+      ],
+      "sentinel_reached": true,
+      "interpretation": "Zero-flag direct handler call emitted two zeros. No normal-OS zero-flag sample is available."
+    }
+  },
+  "limitations": [
+    "One runtime active sample only, at raw byte 0x00; parameter name and edited-field causality remain unknown.",
+    "Direct active and zero calls exercise the handler and host-write helper but do not load a factory microprogram; no DSP first-use or audio claim is made.",
+    "The zero branch is direct-call evidence only; its normal OS use is unverified.",
+    "No display mapping, full raw domain, variation semantics, or physical behavior is established.",
+    "No copyrighted ROM bytes are embedded."
+  ]
+}

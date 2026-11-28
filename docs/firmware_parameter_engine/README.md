@@ -88,3 +88,10 @@ python3 -m unittest tests.parameter_controls.test_hall_diffusion_selector06_dire
 python3 -m unittest tests.parameter_controls.test_selector0e_reference
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR0E_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json >/dev/null
 ```
+
+`SELECTOR0F_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json` records both bounded branches of selector `0F` at its one runtime-observed raw input (`0x00`). The active output (`78=000000`, `79=7FFF00`) matches the existing HALL-context trace. Correct boot-ROM decode confirms the `BRA.W` at `FFF978F0` targets shared code at `FFF97900`; this corrects the prior `FFF97902` interpretation. The zero-flag path is verified only by an isolated direct handler call. No parameter-field, DSP-use, or audio claim is made. Run the executable reference with `active` or `zero`; validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector0f_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR0F_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json >/dev/null
+```

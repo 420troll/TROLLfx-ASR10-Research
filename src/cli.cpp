@@ -103,6 +103,9 @@ int main(int argc, char **argv) {
     // raw input plus its zero-flag branch counterpart only.
     bool direct_978c6 = false, direct_978c6_started = false, direct_978c6_done = false;
     bool direct_978c6_zero = false; double direct_978c6_at = 0.0;
+    // Fixed selector-0F branch probe at the independently traced raw-zero point.
+    bool direct_978de = false, direct_978de_started = false, direct_978de_done = false;
+    bool direct_978de_zero = false; double direct_978de_at = 0.0;
     std::string dump_ram; bool rack_panel = false;
     bool esp_list = false, otto_dump = false;
     uint32_t dis_addr = 0; int dis_n = 0;
@@ -254,6 +257,19 @@ int main(int argc, char **argv) {
             direct_978c6_zero = mode == "zero";
             direct_978c6 = true;
         }
+        else if (a == "--probe-fff978de") { // seconds:zero|active; captured selector-0F raw 0x00 and stream only
+            std::string v = next(); size_t c = v.find(':');
+            if (c == std::string::npos || v.find(':', c + 1) != std::string::npos) {
+                fprintf(stderr, "invalid --probe-fff978de (expected seconds:zero|active)\n"); return 2;
+            }
+            direct_978de_at = atof(v.substr(0, c).c_str());
+            std::string mode = v.substr(c + 1);
+            if (direct_978de_at < 0.0 || (mode != "zero" && mode != "active")) {
+                fprintf(stderr, "--probe-fff978de is limited to mode zero or active\n"); return 2;
+            }
+            direct_978de_zero = mode == "zero";
+            direct_978de = true;
+        }
         else if (a == "--note") {   // --note time:note:vel:dur
             double t; int n, v, ch = 1; double d;
             if (sscanf(next().c_str(), "%lf:%d:%d:%lf:%d", &t, &n, &v, &d, &ch) >= 4) {   // [:channel]
@@ -319,7 +335,7 @@ int main(int argc, char **argv) {
             panel_actions.push_back(std::move(action));
         }
     }
-    if ((int)direct_97998 + (int)direct_979cc + (int)direct_9792c + (int)direct_97a2c + (int)direct_detune + (int)direct_97982 + (int)direct_978c6 > 1) {
+    if ((int)direct_97998 + (int)direct_979cc + (int)direct_9792c + (int)direct_97a2c + (int)direct_detune + (int)direct_97982 + (int)direct_978c6 + (int)direct_978de > 1) {
         fprintf(stderr, "choose only one direct OS helper probe per emulator run\n");
         return 2;
     }
@@ -374,7 +390,7 @@ int main(int argc, char **argv) {
     }
     std::map<uint32_t, uint64_t> hist;
     static uint32_t ring[64]; static int rp = 0;
-    if (trap_log || pc_hist || !breaks.empty() || trace_cnt || direct_97998 || direct_979cc || direct_9792c || direct_97a2c || direct_detune || direct_97982 || direct_978c6) m.on_instr = [&](uint32_t pc) {
+    if (trap_log || pc_hist || !breaks.empty() || trace_cnt || direct_97998 || direct_979cc || direct_9792c || direct_97a2c || direct_detune || direct_97982 || direct_978c6 || direct_978de) m.on_instr = [&](uint32_t pc) {
         pc &= 0xffffff;
         const uint64_t cyc = m.cycles();
         const uint64_t frame = m.esp.host_frame_count();
@@ -536,6 +552,29 @@ int main(int argc, char **argv) {
             direct_978c6_started = true;
             return;
         }
+        if (direct_978de && !direct_978de_started && cyc / m.cpu_clock >= direct_978de_at) {
+            const uint32_t raw = 0x1ff100, stream = 0x1ff110, sentinel = 0x1ff000, probe_sp = 0x1fef00;
+            m.write(raw, 0x00, 1);
+            const uint8_t op[] = {0x0f, 0x78, 0x79, 0x00};
+            for (size_t i = 0; i < sizeof op; ++i) m.write(stream + (uint32_t)i, op[i], 1);
+            m.write(0x000008, direct_978de_zero ? 0x00 : 0xff, 1);
+            m.write(sentinel, 0x60fe, 2); m.write(probe_sp, sentinel, 4);
+            // A0/A1 and D2 are initialized to captured dispatch context; entry
+            // code sets A1 itself, then BRA.W enters the common 97900 body.
+            const uint32_t d[8] = {0x0f, 0x7a, 0x007fff00, 0x7fff, 0xfff8, 0x10, 0x07, 0xffff};
+            const uint32_t a[8] = {0xfff978de, 0x0002a400, stream + 1, stream - 8,
+                                   0x000081b0, 0xffff8a38, raw, probe_sp};
+            fprintf(stderr, "DIRECT_978DE_BEGIN mode=%s handler=fff978de raw=00 flag=%02x a3p8=%06x a2=%06x ops=",
+                    direct_978de_zero ? "zero" : "active", m.read(0x000008, 1), stream, stream + 1);
+            for (size_t i = 0; i < sizeof op; ++i) fprintf(stderr, "%s%02x", i ? ":" : "", m.read(stream + (uint32_t)i, 1));
+            fprintf(stderr, " cycles=%llu frame=%llu display=\"%.22s\"\n",
+                    (unsigned long long)cyc, (unsigned long long)frame, m.panel.text().c_str());
+            for (int r = 0; r < 8; ++r) m68k_set_reg((m68k_register_t)(M68K_REG_D0 + r), d[r]);
+            for (int r = 0; r < 8; ++r) m68k_set_reg((m68k_register_t)(M68K_REG_A0 + r), a[r]);
+            m68k_set_reg(M68K_REG_PC, 0xfff978de);
+            direct_978de_started = true;
+            return;
+        }
         if (direct_97998_started && !direct_97998_done && pc == 0x1ff000) {
             fprintf(stderr, "DIRECT_97998_DONE cycles=%llu frame=%llu pc=%06x; see ESP_HOSTLOG for ordered host transactions\n",
                     (unsigned long long)cyc, (unsigned long long)frame, pc);
@@ -576,6 +615,12 @@ int main(int argc, char **argv) {
             fprintf(stderr, "DIRECT_978C6_DONE cycles=%llu frame=%llu pc=%06x\n",
                     (unsigned long long)cyc, (unsigned long long)frame, pc);
             direct_978c6_done = true;
+            return;
+        }
+        if (direct_978de_started && !direct_978de_done && pc == 0x1ff000) {
+            fprintf(stderr, "DIRECT_978DE_DONE cycles=%llu frame=%llu pc=%06x\n",
+                    (unsigned long long)cyc, (unsigned long long)frame, pc);
+            direct_978de_done = true;
             return;
         }
         if (direct_97998_started && !direct_97998_done && direct_97998_steps < 48) {
@@ -733,7 +778,7 @@ int main(int argc, char **argv) {
         for (auto &r : raws) if (r.first >= 0 && r.first <= now) { m.duart.rx_byte(1, r.second.first); m.duart.rx_byte(1, r.second.second); r.first = -1; }
         m.esp.set_hostlog_time(now);
         m.run(slice);
-        if (direct_97998_done || direct_979cc_done || direct_9792c_done || direct_97a2c_done || direct_detune_done || direct_97982_done || direct_978c6_done) break;
+        if (direct_97998_done || direct_979cc_done || direct_9792c_done || direct_97a2c_done || direct_detune_done || direct_97982_done || direct_978c6_done || direct_978de_done) break;
         uint64_t experiment_capture_frame = 0;
         if (m.esp.take_experiment_run_capture_complete(experiment_capture_frame)) {
             if (experiment_capture_armed_id > 0) {
@@ -1047,6 +1092,11 @@ int main(int argc, char **argv) {
     if (direct_978c6 && !direct_978c6_done) {
         fprintf(stderr, "DIRECT_978C6_ERROR probe did not reach terminal sentinel (started=%d done=%d)\n",
                 direct_978c6_started ? 1 : 0, direct_978c6_done ? 1 : 0);
+        return 3;
+    }
+    if (direct_978de && !direct_978de_done) {
+        fprintf(stderr, "DIRECT_978DE_ERROR probe did not reach terminal sentinel (started=%d done=%d)\n",
+                direct_978de_started ? 1 : 0, direct_978de_done ? 1 : 0);
         return 3;
     }
     fprintf(stderr, "end pc=%06x\n", m.last_pc());
