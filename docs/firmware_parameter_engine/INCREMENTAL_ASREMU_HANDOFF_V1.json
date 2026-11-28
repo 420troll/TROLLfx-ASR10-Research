@@ -1334,6 +1334,60 @@
         "Replay exited before reverse UI action; target transaction/output/use and RAM dump were captured.",
         "Raw inline bytes are private, not committed."
       ]
+    },
+    "selector19_negated_repeated_byte_reference": {
+      "commit": "dc5d6a8bfb0be256b39bfc9851cd4b3a145fdd8c",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR19_REPEATED_BYTE_NEGATION_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "27fd53981de90166a94d32f5ddff21f549b840fd0a8b6fa3824b96de4b28211f",
+      "executable": "tools/original_os_reference/selector19_repeated_byte_negation_reference.py",
+      "mapping": "repeat unsigned raw byte into 24 bits, then negate with full-width NEG.L and emit low 24 bits.",
+      "runtime_example": {
+        "effect_slot": 38,
+        "variation": 1,
+        "raw": "11",
+        "destination_gpr": "8A",
+        "output": "EEEEEF",
+        "request_commit_dsp_first_use_match": true,
+        "first_use_frame": 2771833
+      },
+      "validation": "Exhaustive all 256 byte inputs including independence from initial upper D2 bits.",
+      "limits": [
+        "Legal parameter domain and field semantics unknown."
+      ]
+    },
+    "selector10_private_rom_table_oracle": {
+      "commit": "819b350",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR10_LOCAL_ORACLE_V1.json",
+      "sha256": "59ae3ac27f4fcff52d26c9575db64bc940bd49ad3e761c5073a80c88c393c837",
+      "executable": "tools/firmware_parameter_engine/selector10_oracle.py",
+      "mapping": "Verify pinned private OS 3.53 ROM and table-slice hashes; read BE_U16 at FFFBA902 + 2*raw and shift left 8 to streamed GPR. Proprietary firmware/table bytes are not committed.",
+      "captured_examples": [
+        {
+          "raw": "6E",
+          "table_word": "4E79",
+          "output": "4E7900",
+          "gpr": "89"
+        },
+        {
+          "raw": "60",
+          "table_word": "3472",
+          "output": "347200",
+          "gpr": "8F"
+        },
+        {
+          "raw": "2A",
+          "table_word": "05E2",
+          "output": "05E200",
+          "gpr": "99"
+        }
+      ],
+      "validation": "Local CLI capture verification and two stdlib unit tests passed.",
+      "limits": [
+        "Only three existing samples validated.",
+        "No legal raw domain or parameter semantics asserted."
+      ]
     }
   },
   "firmware_decode_corrections": [
