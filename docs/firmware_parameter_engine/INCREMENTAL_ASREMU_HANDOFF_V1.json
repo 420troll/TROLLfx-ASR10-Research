@@ -636,6 +636,36 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR17_COMPLEMENTARY_TABLE_LOOKUP_V1.json",
         "sha256": "ba440367237d3621534d6cfe26118f0ae92f00f3c0c3b471a7b91b7a2cfaa1ae"
       }
+    },
+    {
+      "parameter_group": "Selector 18 signed scale with streamed word bias",
+      "mapping": "D2.low16 = sign_extend_i16(raw_word) * 0x2C; add signed/word bias from FxESP stream, add 1, then ASL.L #8; host output is low 24 bits.",
+      "runtime_example": {
+        "effect_slot": 5,
+        "field_label": "BUS1 DELAY MIX",
+        "display_transition": "25->26",
+        "raw_word": "015E",
+        "target_gpr": "0B",
+        "stream_bias": "0000",
+        "value_24": "3C2900",
+        "request_commit_next_frame_dsp_use_match": true
+      },
+      "evidence_status": "Correct boot-ROM handler decode and one existing runtime output/commit/DSP-use match.",
+      "limitations": [
+        "Panel label is temporally associated only; semantic meaning and causality remain unproven.",
+        "Do not generalize beyond observed raw/bias context without evidence."
+      ],
+      "coverage_summary": {
+        "triage_effects": 2,
+        "triage_field_labels": 6,
+        "triage_write_occurrences": 15
+      },
+      "source": {
+        "commit": "220528a62e4718a39210788baac05ff7dcc2a384",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR18_SIGNED_SCALE_PLUS_STREAM_BIAS_V1.json",
+        "sha256": "b51e1e47a347922d0a31f8c32b9a7b2ad64d68ca4cce6bb8b0c273b1213c0d1e"
+      }
     }
   ],
   "raw_state_evidence": {
