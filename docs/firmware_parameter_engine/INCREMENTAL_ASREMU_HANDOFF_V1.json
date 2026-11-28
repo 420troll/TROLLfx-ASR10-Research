@@ -926,6 +926,19 @@
         "Zero host writes in captured windows do not prove the routine never participates in an effect parameter calculation.",
         "Applicability/causality not inferred from all50 reach ranking."
       ]
+    },
+    "selector1a_1b_descriptor_sync_helpers": {
+      "commit": "75e974164627f2111bc930ffeff183d919a6da52",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/SELECTOR_1A_1B_DESCRIPTOR_HELPER_TRIAGE_V1.json",
+      "sha256": "16835414790e42f231bfd08c885998d6318cbbbdff01287c91451fadca5cac54",
+      "summary": "Selectors 1A/1B enter a shared descriptor/state comparison helper. Static and observed paths check A6-relative sentinel/byte fields, special-case 0x0B, and may conditionally store one byte through FFFB7B58.",
+      "runtime": "Existing trace PCs execute both entries, common helper and store path in two sampled cases; A6 is ROM-backed, A6+7 sentinel FF, and candidate pointer is outside helper writable range. No host request is tagged to either dispatch.",
+      "limits": [
+        "Classification is descriptor/state comparison plus conditional byte synchronization, not a display formatter, numeric raw conversion, or coefficient calculator.",
+        "Semantics and broad parameter causality unresolved.",
+        "Effect reach counts were not recomputed."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
