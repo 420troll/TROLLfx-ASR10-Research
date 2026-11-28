@@ -1,0 +1,44 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x08",
+  "title": "Masked complementary ROM table lookup",
+  "classification": {
+    "calculator": false,
+    "parameter_copy": false,
+    "operation": "add 0x80, mask to even byte offset, read complementary ROM table words, shift left 8",
+    "evidence_scope": "correct-image static decode and one runtime input/output pair, including DSP use matches"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "architecture": "Motorola 68000 big-endian",
+    "selector_setup": {"start": "0xFFF978B0", "end_exclusive": "0xFFF978C6", "length_bytes": 22, "sha256": "99ba64268ca2358c3d1b54e2e15c0a058285b7d4833f9a7e49320c73698ff35a"},
+    "shared_pair_path": {"start": "0xFFF97900", "end_exclusive": "0xFFF97920", "length_bytes": 32, "sha256": "b7c45cb3d17e65273486d62c6652e6582a971ffe35905d04eb4977d2f85b3d81"},
+    "table": {"start": "0xFFFBAA02", "end_exclusive": "0xFFFBAB02", "length_bytes": 256, "entry_count": 128, "sha256": "fb9b4a640c185c4f5be2d43f4e12d840603c5a4b2322f8fb23142a65bda94cbf"}
+  },
+  "handler_behavior": {
+    "raw_source": "unsigned byte at A6",
+    "index_byte_offset": "(uint8(raw) + 0x80) & 0xFE",
+    "second_index_byte_offset": "0xFE - first_index_byte_offset",
+    "table_base": "0xFFFBAA02",
+    "output_transform": "uint16(table_word) << 8",
+    "destination_source": "two consecutive bytes consumed from A2",
+    "explicit_clamp": false,
+    "parameter_state_write": false,
+    "field_semantics_and_legal_domain": "not established"
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-25/slot-25-variation-1-transactions.json",
+    "trace_sha256": "3f7287c6bfec9f2b90186c0e169d8c87b94acc1c4c884aa816318004afd9e426",
+    "transaction_context": "slot 25, Variation 1; panel label BUS1 MIX 25 -> 26, temporal overlap only",
+    "dispatch": {"cycles": 1080363196, "selector": "0x08", "target": "0xFFF978B0", "descriptor_a3": "0x02A502", "a6": "0x02A74A", "stream_prefix": "08 08 00 00", "raw_byte_at_a6": "0x00", "first_destination_gpr": "0x08", "second_destination_gpr": "0x00"},
+    "index": {"calculation": "(0x00 + 0x80) & 0xFE", "first_byte_offset": "0x80", "second_byte_offset": "0x7E"},
+    "outputs": [
+      {"destination_gpr": "0x08", "index": "0x40", "table_address": "0xFFFBAA82", "table_word": "0x5B11", "output": "0x5B1100", "runtime_table_read_logged": true, "host_request_commit_dsp_use_match": true},
+      {"destination_gpr": "0x00", "index": "0x3F", "table_address": "0xFFFBAA80", "table_word": "0x59F2", "output": "0x59F200", "runtime_table_read_logged": false, "host_request_commit_dsp_use_match": true}
+    ]
+  },
+  "coverage_context": {"coordinator_triage_effect_count": 1, "coordinator_triage_field_label_count": 2, "coordinator_triage_write_count": 8, "counts_prove_field_semantics": false, "display_raw_mapping_and_variation_dependencies": "not established", "new_capture_or_sweep": false}
+}

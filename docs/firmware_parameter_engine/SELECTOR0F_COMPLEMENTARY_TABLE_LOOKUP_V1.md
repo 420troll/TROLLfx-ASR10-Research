@@ -19,7 +19,8 @@ FFF978E4  MOVEQ    #0,D2
 FFF978E6  MOVE.B   (A6),D2b          ; unsigned raw byte r
 FFF978E8  ADD.W    D2w,D2w           ; 2*r byte offset
 FFF978EA  MOVEA.L  #0xFFFBAA02,A1
-FFF978F0  BRA.W    FFF97902
+FFF978F0  BRA.W    FFF97900
+FFF97900  MOVE.W   D2w,-(SP)         ; preserve the first byte offset
 FFF97902  MOVE.W   (A1,D2w),D2w      ; table[r]
 FFF97906  LSL.L    #8,D2
 FFF97908  MOVE.B   (A2)+,D1b         ; destination 1
@@ -46,7 +47,7 @@ There is no explicit clamp or parameter-state write in this entry. Whether upstr
 
 The existing private CPU trace `/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log` has SHA-256 `7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713`.
 
-At cycles `229272014..229272114`, it records dispatch through table base `FFFF8048`, selector `0F`, target `FFF978DE`, descriptor A3 `02A4B2`, A6 `02A6EC`, and stream cursor A2 `02A4BB`. The executed instruction snapshots proceed through `FFF978DE`, `FFF978E2`, `FFF978E4..FFF978F0`, then `FFF97902..FFF9791C` and the `FFFF8030` host-write trampoline. The executed path does not take the zero-flag branch. At `FFF978E6`, `MOVE.B (A6),D2b` leaves D2=0, so the observed raw table index is 0. The handler loads A1=`FFFBAA02`.
+At cycles `229272014..229272114`, it records dispatch through table base `FFFF8048`, selector `0F`, target `FFF978DE`, descriptor A3 `02A4B2`, A6 `02A6EC`, and stream cursor A2 `02A4BB`. The executed instruction snapshots proceed through `FFF978DE`, `FFF978E2`, `FFF978E4..FFF978F0`, then `FFF97900..FFF9791C` and the `FFFF8030` host-write trampoline. The branch reaches `FFF97900`, which preserves the first index offset on stack before the shared complementary lookup. The executed path does not take the zero-flag branch. At `FFF978E6`, `MOVE.B (A6),D2b` leaves D2=0, so the observed raw table index is 0. The handler loads A1=`FFFBAA02`.
 
 The first helper call consumes destination `0x78`; the second consumes `0x79`. ROM word `table[0]` at `FFFBAA02` is `0x0000`; word `table[127]` at `FFFBAB00` is `0x7FFF`. Corresponding host request records are GPR `78=000000` and GPR `79=7FFF00` at about 14.313 seconds. These outputs exactly match the decoded lookup.
 

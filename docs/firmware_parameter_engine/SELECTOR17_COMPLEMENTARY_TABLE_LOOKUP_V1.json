@@ -17,7 +17,7 @@
     "handler_end_exclusive": "0xFFF97920",
     "handler_length_bytes": 60,
     "handler_sha256": "afcf5c48b28068af2fc29acf8750f088c26db66678375149eebec55c675a490e",
-    "hash_span_note": "contiguous span includes adjacent selector-0E setup FFF978F4..FFF97900; selector 0x17 BRA.W skips those bytes and reaches FFF97902",
+    "hash_span_note": "contiguous span includes adjacent selector-0E setup FFF978F4..FFF97900; selector 0x17 BRA.W skips those bytes and reaches shared entry FFF97900",
     "table_base": "0xFFFBAA02",
     "table_end_exclusive": "0xFFFBAB02",
     "table_length_bytes": 256,
@@ -47,7 +47,15 @@
       "descriptor_prefix": "17 72 71 00",
       "a6": "0x02A75F",
       "raw_byte_at_a6": "0x43",
-      "active_table_setup_a1": "0xFFFBAA02"
+      "active_table_setup_a1": "0xFFFBAA02",
+      "shared_push_event": {
+        "cycles": 1804311058,
+        "pc": "0xFFF97900",
+        "kind": "stack write",
+        "address": "0x001DF2",
+        "value": "0x0086",
+        "meaning": "pushes first byte offset 2*0x43 before lookup; directly confirms branch target 0xFFF97900"
+      }
     },
     "outputs": [
       {
