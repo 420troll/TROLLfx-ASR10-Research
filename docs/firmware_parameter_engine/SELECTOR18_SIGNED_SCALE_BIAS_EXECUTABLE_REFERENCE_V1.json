@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "selector": "18",
+  "title": "Signed 16-bit scale with operation-stream bias and Q23 output",
+  "classification": "exact instruction-width reference limited to one captured input tuple",
+  "source_evidence": {
+    "branch": "research/asr10-parameter-engine-hall-trace",
+    "commit": "819b35068da1e4cfa0f9f09e830b821341f07cc1",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR18_SIGNED_SCALE_PLUS_STREAM_BIAS_V1.json",
+    "artifact_sha256": "b51e1e47a347922d0a31f8c32b9a7b2ad64d68ca4cce6bb8b0c273b1213c0d1e",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF979E0",
+    "handler_sha256": "185483a05bc63adc08078ddb0e36f603366fb964a454980c42530e4d00b9ffa9"
+  },
+  "handler": {
+    "instructions": [
+      {"pc": "FFF979E0", "instruction": "MOVE.W (A6),D2"},
+      {"pc": "FFF979E2", "instruction": "MULS.W #0x002C,D2"},
+      {"pc": "FFF979E6", "instruction": "MOVE.B (A2)+,D1b"},
+      {"pc": "FFF979E8", "instruction": "ADD.W (A2)+,D2"},
+      {"pc": "FFF979EA", "instruction": "ADDQ.W #1,D2"},
+      {"pc": "FFF979EC", "instruction": "ASL.L #8,D2"},
+      {"pc": "FFF979EE", "instruction": "JSR $8030"},
+      {"pc": "FFF979F2", "instruction": "RTS"}
+    ],
+    "operation_stream_example": ["18", "0B", "00", "00"],
+    "stream_consumption": "destination byte 0B followed by big-endian bias word 0000",
+    "semantics": [
+      "MULS.W sign-interprets the 16-bit raw operand and replaces D2 with the signed 32-bit product by 44.",
+      "ADD.W adds the stream bias modulo 2^16 to D2's low word and preserves the high word.",
+      "ADDQ.W #1 wraps only D2's low word, preserving the high word.",
+      "ASL.L shifts the full 32-bit D2 left by 8 modulo 2^32; host output is the low 24 bits."
+    ],
+    "captured_input_support": {"raw_word": "015E", "destination": "0B", "bias_word": "0000"},
+    "signed_negative_raw_behavior_validated": false,
+    "other_bias_or_streams_validated": false
+  },
+  "runtime_sample": {
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+    "sha256": "7fb7201e5a4ad0da3d1f18afdc264d7cbdddfb002aafb78aa79a73a7e73c3f35",
+    "effect_slot": 5,
+    "variation": 1,
+    "transaction_context": "BUS1 DELAY MIX 25->26 temporal grouping only; the edited field is not established as this handler's cause",
+    "dispatch": {"cycles": 551684966, "target": "FFF979E0", "raw_word_at_a6": "015E", "destination_gpr": "0B", "bias_word": "0000"},
+    "calculation": {"signed_raw": 350, "signed_product": 15400, "after_addw": "3C28", "after_addqw": "3C29", "after_asl_l": "003C2900", "host_value24": "3C2900"},
+    "host_request": "0x3C2900",
+    "register_commit": "0x3C2900",
+    "dsp_first_use": "0x3C2900",
+    "dsp_value_match": true
+  },
+  "limits": {
+    "additional_supported_input_points": 0,
+    "signed_negative_raw_behavior_validated": false,
+    "legal_raw_domain": "not established",
+    "bias_semantics": "not established beyond observed zero word",
+    "field_semantics_or_causality": "not established",
+    "other_effects_or_variations": "not established"
+  },
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector18_signed_scale_bias_reference.py",
+    "source_sha256": "f2498b7c01a9f31781bce054057a31c569b019148de57baff420a7780aa0e4fe",
+    "focused_test": "tests/parameter_controls/test_selector18_signed_scale_bias_reference.py",
+    "focused_test_sha256": "454a4d40e063ba26af95a77fcc2e14846bf4bb50722015a3cb75a06d28368804"
+  },
+  "proprietary_payloads_embedded": false
+}

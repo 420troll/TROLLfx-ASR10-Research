@@ -135,3 +135,11 @@ python3 -m unittest tests.parameter_controls.test_selector19_repeated_byte_negat
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR19_REPEATED_BYTE_NEGATION_EXECUTABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector19_repeated_byte_negation_reference.py 0x11 0x8a
 ```
+
+`SELECTOR18_SIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json` reproduces the one captured tuple for selector `18`: raw word `015E`, stream destination `0B`, and bias `0000` produce `3C2900`, matching host request, commit, and DSP first use. Its model follows signed `MULS.W`, low-word `ADD.W`/`ADDQ.W`, full-width `ASL.L`, and the low-24-bit host payload. Negative raw values, other biases, parameter legality, and the temporal BUS1 DELAY MIX field association remain unverified. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector18_signed_scale_bias_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR18_SIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector18_signed_scale_bias_reference.py 0x015e 0x0b 0x0000
+```
