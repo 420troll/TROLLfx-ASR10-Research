@@ -1282,6 +1282,34 @@
         "Rejects all other raw words/operation args by design.",
         "Full 0..500 range and other variations unverified."
       ]
+    },
+    "selector01_raw_q23_reference": {
+      "commit": "c643bf4c1649ae4358f0ef5dca3a2774ce41c401",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR01_RAW_Q23_EXECUTABLE_REFERENCE_V1.json",
+      "sha256": "87bbf65d270672d09093bd7a4d5a38f964956d3d0a7366743416a42281e4c4f3",
+      "executable": "tools/original_os_reference/selector01_raw_q23_reference.py",
+      "mapping": "unsigned A6 byte << 16 to one streamed GPR; no other coefficient calculation.",
+      "runtime_example": {
+        "effect_slot": 40,
+        "variation": 1,
+        "raw_sequence": [
+          "9D",
+          "9E",
+          "9D"
+        ],
+        "gpr": "89",
+        "output_sequence": [
+          "9D0000",
+          "9E0000",
+          "9D0000"
+        ],
+        "request_commit_dsp_use_match": true
+      },
+      "validation": "All 256 possible handler-byte inputs tested; slot-40 initial/up/down sequence matches request, commit, and DSP-use observations.",
+      "limits": [
+        "Legal parameter range and field semantics unknown; BUS1 MIX is temporal association only."
+      ]
     }
   },
   "firmware_decode_corrections": [
