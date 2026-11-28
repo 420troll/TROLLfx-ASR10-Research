@@ -10,6 +10,21 @@ group. `tools/validate_hall_variation1_descriptors.py` checks the inventory
 against the hash-bound local RAM image and manual-derived catalog. The evidence
 does not decode all `FxESP` operands or claim coefficient formulas.
 
+## DIFFUSION raw-to-register reference
+
+`HALL_DIFFUSION_SELECTOR06_DIRECT_MAP_V1.json` contains the 128 raw-byte output
+groups from direct execution of the hash-pinned original 68000 selector-06
+wrapper/helper. The map is keyed by raw byte only. The direction-sensitive
+display/raw observations remain separate in
+`HALL_DIFFUSION_DIRECTIONAL_DISPLAY_RAW_V1.json`. All 198 existing Variation 1
+panel-transition register rows were compared to the direct results; 198 matched
+across all 128 raw states. Later 0x7C/0x7D writes in the same coarse trace group
+are excluded from the immediate six-write result. This establishes CPU handler
+output and agreement with existing OS trace writes, not standalone ES5510/audio
+or Ensoniq-fidelity equivalence. Reproduce with
+`python3 tools/hall_diffusion_direct_map.py --write`; validate the committed
+artifact with `python3 tools/hall_diffusion_direct_map.py`.
+
 ## HALL LOW FREQ DECAY signed display conversion
 
 `HALL_LFD_SIGNED_DISPLAY_CONVERTER_V1.json` and `tools/hall_lfd_reference.py` now recover the OS display conversion from captured instruction execution and the local verified OS 3.53 ROM table. `0x004A2C` emits the sign and takes the byte magnitude; `0x004A4A` indexes the 129-byte lookup table at `0xFFF825A9`. All 386 existing directional transitions and four separately recorded path starts match this conversion. The duplicate `+8` arrivals (`0x0A`/`0x0B`) and `-4` arrivals (`0xFA`/`0xFB`) are explained by lookup collisions; the editor stepper itself remains stateful. The original ROM payload and raw traces remain local. Focused validation: `python3 tools/hall_lfd_reference.py --validate-observations --validate-captures`.
