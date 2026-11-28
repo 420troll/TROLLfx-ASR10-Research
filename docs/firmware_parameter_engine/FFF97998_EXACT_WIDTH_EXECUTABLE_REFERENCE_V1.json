@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "title": "FFF97998 exact 68000 width, signedness, and rounding reference",
+  "classification": "exhaustive 16-bit instruction arithmetic model; caller legality limited to captured evidence",
+  "instruction_sequence": [
+    "MOVEM.L D3/D5,-(A7)", "MOVE.W D2,D3", "NEG.W D3", "MOVE.W D3,D5",
+    "MULS.W D2,D5", "ADD.L #0x3FFFFFFF,D5", "ASR.L #7,D5",
+    "ASL.L #8,D3", "ASL.L #8,D2", "three streamed host writes in order"
+  ],
+  "exact_semantics": {
+    "word_and_long_operations": [
+      "MOVE.W D2,D3 replaces only D3 low word; high D3 word remains as at helper entry.",
+      "NEG.W wraps D3 low word modulo 2^16 before the signed MULS.W.",
+      "MOVE.W copies the negated low word to D5; MULS.W interprets both low words as signed and overwrites full D5 longword.",
+      "ADD.L #0x3FFFFFFF wraps modulo 2^32.",
+      "ASR.L #7 is arithmetic on the signed 32-bit adjusted product.",
+      "ASL.L #8 shifts full D3 and D2 longwords modulo 2^32; host output is low 24 bits."
+    ],
+    "no_conditional_branch_in_helper": true,
+    "destination_order": ["first A2 byte", "second A2 byte", "third A2 byte"],
+    "input_arithmetic_domain": "all low D2 words 0000..FFFF",
+    "caller_legal_domain": "not established by exhaustive arithmetic modeling",
+    "neg_word_overflow_example": "For x=8000, NEG.W yields 8000, interpreted signed -32768; MULS.W result is +40000000."
+  },
+  "normal_os_capture": {
+    "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json",
+    "sha256": "bd3cf0f789fcd8e643eda0ab79ac0c57b0f1d6479b474d14777038755529394e",
+    "context": "ROM-01 HALL Variation 1 selector-03 path; captured helper input D2=3400 and D3 upper word 0000",
+    "d2": "3400",
+    "normal_os_trace": true,
+    "ordered_destinations": ["03", "04", "05"],
+    "ordered_values24": ["340000", "cc0000", "6adfff"],
+    "request_commit_first_dsp_use_match": true
+  },
+  "direct_probe_capture": {
+    "artifact": "docs/firmware_parameter_engine/FFF97998_DIRECT_CALL_PROBE_V1.json",
+    "sha256": "8559903b28e9e9f5003efe9ff37b861a962a5b0a10fdab365c7ec82922249168",
+    "captures": [
+      {"d2": "3400", "normal_os_trace": false, "ordered_destinations": ["03", "04", "05"], "ordered_values24": ["340000", "cc0000", "6adfff"], "matches_normal_os": true},
+      {"d2": "4000", "normal_os_trace": false, "ordered_destinations": ["03", "04", "05"], "ordered_values24": ["400000", "c00000", "5fffff"], "matches_normal_os": false}
+    ],
+    "direct_dsp_first_use_measured": false
+  },
+  "boundary_and_rounding_examples": [
+    {"d2_word": "0000", "ordered_values24": ["000000", "000000", "7fffff"]},
+    {"d2_word": "0001", "ordered_values24": ["000100", "ffff00", "7fffff"]},
+    {"d2_word": "7fff", "ordered_values24": ["7fff00", "800100", "0001ff"]},
+    {"d2_word": "8000", "ordered_values24": ["800000", "800000", "ffffff"]},
+    {"d2_word": "8001", "ordered_values24": ["800100", "7fff00", "0001ff"]},
+    {"d2_word": "ffff", "ordered_values24": ["ffff00", "000100", "7fffff"]}
+  ],
+  "limits": [
+    "D2=3400 is the currently linked normal OS HALL input; D2=4000 is a bounded direct helper call only.",
+    "Arithmetic outputs for other 16-bit words are computed from decoded instructions but do not establish caller reachability or legal parameter states.",
+    "No parameter display conversion, full HALL DECAY/LFD caller domain, other caller context, or audio fidelity claim is made.",
+    "The direct helper captures do not contain DSP first-use measurements."
+  ],
+  "reference_implementation": {
+    "source": "tools/original_os_reference/recovered_calculations.py",
+    "source_sha256": "7211b2656647a124b00cdfc0c93e6ce75c8bf92a4091fe42bbc8bc6f600fb4c9",
+    "focused_test": "tests/parameter_controls/test_fff97998_exact_instruction_reference.py",
+    "focused_test_sha256": "a288556a297568ed167f8ade20955bdb1457252c62b2a9806690a5eccc44c8ce"
+  },
+  "proprietary_payloads_embedded": false
+}
