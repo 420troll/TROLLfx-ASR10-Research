@@ -1223,6 +1223,38 @@
         "Index adds no parameter interpretation beyond linked source artifacts.",
         "Source register/Microprogram payloads remain private."
       ]
+    },
+    "effect_descriptor_and_fxesp_field_cross_reference": {
+      "commit": "1e2ff46",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/EFFECT_DESCRIPTOR_FIELDS_AND_SELECTOR1C_1D_HELPERS_V1.md",
+      "sha256": "ef2ed45a0fc2e5e7001243a7ebcdfed0f6f5a76cfb94b42958687e208e089e1a",
+      "confirmed_layout": {
+        "effect_file_header_offsets": {
+          "+36": "ParamListStart",
+          "+38": "ParamListLast",
+          "+3A": "ParamListCurr"
+        },
+        "warning": "Selector1C/1D A1 is OS global [0x0E92]=FFFA1908, not the effect-file header base; its +36/+38 are OS metadata roots, not those header fields."
+      },
+      "verified_hall_decay_descriptor": {
+        "A3": "02A4BE",
+        "FxParmType": "02",
+        "limits": [
+          "00",
+          "7F"
+        ],
+        "FxParamVar": "0003",
+        "label_relative": "021E",
+        "FxESP_at_A3_plus_8": "03 6E 5B 7F",
+        "dispatch": "first FxESP byte 03 resolves FFF9792C"
+      },
+      "interpretation": "FxESP bytes are selector followed by handler operands/config; remainder is not proven to be an exhaustive GPR list.",
+      "limits": [
+        "Names for OS global metadata fields remain undocumented.",
+        "Selector1C/1D sampled windows show metadata writes but no host/DSP-use; they are not established as complete LCD formatters.",
+        "Source guide printed pages 3\u20136 are cited in the document; no copyrighted page content is copied into JSON."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
