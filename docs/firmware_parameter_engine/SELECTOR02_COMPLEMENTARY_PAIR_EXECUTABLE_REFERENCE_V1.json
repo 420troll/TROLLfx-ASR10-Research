@@ -1,0 +1,159 @@
+{
+  "schema": "asr10.original_os.selector_executable_reference.v1",
+  "title": "Selector 02 complementary ROM-table pair reference",
+  "status": "exact byte-offset/index transform from corrected boot-ROM decode; two existing captures correlated, one applied through DSP use",
+  "handler": {
+    "selector": "0x02",
+    "entry": "0xFFF978F4",
+    "end_exclusive": "0xFFF97920",
+    "handler_sha256": "b07e8c6210bfdac62db61073503557655c26aa0829ecf77dacb199ffca0e8ca7",
+    "rom_table_base": "0xFFFBAB02",
+    "proven_raw_domain": "0x00..0x7F",
+    "formula": [
+      "first_byte_offset = 2 * raw",
+      "second_byte_offset = 0xFE - first_byte_offset",
+      "first_payload24 = uint16(table[first_byte_offset]) << 8",
+      "second_payload24 = uint16(table[second_byte_offset]) << 8"
+    ],
+    "destination_order": "two sequential destination bytes consumed from A2; first result then second result",
+    "instruction_facts": [
+      "MOVEQ #0,D2; MOVE.B (A6),D2b; ADD.W D2w,D2w",
+      "MOVE.W (A1,D2w),D2w; LSL.L #8,D2",
+      "MOVE.B (A2)+,D1b; JSR FFFF8030",
+      "MOVE.W #00FE,D2w; SUB.W (SP)+,D2w",
+      "MOVE.W (A1,D2w),D2w; LSL.L #8,D2",
+      "MOVE.B (A2)+,D1b; JSR FFFF8030"
+    ]
+  },
+  "runtime_samples": [
+    {
+      "raw": "0x24",
+      "table_byte_offsets": [
+        "0x48",
+        "0xB6"
+      ],
+      "table_words": [
+        "0x3D00",
+        "0x7FFF"
+      ],
+      "destinations": [
+        "0x7C",
+        "0x7D"
+      ],
+      "writes": [
+        {
+          "gpr": "0x7C",
+          "value24": "0x3D0000"
+        },
+        {
+          "gpr": "0x7D",
+          "value24": "0x7FFF00"
+        }
+      ],
+      "application_confirmed": true,
+      "application": [
+        {
+          "gpr": "0x7C",
+          "request_commit_and_dsp_use_match": true,
+          "request_commit_cycle": 447503024,
+          "request_commit_frame": 904348,
+          "first_dsp_use_cycle": 447503110,
+          "first_dsp_use_frame": 904349
+        },
+        {
+          "gpr": "0x7D",
+          "request_commit_and_dsp_use_match": true,
+          "request_commit_cycle": 447504422,
+          "request_commit_frame": 904351,
+          "first_dsp_use_cycle": 447504740,
+          "first_dsp_use_frame": 904352
+        }
+      ],
+      "context": "Captured selector-02 inline operation bytes 02 7C 7D; field meaning not established."
+    },
+    {
+      "raw": "0x12",
+      "table_byte_offsets": [
+        "0x24",
+        "0xDA"
+      ],
+      "table_words": [
+        "0x1D00",
+        "0x7FFF"
+      ],
+      "destinations": [
+        "0x7C",
+        "0x7D"
+      ],
+      "writes": [
+        {
+          "gpr": "0x7C",
+          "value24": "0x1D0000"
+        },
+        {
+          "gpr": "0x7D",
+          "value24": "0x7FFF00"
+        }
+      ],
+      "application_confirmed": false,
+      "application": null,
+      "context": "Existing trace/table sample; request/commit/DSP-use chain not asserted by this artifact."
+    }
+  ],
+  "matched_edit_control": {
+    "edited_log_sha256": "cb9fc2482e6c83d3fcecf9ecf8dbf07e73894128506d77e092a9761113b89233",
+    "no_edit_log_sha256": "82c550da8cf7b39a67b7255baa14538f9c41f04f9eaa9f53849990f2dd53c169",
+    "edited_interval": "30.0..30.6 seconds",
+    "edited_selector02_dispatches": 1,
+    "no_edit_selector02_dispatches": 0,
+    "edited_gpr7c_writes": 38,
+    "edited_gpr7d_writes": 40,
+    "no_edit_gpr7c_writes": 0,
+    "no_edit_gpr7d_writes": 0,
+    "interpretation": "Edit-run/state-refresh association only. Distinct A6 address and timing do not prove direct dependence on HFD."
+  },
+  "provenance": {
+    "repository_artifacts": [
+      {
+        "path": "/home/gamer/worktrees/asr10-parameter-engine-hall-trace/docs/firmware_parameter_engine/SELECTOR02_COMPLEMENTARY_TABLE_PAIR_V1.json",
+        "sha256": "c18acc7ff8d8214c4f78a245ac2dbf50e18a9d3b4940a56517d7f6be883f7b49",
+        "role": "correct boot-ROM disassembly, runtime table samples, matched no-edit context"
+      },
+      {
+        "path": "docs/firmware_parameter_engine/HALL_HFD_SELECTOR0A_HANDLER_V1.json",
+        "sha256": "baa9ad2307bb16696c5b59bc98e2f7e74cf9959770e849daf45f15cfe7d2a49a",
+        "role": "independent record of 7C/7D separate selector-02 path"
+      }
+    ],
+    "private_logs": [
+      {
+        "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/single_31_to32/single_31_to32.log",
+        "sha256": "cb9fc2482e6c83d3fcecf9ecf8dbf07e73894128506d77e092a9761113b89233"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/time_matched_no_edit/time_matched_no_edit.log",
+        "sha256": "82c550da8cf7b39a67b7255baa14538f9c41f04f9eaa9f53849990f2dd53c169"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/hall-eight-control-transactions.json",
+        "sha256": "7cb9bfa4198ea46367b505e3e1a23c8299f711e344f8afa4e93fa1a2aa7edca1"
+      }
+    ]
+  },
+  "implementation_hashes": [
+    {
+      "path": "tools/original_os_reference/selector02_complementary_pair_reference.py",
+      "sha256": "65c7625333015dab10eb5181c8a92d8687580cf478acc07e1c4663144020b118"
+    },
+    {
+      "path": "tests/parameter_controls/test_selector02_complementary_pair_reference.py",
+      "sha256": "c22c27d1ae1152bba9f766e4261c8c19844381b4c120a48762d8978a5d4cb55e"
+    }
+  ],
+  "limits": [
+    "No user-facing parameter name, legal display range, or HFD causal link is assigned to selector 02.",
+    "The reference implements lookup offsets and 16-bit table-word shifting; it does not embed proprietary ROM table contents.",
+    "Only raw inputs 0x12 and 0x24 have table values in this evidence. Only raw 0x24 has independently correlated request, commit, and first DSP-use events.",
+    "The 0..127 accepted raw domain is from descriptor evidence; no arithmetic or meaning is claimed outside it."
+  ]
+}
