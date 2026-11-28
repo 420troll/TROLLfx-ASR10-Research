@@ -1255,6 +1255,29 @@
         "Selector1C/1D sampled windows show metadata writes but no host/DSP-use; they are not established as complete LCD formatters.",
         "Source guide printed pages 3\u20136 are cited in the document; no copyrighted page content is copied into JSON."
       ]
+    },
+    "hall_effect_descriptor_source_crosswalk": {
+      "commit": "2095a14e1f7213303cc697aa59ba705cefc309f6",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_FX_DESCRIPTOR_FIELD_CROSSWALK_V1.md",
+      "sha256": "5b224e46adf2aca6bfe631f5a1ae5a0f307e4f0f2f1204d4f27b91ed8573e7d8",
+      "scope": {
+        "effect_file_base_A1": "02A400",
+        "descriptor_A3": "02A4BE",
+        "FxSize_A1_plus_34": "067A",
+        "FxUcode_A1_plus_38": "0322 -> A1-relative 02A722",
+        "ParmNumeric99_A3_plus_1": "02",
+        "VAR_relative_A3_plus_4": "0003 -> FxVar1 raw at A1+02EA=02A6ED, current 34",
+        "display_label_A3_plus_6": "021E -> DECAY TIME NUL",
+        "FxESP_A3_plus_8": "03 6E 5B 7F"
+      },
+      "selector_link": "FxESP first byte 03 resolving to FFF9792C is independently confirmed by the existing Pass A trace.",
+      "critical_base_distinction": "This effect-file A1=02A400 differs from selector 1C/1D helper A1=FFFA1908 OS global pointer. Therefore helper A1+36/+38 are unrelated OS metadata roots; do not conflate offsets across bases.",
+      "limits": [
+        "Guide does not define remaining FxESP operand semantics.",
+        "Do not treat bytes after selector as literal GPR write list.",
+        "Exact coefficient semantics remain under investigation."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
