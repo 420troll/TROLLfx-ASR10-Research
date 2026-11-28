@@ -111,3 +111,11 @@ python3 -m unittest tests.parameter_controls.test_selector07_predelay_reference
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR07_HALL_PREDELAY_EXECUTABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector07_predelay_reference.py 0x001e gpr08
 ```
+
+`SELECTOR01_RAW_Q23_EXECUTABLE_REFERENCE_V1.json` records selector `01`'s decoded zero-extend, `SWAP D2`, and single streamed GPR write. Tests cover all 256 possible raw bytes for arithmetic and the existing slot-40 runtime sequence (`9D`, `9E`, `9D`) at destination `89`, whose requests, commits, and DSP uses match. The byte-level input domain is not a claim about legal parameter states or field meaning. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector01_raw_q23_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR01_RAW_Q23_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector01_raw_q23_reference.py 0x9d 0x89
+```

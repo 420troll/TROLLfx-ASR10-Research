@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "selector": "01",
+  "title": "Raw byte to Q23 single-GPR emitter",
+  "classification": "full 8-bit arithmetic reference; one observed slot-40 runtime stream; no parameter semantics claim",
+  "source_evidence": {
+    "branch": "research/asr10-parameter-engine-hall-trace",
+    "commit": "92e12c57978c6f2ff911fe34b74f8872438426b9",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR01_RAW_Q23_EMITTER_V1.json",
+    "artifact_sha256": "717948bd0446ccd10d4e49821c4dfa23199d5d26e329dcea8462aa7afc2a69f3",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF9787C",
+    "handler_byte_sha256": "1d770ecb9e18fa41a17772cd75958c95f684f4c822547499ecf5184b98f84eee"
+  },
+  "static_operation": {
+    "instructions": [
+      {"pc": "FFF9787C", "instruction": "MOVEQ #0,D2"},
+      {"pc": "FFF9787E", "instruction": "MOVE.B (A6),D2"},
+      {"pc": "FFF97880", "instruction": "SWAP D2"},
+      {"pc": "FFF97882", "instruction": "MOVE.B (A2)+,D1"},
+      {"pc": "FFF97884", "instruction": "JSR $8030"},
+      {"pc": "FFF97888", "instruction": "RTS"}
+    ],
+    "raw_source": "byte at A6, zero-extended because D2 was cleared first",
+    "operation_stream": "one destination byte is consumed from A2, then exactly one host GPR write is requested",
+    "register_width": "SWAP exchanges D2's 16-bit halves after zero-extension; result is raw<<16, with all other D2 bits zero",
+    "host_mask": "low 24 bits; raw<<16 already fits exactly for every byte input",
+    "arithmetic": "uint8(raw)<<16",
+    "all_byte_inputs": {
+      "domain": "0x00..0xFF as an input byte only",
+      "outputs": "0x000000..0xFF0000 in increments of 0x010000",
+      "legal_parameter_domain": "not established"
+    }
+  },
+  "runtime_sample": {
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-40/slot-40-variation-1-transactions.json",
+    "sha256": "8aa4db368a5c2a100875c6650dd0be503ee6a12e9b861e7318965cd7165f3c2c",
+    "effect_slot": 40,
+    "variation": 1,
+    "effect_scope": "factory slot 40 capture; BUS1 MIX 73->74 is temporally correlated, not proved to cause each nearby handler call; musical parameter identity is not established",
+    "dispatch": {
+      "pc": "0071C2",
+      "descriptor_a3_plus_8": "018900FF",
+      "handler": "FFF9787C",
+      "raw_pointer_a6": "02B90D",
+      "streamed_destination_gpr": "89"
+    },
+    "observed_raw_and_output_pairs": [
+      {"raw_byte": "0x9D", "host_request_gpr": "0x89", "host_request_value": "0x9D0000", "register_commit_match": true, "dsp_use_match": true},
+      {"raw_byte": "0x9E", "host_request_gpr": "0x89", "host_request_value": "0x9E0000", "register_commit_match": true, "dsp_use_match": true},
+      {"raw_byte": "0x9D", "transition": "reverse after 0x9E", "host_request_gpr": "0x89", "host_request_value": "0x9D0000", "register_commit_match": true, "dsp_use_match": true}
+    ]
+  },
+  "limits": [
+    "The legal raw-state range and any upstream calculation/clamp are unknown; all-byte tests validate only the decoded byte-level emitter.",
+    "The slot-40 label is temporally associated and does not establish musical field causality.",
+    "No applicability claim is made for every effect where triage saw the same selector.",
+    "No display conversion, audio response, or physical behavior is established."
+  ],
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector01_raw_q23_reference.py",
+    "source_sha256": "99da22dfade541e4a983c2e50845a63bda4ef65994fdf4609d8199a84a74d8f2",
+    "focused_test": "tests/parameter_controls/test_selector01_raw_q23_reference.py",
+    "focused_test_sha256": "f23359e07e540503ad6c22279cb69871d55c43dae6398317d8fff01e24a5d010"
+  },
+  "proprietary_payloads_embedded": false
+}
