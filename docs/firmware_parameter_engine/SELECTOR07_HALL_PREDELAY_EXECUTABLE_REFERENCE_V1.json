@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "title": "Selector 07 FFF979CC: bounded executable reference for HALL PRE-DELAY streams",
+  "classification": "exact decoded arithmetic for two captured operation streams and raw words 001E/001F; not a full parameter model",
+  "source_evidence": {
+    "branch": "research/asr10-parameter-engine-hall-trace",
+    "commit": "92e12c57978c6f2ff911fe34b74f8872438426b9",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR07_HALL_PREDELAY_V1.json",
+    "artifact_sha256": "1d44c799b937534af19ab3a18990fd5f078377e50387fdd47b0bcd043ea50474",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "runtime_log": "/home/gamer/research/private-results/asr10-selector07-bounded-trace-20261128/run-03/selector07-bounded.log",
+    "runtime_log_sha256": "93303ab7b36a23945c4cadb148a33d404d1e08e0e53c73344b03aab6056fd0c7"
+  },
+  "handler": {
+    "selector": "07",
+    "target": "FFF979CC",
+    "instructions": [
+      {"pc": "FFF979CC", "instruction": "MOVE.W (A6),D2"},
+      {"pc": "FFF979CE", "instruction": "MULS.W #0x001E,D2"},
+      {"pc": "FFF979D2", "instruction": "MOVE.B (A2)+,D1"},
+      {"pc": "FFF979D4", "instruction": "ADD.W (A2)+,D2"},
+      {"pc": "FFF979D6", "instruction": "ADDQ.W #1,D2"},
+      {"pc": "FFF979D8", "instruction": "ASL.L #8,D2"},
+      {"pc": "FFF979DA", "instruction": "JSR $8030"},
+      {"pc": "FFF979DE", "instruction": "RTS"}
+    ],
+    "exact_width_semantics": [
+      "MOVE.W loads the raw word into D2's low word; MULS.W sign-interprets that 16-bit operand and replaces D2 with a signed 32-bit product.",
+      "ADD.W adds the unsigned operation-stream word modulo 2^16 to D2's low word and preserves D2's high word; it does not propagate carry into the high word.",
+      "ADDQ.W #1 likewise wraps only D2's low word and preserves the high word.",
+      "ASL.L shifts the complete 32-bit D2 left by 8 modulo 2^32. The host writer consumes the low 24 bits."
+    ],
+    "supported_input_scope": {
+      "raw_words": ["001E", "001F"],
+      "streams_after_selector_byte": ["01 4A 67", "08 85 01"],
+      "full_parameter_range": "not established"
+    }
+  },
+  "runtime_os_evidence": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "parameter_context": "PRE-DELAY TIME display 30 and 31; descriptor evidence identifies selector 07",
+    "dsp_use": "Both destinations have matching first-use records for each of the initial, up, and down cases.",
+    "runtime_transition_sequence": [
+      {"transition": "initial", "raw_word": 30, "ordered_writes": [{"gpr": "01", "value24": "4DEC00"}, {"gpr": "08", "value24": "888600"}]},
+      {"transition": "up", "raw_word": 31, "ordered_writes": [{"gpr": "01", "value24": "4E0A00"}, {"gpr": "08", "value24": "88A400"}]},
+      {"transition": "down", "raw_word": 30, "ordered_writes": [{"gpr": "01", "value24": "4DEC00"}, {"gpr": "08", "value24": "888600"}]}
+    ],
+    "normal_os_first_use_claim_only": true
+  },
+  "direct_call_comparison": {
+    "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR07_PREDLAY_DIRECT_CALL_V1.json",
+    "validated_tuple": {"raw_word": "001E", "stream": "07 08 85 01", "host_write": "08=888600", "terminal_sentinel": true},
+    "scope": "Direct call covers only the GPR08/offset-8501 tuple at raw 001E; no direct DSP first-use claim."
+  },
+  "limits": {
+    "full_0_to_500_domain_validated": false,
+    "other_variations_or_effects_established": false,
+    "direct_dsp_first_use_claim": false,
+    "musical_units_or_original_fidelity_claim": false,
+    "parameter_field_causality": "The two stream outputs are associated with the captured PRE-DELAY edit; broader reuse of this handler is not claimed."
+  },
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector07_predelay_reference.py",
+    "source_sha256": "6dfb56eb222c66547d9bba167b4a55fc073384a0a6fe87645b3a74a28e844773",
+    "focused_test": "tests/parameter_controls/test_selector07_predelay_reference.py",
+    "focused_test_sha256": "fbd6c8e6f0df9bf56a0a30f3eb251b03f2daa8ed3dca73fa6391ecd03a64e840"
+  },
+  "proprietary_payloads_embedded": false
+}

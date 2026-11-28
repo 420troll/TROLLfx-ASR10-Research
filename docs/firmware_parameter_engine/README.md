@@ -103,3 +103,11 @@ python3 -m unittest tests.parameter_controls.test_selector08_reference
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR08_MASKED_COMPLEMENTARY_TABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector08_reference.py 0x00
 ```
+
+`SELECTOR07_HALL_PREDELAY_EXECUTABLE_REFERENCE_V1.json` implements the exact 68000 word/long arithmetic for the two runtime-captured HALL Variation 1 streams at raw words `001E` and `001F`. It preserves the signed 16×16 multiplication, low-word-only additions and increment, 32-bit shift wrap, and 24-bit host value. The initial/up/down trace has both ordered GPR writes and DSP-use matches; the separate synthetic direct call reproduces only the GPR08 case at raw `001E`. This is not a full 0..500 model. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector07_predelay_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR07_HALL_PREDELAY_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector07_predelay_reference.py 0x001e gpr08
+```
