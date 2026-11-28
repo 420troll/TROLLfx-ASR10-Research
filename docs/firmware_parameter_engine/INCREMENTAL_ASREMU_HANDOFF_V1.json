@@ -599,6 +599,43 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR16_REPEATED_BYTE_BROADCAST_V1.json",
         "sha256": "c6bd2546d758038f69be69fca9dd32c6bc163a0ab9500001e3251fdf5184755f"
       }
+    },
+    {
+      "parameter_group": "Selector 17 unconditional complementary ROM table lookup",
+      "mapping": "Zero-extend raw byte r; output BE16(ROM[FFFBAA02 + 2*r])<<8 and BE16(ROM[FFFBAA02 + 2*(127-r)])<<8 to the two operation-stream GPR targets. Unlike selector 0F, no flag test.",
+      "runtime_example": {
+        "effect_slot": 44,
+        "raw": "43",
+        "targets": [
+          "72",
+          "71"
+        ],
+        "table_words": [
+          "5E57",
+          "5681"
+        ],
+        "outputs": [
+          "72=5E5700",
+          "71=568100"
+        ],
+        "host_request_commit_next_frame_dsp_use_match": true
+      },
+      "evidence_status": "Correct boot-ROM handler and one existing transaction with matching table words, host commits, and DSP use.",
+      "limitations": [
+        "Parameter meaning and legal domain are not established beyond the byte/table operation.",
+        "The code hash span includes neighboring selector-0E setup bytes; the report explicitly identifies the selector-17 branch target."
+      ],
+      "coverage_summary": {
+        "triage_effects": 6,
+        "triage_field_labels": 6,
+        "triage_write_occurrences": 14
+      },
+      "source": {
+        "commit": "5407c1d329d35ac6a18d74fe11fc76ba03a527a2",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR17_COMPLEMENTARY_TABLE_LOOKUP_V1.json",
+        "sha256": "ba440367237d3621534d6cfe26118f0ae92f00f3c0c3b471a7b91b7a2cfaa1ae"
+      }
     }
   ],
   "raw_state_evidence": {
