@@ -23,7 +23,12 @@ python3 tools/original_os_reference/rank_selector_coverage.py \
 python3 -m unittest tests.parameter_controls.test_selector_coverage_triage
 ```
 
-`tools/original_os_reference/recovered_calculations.py` holds a provisional executable candidate for the proposed `FFF97998` arithmetic emitter. It returns the three candidate 24-bit payloads in order and its fixture tests compare those values with existing HALL/ROOM captures. Because its historical static decode used the wrong firmware image, it is not an accepted original-OS oracle until bounded boot-ROM instruction traces verify the operations and call context. Do not use it as production mapping evidence yet.
+`HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json` records a bounded boot-ROM instruction trace of HALL Variation 1 selector 03 calling `FFF97998`. The observed call at D2=`0x3400`, D3=`0x00007fff` produces ordered GPR 03/04/05 payloads `0x340000`, `0xcc0000`, `0x6adfff`, matching `tools/original_os_reference/recovered_calculations.py`. This accepts the instruction sequence and executable result for that one captured input only; it does not establish a complete-domain oracle or validate other callers. The same artifact documents the adjacent DECAY/LFD writes and explains HALL PRE-DELAY's second selector-07 destination using the existing Variation 1 descriptor capture. Validate with:
+
+```sh
+python3 -m jsonschema -i docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json docs/firmware_parameter_engine/hall_selector03_bounded_runtime_trace.schema.json
+python3 -m unittest tests.parameter_controls.test_hall_selector03_bounded_runtime_trace tests.parameter_controls.test_existing_handler_fingerprint_groups
+```
 
 The all-50 index was generated from the private dataset at `/home/gamer/research/private-results/asr10-resumable-discovery-20261127/factory-parameter-discovery-v1.json` (SHA-256 `30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484`). Raw traces and ROM/firmware payloads remain private.
 

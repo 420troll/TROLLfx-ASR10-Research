@@ -1,23 +1,21 @@
-"""Provisional executable candidate for a recovered 68000 calculation.
+"""Executable arithmetic model for the observed FFF97998 68000 routine.
 
-The historical static decode used to derive FFF97998 came from the wrong
-firmware image. This remains a useful comparison candidate, but is NOT an
-accepted original-OS reference until bounded CPU capture confirms the sequence
-from boot ROM.
+A bounded boot-ROM trace confirms the instruction sequence and all three
+outputs for the HALL selector-03 call with D2=0x3400 and D3 upper word zero.
+This validates that one captured input only; it is not yet a domain-wide
+original-OS oracle, nor evidence that other callers use identical semantics.
 """
 from __future__ import annotations
 
 
 def fff97998(x_word: int, *, d3_upper_word: int = 0) -> tuple[int, int, int]:
-    """Return candidate 24-bit outputs attributed to routine FFF97998.
+    """Return modeled 24-bit outputs for the observed FFF97998 arithmetic.
 
-    `x_word` is D2's low word at helper entry. Captures show D2 upper word zero;
-    the observed caller context also has D3 upper word zero. The helper preserves
-    D3's upper word, but shifting it left eight places moves it above the 24-bit
-    host payload, so it does not alter the returned second payload. Arithmetic
-    follows the hypothesized 68000 word/long operations and arithmetic right
-    shift. Treat the result as a comparison aid, not an accepted oracle, until
-    runtime instruction provenance is corrected.
+    `x_word` is D2's low word at helper entry. The runtime trace confirms the
+    instruction sequence for HALL selector 03 at x=0x3400, with D2 upper word
+    and D3 upper word zero. The helper preserves D3's upper word, but shifting
+    it left eight places moves it above the 24-bit host payload for that
+    observed context. Other inputs and callers remain unverified.
     """
     x = x_word & 0xffff
     signed_x = x - 0x10000 if x & 0x8000 else x

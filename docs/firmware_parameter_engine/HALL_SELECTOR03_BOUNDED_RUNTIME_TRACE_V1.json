@@ -1,0 +1,165 @@
+{
+  "schema": "openasr.hall_selector03_bounded_runtime_trace.v1",
+  "scope": "One original OS 3.53 ROM-01 HALL Variation 1 DECAY TIME edit, captured from initialized emulator state. This artifact reports only the observed input and ordered transaction; it does not claim domain-wide formula validation.",
+  "edit": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "lcd_before": "DECAY TIME=40",
+    "lcd_after_up": "DECAY TIME=41",
+    "lcd_lfd_page": "LOW FREQ DECAY=+6",
+    "dispatch_group": 1,
+    "dispatch_index": 4,
+    "dispatch_cycle": 447513378,
+    "dispatch_frame": 904368,
+    "selector": "03",
+    "handler": "fff9792c",
+    "operation_bytes_at_dispatch": "03 6e 5b 7f 13 0c 4c 03 04 05 00 ff",
+    "a6": "02a6ed",
+    "a6_bytes_at_execution": {
+      "decay_byte_at_02a6ed": "34",
+      "lfd_byte_at_02a6ee": "08",
+      "interpretation": "Direct RAM observations during the handler. The first byte is not equated to either neighboring LCD display value; the display transition is separately timestamped."
+    }
+  },
+  "executed_path": {
+    "dispatch": {
+      "pc": "0071c2",
+      "cycles": 447513378,
+      "a3": "02a4be",
+      "a3_plus_8": "036e5b7f",
+      "target": "fff9792c",
+      "handler_entry_registers": {
+        "d0": "0000000c",
+        "d1": "0000007c",
+        "d2": "007fff00",
+        "d3": "00007fff",
+        "d4": "0000fff8",
+        "d5": "00000010",
+        "d6": "00000007",
+        "d7": "0000ffff",
+        "a0": "fff9792c",
+        "a1": "0002a400",
+        "a2": "0002a4c7",
+        "a3": "0002a4be",
+        "a4": "000081b0",
+        "a5": "ffff8a38",
+        "a6": "0002a6ed",
+        "a7": "00001e6c"
+      }
+    },
+    "selector03_entry_instructions": [
+      {"pc": "fff9792c", "instruction": "moveq #0,D2"},
+      {"pc": "fff9792e", "instruction": "move.b (A6),D2", "observed_d2": "00000034"},
+      {"pc": "fff97930", "instruction": "swap D2", "observed_d2": "00340000"},
+      {"pc": "fff97932", "instruction": "move.b (A2)+,D1", "observed_d1": "0000006e"},
+      {"pc": "fff97934", "instruction": "jsr $8030", "observed_host_value": "00340000"},
+      {"pc": "fff97938", "instruction": "move.b (A2)+,D1", "observed_d1": "0000005b"},
+      {"pc": "fff9793c", "instruction": "move.b (1,A6),D2", "observed_d2_low_byte": "08"},
+      {"pc": "fff97940", "instruction": "ext.w D2"},
+      {"pc": "fff97944", "instruction": "move.b (A6),D0", "observed_d0": "00000034"},
+      {"pc": "fff97946", "instruction": "add.w D0,D2", "observed_d2": "0034003c"},
+      {"pc": "fff97958", "instruction": "sub.w D0,D2", "observed_d2": "00340008"},
+      {"pc": "fff9795a", "instruction": "swap D2", "observed_d2": "00080034"},
+      {"pc": "fff9795c", "instruction": "jsr $8030", "observed_host_value": "00080034"},
+      {"pc": "fff9797c", "instruction": "bsr $fff97998", "observed_helper_input_d2": "00003400"}
+    ],
+    "fff97998_entry": {
+      "pc": "fff97998",
+      "caller": "fff9797c",
+      "return_pc": "fff97980",
+      "registers": {
+        "d0": "0000000c",
+        "d1": "00000013",
+        "d2": "00003400",
+        "d3": "00007fff",
+        "d4": "0000fff8",
+        "d5": "00000010",
+        "d6": "00000007",
+        "d7": "0000ffff",
+        "a0": "fffc3001",
+        "a1": "0002a400",
+        "a2": "0002a4cd",
+        "a3": "0002a4be",
+        "a4": "000081b0",
+        "a5": "ffff8a38",
+        "a6": "0002a6ed",
+        "a7": "00001e68"
+      },
+      "d5_input_note": "Directly printed by the full-register bounded trace. The routine overwrites D5 from D3 before using it."
+    },
+    "fff97998_observed_arithmetic": [
+      {"pc": "fff97998", "instruction": "movem.l D3/D5,-(A7)"},
+      {"pc": "fff9799c", "instruction": "move.w D2,D3", "d3_after": "00003400"},
+      {"pc": "fff9799e", "instruction": "neg.w D3", "d3_after": "0000cc00"},
+      {"pc": "fff979a0", "instruction": "move.w D3,D5", "d5_after": "0000cc00"},
+      {"pc": "fff979a2", "instruction": "muls.w D2,D5", "d5_after": "f5700000"},
+      {"pc": "fff979a4", "instruction": "add.l #$3fffffff,D5", "d5_after": "356fffff"},
+      {"pc": "fff979aa", "instruction": "asr.l #7,D5", "d5_after": "006adfff"},
+      {"pc": "fff979ac", "instruction": "asl.l #8,D3", "d3_after": "00cc0000"},
+      {"pc": "fff979ae", "instruction": "asl.l #8,D2", "d2_after": "00340000"},
+      {"pc": "fff979b0", "instruction": "move.b (A2)+,D1", "d1_after": "00000003"},
+      {"pc": "fff979b2", "instruction": "jsr $8030", "d2_value": "00340000"},
+      {"pc": "fff979b6", "instruction": "move.l D3,D2", "d2_after": "00cc0000"},
+      {"pc": "fff979b8", "instruction": "move.b (A2)+,D1", "d1_after": "00000004"},
+      {"pc": "fff979ba", "instruction": "jsr $8030", "d2_value": "00cc0000"},
+      {"pc": "fff979be", "instruction": "move.l D5,D2", "d2_after": "006adfff"},
+      {"pc": "fff979c0", "instruction": "move.b (A2)+,D1", "d1_after": "00000005"},
+      {"pc": "fff979c2", "instruction": "jsr $8030", "d2_value": "006adfff"}
+    ],
+    "ordered_host_writes": [
+      {"register": "6e", "value": "340000", "request_cycle": 447513966, "request_frame": 904369, "commit_cycle": 447513966, "first_dsp_use_cycle": 447514396, "first_dsp_use_frame": 904370, "dsp_pc": "1f", "value_match": true},
+      {"register": "5b", "value": "080034", "request_cycle": 447515386, "request_frame": 904371, "commit_cycle": 447515386, "first_dsp_use_cycle": 447515472, "first_dsp_use_frame": 904372, "dsp_pc": "20", "value_match": true},
+      {"register": "03", "value": "340000", "request_cycle": 447517012, "request_frame": 904374, "commit_cycle": 447517012, "first_dsp_use_cycle": 447517098, "first_dsp_use_frame": 904375, "dsp_pc": "03", "value_match": true},
+      {"register": "04", "value": "cc0000", "request_cycle": 447518360, "request_frame": 904377, "commit_cycle": 447518360, "first_dsp_use_cycle": 447518722, "first_dsp_use_frame": 904378, "dsp_pc": "04", "value_match": true},
+      {"register": "05", "value": "6adfff", "request_cycle": 447519708, "request_frame": 904379, "commit_cycle": 447519708, "first_dsp_use_cycle": 447519794, "first_dsp_use_frame": 904380, "dsp_pc": "05", "value_match": true}
+    ],
+    "interpretation": "The captured selector-03 path reads the DECAY byte and the adjacent LFD byte. It emits the raw DECAY and packed LFD/DECAY writes, then calls FFF97998 for the observed three-register calculation. This proves the captured path for this HALL state; it does not establish behavior for every legal input, variation, or other effect."
+  },
+  "selector07_second_operation_evidence": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "descriptor_capture_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/variation1_detune_predelay_handler_write_map.json",
+    "descriptor_capture_sha256": "587191ce03ffc25b7b95595d60305c152f3c79959a3be203df595e52224e0d21",
+    "captured_selector_argument_bytes": "01 4a 67 07 08 85 01 00 ff",
+    "entries": [
+      {"selector": "07", "destination": "01", "offset_word": "4a67"},
+      {"selector": "07", "destination": "08", "offset_word": "8501"}
+    ],
+    "bounded_runtime_confirmation": {
+      "capture_path": "/home/gamer/research/private-results/asr10-selector07-bounded-trace-20261128/run-03/selector07-bounded.log",
+      "capture_sha256": "93303ab7b36a23945c4cadb148a33d404d1e08e0e53c73344b03aab6056fd0c7",
+      "trace_shows_second_selector_byte": "07",
+      "second_handler_destination_byte": "08",
+      "raw_word_read_directly": "001e",
+      "observed_second_output": "888600",
+      "matching_calculation": "(0x001e*30 + 0x8501 + 1)<<8 = 0x888600",
+      "host_request_cycle": 455267930,
+      "commit_cycle": 455267930,
+      "first_dsp_use_cycle": 455268434,
+      "first_dsp_use_frame": 918807,
+      "dsp_pc": "08",
+      "limitation": "The instrumentation's 128 memory-event cap omits a direct operand-read row for the second offset in this bounded run. The offset is directly present in the separately hashed Variation 1 descriptor capture, and the runtime destination/value agree with it."
+    }
+  },
+  "provenance": {
+    "original_os": "ASR-10 OS 3.53 running in initialized local emulator state",
+    "source_commit": "d65ae350abae5a835ef1abddfbb8a7b7dc86fa06",
+    "base_cli_sha256": "7f685343a456288d6c1975ef44a8eae5e7d65349bb8d1101dfbac80c06ce853b",
+    "full_register_trace_cli_sha256": "67cb4e6d975c77fdc26ffe70b8777e6f58bc7b7ed26a47595e332a269a16b674",
+    "full_register_trace_cli_change": "The bounded trace formatter prints D0-D7/A0-A7; CPU execution and emulator core objects are unchanged from the base CLI.",
+    "full_register_trace_cli_source_sha256": "798bf3209acb519cb27ad9eeb2a91cc8329b976e0567406bb40cf3fb4ecca662",
+    "command_file_sha256": "dcb2fcec4ad608cc9a2aa82fac7131ffbde220af89ea19cae087b1cc28c9b259",
+    "runtime_log_path": "/home/gamer/research/private-results/asr10-selector03-bounded-trace-20261128/run-04/selector03-bounded.log",
+    "runtime_log_sha256": "8612f53eb475b17ecef91033cbbcafc36a619f6a5a2a71f0243d251ea18f1e27",
+    "runtime_instruction_count": 500,
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "private_firmware_embedded": false
+  },
+  "limits": [
+    "FFF97998 arithmetic is confirmed for the captured D2=0x3400, D3=0x00007fff call and three ordered writes only; other input values and call sites are not newly validated by this trace.",
+    "The bounded CPU trace ends after the third FFF97998 host-helper call begins. Register commits and first DSP uses are independently captured later in the same dispatch window; the outer dispatcher return is outside the 500-instruction trace.",
+    "DSP-use records establish that each value was consumed at the cited instruction/frame with a value match. They do not identify the musical meaning of the destination coefficients.",
+    "The UI DECAY display changes 40 to 41 after the captured dispatch write window; the directly read byte 0x34 is recorded separately and is not assigned a display meaning here.",
+    "Private ROM, firmware bytes, factory payloads, and copyrighted documentation are not embedded."
+  ]
+}

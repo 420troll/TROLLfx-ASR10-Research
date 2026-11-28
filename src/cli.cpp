@@ -259,7 +259,13 @@ int main(int argc, char **argv) {
         if ((pc == trace_pc || trace_pc == 1) && m.cycles() / m.cpu_clock >= trace_after) tracing = true;
         if (tracing && trace_cnt > 0) {
             char buf[128]; m68k_disassemble(buf, pc, M68K_CPU_TYPE_68000);
-            fprintf(stderr, "T %06x: %-40s D0=%08x D1=%08x D2=%08x D3=%08x A0=%08x\n", pc, buf, m68k_get_reg(NULL, M68K_REG_D0), m68k_get_reg(NULL, M68K_REG_D1), m68k_get_reg(NULL, M68K_REG_D2), m68k_get_reg(NULL, M68K_REG_D3), m68k_get_reg(NULL, M68K_REG_A0));
+            fprintf(stderr, "T %06x: %-40s D=", pc, buf);
+            for (int r = 0; r < 8; ++r)
+                fprintf(stderr, "%s%08x", r ? ":" : "", m68k_get_reg(NULL, (m68k_register_t)(M68K_REG_D0 + r)));
+            fprintf(stderr, " A=");
+            for (int r = 0; r < 8; ++r)
+                fprintf(stderr, "%s%08x", r ? ":" : "", m68k_get_reg(NULL, (m68k_register_t)(M68K_REG_A0 + r)));
+            fputc('\n', stderr);
             if (--trace_cnt == 0) tracing = false;
         }
         ring[rp++ & 63] = pc;
