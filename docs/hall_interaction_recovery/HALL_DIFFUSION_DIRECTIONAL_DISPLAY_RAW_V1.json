@@ -1,0 +1,4736 @@
+{
+  "schema": "trollfx-asr10-hall-diffusion-directional-display-raw-capture-v1",
+  "effect": "ROM-01 HALL / DIFFUSION",
+  "variation": "VAR=1 FAVORITE REVERB",
+  "original_os": "ASR-10 OS 3.53",
+  "raw_state": {
+    "direct_source": "OS 68000 RAM snapshot at selector-06 dispatcher",
+    "selector": "0x06",
+    "dispatcher_pc": "0x0071C2",
+    "a6": "0x02A6EF",
+    "byte_offset": 0,
+    "domain_observed": "0x00..0x7F",
+    "interpretation": "Observed raw bytes only; no formula is asserted."
+  },
+  "capture": {
+    "private_log_path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-raw-supplement-20261128/diffusion-198-cpu-transaction-trace.log",
+    "private_log_sha256": "db8f548e2e13726b75360115a15fdaa545167aeac72df198ea007980d3608041",
+    "runner_path": "/home/gamer/worktrees/asr10-time-mod-control-evidence/tools/parameter_controls/run_display_driven_probe.py",
+    "runner_sha256": "0e75aed34a3b6c61c9b5822ea578348a9247af0ae9d73cf92515dfd9b2d46f72",
+    "runner_repo_head": "1d37a8cea37bf02d59086515bf0332345b11ee9d",
+    "cli_binary_path": "/home/gamer/worktrees/asr10-hall-interaction-recovery/asr10-cli",
+    "cli_binary_sha256": "d67012242e1a82c6a064aca0cc8a1e5453b3ae28082b58a08794837f178a4da9",
+    "source_commit": "a4653677ef92fadbb2a26da03b9c1c1db18b11e3",
+    "previous_display_sweep_path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.json",
+    "previous_display_sweep_sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681",
+    "instrumentation": "ESP_CALLER_TRACE=1 and ESP_PARAMETER_TRACE_TRANSACTION=1; tracing only; WAV output removed; no audio analysis performed. Existing 198 action values, buttons, expected display gates, and timing were reused.",
+    "tap_count": 198,
+    "matching_selector_a6_dispatch_count": 199,
+    "all_dispatches_in_log": 211
+  },
+  "traversal": {
+    "sequence": "display 78 down to 0; 0 up to 99; 99 down to 78",
+    "initial_segment_state": {
+      "display": 78,
+      "raw": "0x64",
+      "source": "direct first-transition pre-edit dispatcher snapshot"
+    },
+    "up_segment_start": {
+      "display": 0,
+      "raw": "0x00",
+      "source": "direct preceding down-transition snapshot"
+    },
+    "return_segment_start": {
+      "display": 99,
+      "raw": "0x7F",
+      "source": "direct preceding up-transition snapshot"
+    },
+    "final_restored_state": {
+      "display": 78,
+      "raw": "0x64"
+    }
+  },
+  "directional_arrivals": {
+    "down": {
+      "77": "0x63",
+      "76": "0x62",
+      "75": "0x60",
+      "74": "0x5F",
+      "73": "0x5E",
+      "72": "0x5D",
+      "71": "0x5B",
+      "70": "0x5A",
+      "69": "0x59",
+      "68": "0x57",
+      "67": "0x56",
+      "66": "0x55",
+      "65": "0x54",
+      "64": "0x52",
+      "63": "0x51",
+      "62": "0x50",
+      "61": "0x4E",
+      "60": "0x4D",
+      "59": "0x4C",
+      "58": "0x4B",
+      "57": "0x49",
+      "56": "0x48",
+      "55": "0x47",
+      "54": "0x46",
+      "53": "0x44",
+      "52": "0x43",
+      "51": "0x42",
+      "50": "0x40",
+      "49": "0x3F",
+      "48": "0x3E",
+      "47": "0x3D",
+      "46": "0x3B",
+      "45": "0x3A",
+      "44": "0x39",
+      "43": "0x37",
+      "42": "0x36",
+      "41": "0x35",
+      "40": "0x34",
+      "39": "0x32",
+      "38": "0x31",
+      "37": "0x30",
+      "36": "0x2F",
+      "35": "0x2D",
+      "34": "0x2C",
+      "33": "0x2B",
+      "32": "0x29",
+      "31": "0x28",
+      "30": "0x27",
+      "29": "0x26",
+      "28": "0x24",
+      "27": "0x23",
+      "26": "0x22",
+      "25": "0x20",
+      "24": "0x1F",
+      "23": "0x1E",
+      "22": "0x1D",
+      "21": "0x1B",
+      "20": "0x1A",
+      "19": "0x19",
+      "18": "0x17",
+      "17": "0x16",
+      "16": "0x15",
+      "15": "0x14",
+      "14": "0x12",
+      "13": "0x11",
+      "12": "0x10",
+      "11": "0x0E",
+      "10": "0x0D",
+      "9": "0x0C",
+      "8": "0x0B",
+      "7": "0x09",
+      "6": "0x08",
+      "5": "0x07",
+      "4": "0x06",
+      "3": "0x04",
+      "2": "0x03",
+      "1": "0x02",
+      "0": "0x00",
+      "98": "0x7E",
+      "97": "0x7D",
+      "96": "0x7B",
+      "95": "0x7A",
+      "94": "0x79",
+      "93": "0x77",
+      "92": "0x76",
+      "91": "0x75",
+      "90": "0x74",
+      "89": "0x72",
+      "88": "0x71",
+      "87": "0x70",
+      "86": "0x6F",
+      "85": "0x6D",
+      "84": "0x6C",
+      "83": "0x6B",
+      "82": "0x69",
+      "81": "0x68",
+      "80": "0x67",
+      "79": "0x66",
+      "78": "0x64"
+    },
+    "up": {
+      "1": "0x01",
+      "2": "0x03",
+      "3": "0x04",
+      "4": "0x05",
+      "5": "0x07",
+      "6": "0x08",
+      "7": "0x09",
+      "8": "0x0A",
+      "9": "0x0C",
+      "10": "0x0D",
+      "11": "0x0E",
+      "12": "0x0F",
+      "13": "0x11",
+      "14": "0x12",
+      "15": "0x13",
+      "16": "0x15",
+      "17": "0x16",
+      "18": "0x17",
+      "19": "0x18",
+      "20": "0x1A",
+      "21": "0x1B",
+      "22": "0x1C",
+      "23": "0x1E",
+      "24": "0x1F",
+      "25": "0x20",
+      "26": "0x21",
+      "27": "0x23",
+      "28": "0x24",
+      "29": "0x25",
+      "30": "0x27",
+      "31": "0x28",
+      "32": "0x29",
+      "33": "0x2A",
+      "34": "0x2C",
+      "35": "0x2D",
+      "36": "0x2E",
+      "37": "0x30",
+      "38": "0x31",
+      "39": "0x32",
+      "40": "0x33",
+      "41": "0x35",
+      "42": "0x36",
+      "43": "0x37",
+      "44": "0x38",
+      "45": "0x3A",
+      "46": "0x3B",
+      "47": "0x3C",
+      "48": "0x3E",
+      "49": "0x3F",
+      "50": "0x40",
+      "51": "0x41",
+      "52": "0x43",
+      "53": "0x44",
+      "54": "0x45",
+      "55": "0x47",
+      "56": "0x48",
+      "57": "0x49",
+      "58": "0x4A",
+      "59": "0x4C",
+      "60": "0x4D",
+      "61": "0x4E",
+      "62": "0x4F",
+      "63": "0x51",
+      "64": "0x52",
+      "65": "0x53",
+      "66": "0x55",
+      "67": "0x56",
+      "68": "0x57",
+      "69": "0x58",
+      "70": "0x5A",
+      "71": "0x5B",
+      "72": "0x5C",
+      "73": "0x5E",
+      "74": "0x5F",
+      "75": "0x60",
+      "76": "0x61",
+      "77": "0x63",
+      "78": "0x64",
+      "79": "0x65",
+      "80": "0x67",
+      "81": "0x68",
+      "82": "0x69",
+      "83": "0x6A",
+      "84": "0x6C",
+      "85": "0x6D",
+      "86": "0x6E",
+      "87": "0x70",
+      "88": "0x71",
+      "89": "0x72",
+      "90": "0x73",
+      "91": "0x75",
+      "92": "0x76",
+      "93": "0x77",
+      "94": "0x78",
+      "95": "0x7A",
+      "96": "0x7B",
+      "97": "0x7C",
+      "98": "0x7E",
+      "99": "0x7F"
+    }
+  },
+  "direction_dependent_display_duplicates": {
+    "1": {
+      "up": "0x01",
+      "down": "0x02"
+    },
+    "4": {
+      "up": "0x05",
+      "down": "0x06"
+    },
+    "8": {
+      "up": "0x0A",
+      "down": "0x0B"
+    },
+    "12": {
+      "up": "0x0F",
+      "down": "0x10"
+    },
+    "15": {
+      "up": "0x13",
+      "down": "0x14"
+    },
+    "19": {
+      "up": "0x18",
+      "down": "0x19"
+    },
+    "22": {
+      "up": "0x1C",
+      "down": "0x1D"
+    },
+    "26": {
+      "up": "0x21",
+      "down": "0x22"
+    },
+    "29": {
+      "up": "0x25",
+      "down": "0x26"
+    },
+    "33": {
+      "up": "0x2A",
+      "down": "0x2B"
+    },
+    "36": {
+      "up": "0x2E",
+      "down": "0x2F"
+    },
+    "40": {
+      "up": "0x33",
+      "down": "0x34"
+    },
+    "44": {
+      "up": "0x38",
+      "down": "0x39"
+    },
+    "47": {
+      "up": "0x3C",
+      "down": "0x3D"
+    },
+    "51": {
+      "up": "0x41",
+      "down": "0x42"
+    },
+    "54": {
+      "up": "0x45",
+      "down": "0x46"
+    },
+    "58": {
+      "up": "0x4A",
+      "down": "0x4B"
+    },
+    "62": {
+      "up": "0x4F",
+      "down": "0x50"
+    },
+    "65": {
+      "up": "0x53",
+      "down": "0x54"
+    },
+    "69": {
+      "up": "0x58",
+      "down": "0x59"
+    },
+    "72": {
+      "up": "0x5C",
+      "down": "0x5D"
+    },
+    "76": {
+      "up": "0x61",
+      "down": "0x62"
+    },
+    "79": {
+      "up": "0x65",
+      "down": "0x66"
+    },
+    "83": {
+      "up": "0x6A",
+      "down": "0x6B"
+    },
+    "86": {
+      "up": "0x6E",
+      "down": "0x6F"
+    },
+    "90": {
+      "up": "0x73",
+      "down": "0x74"
+    },
+    "94": {
+      "up": "0x78",
+      "down": "0x79"
+    },
+    "97": {
+      "up": "0x7C",
+      "down": "0x7D"
+    }
+  },
+  "transitions": [
+    {
+      "sequence": 1,
+      "direction": "down",
+      "display_before": 78,
+      "display_after": 77,
+      "raw_before": "0x64",
+      "raw_after": "0x63",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x64",
+        "0x63"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        516715878,
+        516749698
+      ],
+      "panel_cycles": [
+        515315954,
+        517093952
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 2,
+      "direction": "down",
+      "display_before": 77,
+      "display_after": 76,
+      "raw_before": "0x63",
+      "raw_after": "0x62",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x62"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        520937248
+      ],
+      "panel_cycles": [
+        520921818,
+        521274324
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 3,
+      "direction": "down",
+      "display_before": 76,
+      "display_after": 75,
+      "raw_before": "0x62",
+      "raw_after": "0x60",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x60"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        526541836
+      ],
+      "panel_cycles": [
+        526527310,
+        526879802
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 4,
+      "direction": "down",
+      "display_before": 75,
+      "display_after": 74,
+      "raw_before": "0x60",
+      "raw_after": "0x5F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        532149610
+      ],
+      "panel_cycles": [
+        532134090,
+        532486482
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 5,
+      "direction": "down",
+      "display_before": 74,
+      "display_after": 73,
+      "raw_before": "0x5F",
+      "raw_after": "0x5E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        537755902
+      ],
+      "panel_cycles": [
+        537740420,
+        538092796
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 6,
+      "direction": "down",
+      "display_before": 73,
+      "display_after": 72,
+      "raw_before": "0x5E",
+      "raw_after": "0x5D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        543363274
+      ],
+      "panel_cycles": [
+        543346578,
+        543698962
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 7,
+      "direction": "down",
+      "display_before": 72,
+      "display_after": 71,
+      "raw_before": "0x5D",
+      "raw_after": "0x5B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        548967110
+      ],
+      "panel_cycles": [
+        548952940,
+        549305336
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 8,
+      "direction": "down",
+      "display_before": 71,
+      "display_after": 70,
+      "raw_before": "0x5B",
+      "raw_after": "0x5A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        554576840
+      ],
+      "panel_cycles": [
+        554559806,
+        554912200
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 9,
+      "direction": "down",
+      "display_before": 70,
+      "display_after": 69,
+      "raw_before": "0x5A",
+      "raw_after": "0x59",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x59"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        560182152
+      ],
+      "panel_cycles": [
+        560166178,
+        560518542
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 10,
+      "direction": "down",
+      "display_before": 69,
+      "display_after": 68,
+      "raw_before": "0x59",
+      "raw_after": "0x57",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x57"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        565787946
+      ],
+      "panel_cycles": [
+        565772000,
+        566124326
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 11,
+      "direction": "down",
+      "display_before": 68,
+      "display_after": 67,
+      "raw_before": "0x57",
+      "raw_after": "0x56",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x56"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        571392970
+      ],
+      "panel_cycles": [
+        571378430,
+        571730794
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 12,
+      "direction": "down",
+      "display_before": 67,
+      "display_after": 66,
+      "raw_before": "0x56",
+      "raw_after": "0x55",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x55"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        576999432
+      ],
+      "panel_cycles": [
+        576984916,
+        577337222
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 13,
+      "direction": "down",
+      "display_before": 66,
+      "display_after": 65,
+      "raw_before": "0x55",
+      "raw_after": "0x54",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x54"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        582607266
+      ],
+      "panel_cycles": [
+        582591526,
+        582944000
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 14,
+      "direction": "down",
+      "display_before": 65,
+      "display_after": 64,
+      "raw_before": "0x54",
+      "raw_after": "0x52",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x52"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        588212760
+      ],
+      "panel_cycles": [
+        588196760,
+        588549136
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 15,
+      "direction": "down",
+      "display_before": 64,
+      "display_after": 63,
+      "raw_before": "0x52",
+      "raw_after": "0x51",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x51"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        593818198
+      ],
+      "panel_cycles": [
+        593802132,
+        594154630
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 16,
+      "direction": "down",
+      "display_before": 63,
+      "display_after": 62,
+      "raw_before": "0x51",
+      "raw_after": "0x50",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x50"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        599422044
+      ],
+      "panel_cycles": [
+        599407416,
+        599759784
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 17,
+      "direction": "down",
+      "display_before": 62,
+      "display_after": 61,
+      "raw_before": "0x50",
+      "raw_after": "0x4E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        605028010
+      ],
+      "panel_cycles": [
+        605013444,
+        605365808
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 18,
+      "direction": "down",
+      "display_before": 61,
+      "display_after": 60,
+      "raw_before": "0x4E",
+      "raw_after": "0x4D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        610635440
+      ],
+      "panel_cycles": [
+        610619944,
+        610972348
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 19,
+      "direction": "down",
+      "display_before": 60,
+      "display_after": 59,
+      "raw_before": "0x4D",
+      "raw_after": "0x4C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        616241654
+      ],
+      "panel_cycles": [
+        616226134,
+        616578518
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 20,
+      "direction": "down",
+      "display_before": 59,
+      "display_after": 58,
+      "raw_before": "0x4C",
+      "raw_after": "0x4B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        621847938
+      ],
+      "panel_cycles": [
+        621832116,
+        622184486
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 21,
+      "direction": "down",
+      "display_before": 58,
+      "display_after": 57,
+      "raw_before": "0x4B",
+      "raw_after": "0x49",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x49"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        627451938
+      ],
+      "panel_cycles": [
+        627437354,
+        627789810
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 22,
+      "direction": "down",
+      "display_before": 57,
+      "display_after": 56,
+      "raw_before": "0x49",
+      "raw_after": "0x48",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x48"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        633056830
+      ],
+      "panel_cycles": [
+        633042234,
+        633394698
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 23,
+      "direction": "down",
+      "display_before": 56,
+      "display_after": 55,
+      "raw_before": "0x48",
+      "raw_after": "0x47",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x47"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        638662642
+      ],
+      "panel_cycles": [
+        638648288,
+        639000928
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 24,
+      "direction": "down",
+      "display_before": 55,
+      "display_after": 54,
+      "raw_before": "0x47",
+      "raw_after": "0x46",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x46"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        644271262
+      ],
+      "panel_cycles": [
+        644255274,
+        644607702
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 25,
+      "direction": "down",
+      "display_before": 54,
+      "display_after": 53,
+      "raw_before": "0x46",
+      "raw_after": "0x44",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x44"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        649877002
+      ],
+      "panel_cycles": [
+        649861434,
+        650213754
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 26,
+      "direction": "down",
+      "display_before": 53,
+      "display_after": 52,
+      "raw_before": "0x44",
+      "raw_after": "0x43",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x43"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        655481896
+      ],
+      "panel_cycles": [
+        655467550,
+        655819934
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 27,
+      "direction": "down",
+      "display_before": 52,
+      "display_after": 51,
+      "raw_before": "0x43",
+      "raw_after": "0x42",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x42"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        661087694
+      ],
+      "panel_cycles": [
+        661073570,
+        661425932
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 28,
+      "direction": "down",
+      "display_before": 51,
+      "display_after": 50,
+      "raw_before": "0x42",
+      "raw_after": "0x40",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x40"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        666696024
+      ],
+      "panel_cycles": [
+        666680518,
+        667033010
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 29,
+      "direction": "down",
+      "display_before": 50,
+      "display_after": 49,
+      "raw_before": "0x40",
+      "raw_after": "0x3F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        672301444
+      ],
+      "panel_cycles": [
+        672285774,
+        672638212
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 30,
+      "direction": "down",
+      "display_before": 49,
+      "display_after": 48,
+      "raw_before": "0x3F",
+      "raw_after": "0x3E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        677907712
+      ],
+      "panel_cycles": [
+        677891966,
+        678244452
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 31,
+      "direction": "down",
+      "display_before": 48,
+      "display_after": 47,
+      "raw_before": "0x3E",
+      "raw_after": "0x3D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        683513252
+      ],
+      "panel_cycles": [
+        683498108,
+        683850554
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 32,
+      "direction": "down",
+      "display_before": 47,
+      "display_after": 46,
+      "raw_before": "0x3D",
+      "raw_after": "0x3B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        689118570
+      ],
+      "panel_cycles": [
+        689104054,
+        689456486
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 33,
+      "direction": "down",
+      "display_before": 46,
+      "display_after": 45,
+      "raw_before": "0x3B",
+      "raw_after": "0x3A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        694726580
+      ],
+      "panel_cycles": [
+        694710686,
+        695063138
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 34,
+      "direction": "down",
+      "display_before": 45,
+      "display_after": 44,
+      "raw_before": "0x3A",
+      "raw_after": "0x39",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x39"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        700332456
+      ],
+      "panel_cycles": [
+        700316860,
+        700669224
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 35,
+      "direction": "down",
+      "display_before": 44,
+      "display_after": 43,
+      "raw_before": "0x39",
+      "raw_after": "0x37",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x37"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        705939632
+      ],
+      "panel_cycles": [
+        705922812,
+        706275218
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 36,
+      "direction": "down",
+      "display_before": 43,
+      "display_after": 42,
+      "raw_before": "0x37",
+      "raw_after": "0x36",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x36"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        711543424
+      ],
+      "panel_cycles": [
+        711528922,
+        711881324
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 37,
+      "direction": "down",
+      "display_before": 42,
+      "display_after": 41,
+      "raw_before": "0x36",
+      "raw_after": "0x35",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x35"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        717149966
+      ],
+      "panel_cycles": [
+        717135326,
+        717487750
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 38,
+      "direction": "down",
+      "display_before": 41,
+      "display_after": 40,
+      "raw_before": "0x35",
+      "raw_after": "0x34",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x34"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        722758112
+      ],
+      "panel_cycles": [
+        722742314,
+        723094736
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 39,
+      "direction": "down",
+      "display_before": 40,
+      "display_after": 39,
+      "raw_before": "0x34",
+      "raw_after": "0x32",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x32"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        728364630
+      ],
+      "panel_cycles": [
+        728348798,
+        728701128
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 40,
+      "direction": "down",
+      "display_before": 39,
+      "display_after": 38,
+      "raw_before": "0x32",
+      "raw_after": "0x31",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x31"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        733970300
+      ],
+      "panel_cycles": [
+        733955156,
+        734307546
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 41,
+      "direction": "down",
+      "display_before": 38,
+      "display_after": 37,
+      "raw_before": "0x31",
+      "raw_after": "0x30",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x30"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        739576100
+      ],
+      "panel_cycles": [
+        739561560,
+        739914010
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 42,
+      "direction": "down",
+      "display_before": 37,
+      "display_after": 36,
+      "raw_before": "0x30",
+      "raw_after": "0x2F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        745183728
+      ],
+      "panel_cycles": [
+        745168118,
+        745520448
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 43,
+      "direction": "down",
+      "display_before": 36,
+      "display_after": 35,
+      "raw_before": "0x2F",
+      "raw_after": "0x2D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        750789102
+      ],
+      "panel_cycles": [
+        750773384,
+        751125798
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 44,
+      "direction": "down",
+      "display_before": 35,
+      "display_after": 34,
+      "raw_before": "0x2D",
+      "raw_after": "0x2C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        756394390
+      ],
+      "panel_cycles": [
+        756378568,
+        756730964
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 45,
+      "direction": "down",
+      "display_before": 34,
+      "display_after": 33,
+      "raw_before": "0x2C",
+      "raw_after": "0x2B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        762000394
+      ],
+      "panel_cycles": [
+        761984794,
+        762337150
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 46,
+      "direction": "down",
+      "display_before": 33,
+      "display_after": 32,
+      "raw_before": "0x2B",
+      "raw_after": "0x29",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x29"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        767605374
+      ],
+      "panel_cycles": [
+        767590900,
+        767943262
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 47,
+      "direction": "down",
+      "display_before": 32,
+      "display_after": 31,
+      "raw_before": "0x29",
+      "raw_after": "0x28",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x28"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        773213174
+      ],
+      "panel_cycles": [
+        773197338,
+        773549792
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 48,
+      "direction": "down",
+      "display_before": 31,
+      "display_after": 30,
+      "raw_before": "0x28",
+      "raw_after": "0x27",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x27"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        778819170
+      ],
+      "panel_cycles": [
+        778803650,
+        779156030
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 49,
+      "direction": "down",
+      "display_before": 30,
+      "display_after": 29,
+      "raw_before": "0x27",
+      "raw_after": "0x26",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x26"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        784425092
+      ],
+      "panel_cycles": [
+        784409572,
+        784761920
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 50,
+      "direction": "down",
+      "display_before": 29,
+      "display_after": 28,
+      "raw_before": "0x26",
+      "raw_after": "0x24",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x24"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        790031448
+      ],
+      "panel_cycles": [
+        790015026,
+        790367452
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 51,
+      "direction": "down",
+      "display_before": 28,
+      "display_after": 27,
+      "raw_before": "0x24",
+      "raw_after": "0x23",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x23"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        795635542
+      ],
+      "panel_cycles": [
+        795619918,
+        795972344
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 52,
+      "direction": "down",
+      "display_before": 27,
+      "display_after": 26,
+      "raw_before": "0x23",
+      "raw_after": "0x22",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x22"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        801240282
+      ],
+      "panel_cycles": [
+        801225672,
+        801578214
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 53,
+      "direction": "down",
+      "display_before": 26,
+      "display_after": 25,
+      "raw_before": "0x22",
+      "raw_after": "0x20",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x20"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        806848430
+      ],
+      "panel_cycles": [
+        806832584,
+        807184924
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 54,
+      "direction": "down",
+      "display_before": 25,
+      "display_after": 24,
+      "raw_before": "0x20",
+      "raw_after": "0x1F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        812454266
+      ],
+      "panel_cycles": [
+        812438784,
+        812791208
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 55,
+      "direction": "down",
+      "display_before": 24,
+      "display_after": 23,
+      "raw_before": "0x1F",
+      "raw_after": "0x1E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        818060532
+      ],
+      "panel_cycles": [
+        818045046,
+        818397442
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 56,
+      "direction": "down",
+      "display_before": 23,
+      "display_after": 22,
+      "raw_before": "0x1E",
+      "raw_after": "0x1D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        823665584
+      ],
+      "panel_cycles": [
+        823651386,
+        824003660
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 57,
+      "direction": "down",
+      "display_before": 22,
+      "display_after": 21,
+      "raw_before": "0x1D",
+      "raw_after": "0x1B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        829273620
+      ],
+      "panel_cycles": [
+        829258000,
+        829610502
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 58,
+      "direction": "down",
+      "display_before": 21,
+      "display_after": 20,
+      "raw_before": "0x1B",
+      "raw_after": "0x1A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        834878910
+      ],
+      "panel_cycles": [
+        834863126,
+        835215640
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 59,
+      "direction": "down",
+      "display_before": 20,
+      "display_after": 19,
+      "raw_before": "0x1A",
+      "raw_after": "0x19",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x19"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        840484676
+      ],
+      "panel_cycles": [
+        840469156,
+        840821582
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 60,
+      "direction": "down",
+      "display_before": 19,
+      "display_after": 18,
+      "raw_before": "0x19",
+      "raw_after": "0x17",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x17"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        846090384
+      ],
+      "panel_cycles": [
+        846075186,
+        846427588
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 61,
+      "direction": "down",
+      "display_before": 18,
+      "display_after": 17,
+      "raw_before": "0x17",
+      "raw_after": "0x16",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x16"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        851695598
+      ],
+      "panel_cycles": [
+        851681116,
+        852033498
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 62,
+      "direction": "down",
+      "display_before": 17,
+      "display_after": 16,
+      "raw_before": "0x16",
+      "raw_after": "0x15",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x15"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        857304010
+      ],
+      "panel_cycles": [
+        857287930,
+        857640478
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 63,
+      "direction": "down",
+      "display_before": 16,
+      "display_after": 15,
+      "raw_before": "0x15",
+      "raw_after": "0x14",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x14"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        862910236
+      ],
+      "panel_cycles": [
+        862894284,
+        863246622
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 64,
+      "direction": "down",
+      "display_before": 15,
+      "display_after": 14,
+      "raw_before": "0x14",
+      "raw_after": "0x12",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x12"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        868517456
+      ],
+      "panel_cycles": [
+        868500430,
+        868852806
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 65,
+      "direction": "down",
+      "display_before": 14,
+      "display_after": 13,
+      "raw_before": "0x12",
+      "raw_after": "0x11",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x11"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        874122026
+      ],
+      "panel_cycles": [
+        874106386,
+        874458774
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 66,
+      "direction": "down",
+      "display_before": 13,
+      "display_after": 12,
+      "raw_before": "0x11",
+      "raw_after": "0x10",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x10"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        879726608
+      ],
+      "panel_cycles": [
+        879712454,
+        880064866
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 67,
+      "direction": "down",
+      "display_before": 12,
+      "display_after": 11,
+      "raw_before": "0x10",
+      "raw_after": "0x0E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        885335000
+      ],
+      "panel_cycles": [
+        885319040,
+        885671390
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 68,
+      "direction": "down",
+      "display_before": 11,
+      "display_after": 10,
+      "raw_before": "0x0E",
+      "raw_after": "0x0D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        890941368
+      ],
+      "panel_cycles": [
+        890925508,
+        891277864
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 69,
+      "direction": "down",
+      "display_before": 10,
+      "display_after": 9,
+      "raw_before": "0x0D",
+      "raw_after": "0x0C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        896547530
+      ],
+      "panel_cycles": [
+        896531930,
+        896884300
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 70,
+      "direction": "down",
+      "display_before": 9,
+      "display_after": 8,
+      "raw_before": "0x0C",
+      "raw_after": "0x0B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        902152580
+      ],
+      "panel_cycles": [
+        902138344,
+        902490702
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 71,
+      "direction": "down",
+      "display_before": 8,
+      "display_after": 7,
+      "raw_before": "0x0B",
+      "raw_after": "0x09",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x09"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        907761040
+      ],
+      "panel_cycles": [
+        907745194,
+        908097686
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 72,
+      "direction": "down",
+      "display_before": 7,
+      "display_after": 6,
+      "raw_before": "0x09",
+      "raw_after": "0x08",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x08"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        913366532
+      ],
+      "panel_cycles": [
+        913350596,
+        913702966
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 73,
+      "direction": "down",
+      "display_before": 6,
+      "display_after": 5,
+      "raw_before": "0x08",
+      "raw_after": "0x07",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x07"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        918972296
+      ],
+      "panel_cycles": [
+        918956738,
+        919309094
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 74,
+      "direction": "down",
+      "display_before": 5,
+      "display_after": 4,
+      "raw_before": "0x07",
+      "raw_after": "0x06",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x06"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        924577712
+      ],
+      "panel_cycles": [
+        924562680,
+        924915012
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 75,
+      "direction": "down",
+      "display_before": 4,
+      "display_after": 3,
+      "raw_before": "0x06",
+      "raw_after": "0x04",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x04"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        930182894
+      ],
+      "panel_cycles": [
+        930168760,
+        930521250
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 76,
+      "direction": "down",
+      "display_before": 3,
+      "display_after": 2,
+      "raw_before": "0x04",
+      "raw_after": "0x03",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x03"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        935791716
+      ],
+      "panel_cycles": [
+        935775804,
+        936128184
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 77,
+      "direction": "down",
+      "display_before": 2,
+      "display_after": 1,
+      "raw_before": "0x03",
+      "raw_after": "0x02",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x02"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        941397822
+      ],
+      "panel_cycles": [
+        941381886,
+        941734342
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 78,
+      "direction": "down",
+      "display_before": 1,
+      "display_after": 0,
+      "raw_before": "0x02",
+      "raw_after": "0x00",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x00"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        947005790
+      ],
+      "panel_cycles": [
+        946987892,
+        947340268
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 79,
+      "direction": "up",
+      "display_before": 0,
+      "display_after": 1,
+      "raw_before": "0x00",
+      "raw_after": "0x01",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x01"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        952607984
+      ],
+      "panel_cycles": [
+        952593760,
+        952946222
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 80,
+      "direction": "up",
+      "display_before": 1,
+      "display_after": 2,
+      "raw_before": "0x01",
+      "raw_after": "0x03",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x03"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        958213124
+      ],
+      "panel_cycles": [
+        958198784,
+        958551286
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 81,
+      "direction": "up",
+      "display_before": 2,
+      "display_after": 3,
+      "raw_before": "0x03",
+      "raw_after": "0x04",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x04"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        963821488
+      ],
+      "panel_cycles": [
+        963805814,
+        964158118
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 82,
+      "direction": "up",
+      "display_before": 3,
+      "display_after": 4,
+      "raw_before": "0x04",
+      "raw_after": "0x05",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x05"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        969427086
+      ],
+      "panel_cycles": [
+        969411352,
+        969763730
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 83,
+      "direction": "up",
+      "display_before": 4,
+      "display_after": 5,
+      "raw_before": "0x05",
+      "raw_after": "0x07",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x07"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        975034278
+      ],
+      "panel_cycles": [
+        975017432,
+        975369724
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 84,
+      "direction": "up",
+      "display_before": 5,
+      "display_after": 6,
+      "raw_before": "0x07",
+      "raw_after": "0x08",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x08"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        980638080
+      ],
+      "panel_cycles": [
+        980623438,
+        980975868
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 85,
+      "direction": "up",
+      "display_before": 6,
+      "display_after": 7,
+      "raw_before": "0x08",
+      "raw_after": "0x09",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x09"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        986244242
+      ],
+      "panel_cycles": [
+        986229650,
+        986582012
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 86,
+      "direction": "up",
+      "display_before": 7,
+      "display_after": 8,
+      "raw_before": "0x09",
+      "raw_after": "0x0A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        991852034
+      ],
+      "panel_cycles": [
+        991836512,
+        992188992
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 87,
+      "direction": "up",
+      "display_before": 8,
+      "display_after": 9,
+      "raw_before": "0x0A",
+      "raw_after": "0x0C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        997457004
+      ],
+      "panel_cycles": [
+        997441372,
+        997793822
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 88,
+      "direction": "up",
+      "display_before": 9,
+      "display_after": 10,
+      "raw_before": "0x0C",
+      "raw_after": "0x0D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1003062604
+      ],
+      "panel_cycles": [
+        1003046944,
+        1003399392
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 89,
+      "direction": "up",
+      "display_before": 10,
+      "display_after": 11,
+      "raw_before": "0x0D",
+      "raw_after": "0x0E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1008668984
+      ],
+      "panel_cycles": [
+        1008653038,
+        1009005450
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 90,
+      "direction": "up",
+      "display_before": 11,
+      "display_after": 12,
+      "raw_before": "0x0E",
+      "raw_after": "0x0F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x0F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1014273592
+      ],
+      "panel_cycles": [
+        1014259212,
+        1014611642
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 91,
+      "direction": "up",
+      "display_before": 12,
+      "display_after": 13,
+      "raw_before": "0x0F",
+      "raw_after": "0x11",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x11"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1019881486
+      ],
+      "panel_cycles": [
+        1019865802,
+        1020218142
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 92,
+      "direction": "up",
+      "display_before": 13,
+      "display_after": 14,
+      "raw_before": "0x11",
+      "raw_after": "0x12",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x12"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1025487708
+      ],
+      "panel_cycles": [
+        1025471898,
+        1025824360
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 93,
+      "direction": "up",
+      "display_before": 14,
+      "display_after": 15,
+      "raw_before": "0x12",
+      "raw_after": "0x13",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x13"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1031093644
+      ],
+      "panel_cycles": [
+        1031078212,
+        1031430604
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 94,
+      "direction": "up",
+      "display_before": 15,
+      "display_after": 16,
+      "raw_before": "0x13",
+      "raw_after": "0x15",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x15"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1036699528
+      ],
+      "panel_cycles": [
+        1036684284,
+        1037036634
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 95,
+      "direction": "up",
+      "display_before": 16,
+      "display_after": 17,
+      "raw_before": "0x15",
+      "raw_after": "0x16",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x16"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1042306344
+      ],
+      "panel_cycles": [
+        1042290690,
+        1042643176
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 96,
+      "direction": "up",
+      "display_before": 17,
+      "display_after": 18,
+      "raw_before": "0x16",
+      "raw_after": "0x17",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x17"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1047913282
+      ],
+      "panel_cycles": [
+        1047897646,
+        1048250106
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 97,
+      "direction": "up",
+      "display_before": 18,
+      "display_after": 19,
+      "raw_before": "0x17",
+      "raw_after": "0x18",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x18"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1053519480
+      ],
+      "panel_cycles": [
+        1053503594,
+        1053856062
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 98,
+      "direction": "up",
+      "display_before": 19,
+      "display_after": 20,
+      "raw_before": "0x18",
+      "raw_after": "0x1A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1059124768
+      ],
+      "panel_cycles": [
+        1059109624,
+        1059462056
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 99,
+      "direction": "up",
+      "display_before": 20,
+      "display_after": 21,
+      "raw_before": "0x1A",
+      "raw_after": "0x1B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1064730080
+      ],
+      "panel_cycles": [
+        1064715622,
+        1065068162
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 100,
+      "direction": "up",
+      "display_before": 21,
+      "display_after": 22,
+      "raw_before": "0x1B",
+      "raw_after": "0x1C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1070338696
+      ],
+      "panel_cycles": [
+        1070322910,
+        1070675238
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 101,
+      "direction": "up",
+      "display_before": 22,
+      "display_after": 23,
+      "raw_before": "0x1C",
+      "raw_after": "0x1E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1075944598
+      ],
+      "panel_cycles": [
+        1075928702,
+        1076281110
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 102,
+      "direction": "up",
+      "display_before": 23,
+      "display_after": 24,
+      "raw_before": "0x1E",
+      "raw_after": "0x1F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x1F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1081550356
+      ],
+      "panel_cycles": [
+        1081534734,
+        1081887046
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 103,
+      "direction": "up",
+      "display_before": 24,
+      "display_after": 25,
+      "raw_before": "0x1F",
+      "raw_after": "0x20",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x20"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1087155562
+      ],
+      "panel_cycles": [
+        1087140732,
+        1087493052
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 104,
+      "direction": "up",
+      "display_before": 25,
+      "display_after": 26,
+      "raw_before": "0x20",
+      "raw_after": "0x21",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x21"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1092761146
+      ],
+      "panel_cycles": [
+        1092746680,
+        1093098972
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 105,
+      "direction": "up",
+      "display_before": 26,
+      "display_after": 27,
+      "raw_before": "0x21",
+      "raw_after": "0x23",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x23"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1098369266
+      ],
+      "panel_cycles": [
+        1098353318,
+        1098705684
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 106,
+      "direction": "up",
+      "display_before": 27,
+      "display_after": 28,
+      "raw_before": "0x23",
+      "raw_after": "0x24",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x24"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1103975262
+      ],
+      "panel_cycles": [
+        1103959602,
+        1104311952
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 107,
+      "direction": "up",
+      "display_before": 28,
+      "display_after": 29,
+      "raw_before": "0x24",
+      "raw_after": "0x25",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x25"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1109582134
+      ],
+      "panel_cycles": [
+        1109566130,
+        1109918560
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 108,
+      "direction": "up",
+      "display_before": 29,
+      "display_after": 30,
+      "raw_before": "0x25",
+      "raw_after": "0x27",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x27"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1115188064
+      ],
+      "panel_cycles": [
+        1115172842,
+        1115525194
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 109,
+      "direction": "up",
+      "display_before": 30,
+      "display_after": 31,
+      "raw_before": "0x27",
+      "raw_after": "0x28",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x28"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1120795640
+      ],
+      "panel_cycles": [
+        1120779724,
+        1121132146
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 110,
+      "direction": "up",
+      "display_before": 31,
+      "display_after": 32,
+      "raw_before": "0x28",
+      "raw_after": "0x29",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x29"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1126401002
+      ],
+      "panel_cycles": [
+        1126385212,
+        1126737682
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 111,
+      "direction": "up",
+      "display_before": 32,
+      "display_after": 33,
+      "raw_before": "0x29",
+      "raw_after": "0x2A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1132006294
+      ],
+      "panel_cycles": [
+        1131990580,
+        1132342914
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 112,
+      "direction": "up",
+      "display_before": 33,
+      "display_after": 34,
+      "raw_before": "0x2A",
+      "raw_after": "0x2C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1137612288
+      ],
+      "panel_cycles": [
+        1137596636,
+        1137948992
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 113,
+      "direction": "up",
+      "display_before": 34,
+      "display_after": 35,
+      "raw_before": "0x2C",
+      "raw_after": "0x2D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1143216758
+      ],
+      "panel_cycles": [
+        1143202592,
+        1143554960
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 114,
+      "direction": "up",
+      "display_before": 35,
+      "display_after": 36,
+      "raw_before": "0x2D",
+      "raw_after": "0x2E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x2E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1148825336
+      ],
+      "panel_cycles": [
+        1148809474,
+        1149161928
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 115,
+      "direction": "up",
+      "display_before": 36,
+      "display_after": 37,
+      "raw_before": "0x2E",
+      "raw_after": "0x30",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x30"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1154431608
+      ],
+      "panel_cycles": [
+        1154415636,
+        1154768106
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 116,
+      "direction": "up",
+      "display_before": 37,
+      "display_after": 38,
+      "raw_before": "0x30",
+      "raw_after": "0x31",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x31"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1160036066
+      ],
+      "panel_cycles": [
+        1160020520,
+        1160373012
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 117,
+      "direction": "up",
+      "display_before": 38,
+      "display_after": 39,
+      "raw_before": "0x31",
+      "raw_after": "0x32",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x32"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1165643160
+      ],
+      "panel_cycles": [
+        1165625776,
+        1165978240
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 118,
+      "direction": "up",
+      "display_before": 39,
+      "display_after": 40,
+      "raw_before": "0x32",
+      "raw_after": "0x33",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x33"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1171246292
+      ],
+      "panel_cycles": [
+        1171231802,
+        1171584224
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 119,
+      "direction": "up",
+      "display_before": 40,
+      "display_after": 41,
+      "raw_before": "0x33",
+      "raw_after": "0x35",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x35"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1176854426
+      ],
+      "panel_cycles": [
+        1176838424,
+        1177190710
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 120,
+      "direction": "up",
+      "display_before": 41,
+      "display_after": 42,
+      "raw_before": "0x35",
+      "raw_after": "0x36",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x36"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1182460704
+      ],
+      "panel_cycles": [
+        1182444856,
+        1182797246
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 121,
+      "direction": "up",
+      "display_before": 42,
+      "display_after": 43,
+      "raw_before": "0x36",
+      "raw_after": "0x37",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x37"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1188066554
+      ],
+      "panel_cycles": [
+        1188051008,
+        1188403396
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 122,
+      "direction": "up",
+      "display_before": 43,
+      "display_after": 44,
+      "raw_before": "0x37",
+      "raw_after": "0x38",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x38"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1193673372
+      ],
+      "panel_cycles": [
+        1193656966,
+        1194009340
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 123,
+      "direction": "up",
+      "display_before": 44,
+      "display_after": 45,
+      "raw_before": "0x38",
+      "raw_after": "0x3A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1199277946
+      ],
+      "panel_cycles": [
+        1199263344,
+        1199615788
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 124,
+      "direction": "up",
+      "display_before": 45,
+      "display_after": 46,
+      "raw_before": "0x3A",
+      "raw_after": "0x3B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1204885754
+      ],
+      "panel_cycles": [
+        1204870156,
+        1205222642
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 125,
+      "direction": "up",
+      "display_before": 46,
+      "display_after": 47,
+      "raw_before": "0x3B",
+      "raw_after": "0x3C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1210491988
+      ],
+      "panel_cycles": [
+        1210476140,
+        1210828598
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 126,
+      "direction": "up",
+      "display_before": 47,
+      "display_after": 48,
+      "raw_before": "0x3C",
+      "raw_after": "0x3E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1216098962
+      ],
+      "panel_cycles": [
+        1216082306,
+        1216434678
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 127,
+      "direction": "up",
+      "display_before": 48,
+      "display_after": 49,
+      "raw_before": "0x3E",
+      "raw_after": "0x3F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x3F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1221702794
+      ],
+      "panel_cycles": [
+        1221688224,
+        1222040586
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 128,
+      "direction": "up",
+      "display_before": 49,
+      "display_after": 50,
+      "raw_before": "0x3F",
+      "raw_after": "0x40",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x40"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1227308344
+      ],
+      "panel_cycles": [
+        1227294112,
+        1227646492
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 129,
+      "direction": "up",
+      "display_before": 50,
+      "display_after": 51,
+      "raw_before": "0x40",
+      "raw_after": "0x41",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x41"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1232916544
+      ],
+      "panel_cycles": [
+        1232900984,
+        1233253412
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 130,
+      "direction": "up",
+      "display_before": 51,
+      "display_after": 52,
+      "raw_before": "0x41",
+      "raw_after": "0x43",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x43"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1238522776
+      ],
+      "panel_cycles": [
+        1238507106,
+        1238859498
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 131,
+      "direction": "up",
+      "display_before": 52,
+      "display_after": 53,
+      "raw_before": "0x43",
+      "raw_after": "0x44",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x44"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1244129462
+      ],
+      "panel_cycles": [
+        1244112966,
+        1244465320
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 132,
+      "direction": "up",
+      "display_before": 53,
+      "display_after": 54,
+      "raw_before": "0x44",
+      "raw_after": "0x45",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x45"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1249732964
+      ],
+      "panel_cycles": [
+        1249718814,
+        1250071162
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 133,
+      "direction": "up",
+      "display_before": 54,
+      "display_after": 55,
+      "raw_before": "0x45",
+      "raw_after": "0x47",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x47"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1255341246
+      ],
+      "panel_cycles": [
+        1255325394,
+        1255677774
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 134,
+      "direction": "up",
+      "display_before": 55,
+      "display_after": 56,
+      "raw_before": "0x47",
+      "raw_after": "0x48",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x48"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1260947520
+      ],
+      "panel_cycles": [
+        1260931936,
+        1261284320
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 135,
+      "direction": "up",
+      "display_before": 56,
+      "display_after": 57,
+      "raw_before": "0x48",
+      "raw_after": "0x49",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x49"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1266553934
+      ],
+      "panel_cycles": [
+        1266538426,
+        1266890776
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 136,
+      "direction": "up",
+      "display_before": 57,
+      "display_after": 58,
+      "raw_before": "0x49",
+      "raw_after": "0x4A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1272160310
+      ],
+      "panel_cycles": [
+        1272144850,
+        1272497158
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 137,
+      "direction": "up",
+      "display_before": 58,
+      "display_after": 59,
+      "raw_before": "0x4A",
+      "raw_after": "0x4C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1277766124
+      ],
+      "panel_cycles": [
+        1277751490,
+        1278103846
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 138,
+      "direction": "up",
+      "display_before": 59,
+      "display_after": 60,
+      "raw_before": "0x4C",
+      "raw_after": "0x4D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1283373840
+      ],
+      "panel_cycles": [
+        1283358054,
+        1283710498
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 139,
+      "direction": "up",
+      "display_before": 60,
+      "display_after": 61,
+      "raw_before": "0x4D",
+      "raw_after": "0x4E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1288979102
+      ],
+      "panel_cycles": [
+        1288963330,
+        1289315704
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 140,
+      "direction": "up",
+      "display_before": 61,
+      "display_after": 62,
+      "raw_before": "0x4E",
+      "raw_after": "0x4F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x4F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1294585096
+      ],
+      "panel_cycles": [
+        1294569474,
+        1294921908
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 141,
+      "direction": "up",
+      "display_before": 62,
+      "display_after": 63,
+      "raw_before": "0x4F",
+      "raw_after": "0x51",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x51"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1300190054
+      ],
+      "panel_cycles": [
+        1300175402,
+        1300527800
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 142,
+      "direction": "up",
+      "display_before": 63,
+      "display_after": 64,
+      "raw_before": "0x51",
+      "raw_after": "0x52",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x52"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1305795858
+      ],
+      "panel_cycles": [
+        1305781670,
+        1306134192
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 143,
+      "direction": "up",
+      "display_before": 64,
+      "display_after": 65,
+      "raw_before": "0x52",
+      "raw_after": "0x53",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x53"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1311404262
+      ],
+      "panel_cycles": [
+        1311388400,
+        1311740772
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 144,
+      "direction": "up",
+      "display_before": 65,
+      "display_after": 66,
+      "raw_before": "0x53",
+      "raw_after": "0x55",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x55"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1317010156
+      ],
+      "panel_cycles": [
+        1316994260,
+        1317346642
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 145,
+      "direction": "up",
+      "display_before": 66,
+      "display_after": 67,
+      "raw_before": "0x55",
+      "raw_after": "0x56",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x56"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1322617462
+      ],
+      "panel_cycles": [
+        1322599472,
+        1322951898
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 146,
+      "direction": "up",
+      "display_before": 67,
+      "display_after": 68,
+      "raw_before": "0x56",
+      "raw_after": "0x57",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x57"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1328219404
+      ],
+      "panel_cycles": [
+        1328204422,
+        1328556844
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 147,
+      "direction": "up",
+      "display_before": 68,
+      "display_after": 69,
+      "raw_before": "0x57",
+      "raw_after": "0x58",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x58"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1333824882
+      ],
+      "panel_cycles": [
+        1333810386,
+        1334162922
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 148,
+      "direction": "up",
+      "display_before": 69,
+      "display_after": 70,
+      "raw_before": "0x58",
+      "raw_after": "0x5A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1339433474
+      ],
+      "panel_cycles": [
+        1339417450,
+        1339769854
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 149,
+      "direction": "up",
+      "display_before": 70,
+      "display_after": 71,
+      "raw_before": "0x5A",
+      "raw_after": "0x5B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1345039354
+      ],
+      "panel_cycles": [
+        1345023582,
+        1345375864
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 150,
+      "direction": "up",
+      "display_before": 71,
+      "display_after": 72,
+      "raw_before": "0x5B",
+      "raw_after": "0x5C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1350646580
+      ],
+      "panel_cycles": [
+        1350629706,
+        1350982096
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 151,
+      "direction": "up",
+      "display_before": 72,
+      "display_after": 73,
+      "raw_before": "0x5C",
+      "raw_after": "0x5E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1356250294
+      ],
+      "panel_cycles": [
+        1356235770,
+        1356588026
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 152,
+      "direction": "up",
+      "display_before": 73,
+      "display_after": 74,
+      "raw_before": "0x5E",
+      "raw_after": "0x5F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x5F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1361855998
+      ],
+      "panel_cycles": [
+        1361841672,
+        1362194308
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 153,
+      "direction": "up",
+      "display_before": 74,
+      "display_after": 75,
+      "raw_before": "0x5F",
+      "raw_after": "0x60",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x60"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1367464130
+      ],
+      "panel_cycles": [
+        1367448268,
+        1367800724
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 154,
+      "direction": "up",
+      "display_before": 75,
+      "display_after": 76,
+      "raw_before": "0x60",
+      "raw_after": "0x61",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x61"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1373070348
+      ],
+      "panel_cycles": [
+        1373054424,
+        1373406904
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 155,
+      "direction": "up",
+      "display_before": 76,
+      "display_after": 77,
+      "raw_before": "0x61",
+      "raw_after": "0x63",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x63"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1378676540
+      ],
+      "panel_cycles": [
+        1378660558,
+        1379012974
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 156,
+      "direction": "up",
+      "display_before": 77,
+      "display_after": 78,
+      "raw_before": "0x63",
+      "raw_after": "0x64",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x64"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1384281108
+      ],
+      "panel_cycles": [
+        1384266562,
+        1384619008
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 157,
+      "direction": "up",
+      "display_before": 78,
+      "display_after": 79,
+      "raw_before": "0x64",
+      "raw_after": "0x65",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x65"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1389889024
+      ],
+      "panel_cycles": [
+        1389873188,
+        1390225646
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 158,
+      "direction": "up",
+      "display_before": 79,
+      "display_after": 80,
+      "raw_before": "0x65",
+      "raw_after": "0x67",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x67"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1395495784
+      ],
+      "panel_cycles": [
+        1395479758,
+        1395832182
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 159,
+      "direction": "up",
+      "display_before": 80,
+      "display_after": 81,
+      "raw_before": "0x67",
+      "raw_after": "0x68",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x68"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1401103026
+      ],
+      "panel_cycles": [
+        1401085946,
+        1401438294
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 160,
+      "direction": "up",
+      "display_before": 81,
+      "display_after": 82,
+      "raw_before": "0x68",
+      "raw_after": "0x69",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x69"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1406706758
+      ],
+      "panel_cycles": [
+        1406691836,
+        1407044220
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 161,
+      "direction": "up",
+      "display_before": 82,
+      "display_after": 83,
+      "raw_before": "0x69",
+      "raw_after": "0x6A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1412312708
+      ],
+      "panel_cycles": [
+        1412298304,
+        1412650710
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 162,
+      "direction": "up",
+      "display_before": 83,
+      "display_after": 84,
+      "raw_before": "0x6A",
+      "raw_after": "0x6C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1417920624
+      ],
+      "panel_cycles": [
+        1417905016,
+        1418257276
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 163,
+      "direction": "up",
+      "display_before": 84,
+      "display_after": 85,
+      "raw_before": "0x6C",
+      "raw_after": "0x6D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1423527012
+      ],
+      "panel_cycles": [
+        1423511390,
+        1423863758
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 164,
+      "direction": "up",
+      "display_before": 85,
+      "display_after": 86,
+      "raw_before": "0x6D",
+      "raw_after": "0x6E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1429133674
+      ],
+      "panel_cycles": [
+        1429117822,
+        1429470158
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 165,
+      "direction": "up",
+      "display_before": 86,
+      "display_after": 87,
+      "raw_before": "0x6E",
+      "raw_after": "0x70",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x70"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1434738560
+      ],
+      "panel_cycles": [
+        1434724188,
+        1435076534
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 166,
+      "direction": "up",
+      "display_before": 87,
+      "display_after": 88,
+      "raw_before": "0x70",
+      "raw_after": "0x71",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x71"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1440346852
+      ],
+      "panel_cycles": [
+        1440331104,
+        1440683466
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 167,
+      "direction": "up",
+      "display_before": 88,
+      "display_after": 89,
+      "raw_before": "0x71",
+      "raw_after": "0x72",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x72"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1445952126
+      ],
+      "panel_cycles": [
+        1445936580,
+        1446289038
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 168,
+      "direction": "up",
+      "display_before": 89,
+      "display_after": 90,
+      "raw_before": "0x72",
+      "raw_after": "0x73",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x73"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1451558176
+      ],
+      "panel_cycles": [
+        1451542554,
+        1451894898
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 169,
+      "direction": "up",
+      "display_before": 90,
+      "display_after": 91,
+      "raw_before": "0x73",
+      "raw_after": "0x75",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x75"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1457163864
+      ],
+      "panel_cycles": [
+        1457148608,
+        1457501032
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 170,
+      "direction": "up",
+      "display_before": 91,
+      "display_after": 92,
+      "raw_before": "0x75",
+      "raw_after": "0x76",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x76"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1462769196
+      ],
+      "panel_cycles": [
+        1462754630,
+        1463107010
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 171,
+      "direction": "up",
+      "display_before": 92,
+      "display_after": 93,
+      "raw_before": "0x76",
+      "raw_after": "0x77",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x77"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1468377312
+      ],
+      "panel_cycles": [
+        1468361450,
+        1468713964
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 172,
+      "direction": "up",
+      "display_before": 93,
+      "display_after": 94,
+      "raw_before": "0x77",
+      "raw_after": "0x78",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x78"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1473983612
+      ],
+      "panel_cycles": [
+        1473967650,
+        1474320036
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 173,
+      "direction": "up",
+      "display_before": 94,
+      "display_after": 95,
+      "raw_before": "0x78",
+      "raw_after": "0x7A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1479591434
+      ],
+      "panel_cycles": [
+        1479573662,
+        1479926052
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 174,
+      "direction": "up",
+      "display_before": 95,
+      "display_after": 96,
+      "raw_before": "0x7A",
+      "raw_after": "0x7B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1485193904
+      ],
+      "panel_cycles": [
+        1485178922,
+        1485531398
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 175,
+      "direction": "up",
+      "display_before": 96,
+      "display_after": 97,
+      "raw_before": "0x7B",
+      "raw_after": "0x7C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1490798366
+      ],
+      "panel_cycles": [
+        1490783908,
+        1491136366
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 176,
+      "direction": "up",
+      "display_before": 97,
+      "display_after": 98,
+      "raw_before": "0x7C",
+      "raw_after": "0x7E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1496406014
+      ],
+      "panel_cycles": [
+        1496390296,
+        1496742672
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 177,
+      "direction": "up",
+      "display_before": 98,
+      "display_after": 99,
+      "raw_before": "0x7E",
+      "raw_after": "0x7F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1502012656
+      ],
+      "panel_cycles": [
+        1501996732,
+        1502349116
+      ],
+      "button": 10
+    },
+    {
+      "sequence": 178,
+      "direction": "down",
+      "display_before": 99,
+      "display_after": 98,
+      "raw_before": "0x7F",
+      "raw_after": "0x7E",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7E"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1507618426
+      ],
+      "panel_cycles": [
+        1507602906,
+        1507955248
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 179,
+      "direction": "down",
+      "display_before": 98,
+      "display_after": 97,
+      "raw_before": "0x7E",
+      "raw_after": "0x7D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1513225018
+      ],
+      "panel_cycles": [
+        1513209130,
+        1513561518
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 180,
+      "direction": "down",
+      "display_before": 97,
+      "display_after": 96,
+      "raw_before": "0x7D",
+      "raw_after": "0x7B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1518829990
+      ],
+      "panel_cycles": [
+        1518815406,
+        1519167798
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 181,
+      "direction": "down",
+      "display_before": 96,
+      "display_after": 95,
+      "raw_before": "0x7B",
+      "raw_after": "0x7A",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x7A"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1524438052
+      ],
+      "panel_cycles": [
+        1524422254,
+        1524774722
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 182,
+      "direction": "down",
+      "display_before": 95,
+      "display_after": 94,
+      "raw_before": "0x7A",
+      "raw_after": "0x79",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x79"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1530042814
+      ],
+      "panel_cycles": [
+        1530027144,
+        1530379590
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 183,
+      "direction": "down",
+      "display_before": 94,
+      "display_after": 93,
+      "raw_before": "0x79",
+      "raw_after": "0x77",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x77"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1535649994
+      ],
+      "panel_cycles": [
+        1535633282,
+        1535985716
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 184,
+      "direction": "down",
+      "display_before": 93,
+      "display_after": 92,
+      "raw_before": "0x77",
+      "raw_after": "0x76",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x76"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1541255058
+      ],
+      "panel_cycles": [
+        1541239252,
+        1541591690
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 185,
+      "direction": "down",
+      "display_before": 92,
+      "display_after": 91,
+      "raw_before": "0x76",
+      "raw_after": "0x75",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x75"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1546860020
+      ],
+      "panel_cycles": [
+        1546845394,
+        1547197750
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 186,
+      "direction": "down",
+      "display_before": 91,
+      "display_after": 90,
+      "raw_before": "0x75",
+      "raw_after": "0x74",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x74"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1552467932
+      ],
+      "panel_cycles": [
+        1552452322,
+        1552804632
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 187,
+      "direction": "down",
+      "display_before": 90,
+      "display_after": 89,
+      "raw_before": "0x74",
+      "raw_after": "0x72",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x72"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1558074164
+      ],
+      "panel_cycles": [
+        1558058256,
+        1558410654
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 188,
+      "direction": "down",
+      "display_before": 89,
+      "display_after": 88,
+      "raw_before": "0x72",
+      "raw_after": "0x71",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x71"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1563681030
+      ],
+      "panel_cycles": [
+        1563664674,
+        1564017020
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 189,
+      "direction": "down",
+      "display_before": 88,
+      "display_after": 87,
+      "raw_before": "0x71",
+      "raw_after": "0x70",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x70"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1569284802
+      ],
+      "panel_cycles": [
+        1569270716,
+        1569623082
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 190,
+      "direction": "down",
+      "display_before": 87,
+      "display_after": 86,
+      "raw_before": "0x70",
+      "raw_after": "0x6F",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6F"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1574892834
+      ],
+      "panel_cycles": [
+        1574877286,
+        1575229720
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 191,
+      "direction": "down",
+      "display_before": 86,
+      "display_after": 85,
+      "raw_before": "0x6F",
+      "raw_after": "0x6D",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6D"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1580499692
+      ],
+      "panel_cycles": [
+        1580483860,
+        1580836292
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 192,
+      "direction": "down",
+      "display_before": 85,
+      "display_after": 84,
+      "raw_before": "0x6D",
+      "raw_after": "0x6C",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6C"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1586105480
+      ],
+      "panel_cycles": [
+        1586089734,
+        1586442218
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 193,
+      "direction": "down",
+      "display_before": 84,
+      "display_after": 83,
+      "raw_before": "0x6C",
+      "raw_after": "0x6B",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x6B"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1591712358
+      ],
+      "panel_cycles": [
+        1591695734,
+        1592048154
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 194,
+      "direction": "down",
+      "display_before": 83,
+      "display_after": 82,
+      "raw_before": "0x6B",
+      "raw_after": "0x69",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x69"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1597316216
+      ],
+      "panel_cycles": [
+        1597301826,
+        1597654316
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 195,
+      "direction": "down",
+      "display_before": 82,
+      "display_after": 81,
+      "raw_before": "0x69",
+      "raw_after": "0x68",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x68"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1602924348
+      ],
+      "panel_cycles": [
+        1602908590,
+        1603261024
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 196,
+      "direction": "down",
+      "display_before": 81,
+      "display_after": 80,
+      "raw_before": "0x68",
+      "raw_after": "0x67",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x67"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1608530246
+      ],
+      "panel_cycles": [
+        1608514764,
+        1608867124
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 197,
+      "direction": "down",
+      "display_before": 80,
+      "display_after": 79,
+      "raw_before": "0x67",
+      "raw_after": "0x66",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x66"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1614137488
+      ],
+      "panel_cycles": [
+        1614120830,
+        1614473176
+      ],
+      "button": 11
+    },
+    {
+      "sequence": 198,
+      "direction": "down",
+      "display_before": 79,
+      "display_after": 78,
+      "raw_before": "0x66",
+      "raw_after": "0x64",
+      "raw_bytes_directly_observed_in_dispatch_order": [
+        "0x64"
+      ],
+      "a6_state_address": "0x02A6EF",
+      "selector": "0x06",
+      "dispatcher_pc": "0x0071C2",
+      "dispatch_cycles": [
+        1619741262
+      ],
+      "panel_cycles": [
+        1619726636,
+        1620078934
+      ],
+      "button": 11
+    }
+  ],
+  "limitations": [
+    "The display\u2194raw relation is an exact observation table for this captured startup/variation and traversal.",
+    "This does not prove a general conversion formula or applicability to other variations.",
+    "The capture records OS raw states and does not validate audio or production plugin behavior."
+  ]
+}
