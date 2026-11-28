@@ -91,6 +91,11 @@ int main(int argc, char **argv) {
     // Fixed selector-0A HFD wrapper probe at three independently useful raw points.
     bool direct_97a2c = false, direct_97a2c_started = false, direct_97a2c_done = false;
     double direct_97a2c_at = 0.0; uint8_t direct_97a2c_raw = 0; int direct_97a2c_steps = 0;
+    // Fixed HALL DETUNE handler probes; raw points are restricted to two
+    // already captured adjacent transitions for each operation descriptor.
+    bool direct_detune = false, direct_detune_started = false, direct_detune_done = false;
+    double direct_detune_at = 0.0; uint8_t direct_detune_raw = 0; uint32_t direct_detune_pc = 0;
+    uint8_t direct_detune_selector = 0, direct_detune_target = 0;
     std::string dump_ram; bool rack_panel = false;
     bool esp_list = false, otto_dump = false;
     uint32_t dis_addr = 0; int dis_n = 0;
@@ -201,6 +206,29 @@ int main(int argc, char **argv) {
             }
             direct_97a2c_raw = (uint8_t)raw; direct_97a2c = true;
         }
+        else if (a == "--probe-fff97a4e" || a == "--probe-fff97a66") { // seconds:raw-hex; captured HALL detune points only
+            if (direct_detune) {
+                fprintf(stderr, "choose only one selector-0B/0C detune probe per emulator run\n"); return 2;
+            }
+            std::string v = next(); size_t c = v.find(':');
+            if (c == std::string::npos || v.find(':', c + 1) != std::string::npos) {
+                fprintf(stderr, "invalid detune probe (expected seconds:raw-hex)\n"); return 2;
+            }
+            direct_detune_at = atof(v.substr(0, c).c_str());
+            char *end = nullptr; unsigned long raw = strtoul(v.c_str() + c + 1, &end, 16);
+            if (direct_detune_at < 0.0 || end == v.c_str() + c + 1 || *end || raw > 0xff) {
+                fprintf(stderr, "invalid detune probe values\n"); return 2;
+            }
+            const bool rate = a == "--probe-fff97a4e";
+            if (rate ? !(raw == 0x1a || raw == 0x1b) : !(raw == 0x0c || raw == 0x0d)) {
+                fprintf(stderr, "%s is limited to captured raw points %s\n", a.c_str(), rate ? "1a or 1b" : "0c or 0d"); return 2;
+            }
+            direct_detune_raw = (uint8_t)raw;
+            direct_detune_pc = rate ? 0xfff97a4e : 0xfff97a66;
+            direct_detune_selector = rate ? 0x0b : 0x0c;
+            direct_detune_target = rate ? 0x6a : 0x68;
+            direct_detune = true;
+        }
         else if (a == "--note") {   // --note time:note:vel:dur
             double t; int n, v, ch = 1; double d;
             if (sscanf(next().c_str(), "%lf:%d:%d:%lf:%d", &t, &n, &v, &d, &ch) >= 4) {   // [:channel]
@@ -266,7 +294,7 @@ int main(int argc, char **argv) {
             panel_actions.push_back(std::move(action));
         }
     }
-    if ((int)direct_97998 + (int)direct_979cc + (int)direct_9792c + (int)direct_97a2c > 1) {
+    if ((int)direct_97998 + (int)direct_979cc + (int)direct_9792c + (int)direct_97a2c + (int)direct_detune > 1) {
         fprintf(stderr, "choose only one direct OS helper probe per emulator run\n");
         return 2;
     }
@@ -321,7 +349,7 @@ int main(int argc, char **argv) {
     }
     std::map<uint32_t, uint64_t> hist;
     static uint32_t ring[64]; static int rp = 0;
-    if (trap_log || pc_hist || !breaks.empty() || trace_cnt || direct_97998 || direct_979cc || direct_9792c || direct_97a2c) m.on_instr = [&](uint32_t pc) {
+    if (trap_log || pc_hist || !breaks.empty() || trace_cnt || direct_97998 || direct_979cc || direct_9792c || direct_97a2c || direct_detune) m.on_instr = [&](uint32_t pc) {
         pc &= 0xffffff;
         const uint64_t cyc = m.cycles();
         const uint64_t frame = m.esp.host_frame_count();
@@ -415,6 +443,29 @@ int main(int argc, char **argv) {
             direct_97a2c_started = true;
             return;
         }
+        if (direct_detune && !direct_detune_started && cyc / m.cpu_clock >= direct_detune_at) {
+            const uint32_t raw = 0x1ff100, stream = 0x1ff110, sentinel = 0x1ff000, probe_sp = 0x1fef00;
+            m.write(raw, direct_detune_raw, 1);
+            const uint8_t rate_op[] = {0x0b, 0x6a, 0x00, 0xff};
+            const uint8_t amount_op[] = {0x0c, 0x68, 0x00, 0x80, 0x00, 0xff};
+            const uint8_t *op = direct_detune_selector == 0x0b ? rate_op : amount_op;
+            const size_t op_size = direct_detune_selector == 0x0b ? sizeof rate_op : sizeof amount_op;
+            for (size_t i = 0; i < op_size; ++i) m.write(stream + (uint32_t)i, op[i], 1);
+            m.write(sentinel, 0x60fe, 2); m.write(probe_sp, sentinel, 4);
+            const uint32_t d[8] = {0x28, 0x00, 0x7f, 0x02, 0xfff8, 0x02, 0x00, 0x01};
+            const uint32_t a[8] = {0x0002a400, 0x0002a400, stream + 1, stream - 8,
+                                   0x0000150c, 0xffff8a34, raw, probe_sp};
+            fprintf(stderr, "DIRECT_DETUNE_BEGIN handler=%06x selector=%02x raw=%02x target=%02x a6=%06x a3p8=%06x ops=",
+                    direct_detune_pc & 0xffffff, direct_detune_selector, m.read(raw, 1), direct_detune_target, raw, stream);
+            for (size_t i = 0; i < op_size; ++i) fprintf(stderr, "%s%02x", i ? ":" : "", m.read(stream + (uint32_t)i, 1));
+            fprintf(stderr, " cycles=%llu frame=%llu display=\"%.22s\"\n",
+                    (unsigned long long)cyc, (unsigned long long)frame, m.panel.text().c_str());
+            for (int r = 0; r < 8; ++r) m68k_set_reg((m68k_register_t)(M68K_REG_D0 + r), d[r]);
+            for (int r = 0; r < 8; ++r) m68k_set_reg((m68k_register_t)(M68K_REG_A0 + r), a[r]);
+            m68k_set_reg(M68K_REG_PC, direct_detune_pc);
+            direct_detune_started = true;
+            return;
+        }
         if (direct_97998_started && !direct_97998_done && pc == 0x1ff000) {
             fprintf(stderr, "DIRECT_97998_DONE cycles=%llu frame=%llu pc=%06x; see ESP_HOSTLOG for ordered host transactions\n",
                     (unsigned long long)cyc, (unsigned long long)frame, pc);
@@ -437,6 +488,12 @@ int main(int argc, char **argv) {
             fprintf(stderr, "DIRECT_97A2C_DONE cycles=%llu frame=%llu pc=%06x; see ESP_HOSTLOG for ordered host transactions\n",
                     (unsigned long long)cyc, (unsigned long long)frame, pc);
             direct_97a2c_done = true;
+            return;
+        }
+        if (direct_detune_started && !direct_detune_done && pc == 0x1ff000) {
+            fprintf(stderr, "DIRECT_DETUNE_DONE cycles=%llu frame=%llu pc=%06x\n",
+                    (unsigned long long)cyc, (unsigned long long)frame, pc);
+            direct_detune_done = true;
             return;
         }
         if (direct_97998_started && !direct_97998_done && direct_97998_steps < 48) {
@@ -594,7 +651,7 @@ int main(int argc, char **argv) {
         for (auto &r : raws) if (r.first >= 0 && r.first <= now) { m.duart.rx_byte(1, r.second.first); m.duart.rx_byte(1, r.second.second); r.first = -1; }
         m.esp.set_hostlog_time(now);
         m.run(slice);
-        if (direct_97998_done || direct_979cc_done || direct_9792c_done || direct_97a2c_done) break;
+        if (direct_97998_done || direct_979cc_done || direct_9792c_done || direct_97a2c_done || direct_detune_done) break;
         uint64_t experiment_capture_frame = 0;
         if (m.esp.take_experiment_run_capture_complete(experiment_capture_frame)) {
             if (experiment_capture_armed_id > 0) {
@@ -893,6 +950,11 @@ int main(int argc, char **argv) {
     if (direct_97a2c && !direct_97a2c_done) {
         fprintf(stderr, "DIRECT_97A2C_ERROR probe did not reach terminal sentinel (started=%d done=%d)\n",
                 direct_97a2c_started ? 1 : 0, direct_97a2c_done ? 1 : 0);
+        return 3;
+    }
+    if (direct_detune && !direct_detune_done) {
+        fprintf(stderr, "DIRECT_DETUNE_ERROR probe did not reach terminal sentinel (started=%d done=%d)\n",
+                direct_detune_started ? 1 : 0, direct_detune_done ? 1 : 0);
         return 3;
     }
     fprintf(stderr, "end pc=%06x\n", m.last_pc());

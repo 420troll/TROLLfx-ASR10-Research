@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "title": "Bounded direct calls for HALL selector-0B/0C DETUNE handlers",
+  "status": "four fixed direct inputs reached the private sentinel and matched existing OS host-write observations",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "original_os": "3.53",
+    "handlers": {
+      "selector_0b": "FFF97A4E",
+      "selector_0c": "FFF97A66"
+    },
+    "operation_streams_at_a3_plus_8": {
+      "selector_0b_detune_rate": [
+        "0B",
+        "6A",
+        "00",
+        "FF"
+      ],
+      "selector_0c_detune_amount": [
+        "0C",
+        "68",
+        "00",
+        "80",
+        "00",
+        "FF"
+      ]
+    },
+    "limits": "Only raw points 1A/1B for rate and 0C/0D for amount were directly called. This is not an exhaustive mapping, an LCD conversion proof, an audio comparison, or a DSP first-use measurement."
+  },
+  "provenance": {
+    "probe_source": {
+      "path": "src/cli.cpp",
+      "commit_before_this_change": "2419397",
+      "sha256": "fd4220af888c08395aef0a9119574f09aa070ac655301d852930788e392a8e50"
+    },
+    "built_cli_sha256": "ab336e2aac7e6025cd6483582470a67ea25c744728bfcdf2d0fa1ed175f6d6d6",
+    "normal_os_capture": {
+      "rate_log": {
+        "path": "/home/gamer/research/private-results/asr10-factory-dsp-parameter-mapping-v5/probes/slot-01-var1-detune-rate.log",
+        "sha256": "8299a171016d76fd8db7326d83bf4d9431cf503795a5d4159005fa55d30ab7ab",
+        "edit": "DETUNE RATE 26 to 27; correlated GPR 6A write 000937",
+        "restore": "DETUNE RATE 27 to 26; correlated GPR 6A write 000873"
+      },
+      "amount_log": {
+        "path": "/home/gamer/research/private-results/asr10-factory-dsp-parameter-mapping-v5/probes/slot-01-var1-detune-amt.log",
+        "sha256": "3c9c01183ed2df2f94dcce4bba95bf6bb5ece1122c35043ab29095f769b939e7",
+        "edit": "DETUNE AMT 9 to 10; correlated GPR 68 write 000680",
+        "restore": "DETUNE AMT 10 to 9; correlated GPR 68 write 000600"
+      },
+      "rate_evidence_json_sha256": "e447cbd060d64dec8ab528f57b47c4ac6defb604b0033c8ce92ced5330a99d24",
+      "amount_evidence_json_sha256": "d068164b90bf8940429cb792a8f77ea44935ad559a5bed6d022708b5ef79e442",
+      "interpretation": "The existing normal captures establish display-window/GPR correlation and exact values; the descriptor evidence identifies the raw test points and stream operands. They do not independently prove the complete handler invocation context."
+    },
+    "direct_logs": [
+      {
+        "handler": "FFF97A4E",
+        "raw": "1A",
+        "path": "/home/gamer/research/private-results/asr10-detune-direct-probe-20261128/direct/rate1a.log",
+        "sha256": "8bdd6ae1b00f7667482fed9b2513b32478368daacaf994a53778a312bfe3c979"
+      },
+      {
+        "handler": "FFF97A4E",
+        "raw": "1B",
+        "path": "/home/gamer/research/private-results/asr10-detune-direct-probe-20261128/direct/rate1b.log",
+        "sha256": "a3da068d6f62b1d39c850a5f31999701f8c7c2b7207855247a4967cd93fea6b2"
+      },
+      {
+        "handler": "FFF97A66",
+        "raw": "0C",
+        "path": "/home/gamer/research/private-results/asr10-detune-direct-probe-20261128/direct/amt0c.log",
+        "sha256": "bb54f5d36d42b8ca955ba47e5c48c2a38286231635c40c5b0d9a8c281f49a7d5"
+      },
+      {
+        "handler": "FFF97A66",
+        "raw": "0D",
+        "path": "/home/gamer/research/private-results/asr10-detune-direct-probe-20261128/direct/amt0d.log",
+        "sha256": "62245d7bf1fdb2ae045f21bf75274f70f5e2866ab95f9f02965d912b5"
+      }
+    ],
+    "private_firmware_embedded": false
+  },
+  "method": {
+    "options": [
+      "--probe-fff97a4e <seconds>:<raw-hex-byte>",
+      "--probe-fff97a66 <seconds>:<raw-hex-byte>"
+    ],
+    "raw_guards": {
+      "selector_0b": [
+        "1A",
+        "1B"
+      ],
+      "selector_0c": [
+        "0C",
+        "0D"
+      ]
+    },
+    "entry_setup": "Directly sets PC to the selected ROM handler, stores the raw byte and exact captured A3+8 operation stream in private RAM, uses the existing isolated probe register context with A6 pointing to raw storage and A2 pointing at the selector arguments, and returns through a private stack to a private BRA.S -2 sentinel. The selector-0B handler's ROM lookup table remains at its original address FFF856D6.",
+    "caveat": "The normal panel capture did not provide a complete CPU handler-entry register snapshot. The direct probe establishes the routine output for the supplied controlled call state; compare with, but do not conflate it with, the OS display-window capture."
+  },
+  "results": [
+    {
+      "parameter": "DETUNE RATE",
+      "handler": "FFF97A4E",
+      "selector": "0B",
+      "raw": "1A",
+      "expected_gpr": {
+        "6A": "000873"
+      },
+      "direct_ordered_host_writes": [
+        {
+          "gpr": "6A",
+          "value": "000873",
+          "frame": 833514
+        }
+      ],
+      "normal_os_match": true,
+      "sentinel_reached": true
+    },
+    {
+      "parameter": "DETUNE RATE",
+      "handler": "FFF97A4E",
+      "selector": "0B",
+      "raw": "1B",
+      "expected_gpr": {
+        "6A": "000937"
+      },
+      "direct_ordered_host_writes": [
+        {
+          "gpr": "6A",
+          "value": "000937",
+          "frame": 833514
+        }
+      ],
+      "normal_os_match": true,
+      "sentinel_reached": true
+    },
+    {
+      "parameter": "DETUNE AMT",
+      "handler": "FFF97A66",
+      "selector": "0C",
+      "raw": "0C",
+      "expected_gpr": {
+        "68": "000600"
+      },
+      "direct_ordered_host_writes": [
+        {
+          "gpr": "68",
+          "value": "000600",
+          "frame": 833514
+        }
+      ],
+      "normal_os_match": true,
+      "sentinel_reached": true
+    },
+    {
+      "parameter": "DETUNE AMT",
+      "handler": "FFF97A66",
+      "selector": "0C",
+      "raw": "0D",
+      "expected_gpr": {
+        "68": "000680"
+      },
+      "direct_ordered_host_writes": [
+        {
+          "gpr": "68",
+          "value": "000680",
+          "frame": 833514
+        }
+      ],
+      "normal_os_match": true,
+      "sentinel_reached": true
+    }
+  ],
+  "routine_evidence": {
+    "selector_0b": "FFF97A4E reads an unsigned raw byte into D2, indexes the original ROM word table at FFF856D6 by raw*2, loads the selected word into D2, reads target 6A from the operation stream, then calls host helper $8030. The direct outputs match the two captured transition values; no full table sweep is claimed.",
+    "selector_0c": "FFF97A66 reads the raw byte, sign-extends D2, reads target 68, multiplies D2 by the signed operation word 0x0080, then calls $8030. For tested nonnegative raw points this yields raw*128: 0C->0600 and 0D->0680. This is a two-point routine check, not a complete parameter-domain validation."
+  },
+  "dsp_use": "Not measured for the direct calls; no DSP first-use claim is made."
+}

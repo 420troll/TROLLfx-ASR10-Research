@@ -67,3 +67,10 @@ python3 -m unittest tests.parameter_controls.test_hall_selector03_bounded_runtim
 ```sh
 python3 -m json.tool docs/firmware_parameter_engine/HALL_SELECTOR0A_HFD_DIRECT_CALL_V1.json >/dev/null
 ```
+
+`HALL_DETUNE_DIRECT_CALL_V1.json` records isolated calls to HALL selector 0B (DETUNE RATE) and selector 0C (DETUNE AMT), using only the already captured adjacent raw points. Rate raw `1A/1B` writes GPR `6A=000873/000937` through the original ROM lookup; amount raw `0C/0D` writes GPR `68=000600/000680` using the descriptor's `0x0080` multiplier. Each agrees with the corresponding existing normal OS parameter-window capture. These are bounded calls, not full-range validation; handler-entry context is not fully captured in the normal panel traces, and direct DSP first-use was not measured. The options reject other raw points and remain mutually exclusive with all existing direct-call probes. Validate with:
+
+```sh
+python3 -m json.tool docs/firmware_parameter_engine/HALL_DETUNE_DIRECT_CALL_V1.json >/dev/null
+python3 -m unittest tests.parameter_controls.test_hall_detune_direct_call_probe
+```
