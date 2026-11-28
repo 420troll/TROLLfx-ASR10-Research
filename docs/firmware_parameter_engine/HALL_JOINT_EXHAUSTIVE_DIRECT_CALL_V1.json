@@ -1,0 +1,68 @@
+{
+  "schema": "asr10.hall_selector03_05_exhaustive_direct_call.v1",
+  "firmware_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+  "code_range_sha256": {
+    "selector05_wrapper": "f98bd540889c028d0385147d3979e73c83d0a0b0cb451e74b593063e4f7e20c2",
+    "selector03_joint_handler": "f38632e68b5af396247f27b8ed5f82ed8860f802e734dc07ae8c6e015321befc",
+    "selector03_coefficient_path": "2cad94a901705e5f17723091e57f85334459c4ba2b54cb048d3720f716572dec",
+    "shared_coefficient_helper": "ef706de6146b97093922a2533160d177ad82eca2a144bf0f45c54dc18212bb23"
+  },
+  "direct_instruction_pairs": 32768,
+  "entry_calls": {
+    "selector03_0xFFF9792C": 32768,
+    "selector05_wrapper_0xFFF97922": 32768
+  },
+  "input_domains": {
+    "decay_raw": "0x00..0x7F (128 values)",
+    "lfd_raw_byte": "0x00..0xFF interpreted as signed int8"
+  },
+  "operation_stream_scope": {
+    "coefficient_flag": "0x7F nonzero",
+    "decay_floor": "0x0C",
+    "decay_ceiling": "0x4C",
+    "ordered_outputs": [
+      "0x6E",
+      "0x5B",
+      "0x03",
+      "0x04",
+      "0x05"
+    ]
+  },
+  "validation": {
+    "direct_digest_sha256": "e7356800e4d2a53e30416cf9441fe4ff97829f3ef1019c1050f9d6f740fd7fb1",
+    "wrapper_digest_sha256": "e7356800e4d2a53e30416cf9441fe4ff97829f3ef1019c1050f9d6f740fd7fb1",
+    "entry_path_digests_equal": true,
+    "decay_raw_inputs_with_checked_coefficient_triple": 128,
+    "unique_coefficient_triples_across_decay_inputs": 65,
+    "coefficient_triple_lfd_invariance_failures": 0,
+    "formula_mismatches": 0,
+    "existing_full_os_groups_checked": 5,
+    "existing_packed_5b_examples_checked": 5,
+    "zero_enable_flag_bypass_cases": 9,
+    "runtime_seconds": 24.558
+  },
+  "branch_counts": {
+    "lfd_sum_below_zero": 8256,
+    "lfd_sum_zero": 128,
+    "lfd_sum_1_to_127": 16256,
+    "lfd_sum_above_127": 8128,
+    "decay_below_stream_floor": 3072,
+    "decay_inside_stream_bounds": 16640,
+    "decay_above_stream_ceiling": 13056
+  },
+  "existing_os_trace_provenance": {
+    "decay_sweep_log_sha256": "eedb43a1278cd7f179a8b596c583882a8935e19c1c7e9be1247e9a0df9f2a8cd",
+    "decay_sweep_complete_groups": 210,
+    "decay_raw_values_observed": 128,
+    "decay_sweep_coefficient_mismatches": 0,
+    "lfd_sweep_log_sha256": "878f885b556200f93126a131d5385bf841ac698a9bf5b5fbe68c232c57d42b57",
+    "lfd_sweep_steps_at_decay_0x34": 385,
+    "lfd_sweep_formula_mismatches": 0,
+    "joint_capture_sha256": "f2ac429a1ebc64a16b0abbdd01f75ae91a2113b0182b64e718ab2ff07e38f338"
+  },
+  "limits": [
+    "This is direct CPU execution of selected OS routines with a minimal host-write capture stub, not a full original-OS emulator edit sweep.",
+    "Only HALL Variation-1 operation-stream bounds are tested; results do not generalize to other variations/effects.",
+    "The checked firmware and traces remain private and are not committed."
+  ]
+}

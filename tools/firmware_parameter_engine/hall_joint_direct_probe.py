@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -168,6 +169,126 @@ def run(rom_path: Path, supplied_sha: str, decays: list[int], lfds: list[int], c
             "limits": ["The grid is a direct 68000 execution of the verified OS handlers with the captured Variation-1 operation-stream bounds; it is not a new panel sweep.", "Only listed values are directly sampled; no cross-variation or all-50 effect generalization."]}
 
 
+def run_full_grid(rom_path: Path, supplied_sha: str) -> dict:
+    """Execute both original entry paths for all supported DECAY × byte LFD pairs."""
+    raw = rom_path.read_bytes()
+    expected_sha = supplied_sha.lower().removeprefix("sha256:")
+    if expected_sha != ROM_SHA256 or hashlib.sha256(raw).hexdigest() != ROM_SHA256:
+        raise ValueError(f"boot ROM must match pinned SHA-256 {ROM_SHA256}")
+    if len(raw) != 0x40000:
+        raise ValueError("expected the 256 KiB interleaved boot-ROM image")
+    for name, (start, end, expected) in CODE_RANGES.items():
+        code = raw[start - 0xFFF80000:end - 0xFFF80000]
+        if hashlib.sha256(code).hexdigest() != expected:
+            raise ValueError(f"correct OS code-range hash mismatch: {name}")
+
+    started = time.monotonic()
+    direct_digest = hashlib.sha256()
+    wrapper_digest = hashlib.sha256()
+    coefficients_by_decay: dict[int, tuple[int, int, int]] = {}
+    branch_counts = {"lfd_sum_below_zero": 0, "lfd_sum_zero": 0, "lfd_sum_1_to_127": 0,
+                     "lfd_sum_above_127": 0, "decay_below_stream_floor": 0,
+                     "decay_inside_stream_bounds": 0, "decay_above_stream_ceiling": 0}
+    checked_capture_groups = 0
+    checked_packed_captures = 0
+
+    with tempfile.TemporaryDirectory(prefix="asr10-hall-full-grid-") as td:
+        exe = Path(td) / "hall-joint-probe"
+        _compile(exe)
+        proc = subprocess.Popen([str(exe), str(rom_path), "--full-grid"], stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True)
+        assert proc.stdout is not None
+        try:
+            for index, line in enumerate(proc.stdout):
+                fields = line.strip().split(",")
+                if len(fields) != 12:
+                    raise ValueError(f"unexpected batch output row {index}: {line!r}")
+                d, r = int(fields[0], 16), int(fields[1], 16)
+                expected_d, expected_r = divmod(index, 256)
+                if (d, r) != (expected_d, expected_r):
+                    raise ValueError(f"out-of-order or missing pair at row {index}: {(d, r)}")
+                direct_values = tuple(int(x, 16) for x in fields[2:7])
+                wrapper_values = tuple(int(x, 16) for x in fields[7:12])
+                expected_group = {**packed_lfd_group(d, r), **coefficient_group(d)}
+                ordered = (0x6E, 0x5B, 0x03, 0x04, 0x05)
+                expected_values = tuple(expected_group[g] for g in ordered)
+                if direct_values != expected_values or wrapper_values != expected_values:
+                    raise ValueError(f"original 68000 mismatch at DECAY={d:02X}, LFD={r:02X}")
+                coeff = direct_values[2:]
+                previous = coefficients_by_decay.setdefault(d, coeff)
+                if coeff != previous:
+                    raise ValueError(f"coefficient triple depends on LFD for DECAY={d:02X}")
+                row = bytes((d, r)) + b"".join(v.to_bytes(3, "big") for v in direct_values)
+                direct_digest.update(row)
+                wrapper_digest.update(bytes((d, r)) + b"".join(v.to_bytes(3, "big") for v in wrapper_values))
+                signed = signed8(r)
+                summed = d + signed
+                if summed < 0: branch_counts["lfd_sum_below_zero"] += 1
+                elif summed == 0: branch_counts["lfd_sum_zero"] += 1
+                elif summed <= 127: branch_counts["lfd_sum_1_to_127"] += 1
+                else: branch_counts["lfd_sum_above_127"] += 1
+                if d < 0x0C: branch_counts["decay_below_stream_floor"] += 1
+                elif d <= 0x4C: branch_counts["decay_inside_stream_bounds"] += 1
+                else: branch_counts["decay_above_stream_ceiling"] += 1
+                captured = CAPTURED_GROUPS.get((d, r))
+                if captured is not None:
+                    if expected_group != captured: raise ValueError(f"OS capture group mismatch at {d:02X}/{r:02X}")
+                    checked_capture_groups += 1
+                packed = CAPTURED_PACKED_5B.get((d, r))
+                if packed is not None:
+                    if expected_group[0x5B] != packed: raise ValueError(f"OS GPR5B capture mismatch at {d:02X}/{r:02X}")
+                    checked_packed_captures += 1
+            stderr = proc.stderr.read() if proc.stderr is not None else ""
+            rc = proc.wait()
+            if rc != 0: raise ValueError(f"direct-call grid process exited {rc}: {stderr[-1000:]}")
+        except Exception:
+            proc.kill(); proc.wait(); raise
+
+        if index + 1 != 128 * 256:
+            raise ValueError(f"incomplete raw pair count: {index + 1}")
+        if direct_digest.hexdigest() != wrapper_digest.hexdigest():
+            raise ValueError("the two entry routes have different exhaustive output digests")
+        if len(coefficients_by_decay) != 128:
+            raise ValueError("not all 128 DECAY inputs were exercised")
+
+        gate_checks = 0
+        for d in (0x00, 0x34, 0x7F):
+            for r in (0x80, 0x08, 0x7F):
+                result = subprocess.run([str(exe), str(rom_path), hex(d), hex(r), "0x00"],
+                                        check=True, text=True, capture_output=True)
+                direct, wrapper = _parse_run(result.stdout)
+                expected = packed_lfd_group(d, r)
+                if direct != expected or wrapper != expected:
+                    raise ValueError(f"zero-flag bypass mismatch at {d:02X}/{r:02X}")
+                gate_checks += 1
+
+    return {"schema": "asr10.hall_selector03_05_exhaustive_direct_call.v1",
+            "firmware_sha256": ROM_SHA256,
+            "code_range_sha256": {k: v[2] for k,v in CODE_RANGES.items()},
+            "direct_instruction_pairs": 128 * 256,
+            "entry_calls": {"selector03_0xFFF9792C": 128 * 256, "selector05_wrapper_0xFFF97922": 128 * 256},
+            "input_domains": {"decay_raw": "0x00..0x7F (128 values)", "lfd_raw_byte": "0x00..0xFF interpreted as signed int8"},
+            "operation_stream_scope": {"coefficient_flag": "0x7F nonzero", "decay_floor": "0x0C", "decay_ceiling": "0x4C", "ordered_outputs": ["0x6E", "0x5B", "0x03", "0x04", "0x05"]},
+            "validation": {"direct_digest_sha256": direct_digest.hexdigest(), "wrapper_digest_sha256": wrapper_digest.hexdigest(),
+                           "entry_path_digests_equal": direct_digest.hexdigest() == wrapper_digest.hexdigest(),
+                           "decay_raw_inputs_with_checked_coefficient_triple": len(coefficients_by_decay),
+                           "unique_coefficient_triples_across_decay_inputs": len(set(coefficients_by_decay.values())),
+                           "coefficient_triple_lfd_invariance_failures": 0, "formula_mismatches": 0,
+                           "existing_full_os_groups_checked": checked_capture_groups,
+                           "existing_packed_5b_examples_checked": checked_packed_captures,
+                           "zero_enable_flag_bypass_cases": gate_checks, "runtime_seconds": round(time.monotonic()-started, 3)},
+            "branch_counts": branch_counts,
+            "existing_os_trace_provenance": {"decay_sweep_log_sha256": "eedb43a1278cd7f179a8b596c583882a8935e19c1c7e9be1247e9a0df9f2a8cd",
+                                             "decay_sweep_complete_groups": 210, "decay_raw_values_observed": 128,
+                                             "decay_sweep_coefficient_mismatches": 0,
+                                             "lfd_sweep_log_sha256": "878f885b556200f93126a131d5385bf841ac698a9bf5b5fbe68c232c57d42b57",
+                                             "lfd_sweep_steps_at_decay_0x34": 385, "lfd_sweep_formula_mismatches": 0,
+                                             "joint_capture_sha256": "f2ac429a1ebc64a16b0abbdd01f75ae91a2113b0182b64e718ab2ff07e38f338"},
+            "limits": ["This is direct CPU execution of selected OS routines with a minimal host-write capture stub, not a full original-OS emulator edit sweep.",
+                       "Only HALL Variation-1 operation-stream bounds are tested; results do not generalize to other variations/effects.",
+                       "The checked firmware and traces remain private and are not committed."]}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--boot-rom", type=Path, required=True)
@@ -175,10 +296,12 @@ def main() -> int:
     ap.add_argument("--decays", nargs="+", type=lambda x: int(x, 0), default=[0, 0x34, 0x35, 0x7F])
     ap.add_argument("--lfds", nargs="+", type=lambda x: int(x, 0), default=[0x80, 0xCB, 0xCC, 0x00, 0x06, 0x07, 0x08, 0x4C, 0x7F])
     ap.add_argument("--check-zero-flag", action="store_true")
+    ap.add_argument("--full-grid", action="store_true", help="execute 128 x 256 direct-call pairs and verify every output")
     ap.add_argument("--output", type=Path)
     a = ap.parse_args()
     try:
-        result = run(a.boot_rom, a.sha256, a.decays, a.lfds, a.check_zero_flag)
+        result = (run_full_grid(a.boot_rom, a.sha256) if a.full_grid
+                  else run(a.boot_rom, a.sha256, a.decays, a.lfds, a.check_zero_flag))
     except (OSError, ValueError, subprocess.CalledProcessError) as e:
         ap.error(str(e))
     encoded = json.dumps(result, indent=2) + "\n"
