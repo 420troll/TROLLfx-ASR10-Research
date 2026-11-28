@@ -1,0 +1,2159 @@
+{
+  "schema": "asr10-original-os-hfd-display-raw-observation-table-v1",
+  "mapping_kind": "captured_state_table_with_empirical_pair_identity",
+  "parameter": {
+    "factory_slot": 1,
+    "factory_effect": "HALL REVERB",
+    "variation": 1,
+    "name": "HI FREQ DAMPING",
+    "manual_display_range": [
+      0,
+      99
+    ]
+  },
+  "provenance": {
+    "range_map_sha256": "a2303711810e29ecef41917bb7f672a2f3fa95278df6ca0dadcf4195637c01c5",
+    "range_map_source_os_log_sha256": "17c36a0177f771040482a9c2a042ecacfd2f77684f5a7d162f69ec1e096480e3",
+    "runtime_dispatch_artifact_path": "docs/hall_interaction_recovery/HFD_DISPATCH_TRACE_V1.json",
+    "runtime_dispatch_artifact_sha256": "c098be50ef007c188bf8e201f04b2ebb3507b44ee049a655f4867fa38ae6a78c",
+    "native_captured_gpr_replay_summary_sha256": "e9f1b25a771a3c9396090cafe1b545d6c1bf9ab3e2aa9a847eac06f45741a688"
+  },
+  "capture_coverage": {
+    "display_values_observed": 100,
+    "captured_transition_count": 198,
+    "captured_unique_candidate_register_pairs": 128,
+    "display_values_with_multiple_raw_codes": 28,
+    "directional_mapping_complete_for_each_value": false,
+    "missing_transition_events": 2,
+    "additional_non_candidate_write_windows": 19,
+    "candidate_pair_coverage": 128,
+    "candidate_pairs_all_observed_states_satisfy_empirical_identity": true,
+    "limits": [
+      "Full display domain is observed, but both endpoints have an attempted step with no STEP_DONE marker.",
+      "Direction entries are from completed transition after-states; missing direction is unknown, not unsupported.",
+      "Nineteen windows also contain 0x7C/0x7D writes; these are not assigned to HFD by this table."
+    ]
+  },
+  "selector_0a_register_identity": {
+    "status": "empirically_matches_all_128_captured_candidate_pairs; runtime dispatch path independently observed on one HFD edit sequence",
+    "raw_code_definition": "upper byte of captured GPR 0x6D state",
+    "observed_pair_rule": "GPR6D=(raw_code<<16); GPR6C=((0x7F-raw_code)<<16)|0xFFFF",
+    "scope": "This is an exact compact description of the 128 candidate pairs in the full-range OS capture; it is not a claim about unobserved parameter families or a production VST implementation.",
+    "dispatch_example": {
+      "dispatch_pc": "0x0071C2",
+      "selector": "0x0A",
+      "a3_plus_8_bytes": "0a6d6c00",
+      "table_entry": "0xFF8070",
+      "handler_target": "0xFFF97A2C",
+      "ordered_gpr_writes": [
+        "0x6D=0x280000",
+        "0x6C=0x57FFFF"
+      ],
+      "pair_raw_code": 40,
+      "pair_display_observation": 31,
+      "interpretation_limit": "Matched no-edit/edit capture associates selector 0x0A and this pair with an HFD 31\u219232 edit window. This example write itself is the display-31/raw-40 pair; it does not verify all 128 values through the runtime dispatcher."
+    }
+  },
+  "path_start_states": [
+    {
+      "segment": "to_max",
+      "direction": "up",
+      "display": 31,
+      "raw_code": null,
+      "register_pair_observed": false,
+      "evidence_note": "baseline_pair_not_captured"
+    },
+    {
+      "segment": "to_min",
+      "direction": "down",
+      "display": 31,
+      "raw_code": 40,
+      "register_pair_observed": true,
+      "evidence_note": "first_step_before"
+    },
+    {
+      "segment": "to_origin",
+      "direction": "down",
+      "display": 99,
+      "raw_code": 127,
+      "register_pair_observed": true,
+      "evidence_note": "first_step_before"
+    },
+    {
+      "segment": "restore",
+      "direction": "up",
+      "display": 0,
+      "raw_code": 0,
+      "register_pair_observed": true,
+      "evidence_note": "first_step_before"
+    }
+  ],
+  "display_to_raw": [
+    {
+      "display": 0,
+      "up_arrival_raw_codes": [],
+      "down_arrival_raw_codes": [
+        0
+      ],
+      "segment_start_raw_codes": [
+        0
+      ]
+    },
+    {
+      "display": 1,
+      "up_arrival_raw_codes": [
+        1
+      ],
+      "down_arrival_raw_codes": [
+        2
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 2,
+      "up_arrival_raw_codes": [
+        3
+      ],
+      "down_arrival_raw_codes": [
+        3
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 3,
+      "up_arrival_raw_codes": [
+        4
+      ],
+      "down_arrival_raw_codes": [
+        4
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 4,
+      "up_arrival_raw_codes": [
+        5
+      ],
+      "down_arrival_raw_codes": [
+        6
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 5,
+      "up_arrival_raw_codes": [
+        7
+      ],
+      "down_arrival_raw_codes": [
+        7
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 6,
+      "up_arrival_raw_codes": [
+        8
+      ],
+      "down_arrival_raw_codes": [
+        8
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 7,
+      "up_arrival_raw_codes": [
+        9
+      ],
+      "down_arrival_raw_codes": [
+        9
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 8,
+      "up_arrival_raw_codes": [
+        10
+      ],
+      "down_arrival_raw_codes": [
+        11
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 9,
+      "up_arrival_raw_codes": [
+        12
+      ],
+      "down_arrival_raw_codes": [
+        12
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 10,
+      "up_arrival_raw_codes": [
+        13
+      ],
+      "down_arrival_raw_codes": [
+        13
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 11,
+      "up_arrival_raw_codes": [
+        14
+      ],
+      "down_arrival_raw_codes": [
+        14
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 12,
+      "up_arrival_raw_codes": [
+        15
+      ],
+      "down_arrival_raw_codes": [
+        16
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 13,
+      "up_arrival_raw_codes": [
+        17
+      ],
+      "down_arrival_raw_codes": [
+        17
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 14,
+      "up_arrival_raw_codes": [
+        18
+      ],
+      "down_arrival_raw_codes": [
+        18
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 15,
+      "up_arrival_raw_codes": [
+        19
+      ],
+      "down_arrival_raw_codes": [
+        20
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 16,
+      "up_arrival_raw_codes": [
+        21
+      ],
+      "down_arrival_raw_codes": [
+        21
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 17,
+      "up_arrival_raw_codes": [
+        22
+      ],
+      "down_arrival_raw_codes": [
+        22
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 18,
+      "up_arrival_raw_codes": [
+        23
+      ],
+      "down_arrival_raw_codes": [
+        23
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 19,
+      "up_arrival_raw_codes": [
+        24
+      ],
+      "down_arrival_raw_codes": [
+        25
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 20,
+      "up_arrival_raw_codes": [
+        26
+      ],
+      "down_arrival_raw_codes": [
+        26
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 21,
+      "up_arrival_raw_codes": [
+        27
+      ],
+      "down_arrival_raw_codes": [
+        27
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 22,
+      "up_arrival_raw_codes": [
+        28
+      ],
+      "down_arrival_raw_codes": [
+        29
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 23,
+      "up_arrival_raw_codes": [
+        30
+      ],
+      "down_arrival_raw_codes": [
+        30
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 24,
+      "up_arrival_raw_codes": [
+        31
+      ],
+      "down_arrival_raw_codes": [
+        31
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 25,
+      "up_arrival_raw_codes": [
+        32
+      ],
+      "down_arrival_raw_codes": [
+        32
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 26,
+      "up_arrival_raw_codes": [
+        33
+      ],
+      "down_arrival_raw_codes": [
+        34
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 27,
+      "up_arrival_raw_codes": [
+        35
+      ],
+      "down_arrival_raw_codes": [
+        35
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 28,
+      "up_arrival_raw_codes": [
+        36
+      ],
+      "down_arrival_raw_codes": [
+        36
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 29,
+      "up_arrival_raw_codes": [
+        37
+      ],
+      "down_arrival_raw_codes": [
+        38
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 30,
+      "up_arrival_raw_codes": [
+        39
+      ],
+      "down_arrival_raw_codes": [
+        39
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 31,
+      "up_arrival_raw_codes": [
+        40
+      ],
+      "down_arrival_raw_codes": [
+        40
+      ],
+      "segment_start_raw_codes": [
+        40
+      ]
+    },
+    {
+      "display": 32,
+      "up_arrival_raw_codes": [
+        41
+      ],
+      "down_arrival_raw_codes": [
+        41
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 33,
+      "up_arrival_raw_codes": [
+        42
+      ],
+      "down_arrival_raw_codes": [
+        43
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 34,
+      "up_arrival_raw_codes": [
+        44
+      ],
+      "down_arrival_raw_codes": [
+        44
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 35,
+      "up_arrival_raw_codes": [
+        45
+      ],
+      "down_arrival_raw_codes": [
+        45
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 36,
+      "up_arrival_raw_codes": [
+        46
+      ],
+      "down_arrival_raw_codes": [
+        47
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 37,
+      "up_arrival_raw_codes": [
+        48
+      ],
+      "down_arrival_raw_codes": [
+        48
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 38,
+      "up_arrival_raw_codes": [
+        49
+      ],
+      "down_arrival_raw_codes": [
+        49
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 39,
+      "up_arrival_raw_codes": [
+        50
+      ],
+      "down_arrival_raw_codes": [
+        50
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 40,
+      "up_arrival_raw_codes": [
+        51
+      ],
+      "down_arrival_raw_codes": [
+        52
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 41,
+      "up_arrival_raw_codes": [
+        53
+      ],
+      "down_arrival_raw_codes": [
+        53
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 42,
+      "up_arrival_raw_codes": [
+        54
+      ],
+      "down_arrival_raw_codes": [
+        54
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 43,
+      "up_arrival_raw_codes": [
+        55
+      ],
+      "down_arrival_raw_codes": [
+        55
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 44,
+      "up_arrival_raw_codes": [
+        56
+      ],
+      "down_arrival_raw_codes": [
+        57
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 45,
+      "up_arrival_raw_codes": [
+        58
+      ],
+      "down_arrival_raw_codes": [
+        58
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 46,
+      "up_arrival_raw_codes": [
+        59
+      ],
+      "down_arrival_raw_codes": [
+        59
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 47,
+      "up_arrival_raw_codes": [
+        60
+      ],
+      "down_arrival_raw_codes": [
+        61
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 48,
+      "up_arrival_raw_codes": [
+        62
+      ],
+      "down_arrival_raw_codes": [
+        62
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 49,
+      "up_arrival_raw_codes": [
+        63
+      ],
+      "down_arrival_raw_codes": [
+        63
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 50,
+      "up_arrival_raw_codes": [
+        64
+      ],
+      "down_arrival_raw_codes": [
+        64
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 51,
+      "up_arrival_raw_codes": [
+        65
+      ],
+      "down_arrival_raw_codes": [
+        66
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 52,
+      "up_arrival_raw_codes": [
+        67
+      ],
+      "down_arrival_raw_codes": [
+        67
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 53,
+      "up_arrival_raw_codes": [
+        68
+      ],
+      "down_arrival_raw_codes": [
+        68
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 54,
+      "up_arrival_raw_codes": [
+        69
+      ],
+      "down_arrival_raw_codes": [
+        70
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 55,
+      "up_arrival_raw_codes": [
+        71
+      ],
+      "down_arrival_raw_codes": [
+        71
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 56,
+      "up_arrival_raw_codes": [
+        72
+      ],
+      "down_arrival_raw_codes": [
+        72
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 57,
+      "up_arrival_raw_codes": [
+        73
+      ],
+      "down_arrival_raw_codes": [
+        73
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 58,
+      "up_arrival_raw_codes": [
+        74
+      ],
+      "down_arrival_raw_codes": [
+        75
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 59,
+      "up_arrival_raw_codes": [
+        76
+      ],
+      "down_arrival_raw_codes": [
+        76
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 60,
+      "up_arrival_raw_codes": [
+        77
+      ],
+      "down_arrival_raw_codes": [
+        77
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 61,
+      "up_arrival_raw_codes": [
+        78
+      ],
+      "down_arrival_raw_codes": [
+        78
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 62,
+      "up_arrival_raw_codes": [
+        79
+      ],
+      "down_arrival_raw_codes": [
+        80
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 63,
+      "up_arrival_raw_codes": [
+        81
+      ],
+      "down_arrival_raw_codes": [
+        81
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 64,
+      "up_arrival_raw_codes": [
+        82
+      ],
+      "down_arrival_raw_codes": [
+        82
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 65,
+      "up_arrival_raw_codes": [
+        83
+      ],
+      "down_arrival_raw_codes": [
+        84
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 66,
+      "up_arrival_raw_codes": [
+        85
+      ],
+      "down_arrival_raw_codes": [
+        85
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 67,
+      "up_arrival_raw_codes": [
+        86
+      ],
+      "down_arrival_raw_codes": [
+        86
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 68,
+      "up_arrival_raw_codes": [
+        87
+      ],
+      "down_arrival_raw_codes": [
+        87
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 69,
+      "up_arrival_raw_codes": [
+        88
+      ],
+      "down_arrival_raw_codes": [
+        89
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 70,
+      "up_arrival_raw_codes": [
+        90
+      ],
+      "down_arrival_raw_codes": [
+        90
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 71,
+      "up_arrival_raw_codes": [
+        91
+      ],
+      "down_arrival_raw_codes": [
+        91
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 72,
+      "up_arrival_raw_codes": [
+        92
+      ],
+      "down_arrival_raw_codes": [
+        93
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 73,
+      "up_arrival_raw_codes": [
+        94
+      ],
+      "down_arrival_raw_codes": [
+        94
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 74,
+      "up_arrival_raw_codes": [
+        95
+      ],
+      "down_arrival_raw_codes": [
+        95
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 75,
+      "up_arrival_raw_codes": [
+        96
+      ],
+      "down_arrival_raw_codes": [
+        96
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 76,
+      "up_arrival_raw_codes": [
+        97
+      ],
+      "down_arrival_raw_codes": [
+        98
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 77,
+      "up_arrival_raw_codes": [
+        99
+      ],
+      "down_arrival_raw_codes": [
+        99
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 78,
+      "up_arrival_raw_codes": [
+        100
+      ],
+      "down_arrival_raw_codes": [
+        100
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 79,
+      "up_arrival_raw_codes": [
+        101
+      ],
+      "down_arrival_raw_codes": [
+        102
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 80,
+      "up_arrival_raw_codes": [
+        103
+      ],
+      "down_arrival_raw_codes": [
+        103
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 81,
+      "up_arrival_raw_codes": [
+        104
+      ],
+      "down_arrival_raw_codes": [
+        104
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 82,
+      "up_arrival_raw_codes": [
+        105
+      ],
+      "down_arrival_raw_codes": [
+        105
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 83,
+      "up_arrival_raw_codes": [
+        106
+      ],
+      "down_arrival_raw_codes": [
+        107
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 84,
+      "up_arrival_raw_codes": [
+        108
+      ],
+      "down_arrival_raw_codes": [
+        108
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 85,
+      "up_arrival_raw_codes": [
+        109
+      ],
+      "down_arrival_raw_codes": [
+        109
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 86,
+      "up_arrival_raw_codes": [
+        110
+      ],
+      "down_arrival_raw_codes": [
+        111
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 87,
+      "up_arrival_raw_codes": [
+        112
+      ],
+      "down_arrival_raw_codes": [
+        112
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 88,
+      "up_arrival_raw_codes": [
+        113
+      ],
+      "down_arrival_raw_codes": [
+        113
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 89,
+      "up_arrival_raw_codes": [
+        114
+      ],
+      "down_arrival_raw_codes": [
+        114
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 90,
+      "up_arrival_raw_codes": [
+        115
+      ],
+      "down_arrival_raw_codes": [
+        116
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 91,
+      "up_arrival_raw_codes": [
+        117
+      ],
+      "down_arrival_raw_codes": [
+        117
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 92,
+      "up_arrival_raw_codes": [
+        118
+      ],
+      "down_arrival_raw_codes": [
+        118
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 93,
+      "up_arrival_raw_codes": [
+        119
+      ],
+      "down_arrival_raw_codes": [
+        119
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 94,
+      "up_arrival_raw_codes": [
+        120
+      ],
+      "down_arrival_raw_codes": [
+        121
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 95,
+      "up_arrival_raw_codes": [
+        122
+      ],
+      "down_arrival_raw_codes": [
+        122
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 96,
+      "up_arrival_raw_codes": [
+        123
+      ],
+      "down_arrival_raw_codes": [
+        123
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 97,
+      "up_arrival_raw_codes": [
+        124
+      ],
+      "down_arrival_raw_codes": [
+        125
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 98,
+      "up_arrival_raw_codes": [
+        126
+      ],
+      "down_arrival_raw_codes": [
+        126
+      ],
+      "segment_start_raw_codes": []
+    },
+    {
+      "display": 99,
+      "up_arrival_raw_codes": [
+        127
+      ],
+      "down_arrival_raw_codes": [],
+      "segment_start_raw_codes": [
+        127
+      ]
+    }
+  ],
+  "raw_to_register_pair": [
+    {
+      "raw_code": 0,
+      "gpr6d": "0x000000",
+      "gpr6c": "0x7FFFFF",
+      "display_values_observed": [
+        0
+      ]
+    },
+    {
+      "raw_code": 1,
+      "gpr6d": "0x010000",
+      "gpr6c": "0x7EFFFF",
+      "display_values_observed": [
+        1
+      ]
+    },
+    {
+      "raw_code": 2,
+      "gpr6d": "0x020000",
+      "gpr6c": "0x7DFFFF",
+      "display_values_observed": [
+        1
+      ]
+    },
+    {
+      "raw_code": 3,
+      "gpr6d": "0x030000",
+      "gpr6c": "0x7CFFFF",
+      "display_values_observed": [
+        2
+      ]
+    },
+    {
+      "raw_code": 4,
+      "gpr6d": "0x040000",
+      "gpr6c": "0x7BFFFF",
+      "display_values_observed": [
+        3
+      ]
+    },
+    {
+      "raw_code": 5,
+      "gpr6d": "0x050000",
+      "gpr6c": "0x7AFFFF",
+      "display_values_observed": [
+        4
+      ]
+    },
+    {
+      "raw_code": 6,
+      "gpr6d": "0x060000",
+      "gpr6c": "0x79FFFF",
+      "display_values_observed": [
+        4
+      ]
+    },
+    {
+      "raw_code": 7,
+      "gpr6d": "0x070000",
+      "gpr6c": "0x78FFFF",
+      "display_values_observed": [
+        5
+      ]
+    },
+    {
+      "raw_code": 8,
+      "gpr6d": "0x080000",
+      "gpr6c": "0x77FFFF",
+      "display_values_observed": [
+        6
+      ]
+    },
+    {
+      "raw_code": 9,
+      "gpr6d": "0x090000",
+      "gpr6c": "0x76FFFF",
+      "display_values_observed": [
+        7
+      ]
+    },
+    {
+      "raw_code": 10,
+      "gpr6d": "0x0A0000",
+      "gpr6c": "0x75FFFF",
+      "display_values_observed": [
+        8
+      ]
+    },
+    {
+      "raw_code": 11,
+      "gpr6d": "0x0B0000",
+      "gpr6c": "0x74FFFF",
+      "display_values_observed": [
+        8
+      ]
+    },
+    {
+      "raw_code": 12,
+      "gpr6d": "0x0C0000",
+      "gpr6c": "0x73FFFF",
+      "display_values_observed": [
+        9
+      ]
+    },
+    {
+      "raw_code": 13,
+      "gpr6d": "0x0D0000",
+      "gpr6c": "0x72FFFF",
+      "display_values_observed": [
+        10
+      ]
+    },
+    {
+      "raw_code": 14,
+      "gpr6d": "0x0E0000",
+      "gpr6c": "0x71FFFF",
+      "display_values_observed": [
+        11
+      ]
+    },
+    {
+      "raw_code": 15,
+      "gpr6d": "0x0F0000",
+      "gpr6c": "0x70FFFF",
+      "display_values_observed": [
+        12
+      ]
+    },
+    {
+      "raw_code": 16,
+      "gpr6d": "0x100000",
+      "gpr6c": "0x6FFFFF",
+      "display_values_observed": [
+        12
+      ]
+    },
+    {
+      "raw_code": 17,
+      "gpr6d": "0x110000",
+      "gpr6c": "0x6EFFFF",
+      "display_values_observed": [
+        13
+      ]
+    },
+    {
+      "raw_code": 18,
+      "gpr6d": "0x120000",
+      "gpr6c": "0x6DFFFF",
+      "display_values_observed": [
+        14
+      ]
+    },
+    {
+      "raw_code": 19,
+      "gpr6d": "0x130000",
+      "gpr6c": "0x6CFFFF",
+      "display_values_observed": [
+        15
+      ]
+    },
+    {
+      "raw_code": 20,
+      "gpr6d": "0x140000",
+      "gpr6c": "0x6BFFFF",
+      "display_values_observed": [
+        15
+      ]
+    },
+    {
+      "raw_code": 21,
+      "gpr6d": "0x150000",
+      "gpr6c": "0x6AFFFF",
+      "display_values_observed": [
+        16
+      ]
+    },
+    {
+      "raw_code": 22,
+      "gpr6d": "0x160000",
+      "gpr6c": "0x69FFFF",
+      "display_values_observed": [
+        17
+      ]
+    },
+    {
+      "raw_code": 23,
+      "gpr6d": "0x170000",
+      "gpr6c": "0x68FFFF",
+      "display_values_observed": [
+        18
+      ]
+    },
+    {
+      "raw_code": 24,
+      "gpr6d": "0x180000",
+      "gpr6c": "0x67FFFF",
+      "display_values_observed": [
+        19
+      ]
+    },
+    {
+      "raw_code": 25,
+      "gpr6d": "0x190000",
+      "gpr6c": "0x66FFFF",
+      "display_values_observed": [
+        19
+      ]
+    },
+    {
+      "raw_code": 26,
+      "gpr6d": "0x1A0000",
+      "gpr6c": "0x65FFFF",
+      "display_values_observed": [
+        20
+      ]
+    },
+    {
+      "raw_code": 27,
+      "gpr6d": "0x1B0000",
+      "gpr6c": "0x64FFFF",
+      "display_values_observed": [
+        21
+      ]
+    },
+    {
+      "raw_code": 28,
+      "gpr6d": "0x1C0000",
+      "gpr6c": "0x63FFFF",
+      "display_values_observed": [
+        22
+      ]
+    },
+    {
+      "raw_code": 29,
+      "gpr6d": "0x1D0000",
+      "gpr6c": "0x62FFFF",
+      "display_values_observed": [
+        22
+      ]
+    },
+    {
+      "raw_code": 30,
+      "gpr6d": "0x1E0000",
+      "gpr6c": "0x61FFFF",
+      "display_values_observed": [
+        23
+      ]
+    },
+    {
+      "raw_code": 31,
+      "gpr6d": "0x1F0000",
+      "gpr6c": "0x60FFFF",
+      "display_values_observed": [
+        24
+      ]
+    },
+    {
+      "raw_code": 32,
+      "gpr6d": "0x200000",
+      "gpr6c": "0x5FFFFF",
+      "display_values_observed": [
+        25
+      ]
+    },
+    {
+      "raw_code": 33,
+      "gpr6d": "0x210000",
+      "gpr6c": "0x5EFFFF",
+      "display_values_observed": [
+        26
+      ]
+    },
+    {
+      "raw_code": 34,
+      "gpr6d": "0x220000",
+      "gpr6c": "0x5DFFFF",
+      "display_values_observed": [
+        26
+      ]
+    },
+    {
+      "raw_code": 35,
+      "gpr6d": "0x230000",
+      "gpr6c": "0x5CFFFF",
+      "display_values_observed": [
+        27
+      ]
+    },
+    {
+      "raw_code": 36,
+      "gpr6d": "0x240000",
+      "gpr6c": "0x5BFFFF",
+      "display_values_observed": [
+        28
+      ]
+    },
+    {
+      "raw_code": 37,
+      "gpr6d": "0x250000",
+      "gpr6c": "0x5AFFFF",
+      "display_values_observed": [
+        29
+      ]
+    },
+    {
+      "raw_code": 38,
+      "gpr6d": "0x260000",
+      "gpr6c": "0x59FFFF",
+      "display_values_observed": [
+        29
+      ]
+    },
+    {
+      "raw_code": 39,
+      "gpr6d": "0x270000",
+      "gpr6c": "0x58FFFF",
+      "display_values_observed": [
+        30
+      ]
+    },
+    {
+      "raw_code": 40,
+      "gpr6d": "0x280000",
+      "gpr6c": "0x57FFFF",
+      "display_values_observed": [
+        31
+      ]
+    },
+    {
+      "raw_code": 41,
+      "gpr6d": "0x290000",
+      "gpr6c": "0x56FFFF",
+      "display_values_observed": [
+        32
+      ]
+    },
+    {
+      "raw_code": 42,
+      "gpr6d": "0x2A0000",
+      "gpr6c": "0x55FFFF",
+      "display_values_observed": [
+        33
+      ]
+    },
+    {
+      "raw_code": 43,
+      "gpr6d": "0x2B0000",
+      "gpr6c": "0x54FFFF",
+      "display_values_observed": [
+        33
+      ]
+    },
+    {
+      "raw_code": 44,
+      "gpr6d": "0x2C0000",
+      "gpr6c": "0x53FFFF",
+      "display_values_observed": [
+        34
+      ]
+    },
+    {
+      "raw_code": 45,
+      "gpr6d": "0x2D0000",
+      "gpr6c": "0x52FFFF",
+      "display_values_observed": [
+        35
+      ]
+    },
+    {
+      "raw_code": 46,
+      "gpr6d": "0x2E0000",
+      "gpr6c": "0x51FFFF",
+      "display_values_observed": [
+        36
+      ]
+    },
+    {
+      "raw_code": 47,
+      "gpr6d": "0x2F0000",
+      "gpr6c": "0x50FFFF",
+      "display_values_observed": [
+        36
+      ]
+    },
+    {
+      "raw_code": 48,
+      "gpr6d": "0x300000",
+      "gpr6c": "0x4FFFFF",
+      "display_values_observed": [
+        37
+      ]
+    },
+    {
+      "raw_code": 49,
+      "gpr6d": "0x310000",
+      "gpr6c": "0x4EFFFF",
+      "display_values_observed": [
+        38
+      ]
+    },
+    {
+      "raw_code": 50,
+      "gpr6d": "0x320000",
+      "gpr6c": "0x4DFFFF",
+      "display_values_observed": [
+        39
+      ]
+    },
+    {
+      "raw_code": 51,
+      "gpr6d": "0x330000",
+      "gpr6c": "0x4CFFFF",
+      "display_values_observed": [
+        40
+      ]
+    },
+    {
+      "raw_code": 52,
+      "gpr6d": "0x340000",
+      "gpr6c": "0x4BFFFF",
+      "display_values_observed": [
+        40
+      ]
+    },
+    {
+      "raw_code": 53,
+      "gpr6d": "0x350000",
+      "gpr6c": "0x4AFFFF",
+      "display_values_observed": [
+        41
+      ]
+    },
+    {
+      "raw_code": 54,
+      "gpr6d": "0x360000",
+      "gpr6c": "0x49FFFF",
+      "display_values_observed": [
+        42
+      ]
+    },
+    {
+      "raw_code": 55,
+      "gpr6d": "0x370000",
+      "gpr6c": "0x48FFFF",
+      "display_values_observed": [
+        43
+      ]
+    },
+    {
+      "raw_code": 56,
+      "gpr6d": "0x380000",
+      "gpr6c": "0x47FFFF",
+      "display_values_observed": [
+        44
+      ]
+    },
+    {
+      "raw_code": 57,
+      "gpr6d": "0x390000",
+      "gpr6c": "0x46FFFF",
+      "display_values_observed": [
+        44
+      ]
+    },
+    {
+      "raw_code": 58,
+      "gpr6d": "0x3A0000",
+      "gpr6c": "0x45FFFF",
+      "display_values_observed": [
+        45
+      ]
+    },
+    {
+      "raw_code": 59,
+      "gpr6d": "0x3B0000",
+      "gpr6c": "0x44FFFF",
+      "display_values_observed": [
+        46
+      ]
+    },
+    {
+      "raw_code": 60,
+      "gpr6d": "0x3C0000",
+      "gpr6c": "0x43FFFF",
+      "display_values_observed": [
+        47
+      ]
+    },
+    {
+      "raw_code": 61,
+      "gpr6d": "0x3D0000",
+      "gpr6c": "0x42FFFF",
+      "display_values_observed": [
+        47
+      ]
+    },
+    {
+      "raw_code": 62,
+      "gpr6d": "0x3E0000",
+      "gpr6c": "0x41FFFF",
+      "display_values_observed": [
+        48
+      ]
+    },
+    {
+      "raw_code": 63,
+      "gpr6d": "0x3F0000",
+      "gpr6c": "0x40FFFF",
+      "display_values_observed": [
+        49
+      ]
+    },
+    {
+      "raw_code": 64,
+      "gpr6d": "0x400000",
+      "gpr6c": "0x3FFFFF",
+      "display_values_observed": [
+        50
+      ]
+    },
+    {
+      "raw_code": 65,
+      "gpr6d": "0x410000",
+      "gpr6c": "0x3EFFFF",
+      "display_values_observed": [
+        51
+      ]
+    },
+    {
+      "raw_code": 66,
+      "gpr6d": "0x420000",
+      "gpr6c": "0x3DFFFF",
+      "display_values_observed": [
+        51
+      ]
+    },
+    {
+      "raw_code": 67,
+      "gpr6d": "0x430000",
+      "gpr6c": "0x3CFFFF",
+      "display_values_observed": [
+        52
+      ]
+    },
+    {
+      "raw_code": 68,
+      "gpr6d": "0x440000",
+      "gpr6c": "0x3BFFFF",
+      "display_values_observed": [
+        53
+      ]
+    },
+    {
+      "raw_code": 69,
+      "gpr6d": "0x450000",
+      "gpr6c": "0x3AFFFF",
+      "display_values_observed": [
+        54
+      ]
+    },
+    {
+      "raw_code": 70,
+      "gpr6d": "0x460000",
+      "gpr6c": "0x39FFFF",
+      "display_values_observed": [
+        54
+      ]
+    },
+    {
+      "raw_code": 71,
+      "gpr6d": "0x470000",
+      "gpr6c": "0x38FFFF",
+      "display_values_observed": [
+        55
+      ]
+    },
+    {
+      "raw_code": 72,
+      "gpr6d": "0x480000",
+      "gpr6c": "0x37FFFF",
+      "display_values_observed": [
+        56
+      ]
+    },
+    {
+      "raw_code": 73,
+      "gpr6d": "0x490000",
+      "gpr6c": "0x36FFFF",
+      "display_values_observed": [
+        57
+      ]
+    },
+    {
+      "raw_code": 74,
+      "gpr6d": "0x4A0000",
+      "gpr6c": "0x35FFFF",
+      "display_values_observed": [
+        58
+      ]
+    },
+    {
+      "raw_code": 75,
+      "gpr6d": "0x4B0000",
+      "gpr6c": "0x34FFFF",
+      "display_values_observed": [
+        58
+      ]
+    },
+    {
+      "raw_code": 76,
+      "gpr6d": "0x4C0000",
+      "gpr6c": "0x33FFFF",
+      "display_values_observed": [
+        59
+      ]
+    },
+    {
+      "raw_code": 77,
+      "gpr6d": "0x4D0000",
+      "gpr6c": "0x32FFFF",
+      "display_values_observed": [
+        60
+      ]
+    },
+    {
+      "raw_code": 78,
+      "gpr6d": "0x4E0000",
+      "gpr6c": "0x31FFFF",
+      "display_values_observed": [
+        61
+      ]
+    },
+    {
+      "raw_code": 79,
+      "gpr6d": "0x4F0000",
+      "gpr6c": "0x30FFFF",
+      "display_values_observed": [
+        62
+      ]
+    },
+    {
+      "raw_code": 80,
+      "gpr6d": "0x500000",
+      "gpr6c": "0x2FFFFF",
+      "display_values_observed": [
+        62
+      ]
+    },
+    {
+      "raw_code": 81,
+      "gpr6d": "0x510000",
+      "gpr6c": "0x2EFFFF",
+      "display_values_observed": [
+        63
+      ]
+    },
+    {
+      "raw_code": 82,
+      "gpr6d": "0x520000",
+      "gpr6c": "0x2DFFFF",
+      "display_values_observed": [
+        64
+      ]
+    },
+    {
+      "raw_code": 83,
+      "gpr6d": "0x530000",
+      "gpr6c": "0x2CFFFF",
+      "display_values_observed": [
+        65
+      ]
+    },
+    {
+      "raw_code": 84,
+      "gpr6d": "0x540000",
+      "gpr6c": "0x2BFFFF",
+      "display_values_observed": [
+        65
+      ]
+    },
+    {
+      "raw_code": 85,
+      "gpr6d": "0x550000",
+      "gpr6c": "0x2AFFFF",
+      "display_values_observed": [
+        66
+      ]
+    },
+    {
+      "raw_code": 86,
+      "gpr6d": "0x560000",
+      "gpr6c": "0x29FFFF",
+      "display_values_observed": [
+        67
+      ]
+    },
+    {
+      "raw_code": 87,
+      "gpr6d": "0x570000",
+      "gpr6c": "0x28FFFF",
+      "display_values_observed": [
+        68
+      ]
+    },
+    {
+      "raw_code": 88,
+      "gpr6d": "0x580000",
+      "gpr6c": "0x27FFFF",
+      "display_values_observed": [
+        69
+      ]
+    },
+    {
+      "raw_code": 89,
+      "gpr6d": "0x590000",
+      "gpr6c": "0x26FFFF",
+      "display_values_observed": [
+        69
+      ]
+    },
+    {
+      "raw_code": 90,
+      "gpr6d": "0x5A0000",
+      "gpr6c": "0x25FFFF",
+      "display_values_observed": [
+        70
+      ]
+    },
+    {
+      "raw_code": 91,
+      "gpr6d": "0x5B0000",
+      "gpr6c": "0x24FFFF",
+      "display_values_observed": [
+        71
+      ]
+    },
+    {
+      "raw_code": 92,
+      "gpr6d": "0x5C0000",
+      "gpr6c": "0x23FFFF",
+      "display_values_observed": [
+        72
+      ]
+    },
+    {
+      "raw_code": 93,
+      "gpr6d": "0x5D0000",
+      "gpr6c": "0x22FFFF",
+      "display_values_observed": [
+        72
+      ]
+    },
+    {
+      "raw_code": 94,
+      "gpr6d": "0x5E0000",
+      "gpr6c": "0x21FFFF",
+      "display_values_observed": [
+        73
+      ]
+    },
+    {
+      "raw_code": 95,
+      "gpr6d": "0x5F0000",
+      "gpr6c": "0x20FFFF",
+      "display_values_observed": [
+        74
+      ]
+    },
+    {
+      "raw_code": 96,
+      "gpr6d": "0x600000",
+      "gpr6c": "0x1FFFFF",
+      "display_values_observed": [
+        75
+      ]
+    },
+    {
+      "raw_code": 97,
+      "gpr6d": "0x610000",
+      "gpr6c": "0x1EFFFF",
+      "display_values_observed": [
+        76
+      ]
+    },
+    {
+      "raw_code": 98,
+      "gpr6d": "0x620000",
+      "gpr6c": "0x1DFFFF",
+      "display_values_observed": [
+        76
+      ]
+    },
+    {
+      "raw_code": 99,
+      "gpr6d": "0x630000",
+      "gpr6c": "0x1CFFFF",
+      "display_values_observed": [
+        77
+      ]
+    },
+    {
+      "raw_code": 100,
+      "gpr6d": "0x640000",
+      "gpr6c": "0x1BFFFF",
+      "display_values_observed": [
+        78
+      ]
+    },
+    {
+      "raw_code": 101,
+      "gpr6d": "0x650000",
+      "gpr6c": "0x1AFFFF",
+      "display_values_observed": [
+        79
+      ]
+    },
+    {
+      "raw_code": 102,
+      "gpr6d": "0x660000",
+      "gpr6c": "0x19FFFF",
+      "display_values_observed": [
+        79
+      ]
+    },
+    {
+      "raw_code": 103,
+      "gpr6d": "0x670000",
+      "gpr6c": "0x18FFFF",
+      "display_values_observed": [
+        80
+      ]
+    },
+    {
+      "raw_code": 104,
+      "gpr6d": "0x680000",
+      "gpr6c": "0x17FFFF",
+      "display_values_observed": [
+        81
+      ]
+    },
+    {
+      "raw_code": 105,
+      "gpr6d": "0x690000",
+      "gpr6c": "0x16FFFF",
+      "display_values_observed": [
+        82
+      ]
+    },
+    {
+      "raw_code": 106,
+      "gpr6d": "0x6A0000",
+      "gpr6c": "0x15FFFF",
+      "display_values_observed": [
+        83
+      ]
+    },
+    {
+      "raw_code": 107,
+      "gpr6d": "0x6B0000",
+      "gpr6c": "0x14FFFF",
+      "display_values_observed": [
+        83
+      ]
+    },
+    {
+      "raw_code": 108,
+      "gpr6d": "0x6C0000",
+      "gpr6c": "0x13FFFF",
+      "display_values_observed": [
+        84
+      ]
+    },
+    {
+      "raw_code": 109,
+      "gpr6d": "0x6D0000",
+      "gpr6c": "0x12FFFF",
+      "display_values_observed": [
+        85
+      ]
+    },
+    {
+      "raw_code": 110,
+      "gpr6d": "0x6E0000",
+      "gpr6c": "0x11FFFF",
+      "display_values_observed": [
+        86
+      ]
+    },
+    {
+      "raw_code": 111,
+      "gpr6d": "0x6F0000",
+      "gpr6c": "0x10FFFF",
+      "display_values_observed": [
+        86
+      ]
+    },
+    {
+      "raw_code": 112,
+      "gpr6d": "0x700000",
+      "gpr6c": "0x0FFFFF",
+      "display_values_observed": [
+        87
+      ]
+    },
+    {
+      "raw_code": 113,
+      "gpr6d": "0x710000",
+      "gpr6c": "0x0EFFFF",
+      "display_values_observed": [
+        88
+      ]
+    },
+    {
+      "raw_code": 114,
+      "gpr6d": "0x720000",
+      "gpr6c": "0x0DFFFF",
+      "display_values_observed": [
+        89
+      ]
+    },
+    {
+      "raw_code": 115,
+      "gpr6d": "0x730000",
+      "gpr6c": "0x0CFFFF",
+      "display_values_observed": [
+        90
+      ]
+    },
+    {
+      "raw_code": 116,
+      "gpr6d": "0x740000",
+      "gpr6c": "0x0BFFFF",
+      "display_values_observed": [
+        90
+      ]
+    },
+    {
+      "raw_code": 117,
+      "gpr6d": "0x750000",
+      "gpr6c": "0x0AFFFF",
+      "display_values_observed": [
+        91
+      ]
+    },
+    {
+      "raw_code": 118,
+      "gpr6d": "0x760000",
+      "gpr6c": "0x09FFFF",
+      "display_values_observed": [
+        92
+      ]
+    },
+    {
+      "raw_code": 119,
+      "gpr6d": "0x770000",
+      "gpr6c": "0x08FFFF",
+      "display_values_observed": [
+        93
+      ]
+    },
+    {
+      "raw_code": 120,
+      "gpr6d": "0x780000",
+      "gpr6c": "0x07FFFF",
+      "display_values_observed": [
+        94
+      ]
+    },
+    {
+      "raw_code": 121,
+      "gpr6d": "0x790000",
+      "gpr6c": "0x06FFFF",
+      "display_values_observed": [
+        94
+      ]
+    },
+    {
+      "raw_code": 122,
+      "gpr6d": "0x7A0000",
+      "gpr6c": "0x05FFFF",
+      "display_values_observed": [
+        95
+      ]
+    },
+    {
+      "raw_code": 123,
+      "gpr6d": "0x7B0000",
+      "gpr6c": "0x04FFFF",
+      "display_values_observed": [
+        96
+      ]
+    },
+    {
+      "raw_code": 124,
+      "gpr6d": "0x7C0000",
+      "gpr6c": "0x03FFFF",
+      "display_values_observed": [
+        97
+      ]
+    },
+    {
+      "raw_code": 125,
+      "gpr6d": "0x7D0000",
+      "gpr6c": "0x02FFFF",
+      "display_values_observed": [
+        97
+      ]
+    },
+    {
+      "raw_code": 126,
+      "gpr6d": "0x7E0000",
+      "gpr6c": "0x01FFFF",
+      "display_values_observed": [
+        98
+      ]
+    },
+    {
+      "raw_code": 127,
+      "gpr6d": "0x7F0000",
+      "gpr6c": "0x00FFFF",
+      "display_values_observed": [
+        99
+      ]
+    }
+  ],
+  "native_replay_example_states": [
+    {
+      "display": 0,
+      "raw_code": 0,
+      "gpr6c": "0x7FFFFF",
+      "gpr6d": "0x000000"
+    },
+    {
+      "display": 31,
+      "raw_code": 40,
+      "gpr6c": "0x57FFFF",
+      "gpr6d": "0x280000"
+    },
+    {
+      "display": 32,
+      "raw_code": 41,
+      "gpr6c": "0x56FFFF",
+      "gpr6d": "0x290000"
+    },
+    {
+      "display": 50,
+      "raw_code": 64,
+      "gpr6c": "0x3FFFFF",
+      "gpr6d": "0x400000"
+    },
+    {
+      "display": 99,
+      "raw_code": 127,
+      "gpr6c": "0x00FFFF",
+      "gpr6d": "0x7F0000"
+    }
+  ],
+  "runtime_replay_classification": "Native ES5510 full-state replay with captured GPR overrides at example codes 0,40,41,64,127; repeated display 31 output was bit-identical. This is not production VST runtime, and does not establish original Ensoniq semantic fidelity.",
+  "non_claims": [
+    "No new emulator capture or sweep was run.",
+    "No 0x7C/0x7D semantics are assigned.",
+    "The full-range mapping is OS-captured evidence, not production integration proof."
+  ]
+}
