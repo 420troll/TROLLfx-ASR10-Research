@@ -1,0 +1,67 @@
+{
+  "schema": "asr10.no_display_classifier_limits.v1",
+  "decision": "observation_only_classifier_supported; causal_or_raw_state_classifier_blocked",
+  "source": {
+    "audit_path": "/home/gamer/research/private-results/asr10-no-display-lfd-analysis-20261128/focused-audit-v1.json",
+    "audit_sha256": "95aa90186d077e1f336f1f9b93705dc05b6e9d3697bc6ab56d40541afe28fcb9",
+    "dataset_sha256": "30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484",
+    "no_display_rows": 233
+  },
+  "audit_observation_classes": {
+    "no_host_write_observed": 151,
+    "host_write_observed_no_register_value_change": 34,
+    "host_write_observed_no_register_value_change_at_documented_max_candidate": 29,
+    "register_values_changed_lcd_unchanged_temporal_association": 16,
+    "host_write_observed_no_register_value_change_at_documented_min_candidate": 3
+  },
+  "audit_field_coverage": {
+    "field_selected": 233,
+    "up_trace_available": 233,
+    "down_trace_available": 0,
+    "raw_state_fields_present": 0,
+    "dispatcher_or_handler_identity_fields_present": 0,
+    "cursor_or_underline_state_fields_present": 0,
+    "timeout_or_navigation_failure_proven": 0
+  },
+  "bounded_replays": {
+    "artifact": "NO_DISPLAY_TRIAGE_REPLAY_V1.json",
+    "cases": [
+      {
+        "case_id": "no_correlated_host_write",
+        "supports": "No host request was observed in target dispatches for one replayed no-change Up; direct after-action raw reads exist.",
+        "limits": "Does not distinguish ignored/non-editable behavior, endpoint behavior, or a raw-only update across all cases."
+      },
+      {
+        "case_id": "host_commit_unchanged_register",
+        "supports": "A repeated same-value commit was observed at the target dispatcher.",
+        "limits": "The same Up window also contains an earlier changed commit, so the replay is not a strict unchanged-only reproduction."
+      },
+      {
+        "case_id": "register_changed_lcd_unchanged",
+        "supports": "A changed register commit at dispatch 610 and later repeated unchanged commits at dispatch 621 are distinguishable.",
+        "limits": "Temporal association is observed; direct semantic causality is not established, and replay commit counts differ from the source aggregate."
+      }
+    ]
+  },
+  "safe_classifier_outputs": [
+    "no_host_write_observed_in_correlated_window",
+    "host_write_observed_no_register_value_change_in_correlated_window",
+    "register_value_change_observed_in_correlated_window_lcd_unchanged"
+  ],
+  "prohibited_inferences_from_current_evidence": [
+    "raw_state_saturation",
+    "ignored_or_noneditable_control",
+    "encoder_cursor_on_numeric_subfield",
+    "display_only_update",
+    "parameter_caused_each_register_write_in_a_multi-dispatch_window",
+    "generalizable_cause_for_all_233_observations"
+  ],
+  "minimum_additional_capture_for_causal_triage": [
+    "At the selected-field idle checkpoint, read the CPU-mapped A6 byte directly before input.",
+    "Capture cursor/underline or equivalent subfield-selection state before and after input.",
+    "Tag the exact input event and bound dispatcher/host-write events to that event rather than a broad tap window.",
+    "Record dispatcher selector, A3+8 table target, A6 address/value, caller PC, and ordered host requests/commits/DSP-use values.",
+    "Capture the reverse transition and verify exact raw/display restoration, plus matched pre/post idle windows."
+  ],
+  "conclusion": "The existing 233-row audit can classify cycle-correlated event observations only. The three-case bounded replay validates useful examples and reveals mixed-dispatch windows; it does not justify a reusable classifier for root causes or extrapolation to the other 230 rows. No broad replay campaign is warranted until the minimum event/raw-state hooks are available and bounded to one input event."
+}
