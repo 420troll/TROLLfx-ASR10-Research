@@ -473,6 +473,66 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR19_REPEATED_BYTE_NEGATION_V1.json",
         "sha256": "db4f05e269cf8ed748d12cd775629888c886d9a170bf4bfcf18594bc67bec46e"
       }
+    },
+    {
+      "parameter_group": "HALL selector 05 LOW FREQ DECAY joint DECAY/LFD state mapping and selector 06 DIFFUSION",
+      "source": {
+        "commit": "33b434a0931937a06953426e154289340301463e",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/HALL_SELECTORS05_06_BOOTROM_RUNTIME_REVALIDATION_V1.json",
+        "sha256": "6bcbdf53304c6354dcbdb9916b6d8c0e12f73f14fe76d691cdf2cf11c71480ca"
+      },
+      "selector05_lfd": {
+        "inputs": {
+          "d": "uint8(A6[0]) DECAY raw 0..127",
+          "r": "int8(A6[1]) LFD raw"
+        },
+        "calculation": "t=d+r; q=clamp(t,0,127)-d; GPR6E=d<<16; GPR5B=((q & 0xFF)<<16) | (0 if t<0 else d)",
+        "runtime_sample": {
+          "decay_raw": "34",
+          "lfd_raw_transition": [
+            "08",
+            "07"
+          ],
+          "stream_prefix": "05 6E 5B",
+          "writes": [
+            "6E=00340000",
+            "5B=00070034"
+          ]
+        },
+        "coverage": {
+          "LFD_completed_steps_at_decay_34": 385,
+          "distinct_raw_bytes": 251,
+          "complete_raw_byte_domain": false,
+          "DECAY_steps_at_LFD_08": 197
+        },
+        "limitation": "Display-to-signed-raw remains direction-sensitive and is documented separately; other coemitted coefficient recalculation versus cache behavior remains unresolved."
+      },
+      "selector06_diffusion": {
+        "calculation": "x1=uint8(A6[0])<<8; emit FFF97998(x1); if next stream target byte != 0, x2=uint8(A6[0])*0xCC and emit FFF97998(x2).",
+        "runtime_sample": {
+          "display_transition": "50->51",
+          "state_byte": "41",
+          "logged_stream_prefix": "06 07 09 0A",
+          "derived_helper_inputs": [
+            "4100",
+            "33CC"
+          ],
+          "ordered_outputs": [
+            "07=410000",
+            "09=BF0000",
+            "0A=5EFDFF",
+            "0B=33CC00",
+            "0C=CC3400",
+            "14=6B0A2A"
+          ]
+        },
+        "limitations": [
+          "Static wrapper/helper flow is decoded from the correct boot ROM; runtime has no PC sample inside the wrapper/helper, so call-site execution is inferred from matching outputs.",
+          "The stream log ends after first target triple; second-group GPR target identities are inferred from ordered writes.",
+          "No display-to-raw table is linked to the sampled A6 byte."
+        ]
+      }
     }
   ],
   "raw_state_evidence": {
