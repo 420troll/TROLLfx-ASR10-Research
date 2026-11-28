@@ -1,0 +1,6663 @@
+{
+  "schema": "trollfx.asr10.hall_predelay_selector07_direct_domain.v1",
+  "status": "bounded Variation-1 raw domain 0..500 directly executed and differential-checked",
+  "scope": {
+    "factory_slot": 1,
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "parameter": "PRE-DELAY TIME",
+    "manual_display_range": "0..500",
+    "descriptor": {
+      "a3": "0x02A528",
+      "fx_parm_type": "0x17 ParmNumericW16",
+      "limits_bytes": "01 F4",
+      "encoded_upper_bound": "0x01F4 = 500",
+      "var_offset": "0x000C",
+      "snapshot_raw_word": "0x001E"
+    },
+    "raw_words_executed": 501,
+    "outside_range_arithmetic_claim": false
+  },
+  "operation_stream": {
+    "descriptor_fxesp_and_tail_bytes": "07 01 4a 67 07 08 85 01 00 ff",
+    "records": [
+      {
+        "selector": "0x07",
+        "destination_gpr": "0x01",
+        "offset_word": "0x4A67"
+      },
+      {
+        "selector": "0x07",
+        "destination_gpr": "0x08",
+        "offset_word": "0x8501"
+      }
+    ],
+    "terminator": "00 FF",
+    "execution": "handler FFF979CC called twice per raw word, in stream order"
+  },
+  "handler": {
+    "address": "0xFFF979CC",
+    "end_exclusive": "0xFFF979DE",
+    "bytes_sha256": "9215b540bc95bb2e1ca5998b759178befe3a48664f2a3e09790fce38a60a15db",
+    "instruction_sequence": [
+      "MOVE.W (A6),D2",
+      "MULS.W #$1E,D2",
+      "MOVE.B (A2)+,D1",
+      "ADD.W (A2)+,D2",
+      "ADDQ.W #1,D2",
+      "ASL.L #8,D2",
+      "JSR $8030",
+      "RTS"
+    ],
+    "host_write_stub": "bounded RTS at 0xFFFF8030; no OS dispatcher, DSP runtime, or audio processing executed"
+  },
+  "provenance": {
+    "boot_rom_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "boot_rom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "ram_snapshot_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/os-ram-after-edge.bin",
+    "ram_snapshot_sha256": "310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e",
+    "runtime_anchor_log_path": "/home/gamer/research/private-results/asr10-selector07-bounded-trace-20261128/run-03/selector07-bounded.log",
+    "runtime_anchor_log_sha256": "93303ab7b36a23945c4cadb148a33d404d1e08e0e53c73344b03aab6056fd0c7",
+    "prior_anchor_only_reference_path": "/home/gamer/worktrees/asr10-hardware-functional-gap/tools/original_os_reference/selector07_predelay_reference.py",
+    "prior_anchor_only_reference_sha256": "6dfb56eb222c66547d9bba167b4a55fc073384a0a6fe87645b3a74a28e844773",
+    "prior_selector07_evidence_path": "/home/gamer/worktrees/asr10-parameter-engine-hall-trace/docs/firmware_parameter_engine/SELECTOR07_HALL_PREDELAY_V1.json",
+    "prior_selector07_evidence_sha256": "1d44c799b937534af19ab3a18990fd5f078377e50387fdd47b0bcd043ea50474",
+    "full_domain_reference_source": "tools/selector07_predelay_reference.py",
+    "full_domain_reference_sha256": "d1bccb8ec41ac32356050ef40f352e9dbe5dc968532b15a94f50ed423124f5ca",
+    "direct_probe_source": "tools/hall_predelay_direct_probe.cpp",
+    "direct_probe_sha256": "de83e8c4127ead36ebeee554a9beee31f77f69cc6bc9121c0fdd3e3e782f12b9",
+    "musashi_source_sha256": {
+      "m68kcpu.c": "0d98c1bfd104929ca393ab6020c05adaa3de5433961cbf924d0ab78a82778405",
+      "m68kops.c": "f36a23ff55ba012081b0b28815c23c975782dbca5eb1e10dbaf8825d14bb117e",
+      "m68kdasm.c": "c31b1d3a9863c4271fd0ddcddf3cde8fadac691909ca994db6ec41941696dca2",
+      "softfloat.c": "a9249098c1be64f346a20d72250be47e779764819afed2c6ecce7f8687476db6",
+      "m68k.h": "7fb10f51ee36d45f6e2be38d72aa0c57853810a816f1cf19e0f0c600bd1afa4a"
+    },
+    "rom_payload_committed": false
+  },
+  "validation": {
+    "differential_reference": "selector07_predelay_reference.py",
+    "raw_values_compared": 501,
+    "reference_mismatches": 0,
+    "anchor_only_prior_reference_points": [
+      30,
+      31
+    ],
+    "canonical_ordered_rows_sha256": "36c46f6f38d864e7fb4e4423f3cc56d81845fddbb47b59a90f5a122806083e18",
+    "runtime_anchor_cases": [
+      {
+        "raw_word": "0x001E",
+        "dispatch_cycle": 450897356,
+        "ordered_writes": [
+          {
+            "gpr": "0x01",
+            "value24": "0x4DEC00"
+          },
+          {
+            "gpr": "0x08",
+            "value24": "0x888600"
+          }
+        ],
+        "dsp_use_value_match": true
+      },
+      {
+        "raw_word": "0x001F",
+        "dispatch_cycle": 450909610,
+        "ordered_writes": [
+          {
+            "gpr": "0x01",
+            "value24": "0x4E0A00"
+          },
+          {
+            "gpr": "0x08",
+            "value24": "0x88A400"
+          }
+        ],
+        "dsp_use_value_match": true
+      },
+      {
+        "raw_word": "0x001E",
+        "dispatch_cycle": 455265292,
+        "ordered_writes": [
+          {
+            "gpr": "0x01",
+            "value24": "0x4DEC00"
+          },
+          {
+            "gpr": "0x08",
+            "value24": "0x888600"
+          }
+        ],
+        "dsp_use_value_match": true
+      }
+    ],
+    "runtime_anchor_sequence": [
+      "initial raw 30",
+      "up raw 31",
+      "down raw 30"
+    ],
+    "runtime_anchor_batches_matched": 3
+  },
+  "raw_word_to_register_map": [
+    {
+      "raw_word": "0x0000",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4A6800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x850200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0001",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4A8600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x852000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0002",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4AA400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x853E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0003",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4AC200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x855C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0004",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4AE000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x857A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0005",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4AFE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x859800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0006",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4B1C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x85B600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0007",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4B3A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x85D400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0008",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4B5800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x85F200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0009",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4B7600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x861000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x000A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4B9400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x862E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x000B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4BB200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x864C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x000C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4BD000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x866A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x000D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4BEE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x868800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x000E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4C0C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x86A600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x000F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4C2A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x86C400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0010",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4C4800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x86E200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0011",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4C6600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x870000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0012",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4C8400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x871E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0013",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4CA200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x873C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0014",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4CC000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x875A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0015",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4CDE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x877800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0016",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4CFC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x879600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0017",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4D1A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x87B400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0018",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4D3800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x87D200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0019",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4D5600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x87F000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x001A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4D7400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x880E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x001B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4D9200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x882C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x001C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4DB000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x884A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x001D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4DCE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x886800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x001E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4DEC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x888600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x001F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4E0A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x88A400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0020",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4E2800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x88C200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0021",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4E4600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x88E000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0022",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4E6400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x88FE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0023",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4E8200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x891C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0024",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4EA000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x893A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0025",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4EBE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x895800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0026",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4EDC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x897600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0027",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4EFA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x899400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0028",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4F1800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x89B200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0029",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4F3600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x89D000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x002A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4F5400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x89EE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x002B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4F7200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8A0C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x002C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4F9000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8A2A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x002D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4FAE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8A4800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x002E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4FCC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8A6600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x002F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x4FEA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8A8400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0030",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x500800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8AA200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0031",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x502600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8AC000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0032",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x504400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8ADE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0033",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x506200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8AFC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0034",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x508000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8B1A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0035",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x509E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8B3800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0036",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x50BC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8B5600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0037",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x50DA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8B7400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0038",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x50F800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8B9200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0039",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x511600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8BB000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x003A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x513400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8BCE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x003B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x515200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8BEC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x003C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x517000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8C0A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x003D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x518E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8C2800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x003E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x51AC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8C4600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x003F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x51CA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8C6400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0040",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x51E800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8C8200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0041",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x520600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8CA000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0042",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x522400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8CBE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0043",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x524200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8CDC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0044",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x526000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8CFA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0045",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x527E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8D1800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0046",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x529C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8D3600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0047",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x52BA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8D5400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0048",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x52D800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8D7200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0049",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x52F600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8D9000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x004A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x531400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8DAE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x004B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x533200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8DCC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x004C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x535000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8DEA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x004D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x536E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8E0800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x004E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x538C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8E2600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x004F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x53AA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8E4400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0050",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x53C800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8E6200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0051",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x53E600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8E8000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0052",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x540400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8E9E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0053",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x542200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8EBC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0054",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x544000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8EDA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0055",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x545E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8EF800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0056",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x547C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8F1600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0057",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x549A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8F3400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0058",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x54B800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8F5200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0059",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x54D600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8F7000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x005A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x54F400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8F8E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x005B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x551200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8FAC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x005C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x553000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8FCA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x005D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x554E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x8FE800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x005E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x556C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x900600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x005F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x558A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x902400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0060",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x55A800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x904200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0061",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x55C600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x906000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0062",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x55E400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x907E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0063",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x560200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x909C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0064",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x562000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x90BA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0065",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x563E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x90D800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0066",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x565C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x90F600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0067",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x567A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x911400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0068",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x569800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x913200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0069",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x56B600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x915000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x006A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x56D400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x916E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x006B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x56F200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x918C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x006C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x571000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x91AA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x006D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x572E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x91C800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x006E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x574C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x91E600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x006F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x576A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x920400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0070",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x578800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x922200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0071",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x57A600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x924000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0072",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x57C400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x925E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0073",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x57E200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x927C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0074",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x580000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x929A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0075",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x581E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x92B800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0076",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x583C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x92D600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0077",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x585A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x92F400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0078",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x587800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x931200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0079",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x589600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x933000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x007A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x58B400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x934E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x007B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x58D200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x936C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x007C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x58F000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x938A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x007D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x590E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x93A800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x007E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x592C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x93C600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x007F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x594A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x93E400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0080",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x596800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x940200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0081",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x598600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x942000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0082",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x59A400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x943E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0083",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x59C200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x945C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0084",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x59E000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x947A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0085",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x59FE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x949800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0086",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5A1C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x94B600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0087",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5A3A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x94D400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0088",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5A5800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x94F200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0089",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5A7600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x951000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x008A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5A9400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x952E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x008B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5AB200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x954C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x008C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5AD000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x956A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x008D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5AEE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x958800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x008E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5B0C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x95A600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x008F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5B2A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x95C400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0090",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5B4800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x95E200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0091",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5B6600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x960000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0092",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5B8400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x961E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0093",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5BA200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x963C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0094",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5BC000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x965A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0095",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5BDE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x967800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0096",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5BFC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x969600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0097",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5C1A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x96B400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0098",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5C3800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x96D200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0099",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5C5600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x96F000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x009A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5C7400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x970E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x009B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5C9200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x972C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x009C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5CB000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x974A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x009D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5CCE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x976800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x009E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5CEC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x978600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x009F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5D0A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x97A400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5D2800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x97C200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5D4600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x97E000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5D6400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x97FE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5D8200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x981C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5DA000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x983A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5DBE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x985800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5DDC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x987600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5DFA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x989400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5E1800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x98B200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00A9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5E3600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x98D000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00AA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5E5400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x98EE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00AB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5E7200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x990C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00AC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5E9000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x992A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00AD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5EAE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x994800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00AE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5ECC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x996600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00AF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5EEA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x998400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5F0800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x99A200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5F2600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x99C000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5F4400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x99DE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5F6200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x99FC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5F8000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9A1A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5F9E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9A3800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5FBC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9A5600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5FDA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9A7400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x5FF800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9A9200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00B9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x601600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9AB000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00BA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x603400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9ACE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00BB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x605200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9AEC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00BC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x607000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9B0A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00BD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x608E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9B2800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00BE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x60AC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9B4600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00BF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x60CA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9B6400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x60E800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9B8200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x610600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9BA000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x612400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9BBE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x614200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9BDC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x616000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9BFA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x617E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9C1800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x619C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9C3600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x61BA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9C5400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x61D800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9C7200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00C9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x61F600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9C9000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00CA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x621400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9CAE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00CB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x623200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9CCC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00CC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x625000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9CEA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00CD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x626E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9D0800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00CE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x628C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9D2600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00CF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x62AA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9D4400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x62C800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9D6200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x62E600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9D8000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x630400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9D9E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x632200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9DBC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x634000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9DDA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x635E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9DF800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x637C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9E1600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x639A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9E3400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x63B800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9E5200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00D9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x63D600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9E7000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00DA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x63F400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9E8E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00DB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x641200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9EAC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00DC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x643000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9ECA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00DD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x644E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9EE800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00DE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x646C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9F0600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00DF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x648A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9F2400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x64A800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9F4200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x64C600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9F6000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x64E400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9F7E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x650200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9F9C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x652000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9FBA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x653E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9FD800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x655C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0x9FF600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x657A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA01400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x659800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA03200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00E9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x65B600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA05000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00EA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x65D400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA06E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00EB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x65F200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA08C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00EC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x661000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA0AA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00ED",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x662E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA0C800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00EE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x664C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA0E600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00EF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x666A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA10400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x668800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA12200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x66A600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA14000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x66C400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA15E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x66E200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA17C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x670000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA19A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x671E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA1B800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x673C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA1D600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x675A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA1F400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x677800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA21200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00F9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x679600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA23000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00FA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x67B400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA24E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00FB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x67D200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA26C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00FC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x67F000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA28A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00FD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x680E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA2A800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00FE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x682C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA2C600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x00FF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x684A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA2E400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0100",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x686800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA30200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0101",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x688600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA32000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0102",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x68A400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA33E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0103",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x68C200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA35C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0104",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x68E000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA37A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0105",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x68FE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA39800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0106",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x691C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA3B600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0107",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x693A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA3D400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0108",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x695800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA3F200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0109",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x697600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA41000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x010A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x699400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA42E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x010B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x69B200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA44C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x010C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x69D000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA46A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x010D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x69EE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA48800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x010E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6A0C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA4A600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x010F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6A2A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA4C400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0110",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6A4800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA4E200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0111",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6A6600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA50000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0112",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6A8400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA51E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0113",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6AA200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA53C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0114",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6AC000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA55A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0115",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6ADE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA57800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0116",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6AFC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA59600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0117",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6B1A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA5B400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0118",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6B3800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA5D200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0119",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6B5600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA5F000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x011A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6B7400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA60E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x011B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6B9200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA62C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x011C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6BB000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA64A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x011D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6BCE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA66800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x011E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6BEC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA68600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x011F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6C0A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA6A400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0120",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6C2800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA6C200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0121",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6C4600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA6E000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0122",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6C6400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA6FE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0123",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6C8200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA71C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0124",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6CA000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA73A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0125",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6CBE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA75800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0126",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6CDC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA77600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0127",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6CFA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA79400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0128",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6D1800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA7B200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0129",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6D3600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA7D000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x012A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6D5400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA7EE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x012B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6D7200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA80C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x012C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6D9000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA82A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x012D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6DAE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA84800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x012E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6DCC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA86600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x012F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6DEA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA88400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0130",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6E0800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA8A200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0131",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6E2600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA8C000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0132",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6E4400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA8DE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0133",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6E6200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA8FC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0134",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6E8000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA91A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0135",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6E9E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA93800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0136",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6EBC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA95600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0137",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6EDA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA97400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0138",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6EF800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA99200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0139",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6F1600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA9B000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x013A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6F3400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA9CE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x013B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6F5200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xA9EC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x013C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6F7000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAA0A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x013D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6F8E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAA2800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x013E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6FAC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAA4600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x013F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6FCA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAA6400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0140",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x6FE800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAA8200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0141",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x700600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAAA000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0142",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x702400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAABE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0143",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x704200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAADC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0144",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x706000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAAFA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0145",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x707E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAB1800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0146",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x709C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAB3600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0147",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x70BA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAB5400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0148",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x70D800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAB7200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0149",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x70F600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAB9000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x014A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x711400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xABAE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x014B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x713200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xABCC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x014C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x715000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xABEA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x014D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x716E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAC0800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x014E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x718C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAC2600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x014F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x71AA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAC4400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0150",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x71C800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAC6200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0151",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x71E600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAC8000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0152",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x720400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAC9E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0153",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x722200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xACBC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0154",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x724000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xACDA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0155",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x725E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xACF800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0156",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x727C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAD1600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0157",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x729A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAD3400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0158",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x72B800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAD5200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0159",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x72D600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAD7000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x015A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x72F400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAD8E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x015B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x731200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xADAC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x015C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x733000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xADCA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x015D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x734E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xADE800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x015E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x736C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAE0600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x015F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x738A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAE2400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0160",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x73A800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAE4200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0161",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x73C600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAE6000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0162",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x73E400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAE7E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0163",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x740200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAE9C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0164",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x742000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAEBA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0165",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x743E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAED800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0166",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x745C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAEF600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0167",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x747A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAF1400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0168",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x749800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAF3200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0169",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x74B600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAF5000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x016A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x74D400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAF6E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x016B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x74F200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAF8C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x016C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x751000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAFAA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x016D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x752E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAFC800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x016E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x754C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xAFE600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x016F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x756A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB00400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0170",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x758800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB02200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0171",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x75A600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB04000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0172",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x75C400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB05E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0173",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x75E200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB07C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0174",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x760000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB09A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0175",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x761E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB0B800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0176",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x763C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB0D600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0177",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x765A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB0F400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0178",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x767800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB11200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0179",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x769600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB13000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x017A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x76B400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB14E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x017B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x76D200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB16C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x017C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x76F000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB18A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x017D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x770E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB1A800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x017E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x772C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB1C600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x017F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x774A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB1E400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0180",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x776800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB20200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0181",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x778600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB22000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0182",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x77A400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB23E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0183",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x77C200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB25C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0184",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x77E000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB27A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0185",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x77FE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB29800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0186",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x781C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB2B600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0187",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x783A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB2D400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0188",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x785800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB2F200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0189",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x787600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB31000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x018A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x789400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB32E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x018B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x78B200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB34C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x018C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x78D000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB36A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x018D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x78EE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB38800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x018E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x790C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB3A600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x018F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x792A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB3C400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0190",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x794800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB3E200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0191",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x796600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB40000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0192",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x798400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB41E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0193",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x79A200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB43C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0194",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x79C000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB45A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0195",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x79DE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB47800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0196",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x79FC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB49600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0197",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7A1A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB4B400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0198",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7A3800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB4D200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x0199",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7A5600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB4F000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x019A",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7A7400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB50E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x019B",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7A9200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB52C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x019C",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7AB000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB54A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x019D",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7ACE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB56800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x019E",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7AEC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB58600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x019F",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7B0A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB5A400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7B2800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB5C200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7B4600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB5E000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7B6400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB5FE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7B8200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB61C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7BA000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB63A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7BBE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB65800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7BDC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB67600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7BFA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB69400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7C1800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB6B200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01A9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7C3600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB6D000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01AA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7C5400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB6EE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01AB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7C7200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB70C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01AC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7C9000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB72A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01AD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7CAE00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB74800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01AE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7CCC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB76600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01AF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7CEA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB78400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7D0800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB7A200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7D2600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB7C000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7D4400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB7DE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7D6200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB7FC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7D8000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB81A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7D9E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB83800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7DBC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB85600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7DDA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB87400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7DF800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB89200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01B9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7E1600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB8B000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01BA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7E3400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB8CE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01BB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7E5200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB8EC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01BC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7E7000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB90A00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01BD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7E8E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB92800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01BE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7EAC00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB94600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01BF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7ECA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB96400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7EE800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB98200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7F0600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB9A000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7F2400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB9BE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7F4200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB9DC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7F6000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xB9FA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7F7E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBA1800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7F9C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBA3600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7FBA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBA5400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7FD800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBA7200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01C9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x7FF600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBA9000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01CA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x801400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBAAE00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01CB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x803200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBACC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01CC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x805000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBAEA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01CD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x806E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBB0800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01CE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x808C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBB2600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01CF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x80AA00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBB4400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x80C800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBB6200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x80E600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBB8000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x810400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBB9E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x812200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBBBC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x814000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBBDA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x815E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBBF800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x817C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBC1600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x819A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBC3400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x81B800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBC5200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01D9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x81D600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBC7000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01DA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x81F400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBC8E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01DB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x821200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBCAC00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01DC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x823000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBCCA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01DD",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x824E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBCE800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01DE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x826C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBD0600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01DF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x828A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBD2400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x82A800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBD4200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x82C600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBD6000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x82E400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBD7E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x830200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBD9C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x832000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBDBA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E5",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x833E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBDD800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E6",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x835C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBDF600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E7",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x837A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBE1400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E8",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x839800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBE3200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01E9",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x83B600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBE5000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01EA",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x83D400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBE6E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01EB",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x83F200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBE8C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01EC",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x841000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBEAA00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01ED",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x842E00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBEC800"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01EE",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x844C00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBEE600"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01EF",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x846A00"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBF0400"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01F0",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x848800"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBF2200"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01F1",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x84A600"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBF4000"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01F2",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x84C400"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBF5E00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01F3",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x84E200"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBF7C00"
+        }
+      ]
+    },
+    {
+      "raw_word": "0x01F4",
+      "ordered_writes": [
+        {
+          "gpr": "0x01",
+          "value24": "0x850000"
+        },
+        {
+          "gpr": "0x08",
+          "value24": "0xBF9A00"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Raw words 0..500 are supported by the cited manual/Variation-1 word descriptor and were directly executed; inputs beyond 500 were not enumerated or claimed.",
+    "The earlier anchor-only reference was not modified; its existing raw 30/31 outputs independently match the direct CPU runs.",
+    "The direct run executes the original 68000 handler with captured operation records and a host-write stub, not the full OS dispatcher or ES5510.",
+    "Dispatch IDs persist across much later background writes; runtime anchor validation joins only the immediate GPR 0x01/0x08 commit event pair and excludes unrelated later GPR activity.",
+    "No GUI, audio, physical hardware, other variation, other algorithm, or global selector-07 claim is made."
+  ]
+}
