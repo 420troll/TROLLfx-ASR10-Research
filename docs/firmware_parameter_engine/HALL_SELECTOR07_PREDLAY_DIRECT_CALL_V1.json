@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "title": "Bounded direct-call probe for original HALL PRE-DELAY handler FFF979CC",
+  "status": "one captured HALL selector-07 input reproduced through the original host writer",
+  "parameter_context": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "parameter": "PRE-DELAY TIME",
+    "display": 30,
+    "raw_word": "0x001e",
+    "selector": "0x07",
+    "destination": "GPR 0x08",
+    "operation_offset_word": "0x8501",
+    "expected_value": "0x888600",
+    "calculation_as_executed": "MULS.W raw*30; ADD.W 0x8501; ADDQ.W #1; ASL.L #8; host writes low 24 bits",
+    "scope": "This single captured operation is verified; the probe does not establish the whole legal range or any different variation/operation stream."
+  },
+  "direct_probe": {
+    "cli_option": "--probe-fff979cc <seconds>",
+    "fixed_scope": "This is a separate fixed probe. The existing --probe-fff97998 option is unchanged. It cannot be combined with the FFF97998 probe in one run.",
+    "source_before_probe_change": {
+      "commit": "4a4e1a5fe5c65d01e40d17fc1d0286d40105ea64",
+      "path": "src/cli.cpp",
+      "sha256": "75a48ffe58c3d47683503aa719e4cf7e640da9a2eac2bad56373043855d21188"
+    },
+    "built_cli_sha256": "1a8c7886c5cdd14dd4e40ab1c34b34ab3c954a264100e09215b2f57b8f659550",
+    "private_log": {
+      "path": "/home/gamer/research/private-results/asr10-direct-fff979cc-probe-20261128/direct-final.log",
+      "sha256": "228f127b1957be41d3092c5591f08430d529655cdef0eccc7024ddb3203a5c3e"
+    },
+    "setup": "Fresh CLI boot of local OS 3.53, select ROM-01 HALL and Variation 1 using established panel/analog controls, then probe at simulated second 28. The fixed captured handler registers are installed, except A2/A3/A6 point into scratch RAM. A6 reads raw word 001e at 0x1ff100. A3+8 points to operation bytes 07:08:85:01 at 0x1ff110, and A2 starts at destination byte 08. The stack return points to a private 0x1ff000 BRA.S -2 sentinel.",
+    "captured_register_context": {
+      "D0-D7": ["0000001c", "00000000", "000001f4", "00000002", "0000fff8", "00000002", "00000000", "ffffffff"],
+      "A0-A7": ["fff979cc", "0002a400", "scratch op destination", "scratch op base minus 8", "0000150c", "ffff8a34", "scratch raw word", "private probe stack"]
+    },
+    "scratch_confirmation": "DIRECT_979CC_BEGIN logs raw=001e and ops=07:08:85:01 from emulated memory. The executed handler trace reads the raw word, consumes destination 08 and offset 8501, calculates D2=00888600, and the CPU executes the private terminal sentinel."
+  },
+  "direct_result": {
+    "begin_cycles": 448000002,
+    "begin_frame": 905186,
+    "ordered_host_transaction": {
+      "register": "0x08",
+      "value": "0x888600",
+      "cycles": 448000546,
+      "frame": 905187,
+      "host_pc": "fff97792"
+    },
+    "terminal_sentinel_cycles": 448001434,
+    "terminal_sentinel_frame": 905189,
+    "direct_dsp_first_use": "not measured; no direct-call DSP first-use claim is made"
+  },
+  "normal_os_comparison": {
+    "private_log_path": "/home/gamer/research/private-results/asr10-selector07-bounded-trace-20261128/run-03/selector07-bounded.log",
+    "log_sha256": "93303ab7b36a23945c4cadb148a33d404d1e08e0e53c73344b03aab6056fd0c7",
+    "descriptor_capture_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/variation1_detune_predelay_handler_write_map.json",
+    "descriptor_capture_sha256": "587191ce03ffc25b7b95595d60305c152f3c79959a3be203df595e52224e0d21",
+    "normal_transition": "PRE-DELAY display 31 down to 30; the handler directly reads raw word 001e.",
+    "normal_host_request": {"cycles": 455267930, "frame": 918806, "register": "0x08", "value": "0x888600"},
+    "normal_register_commit": {"cycles": 455267930, "frame": 918806, "changed": true},
+    "normal_first_dsp_use": {"cycles": 455268434, "frame": 918807, "dsp_pc": "08", "role": "ram_offset", "value_match": true},
+    "comparison_result": "Direct host output exactly matches the independent normal OS trace output 0x888600. The normal trace's first-use record belongs only to the normal transaction, not the direct probe."
+  },
+  "limits_and_side_effects": [
+    "This confirms only the supplied raw/operation tuple, not a full 0..500 sweep or all HALL variations.",
+    "The emulator mutates transient CPU registers, scratch RAM, ES5510 GPR 08, and OS communication state. The probe stops at the sentinel instead of returning to the live dispatcher. It is a disposable in-process experiment; no disk write-back or physical hardware is involved.",
+    "Existing .esp checkpoints preserve ES5510 state only, not CPU state; this method still requires boot/navigation and is not a CPU checkpoint/replay facility.",
+    "Direct-run DSP first use was not measured. Do not reuse the normal trace's first-use cycle/frame for the direct run."
+  ]
+}
