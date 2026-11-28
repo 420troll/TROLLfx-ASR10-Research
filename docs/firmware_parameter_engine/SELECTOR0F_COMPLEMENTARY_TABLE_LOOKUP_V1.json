@@ -1,0 +1,101 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x0F",
+  "title": "Conditional complementary ROM table lookup",
+  "classification": {
+    "calculator": false,
+    "parameter_copy": false,
+    "operation": "active branch emits complementary ROM table words to two consecutive operation-stream destinations",
+    "evidence_scope": "correct-image static decode and one directly traced runtime invocation; effect/parameter semantics remain unassigned"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "handler_entry": "0xFFF978DE",
+    "handler_range": {
+      "start": "0xFFF978DE",
+      "end_exclusive": "0xFFF97920",
+      "length_bytes": 66,
+      "sha256": "d0695b015100d3b67e885f07fef9ef270b2f4ecb1c7c2b1d783d6f861fe90191"
+    },
+    "table": {
+      "start": "0xFFFBAA02",
+      "end_exclusive": "0xFFFBAB02",
+      "length_bytes": 256,
+      "sha256": "fb9b4a640c185c4f5be2d43f4e12d840603c5a4b2322f8fb23142a65bda94cbf",
+      "entry_count": 128,
+      "entry_width_bits": 16
+    }
+  },
+  "handler_behavior": {
+    "flag_address": "0x000008",
+    "zero_flag_branch": {
+      "condition": "BEQ.S at 0xFFF978E2",
+      "target": "0xFFF978CE",
+      "description": "shared two-write zero-output path",
+      "runtime_sample": false
+    },
+    "active_branch": {
+      "raw_source": "unsigned byte at A6",
+      "first_index_word_offset": "2*r",
+      "second_index_word_offset": "0xFE - 2*r = 2*(127-r)",
+      "table_base": "0xFFFBAA02",
+      "output_transform": "uint16(table[index]) << 8",
+      "destination_order": "two consecutive bytes consumed from A2",
+      "explicit_clamp": false,
+      "parameter_state_write": false
+    }
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log",
+    "trace_sha256": "7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713",
+    "scope": "HALL runtime context; invocation is not attributed to an LFD or DECAY user edit",
+    "dispatch": {
+      "cycle": 229272014,
+      "pc": "0x0071C2",
+      "selector": "0x0F",
+      "table_base": "0xFFFF8048",
+      "table_target": "0xFFF978DE",
+      "descriptor_a3": "0x02A4B2",
+      "a6": "0x02A6EC",
+      "a2": "0x02A4BB",
+      "stream_prefix_from_descriptor": "0F 3C 00 FF",
+      "active_flag_branch_taken": true,
+      "raw_at_a6": "0x00",
+      "direct_instruction_snapshots_inside_handler": true
+    },
+    "outputs": [
+      {
+        "destination_gpr": "0x78",
+        "index": 0,
+        "rom_address": "0xFFFBAA02",
+        "rom_word": "0x0000",
+        "output": "0x000000",
+        "runtime_host_request": "GPR 0x78 <- 000000"
+      },
+      {
+        "destination_gpr": "0x79",
+        "index": 127,
+        "rom_address": "0xFFFBAB00",
+        "rom_word": "0x7FFF",
+        "output": "0x7FFF00",
+        "runtime_host_request": "GPR 0x79 <- 7FFF00"
+      }
+    ],
+    "host_request_time_seconds": 14.313,
+    "dsp_first_use_or_audio_match_claimed": false
+  },
+  "coverage_context": {
+    "coordinator_triage_effect_count": 8,
+    "coordinator_triage_field_label_count": 7,
+    "coordinator_triage_write_count": 20,
+    "counts_prove_common_semantics": false,
+    "parameter_name_and_display_raw_mapping": "not established",
+    "zero_flag_runtime_case": false,
+    "additional_raw_index_runtime_cases": false,
+    "new_capture_or_sweep": false
+  },
+  "related_entry_note": "Selector 0x0E uses a similar complementary lookup but a distinct table base FFFBAB02. Do not transfer values or applicability between selectors."
+}
