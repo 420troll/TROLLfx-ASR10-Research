@@ -1,0 +1,124 @@
+{
+  "schema": "asr10.original_os_selector_mapping.v1",
+  "selector": "0x02",
+  "title": "Complementary ROM table pair to two inline GPR targets",
+  "classification": {
+    "operation": "raw-state-indexed ROM lookup pair",
+    "generic_transform": true,
+    "raw_byte_copy": false,
+    "formula": [
+      "first = uint16(table[raw]) << 8",
+      "second = uint16(table[127 - raw]) << 8"
+    ],
+    "destination_source": "two sequential bytes consumed from A2",
+    "evidence_scope": "static handler decoded from correct boot ROM; independent runtime pair confirmed through first DSP use; HFD matched edit/control traces establish edit-run association, not direct HFD dependency"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "handler_entry": "0xFFF978F4",
+    "handler_end_exclusive": "0xFFF97920",
+    "handler_length_bytes": 44,
+    "handler_sha256": "b07e8c6210bfdac62db61073503557655c26aa0829ecf77dacb199ffca0e8ca7",
+    "table_base": "0xFFFBAB02",
+    "host_write_helper": "0xFFFF8030"
+  },
+  "hfd_matched_run": {
+    "edited_log": {
+      "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/single_31_to32/single_31_to32.log",
+      "sha256": "cb9fc2482e6c83d3fcecf9ecf8dbf07e73894128506d77e092a9761113b89233"
+    },
+    "no_edit_log": {
+      "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/time_matched_no_edit/time_matched_no_edit.log",
+      "sha256": "82c550da8cf7b39a67b7255baa14538f9c41f04f9eaa9f53849990f2dd53c169"
+    },
+    "hfd_tap_begin_seconds": 30.019,
+    "hfd_tap_done_seconds": 30.129,
+    "selector02_dispatch_seconds": 30.105,
+    "selector02_dispatch_cycles": 482258310,
+    "selector02_descriptor": "0x02A49A",
+    "selector02_a6": "0x02A6EA",
+    "selector02_inline_stream": ["0x02", "0x7C", "0x7D"],
+    "hfd_parameter_a6_in_selector0a": "0x02A6F0",
+    "selector02_vs_hfd_attribution": "Dispatch falls after tap begin and before displayed HFD transition completes. It reads a distinct A6 address; direct causal dependence on the HFD value is not proven.",
+    "matched_30_0_to_30_6_interval": {
+      "edited_run_selector02_dispatches": 1,
+      "edited_run_7c_writes": 38,
+      "edited_run_7d_writes": 40,
+      "no_edit_selector02_dispatches": 0,
+      "no_edit_7c_writes": 0,
+      "no_edit_7d_writes": 0,
+      "interpretation": "edit-run/state-refresh association; not an HFD-specific computation claim"
+    },
+    "selector02_callback_return_pcs": {
+      "gpr_0x7c": "0xFFF9790E",
+      "gpr_0x7d": "0xFFF97920"
+    },
+    "selector0a_hfd_callback_return_pcs": {
+      "gpr_0x6d": "0xFFF97A38",
+      "gpr_0x6c": "0xFFF97A4C"
+    },
+    "stale_trace_field_note": "Older ESPTRACE_TRIGGER reports table_target=0x00200020; this instrumentation value is not used. Correct handler target is established by boot-ROM mapping and call-return/stream evidence."
+  },
+  "independent_runtime_application": {
+    "transaction_path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/hall-eight-control-transactions.json",
+    "transaction_sha256": "7cb9bfa4198ea46367b505e3e1a23c8299f711e344f8afa4e93fa1a2aa7edca1",
+    "representative_raw_inputs": [
+      {
+        "raw": "0x24",
+        "index_first": "0x48",
+        "first_word_addr": "0xFFFBAB4A",
+        "first_word": "0x3D00",
+        "first_output": "0x3D0000",
+        "second_index": "0xB6",
+        "second_word_addr": "0xFFFBABB8",
+        "second_word": "0x7FFF",
+        "second_output": "0x7FFF00",
+        "destinations": ["0x7C", "0x7D"],
+        "both_requests_committed_and_first_dsp_use_matched": true,
+        "application_events": [
+          {
+            "gpr": "0x7C",
+            "request_commit_cycle": 447503024,
+            "request_commit_frame": 904348,
+            "first_dsp_use_cycle": 447503110,
+            "first_dsp_use_frame": 904349,
+            "used_value": "0x3D0000",
+            "value_match": true
+          },
+          {
+            "gpr": "0x7D",
+            "request_commit_cycle": 447504422,
+            "request_commit_frame": 904351,
+            "first_dsp_use_cycle": 447504740,
+            "first_dsp_use_frame": 904352,
+            "used_value": "0x7FFF00",
+            "value_match": true
+          }
+        ]
+      },
+      {
+        "raw": "0x12",
+        "index_first": "0x24",
+        "first_word_addr": "0xFFFBAB26",
+        "first_word": "0x1D00",
+        "first_output": "0x1D0000",
+        "second_index": "0xDA",
+        "second_word_addr": "0xFFFBABDC",
+        "second_word": "0x7FFF",
+        "second_output": "0x7FFF00",
+        "destinations": ["0x7C", "0x7D"]
+      }
+    ]
+  },
+  "limits": [
+    "Selector-02 raw byte semantic name and legal domain are not established here.",
+    "Two lookup input samples do not establish complete table behavior or a full range mapping.",
+    "HFD edit-run timing and absence in the matched no-edit interval do not prove direct causal dependence on HFD; selector-02 A6 differs from selector-0A HFD A6.",
+    "7D output 0x7FFF00 is observed for the listed samples only.",
+    "Selector-0A HFD output remains the separate GPR 0x6D/0x6C path.",
+    "No new emulator capture or sweep was run."
+  ]
+}
