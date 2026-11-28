@@ -1,0 +1,132 @@
+{
+  "schema": "asr10.original_os.selector_verified_case.v1",
+  "title": "HALL selector-06 DIFFUSION one-input executable reference",
+  "status": "direct handler call raw 0x41 reproduces six-write OS sweep tuple in order",
+  "scope": {
+    "effect": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "handler": "0xFFF97982",
+    "shared_emitter": "0xFFF97998",
+    "only_directly_supported_raw": "0x41",
+    "not_a_formula": true,
+    "display_association": "The tuple equals the existing original OS display 50->51 transition, whose raw byte was not directly recorded."
+  },
+  "direct_call": {
+    "raw": "0x41",
+    "operation_stream": [
+      "0x06",
+      "0x07",
+      "0x09",
+      "0x0A",
+      "0x0B",
+      "0x0C",
+      "0x14",
+      "0x00"
+    ],
+    "ordered_host_writes": [
+      {
+        "gpr": "0x07",
+        "value24": "0x410000",
+        "frame": 833515
+      },
+      {
+        "gpr": "0x09",
+        "value24": "0xBF0000",
+        "frame": 833517
+      },
+      {
+        "gpr": "0x0A",
+        "value24": "0x5EFDFF",
+        "frame": 833520
+      },
+      {
+        "gpr": "0x0B",
+        "value24": "0x33CC00",
+        "frame": 833523
+      },
+      {
+        "gpr": "0x0C",
+        "value24": "0xCC3400",
+        "frame": 833525
+      },
+      {
+        "gpr": "0x14",
+        "value24": "0x6B0A2A",
+        "frame": 833528
+      }
+    ],
+    "terminal_sentinel_reached": true,
+    "direct_dsp_first_use_measured": false
+  },
+  "normal_os_comparison": {
+    "display_transition": "DIFFUSION 50->51",
+    "raw_byte_directly_captured": false,
+    "ordered_host_writes": [
+      {
+        "gpr": "0x07",
+        "value24": "0x410000"
+      },
+      {
+        "gpr": "0x09",
+        "value24": "0xBF0000"
+      },
+      {
+        "gpr": "0x0A",
+        "value24": "0x5EFDFF"
+      },
+      {
+        "gpr": "0x0B",
+        "value24": "0x33CC00"
+      },
+      {
+        "gpr": "0x0C",
+        "value24": "0xCC3400"
+      },
+      {
+        "gpr": "0x14",
+        "value24": "0x6B0A2A"
+      }
+    ],
+    "meaning": "Exact ordered tuple comparison only; raw=0x41 is linked by matching direct-call output, not by an independent raw snapshot."
+  },
+  "provenance": {
+    "repository_artifacts": [
+      {
+        "path": "docs/firmware_parameter_engine/HALL_DIFFUSION_SELECTOR06_DIRECT_CALL_V1.json",
+        "sha256": "6151f8d4c33216ad4f29223d1d0fe2beb0114c2b5cdd1b7f44010b00ebe26c03",
+        "role": "direct raw41 inputs, ordered host writes, stream, sentinel and limits"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.json",
+        "sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681",
+        "role": "original OS display 50->51 six-write tuple; no raw snapshot"
+      }
+    ],
+    "private_logs": [
+      {
+        "path": "/home/gamer/research/private-results/asr10-diffusion-direct-probe-20261128/raw41.log",
+        "sha256": "903fd92f30de7fa1128b2b02a53b13dd8f359a3c2856953a94167facfc185688"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.log",
+        "sha256": "9896d81406572b76ff34d007cb8e9adf5b3b8faa25a39b0090c972e2b038b57f"
+      }
+    ]
+  },
+  "implementation_hashes": [
+    {
+      "path": "tools/original_os_reference/selector06_diffusion_verified_case.py",
+      "sha256": "e31592367248c79c1424230ddbb2fd88e5b9639ae1c459e6331638f691f75e63"
+    },
+    {
+      "path": "tests/parameter_controls/test_selector06_diffusion_verified_case.py",
+      "sha256": "0891ae806eed60c0fb360d14f2c9e63302c01c58926cc51e8fe7b8de988cf55d"
+    }
+  ],
+  "limits": [
+    "This artifact is a strict executable record for one direct input/output tuple; it does not recover the handler formula.",
+    "No display range or raw/display conversion is claimed.",
+    "No DSP first-use or audio behavior is claimed for the direct probe; separate normal OS runtime evidence does not transfer to the direct call.",
+    "No parameter-unit or cross-variation claims."
+  ]
+}
