@@ -150,10 +150,10 @@ class ASR10FXCollection final : public mpc::Plugin {
 
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
-        info.name = "ASR10 FX Collection";
+        info.name = "TROLLfx ASR-10 Test V0.1";
         info.vendor = "TROLLfx";
-        info.uniqueId = MPC_FOURCC('T', 'f', 'x', 'F');
-        info.version = 1100;
+        info.uniqueId = MPC_FOURCC('T', 'R', 'V', '1');
+        info.version = 100;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;
