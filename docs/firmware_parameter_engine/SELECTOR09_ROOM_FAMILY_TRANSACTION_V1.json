@@ -5,15 +5,31 @@
     "effect": "ROM-14 SMALL ROOM",
     "variation": 1,
     "field": "DECAY DEFINITION",
-    "display_transition": [26, 27],
-    "reverse_transition": [27, 26]
+    "display_transition": [
+      26,
+      27
+    ],
+    "reverse_transition": [
+      27,
+      26
+    ],
+    "capture_run": "targeted single edit/revert replay, ROM-14 DECAY DEFINITION 26\u219427"
   },
   "provenance": {
-    "method": "existing emulator transaction trace and compact discovery evidence; no new sweep",
+    "method": "existing discovery transaction plus one targeted instrumented emulator replay; no sweep",
     "transaction_file_sha256": "0c1dc8ec3db5cbb03f87890c0fae3833ed08e871f10663ae6294e9ec95cfef20",
     "pilot_log_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
     "compact_discovery_sha256": "30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484",
-    "private_ram_snapshots": "excluded: known flat RAM snapshot mapping disagrees with CPU-mapped reads at nominal addresses"
+    "private_ram_snapshots": "excluded: known flat RAM snapshot mapping disagrees with CPU-mapped reads at nominal addresses",
+    "target_capture_log_path_private": "/home/gamer/research/private-results/asr10-selector09-room-cpu-capture-20261128-traced/slot-14-var1-decay-definition.log",
+    "target_capture_log_sha256": "85642cc683a4c48261c23c571a58b8d8916a6db58d7ededa4ee701f144ef4341",
+    "instrumentation_base_commit": "75e9741",
+    "targeted_capture_source_sha256": "bc6bcdf8000502ffcd2b5c1d4b4f5cb8122e103f0cd2cb0a32a4fbabd815ce4f",
+    "targeted_capture_binary_sha256": "92af46c0d320b3ff2cd77a1bca669e11a7932ea273f0ff7787b145c530f2d151",
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "os_hi_rom_sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb",
+    "os_lo_rom_sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+    "capture_semantics": "snapshot_read() through the live CPU memory map at selector dispatch, before handler execution; flat --dump-ram not used"
   },
   "dispatch": {
     "up_cycle": 951993856,
@@ -27,28 +43,184 @@
     "a2_after_handler": "0x02b75d",
     "aligned_operation_entry": "0x02b75e",
     "handler_memory_reads_at_entry": [
-      {"pc": "0x02b75e", "address": "0x02b760", "size": 2, "value": "0x0008"},
-      {"pc": "0x02b762", "address": "0x02b764", "size": 2, "value": "0x03d2"}
+      {
+        "pc": "0x02b75e",
+        "address": "0x02b760",
+        "size": 2,
+        "value": "0x0008"
+      },
+      {
+        "pc": "0x02b762",
+        "address": "0x02b764",
+        "size": 2,
+        "value": "0x03d2"
+      }
     ],
     "runtime_interpreter_frames_observed": [
-      {"pc": "0x02bb38", "read_address": "0x02ba1a", "value": "0x23"},
-      {"pc": "0x02bb3a", "read_address": "0x02bb3c", "size": 2, "value": "0x0004"},
-      {"pc": "0x02bb42", "read_address": "0x02b768", "value": "0x71"},
-      {"pc": "0x02bb44", "read_address": "0x02bb46", "size": 2, "value": "0x8030"}
+      {
+        "pc": "0x02bb38",
+        "read_address": "0x02ba1a",
+        "value": "0x23"
+      },
+      {
+        "pc": "0x02bb3a",
+        "read_address": "0x02bb3c",
+        "size": 2,
+        "value": "0x0004"
+      },
+      {
+        "pc": "0x02bb42",
+        "read_address": "0x02b768",
+        "value": "0x71"
+      },
+      {
+        "pc": "0x02bb44",
+        "read_address": "0x02bb46",
+        "size": 2,
+        "value": "0x8030"
+      }
     ],
-    "operation_body_sha256": null,
-    "operation_body_status": "not retained in a same-execution CPU-visible memory capture; do not substitute flat --dump-ram"
+    "operation_body_sha256": "bdcbf57bbeccfec396605d1eff6e9a5fce4944609d9d8dc3dc9cbd27209b8c4f",
+    "operation_body_status": "captured through live CPU memory mapping in the same execution at selector dispatch; only SHA-256 and redacted disassembly are published",
+    "target_capture": {
+      "capture_pc": "0x0071c2",
+      "edit_up_cycles": 794332908,
+      "edit_down_cycles": 798688436,
+      "aligned_entry": "0x02b75e",
+      "body_length_bytes": 12,
+      "body_range_exclusive": [
+        "0x02b75e",
+        "0x02b76a"
+      ],
+      "next_descriptor_boundary": "0x02b76a",
+      "body_sha256": "bdcbf57bbeccfec396605d1eff6e9a5fce4944609d9d8dc3dc9cbd27209b8c4f",
+      "descriptor_record_length_bytes": 22,
+      "descriptor_record_sha256": "80ecd5913c7f3b00b7e51e7fb1b964012eb5030f9b4fe50f9b6e460e8f17bae7",
+      "captured_transitions_identical_body": true,
+      "bytes_remain_private": true
+    },
+    "decoded_operation": [
+      {
+        "address": "0x02b75e",
+        "bytes_length": 4,
+        "instruction": "LEA 8(PC),A2",
+        "result": "A2=0x02b768"
+      },
+      {
+        "address": "0x02b762",
+        "bytes_length": 4,
+        "instruction": "BSR.W 0x02bb38",
+        "call_target": "0x02bb38",
+        "return_pc": "0x02b766"
+      },
+      {
+        "address": "0x02b766",
+        "bytes_length": 2,
+        "instruction": "RTS"
+      },
+      {
+        "address": "0x02b768",
+        "bytes_length": 2,
+        "data_role": "ordered output GPR list",
+        "values": [
+          "0x71",
+          "0x72"
+        ]
+      }
+    ],
+    "interpreter_path": [
+      {
+        "address": "0x02bb38",
+        "evidence": "BSR target observed in the same transaction; reads selected context at 0x02ba1a"
+      },
+      {
+        "address": "0x02bb42",
+        "evidence": "reads first output GPR id 0x71 from 0x02b768"
+      },
+      {
+        "address": "0xff8030",
+        "evidence": "indirect call target read as 0xfff97662"
+      },
+      {
+        "address": "0xfff97662",
+        "evidence": "shared host-write preparation path; later caller 0xfff97694 enters host emitter 0xfff97792"
+      }
+    ]
   },
   "ordered_effect_outputs": {
     "up": [
-      {"order": 1, "gpr": "0x71", "old": "0x220000", "new": "0x230000", "host_pc": "0xfff97792", "caller": "0xfff97694", "first_dsp_pc": "0x06", "first_dsp_frame": 1891553, "applied_value_match": true},
-      {"order": 2, "gpr": "0x72", "old": "0xde0000", "new": "0xdd0000", "host_pc": "0xfff97792", "caller": "0xfff97694", "first_dsp_pc": "0x07", "first_dsp_frame": 1891558, "applied_value_match": true}
+      {
+        "order": 1,
+        "gpr": "0x71",
+        "old": "0x220000",
+        "new": "0x230000",
+        "host_pc": "0xfff97792",
+        "caller": "0xfff97694",
+        "first_dsp_pc": "0x06",
+        "first_dsp_frame": 1598281,
+        "applied_value_match": true,
+        "dispatch": 202,
+        "cycle": 794333634,
+        "first_dsp_cycle": 794333766,
+        "commit_frame": 1598280
+      },
+      {
+        "order": 2,
+        "gpr": "0x72",
+        "old": "0xde0000",
+        "new": "0xdd0000",
+        "host_pc": "0xfff97792",
+        "caller": "0xfff97694",
+        "first_dsp_pc": "0x07",
+        "first_dsp_frame": 1598284,
+        "applied_value_match": true,
+        "dispatch": 202,
+        "cycle": 794334984,
+        "first_dsp_cycle": 794335378,
+        "commit_frame": 1598283
+      }
     ],
     "down": [
-      {"order": 1, "gpr": "0x71", "old": "0x230000", "new": "0x220000", "host_pc": "0xfff97792", "caller": "0xfff97694", "first_dsp_pc": "0x06", "first_dsp_frame": 1899657, "applied_value_match": true},
-      {"order": 2, "gpr": "0x72", "old": "0xdd0000", "new": "0xde0000", "host_pc": "0xfff97792", "caller": "0xfff97694", "first_dsp_pc": "0x07", "first_dsp_frame": 1899660, "applied_value_match": true}
+      {
+        "order": 1,
+        "gpr": "0x71",
+        "old": "0x230000",
+        "new": "0x220000",
+        "host_pc": "0xfff97792",
+        "caller": "0xfff97694",
+        "first_dsp_pc": "0x06",
+        "first_dsp_frame": 1606383,
+        "applied_value_match": true,
+        "dispatch": 203,
+        "cycle": 798689162,
+        "first_dsp_cycle": 798689402,
+        "commit_frame": 1606382
+      },
+      {
+        "order": 2,
+        "gpr": "0x72",
+        "old": "0xdd0000",
+        "new": "0xde0000",
+        "host_pc": "0xfff97792",
+        "caller": "0xfff97694",
+        "first_dsp_pc": "0x07",
+        "first_dsp_frame": 1606386,
+        "applied_value_match": true,
+        "dispatch": 203,
+        "cycle": 798690512,
+        "first_dsp_cycle": 798691030,
+        "commit_frame": 1606385
+      }
     ],
-    "matched_idle_window": {"host_requests": 0, "register_commits": 0, "dsp_uses": 0, "cycles": [943964932, 951974092]}
+    "matched_idle_window": {
+      "host_requests": 0,
+      "register_commits": 0,
+      "dsp_uses": 0,
+      "cycles": [
+        943964932,
+        951974092
+      ]
+    }
   },
   "comparison_to_rom10": {
     "rom10_selector09_descriptor": "09006000",
@@ -58,5 +230,5 @@
     "difference_observed": "same selector handler, different descriptor bytes/context; ROOM sample emits two ordered GPR outputs where ROM-10 sample emitted one",
     "interpretation_limit": "evidence supports a shared selector09 trampoline/interpreter path and distinct downstream effect data; it does not establish a common coefficient formula or prove ROM-10 body is reused"
   },
-  "evidence_limit": "The ROOM transaction supplies exact dispatch, partial CPU-visible stream words, runtime interpreter reads, ordered register writes and DSP application. It does not supply a hash of the full operation body. Capturing that requires a same-execution CPU-visible RAM/code capture; the available flat RAM dumps are not valid substitutes. No formula is inferred from this sample."
+  "evidence_limit": "The targeted same-execution CPU-visible read captures the complete 12-byte selector09 operation record from 0x02B75E up to the next descriptor boundary at 0x02B76A in both directions. It decodes to a call stub plus GPR output list [0x71,0x72], followed by the observed shared interpreter/emitter path. This is one ROM-14 Variation-1 DECAY DEFINITION pair only; it does not reveal a coefficient formula or justify cross-effect generalization."
 }
