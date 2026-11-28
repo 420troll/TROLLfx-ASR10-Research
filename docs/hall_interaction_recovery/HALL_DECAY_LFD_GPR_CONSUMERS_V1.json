@@ -1,0 +1,95 @@
+{
+  "schema": "trollfx.asr10.hall_decay_lfd_gpr_microprogram_use.v1",
+  "scope": {
+    "program": "ROM-01 HALL REVERB, Variation 1",
+    "active_words": 89,
+    "gprs": ["0x6E", "0x5B", "0x03", "0x04", "0x05"],
+    "purpose": "Static decoded consumers, pipeline data dependencies, and cross-reference to the sampled OS DECAY/LFD joint write group."
+  },
+  "provenance": {
+    "listing_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall-program-private.lst",
+    "listing_sha256": "569ff6c8f77e9ec5695bf64d956c7d86a6bb67339b3dbeec79bea2c12f0ef374",
+    "schedule_audit_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json",
+    "schedule_audit_sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7",
+    "local_es5510_model": "src/es5510.cpp",
+    "local_es5510_model_sha256": "bd42522c1458933b89590c8df796e74602fa0b7fc49d45f1e8e5b6eecff70a1a",
+    "joint_os_evidence": "HALL_JOINT_PARAMETER_EVIDENCE_V1.json",
+    "joint_os_evidence_sha256": "f2ac429a1ebc64a16b0abbdd01f75ae91a2113b0182b64e718ab2ff07e38f338",
+    "additional_six_run_grid": "HALL_JOINT_GRID_V2.json",
+    "additional_six_run_grid_sha256": "f589732e7e675e934bafd7028582a9ec8d43fb5be00b573100da59f20cc365ef"
+  },
+  "pipeline_model": {
+    "ram_read_latency": "Read request at PC N reaches DIL at PC N+2.",
+    "alu_mac_latency": "ALU and MAC results commit one instruction slot after issue. In each modeled slot, the previous MAC result is written before the current MAC operands are sampled; the previous ALU result commits after current MAC operands are sampled.",
+    "mac_accumulate": "MAC+ adds its product to the current internal MAC accumulator. MAC without + replaces that accumulator with its product.",
+    "zero_sink": "ZERO is a constant write-ignored destination; selecting it does not prevent the MAC accumulator itself from updating.",
+    "implicit_ram_offset": "For each slot with RAM access, GPR[PC] is also used as that slot's address offset, independently of explicit ALU/MAC operands."
+  },
+  "consumers": {
+    "0x6E": {
+      "explicit": [
+        {"pc": "0x1F", "operation": "MAC+ g6e*g64 -> +DOL", "operands": ["GPR 0x6E", "GPR 0x64"], "destination": "DOL", "result_commit_pc": "0x20"},
+        {"pc": "0x4C", "operation": "MAC+ g6e*g61 -> +DOL", "operands": ["GPR 0x6E", "GPR 0x61"], "destination": "DOL", "result_commit_pc": "0x4D"}
+      ],
+      "state_dependency": "The MAC+ operations also accumulate with the internal MAC value from the preceding instruction; they are not isolated products.",
+      "first_schedule_use": "PC 0x1F"
+    },
+    "0x5B": {
+      "explicit": [
+        {"pc": "0x20", "operation": "MAC+ g5b*g65 -> +DOL", "operands": ["GPR 0x5B", "GPR 0x65"], "destination": "DOL", "result_commit_pc": "0x21"},
+        {"pc": "0x4D", "operation": "MAC+ g5b*g62 -> +DOL", "operands": ["GPR 0x5B", "GPR 0x62"], "destination": "DOL", "result_commit_pc": "0x4E"}
+      ],
+      "state_dependency": "GPR 0x65 is updated at PC 0x2B by MAC+ g65*g36 -> g65; GPR 0x62 is updated by MAC+ g62*g36 -> g62 at END slot PC 0x58, with its pending result drained at program termination. The 0x5B consumers therefore multiply state GPRs, and MAC+ also depends on the shared internal accumulator.",
+      "first_schedule_use": "PC 0x20",
+      "implicit_offset_use": "None: no active program slot has PC 0x5B."
+    },
+    "0x03": {
+      "explicit": [
+        {"pc": "0x11", "operation": "MAC+ g5d*g03 -> g5d", "result_commit_pc": "0x12"},
+        {"pc": "0x1B", "operation": "MAC+ g5d*g03 -> g5d", "result_commit_pc": "0x1C"},
+        {"pc": "0x2E", "operation": "MAC+ g5d*g03 -> g5d", "result_commit_pc": "0x2F"},
+        {"pc": "0x48", "operation": "MAC+ g5d*g03 -> g5d", "result_commit_pc": "0x49"}
+      ],
+      "state_dependency": "Each operation reads GPR 0x5D and accumulates with the internal MAC value. GPR 0x5D is refreshed from DIL by the preceding ALU operation at PC 0x0F/0x19/0x2C/0x46, with those writes committed at PC 0x10/0x1A/0x2D/0x47 before the corresponding 0x03 MAC operands are sampled.",
+      "implicit_offset_use": {"pc": "0x03", "ram_mode": "dumpD", "first_schedule_use": "PC 0x03 address calculation, then explicit MAC at PC 0x11"}
+    },
+    "0x04": {
+      "explicit": [
+        {"pc": "0x10", "operation": "MAC+ DIL*g04 -> ZERO+DOL", "DIL_request_pc": "0x0E", "result_commit_pc": "0x11"},
+        {"pc": "0x1A", "operation": "MAC+ DIL*g04 -> ZERO+DOL", "DIL_request_pc": "0x18", "result_commit_pc": "0x1B"},
+        {"pc": "0x2D", "operation": "MAC+ DIL*g04 -> ZERO+DOL", "DIL_request_pc": "0x2B", "result_commit_pc": "0x2E"},
+        {"pc": "0x47", "operation": "MAC+ DIL*g04 -> ZERO+DOL", "DIL_request_pc": "0x45", "result_commit_pc": "0x48"}
+      ],
+      "state_dependency": "Each MAC+ accumulates with the preceding MAC accumulator. The same instruction's ALU MOV MACH,DIL -> MACH commits one slot later and changes the MAC accumulator state used by following instructions; the complete fixed-point arithmetic must therefore be evaluated as the ordered instruction stream.",
+      "implicit_offset_use": {"pc": "0x04", "ram_mode": "dumpD", "first_schedule_use": "PC 0x04 address calculation, then explicit MAC at PC 0x10"}
+    },
+    "0x05": {
+      "explicit": [
+        {"pc": "0x0F", "operation": "MAC DIL*g05 -> ZERO", "DIL_request_pc": "0x0D", "result_commit_pc": "0x10"},
+        {"pc": "0x19", "operation": "MAC DIL*g05 -> ZERO", "DIL_request_pc": "0x17", "result_commit_pc": "0x1A"},
+        {"pc": "0x2C", "operation": "MAC DIL*g05 -> ZERO", "DIL_request_pc": "0x2A", "result_commit_pc": "0x2D"},
+        {"pc": "0x46", "operation": "MAC DIL*g05 -> ZERO", "DIL_request_pc": "0x44", "result_commit_pc": "0x47"}
+      ],
+      "state_dependency": "MAC without + replaces the internal MAC accumulator with this product; ZERO is a write-ignored destination, but the product remains in the accumulator. The following 0x04 MAC+ operation accumulates onto that internal result while also contributing to DOL.",
+      "implicit_offset_use": {"pc": "0x05", "ram_mode": "dumpD", "first_schedule_use": "PC 0x05 address calculation, then explicit MAC at PC 0x0F"}
+    }
+  },
+  "repeated_ordered_sequences": [
+    {"first_mac_pc": "0x0F", "second_mac_pc": "0x10", "state_update_pc": "0x11", "first_dil_request_pc": "0x0D", "second_dil_request_pc": "0x0E"},
+    {"first_mac_pc": "0x19", "second_mac_pc": "0x1A", "state_update_pc": "0x1B", "first_dil_request_pc": "0x17", "second_dil_request_pc": "0x18"},
+    {"first_mac_pc": "0x2C", "second_mac_pc": "0x2D", "state_update_pc": "0x2E", "first_dil_request_pc": "0x2A", "second_dil_request_pc": "0x2B"},
+    {"first_mac_pc": "0x46", "second_mac_pc": "0x47", "state_update_pc": "0x48", "first_dil_request_pc": "0x44", "second_dil_request_pc": "0x45"}
+  ],
+  "os_joint_write_relation": {
+    "observed_order": ["0x6E", "0x5B", "0x03", "0x04", "0x05"],
+    "evidence_status": "Small original OS 3.53 DECAY/LFD grid and six additional probes; not a complete formula.",
+    "sampled_relation": "In the sampled grid, 0x6E/0x03/0x04/0x05 tracked DECAY raw state; 0x5B high byte tracked LOW FREQ DECAY and low byte tracked DECAY raw state.",
+    "boundary": "The OS observation that these registers update as one ordered group does not make them independent coefficients. The listing shows they participate in shared MAC accumulator, DOL, state-register, and (for 0x03/0x04/0x05) implicit RAM-offset paths. No musical parameter semantics are assigned here."
+  },
+  "non_claims": [
+    "No reconstructed DECAY/LFD coefficient formula.",
+    "No claim that the five register writes are five independent controls.",
+    "No extrapolation outside the documented capture grid or across variations.",
+    "No plugin integration or hardware result."
+  ]
+}
