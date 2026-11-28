@@ -1413,6 +1413,39 @@
         "Later same-dispatch-key 7C/7D writes were excluded and not attributed.",
         "Directional display/raw observations remain separate from this raw-keyed register map."
       ]
+    },
+    "selector0b_cross_effect_rom_table_audit": {
+      "commit": "fdfd2f9",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR0B_ALL50_CAPTURE_ROM_CROSSCHECK_V1.json",
+      "sha256": "9b332ffe74bd3878ac7ee377f0df3e1496aef2cbac05df3aa340df62e2caa8e8",
+      "generator": "tools/original_os_reference/audit_selector0b_captured_transactions.py --compact",
+      "summary": {
+        "selector0b_dispatches": 49,
+        "gpr6a_destination_records": 32,
+        "other_destination_records": 17,
+        "gpr6a_direct_raw_output_comparisons": 30,
+        "rom_matches": 30,
+        "rom_mismatches": 0,
+        "missing_raw_or_output": 2,
+        "raw_outside_table": 0,
+        "effects_with_gpr6a_matches": 7
+      },
+      "effects": [
+        "ROM-02 44KHZ REVERB",
+        "ROM-03 ROOM REVERB",
+        "ROM-06 CHORUS+REVRB",
+        "ROM-07 PHASER+REVRB",
+        "ROM-08 FLANGER+REV",
+        "ROM-10 CHOR+REV+DDL",
+        "ROM-12 DIST+CHO+REV"
+      ],
+      "limits": [
+        "Only direct A6 reads at the selector handler are used as raw indices; display labels are not used.",
+        "Only selector0B targeting GPR6A is counted as DETUNE RATE candidate; other destinations are not mislabeled.",
+        "ROM match validates transform at observed raw values, not display/raw identity, DSP use, audio, or fidelity.",
+        "Two GPR6A rows lack a direct raw/output value pair."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
