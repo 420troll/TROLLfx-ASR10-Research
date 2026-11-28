@@ -1,0 +1,76 @@
+{
+  "schema": "trollfx.asr10.hall_gpr_microprogram_use.v1",
+  "scope": {
+    "program": "ROM-01 HALL REVERB, Variation 1",
+    "active_words": 89,
+    "question": "What decoded HALL microprogram instructions consume GPR 0x7C and 0x7D, and what signal path is directly visible?"
+  },
+  "provenance": {
+    "decoded_listing_private_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall-program-private.lst",
+    "decoded_listing_sha256": "569ff6c8f77e9ec5695bf64d956c7d86a6bb67339b3dbeec79bea2c12f0ef374",
+    "pc02_pipeline_analysis_private_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json",
+    "pc02_pipeline_analysis_sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7",
+    "consumer_cross_reference": "HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json",
+    "os_association_review": "HFD_02_0A_ASSOCIATION_REVIEW_V1.json"
+  },
+  "explicit_consumers": {
+    "0x7D": [
+      {
+        "pc": "0x01",
+        "decoded_mac": "MAC g7d * SER0R -> +DOL",
+        "alu": "MOV ZERO,ZERO -> ZERO",
+        "ram_mode": "dumpD",
+        "direct_dataflow": "GPR 0x7D scales SER0R in a MAC operation whose decoded destination includes DOL."
+      },
+      {
+        "pc": "0x08",
+        "decoded_mac": "MAC+ g7d * SER0L -> +DOL",
+        "alu": "MOV g69,g79 -> g69",
+        "ram_mode": "dumpD",
+        "direct_dataflow": "GPR 0x7D scales SER0L in a MAC operation whose decoded destination includes DOL."
+      }
+    ],
+    "0x7C": [
+      {
+        "pc": "0x04",
+        "decoded_mac": "MAC g7c * SER0R -> +DOL",
+        "alu": "ADD g6b,MACH -> g6b",
+        "ram_mode": "dumpD",
+        "direct_dataflow": "GPR 0x7C scales SER0R in a MAC operation whose decoded destination includes DOL."
+      },
+      {
+        "pc": "0x0C",
+        "decoded_mac": "MAC g7c * SER0L -> +DOL",
+        "alu": "MOV ZERO,ZERO -> ZERO",
+        "ram_mode": "dumpD",
+        "direct_dataflow": "GPR 0x7C scales SER0L in a MAC operation whose decoded destination includes DOL."
+      }
+    ]
+  },
+  "topology_inference": {
+    "finding": "The decoded schedule applies each of 0x7C and 0x7D to both SER0R and SER0L at separate instruction slots, with DOL named as the MAC destination. This supports describing them as coefficient-weighted SER0 contributions to the DOL path in this program image.",
+    "confidence": "Decoded operand/destination topology is direct static evidence; 'input mix' or any musical purpose is only a functional interpretation.",
+    "not_established": [
+      "SER0's user-facing source identity or whether it represents dry input, an effect send, or another routed signal.",
+      "Whether these coefficients perform wet/dry mixing, input gain, routing, a stability ramp, or another musical function.",
+      "Why the OS selector-02 setup/edit paths write the registers, or how those writes affect audible HALL output.",
+      "Any relationship between 0x7C/0x7D and HFD."
+    ]
+  },
+  "contrast_with_hfd_candidate_group": {
+    "registers": ["0x6C", "0x6D"],
+    "decoded_consumers": [
+      {"pc": "0x28", "operation": "MAC DIL * g6c -> ZERO"},
+      {"pc": "0x29", "operation": "MAC+ g64 * g6d -> g64"},
+      {"pc": "0x55", "operation": "MAC DIL * g6c -> ZERO"},
+      {"pc": "0x56", "operation": "MAC+ g61 * g6d -> g61"}
+    ],
+    "interpretation": "The 6C/6D consumer operands and destinations differ from the SER0-to-DOL path of 7C/7D. This structural distinction does not by itself establish HFD semantics; the HFD OS association is separately bounded in HFD_02_0A_ASSOCIATION_REVIEW_V1.json."
+  },
+  "conclusion": "Static program evidence shows 0x7C/0x7D are used as multipliers on SER0 right/left inputs in MAC instructions with DOL destinations. It is not enough to assign a musical label, identify SER0 as dry audio, or call these HFD coefficients.",
+  "limitations": [
+    "No proprietary instruction bytes, program payload, ROM, or manual content are embedded.",
+    "The microprogram decode and pipeline timing are emulator/static-analysis evidence, not a new hardware capture.",
+    "No audio perturbation was run to establish audibility or coefficient sensitivity."
+  ]
+}
