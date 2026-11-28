@@ -1,3 +1,5 @@
+> **Superseded static decode:** The prior OS-floppy-payload import at `0xFFF80000` was the wrong image for runtime code at `0xFFF97A2C`. The captured HFD dispatch and host-write records below remain valid evidence, but the static handler transcription and helper conclusions in this historical note are invalid. See [the corrected boot-ROM revalidation](HALL_SELECTOR0A_BOOTROM_REVALIDATION_V1.md), which uses the interleaved boot ROM (SHA-256 `fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf`). Historical text is retained for auditability.
+
 # HALL HI FREQ DAMPING selector-0A handler trace
 
 This note correlates the existing OS 3.53 HFD `31 -> 32` capture with the original OS payload at the directly observed handler entry `0xFFF97A2C`. It identifies the callback wrapper and ordered host writes, but does **not** recover the coefficient arithmetic: the called helper bodies are outside the imported OS payload.

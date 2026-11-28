@@ -1,0 +1,279 @@
+{
+  "schema": "asr10.original_os.selector_handler_revalidation.v1",
+  "status": "canonical_correct_bootrom_decode",
+  "os_version": "3.53",
+  "effect": "ROM-01 HALL REVERB",
+  "variation": 1,
+  "scope_note": "Revalidates the selector-0A HFD and HI FREQ BANDWIDTH paths and the origin of 7C/7D writes in a matched HFD capture. Static transformation is exact for legal raw bytes 0..127; display-to-raw conversion is outside this result.",
+  "code_image": {
+    "kind": "interleaved boot ROM",
+    "local_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "architecture": "Motorola 68000 big-endian",
+    "ghidra_version": "12.1.4"
+  },
+  "selector_0A": {
+    "handler_entry": "0xFFF97A2C",
+    "handler_bytes_sha256": "398344e1104b46d83c27bc450d01c71562b8d087fdf06159d73fe0800d1431f7",
+    "instructions": [
+      {
+        "pc": "0xFFF97A2C",
+        "op": "MOVEQ #0,D2"
+      },
+      {
+        "pc": "0xFFF97A2E",
+        "op": "MOVE.B (A6),D2b"
+      },
+      {
+        "pc": "0xFFF97A30",
+        "op": "SWAP D2"
+      },
+      {
+        "pc": "0xFFF97A32",
+        "op": "MOVE.B (A2)+,D1b"
+      },
+      {
+        "pc": "0xFFF97A34",
+        "op": "JSR 0xFFFF8030",
+        "return_pc": "0xFFF97A38"
+      },
+      {
+        "pc": "0xFFF97A38",
+        "op": "MOVEQ #0,D2"
+      },
+      {
+        "pc": "0xFFF97A3A",
+        "op": "MOVE.B (A6),D2b"
+      },
+      {
+        "pc": "0xFFF97A3C",
+        "op": "SWAP D2"
+      },
+      {
+        "pc": "0xFFF97A3E",
+        "op": "NEG.L D2"
+      },
+      {
+        "pc": "0xFFF97A40",
+        "op": "ADD.L #0x7FFFFF,D2"
+      },
+      {
+        "pc": "0xFFF97A46",
+        "op": "MOVE.B (A2)+,D1b"
+      },
+      {
+        "pc": "0xFFF97A48",
+        "op": "JSR 0xFFFF8030",
+        "return_pc": "0xFFF97A4C"
+      },
+      {
+        "pc": "0xFFF97A4C",
+        "op": "RTS"
+      }
+    ],
+    "transform": {
+      "input": "unsigned byte RAM[A6]",
+      "first_write": "payload24 = raw << 16",
+      "second_write": "payload24 = 0x7FFFFF - (raw << 16)",
+      "scope": "descriptor raw domain 0x00..0x7F",
+      "note": "The handler reads two consecutive target GPR bytes from A2 and writes those targets in that order. No helper arithmetic is needed for this transform."
+    },
+    "parameters": [
+      {
+        "name": "HI FREQ DAMPING",
+        "descriptor_a3": "0x02A4F6",
+        "state_address": "0x02A6F0",
+        "descriptor_stream_bytes": "0A 6D 6C 00",
+        "selector": "0x0A",
+        "target_gpr_order": [
+          "0x6D",
+          "0x6C"
+        ],
+        "display_to_raw_evidence": "Existing OS trace pairs display 31/32 with raw 0x28/0x29. The full display conversion is not inferred here.",
+        "runtime_samples": [
+          {
+            "display": 32,
+            "raw": "0x29",
+            "gpr_values": [
+              "0x6D=0x290000",
+              "0x6C=0x56FFFF"
+            ],
+            "trace": "run-03 panel pilot transaction 7 (up)",
+            "first_dsp_use": {
+              "gpr": "0x6D",
+              "frame": 1000394,
+              "value": "0x290000"
+            },
+            "second_dsp_use": {
+              "gpr": "0x6C",
+              "frame": 1000399,
+              "value": "0x56FFFF"
+            }
+          },
+          {
+            "display": 31,
+            "raw": "0x28",
+            "gpr_values": [
+              "0x6D=0x280000",
+              "0x6C=0x57FFFF"
+            ],
+            "trace": "run-03 panel pilot transaction 8 (down)",
+            "first_dsp_use": {
+              "gpr": "0x6D",
+              "frame": 1008501,
+              "value": "0x280000"
+            },
+            "second_dsp_use": {
+              "gpr": "0x6C",
+              "frame": 1008503,
+              "value": "0x57FFFF"
+            }
+          },
+          {
+            "display_transition": "31 -> 32",
+            "raw_transition": [
+              "0x28",
+              "0x29"
+            ],
+            "gpr_values": [
+              "0x6D=0x280000, 0x6C=0x57FFFF",
+              "0x6D=0x290000, 0x6C=0x56FFFF"
+            ],
+            "trace": "separate accepted single-edit CPU trace"
+          }
+        ],
+        "descriptor_raw_bounds": [
+          "0x00",
+          "0x7F"
+        ],
+        "bounds_source": "local Pass B FxESP descriptor analysis; bounds describe raw byte, not LCD display range"
+      },
+      {
+        "name": "HI FREQ BANDWIDTH",
+        "descriptor_a3": "0x02A502",
+        "state_address": "0x02A6F1",
+        "descriptor_stream_bytes": "0A 02 00 00",
+        "selector": "0x0A",
+        "target_gpr_order": [
+          "0x02",
+          "0x00"
+        ],
+        "display_to_raw_evidence": "Existing OS trace pairs display 86/87 with raw 0x70/0x6F respectively; this local inverse direction is not generalized.",
+        "runtime_samples": [
+          {
+            "display_transition": "86 -> 87",
+            "raw_transition": [
+              "0x70",
+              "0x6F"
+            ],
+            "gpr_values": [
+              "0x02=0x700000",
+              "0x00=0x0FFFFF"
+            ],
+            "trace": "run-03 panel pilot transaction 9 (up)",
+            "dsp_uses": [
+              {
+                "gpr": "0x02",
+                "frame": 1032458,
+                "value": "0x700000"
+              },
+              {
+                "gpr": "0x00",
+                "frame": 1032461,
+                "value": "0x0FFFFF"
+              }
+            ]
+          },
+          {
+            "display_transition": "87 -> 86",
+            "raw_transition": [
+              "0x6F",
+              "0x70"
+            ],
+            "gpr_values": [
+              "0x02=0x6F0000",
+              "0x00=0x10FFFF"
+            ],
+            "trace": "run-03 panel pilot transaction 10 (down)",
+            "dsp_uses": [
+              {
+                "gpr": "0x02",
+                "frame": 1040557,
+                "value": "0x6F0000"
+              },
+              {
+                "gpr": "0x00",
+                "frame": 1040561,
+                "value": "0x10FFFF"
+              }
+            ]
+          }
+        ],
+        "descriptor_raw_bounds": [
+          "0x00",
+          "0x7F"
+        ],
+        "bounds_source": "local Pass B FxESP descriptor analysis; bounds describe raw byte, not LCD display range"
+      }
+    ]
+  },
+  "gpr_7c_7d_attribution": {
+    "conclusion": "Observed GPR 0x7C/0x7D writes in the HFD matched capture are not selector-0A outputs. They return from the distinct selector-0x02 handler at PCs 0xFFF9790E and 0xFFF97920, and its stream contains target bytes 0x7C,0x7D.",
+    "selector_02_handler": "0xFFF978F4",
+    "handler_bytes_sha256": "b07e8c6210bfdac62db61073503557655c26aa0829ecf77dacb199ffca0e8ca7",
+    "handler_instructions": [
+      "MOVEQ #0,D2",
+      "MOVE.B (A6),D2b",
+      "ADD.W D2w,D2w",
+      "MOVEA.L #0xFFFBAB02,A1",
+      "MOVE.W D2w,-(SP)",
+      "MOVE.W (A1,D2w),D2w",
+      "LSL.L #8,D2",
+      "MOVE.B (A2)+,D1b",
+      "JSR 0xFFFF8030 ; return 0xFFF9790E",
+      "MOVE.W #0x00FE,D2w",
+      "SUB.W (SP)+,D2w",
+      "MOVE.W (A1,D2w),D2w",
+      "LSL.L #8,D2",
+      "MOVE.B (A2)+,D1b",
+      "JSR 0xFFFF8030 ; return 0xFFF97920",
+      "RTS"
+    ],
+    "runtime_observation": {
+      "trace": "matched HFD single_31to32 log",
+      "sample_gprs": [
+        "0x7C",
+        "0x7D"
+      ],
+      "snapshot_example": "A2 stream includes `02 7C 7D`; first GPR 0x7C call has stack return 0xFFF9790E, second GPR 0x7D call has stack return 0xFFF97920. The contemporaneous `a3p8=0A6D6C00` field is stale parameter context and does not override the callback return PCs/stream bytes."
+    },
+    "scope": "Selector-0A consumes and writes only its two descriptor target bytes (6D/6C or 02/00). Selector-02 attribution applies to these captured 7C/7D calls; it does not establish all possible 7C/7D uses."
+  },
+  "runtime_evidence": {
+    "run03_log": {
+      "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log",
+      "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991"
+    },
+    "run03_json": {
+      "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.json",
+      "sha256": "b1422d0d4809a84d8785c8a4ad413e7b4d411cd6ddfbb028868d0ce6fa3cda6e"
+    },
+    "hfd_accepted_pair_log": {
+      "path": "/home/gamer/research/private-results/asr10-hfd-dispatch-cpu-20261127/final-pair/single_31_to32/single_31_to32.log",
+      "sha256": "cb9fc2482e6c83d3fcecf9ecf8dbf07e73894128506d77e092a9761113b89233"
+    },
+    "descriptor_report": {
+      "path": "/home/gamer/research/private-results/asr10-pass-b-fxesp-descriptor-analysis-20261127/REPORT.md",
+      "sha256": "0a3a7021acf44151b45cb9d6bfdf876a18f970700d419d2d71f3071249a88a06"
+    },
+    "runtime_validation": "For each parameter, existing OS runtime logs record selector 0A, table target FFF97A2C, A6 state byte, dispatcher target bytes, host request/commit and subsequent DSP-use matching committed value. No new captures were run."
+  },
+  "limits": [
+    "The raw-byte-to-GPR transformation is recovered exactly from boot-ROM instructions and applies within descriptor range 0..127.",
+    "Display-to-raw mappings are not fully recovered by this artifact; only the cited adjacent raw/display samples are tied.",
+    "The artifact does not establish original units, perceptual response, or complete audio fidelity.",
+    "The selector-02 7C/7D context is established for the captured runtime writes, not generalized beyond them."
+  ],
+  "supersedes": "docs/firmware_parameter_engine/HALL_HFD_SELECTOR0A_HANDLER_V1.md and corresponding JSON static-code section; prior runtime traces/writes remain evidence, but prior disassembly provenance was invalid because the floppy payload was incorrectly mapped at 0xFFF80000."
+}

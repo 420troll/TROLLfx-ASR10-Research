@@ -1,4 +1,9 @@
 {
+  "status": "superseded_static_source_mapping_invalid_runtime_capture_facts_retained",
+  "superseded_by": "docs/firmware_parameter_engine/HALL_SELECTOR0A_BOOTROM_REVALIDATION_V1.json",
+  "static_handler_decode_valid": false,
+  "supersession_reason": "The OS floppy payload was incorrectly mapped as code at 0xFFF80000; FFF97A2C runtime code is in the interleaved boot ROM. Preserve this historical artifact, but do not rely on its static disassembly.",
+  "correct_code_image": {"path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin", "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf", "mapped_base": "0xFFF80000"},
   "schema": "asr10.original_os.parameter_handler_trace.v1",
   "effect": "ROM-01 HALL REVERB",
   "variation": 1,
