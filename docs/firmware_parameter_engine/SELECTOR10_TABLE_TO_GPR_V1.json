@@ -1,0 +1,95 @@
+{
+  "schema": "asr10.original_os_selector_mapping.v1",
+  "selector": "0x10",
+  "title": "One-entry ROM table lookup and streamed GPR write",
+  "classification": {
+    "reusable_transform": true,
+    "operation_kind": "table lookup plus fixed shift",
+    "trampoline_or_indirect_dispatch": false,
+    "formula": "output = uint16(table[uint8(raw_at_A6)]) << 8",
+    "output_count": 1,
+    "evidence_scope": "correct boot-ROM static decode and three representative runtime values confirmed through request, commit, and DSP first-use"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "processor_language": "68000:BE:32:default",
+    "ghidra_version": "12.1.4",
+    "handler_start": "0xFFF97A86",
+    "handler_end_exclusive": "0xFFF97A9E",
+    "handler_length_bytes": 24,
+    "handler_sha256": "cbdab68095e763918f5fda7f30fb94b64c35506e631c45acfd0787ff96f8e2ad",
+    "table_start": "0xFFFBA902",
+    "table_end_exclusive": "0xFFFBAB02",
+    "table_length_bytes": 512,
+    "table_entries_u16": 256,
+    "table_sha256": "51b710b77d325ef283b7347367dfeef5187894e2406bd5e15883f48ac1696ce8"
+  },
+  "static_handler": {
+    "raw_source": "zero-extended byte at A6",
+    "table_byte_index": "2*raw",
+    "table_word_endianness": "big-endian",
+    "post_lookup_transform": "left shift by 8 in D2",
+    "destination_source": "one byte from (A2)+",
+    "host_write_helper": "0xFFFF8030",
+    "clamp_in_handler": false,
+    "legal_raw_domain": "not established; the table supplies 256 words"
+  },
+  "runtime_artifact": {
+    "transaction_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+    "transaction_sha256": "e399b58ac6d5009c73a5510620b91de6bb9898bac3ddaab9dbac833c8b3134c0",
+    "scope": "factory slot 11, Variation 1; temporal panel join is not used to infer parameter semantics",
+    "cases": [
+      {
+        "dispatch_index": 5,
+        "a3_plus_8_prefix": "0x108900FF",
+        "handler_target": "0xFFF97A86",
+        "a6": "0x0002B910",
+        "raw_byte": "0x6E",
+        "destination_gpr": "0x89",
+        "table_word_address": "0xFFFBA9DE",
+        "table_word": "0x4E79",
+        "output": "0x4E7900",
+        "request_commit_first_dsp_use_match": true,
+        "request_cycle": 710605344,
+        "commit_frame": 1442270,
+        "first_dsp_use_cycle": 710605386,
+        "first_dsp_use_frame": 1442271
+      },
+      {
+        "dispatch_index": 6,
+        "a3_plus_8_prefix": "0x108F00FF",
+        "raw_byte": "0x60",
+        "destination_gpr": "0x8F",
+        "table_word_address": "0xFFFBA9C2",
+        "table_word": "0x3472",
+        "output": "0x347200",
+        "request_commit_first_dsp_use_match": true
+      },
+      {
+        "dispatch_index": 7,
+        "a3_plus_8_prefix": "0x109900FF",
+        "raw_byte": "0x2A",
+        "destination_gpr": "0x99",
+        "table_word_address": "0xFFFBA956",
+        "table_word": "0x05E2",
+        "output": "0x05E200",
+        "request_commit_first_dsp_use_match": true
+      }
+    ]
+  },
+  "coordinator_triage": {
+    "effects": 20,
+    "field_labels": 20,
+    "writes": 149,
+    "interpretation": "shared handler reuse counts only; effect and parameter semantics are not inferred"
+  },
+  "limits": [
+    "The musical parameter identity and legal range for each invocation are not established.",
+    "The transform is verified for three raw values only; no full lookup-table behavior claim is made.",
+    "The table words and handler are local original firmware evidence; copyrighted payload is not copied into the repository.",
+    "No new capture or sweep was run."
+  ]
+}
