@@ -1,0 +1,94 @@
+{
+  "schema": "asr10.hall_bandwidth_microprogram_gpr_cross_reference.v1",
+  "title": "HALL BANDWIDTH GPR 02 and GPR 00 dataflow cross-reference",
+  "status": "instruction and emulator-pipeline dataflow established; complete audible role unresolved",
+  "scope": {
+    "program": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "active_instruction_slots": 89,
+    "focus": ["GPR 0x02", "GPR 0x00"],
+    "semantic_boundary": "Explains decoded consumers and model timing only; does not assign an undocumented signal name or prove the parameter's audible contribution."
+  },
+  "bandwidth_os_write_sample": {
+    "effect_slot": 1,
+    "control_label": "HI FREQ BANDWIDTH",
+    "display_transition": "50 to 51",
+    "variation": 1,
+    "selector": "0x0A",
+    "handler": "0xFFF97A2C",
+    "observed_a6_state_byte": "0x41",
+    "ordered_gpr_writes": [
+      {"gpr": "0x02", "value24": "0x410000", "cycle": 480904946, "frame": 966670},
+      {"gpr": "0x00", "value24": "0x3EFFFF", "cycle": 480906328, "frame": 966673}
+    ],
+    "pair_relation": {
+      "observed_sum": "0x7FFFFF",
+      "known_selector0a_transform": "GPR02 = raw<<16; GPR00 = 0x7FFFFF - (raw<<16)",
+      "meaning": "The values form an exact complementary Q23 pair for this captured selector-0A state byte. This is the handler's arithmetic relation, not a claim that the control is exclusively responsible for both DSP roles."
+    },
+    "source_evidence": "A3=0x02A502, A3+8 stream 0A 02 00 00; A6=0x02A6F1. This capture records the byte as state context and the adjacent edit, without independently assigning its LCD conversion."
+  },
+  "gpr02_microprogram_path": {
+    "program_counter": "0x02",
+    "instruction_word": "0xEE7BFFFF9168",
+    "decoded_instruction": "MOV ZERO,ZERO -> ZERO; MAC+ g7B*SER2R -> +DOL; RAM mode dumpD/read-delay",
+    "explicit_alu_operand": false,
+    "explicit_mac_operand": false,
+    "implicit_consumer": "Every slot's GPR[PC] is the RAM OFFSET GPR when its RAM control requests memory; PC02 therefore consumes GPR02 for address generation, independent of ALU/MAC operands.",
+    "ram_control": {
+      "bits": "0b101",
+      "mode": "read delay line / dump FIFO",
+      "address_model": "DBASE + GPR02 offset, delay-length wrap, then MEMSIZ mask"
+    },
+    "microprogram_timing": {
+      "model": "MAME ES5510 pipeline model",
+      "ram_read_latency": "two instruction slots",
+      "pc02_result_arrives_at": "PC04 DIL stage",
+      "pc04_dil_use": false,
+      "next_read": "PC03 issues another delay read that arrives at PC05 before any later DIL consumer",
+      "conclusion": "No DIL arithmetic consumer of the PC02 read result was found in this 89-slot schedule. The offset is consumed for an address request, but the returned sample's role is not explained by the decoded arithmetic schedule."
+    },
+    "reconstructed_address_examples": [
+      {"gpr02": "0x6E0000", "modeled_word": "0x4A8E", "phase_ambiguity_words": ["0x4A8D", "0x4A8E"]},
+      {"gpr02": "0x700000", "modeled_word": "0x4C67", "phase_ambiguity_words": ["0x4C66", "0x4C67"]}
+    ],
+    "address_evidence_limit": "These are checkpoint/model reconstructions, not directly observed ESPRAM bus transactions; the source trace has no ESPRAM events."
+  },
+  "gpr00_microprogram_path": {
+    "explicit_consumers": [
+      {"program_counter": "0x27", "instruction_word": "0x005FFFFF9048", "operation": "MAC+ g5F*g00 -> g5F", "ram_control": "write D-RAM"},
+      {"program_counter": "0x54", "instruction_word": "0x005FFFFF9048", "operation": "MAC+ g5F*g00 -> g5F", "ram_control": "write D-RAM"}
+    ],
+    "direct_dataflow_conclusion": "GPR00 is an explicit MAC multiplier in two state-update slots of the decoded HALL program. Together with the captured selector-0A complementary pair, it is supported as the complement-side multiplier in this program state. Its exclusive musical function is not established.",
+    "other_role": "At PC00, the same register is also the implicit per-slot RAM offset GPR if that slot's RAM mode accesses memory."
+  },
+  "instruction_memory_control": {
+    "pc02_instruction_static_across_bandwidth_edits": true,
+    "observed_pc02_gpr_values": ["0x7C0000", "0x6E0000", "0x700000", "0x6F0000"],
+    "conclusion": "The captured edits changed GPR02 while PC02 instruction memory remained unchanged."
+  },
+  "confidence_and_limits": [
+    "The implicit GPR[PC] address-offset rule and RAM mode are decoded emulator/spec behavior, separate from explicit ALU/MAC operands.",
+    "The two-slot read latency and schedule scan are MAME/model evidence, not a new physical-silicon timing measurement.",
+    "There is no direct ESPRAM bus trace for the cited bandwidth probe; exact physical read address and returned data remain unconfirmed.",
+    "No PC02 DIL consumer was found in this captured schedule, but this does not prove the RAM transaction is inaudible or irrelevant through other timing/state effects.",
+    "GPR00 is explicitly multiplied at PCs 0x27 and 0x54; the complement relation is verified for the captured selector-0A value pair only as a formula/application mapping, not as a full parameter-to-audio interpretation.",
+    "No full display/raw map, coefficient units, or production VST/audio behavior is established here."
+  ],
+  "provenance": {
+    "tracked_artifacts": [
+      {"path": "docs/ASR10_FX_STUDIO_RESEARCH_HANDOFF_V1.json", "sha256": "faff3a145b8cddb4fc01079c37b918bd0ac9302304b209da90239c23ba118b6a", "role": "summarized microprogram consumers, timing, address reconstruction, limitations"},
+      {"path": "docs/hall_interaction_recovery/HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json", "sha256": "e4ca688bdbf7877b97884653bf39df947936af0a8012d73113195c94d6d020a3", "role": "GPR consumers, implicit per-PC offset rule, decoded slots"},
+      {"path": "docs/hall_interaction_recovery/HALL_BANDWIDTH_DISPATCH_50_TO_51_V1.json", "sha256": "bb277103a35f33742b508aebe08955a301a70cdba3c5057123c908481574434e", "role": "matched OS selector-0A dispatch and ordered GPR values"},
+      {"path": "docs/firmware_parameter_engine/SELECTOR0A_PAIRED_RAW_EXECUTABLE_REFERENCE_V1.json", "sha256": "6a8e608e44c475f8fb1f69da64bddc3220c34416fdfa36a5f60107b642807ad7", "role": "exact selector-0A paired transform and separate evidence limits"}
+    ],
+    "private_artifacts": [
+      {"path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_cross_reference.json", "sha256": "6126725b6b6c5b7bf2fce462b9cb6ba7377cddefa410118646fa36f2f4dd4fc9"},
+      {"path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json", "sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7"},
+      {"path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall-program-private.lst", "sha256": "569ff6c8f77e9ec5695bf64d956c7d86a6bb67339b3dbeec79bea2c12f0ef374"},
+      {"path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-bandwidth-adjacent/slot-01-hi-freq-bandwidth-report.json", "sha256": "658b0af848e44a67950cbef82617f795f82db587b74bc496afb8855451c87b69"}
+    ],
+    "source_pdf_hashes": {"specification_pdf": "0d3a8628a7604c65aa9cc1d6feb0b1f629cb3d0c980cc47f778aa79ec79080b7", "programming_guide_pdf": "997f40169912eb7ad6a4fec34e04e50e6339842205ecd576d5b33fa5c67101b4"},
+    "proprietary_program_bytes_included": false
+  }
+}
