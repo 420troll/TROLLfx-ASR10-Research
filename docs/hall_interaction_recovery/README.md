@@ -1,5 +1,11 @@
 # HALL joint parameter interaction evidence
 
+## HALL LOW FREQ DECAY signed display conversion
+
+`HALL_LFD_SIGNED_DISPLAY_CONVERTER_V1.json` and `tools/hall_lfd_reference.py` now recover the OS display conversion from captured instruction execution and the local verified OS 3.53 ROM table. `0x004A2C` emits the sign and takes the byte magnitude; `0x004A4A` indexes the 129-byte lookup table at `0xFFF825A9`. All 386 existing directional transitions and four separately recorded path starts match this conversion. The duplicate `+8` arrivals (`0x0A`/`0x0B`) and `-4` arrivals (`0xFA`/`0xFB`) are explained by lookup collisions; the editor stepper itself remains stateful. The original ROM payload and raw traces remain local. Focused validation: `python3 tools/hall_lfd_reference.py --validate-observations --validate-captures`.
+
+This resolves the previous signed display-converter gap documented in `HALL_LFD_SIGNED_STEPPER_FORMATTER_GAP_V1.json`. It does not resolve joint DECAY/LFD DSP coefficient calculation or establish behavior outside HALL Variation 1.
+
 The companion JSON records three short, deterministic ASR-10 OS 3.53 interaction probes. The probes answer a narrow question that separate one-parameter sweeps cannot: whether DECAY TIME and LOW FREQ DECAY independently write their overlapping GPRs.
 
 ## Finding: DECAY and LFD share a joint five-register block

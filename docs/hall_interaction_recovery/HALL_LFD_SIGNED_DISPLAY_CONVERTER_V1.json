@@ -1,0 +1,125 @@
+{
+  "schema": "asr10-os-hall-lfd-signed-display-converter-v1",
+  "effect": "HALL REVERB",
+  "variation": 1,
+  "parameter": "LOW FREQ DECAY",
+  "result": "The signed raw-byte to displayed-magnitude conversion is recovered from executed OS code and its ROM lookup table. This supersedes the earlier formatter-unresolved checkpoint.",
+  "raw_representation": {
+    "storage_address": "0x02A6EE (A6+1)",
+    "width_bits": 8,
+    "interpretation": "two's-complement signed byte",
+    "observed_descriptor_bounds": [-128, 127],
+    "observed_display_domain": [-99, 99]
+  },
+  "conversion": {
+    "kind": "sign prefix, byte negation for negative input, then unsigned magnitude lookup",
+    "sign_and_magnitude_routine": {
+      "cpu_address": "0x004A2C",
+      "captured_bytes_hex": "10166a0814fc002d4400600414fc002b4e75",
+      "disassembly": [
+        "move.b (A6),D0",
+        "bpl 0x004A38",
+        "move.b #'-',(A2)+",
+        "neg.b D0",
+        "bra 0x004A3C",
+        "move.b #'+',(A2)+",
+        "rts"
+      ]
+    },
+    "lookup_routine": {
+      "cpu_address": "0x004A4A",
+      "captured_bytes_hex": "207cfff825a9103000004e75",
+      "disassembly": [
+        "movea.l #0xFFF825A9,A0",
+        "move.b (A0,D0.w),D0",
+        "rts"
+      ]
+    },
+    "lookup_table": {
+      "cpu_start_address": "0xFFF825A9",
+      "rom_image_offset": "0x25A9",
+      "length_bytes": 129,
+      "index_domain": [0, 128],
+      "value_domain": [0, 99],
+      "sha256_of_129_bytes": "6f882f04dc5d38461e83c854aaf392b6d8805d7b6780061c96c8ae20fe0ed250",
+      "payload_included": false,
+      "reason_payload_omitted": "Original firmware remains local; consumers extract the table from the verified local OS ROM pair."
+    },
+    "reference_rule": "s = raw byte interpreted as signed 8-bit; display = (s < 0 ? -1 : +1) * table[abs(s)]"
+  },
+  "runtime_correlations": [
+    {
+      "transition": "+7 -> +8 via Up",
+      "raw_write": "0x09 -> 0x0A at PC 0x0050D8",
+      "raw_read": "0x0A from 0x02A6EE at PC 0x004A2C",
+      "lookup_read": "table index 10, CPU address 0xFFF825B3, value 8",
+      "formatted_output": "+8",
+      "digit_buffer_write": "ASCII '8' (0x38) written to RAM 0x000C84"
+    },
+    {
+      "transition": "+9 -> +8 via Down",
+      "raw_write": "0x0C -> 0x0B at PC 0x005080",
+      "raw_read": "0x0B from 0x02A6EE at PC 0x004A2C",
+      "lookup_read": "table index 11, CPU address 0xFFF825B4, value 8",
+      "formatted_output": "+8",
+      "digit_buffer_write": "ASCII '8' (0x38) written to RAM 0x000C84"
+    },
+    {
+      "transition": "-3 -> -4 via Down",
+      "raw_write": "0xFC -> 0xFB at PC 0x005080",
+      "raw_read": "0xFB from 0x02A6EE at PC 0x004A2C",
+      "negative_branch": "emit '-' then NEG.B converts 0xFB to magnitude 0x05",
+      "lookup_read": "table index 5, CPU address 0xFFF825AE, value 4",
+      "formatted_output": "-4",
+      "digit_buffer_write": "ASCII '4' (0x34) written to RAM 0x000C84"
+    }
+  ],
+  "directional_duplicate_result": {
+    "conclusion": "The display function is a deterministic sign-plus-table lookup for a given raw byte. The editing stepper is stateful; duplicate display values arise because distinct raw magnitudes collide in the ROM lookup table.",
+    "positive_example": {"display": 8, "up_arrival_raw": "0x0A", "down_arrival_raw": "0x0B", "table_values": [8, 8]},
+    "negative_example": {"display": -4, "up_arrival_raw": "0xFA", "down_arrival_raw": "0xFB", "table_values": [4, 4]}
+  },
+  "coverage_check": {
+    "observed_table_rows": 199,
+    "observed_directional_transitions": 386,
+    "distinct_directional_arrival_raw_bytes": 252,
+    "arrival_mapping_mismatches": 0,
+    "path_start_states_separately_checked": [
+      {"display": 6, "raw": "0x08"},
+      {"display": 99, "raw": "0x7F"},
+      {"display": 7, "raw": "0x09"},
+      {"display": -99, "raw": "0x80"}
+    ],
+    "note": "Existing ordered transition evidence includes transient byte writes. The 252 count covers distinct raw bytes in directional arrival columns only; it does not assert every byte is a stable selectable state."
+  },
+  "provenance": {
+    "os_version": "3.53",
+    "base_capture_tool_commit": "1d37a8cea37bf02d59086515bf0332345b11ee9d",
+    "temporary_instrumented_cli_sha256": "d9dc763db2af1cb19a7693220b2e8ac6c0762e56b0692fbc3db2c2b7e03bd382",
+    "instrumented_source_sha256": {
+      "src/asr10.cpp": "0e7cc0814035050056645bda0728be16e4ab0ca658f8fc07ff03df6e4f0d4d0b",
+      "src/cli.cpp": "d8be82cc5f8d1891e19bb8b1d165675ca2268cdaf6c251425ee3160052bdd992"
+    },
+    "private_rom_pair": {
+      "directory": "/home/gamer/OpenASR-run/roms/asr10booth",
+      "low_chip": {"file": "asr-648c-lo-1.5b.bin", "sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc"},
+      "high_chip": {"file": "asr-65e0-hi-1.5b.bin", "sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"}
+    },
+    "private_run_directory": "/home/gamer/research/private-results/asr10-lfd-formatter-trace-20261128",
+    "private_runs": [
+      {"id": "seven_to_eight_up", "log": "seven_to_eight_up.log", "log_sha256": "f8e854de1087be34877d51154fd9b90fa0d51736fc4c0856bc1a3f0f6890ad83", "ram": "seven_to_eight_up.ram", "ram_sha256": "d6eda203ea6a690aeb8e4043acac6da95de963d4ffa4507424d5e3a7a5bfc6b2"},
+      {"id": "nine_to_eight_down", "log": "nine_to_eight_down.log", "log_sha256": "43c538b5136266f6c4afd2d6b643d65c863704b9870732d20a8061315e06dac9", "ram": "nine_to_eight_down.ram", "ram_sha256": "d6eda203ea6a690aeb8e4043acac6da95de963d4ffa4507424d5e3a7a5bfc6b2"},
+      {"id": "minus4_down", "log": "minus4_down.log", "log_sha256": "4d04fb8751feca436397832bc4c2c64cd215622ce5313f57f38f1f7ca840258f", "ram": "minus4_down.ram", "ram_sha256": "32ed74103bd1387d99fa718f6f924ef566e84406c2b2d75eda2e0717be713ec3"}
+    ],
+    "existing_directional_table": {
+      "file": "HALL_LFD_DISPLAY_RAW_OBSERVATION_TABLE_V1.json",
+      "sha256": "ede519f0a3f0801e3ee55e3f78b366d139d2a9d0794765e794221441b18dce19"
+    },
+    "capture_scope": "Three narrow editor runs only: +7 to +8 Up, +9 to +8 Down, and -3 to -4 Down. No full sweep or audio rerun."
+  },
+  "limitations": [
+    "This recovers the original OS display conversion only. It does not recover the joint DSP coefficient calculations for LFD and DECAY.",
+    "The table payload is not included; the runnable reference extracts it from the locally held verified ROM pair.",
+    "Variation 1 is directly captured. Applicability to other HALL variations or other effects has not been established."
+  ]
+}
