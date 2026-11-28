@@ -1,0 +1,92 @@
+{
+  "schema": "asr10.original_os_selector_mapping.v1",
+  "selector": "0x01",
+  "title": "Raw byte shifted to host value bits 16-23",
+  "classification": {
+    "reusable_arithmetic_calculator": false,
+    "generic_transform": true,
+    "parameter_copy": false,
+    "operation": "unsigned raw-byte placement at bit offset 16 followed by one streamed host-register write",
+    "formula": "output = uint8(raw_at_A6) << 16",
+    "evidence_scope": "static handler body fully decoded; runtime host request/commit/DSP-use matches for raw 0x9D and 0x9E"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "processor_language": "68000:BE:32:default",
+    "ghidra_version": "12.1.4",
+    "handler_entry": "0xFFF9787C",
+    "body_end_exclusive": "0xFFF97888",
+    "body_length_bytes": 12,
+    "body_sha256": "1d770ecb9e18fa41a17772cd75958c95f684f4c822547499ecf5184b98f84eee"
+  },
+  "static_operation": {
+    "raw_state_source": "byte at A6",
+    "signedness": "unsigned byte; MOVEQ clears D2 before MOVE.B",
+    "streamed_destination_source": "byte at (A2)+",
+    "host_write_helper": "0xFFFF8030",
+    "writes_per_entry_invocation": 1,
+    "clamp_or_table_in_this_entry": false,
+    "legal_raw_domain": "not established by this entry"
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-40/slot-40-variation-1-transactions.json",
+    "trace_sha256": "8aa4db368a5c2a100875c6650dd0be503ee6a12e9b861e7318965cd7165f3c2c",
+    "effect_scope": "factory slot 40, Variation 1 capture; musical parameter identity not established here",
+    "panel_action": {
+      "target_label": "BUS1 MIX",
+      "before_display": "73",
+      "after_display": "74",
+      "correlation_caveat": "source joins panel and emulator events temporally; not every nearby event is proven caused by the UI action"
+    },
+    "invocation": {
+      "dispatch_pc": "0x000071C2",
+      "descriptor_a3_plus_8": "0x018900FF",
+      "handler": "0xFFF9787C",
+      "a6": "0x0002B90D",
+      "a2_destination_byte": "0x89"
+    },
+    "observed_raw_and_output_pairs": [
+      {
+        "raw_byte": "0x9D",
+        "expected_transform": "0x9D0000",
+        "host_request_gpr": "0x89",
+        "host_request_value": "0x9D0000",
+        "register_commit_match": true,
+        "dsp_use_match": true
+      },
+      {
+        "raw_byte": "0x9E",
+        "expected_transform": "0x9E0000",
+        "host_request_gpr": "0x89",
+        "host_request_value": "0x9E0000",
+        "register_commit_match": true,
+        "dsp_use_match": true
+      },
+      {
+        "raw_byte": "0x9D",
+        "transition": "reverse after 0x9E",
+        "expected_transform": "0x9D0000",
+        "host_request_gpr": "0x89",
+        "host_request_value": "0x9D0000",
+        "register_commit_match": true,
+        "dsp_use_match": true
+      }
+    ]
+  },
+  "coordinator_triage": {
+    "effects": 28,
+    "field_labels": 41,
+    "writes": 181,
+    "interpretation": "reuse count only; does not establish common musical semantics or legal range"
+  },
+  "limits": [
+    "Upstream byte calculation and parameter display conversion are not recovered by this entry.",
+    "The legal raw-state domain and any upstream clamp remain unknown.",
+    "Applicability of the transformation is established for captured invocations, not all effects in triage.",
+    "No new capture or sweep was run.",
+    "Adjacent entries at 0xFFF9788A, 0xFFF9789C, and 0xFFF978B0 implement different transforms and are outside this finding."
+  ]
+}
