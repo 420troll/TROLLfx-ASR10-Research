@@ -728,6 +728,26 @@
         "Complete normal panel handler-entry D/A/stack state is unavailable, so direct context is not claimed byte-identical to every OS invocation.",
         "Runs took place with UI display NO INST OR BANK FILES; no selected HALL audio or DSP-use confirmation."
       ]
+    },
+    "selector06_diffusion_probe": {
+      "commit": "3f7e52b73dee8859cddcf16d60b91558c5aeb1e8",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_DIFFUSION_SELECTOR06_DIRECT_CALL_V1.json",
+      "sha256": "6151f8d4c33216ad4f29223d1d0fe2beb0114c2b5cdd1b7f44010b00ebe26c03",
+      "direct_input_raw_byte": "41",
+      "ordered_outputs": [
+        "07=410000",
+        "09=BF0000",
+        "0A=5EFDFF",
+        "0B=33CC00",
+        "0C=CC3400",
+        "14=6B0A2A"
+      ],
+      "comparison": "Matches the existing HALL full-sweep six-write tuple for displayed 50->51; the raw input is not independently mapped to that display transition.",
+      "limitations": [
+        "First target trio 07/09/0A is present in the dispatch prefix; second targets 0B/0C/14 are correlated by host outputs and handler reads, not an independent bytewise RAM snapshot.",
+        "No DSP first-use claim."
+      ]
     }
   }
 }
