@@ -913,6 +913,19 @@
         "Observed dispatch-ID correlation is invalid for delayed writes; one retained ID reappeared 141597348 cycles later.",
         "Do not infer aggregate 47-effect applicability from the ranking alone."
       ]
+    },
+    "selector1c_1d_descriptor_helpers": {
+      "commit": "92e12c5",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR1C_1D_PARAMETER_DESCRIPTOR_HELPERS_V1.json",
+      "sha256": "02a6b9c624fedca4883c9e92bcf610d3a0e34ee0d3b1ca8c5db6aec5cd48be53",
+      "summary": "Paired OS parameter-descriptor/type lookup and value-field preparation routines; selector 1D offsets are shifted +8 from selector 1C. Both copy a 3-byte descriptor to an A1-relative output object and use conditional type/value callbacks.",
+      "runtime": "Existing capture groups 11\u201329 contain 19 windows per selector; zero ES5510 host requests and zero DSP-use events in those windows, with OS metadata writes present.",
+      "limits": [
+        "Not established as the complete LCD formatter.",
+        "Zero host writes in captured windows do not prove the routine never participates in an effect parameter calculation.",
+        "Applicability/causality not inferred from all50 reach ranking."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
