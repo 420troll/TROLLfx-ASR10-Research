@@ -1874,6 +1874,36 @@
         "Rejects unvalidated layouts, variations, and domains.",
         "No production/audio or other-variation claim."
       ]
+    },
+    "selector09_room_variation_transaction": {
+      "commit": "c9687fd",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR09_ROOM_FAMILY_TRANSACTION_V1.json",
+      "sha256": "6b2313c67be26c70c08fc6d42de04c8f7dc467825d92ba7dd098c1c8003c4d18",
+      "validator": "tools/firmware_parameter_engine/validate_selector09_room_transaction.py",
+      "scope": "ROM-14 SMALL ROOM / Variation 1 DECAY DEFINITION 26\u219227 and reverse edit.",
+      "observed": {
+        "descriptor": "09 00 45 FA",
+        "aligned_stream_start": "02BB38",
+        "context_A6": "02BA1A",
+        "stream_header": "0008 03D2",
+        "ordered_gprs": [
+          "71",
+          "72"
+        ],
+        "dsp_first_use_pcs": [
+          "06",
+          "07"
+        ],
+        "reverse_restore": true,
+        "matched_idle_host_writes": 0
+      },
+      "comparison": "Different downstream descriptor/context/output count from ROM-10 selector09 single-GPR initialization transaction; shared FFF97A0A trampoline.",
+      "limitations": [
+        "Full ROOM inline operation-body hash is unavailable; no valid same-execution CPU-visible memory snapshot was retained.",
+        "Flat RAM snapshots are invalid at these mapped addresses and are explicitly not used.",
+        "No formula or cross-effect semantic equivalence claim."
+      ]
     }
   },
   "firmware_decode_corrections": [
