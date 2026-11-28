@@ -1138,6 +1138,31 @@
         "Direct ESPRAM bus trace is absent; reconstructed memory addresses carry \u00b11-word phase ambiguity.",
         "Bandwidth identification is based on existing selector-0A captures, not a new sweep."
       ]
+    },
+    "hall_decay_lfd_microprogram_consumers": {
+      "commit": "d49f96bd0fc7012aa843b4ab86e7f2e4bc51ec0f",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_DECAY_LFD_GPR_CONSUMERS_V1.json",
+      "sha256": "a80e7e69199018ac0e4a8ab885c211cd07023c4ab90525af79d4b1f48bc7a195",
+      "register_consumers": {
+        "6E": "PC1F/4C multiplies g64/g61 into +DOL.",
+        "5B": "PC20/4D multiplies g65/g62 into +DOL; related state GPRs update at 2B/58.",
+        "03": "PC11/1B/2E/48 multiplies g5D into g5D; implicit RAM-offset use at PC03.",
+        "04": "PC10/1A/2D/47 multiplies DIL to ZERO+DOL; implicit offset PC04.",
+        "05": "PC0F/19/2C/46 multiplies DIL into accumulator with ZERO sink; implicit offset PC05."
+      },
+      "timing": "Captured DIL requests map N\u2192N+2; MAC/ALU results commit one slot later with shared accumulator interactions.",
+      "host_group_order": [
+        "6E",
+        "5B",
+        "03",
+        "04",
+        "05"
+      ],
+      "limits": [
+        "This is direct dataflow/pipeline evidence, not musical parameter semantics or coefficient formula.",
+        "Only sampled state correlation is in current evidence; no new capture."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
