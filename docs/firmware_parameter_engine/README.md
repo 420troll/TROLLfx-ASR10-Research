@@ -151,3 +151,11 @@ python3 -m unittest tests.parameter_controls.test_selector14_piecewise_bound_ref
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR14_PIECEWISE_BOUND_EXECUTABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector14_piecewise_bound_reference.py 0x19 0x19 0x8d
 ```
+
+`SELECTOR15_UNSIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json` models selector `15`'s unsigned multiply, logical longword right shift, low-word bias/increment, longword left shift, and low-24 host output. It intentionally accepts only the captured tuple `raw=19, GPR=68, scale=01FC, bias=0000`, which yields `006400` and matches the slot-8 request, commit, and DSP use. Bias meaning, legal range, and field semantics remain unresolved. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector15_unsigned_scale_bias_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR15_UNSIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector15_unsigned_scale_bias_reference.py 0x19 0x68 0x01fc 0
+```

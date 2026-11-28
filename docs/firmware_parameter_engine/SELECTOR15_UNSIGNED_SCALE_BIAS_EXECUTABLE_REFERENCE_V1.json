@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "selector": "15",
+  "title": "Unsigned byte scale with streamed word bias",
+  "classification": "exact-width executable reference restricted to one captured runtime tuple",
+  "source_evidence": {
+    "branch": "research/asr10-parameter-engine-hall-trace",
+    "commit": "819b35068da1e4cfa0f9f09e830b821341f07cc1",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR15_UNSIGNED_SCALE_BIAS_V1.json",
+    "artifact_sha256": "5525b4677b98a1bd020627b3de6e6f8e08765739031987dfa76ae1b1ac9e7de6",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF979F4",
+    "handler_sha256": "2c602c32717a04a742c88b57aa3c524221590ec1aa8f91eb284a66ca35f25063"
+  },
+  "handler": {
+    "instructions": [
+      {"pc": "FFF979F4", "instruction": "MOVE.B (A2)+,D1b"},
+      {"pc": "FFF979F6", "instruction": "MOVEQ #0,D2"},
+      {"pc": "FFF979F8", "instruction": "MOVE.B (A6),D2"},
+      {"pc": "FFF979FA", "instruction": "MULU.W (A2)+,D2"},
+      {"pc": "FFF979FC", "instruction": "LSR.L #7,D2"},
+      {"pc": "FFF979FE", "instruction": "ADD.W (A2)+,D2"},
+      {"pc": "FFF97A00", "instruction": "ADDQ.W #1,D2"},
+      {"pc": "FFF97A02", "instruction": "ASL.L #8,D2"},
+      {"pc": "FFF97A04", "instruction": "JSR $8030"},
+      {"pc": "FFF97A08", "instruction": "RTS"}
+    ],
+    "exact_width_behavior": [
+      "MOVEQ clears D2; MOVE.B raw zero-extends the unsigned input byte.",
+      "MULU.W uses the unsigned 16-bit scale word and produces a 32-bit product.",
+      "LSR.L #7 is a logical 32-bit right shift.",
+      "ADD.W adds the 16-bit stream bias modulo 2^16 to D2's low word, preserving the high word; ADDQ.W #1 wraps that low word only.",
+      "ASL.L #8 shifts the full D2 longword modulo 2^32; the host helper consumes its low 24 bits."
+    ],
+    "operation_stream_for_captured_tuple": ["15", "68", "01", "FC", "00", "00"],
+    "captured_tuple_only": {"raw_byte": "19", "destination_gpr": "68", "scale_word": "01FC", "bias_word": "0000"},
+    "other_inputs_or_biases_supported": false
+  },
+  "runtime_sample": {
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+    "sha256": "2bfc84b7f0374b8b8a0171c4684dadf28d4368390570129518c2222dc3794fb0",
+    "effect_slot": 8,
+    "variation": 1,
+    "transaction_context": "BUS1 REVERB MIX 25->26 temporal correlation only; no field-causality assignment",
+    "dispatch_cycles": 631202058,
+    "handler_target": "FFF979F4",
+    "calculation": {
+      "raw_unsigned": 25,
+      "scale_unsigned": 508,
+      "mulu_product32": "0000319C",
+      "lsr_l7": "00000063",
+      "bias_add_w": "00000063",
+      "addq_w": "00000064",
+      "asl_l8": "00006400",
+      "host_value24": "006400"
+    },
+    "destination_gpr": "68",
+    "host_request": "006400",
+    "register_commit": "006400",
+    "dsp_first_use": "006400",
+    "dsp_value_match": true
+  },
+  "limits": {
+    "additional_supported_input_points": 0,
+    "bias_semantics_established": false,
+    "legal_raw_domain": "not established",
+    "field_semantics": "not established",
+    "variation_or_cross_effect_applicability": "not established"
+  },
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector15_unsigned_scale_bias_reference.py",
+    "source_sha256": "6f35eb1ae963a0c56d1a06ac25e8c72c47aae1f17de16a754c886d300609777f",
+    "focused_test": "tests/parameter_controls/test_selector15_unsigned_scale_bias_reference.py",
+    "focused_test_sha256": "b57602349e6491095407e92eab41867462b0029265b206ad96705fdaab04e8de"
+  },
+  "proprietary_payloads_embedded": false
+}
