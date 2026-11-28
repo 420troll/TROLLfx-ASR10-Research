@@ -116,6 +116,8 @@ python3 tools/original_os_reference/selector08_reference.py 0x00
 
 `HALL_BANDWIDTH_MICROPROGRAM_GPR02_GPR00_CROSS_REFERENCE_V1.md` explains the captured selector-0A pair against the HALL Variation 1 instruction schedule. GPR02 is consumed as PC02's implicit delay-memory address offset, independently of ALU/MAC operands; the modeled read returns to DIL at PC04, with no DIL arithmetic consumer found in the 89-slot schedule. GPR00 is explicitly multiplied in the state update at PCs 27 and 54 and is complementary to GPR02 for the cited state. Physical ESPRAM transaction and audible role remain unresolved. See the hash-bound JSON for source details.
 
+`HALL_DETUNE_PREDELAY_MICROPROGRAM_CROSS_REFERENCE_V1.md` records explicit MAC uses of GPR6A/68 and implicit RAM-offset uses of GPR01/08. Under the two-slot model, the PC01 and PC08 reads reach the first DIL-consuming instructions at PC03 and PC0A, respectively. The DETUNE/PRE-DELAY labels remain capture associations; no coefficient formula or musical signal interpretation is claimed. Hash provenance and exact instruction words are in the JSON companion.
+
 `SELECTOR07_HALL_PREDELAY_EXECUTABLE_REFERENCE_V1.json` implements the exact 68000 word/long arithmetic for the two runtime-captured HALL Variation 1 streams at raw words `001E` and `001F`. It preserves the signed 16×16 multiplication, low-word-only additions and increment, 32-bit shift wrap, and 24-bit host value. The initial/up/down trace has both ordered GPR writes and DSP-use matches; the separate synthetic direct call reproduces only the GPR08 case at raw `001E`. This is not a full 0..500 model. Validate with:
 
 ```sh

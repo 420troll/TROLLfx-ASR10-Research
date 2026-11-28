@@ -1,0 +1,78 @@
+{
+  "schema": "asr10.hall_microprogram_parameter_register_cross_reference.v1",
+  "title": "HALL DETUNE and PRE-DELAY GPR consumer/pipeline cross-reference",
+  "status": "decoded direct dataflow and emulator-model pipeline timing; original signal semantics remain bounded",
+  "scope": {
+    "program": "ROM-01 HALL REVERB",
+    "variation": 1,
+    "program_slots": 89,
+    "registers": ["0x68", "0x6A", "0x01", "0x08"],
+    "purpose": "Annotate existing decoded instruction consumers; no new captures or DSP-parameter formulas."
+  },
+  "pipeline_model": {
+    "ram_latency": "RAM read issued at slot p reaches DIL at slot p+2 in the referenced MAME model.",
+    "alu_mac_latency": "ALU/MAC results use the simulator's one-slot pipeline ordering; current operands are read before prior-slot results commit.",
+    "implicit_offset": "A RAM-accessing instruction slot p uses GPR[p] as its RAM address offset, independently of explicit ALU/MAC operands.",
+    "source_class": "Decoded program plus MAME/spec model; not a new hardware timing capture."
+  },
+  "register_paths": [
+    {
+      "gpr": "0x01",
+      "observed_parameter_association": "HALL PRE-DELAY TIME (capture correlation)",
+      "explicit_alu_mac_operand_consumers": [],
+      "implicit_ram_slot": {"pc": "0x01", "instruction_word": "0xEA7DFFFF9128", "ram_mode": "dumpD", "address_offset_gpr": "0x01"},
+      "first_read_path": {"issued_at": "PC 0x01", "dil_arrival": "PC 0x03", "first_decoded_dil_use": {"pc": "0x03", "operation": "ALU MOV g66,DIL -> g66"}},
+      "interpretation": "GPR01 is used as the PC01 implicit RAM offset; its read data reaches a DIL-consuming instruction at PC03. No more specific physical meaning is inferred."
+    },
+    {
+      "gpr": "0x08",
+      "observed_parameter_association": "HALL PRE-DELAY TIME (capture correlation)",
+      "explicit_alu_mac_operand_consumers": [],
+      "implicit_ram_slot": {"pc": "0x08", "instruction_word": "0xEB7D79699168", "ram_mode": "dumpD", "address_offset_gpr": "0x08"},
+      "first_read_path": {"issued_at": "PC 0x08", "dil_arrival": "PC 0x0A", "first_decoded_dil_use": {"pc": "0x0A", "operation": "ALU MOV g67,DIL -> g67"}},
+      "interpretation": "GPR08 is used as the PC08 implicit RAM offset; its read data reaches a DIL-consuming instruction at PC0A. The pair's ordering/function is not inferred from these consumers alone."
+    },
+    {
+      "gpr": "0x6A",
+      "observed_parameter_association": "HALL DETUNE RATE (strong capture correlation; handler mapping not independently verified here)",
+      "explicit_alu_mac_operand_consumers": [
+        {"pc": "0x36", "instruction_word": "0x6A1C24599128", "alu": "MOV g59,g24 -> g59", "mac": "MAC g1C*g6A -> +DOL", "ram_mode": "dumpD", "implicit_offset_gpr": "0x36"},
+        {"pc": "0x39", "instruction_word": "0x6A1559419128", "alu": "MOV g41,g59 -> g41", "mac": "MAC g15*g6A -> +DOL", "ram_mode": "dumpD", "implicit_offset_gpr": "0x39"}
+      ],
+      "implicit_ram_slot": null,
+      "interpretation": "GPR6A is an explicit MAC multiplier in two DOL-accumulation slots. This describes instruction dataflow; it does not name the resulting signal."
+    },
+    {
+      "gpr": "0x68",
+      "observed_parameter_association": "HALL DETUNE AMT (strong capture correlation; handler mapping not independently verified here)",
+      "explicit_alu_mac_operand_consumers": [
+        {"pc": "0x37", "instruction_word": "0x1568F3150128", "alu": "ADD g15,MACH -> g15", "mac": "MAC g68*g15 -> +DOL", "ram_mode": "dumpD", "implicit_offset_gpr": "0x37"}
+      ],
+      "implicit_ram_slot": null,
+      "interpretation": "GPR68 is an explicit MAC multiplier in one DOL-accumulation slot. This is not proof of a particular musical signal or coefficient scaling."
+    }
+  ],
+  "direct_findings": [
+    "PRE-DELAY GPR01 and GPR08 have no explicit ALU/MAC references in this instruction schedule; their observed role is per-slot implicit RAM offset at PCs 01 and 08.",
+    "The first DIL consumers after those reads occur at PCs 03 and 0A under the two-slot emulator model.",
+    "DETUNE-associated GPR6A and GPR68 appear explicitly as MAC multipliers at the PCs listed above.",
+    "The GPR cross-reference's detune/pre-delay labels are capture associations. The exact parameter handler invocation, coefficient units, and original audio meaning are not established by this artifact."
+  ],
+  "provenance": {
+    "tracked_artifacts": [
+      {"path": "docs/hall_interaction_recovery/HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json", "sha256": "e4ca688bdbf7877b97884653bf39df947936af0a8012d73113195c94d6d020a3"},
+      {"path": "docs/ASR10_FX_STUDIO_RESEARCH_HANDOFF_V1.json", "sha256": "faff3a145b8cddb4fc01079c37b918bd0ac9302304b209da90239c23ba118b6a"}
+    ],
+    "private_artifacts": [
+      {"path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall-program-private.lst", "sha256": "569ff6c8f77e9ec5695bf64d956c7d86a6bb67339b3dbeec79bea2c12f0ef374", "role": "decoded PC instruction listing"},
+      {"path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/variation1_detune_predelay_handler_write_map.json", "sha256": "587191ce03ffc25b7b95595d60305c152f3c79959a3be203df595e52224e0d21", "role": "existing OS write-transition associations"},
+      {"path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json", "sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7", "role": "schedule-wide DIL consumers and pipeline timing method"}
+    ],
+    "decoder": "MAME ES5510::list_program",
+    "decoder_source_commit": "e29cb8aa507abe10e2117cba374ee0c61d2a90f4",
+    "decoder_source_blob": "6298510e2a86a7c98f103928c454e2ba310f1162",
+    "specification_pdf_sha256": "0d3a8628a7604c65aa9cc1d6feb0b1f629cb3d0c980cc47f778aa79ec79080b7",
+    "programming_guide_pdf_sha256": "997f40169912eb7ad6a4fec34e04e50e6339842205ecd576d5b33fa5c67101b4",
+    "private_program_bytes_included": false
+  }
+}
