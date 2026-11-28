@@ -885,6 +885,22 @@
       "audit_rows": 233,
       "conclusion": "Observation-window labels are computable; causal/raw-state classification is not. All 233 lack a Down trace and raw-state/dispatcher/cursor fields. Bounded replays show mixed changed and unchanged commits can occur in one window.",
       "minimum_next_capture": "Capture pre-edit and post-edit CPU-mapped raw parameter byte, selected parameter/cursor identity, dispatcher selector/handler, and separated ordered writes for matched Up, Down, and idle windows."
+    },
+    "hall_detune_reference": {
+      "commit": "bf3f94910957e9e2e797e5233be539bcca2760f5",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_DETUNE_REFERENCE_TABLES_V1.json",
+      "sha256": "0467832be6f0ea5250b1d6158b0a62e0268131bd8fdc9b95750f2704a79762a3",
+      "executable": "tools/original_os_reference/hall_detune_reference.py",
+      "coverage": {
+        "rate": "100 captured display-index entries, outputs in GPR6A; raw/display index directly aligned at 0x1A/0x1B only.",
+        "amount": "128 observed raw states map linearly as signed/raw * 0x80 to GPR68; direct handler points 0x0C and 0x0D."
+      },
+      "tests": "python3 -m unittest tests.parameter_controls.test_hall_detune_reference tests.parameter_controls.test_hall_detune_direct_call_probe (7 passed)",
+      "limitations": [
+        "No complete display conversion proof for raw state.",
+        "No DSP audio or production VST claim."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
@@ -1070,6 +1086,51 @@
       "limitations": [
         "First target trio 07/09/0A is present in the dispatch prefix; second targets 0B/0C/14 are correlated by host outputs and handler reads, not an independent bytewise RAM snapshot.",
         "No DSP first-use claim."
+      ]
+    },
+    "selector07_os_dispatch_trace": {
+      "routine": "FFF979CC selector 07 HALL PRE-DELAY",
+      "status": "Normal OS dispatcher trace with initial, up, and down edits; two ordered calls to same handler.",
+      "commit": "c2dae99",
+      "branch": "research/asr10-parameter-engine-hall-trace",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR07_HALL_PREDELAY_V1.json",
+      "sha256": "1d44c799b937534af19ab3a18990fd5f078377e50387fdd47b0bcd043ea50474",
+      "calls": [
+        {
+          "destination_gpr": "01",
+          "stream_offset": "4A67"
+        },
+        {
+          "destination_gpr": "08",
+          "stream_offset": "8501"
+        }
+      ],
+      "runtime_checked": [
+        {
+          "raw": "30",
+          "ordered_outputs": [
+            "4DEC00",
+            "888600"
+          ]
+        },
+        {
+          "raw": "31",
+          "ordered_outputs": [
+            "4E0A00",
+            "88A400"
+          ]
+        },
+        {
+          "raw": "30",
+          "ordered_outputs": [
+            "4DEC00",
+            "888600"
+          ]
+        }
+      ],
+      "dsp_use": "ESP_PARAM_DSP_USE confirms both GPR outputs applied for checked values.",
+      "limitations": [
+        "Only raw 30 and 31 are runtime matched; full 0..500 domain and other variations are not established."
       ]
     }
   },
