@@ -485,6 +485,43 @@
         "terminal_sentinel_reached": true
       },
       "comparison": "Matches the normal OS HALL Variation 1 selector-07 runtime output. Direct DSP first-use is not measured; normal-path first-use is recorded separately."
+    },
+    "selector03_decay_lfd_probe": {
+      "routine": "FFF9792C selector-03 HALL DECAY/LFD handler",
+      "commit": "a2ecf55e6a5d0c4c8b5840ab9ba49a467de9efb8",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR03_DECAY_LFD_DIRECT_CALL_V1.json",
+      "sha256": "82adf521d3c7434e7c1f84ea61ecf67ae6c726216f0cc01b328f56bf1afae864",
+      "accepted_captured_raw_pairs": [
+        {
+          "decay": "34",
+          "lfd": "08",
+          "writes": [
+            "6E=340000",
+            "5B=080034",
+            "03=340000",
+            "04=CC0000",
+            "05=6ADFFF"
+          ]
+        },
+        {
+          "decay": "35",
+          "lfd": "07",
+          "writes": [
+            "6E=350000",
+            "5B=070035",
+            "03=350000",
+            "04=CB0000",
+            "05=6A0DFF"
+          ]
+        }
+      ],
+      "conclusion": "Both fixed direct calls exactly match existing normal OS transaction outputs and reach a private terminal sentinel. GPR5B is directly observed as (LFD raw byte << 16) | DECAY raw byte for these two states.",
+      "limitations": [
+        "The probe is restricted to the two previously captured raw pairs.",
+        "This confirms packed state for these samples, not the complete joint coefficient formula or display-to-raw conversion.",
+        "Direct DSP first-use timing is unmeasured; normal trace timing remains separate."
+      ]
     }
   }
 }
