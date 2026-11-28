@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "selector": "0D",
+  "title": "Unsigned raw byte plus offset, signed stream scale, arithmetic shift",
+  "classification": "exact-width reference restricted to one captured input tuple",
+  "source_evidence": {
+    "branch": "research/asr10-parameter-engine-hall-trace",
+    "commit": "819b35068da1e4cfa0f9f09e830b821341f07cc1",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR0D_OFFSET_SCALE_ASR5_V1.json",
+    "artifact_sha256": "3acc16a7f511a06ae36d0b0b7ce20c73ed48f4af60fc85768374cd08faf30fc1",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF97A74",
+    "handler_sha256": "55356e275b2c94e0c946ce3eab6dfb1d094b6efdb0e27b363fcea63acc59691b"
+  },
+  "handler": {
+    "instructions": [
+      {"pc": "FFF97A74", "instruction": "MOVE.B (A2)+,D1"},
+      {"pc": "FFF97A76", "instruction": "MOVEQ #0,D2"},
+      {"pc": "FFF97A78", "instruction": "MOVE.B (A6),D2"},
+      {"pc": "FFF97A7A", "instruction": "ADDQ.W #8,D2"},
+      {"pc": "FFF97A7C", "instruction": "MULS.W (A2)+,D2"},
+      {"pc": "FFF97A7E", "instruction": "ASR.L #5,D2"},
+      {"pc": "FFF97A80", "instruction": "JSR $8030"},
+      {"pc": "FFF97A84", "instruction": "RTS"}
+    ],
+    "operation_stream_for_sample": ["0D", "90", "07", "F7"],
+    "width_and_sign_rules": [
+      "Raw is an unsigned byte zero-extended into D2.",
+      "ADDQ.W #8 changes only D2's low word; the captured byte plus eight has no word overflow.",
+      "MULS.W interprets D2's low word and the stream word as signed 16-bit operands and writes a signed 32-bit product.",
+      "ASR.L #5 is a signed arithmetic right shift of the full 32-bit product; host payload is its low 24 bits."
+    ],
+    "captured_tuple_only": {"raw_byte": "18", "destination_gpr": "90", "multiplier_word": "07F7"},
+    "negative_multiplier_behavior_validated": false,
+    "other_input_points_validated": false
+  },
+  "runtime_sample": {
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+    "sha256": "7ed35032cc75cd37548bba44c86ba0fcfa7fc539e1f2f5f9fbdc440a88261dbc",
+    "effect_slot": 6,
+    "variation": 1,
+    "transaction_context": "BUS1 REV AFTER CHOR 25->26 temporal correlation only",
+    "dispatch": {"cycles": 578400418, "target": "FFF97A74", "raw_byte": "18", "destination_gpr": "90", "multiplier_word": "07F7"},
+    "calculation": {"raw_plus_8": "20", "signed_product32": "0000FEE0", "asr_l5": "000007F7", "host_value24": "0007F7"},
+    "host_request": "0x0007F7",
+    "register_commit": "0x0007F7",
+    "dsp_first_use": "0x0007F7",
+    "dsp_value_match": true
+  },
+  "limits": {
+    "additional_supported_input_points": 0,
+    "negative_multiplier_behavior_validated": false,
+    "legal_raw_domain": "not established",
+    "field_or_bias_semantics": "not established",
+    "panel_label_causality": "not established"
+  },
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector0d_offset_scale_reference.py",
+    "source_sha256": "9e81c9347d6bebeafad219cf32ecca93fc8b05a0780137bc0158d0231751a4db",
+    "focused_test": "tests/parameter_controls/test_selector0d_offset_scale_reference.py",
+    "focused_test_sha256": "c59cb311cfa0c65e0ddfe05619647d35b4124ed9b718761f394f65c009190145"
+  },
+  "proprietary_payloads_embedded": false
+}

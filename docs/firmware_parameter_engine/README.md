@@ -159,3 +159,11 @@ python3 -m unittest tests.parameter_controls.test_selector15_unsigned_scale_bias
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR15_UNSIGNED_SCALE_BIAS_EXECUTABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector15_unsigned_scale_bias_reference.py 0x19 0x68 0x01fc 0
 ```
+
+`SELECTOR0D_OFFSET_SCALE_EXECUTABLE_REFERENCE_V1.json` models the one captured selector-0D tuple: raw `18`, destination `90`, signed stream multiplier `07F7`. It reproduces the 16-bit add-eight, signed multiply, arithmetic 32-bit shift, and low-24 output `0007F7`, matching request, commit, and DSP use. Other tuples and negative multiplier behavior are not evidenced; field/range semantics remain unknown. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector0d_offset_scale_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR0D_OFFSET_SCALE_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector0d_offset_scale_reference.py 0x18 0x90 0x07f7
+```
