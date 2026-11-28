@@ -95,3 +95,11 @@ python3 -m json.tool docs/firmware_parameter_engine/SELECTOR0E_CONDITIONAL_BRANC
 python3 -m unittest tests.parameter_controls.test_selector0f_reference
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR0F_CONDITIONAL_BRANCH_DIRECT_CALL_V1.json >/dev/null
 ```
+
+`SELECTOR08_MASKED_COMPLEMENTARY_TABLE_REFERENCE_V1.json` records selector `08`'s full 8-bit input-to-index arithmetic and the existing slot-25 runtime pair. The mask maps all byte inputs to even complementary table byte offsets in `0x00..0xFE`, but this does not establish the parameter's legal raw range. At the captured raw `0x00`, the ordered writes `08=5B1100`, `00=59F200` match requests, commits, and DSP-use observations. The panel label is only temporally associated; no field meaning is assigned. The reference module's full-domain tests use synthetic table readers, while its CLI embeds only the two exact raw-zero table words. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector08_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR08_MASKED_COMPLEMENTARY_TABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector08_reference.py 0x00
+```

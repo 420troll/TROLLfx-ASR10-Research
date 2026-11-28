@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "selector": "08",
+  "title": "Selector 08 masked complementary table lookup",
+  "classification": "executable handler reference; full byte-input index arithmetic, one exact runtime output pair",
+  "firmware": {
+    "os": "3.53",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF978B0",
+    "handler_bytes_sha256": "99ba64268ca2358c3d1b54e2e15c0a058285b7d4833f9a7e49320c73698ff35a",
+    "shared_pair_path": "FFF97900..FFF97920",
+    "shared_pair_sha256": "b7c45cb3d17e65273486d62c6652e6582a971ffe35905d04eb4977d2f85b3d81",
+    "table_base": "FFFBAA02",
+    "table_bytes_sha256": "fb9b4a640c185c4f5be2d43f4e12d840603c5a4b2322f8fb23142a65bda94cbf"
+  },
+  "decoded_operation": {
+    "instructions": [
+      {"pc": "FFF978B0", "instruction": "MOVEQ #0,D2"},
+      {"pc": "FFF978B2", "instruction": "MOVE.B (A6),D2b"},
+      {"pc": "FFF978B4", "instruction": "ADD.W #0x0080,D2"},
+      {"pc": "FFF978B8", "instruction": "AND.W #0x00FE,D2"},
+      {"pc": "FFF978BC", "instruction": "MOVEA.L #0xFFFBAA02,A1"},
+      {"pc": "FFF978C2", "instruction": "BRA.W FFF97900", "bytes": "60 00 00 3C"},
+      {"pc": "FFF97900", "instruction": "MOVE.W D2w,-(SP)"},
+      {"pc": "FFF97902", "instruction": "MOVE.W (A1,D2.W),D2w"},
+      {"pc": "FFF97906", "instruction": "LSL.L #8,D2"},
+      {"pc": "FFF97908", "instruction": "MOVE.B (A2)+,D1b"},
+      {"pc": "FFF9790A", "instruction": "JSR $8030"},
+      {"pc": "FFF9790E", "instruction": "MOVE.W #0x00FE,D2"},
+      {"pc": "FFF97912", "instruction": "SUB.W (SP)+,D2w"},
+      {"pc": "FFF97914", "instruction": "MOVE.W (A1,D2.W),D2w"},
+      {"pc": "FFF97918", "instruction": "LSL.L #8,D2"},
+      {"pc": "FFF9791A", "instruction": "MOVE.B (A2)+,D1b"},
+      {"pc": "FFF9791C", "instruction": "JSR $8030"},
+      {"pc": "FFF97920", "instruction": "RTS"}
+    ],
+    "raw_input": "unsigned byte at A6",
+    "first_byte_offset": "(uint8(raw)+0x80)&0x00FE",
+    "second_byte_offset": "0x00FE-first_byte_offset",
+    "table_word_transform": "uint16(table_word)<<8",
+    "operation_stream_example": ["08", "08", "00", "00"],
+    "stream_destinations": ["08", "00"],
+    "input_arithmetic_coverage": {
+      "byte_values": "0x00..0xFF",
+      "unique_first_offsets": 128,
+      "offsets_are_even_and_within": "0x00..0xFE",
+      "complementary_offset_sum": "0xFE",
+      "parameter_legal_domain": "not established"
+    }
+  },
+  "runtime_sample": {
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-25/slot-25-variation-1-transactions.json",
+    "sha256": "3f7287c6bfec9f2b90186c0e169d8c87b94acc1c4c884aa816318004afd9e426",
+    "effect_slot": 25,
+    "variation": 1,
+    "transaction_context": "panel BUS1 MIX 25->26 temporal overlap only; field causality not established",
+    "dispatch": {
+      "cycles": 1080363196,
+      "selector": "08",
+      "handler_target": "FFF978B0",
+      "descriptor_a3": "02A502",
+      "a6": "02A74A",
+      "raw_byte": "00",
+      "stream_prefix": ["08", "08", "00", "00"]
+    },
+    "first_offset": "80",
+    "second_offset": "7E",
+    "outputs": [
+      {"destination_gpr": "08", "table_address": "FFFBAA82", "table_word": "5B11", "value24": "5B1100", "request_commit_and_dsp_use_match": true},
+      {"destination_gpr": "00", "table_address": "FFFBAA80", "table_word": "59F2", "value24": "59F200", "request_commit_and_dsp_use_match": true}
+    ],
+    "table_read_evidence": "First table read is directly logged in the runtime trace. Second word is read independently from the hash-identified boot ROM and the shifted result matches the captured request/commit/use value."
+  },
+  "coverage_context": {
+    "effect_count": 1,
+    "field_label_count": 2,
+    "write_event_count": 8,
+    "counts_prove_field_semantics": false,
+    "display_mapping": "not established",
+    "variation_dependencies": "not established",
+    "new_capture_or_sweep": false
+  },
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector08_reference.py",
+    "source_sha256": "ae2e3f931912acf4d3ea2a3c8d6cf3437ce6ecb701093c885ceb1c234cdf38e7",
+    "focused_test": "tests/parameter_controls/test_selector08_reference.py",
+    "focused_test_sha256": "dfb98cf5bcb732651500c2bdf1c31fe95ce00fd322d70156b20c9643fbeb1a87"
+  },
+  "proprietary_payloads_embedded": false
+}
