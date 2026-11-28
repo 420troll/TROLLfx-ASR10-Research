@@ -14,6 +14,17 @@ python3 -m jsonschema -i docs/firmware_parameter_engine/PASS_A_ALL50_HANDLER_FIN
 python3 -m unittest tests.parameter_controls.test_existing_handler_fingerprint_groups tests.parameter_controls.test_pass_a_all50_handler_fingerprint_index
 ```
 
+`SELECTOR_COVERAGE_TRIAGE_ALL50_V1.json` ranks the observed selectors by unique effect labels, field-name reach and transaction evidence volume. The ranking is a work-prioritization aid only: the source is windowed, some selectors are display/state operations with no observed host write, and reach does not prove a shared formula or causal write attribution. Rebuild it reproducibly with:
+
+```sh
+python3 tools/original_os_reference/rank_selector_coverage.py \
+  docs/firmware_parameter_engine/PASS_A_ALL50_HANDLER_FINGERPRINT_INDEX_V1.json \
+  docs/firmware_parameter_engine/SELECTOR_COVERAGE_TRIAGE_ALL50_V1.json
+python3 -m unittest tests.parameter_controls.test_selector_coverage_triage
+```
+
+An executable reference for the statically reconstructed `FFF97998` arithmetic emitter is available at `tools/original_os_reference/recovered_calculations.py`. It returns the three observed 24-bit output payloads in order; callers supply operation-stream destinations separately. Its fixture tests compare it with the HALL/ROOM captures already recorded in `EXISTING_HANDLER_FINGERPRINT_GROUPS_V1.json`. It does not infer coefficient meaning or claim applicability outside captured HALL/ROOM call paths.
+
 The all-50 index was generated from the private dataset at `/home/gamer/research/private-results/asr10-resumable-discovery-20261127/factory-parameter-discovery-v1.json` (SHA-256 `30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484`). Raw traces and ROM/firmware payloads remain private.
 
 The focused HALL handler follow-up is in `HALL_SELECTOR_07_0B_0C_ROUTINE_STATUS_V1.json`. Selector 07's `FFF979CC` body establishes one formula-driven GPR01 write; the separately correlated HALL GPR08 write remains unattributed. Selector 0B/0C target and GPR identities are retained as observations because their handler bodies are not listed in the existing disassembly. Validate with:

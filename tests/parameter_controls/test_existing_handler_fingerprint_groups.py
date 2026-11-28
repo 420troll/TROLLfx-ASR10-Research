@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 import unittest
 
+from tools.original_os_reference.recovered_calculations import fff97998, fff97998_ordered_writes
+
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACT = ROOT / "docs/firmware_parameter_engine/EXISTING_HANDLER_FINGERPRINT_GROUPS_V1.json"
@@ -32,17 +34,18 @@ class ExistingHandlerFingerprintGroupTests(unittest.TestCase):
         self.assertEqual(callers["06"]["second_call"]["return_pc"], "fff97996")
         self.assertIn("does not explicitly clear D3 upper word", contract["outputs_24bit_when_observed_D3_upper_word_is_zero"]["condition"])
 
-        def outputs(x):
-            q = (0x3fffffff - x * x) & 0xffffffff
-            if q & 0x80000000:
-                q -= 0x100000000
-            return [f"{(x << 8) & 0xffffff:06x}", f"{(-x << 8) & 0xffffff:06x}", f"{(q >> 7) & 0xffffff:06x}"]
-
         checks = contract["capture_formula_checks"]
+        outputs = lambda x: [f"{value:06x}" for value in fff97998(x)]
         self.assertEqual(outputs(0x4100) + outputs(0x33cc), checks[0]["observed_gprs"])
         self.assertEqual(outputs(0x4000) + outputs(0x3300), checks[1]["observed_gprs"])
         self.assertEqual(outputs(0x3500), checks[2]["observed_gprs"])
         self.assertEqual(outputs(0x4c00), checks[3]["observed_gprs"])
+        self.assertEqual([{"register": 0x03, "value_24": int(checks[2]["observed_gprs"][0], 16)},
+                          {"register": 0x04, "value_24": int(checks[2]["observed_gprs"][1], 16)},
+                          {"register": 0x05, "value_24": int(checks[2]["observed_gprs"][2], 16)}],
+                         fff97998_ordered_writes(0x3500, (0x03, 0x04, 0x05)))
+        self.assertEqual(0x410000, fff97998(0x4100, d3_upper_word=0x1234)[0])
+        self.assertEqual(fff97998(0x4100)[1], fff97998(0x4100, d3_upper_word=0x1234)[1])  # high word is shifted outside 24-bit payload
 
     def test_room_refresh_batch_retains_order_and_attribution_limits(self):
         room = self.data["room_decay_update_pass"]

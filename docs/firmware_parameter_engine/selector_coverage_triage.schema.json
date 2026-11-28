@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://420troll.github.io/TROLLfx-ASR10-Research/selector_coverage_triage.schema.json",
+  "title": "OpenASR observed selector coverage triage",
+  "type": "object",
+  "required": ["schema", "source_index_schema", "source_index_sha256", "ranking_method", "limitations", "summary", "selectors"],
+  "properties": {
+    "schema": {"const": "openasr.selector_coverage_triage.v1"},
+    "source_index_schema": {"type": "string"},
+    "source_index_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ranking_method": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "object", "required": ["selectors_ranked", "effects_with_any_selector_observation", "top_selector"]},
+    "selectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["selector_fxparmtype", "observed_factory_effect_count", "observed_factory_effects", "observed_field_count", "observed_field_names", "distinct_exact_fingerprints", "dispatch_occurrences", "transactions_with_host_write", "transactions_without_host_write", "ordered_gpr_targets", "handler_targets", "dispatch_caller_return_pcs", "triage_rank", "interpretation"],
+        "properties": {
+          "selector_fxparmtype": {"type": "string", "pattern": "^[0-9a-f]{2}$"},
+          "observed_factory_effect_count": {"type": "integer", "minimum": 0},
+          "observed_factory_effects": {"type": "array", "items": {"type": "string"}},
+          "observed_field_count": {"type": "integer", "minimum": 0},
+          "observed_field_names": {"type": "array", "items": {"type": "string"}},
+          "distinct_exact_fingerprints": {"type": "integer", "minimum": 1},
+          "dispatch_occurrences": {"type": "integer", "minimum": 0},
+          "transactions_with_host_write": {"type": "integer", "minimum": 0},
+          "transactions_without_host_write": {"type": "integer", "minimum": 0},
+          "ordered_gpr_targets": {"type": "array", "items": {"type": "string"}},
+          "handler_targets": {"type": "array", "items": {"type": "string"}},
+          "dispatch_caller_return_pcs": {"type": "array", "items": {"type": "string"}},
+          "triage_rank": {"type": "integer", "minimum": 1},
+          "interpretation": {"type": "string"}
+        }
+      }
+    }
+  }
+}
