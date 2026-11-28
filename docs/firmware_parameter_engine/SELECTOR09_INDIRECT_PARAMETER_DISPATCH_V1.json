@@ -1,0 +1,163 @@
+{
+  "schema": "asr10.original_os.selector_trampoline_trace.v1",
+  "selector": "0x09",
+  "handler_entry": "0xFFF97A0A",
+  "status": "dispatch_trampoline_decoded_downstream_effect_code_unavailable",
+  "effect_scope": "This identifies shared selector-09 dispatch behavior. It does not establish a shared coefficient formula or common downstream implementation across effects.",
+  "static_handler": {
+    "instructions": [
+      {
+        "pc": "0xFFF97A0A",
+        "op": "MOVE.W A2,D0w"
+      },
+      {
+        "pc": "0xFFF97A0C",
+        "op": "BTST.L #0,D0"
+      },
+      {
+        "pc": "0xFFF97A10",
+        "op": "BEQ.S 0xFFF97A16"
+      },
+      {
+        "pc": "0xFFF97A12",
+        "op": "LEA 1(A2),A2",
+        "condition": "A2 low word is odd"
+      },
+      {
+        "pc": "0xFFF97A16",
+        "op": "ADDQ.L #4,SP"
+      },
+      {
+        "pc": "0xFFF97A18",
+        "op": "MOVEQ #0,D0"
+      },
+      {
+        "pc": "0xFFF97A1A",
+        "op": "MOVE.B 0x63(A1),D0b"
+      },
+      {
+        "pc": "0xFFF97A1E",
+        "op": "ADD.W D0w,D0w"
+      },
+      {
+        "pc": "0xFFF97A20",
+        "op": "MOVEA.W 0x2E(A1,D0w),A5"
+      },
+      {
+        "pc": "0xFFF97A24",
+        "op": "ADDA.L A1,A5"
+      },
+      {
+        "pc": "0xFFF97A26",
+        "op": "MOVEA.W #0x1488,A4"
+      },
+      {
+        "pc": "0xFFF97A2A",
+        "op": "JMP (A2)"
+      }
+    ],
+    "semantics": {
+      "index": "i = unsigned_byte(RAM[A1+0x63])",
+      "relative_entry": "r = sign_extend_i16(BE_U16(RAM[A1+0x2E+2*i]))",
+      "selected_context": "A5 = A1 + r; A4 = 0x1488",
+      "tail_target": "A2 is incremented by one only when its low-word bit 0 is set, then control tail-jumps through A2",
+      "host_write_behavior": "No host-write instruction is present in this selector trampoline; downstream code at A2 performs the parameter operation."
+    },
+    "handler_bytes_sha256": "b60b971d4eab8fddb0c81f1fbd15fbc565a31293bdb40b95a74a7e4b4397b7fe",
+    "correct_image": {
+      "path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+      "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+      "mapped_base": "0xFFF80000",
+      "kind": "interleaved boot ROM",
+      "ghidra_version": "12.1.4",
+      "architecture": "Motorola 68000 big-endian"
+    }
+  },
+  "runtime_example": {
+    "effect_slot": 10,
+    "factory_effect": "CHOR+REV+DDL",
+    "variation": 1,
+    "field_label": "BUS1 REV AFTER CHOR",
+    "operation_display_transition": "25 -> 26",
+    "evidence_log": {
+      "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-a-v1/slot-10/slot-10-variation-1-pilot.log",
+      "sha256": "1a7e27fd4a4c9b5cbe5bee764028bb82004ed87276f795b1be828e19b6abc33a"
+    },
+    "dispatch": {
+      "cycles": 684091402,
+      "descriptor_a3": "0x02A57C",
+      "FxESP_prefix": "09 00 60 00",
+      "state_a6": "0x02A779",
+      "pre-handler_a1": "0x02A400",
+      "pre-handler_a2": "0x02A57B",
+      "selector_target": "0xFFF97A0A",
+      "handler_entry_register_a2": "0x02A585",
+      "aligned_a2": "0x02A586",
+      "a2_note": "The ESP_PARAM_DISPATCH snapshot is pre-handler; the ESP_PARAM_HANDLER register snapshot shows A2=0x02A585. The next correlated dispatch records A2=0x02A586 after selector-09 alignment."
+    },
+    "trampoline_inputs_and_checks": [
+      {
+        "source": "RAM[A1+0x63]",
+        "address": "0x02A463",
+        "observed": "0x00",
+        "index": 0
+      },
+      {
+        "source": "BE_U16(RAM[A1+0x2E+2*i])",
+        "address": "0x02A42E",
+        "observed": "0x0366"
+      },
+      {
+        "derived": "A5 = 0x02A400 + sign_extend_i16(0x0366)",
+        "value": "0x02A766"
+      },
+      {
+        "derived": "A4 constant",
+        "value": "0x001488"
+      },
+      {
+        "derived": "aligned tail target after dispatch",
+        "value": "0x02A586",
+        "evidence": "next correlated selector-00 dispatch records A2=0x02A586, A4=0x001488, A5=0x02A766"
+      }
+    ],
+    "downstream_observation": {
+      "host_gpr_write": "GPR 0x06 = 0xFC0000",
+      "host_request_cycle": 684092356,
+      "commit_cycle": 684092356,
+      "dsp_use_cycle": 684092824,
+      "dsp_frame": 1392870,
+      "used_value": "0xFC0000",
+      "value_match": true
+    },
+    "limits": "The record ties selector-09 invocation to the downstream write in this transaction. It does not recover the downstream instruction bytes or prove that this GPR mapping/formula applies to other effects."
+  },
+  "coverage": {
+    "coordinator_supplied_triage_counts": {
+      "selector09_transactions": 694,
+      "distinct_field_labels": 78,
+      "effects": 38,
+      "note": "Top-level all-50 triage counts supplied in the assignment; source aggregate is separate from this bounded report."
+    },
+    "preserved_batch_b_scaled_progress_counts": {
+      "dispatch_records": 692,
+      "transactions_with_selector09": 539,
+      "effect_slot_field_label_pairs": 254,
+      "effect_slots": 37,
+      "artifact": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/progress.json",
+      "sha256": "9591fb5d76e234e701fbd1cbb51833c5b7aeb5c2ae9429f8d2a681276f247940",
+      "note": "This local batch artifact has a different scope/counting basis; do not substitute its counts for the coordinator aggregate."
+    },
+    "batch_b_compact_sha256": "172e3220421059a9533edfd1c030809badb5ba348ac346b8a402aba9c05d9465"
+  },
+  "minimum_missing_evidence": [
+    "A read-only 24-bit RAM snapshot from the same slot-10 Variation-1 execution, at or immediately after the selector-09 invocation, covering A1=0x02A400 through the inline operation at effective A2=0x02A586 and the selected A5 target 0x02A766. The current host-write log records the relevant code PCs and operand reads but does not retain all instruction bytes.",
+    "For a reusable cross-effect formula, equivalent effective-A2 code and selected A5 data for each distinct downstream code/table family. Selector 09 alone is only the shared trampoline; its 694/38 aggregate does not prove a common calculation."
+  ],
+  "provenance": {
+    "selector_inventory_sha256": "214b6c2f5b563f8a2245ae0bfb932ab76092cb4810dba96a614cc6acc9bbd1f8",
+    "batch_a_compact_sha256": "6ef746603d96cdfa83b31c59be93fc51a794f517151375ea36715fe06e2b491d",
+    "no_new_capture_or_sweep": true,
+    "private_rom_and_assets_copied_to_repository": false
+  }
+}
