@@ -446,6 +446,33 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR10_TABLE_TO_GPR_V1.json",
         "sha256": "00b0038ebbb668273b1a52d9e9ed45493c93e49af0dd8230ae3aacefebb38481"
       }
+    },
+    {
+      "parameter_group": "Selector 19 repeated-byte negation",
+      "mapping": "Low24(output) = (-raw * 0x010101) mod 0x1000000; handler repeats unsigned raw byte in three byte positions, NEG.L, then writes one streamed GPR.",
+      "runtime_example": {
+        "effect_slot": 38,
+        "raw": "11",
+        "target_gpr": "8A",
+        "value_24": "EEEEEF",
+        "dsp_first_use_frame": 2771833
+      },
+      "evidence_status": "Correct boot-ROM handler and one existing runtime request/commit/DSP-use match.",
+      "limitations": [
+        "Parameter semantic meaning and legal raw range are unknown.",
+        "Coverage counts are reuse indicators only."
+      ],
+      "coverage_summary": {
+        "triage_effects": 13,
+        "triage_field_labels": 13,
+        "triage_write_occurrences": 83
+      },
+      "source": {
+        "commit": "85ab3361acb0e5a55d4a567e392e175cec05aa3c",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR19_REPEATED_BYTE_NEGATION_V1.json",
+        "sha256": "db4f05e269cf8ed748d12cd775629888c886d9a170bf4bfcf18594bc67bec46e"
+      }
     }
   ],
   "raw_state_evidence": {
