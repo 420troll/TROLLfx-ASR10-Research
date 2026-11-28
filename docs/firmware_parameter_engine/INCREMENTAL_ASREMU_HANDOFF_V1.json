@@ -1224,6 +1224,30 @@
         "One runtime sample confirms values only; no edited-field causality.",
         "No direct-call DSP-use or audio behavior is claimed."
       ]
+    },
+    "selector08_masked_complementary_lookup": {
+      "routine": "FFF978B0 selector 08 masked complementary table lookup",
+      "status": "Executable static reference validated exhaustively for input-byte arithmetic and against one runtime slot-25 transaction.",
+      "commit": "006faff52e7c395dd0da0a00be65f3d993eea2f6",
+      "branch": "research/asr10-hardware-functional-gap",
+      "artifact": "docs/firmware_parameter_engine/SELECTOR08_MASKED_COMPLEMENTARY_TABLE_REFERENCE_V1.json",
+      "sha256": "e22fed4d84fff0c2c745274cd1ddd89681fc5085a8fcdc9c3d2deb70a2259358",
+      "mapping": "first table offset=(raw+0x80)&0x00FE; second=0xFE-first; unsigned ROM words shifted left 8 to consecutive operation-stream destinations.",
+      "runtime_example": {
+        "effect_slot": 25,
+        "raw": "00",
+        "operation_stream": "08 08 00 00",
+        "ordered_commits": [
+          "08=5B1100",
+          "00=59F200"
+        ],
+        "dsp_use_match": true
+      },
+      "validation": "All 256 input byte values are covered for handler arithmetic; table offsets enumerate even 00..FE and are complementary.",
+      "limits": [
+        "All-byte handler coverage is not an established legal parameter domain.",
+        "Field meaning is unassigned; BUS1 MIX is temporal overlap only."
+      ]
     }
   },
   "firmware_decode_corrections": [
