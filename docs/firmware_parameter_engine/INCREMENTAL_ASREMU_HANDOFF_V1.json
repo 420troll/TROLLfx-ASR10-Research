@@ -216,6 +216,49 @@
         "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR0A_BOOTROM_REVALIDATION_V1.json",
         "sha256": "0eb17adeeacf71185de3614d3163e9eaa83dcc65845a346e8858ea5e430f2c71"
       }
+    },
+    {
+      "parameter_group": "Selector 09 indirect effect-specific operation dispatch",
+      "effect_variation": "Runtime example: ROM-10 CHOR+REV+DDL, Variation 1, BUS1 REV AFTER CHOR",
+      "selector": "09",
+      "evidence_status": "Shared boot-ROM trampoline and one runtime downstream write/application traced; downstream coefficient formula not recovered.",
+      "trampoline": {
+        "entry": "FFF97A0A",
+        "operations": [
+          "align A2 by one byte if its low word is odd",
+          "drop 4-byte caller return from SP for tail dispatch",
+          "index = unsigned RAM[A1+0x63]",
+          "relative = signed BE16(RAM[A1+0x2E+2*index])",
+          "A5 = A1 + relative",
+          "A4 = 0x1488",
+          "JMP A2"
+        ],
+        "does_not_calculate_coefficients": true
+      },
+      "runtime_example": {
+        "A1": "02A400",
+        "index_address": "02A463",
+        "index": "00",
+        "relative_entry_address": "02A42E",
+        "relative_word": "0366",
+        "A5": "02A766",
+        "A4": "001488",
+        "aligned_tail_target": "02A586",
+        "host_gpr": "06",
+        "value_24": "FC0000",
+        "dsp_first_use_frame": 1392870
+      },
+      "coverage_and_limitations": [
+        "All-50 triage records 694 selector-09 transactions across 78 field labels and 38 effects.",
+        "A separate local batch-B artifact has different scope/counting (692 dispatch records, 539 transactions containing selector 09, 37 slots); counts are not interchangeable.",
+        "No matching RAM snapshot contains the inline routine bytes around 02A586 and selected context around 02A766, so the downstream calculation and cross-effect routine families remain unknown."
+      ],
+      "source": {
+        "commit": "ce15e30e4be10d098799550610435ad31a662360",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR09_INDIRECT_PARAMETER_DISPATCH_V1.json",
+        "sha256": "e11c142419d8161cae5b146876d4ede0aa700c65bef9a680d9f29122e669d907"
+      }
     }
   ],
   "raw_state_evidence": {
