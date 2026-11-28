@@ -1,0 +1,25 @@
+{
+  "schema": "asr10-hall-selector-05-06-bootrom-runtime-revalidation-v1",
+  "os_version": "3.53",
+  "static_image": {
+    "path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "architecture": "Motorola 68000 big-endian"
+  },
+  "selector_05_lfd": {
+    "effect_variation": "ROM-01 HALL REVERB / Variation 1",
+    "wrapper": {"entry": "0xFFF97922", "end_exclusive": "0xFFF9792C", "sha256": "f98bd540889c028d0385147d3979e73c83d0a0b0cb451e74b593063e4f7e20c2", "behavior": ["A6--", "call 0xFFF9792C", "A6++", "return"]},
+    "shared_handler": {"entry": "0xFFF9792C", "end_exclusive": "0xFFF97962", "sha256": "f38632e68b5af396247f27b8ed5f82ed8860f802e734dc07ae8c6e015321befc", "a6_layout": {"offset_0": "unsigned DECAY raw byte", "offset_1": "signed LFD raw byte"}, "formula": "d=uint8(A6[0]); r=int8(A6[1]); t=d+r; q=clamp(t,0,127)-d; GPR5B=(q&255)<<16 | (0 if t<0 else d)", "explicit_display_clamp": false, "intermediate_clamp": [0,127], "stream_targets_prefix": ["0x6E", "0x5B"], "writes_in_order": ["GPR 0x6E = DECAY raw << 16", "GPR 0x5B = packed LFD-derived byte and DECAY byte"]},
+    "runtime": {"trace_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/lfd-edge-instruction.log", "trace_sha256": "7e0724a143e8e6b7d8f0ec57fb317b78fefd8ef22b72ab4635176ea5e74df713", "dispatch": {"selector": "0x05", "a3": "0x02A4D2", "a6": "0x02A6EE", "table_base": "0xFFFF8048", "table_offset": "0x14", "target": "0xFFF97922"}, "bounded_stream_prefix": "05 6E 5B", "sample": {"decay_raw": "0x34", "lfd_raw_transition": "0x08 -> 0x07", "writes": ["6E=00340000", "5B=00070034"]}},
+    "coverage": {"lfd_completed_steps_at_decay_0x34": 385, "lfd_distinct_raw_bytes": 251, "lfd_complete_256_byte_domain": false, "decay_completed_steps_at_lfd_0x08": 197, "decay_raw_domain": "0..127", "other_coemitted_gprs": ["0x03", "0x04", "0x05"], "other_coefficients_recompute_vs_cached": "unresolved"}
+  },
+  "selector_06_diffusion": {
+    "effect_variation": "ROM-01 HALL REVERB / Variation 1",
+    "wrapper": {"entry": "0xFFF97982", "end_exclusive": "0xFFF97998", "sha256": "dce760d620d52e23e515f3003b20c864dffa218adcb9d60776a9965a28c637d1", "first_input": "uint8(A6[0]) << 8", "calls_helper_first": true, "optional_second_group_condition": "next operation-stream byte after first target triple != 0", "second_input": "uint8(A6[0]) * 0xCC", "explicit_display_or_legal_domain_clamp": false},
+    "helper": {"entry": "0xFFF97998", "end_exclusive": "0xFFF979CC", "sha256": "ef706de6146b97093922a2533160d177ad82eca2a144bf0f45c54dc18212bb23", "outputs": ["x << 8", "-x << 8", "ASR32((-x*x + 0x3fffffff), 7)"], "multiply": "signed 16x16; 32-bit result", "streamed_destinations": true},
+    "runtime": {"trace_path": "/home/gamer/research/private-results/asr10-hall-midpoint-dispatch-20261127/diffusion/single_50_to51/single_50_to51.log", "trace_sha256": "9d3d0a3688fba8ed671649c0d6bb9c58cfc08795e0e556a217f30061b2b95f64", "matched_no_edit_trace_path": "/home/gamer/research/private-results/asr10-hall-midpoint-dispatch-20261127/diffusion/time_matched_no_edit/time_matched_no_edit.log", "matched_no_edit_trace_sha256": "dd1e4515184349a6410923fe2df31eae1ea9a10955ff5c9b619e7c6a5fcf951a", "display_edit": "50 -> 51", "dispatch": {"cycles": 480904374, "seconds": 30.019, "selector": "0x06", "a3": "0x02A4E6", "a6": "0x02A6EF", "a6_state_byte": "0x41", "table_target": "0xFFF97982", "logged_stream_prefix": "06 07 09 0A"}, "ordered_writes": ["07=410000", "09=BF0000", "0A=5EFDFF", "0B=33CC00", "0C=CC3400", "14=6B0A2A"], "derived_helper_inputs": ["0x4100", "0x33CC"], "direct_pc_sample_inside_wrapper_or_helper": false, "state_byte_before_after_edit_observed": false, "second_group_targets_in_stream_log": false},
+    "display_sweep": {"artifact_path": "/home/gamer/research/private-results/asr10-time-mod-control/hall-diffusion-full-restore/hall-diffusion-full.json", "sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681", "transitions": 198, "display_path": "78 down to 0, up to 99, down to 78", "display_to_raw_table_linked_to_a6": false}
+  },
+  "scope": {"new_captures": false, "private_rom_and_capture_payloads_committed": false, "selector05_calls_selector06_helper_0xFFF97998": false, "selector06_calls_helper_0xFFF97998": true, "static_vs_runtime": "static instruction flow is decoded from the hashed correct boot ROM; runtime selector/write association is from existing traces. The DIFFUSION log has no PC sample inside 0xFFF97982/0xFFF97998, so helper execution is a strong output match, not direct PC-level observation."}
+}
