@@ -1066,6 +1066,45 @@
         "No audible function or HFD relationship inferred.",
         "No proprietary instruction bytes or microprogram payload committed."
       ]
+    },
+    "hall_hfd_microprogram_consumers": {
+      "commit": "1111f8f9d4962b6f68557b66de6520b843040912",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_HFD_6C_6D_MICROPROGRAM_USE_V1.json",
+      "sha256": "e4a98eeb4b6e01feedb5ea04fcf156d1a7e70d0074d4fe18c6b3819ec3eea5dc",
+      "observed_schedule": [
+        {
+          "pcs": [
+            "26",
+            "28",
+            "29",
+            "2A"
+          ],
+          "dataflow": "Delay RAM requested at PC26; DIL\u00d7g6c at PC28 updates pending MAC accumulator (ZERO destination ignores write); MAC+ g64\u00d7g6d at PC29 accumulates and commits g64 at PC2A."
+        },
+        {
+          "pcs": [
+            "53",
+            "55",
+            "56",
+            "57"
+          ],
+          "dataflow": "Parallel recurrence updates g61 using the same g6c/g6d structure; commits at PC57."
+        },
+        {
+          "pcs": [
+            "1F",
+            "4C"
+          ],
+          "dataflow": "Prior g64/g61 state is each consumed with g6e into DOL."
+        }
+      ],
+      "interpretation": "Two-term recursive state update topology consistent with a damping/filter section, but only structural inference.",
+      "contrast": "Registers 7C/7D multiply SER0R/L directly into DOL and do not enter this recurrence.",
+      "limits": [
+        "No complete coefficient formula/frequency response.",
+        "No production integration or hardware claim."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
