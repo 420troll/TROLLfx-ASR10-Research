@@ -1,0 +1,97 @@
+{
+  "schema": "trollfx.asr10.hall_diffusion_gpr_microprogram_use.v1",
+  "scope": {
+    "program": "ROM-01 HALL REVERB, Variation 1",
+    "active_words": 89,
+    "gprs": ["0x07", "0x09", "0x0A", "0x0B", "0x0C", "0x14"],
+    "purpose": "Static decoded use and pipeline cross-reference for the registers in a captured selector-0x06 DIFFUSION edit group."
+  },
+  "provenance": {
+    "listing_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall-program-private.lst",
+    "listing_sha256": "569ff6c8f77e9ec5695bf64d956c7d86a6bb67339b3dbeec79bea2c12f0ef374",
+    "schedule_audit_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json",
+    "schedule_audit_sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7",
+    "es5510_model_path": "src/es5510.cpp",
+    "es5510_model_sha256": "bd42522c1458933b89590c8df796e74602fa0b7fc49d45f1e8e5b6eecff70a1a",
+    "selector06_dispatch_artifact": "HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json",
+    "selector06_dispatch_artifact_sha256": "af9c2bc9984d64bf8f95c4f4ae4153a6418e5fa4462839f4120274a2a8115caa"
+  },
+  "pipeline_model": {
+    "ram_read_latency": "A delay-RAM request at PC N becomes DIL at PC N+2.",
+    "alu_mac_latency": "ALU and MAC results commit one instruction slot after issue. Current MAC operands are sampled before the previous ALU result commits in the same slot.",
+    "mac_accumulator": "MAC replaces the internal MAC accumulator with its product; MAC+ adds to its current value. The result commits one instruction later. ZERO is a write-ignored constant destination, but the internal accumulator still updates.",
+    "dol": "A MAC destination containing +DOL sends the committed MAC result to the DOL output FIFO; successive MAC+ operations depend on the shared accumulator.",
+    "implicit_offset": "For any RAM-accessing instruction at PC N, GPR N is also used as that instruction's address offset, independently of explicit operands."
+  },
+  "register_consumers": {
+    "0x07": {
+      "explicit": [
+        {"pc": "0x21", "operation": "MAC+ DIL*g07 -> ZERO+DOL", "DIL_request_pc": "0x1F", "result_commit_pc": "0x22", "accumulator_dependency": "Adds to preceding MAC accumulator state."},
+        {"pc": "0x4E", "operation": "MAC+ DIL*g07 -> ZERO+DOL", "DIL_request_pc": "0x4C", "result_commit_pc": "0x4F", "accumulator_dependency": "Adds to preceding MAC accumulator state."}
+      ],
+      "implicit_offset": {"pc": "0x07", "ram_mode": "rdD"},
+      "first_schedule_use": "PC 0x07 implicit RAM offset; first explicit MAC operand at PC 0x21"
+    },
+    "0x09": {
+      "explicit": [
+        {"pc": "0x23", "operation": "MAC+ g5d*g09 -> g5d", "result_commit_pc": "0x24", "accumulator_dependency": "Adds to the accumulator product seeded at PC 0x22 by DIL*g0a."},
+        {"pc": "0x50", "operation": "MAC+ g5d*g09 -> g5d", "result_commit_pc": "0x51", "accumulator_dependency": "Adds to the accumulator product seeded at PC 0x4F by DIL*g0a."}
+      ],
+      "implicit_offset": {"pc": "0x09", "ram_mode": "dumpD"},
+      "first_schedule_use": "PC 0x09 implicit RAM offset; first explicit MAC operand at PC 0x23"
+    },
+    "0x0A": {
+      "explicit": [
+        {"pc": "0x22", "operation": "MAC DIL*g0a -> ZERO", "DIL_request_pc": "0x20", "result_commit_pc": "0x23", "accumulator_dependency": "MAC without + replaces/seeds the internal accumulator; PC 0x23 MAC+ consumes it."},
+        {"pc": "0x4F", "operation": "MAC DIL*g0a -> ZERO", "DIL_request_pc": "0x4D", "result_commit_pc": "0x50", "accumulator_dependency": "MAC without + replaces/seeds the internal accumulator; PC 0x50 MAC+ consumes it."}
+      ],
+      "implicit_offset": {"pc": "0x0A", "ram_mode": "rdD"},
+      "first_schedule_use": "PC 0x0A implicit RAM offset; first explicit MAC operand at PC 0x22"
+    },
+    "0x0B": {
+      "explicit": [
+        {"pc": "0x26", "operation": "MAC+ g5e*g0b -> +DOL", "result_commit_pc": "0x27", "accumulator_dependency": "Adds to the preceding MAC accumulator and emits the committed result to DOL."},
+        {"pc": "0x53", "operation": "MAC+ g5e*g0b -> +DOL", "result_commit_pc": "0x54", "accumulator_dependency": "Adds to the preceding MAC accumulator and emits the committed result to DOL."}
+      ],
+      "operand_state_source": "GPR 0x5E is loaded from DIL by the ALU at PC 0x24/0x51 and commits at PC 0x25/0x52, before MAC operands at PC 0x26/0x53 are sampled.",
+      "implicit_offset": {"pc": "0x0B", "ram_mode": "rdD"},
+      "first_schedule_use": "PC 0x0B implicit RAM offset; first explicit MAC operand at PC 0x26"
+    },
+    "0x0C": {
+      "explicit": [
+        {"pc": "0x25", "operation": "MAC+ g5d*g0c -> +DOL", "result_commit_pc": "0x26", "accumulator_dependency": "Adds to the preceding PC 0x24 MAC accumulator result and emits the committed result to DOL."},
+        {"pc": "0x52", "operation": "MAC+ g5d*g0c -> +DOL", "result_commit_pc": "0x53", "accumulator_dependency": "Adds to the preceding PC 0x51 MAC accumulator result and emits the committed result to DOL."}
+      ],
+      "implicit_offset": {"pc": "0x0C", "ram_mode": "dumpD"},
+      "first_schedule_use": "PC 0x0C implicit RAM offset; first explicit MAC operand at PC 0x25"
+    },
+    "0x14": {
+      "explicit": [
+        {"pc": "0x24", "operation": "MAC DIL*g14 -> ZERO", "DIL_request_pc": "0x22", "result_commit_pc": "0x25", "accumulator_dependency": "MAC without + replaces/seeds the accumulator consumed by PC 0x25 MAC+."},
+        {"pc": "0x51", "operation": "MAC DIL*g14 -> ZERO", "DIL_request_pc": "0x4F", "result_commit_pc": "0x52", "accumulator_dependency": "MAC without + replaces/seeds the accumulator consumed by PC 0x52 MAC+."}
+      ],
+      "implicit_offset": {"pc": "0x14", "ram_mode": "rdD"},
+      "first_schedule_use": "PC 0x14 implicit RAM offset; the first explicit MAC operand use is at PC 0x24"
+    }
+  },
+  "selector06_os_correlation": {
+    "transition": "HALL Variation 1 DIFFUSION display 50->51",
+    "selector": "0x06",
+    "handler": "0xFFF97982",
+    "ordered_writes": [
+      {"gpr": "0x07", "value": "0x410000"},
+      {"gpr": "0x09", "value": "0xBF0000"},
+      {"gpr": "0x0A", "value": "0x5EFDFF"},
+      {"gpr": "0x0B", "value": "0x33CC00"},
+      {"gpr": "0x0C", "value": "0xCC3400"},
+      {"gpr": "0x14", "value": "0x6B0A2A"}
+    ],
+    "interpretation_boundary": "The selector and ordered register writes are correlated with this one controlled UI transition. Neither the instruction operands nor the write values alone establish an acoustic diffusion function, complete mapping, or coefficient formula."
+  },
+  "non_claims": [
+    "No acoustic meaning assigned to any multiplier, state, or address offset.",
+    "No full-range raw-to-register mapping or formula.",
+    "No variation-generalization claim.",
+    "No production plugin or hardware claim."
+  ]
+}
