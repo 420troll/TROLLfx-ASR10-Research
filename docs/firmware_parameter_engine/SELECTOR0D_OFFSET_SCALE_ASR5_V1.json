@@ -1,0 +1,65 @@
+{
+  "schema": "asr10-original-os-selector-mapping-v1",
+  "selector": "0x0D",
+  "title": "Unsigned raw plus offset, signed stream scale, arithmetic shift",
+  "classification": {
+    "calculator": true,
+    "parameter_copy": false,
+    "operation": "(uint8(raw)+8) multiplied by signed stream word, arithmetic-shifted right five",
+    "evidence_scope": "correct-image static decode and one runtime request/commit/DSP-use match"
+  },
+  "firmware": {
+    "version": "OS 3.53",
+    "image_path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "mapped_base": "0xFFF80000",
+    "architecture": "Motorola 68000 big-endian",
+    "handler_entry": "0xFFF97A74",
+    "handler_end_exclusive": "0xFFF97A86",
+    "handler_length_bytes": 18,
+    "handler_sha256": "55356e275b2c94e0c946ce3eab6dfb1d094b6efdb0e27b363fcea63acc59691b"
+  },
+  "handler_behavior": {
+    "raw_source": "unsigned byte at A6",
+    "raw_offset": 8,
+    "scale_source": "signed 16-bit word consumed from A2 after destination byte",
+    "operation": "MULS.W (A2)+,D2; ASR.L #5,D2",
+    "destination_source": "first byte consumed from A2",
+    "explicit_clamp": false,
+    "rom_table_access": false,
+    "raw_state_write": false,
+    "legal_domain_and_field_semantics": "not established"
+  },
+  "runtime_sample": {
+    "trace_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+    "trace_sha256": "7ed35032cc75cd37548bba44c86ba0fcfa7fc539e1f2f5f9fbdc440a88261dbc",
+    "transaction_context": "slot 06, Variation 1; panel label BUS1 REV AFTER CHOR 25 -> 26; temporal correlation only",
+    "dispatch": {
+      "cycles": 578400418,
+      "selector": "0x0D",
+      "target": "0xFFF97A74",
+      "descriptor_a3": "0x02A52E",
+      "a6": "0x02A78B",
+      "stream_prefix": "0D 90 07 F7",
+      "raw_byte_at_a6": "0x18",
+      "destination_gpr": "0x90",
+      "scale_word": "0x07F7"
+    },
+    "calculation": "(0x18 + 8) * 0x07F7 = 0xFEE0; ASR.L #5 = 0x07F7",
+    "output": {
+      "host_request": "0x0007F7",
+      "register_commit": "0x0007F7",
+      "dsp_first_use": "0x0007F7",
+      "dsp_value_match": true
+    },
+    "later_same_transaction_group_writes_unattributed": ["GPR 0x91", "GPR 0x92"]
+  },
+  "coverage_context": {
+    "coordinator_triage_effect_count": 3,
+    "coordinator_triage_field_label_count": 4,
+    "coordinator_triage_write_count": 9,
+    "counts_prove_uniform_semantics": false,
+    "display_raw_mapping_and_variation_dependencies": "not established",
+    "new_capture_or_sweep": false
+  }
+}
