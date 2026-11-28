@@ -727,6 +727,33 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR08_MASKED_COMPLEMENTARY_TABLE_LOOKUP_V1.json",
         "sha256": "8b0f68291d800ea09268972f9d64a3cb4bdbdbddfd45d10a6472a19e83fe1774"
       }
+    },
+    {
+      "parameter_group": "Selector 14 piecewise bound and 0x0202 scale",
+      "mapping": "v=uint8(A6[1]); bound=128-2*(64-v) if v<64 else 128-2*(v-63); selected=min(uint8(A6[0]),bound); output=selected*0x0202; write one streamed GPR.",
+      "runtime_example": {
+        "effect_slot": 8,
+        "field_label": "BUS1 REVERB MIX",
+        "display_transition": "25->26",
+        "candidate": "19",
+        "bound_input": "19",
+        "computed_bound": 50,
+        "selected": 25,
+        "target_gpr": "8D",
+        "output_24": "003232",
+        "request_commit_next_frame_dsp_use_match": true
+      },
+      "evidence_status": "Correct boot-ROM decode and one runtime request/commit/DSP-use match.",
+      "limitations": [
+        "Panel label is temporal only; field semantics, legal domain, display/raw mapping, and variation dependencies are unproven.",
+        "Other same-window GPR writes are not attributed to this handler."
+      ],
+      "source": {
+        "commit": "b55a42f76a6635a95771ed177a64eb17076ee6e4",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR14_PIECEWISE_CLAMP_BYTE_SCALE_V1.json",
+        "sha256": "4fcf72d9dad07d80e23fe2c6e6c52816aa80a1a6ef3277dbd23998f8d5a5b5c0"
+      }
     }
   ],
   "raw_state_evidence": {
