@@ -1,19 +1,23 @@
-"""Executable, evidence-bounded 68000 parameter calculation references.
+"""Provisional executable candidate for a recovered 68000 calculation.
 
-These functions reproduce observed arithmetic and write payloads. They are not
-acoustic interpretations and do not generalize beyond the stated call contract.
+The historical static decode used to derive FFF97998 came from the wrong
+firmware image. This remains a useful comparison candidate, but is NOT an
+accepted original-OS reference until bounded CPU capture confirms the sequence
+from boot ROM.
 """
 from __future__ import annotations
 
 
 def fff97998(x_word: int, *, d3_upper_word: int = 0) -> tuple[int, int, int]:
-    """Return the three 24-bit host payloads emitted by ROM routine FFF97998.
+    """Return candidate 24-bit outputs attributed to routine FFF97998.
 
     `x_word` is D2's low word at helper entry. Captures show D2 upper word zero;
     the observed caller context also has D3 upper word zero. The helper preserves
     D3's upper word, but shifting it left eight places moves it above the 24-bit
     host payload, so it does not alter the returned second payload. Arithmetic
-    follows 68000 word/long wrapping and arithmetic right shift.
+    follows the hypothesized 68000 word/long operations and arithmetic right
+    shift. Treat the result as a comparison aid, not an accepted oracle, until
+    runtime instruction provenance is corrected.
     """
     x = x_word & 0xffff
     signed_x = x - 0x10000 if x & 0x8000 else x
