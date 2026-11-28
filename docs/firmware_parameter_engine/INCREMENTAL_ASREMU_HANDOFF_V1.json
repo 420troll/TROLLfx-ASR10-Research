@@ -1205,6 +1205,24 @@
         "Single transition evidence; no acoustic meaning or general formula inferred.",
         "No new capture."
       ]
+    },
+    "hall_register_consumer_index": {
+      "commit": "826860a115356083913975d959036c51f9266e9a",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_REGISTER_CONSUMER_INDEX_V1.json",
+      "sha256": "e30b1e49e20035d66ddb2e5246db652eb197c1e36b4d63f846b9a6f210579ad7",
+      "validator": "tools/validate_hall_register_consumer_index.py",
+      "scope": "Consolidates commit/hash-bound HALL consumer cross-references for DECAY/LFD, HFD, DIFFUSION, BANDWIDTH, DETUNE/PRE-DELAY, and GPR 7C/7D.",
+      "coverage": [
+        "Concrete consumer PCs and decoded operations",
+        "Implicit RAM offsets and DIL/MAC pipeline caveats",
+        "Selector06/selector0A ordered host write groups",
+        "Bandwidth PC02 no explicit DIL arithmetic consumer caveat"
+      ],
+      "limits": [
+        "Index adds no parameter interpretation beyond linked source artifacts.",
+        "Source register/Microprogram payloads remain private."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
