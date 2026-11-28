@@ -1185,6 +1185,26 @@
         "Associations are based on captured OS write correlations.",
         "No signal interpretation or additional coefficient formula inferred."
       ]
+    },
+    "hall_diffusion_microprogram_consumers": {
+      "commit": "6715bb7ebd9afbdc204179650dca5697c85b6ac0",
+      "branch": "research/asr10-hall-interaction-recovery",
+      "artifact": "docs/hall_interaction_recovery/HALL_DIFFUSION_GPR_CONSUMERS_V1.json",
+      "sha256": "0c7ce4338f2f991fc6f28980873f5f7841fa7fbe41c99d56f0de3e69b0c73e5c",
+      "consumers": {
+        "07": "DIL\u2192ZERO+DOL at PCs 21/4E",
+        "09": "g5d\u00d709\u2192g5d at 23/50, accumulating prior 0A product",
+        "0A": "DIL\u00d70A seeds accumulator at 22/4F",
+        "0B": "g5e\u00d70B\u2192+DOL at 26/53",
+        "0C": "g5d\u00d70C\u2192+DOL at 25/52, accumulating prior 14 product",
+        "14": "DIL\u00d714 seeds accumulator at 24/51"
+      },
+      "pipeline": "All six registers also have same-numbered RAM-offset slots; DIL request N\u2192N+2, MAC/ALU write one slot later.",
+      "runtime_write_group": "Existing HALL selector06 50\u219251 capture contains six targets in the documented order and values.",
+      "limits": [
+        "Single transition evidence; no acoustic meaning or general formula inferred.",
+        "No new capture."
+      ]
     }
   },
   "proprietary_assets": "Original ROMs, firmware payloads, private raw captures, and source PDFs remain local; the linked repository artifacts contain sanitized mappings/evidence summaries only.",
