@@ -566,6 +566,39 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR0F_COMPLEMENTARY_TABLE_LOOKUP_V1.json",
         "sha256": "666b3f15a925cbed95786691f076106fcd16449b194ff514fd988a63141c3b34"
       }
+    },
+    {
+      "parameter_group": "Selector 16 byte broadcast into Q23 word",
+      "mapping": "output = uint8(A6[0]) * 0x010101 to one streamed GPR (three repeated byte fields).",
+      "runtime_example": {
+        "effect_slot": 8,
+        "field_label": "BUS1 REVERB MIX",
+        "display_transition": "25->26",
+        "raw_reads": [
+          "7F",
+          "7F",
+          "7F"
+        ],
+        "target_gpr": "88",
+        "value_24": "7F7F7F",
+        "host_request_commit_dsp_use_match": true
+      },
+      "evidence_status": "Correct boot-ROM handler decode and one runtime transaction with request/commit/next-frame DSP use.",
+      "limitations": [
+        "Panel field association is temporal only.",
+        "No field semantic meaning, legal range, or cross-effect applicability claim."
+      ],
+      "coverage_summary": {
+        "triage_effects": 7,
+        "triage_field_labels": 5,
+        "triage_write_occurrences": 14
+      },
+      "source": {
+        "commit": "c7f6743f33cfc82686d4fc457073b14cdba2f36e",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR16_REPEATED_BYTE_BROADCAST_V1.json",
+        "sha256": "c6bd2546d758038f69be69fca9dd32c6bc163a0ab9500001e3251fdf5184755f"
+      }
     }
   ],
   "raw_state_evidence": {
