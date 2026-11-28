@@ -1,0 +1,70 @@
+{
+  "schema": "asr10.original_os.selector09_inline_operation_capture.v1",
+  "scope": "one ROM-10 Variation-1 program initialization transaction",
+  "source": {
+    "instrumented_branch": "research/asr10-hall-interaction-recovery",
+    "commit": "75e9741",
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "rom_hi_sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb",
+    "rom_lo_sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc"
+  },
+  "capture": {
+    "private_metadata": "/home/gamer/research/private-results/asr10-selector09-inline-stream-20261128/selector09-operation-stream-private.json",
+    "private_metadata_sha256": "c65ca2b61e3c49ab3ebd2d16153eb443489c804a57c95192d7d8786496fa204a",
+    "log_sha256": "e1ef6bfaec946a58f4e3b3d14edbe805c3941bd9ca969e361fb6b57ea0f36c03",
+    "ram_sha256": "5c5d99633d32f92d4655fcf16941550162b67c209310767a11923aa7537ef089",
+    "selector_dispatch": {
+      "dispatch_id": 111,
+      "cycles": 684395594,
+      "descriptor_a3": "0x02A57C",
+      "selector": "0x09",
+      "handler": "0xFFF97A0A",
+      "effective_a2": "0x02A586",
+      "a5": "0x02A766",
+      "a4": "0x001488"
+    },
+    "tail": {
+      "address": "0x02A586",
+      "length": 4,
+      "sha256": "73afdee83d93575b978c4e8429a05021baaef07204974625996ef0259509fb5f",
+      "destination": "0x02A6FE",
+      "interpretation": "BRA.W"
+    },
+    "body": {
+      "address": "0x02A6FE",
+      "length": 92,
+      "sha256": "d388aa32689e39252dd6b0b1a48554df643ed81026cbe25b8f920db458c9d01b",
+      "bytes_stored_in_repository": false
+    },
+    "ordered_result": [
+      {
+        "kind": "host_request",
+        "cycles": 684396548,
+        "frame": 1393429,
+        "gpr": "0x06",
+        "old": "0x400000",
+        "value": "0xFC0000",
+        "caller": "0xFFF97694"
+      },
+      {
+        "kind": "host_commit",
+        "cycles": 684396548,
+        "gpr": "0x06",
+        "value": "0xFC0000"
+      },
+      {
+        "kind": "first_dsp_use",
+        "cycles": 684397016,
+        "frame": 1393430,
+        "dsp_pc": "0x06",
+        "value": "0xFC0000",
+        "matches_commit": true
+      }
+    ]
+  },
+  "limitations": [
+    "The transaction is initial effect/program setup; a later display edit is not its cause.",
+    "A single example does not establish selector-09 output semantics across effects.",
+    "The bounded run stopped before the reverse panel edit completed; the selector transaction and DSP use were already captured."
+  ]
+}
