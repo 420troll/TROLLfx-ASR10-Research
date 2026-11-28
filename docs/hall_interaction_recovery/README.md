@@ -1,5 +1,15 @@
 # HALL joint parameter interaction evidence
 
+## Descriptor inventory
+
+`HALL_VARIATION1_DESCRIPTOR_INVENTORY_V1.json` records the eight manual-listed
+HALL Variation 1 descriptors from the existing OS RAM snapshot: descriptor
+address and bytes, resolved label pointer, type, VAR-relative storage offset
+and captured raw value, `FxESP` bytes, and observed selector/handler/write
+group. `tools/validate_hall_variation1_descriptors.py` checks the inventory
+against the hash-bound local RAM image and manual-derived catalog. The evidence
+does not decode all `FxESP` operands or claim coefficient formulas.
+
 ## HALL LOW FREQ DECAY signed display conversion
 
 `HALL_LFD_SIGNED_DISPLAY_CONVERTER_V1.json` and `tools/hall_lfd_reference.py` now recover the OS display conversion from captured instruction execution and the local verified OS 3.53 ROM table. `0x004A2C` emits the sign and takes the byte magnitude; `0x004A4A` indexes the 129-byte lookup table at `0xFFF825A9`. All 386 existing directional transitions and four separately recorded path starts match this conversion. The duplicate `+8` arrivals (`0x0A`/`0x0B`) and `-4` arrivals (`0xFA`/`0xFB`) are explained by lookup collisions; the editor stepper itself remains stateful. The original ROM payload and raw traces remain local. Focused validation: `python3 tools/hall_lfd_reference.py --validate-observations --validate-captures`.

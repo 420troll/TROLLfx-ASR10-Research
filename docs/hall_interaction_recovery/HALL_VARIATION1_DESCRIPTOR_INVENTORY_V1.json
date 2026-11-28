@@ -1,0 +1,301 @@
+{
+  "schema": "trollfx.asr10.hall_variation1_descriptor_inventory.v1",
+  "status": "descriptor-and-dispatch-evidence; coefficient formulas not claimed",
+  "scope": {
+    "effect_slot": 1,
+    "effect_name": "HALL REVERB",
+    "variation": 1,
+    "os": "ASR-10 OS 3.53",
+    "manual_catalog_status": "draft inventory cross-checked against its cited pages; not proof of implementation",
+    "ram_image_addressing": "direct 24-bit address image, 16 MiB",
+    "a1": "0x02A400",
+    "a3_descriptor_addresses": [
+      "0x02A4BE",
+      "0x02A4D2",
+      "0x02A4E6",
+      "0x02A4F6",
+      "0x02A502",
+      "0x02A50E",
+      "0x02A51A",
+      "0x02A528"
+    ],
+    "var1_base": "0x02A6EA",
+    "field_layout": {
+      "fx_parm_type": "A3+1 byte",
+      "fx_lo_limit": "A3+2 byte",
+      "fx_hi_limit": "A3+3 byte",
+      "fx_param_var": "A3+4..5 big-endian word, relative to selected FxVar segment",
+      "fx_display_text": "A3+6..7 big-endian effect-relative word pointer",
+      "fx_esp": "A3+8..11 four bytes; first byte observed as dispatch selector; remaining operand semantics are handler-specific and not fully decoded"
+    }
+  },
+  "provenance": {
+    "effect_file_programming_guide": {
+      "path": "/home/gamer/research/private-results/es5510-reference-documents/es5510-programming-guide.pdf",
+      "sha256": "997f40169912eb7ad6a4fec34e04e50e6339842205ecd576d5b33fa5c67101b4",
+      "citations": [
+        "printed p.1, layout lines 38-40: A1 is effect-file base; A5 is first VAR base",
+        "printed p.4, layout lines 193-202: FxSize, FxUcode (relative to A1), and FxVar1..4 header fields",
+        "printed p.5, layout lines 223-231: parameter-list entries point to effect-relative descriptor structures",
+        "printed pp.2-3, layout lines 119-139: FxParmType controls display format; type-code definitions including $02, $03, $00, $17",
+        "printed p.6, layout lines 317-326: numeric descriptor field order and FxESP position",
+        "printed pp.5-6, layout lines 308-313 and 336-341: FxParamVar is relative to the selected VAR base",
+        "printed p.6, layout lines 343-345: complex structures may insert control code"
+      ]
+    },
+    "manual_derived_catalog": {
+      "path": "/home/gamer/worktrees/asr10-hall-parameter-recovery-qa/docs/parameter_recovery/ASR10_MANUAL_FX_PARAMETER_CATALOG_DRAFT.json",
+      "sha256": "2e46c314f8ba742a1c8905296dc20979200ce4e7c3c35266ce6b8fb1c555b627",
+      "source_manual_pdf_sha256": "e8ab5100904caf91fe355065ed9646aff197761b0663a7d452dc98af1f9a29dc",
+      "entry": "rom_effects[slot=1]",
+      "caveat": "catalog is a draft; ranges/names are attributed to the cited manual pages"
+    },
+    "ram_snapshot": {
+      "path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/os-ram-after-edge.bin",
+      "sha256": "310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e",
+      "capture_metadata_path": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/slot-01-var1-low-freq-decay-range.json",
+      "capture_metadata_sha256": "e1c51f9bf5ca926b3a6c25ea1dbd697c6d842deae5469abde1682154b772e381",
+      "capture_metadata_scope": "slot 1, HALL REVERB, Variation 1, LOW FREQ DECAY; RAM image is from this campaign snapshot"
+    },
+    "dispatch_trace": {
+      "path": "/home/gamer/research/private-results/asr10-hall-eight-control-pilot-20261127/run-03/hall-eight-control-pilot.log",
+      "sha256": "33318f16ce6d7bbac40751ac301853a9b7212ed9454771f025a73c623b177991",
+      "summary_path": "/home/gamer/research/private-results/asr10-pass-b-fxesp-descriptor-analysis-20261127/REPORT.md",
+      "summary_sha256": "0a3a7021acf44151b45cb9d6bfdf876a18f970700d419d2d71f3071249a88a06",
+      "dispatch_observation": "OS reads A3+8 first byte as selector; selector resolves to ROM handler target. Handler mapping is direct dispatch evidence, not decoded coefficient semantics."
+    }
+  },
+  "parameters": [
+    {
+      "manual_name": "DECAY TIME",
+      "manual_range": "0 to 99",
+      "manual_pdf_page": 99,
+      "a3": "0x02A4BE",
+      "descriptor_hex": "0302007f0003021e036e5b7f",
+      "fx_parm_type": "0x02",
+      "type_name": "ParmNumeric99",
+      "descriptor_limits": [
+        "0x00",
+        "0x7F"
+      ],
+      "var_offset": "0x0003",
+      "raw_address": "0x02A6ED",
+      "raw_value": "0x34",
+      "display_pointer": "0x021E",
+      "descriptor_label": "DECAY TIME",
+      "fx_esp": "036e5b7f",
+      "selector": "0x03",
+      "handler": "0xFFF9792C",
+      "observed_write_group_order": [
+        "0x6E",
+        "0x5B",
+        "0x03",
+        "0x04",
+        "0x05"
+      ],
+      "evidence_note": "Observed DECAY-related group; the run window is mixed with delayed/refresh dispatches. FxESP operand meanings are not fully decoded.",
+      "raw_storage_width_bytes": 1
+    },
+    {
+      "manual_name": "LOW FREQ DECAY",
+      "manual_range": "-99 to +99",
+      "manual_pdf_page": 99,
+      "a3": "0x02A4D2",
+      "descriptor_hex": "0403807f00040229056e5b7f",
+      "fx_parm_type": "0x03",
+      "type_name": "ParmNumeric99s",
+      "descriptor_limits": [
+        "0x80",
+        "0x7F"
+      ],
+      "var_offset": "0x0004",
+      "raw_address": "0x02A6EE",
+      "raw_value": "0x08",
+      "display_pointer": "0x0229",
+      "descriptor_label": "LOW FREQ DECAY",
+      "fx_esp": "056e5b7f",
+      "selector": "0x05",
+      "handler": "0xFFF97922",
+      "observed_write_group_order": [
+        "0x6E",
+        "0x5B",
+        "0x03",
+        "0x04",
+        "0x05"
+      ],
+      "evidence_note": "Small joint DECAY/LFD grid confirms a shared ordered five-register refresh; it does not recover the complete joint formula.",
+      "raw_storage_width_bytes": 1
+    },
+    {
+      "manual_name": "DIFFUSION",
+      "manual_range": "0 to 99",
+      "manual_pdf_page": 99,
+      "a3": "0x02A4E6",
+      "descriptor_hex": "0502007f000502380607090a",
+      "fx_parm_type": "0x02",
+      "type_name": "ParmNumeric99",
+      "descriptor_limits": [
+        "0x00",
+        "0x7F"
+      ],
+      "var_offset": "0x0005",
+      "raw_address": "0x02A6EF",
+      "raw_value": "0x64",
+      "display_pointer": "0x0238",
+      "descriptor_label": "DIFFUSION",
+      "fx_esp": "0607090a",
+      "selector": "0x06",
+      "handler": "0xFFF97982",
+      "observed_write_group_order": [
+        "0x07",
+        "0x09",
+        "0x0A",
+        "0x0B",
+        "0x0C",
+        "0x14"
+      ],
+      "evidence_note": "One selector-06 edit group observed; coefficient formula and acoustic interpretation are not claimed.",
+      "raw_storage_width_bytes": 1
+    },
+    {
+      "manual_name": "HI FREQ DAMPING",
+      "manual_range": "0 to 99",
+      "manual_pdf_page": 99,
+      "a3": "0x02A4F6",
+      "descriptor_hex": "0602007f000602420a6d6c00",
+      "fx_parm_type": "0x02",
+      "type_name": "ParmNumeric99",
+      "descriptor_limits": [
+        "0x00",
+        "0x7F"
+      ],
+      "var_offset": "0x0006",
+      "raw_address": "0x02A6F0",
+      "raw_value": "0x28",
+      "display_pointer": "0x0242",
+      "descriptor_label": "HI FREQ DAMPING",
+      "fx_esp": "0a6d6c00",
+      "selector": "0x0A",
+      "handler": "0xFFF97A2C",
+      "observed_write_group_order": [
+        "0x6D",
+        "0x6C"
+      ],
+      "evidence_note": "One adjacent edit associates selector 0A with 6D then 6C. Separate 7C/7D writes remain edit-associated but semantically unattributed.",
+      "raw_storage_width_bytes": 1
+    },
+    {
+      "manual_name": "HI FREQ BANDWIDTH",
+      "manual_range": "0 to 99",
+      "manual_pdf_page": 99,
+      "a3": "0x02A502",
+      "descriptor_hex": "0702007f000702520a020000",
+      "fx_parm_type": "0x02",
+      "type_name": "ParmNumeric99",
+      "descriptor_limits": [
+        "0x00",
+        "0x7F"
+      ],
+      "var_offset": "0x0007",
+      "raw_address": "0x02A6F1",
+      "raw_value": "0x6E",
+      "display_pointer": "0x0252",
+      "descriptor_label": "HI FREQ BANDWIDTH",
+      "fx_esp": "0a020000",
+      "selector": "0x0A",
+      "handler": "0xFFF97A2C",
+      "observed_write_group_order": [
+        "0x02",
+        "0x00"
+      ],
+      "evidence_note": "One selector-0A edit group observed; sharing a handler with HFD does not establish shared transformation semantics.",
+      "raw_storage_width_bytes": 1
+    },
+    {
+      "manual_name": "DETUNE RATE",
+      "manual_range": "0 to 99",
+      "manual_pdf_page": 99,
+      "a3": "0x02A50E",
+      "descriptor_hex": "88000063000802640b6a00ff",
+      "fx_parm_type": "0x00",
+      "type_name": "ParmNumeric127",
+      "descriptor_limits": [
+        "0x00",
+        "0x63"
+      ],
+      "var_offset": "0x0008",
+      "raw_address": "0x02A6F2",
+      "raw_value": "0x1A",
+      "display_pointer": "0x0264",
+      "descriptor_label": "DETUNE RATE",
+      "fx_esp": "0b6a00ff",
+      "selector": "0x0B",
+      "handler": "0xFFF97A4E",
+      "observed_write_group_order": [
+        "0x6A"
+      ],
+      "evidence_note": "Selector 0B is observed; exact transaction attribution/coefficient transformation remains heuristic or unresolved.",
+      "raw_storage_width_bytes": 1
+    },
+    {
+      "manual_name": "DETUNE AMT",
+      "manual_range": "0 to 99",
+      "manual_pdf_page": 100,
+      "a3": "0x02A51A",
+      "descriptor_hex": "c002007f0009027f0c680080",
+      "fx_parm_type": "0x02",
+      "type_name": "ParmNumeric99",
+      "descriptor_limits": [
+        "0x00",
+        "0x7F"
+      ],
+      "var_offset": "0x0009",
+      "raw_address": "0x02A6F3",
+      "raw_value": "0x0C",
+      "display_pointer": "0x027F",
+      "descriptor_label": " AMT",
+      "fx_esp": "0c680080",
+      "selector": "0x0C",
+      "handler": "0xFFF97A66",
+      "observed_write_group_order": [
+        "0x68"
+      ],
+      "evidence_note": "Descriptor label pointer resolves only to the text fragment ' AMT'; the full manual name is DETUNE AMT. Selector observed; exact coefficient formula unresolved.",
+      "raw_storage_width_bytes": 1
+    },
+    {
+      "manual_name": "PRE-DELAY TIME",
+      "manual_range": "ROOM and HALL REVERB Range:  0 to 500",
+      "manual_pdf_page": 100,
+      "a3": "0x02A528",
+      "descriptor_hex": "001701f4000c027007014a67",
+      "fx_parm_type": "0x17",
+      "type_name": "ParmNumericW16",
+      "descriptor_limits": [
+        "0x01",
+        "0xF4"
+      ],
+      "var_offset": "0x000C",
+      "raw_address": "0x02A6F6",
+      "raw_storage_width_bytes": 2,
+      "raw_value": "0x001E",
+      "display_pointer": "0x0270",
+      "descriptor_label": "PRE-DELAY TIME",
+      "fx_esp": "07014a67",
+      "selector": "0x07",
+      "handler": "0xFFF979CC",
+      "observed_write_group_order": [
+        "0x01",
+        "0x08"
+      ],
+      "evidence_note": "Descriptor is word-display type with limits 1..500; the captured 16-bit VAR word at offset 0x0C is zero. Selector observed; exact time-to-register transformation remains unresolved."
+    }
+  ],
+  "interpretation_limits": [
+    "Descriptor limit bytes and FxParmType are not substitutes for original LCD range/raw conversion evidence.",
+    "Snapshot raw bytes are one Variation 1 state, not defaults or a complete mapping.",
+    "The selector-to-handler association is observed, but FxESP trailing operand meanings are not fully decoded.",
+    "Observed write groups do not by themselves prove original acoustic semantics or complete coefficient formulas.",
+    "HFD-related GPR 0x7C/0x7D events remain edit-associated and semantically unresolved; they are intentionally absent from the HFD mapped group."
+  ]
+}
