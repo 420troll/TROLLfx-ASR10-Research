@@ -1,0 +1,206 @@
+{
+  "schema": "asr10-original-os-diffusion-display-raw-partial-observations-v1",
+  "mapping_kind": "partial_direct_ram_observations_only",
+  "parameter": {
+    "factory_slot": 1,
+    "factory_effect": "HALL REVERB",
+    "variation": 1,
+    "name": "DIFFUSION",
+    "manual_display_range": [
+      0,
+      99
+    ]
+  },
+  "provenance": {
+    "full_display_sweep_summary_sha256": "8d267a8b4a11d0d5f2ada0c0ebb3780ce42b1f363511b16cc100f8110051a681",
+    "full_display_sweep_log_sha256": "9896d81406572b76ff34d007cb8e9adf5b3b8faa25a39b0090c972e2b038b57f",
+    "matched_50_to_51_cpu_log_sha256": "9d3d0a3688fba8ed671649c0d6bb9c58cfc08795e0e556a217f30061b2b95f64",
+    "selector_06_dispatch_artifact": "docs/hall_interaction_recovery/HALL_DIFFUSION_DISPATCH_50_TO_51_V1.json",
+    "selector_06_dispatch_artifact_sha256": "af9c2bc9984d64bf8f95c4f4ae4153a6418e5fa4462839f4120274a2a8115caa"
+  },
+  "coverage": {
+    "full_display_sweep_displays_observed": 100,
+    "full_display_sweep_transition_count": 198,
+    "full_sweep_direct_raw_state_events": 0,
+    "direct_raw_state_displays_observed": 2,
+    "direct_raw_display_table_complete": false,
+    "unmapped_display_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "unobserved_direction_means_unknown_not_unsupported": true,
+    "missing_evidence": "The full 198-transition display sweep records only panel before/after display, cycles, and ordered DSP GPR writes; it has no ESPMEM/CPU RAM events. Raw states for displays other than 50/51 are therefore unavailable from that sweep."
+  },
+  "direct_observations": [
+    {
+      "display": 50,
+      "direction": "up_departure",
+      "raw_byte_address": "0x02A6EF",
+      "raw_hex": "0x40",
+      "evidence_role": "old byte in direct RAM write 0x40\u21920x41 at the beginning of the captured 50\u219251 edit; also the setup display before the edit."
+    },
+    {
+      "display": 51,
+      "direction": "up_arrival",
+      "raw_byte_address": "0x02A6EF",
+      "raw_hex": "0x41",
+      "evidence_role": "new byte in direct RAM write 0x40\u21920x41; the subsequent LCD completion marker reports display 51."
+    }
+  ],
+  "transition_evidence": {
+    "panel_begin": {
+      "display_before": 50,
+      "cycles": 480889808
+    },
+    "ram_write": {
+      "pc": "0x00DBBA",
+      "address": "0x02A6EF",
+      "size_bytes": 1,
+      "old_raw_hex": "0x40",
+      "new_raw_hex": "0x41",
+      "cycles": 480903024
+    },
+    "dispatch": {
+      "pc": "0x0071C2",
+      "cycles": 480904374,
+      "a3_plus_8_bytes": "0607090a",
+      "selector": "0x06",
+      "table_entry": "0xFF8060",
+      "handler_target": "0xFFF97982",
+      "a6_state_address": "0x02A6EF",
+      "a6_first_byte": "0x41"
+    },
+    "ordered_six_gpr_writes": [
+      {
+        "gpr": "0x07",
+        "value": "0x410000"
+      },
+      {
+        "gpr": "0x09",
+        "value": "0xBF0000"
+      },
+      {
+        "gpr": "0x0A",
+        "value": "0x5EFDFF"
+      },
+      {
+        "gpr": "0x0B",
+        "value": "0x33CC00"
+      },
+      {
+        "gpr": "0x0C",
+        "value": "0xCC3400"
+      },
+      {
+        "gpr": "0x14",
+        "value": "0x6B0A2A"
+      }
+    ],
+    "panel_done": {
+      "display_after": 51,
+      "cycles": 481242156
+    },
+    "interpretation": "This single controlled edit directly links the observed storage-byte transition 0x40\u21920x41, selector 0x06 dispatch, six ordered GPR writes, and completion at display 51. It does not identify the raw states for the other display values or establish a coefficient formula."
+  },
+  "non_claims": [
+    "No full 0\u201399 raw-state mapping is available in the existing sweep.",
+    "The six-write group is a captured OS transaction; no linear interpolation or coefficient formula is asserted.",
+    "This is not production VST integration or hardware validation."
+  ]
+}
