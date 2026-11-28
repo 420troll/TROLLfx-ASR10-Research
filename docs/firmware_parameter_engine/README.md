@@ -30,6 +30,12 @@ python3 -m jsonschema -i docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_
 python3 -m unittest tests.parameter_controls.test_hall_selector03_bounded_runtime_trace tests.parameter_controls.test_existing_handler_fingerprint_groups
 ```
 
+`FFF97998_DIRECT_CALL_PROBE_V1.json` documents a minimal opt-in CLI probe for calling this routine in a normally booted, ROM-01 HALL Variation 1 session. It confirms the normal-path D2=`0x3400` output and one additional controlled D2=`0x4000` output by observing actual writes through the original OS host routine. This is useful for isolated input experiments, but not a general CPU checkpoint facility: current `.esp` checkpoints contain DSP state only, and the probe intentionally alters guest CPU/RAM/DSP state before terminating at a private RAM loop. The direct-call records contain no first-DSP-use measurement; do not transfer normal-edit use timing to these transactions. Both direct capture logs remain private and are hash-bound in the artifact. Validate the machine-readable record with:
+
+```sh
+python3 -m json.tool docs/firmware_parameter_engine/FFF97998_DIRECT_CALL_PROBE_V1.json >/dev/null
+```
+
 The all-50 index was generated from the private dataset at `/home/gamer/research/private-results/asr10-resumable-discovery-20261127/factory-parameter-discovery-v1.json` (SHA-256 `30e09a6773d6b5fef9969db63f96e8c1c3e4aae2b7e793938a519637d6e55484`). Raw traces and ROM/firmware payloads remain private.
 
 The previous static selector-07 / selector-0B/0C interpretations in `HALL_SELECTOR_07_0B_0C_ROUTINE_STATUS_V1.json` are historical and superseded. The current bounded runtime report confirms selector 07 runs twice for HALL PRE-DELAY, targeting GPR01 and GPR08; it also captures the second raw word, descriptor offset and DSP first-use. The separate `research/asr10-parameter-engine-hall-trace` branch contains corrected boot-ROM mappings for selector-0A HFD/BANDWIDTH, selectors-0B/0C DETUNE, selector-0E paired lookup, selector-09 trampoline decode, and selector-01 raw-byte emitter. The HFD display/raw observation table now records all captured 128 GPR pairs, including direction-dependent duplicate displays; runtime VST verification remains outside this research evidence. Selector 09 does not itself calculate coefficients; the downstream inline operation bytes are missing from the retained RAM snapshot. An aggregate, machine-readable handoff points to these exact commits and hash-bound artifacts at `INCREMENTAL_ASREMU_HANDOFF_V1.json`.

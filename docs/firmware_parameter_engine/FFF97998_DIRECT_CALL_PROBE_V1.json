@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "title": "Direct-call probe of original OS FFF97998 from a booted ASR-10 session",
+  "status": "bounded repeatability demonstrated; not a general CPU checkpoint facility",
+  "provenance": {
+    "source_branch": "research/asr10-hardware-functional-gap",
+    "source_commit_before_probe_change": "4f9cacb",
+    "probe_source": "src/cli.cpp",
+    "probe_source_sha256": "96058ba81b4d51089ec8fe290e285d9807fe6d8ee53e2516caa292757508a5d9",
+    "probe_cli_sha256": "02825c4f045f7efee1473cd6a764b1c749e5d8c9eb5995b53c23e8c38bf1ce13",
+    "boot_rom_sha256": {
+      "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    },
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "normal_os_comparison": {
+      "artifact": "HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json",
+      "sha256": "bd3cf0f789fcd8e643eda0ab79ac0c57b0f1d6479b474d14777038755529394e",
+      "source_commit": "7e87c64"
+    },
+    "private_direct_capture_logs": [
+      {
+        "path": "/home/gamer/research/private-results/asr10-direct-fff97998-probe-20261128/direct-final-d23400.log",
+        "sha256": "b911a94a42c641d04dd98daa3f933a5e8291719bd567649afebd572cc7695044"
+      },
+      {
+        "path": "/home/gamer/research/private-results/asr10-direct-fff97998-probe-20261128/direct-final-d24000.log",
+        "sha256": "efa132e5fa94fa6f0692642107acaf8e40b6705b559721437581b05a29670327"
+      }
+    ]
+  },
+  "method": {
+    "existing_checkpoint_limit": "The existing .esp RUN checkpoint stores ES5510 state only. It does not restore 68000 registers, CPU RAM, supervisor stack, or program counter. The CLI offers no CPU-state restore/injection interface.",
+    "setup": "Start a fresh CLI process, boot OS 3.53 from the local disk, use the established ROM selector analog scan and panel actions to select ROM-01 HALL / Variation 1, then invoke the opt-in probe at simulated second 28. The probe assigns the captured selector-03 call-context registers except D2, points A2 at a private three-byte destination list [03,04,05], installs a private return address and a terminal BRA.S loop in RAM, and sets PC to 00F97998 (24-bit CPU address for FFF97998).",
+    "probe_option": "--probe-fff97998 <seconds>:<D2-hex-word>",
+    "register_context": {
+      "D0": "0000000c",
+      "D1": "00000013 (overwritten by destination-list bytes)",
+      "D2": "requested low word",
+      "D3": "00007fff",
+      "D4": "0000fff8",
+      "D5": "00000010",
+      "D6": "00000007",
+      "D7": "0000ffff",
+      "A0": "fffc3001",
+      "A1": "0002a400",
+      "A2": "001ff100 (private operands 03 04 05)",
+      "A3": "0002a4be",
+      "A4": "000081b0",
+      "A5": "ffff8a38",
+      "A6": "0002a6ed",
+      "A7": "001fef00 at helper entry; routine MOVEM lowers it to 001feef8 before the first traced arithmetic instruction"
+    },
+    "scratch_addresses": {
+      "operands": "0x1ff100-0x1ff102",
+      "sentinel": "0x1ff000 contains 0x60fe (BRA.S -2)",
+      "stack_return": "0x1fef00 contains 0x001ff000",
+      "ram_confirmation": "The original helper read the three private bytes and issued writes to precisely those destinations; execution then reached the fetched sentinel instruction."
+    }
+  },
+  "results": [
+    {
+      "d2": "0x3400",
+      "begin_cycles": 448000002,
+      "begin_frame": 905186,
+      "ordered_host_writes": [
+        {"register": "0x03", "value": "0x340000", "cycles": 448000624, "frame": 905187},
+        {"register": "0x04", "value": "0xcc0000", "cycles": 448001972, "frame": 905190},
+        {"register": "0x05", "value": "0x6adfff", "cycles": 448003320, "frame": 905192}
+      ],
+      "terminal_sentinel_cycles": 448004252,
+      "terminal_sentinel_frame": 905194,
+      "comparison": "All three values and destination order match the normal HALL selector-03 trace at D2=0x3400. Normal path also performs the separate 0x6e and 0x5b writes before calling this helper; direct probe intentionally calls only FFF97998."
+    },
+    {
+      "d2": "0x4000",
+      "ordered_host_writes": [
+        {"register": "0x03", "value": "0x400000"},
+        {"register": "0x04", "value": "0xc00000"},
+        {"register": "0x05", "value": "0x5fffff"}
+      ],
+      "terminal_sentinel_reached": true,
+      "comparison": "Outputs match the existing executable arithmetic reference for this additional probe input. This is direct-call test evidence, not proof that 0x4000 is a legal or reachable HALL parameter state."
+    }
+  ],
+  "conclusion": {
+    "repeatable": "Yes for a fresh booted CLI session and the fixed captured register context; D2=0x3400 was independently repeated with identical writes, and D2=0x4000 matched the reference.",
+    "usefulness": "Useful for isolated testing of a recovered routine with controlled registers and real OS host-write semantics, without arranging the full editor transition for every arithmetic test.",
+    "not_proven": [
+      "The helper's complete legal input domain or every caller's required register context.",
+      "Parameter-to-D2 conversion, variation dependencies, or the surrounding selector-03 write sequence.",
+      "DSP first-use frame for the direct writes; this probe records host transactions and terminal completion only. The normal OS trace's first-use evidence must not be copied onto these direct-call transactions.",
+      "A restorable initialized CPU checkpoint. Each probe still boots and navigates the firmware because current checkpoints omit CPU state."
+    ],
+    "side_effects_and_safety": "The probe deliberately mutates CPU registers, scratch RAM, ES5510 registers, and transient OS globals in this disposable emulator process. It terminates at a private RAM loop rather than returning into the live OS dispatcher. Runs used no disk write-back option and do not touch physical hardware or repository ROM/disk assets."
+  }
+}

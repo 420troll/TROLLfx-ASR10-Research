@@ -74,6 +74,12 @@ int main(int argc, char **argv) {
     std::vector<std::pair<double, std::pair<int,int>>> raws;
     double trace_after = 0;
     uint32_t trace_pc = 0xffffffff; int trace_cnt = 0; bool tracing = false;
+    // One-shot research probe for invoking the original OS coefficient helper
+    // from a normally booted/selected emulator session. This is deliberately
+    // fixed to FFF97998; it is not a general CPU-state injection interface.
+    bool direct_97998 = false, direct_97998_started = false, direct_97998_done = false;
+    double direct_97998_at = 0.0; uint32_t direct_97998_d2 = 0;
+    int direct_97998_steps = 0;
     std::string dump_ram; bool rack_panel = false;
     bool esp_list = false, otto_dump = false;
     uint32_t dis_addr = 0; int dis_n = 0;
@@ -138,6 +144,14 @@ int main(int argc, char **argv) {
         else if (a == "--break") breaks.push_back(strtoul(next().c_str(), 0, 16));
         else if (a == "--trace-after") trace_after = atof(next().c_str());
         else if (a == "--trace-from") { trace_pc = strtoul(next().c_str(), 0, 16); trace_cnt = atoi(next().c_str()); }
+        else if (a == "--probe-fff97998") { // seconds:D2-word, e.g. 29.0:3400
+            std::string v = next(); size_t c = v.find(':');
+            if (c == std::string::npos) { fprintf(stderr, "invalid --probe-fff97998 (expected seconds:D2-hex)\n"); return 2; }
+            direct_97998_at = atof(v.substr(0, c).c_str());
+            char *end = nullptr; unsigned long d2 = strtoul(v.c_str() + c + 1, &end, 16);
+            if (direct_97998_at < 0 || end == v.c_str() + c + 1 || *end || d2 > 0xffff) { fprintf(stderr, "invalid --probe-fff97998 values\n"); return 2; }
+            direct_97998_d2 = (uint32_t)d2; direct_97998 = true;
+        }
         else if (a == "--note") {   // --note time:note:vel:dur
             double t; int n, v, ch = 1; double d;
             if (sscanf(next().c_str(), "%lf:%d:%d:%lf:%d", &t, &n, &v, &d, &ch) >= 4) {   // [:channel]
@@ -254,8 +268,46 @@ int main(int argc, char **argv) {
     }
     std::map<uint32_t, uint64_t> hist;
     static uint32_t ring[64]; static int rp = 0;
-    if (trap_log || pc_hist || !breaks.empty() || trace_cnt) m.on_instr = [&](uint32_t pc) {
+    if (trap_log || pc_hist || !breaks.empty() || trace_cnt || direct_97998) m.on_instr = [&](uint32_t pc) {
         pc &= 0xffffff;
+        const uint64_t cyc = m.cycles();
+        const uint64_t frame = m.esp.host_frame_count();
+        if (direct_97998 && !direct_97998_started && cyc / m.cpu_clock >= direct_97998_at) {
+            // These are the captured selector-03 call-context values except
+            // for the requested D2. A2 points to a private three-byte operand
+            // list and A7 gets a private return slot; the probe ends at the
+            // sentinel so it cannot resume the live OS dispatcher.
+            const uint32_t operand = 0x1ff100, sentinel = 0x1ff000, probe_sp = 0x1fef00;
+            m.write(operand, 0x03, 1); m.write(operand + 1, 0x04, 1); m.write(operand + 2, 0x05, 1);
+            m.write(sentinel, 0x60fe, 2); // BRA.S -2: terminal loop
+            m.write(probe_sp, sentinel, 4);
+            const uint32_t d[8] = {0x0c, 0x13, direct_97998_d2, 0x7fff, 0xfff8, 0x10, 0x07, 0xffff};
+            const uint32_t a[8] = {0xfffc3001, 0x0002a400, operand, 0x0002a4be,
+                                   0x000081b0, 0xffff8a38, 0x0002a6ed, probe_sp};
+            fprintf(stderr, "DIRECT_97998_BEGIN d2=%08x cycles=%llu frame=%llu display=\"%.22s\"\n",
+                    direct_97998_d2, (unsigned long long)cyc, (unsigned long long)frame, m.panel.text().c_str());
+            for (int r = 0; r < 8; ++r) m68k_set_reg((m68k_register_t)(M68K_REG_D0 + r), d[r]);
+            for (int r = 0; r < 8; ++r) m68k_set_reg((m68k_register_t)(M68K_REG_A0 + r), a[r]);
+            m68k_set_reg(M68K_REG_PC, 0xfff97998);
+            direct_97998_started = true;
+            return;
+        }
+        if (direct_97998_started && !direct_97998_done && pc == 0x1ff000) {
+            fprintf(stderr, "DIRECT_97998_DONE cycles=%llu frame=%llu pc=%06x; see ESP_HOSTLOG for ordered host transactions\n",
+                    (unsigned long long)cyc, (unsigned long long)frame, pc);
+            direct_97998_done = true;
+            return;
+        }
+        if (direct_97998_started && !direct_97998_done && direct_97998_steps < 48) {
+            char buf[128]; m68k_disassemble(buf, pc, M68K_CPU_TYPE_68000);
+            fprintf(stderr, "DIRECT_97998_STEP %02d pc=%06x %-40s D=", direct_97998_steps++, pc, buf);
+            for (int r = 0; r < 8; ++r)
+                fprintf(stderr, "%s%08x", r ? ":" : "", m68k_get_reg(nullptr, (m68k_register_t)(M68K_REG_D0 + r)));
+            fprintf(stderr, " A=");
+            for (int r = 0; r < 8; ++r)
+                fprintf(stderr, "%s%08x", r ? ":" : "", m68k_get_reg(nullptr, (m68k_register_t)(M68K_REG_A0 + r)));
+            fputc('\n', stderr);
+        }
         if ((pc == trace_pc || trace_pc == 1) && m.cycles() / m.cpu_clock >= trace_after) tracing = true;
         if (tracing && trace_cnt > 0) {
             char buf[128]; m68k_disassemble(buf, pc, M68K_CPU_TYPE_68000);
@@ -371,6 +423,7 @@ int main(int argc, char **argv) {
         for (auto &r : raws) if (r.first >= 0 && r.first <= now) { m.duart.rx_byte(1, r.second.first); m.duart.rx_byte(1, r.second.second); r.first = -1; }
         m.esp.set_hostlog_time(now);
         m.run(slice);
+        if (direct_97998_done) break;
         uint64_t experiment_capture_frame = 0;
         if (m.esp.take_experiment_run_capture_complete(experiment_capture_frame)) {
             if (experiment_capture_armed_id > 0) {
@@ -650,6 +703,11 @@ int main(int argc, char **argv) {
             fprintf(stderr, "[%7.3fs] |%s|\n           |%s|\n", now, d0.c_str(), d1.c_str());
             last0 = d0; last1 = d1;
         }
+    }
+    if (direct_97998 && !direct_97998_done) {
+        fprintf(stderr, "DIRECT_97998_ERROR probe did not reach terminal sentinel (started=%d done=%d)\n",
+                direct_97998_started ? 1 : 0, direct_97998_done ? 1 : 0);
+        return 3;
     }
     fprintf(stderr, "end pc=%06x\n", m.last_pc());
     fprintf(stderr, "FINAL |%s|\n", m.panel.text().c_str());
