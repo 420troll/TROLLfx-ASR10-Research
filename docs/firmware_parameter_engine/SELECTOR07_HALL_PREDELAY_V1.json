@@ -1,0 +1,105 @@
+{
+  "schema": "trollfx.asr10.selector_handler_evidence.v1",
+  "selector": "0x07",
+  "scope": {
+    "effect": "HALL",
+    "factory_slot": 1,
+    "variation": 1,
+    "parameter": "PRE-DELAY TIME",
+    "tested_display_raw_values": [30, 31],
+    "direction_sequences": ["30->31", "31->30"],
+    "full_domain_validated": false
+  },
+  "dispatch": {
+    "pc": "0x000071C2",
+    "table_base": "0xFFFF8048",
+    "table_target": "0xFFF979CC",
+    "runtime_invocation": "observed through normal original-OS dispatch and panel edit; no synthetic direct call"
+  },
+  "source_image": {
+    "description": "private interleaved OS 3.53 boot ROM mapped at 0xFFF80000",
+    "path": "/home/gamer/research/private-results/asr10-loader-disassembly-v2-20261124/bootrom-interleaved-private.bin",
+    "sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler_address_range": "0xFFF979CC..0xFFF979DE",
+    "handler_bytes_sha256": "9215b540bc95bb2e1ca5998b759178befe3a48664f2a3e09790fce38a60a15db",
+    "handler_bytes_hex": "3416c5fc001e121ad45a5242e1824eb88030"
+  },
+  "operation": {
+    "classification": "generic affine destination/coefficient transform",
+    "instructions": [
+      "MOVE.W (A6),D2",
+      "MULS.W #0x001E,D2",
+      "MOVE.B (A2)+,D1",
+      "ADD.W (A2)+,D2",
+      "ADDQ.W #1,D2",
+      "ASL.L #8,D2",
+      "JSR 0xFFFF8030",
+      "RTS"
+    ],
+    "expression": "((sign_extend_16(raw) * 30 + stream_offset_16 + 1) modulo 2^16) << 8",
+    "destination": "stream byte loaded into D1",
+    "offset_semantics": "16-bit word added by ADD.W; this capture uses positive offsets and does not establish range-edge overflow behavior",
+    "handler_branch_or_clamp": "none in the decoded handler body"
+  },
+  "ordered_stream_records": [
+    {
+      "order": 1,
+      "selector": "0x07",
+      "destination_gpr": "0x01",
+      "offset_word": "0x4A67",
+      "outputs": {
+        "raw_30": "0x4DEC00",
+        "raw_31": "0x4E0A00"
+      },
+      "runtime_write_and_dsp_use_confirmed": true
+    },
+    {
+      "order": 2,
+      "selector": "0x07",
+      "destination_gpr": "0x08",
+      "offset_word": "0x8501",
+      "outputs": {
+        "raw_30": "0x888600",
+        "raw_31": "0x88A400"
+      },
+      "runtime_write_and_dsp_use_confirmed": true
+    }
+  ],
+  "runtime_evidence": {
+    "path": "/home/gamer/research/private-results/asr10-selector07-bounded-trace-20261128/run-03/selector07-bounded.log",
+    "sha256": "93303ab7b36a23945c4cadb148a33d404d1e08e0e53c73344b03aab6056fd0c7",
+    "normal_panel_run_start_state": "PRE-DELAY TIME=30",
+    "initial_dispatch": {
+      "dispatch_id": 11,
+      "raw": 30,
+      "writes_ordered": ["GPR01=0x4DEC00", "GPR08=0x888600"]
+    },
+    "up_transition": {
+      "dispatch_id": 14,
+      "display": "30->31",
+      "writes_ordered": ["GPR01=0x4E0A00", "GPR08=0x88A400"]
+    },
+    "down_transition": {
+      "dispatch_id": 15,
+      "display": "31->30",
+      "writes_ordered": ["GPR01=0x4DEC00", "GPR08=0x888600"]
+    },
+    "dsp_use_confirmation": "matching ESP_PARAM_DSP_USE records report value_match=1 for both GPRs on all three cases",
+    "separate_injected_direct_call": false
+  },
+  "stream_provenance": {
+    "artifact": "/home/gamer/research/private-results/asr10-full-factory-parameter-recovery/v5-hall-lfd-cpu-trace/os-ram-after-edge.bin",
+    "sha256": "310d0eef3d05b2c8e2cfee14e45e9b88561f5ea0d32d80c4ba72ade85b54908e",
+    "private_payload_redistributed": false,
+    "decoded_stream_bytes": "01 4A 67 07 08 85 01 00 FF",
+    "interpretation": "selector 07 record (destination 01, offset 4A67), followed by selector 07 record (destination 08, offset 8501), then stream terminator"
+  },
+  "limits": [
+    "Only raw/display 30 and 31 are instruction/runtime matched in the bounded trace.",
+    "The code makes the affine transform recoverable for this stream, but the complete 0..500 domain has not been checked against original OS output.",
+    "No conclusions about other HALL variations or other algorithms using selector 07.",
+    "No separate synthetic direct-handler invocation was captured; comparison is initial normal dispatch plus normal UI up/down edits.",
+    "No full audio-fidelity claim is made."
+  ],
+  "report": "SELECTOR07_HALL_PREDELAY_V1.md"
+}
