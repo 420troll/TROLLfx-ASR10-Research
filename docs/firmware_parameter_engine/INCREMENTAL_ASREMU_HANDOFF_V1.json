@@ -22,7 +22,7 @@
       "parameter_group": "HALL DECAY and LOW FREQ DECAY",
       "effect_variation": "ROM-01 HALL REVERB, Variation 1",
       "selector": "03",
-      "evidence_status": "runtime confirmed for one joint state; no complete multidimensional formula/domain claim",
+      "evidence_status": "Joint selector paths are now bounded-grid validated: raw DECAY and signed raw LFD writes are separated from the DECAY-only coefficient triple; full display-to-raw and variation semantics remain separate.",
       "observed_state": {
         "lcd_decay_before": 40,
         "lcd_decay_after_up": 41,
@@ -97,6 +97,12 @@
         "branch": "research/asr10-hardware-functional-gap",
         "artifact": "docs/firmware_parameter_engine/HALL_SELECTOR03_BOUNDED_RUNTIME_TRACE_V1.json",
         "sha256": "bd3cf0f789fcd8e643eda0ab79ac0c57b0f1d6479b474d14777038755529394e"
+      },
+      "followup_source": {
+        "commit": "4aa0904",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/HALL_JOINT_DIRECT_CALL_GRID_V1.json",
+        "sha256": "b378d38bc807bd6cabc3828b66323aa0ba92e869b4c88f61e9ff910024cf0081"
       }
     },
     {
@@ -785,6 +791,57 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR15_UNSIGNED_SCALE_BIAS_V1.json",
         "sha256": "5525b4677b98a1bd020627b3de6e6f8e08765739031987dfa76ae1b1ac9e7de6"
       }
+    },
+    {
+      "parameter_group": "HALL DECAY/LFD selector 03+05 joint state and coefficient gating",
+      "effect_variation": "ROM-01 HALL REVERB, Variation 1",
+      "evidence_status": "Direct original 68000 execution of both selector entry paths over 36 pairs, cross-checked against independent OS captures; further full 128x256 direct grid is underway.",
+      "mapping": {
+        "gpr6e": "raw DECAY byte in high byte (raw<<16).",
+        "gpr5b": "selector05 computes packed upper byte from signed LFD + unsigned DECAY with clamp; lower byte retains DECAY when sum is nonnegative; see SELECTORS05_06 boot-ROM report for exact bounded formula.",
+        "gpr03_04_05": "selector03 coefficient path clamps DECAY to 0x0C..0x4C, then calls exact-width FFF97998. Emission requires nonzero FxESP coefficient-enable byte; with zero flag only GPR6E/5B writes remain.",
+        "interaction": "Across the 36 direct-call grid, changing signed LFD byte did not change the 03/04/05 triple; DECAY controls that triple after clamp."
+      },
+      "coverage": {
+        "decay_raw_bytes": [
+          "00",
+          "34",
+          "35",
+          "7F"
+        ],
+        "lfd_signed_bytes": [
+          -128,
+          -53,
+          -52,
+          0,
+          6,
+          7,
+          8,
+          76,
+          127
+        ],
+        "direct_cases": 36,
+        "two_entry_paths_per_case": [
+          "FFF9792C",
+          "FFF97922"
+        ],
+        "existing_capture_checks": 10,
+        "decay_os_capture_groups": 210,
+        "decay_triple_mismatches": 0,
+        "lfd_os_steps": 385,
+        "packed_5b_mismatches": 0
+      },
+      "source": {
+        "commit": "4aa0904",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/HALL_JOINT_DIRECT_CALL_GRID_V1.json",
+        "sha256": "b378d38bc807bd6cabc3828b66323aa0ba92e869b4c88f61e9ff910024cf0081"
+      },
+      "limitations": [
+        "Not yet exhaustive across the 128x256 raw cross product; a bounded exhaustive direct-call grid is running.",
+        "LFD display is table-based and state stepping is directional; raw byte is not an invertible display value.",
+        "No acoustic/production plugin claim."
+      ]
     }
   ],
   "raw_state_evidence": {
