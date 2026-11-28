@@ -404,6 +404,48 @@
         "artifact": "docs/firmware_parameter_engine/SELECTOR02_COMPLEMENTARY_TABLE_PAIR_V1.json",
         "sha256": "c18acc7ff8d8214c4f78a245ac2dbf50e18a9d3b4940a56517d7f6be883f7b49"
       }
+    },
+    {
+      "parameter_group": "Selector 10 unsigned byte to ROM lookup / one GPR",
+      "mapping": "raw = uint8(RAM[A6]); table_word = BE_U16(ROM[FFFBA902 + 2*raw]); output = table_word << 8; destination = next byte from A2.",
+      "table": {
+        "base": "FFFBA902",
+        "entries": 256,
+        "bytes": 512,
+        "handler_has_no_clamp_or_interpolation": true
+      },
+      "runtime_examples": [
+        {
+          "raw": "6E",
+          "target_gpr": "89",
+          "table_word": "4E79",
+          "value_24": "4E7900"
+        },
+        {
+          "raw": "60",
+          "target_gpr": "8F",
+          "table_word": "3472",
+          "value_24": "347200"
+        },
+        {
+          "raw": "2A",
+          "target_gpr": "99",
+          "table_word": "05E2",
+          "value_24": "05E200"
+        }
+      ],
+      "evidence_status": "Correct boot-ROM handler and full ROM lookup table; three existing runtime requests match table, commits and DSP first-use. Effect parameter meaning/range remain unverified.",
+      "coverage_summary": {
+        "triage_effects": 20,
+        "triage_field_labels": 20,
+        "triage_write_occurrences": 149
+      },
+      "source": {
+        "commit": "6db672d611511d37821f53c4077be1147bee5ff2",
+        "branch": "research/asr10-parameter-engine-hall-trace",
+        "artifact": "docs/firmware_parameter_engine/SELECTOR10_TABLE_TO_GPR_V1.json",
+        "sha256": "00b0038ebbb668273b1a52d9e9ed45493c93e49af0dd8230ae3aacefebb38481"
+      }
     }
   ],
   "raw_state_evidence": {
