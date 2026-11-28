@@ -1,0 +1,112 @@
+{
+  "schema": "trollfx.asr10.hall_hfd_microprogram_use.v1",
+  "scope": {
+    "program": "ROM-01 HALL REVERB, Variation 1",
+    "active_words": 89,
+    "question": "Decoded microprogram consumers and pipeline roles of GPR 0x6C/0x6D."
+  },
+  "provenance": {
+    "decoded_listing_private_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall-program-private.lst",
+    "decoded_listing_sha256": "569ff6c8f77e9ec5695bf64d956c7d86a6bb67339b3dbeec79bea2c12f0ef374",
+    "full_schedule_audit_private_path": "/home/gamer/research/private-results/asr10-hall-es5510-pipeline-map/hall_pc02_full_schedule_timing_audit.json",
+    "full_schedule_audit_sha256": "4204da5792fa1b0865ce316da14bb94c36d455eb86e4fd354f365b69c95675d7",
+    "mame_es5510_model_path": "third_party/trollfx_mame_es5510/mame_es5510_standalone.cpp",
+    "mame_es5510_model_sha256": "f8dd896cab990be05f1dd723e021d94f9b8e3c50aa861a5ccb86b6bdfd347cd8",
+    "local_es5510_model_path": "src/es5510.cpp",
+    "local_es5510_model_sha256": "bd42522c1458933b89590c8df796e74602fa0b7fc49d45f1e8e5b6eecff70a1a",
+    "consumer_cross_reference": "HALL_GPR_PIPELINE_CROSS_REFERENCE_V1.json",
+    "os_side_association_review": "HFD_02_0A_ASSOCIATION_REVIEW_V1.json",
+    "os_side_association_review_commit": "6eab24e7bf85418d1921326e6c597eeec0fb9437"
+  },
+  "pipeline_facts": {
+    "ram_read_latency": "A delay-RAM read requested at slot N reaches DIL two instruction slots later at N+2 in the referenced simulator/model audit.",
+    "mac_result_latency": "A MAC result is committed through a one-instruction-slot pipeline.",
+    "accumulate_semantics": "MAC+ adds its product to the preceding MAC accumulator result before writing its destination, as modeled by the referenced ES5510 implementation.",
+    "zero_destination_semantics": "The decoded ZERO target is a write-ignored constant destination in the inspected model. The MAC accumulator still receives its result independently of whether the result is also written to a GPR or DOL; this is why the PC 0x28 product can feed the PC 0x29 MAC+ operation.",
+    "fixed_point_caveat": "This artifact describes operand and accumulator topology only; it does not supply full scale, rounding, overflow, or saturation arithmetic for a coefficient formula."
+  },
+  "consumer_groups": [
+    {
+      "state_register": "0x64",
+      "input_sample_request_pc": "0x26",
+      "input_sample_consumer_pc": "0x28",
+      "state_update_pc": "0x29",
+      "state_update_commit_slot": "0x2A",
+      "state_output_consumer_pc": "0x1F",
+      "schedule_order_note": "PC 0x1F precedes PC 0x26/0x28/0x29 in each program pass and consumes the state from the preceding pass; the newly updated g64 is consumed on the next pass.",
+      "steps": [
+        {
+          "pc": "0x26",
+          "operation": "MAC+ g5e*g0b -> +DOL; rdD",
+          "pipeline_role": "Issues the delayed-RAM read whose result arrives at DIL at PC 0x28."
+        },
+        {
+          "pc": "0x28",
+          "operation": "ALU MOV g5d,DIL -> g5d; MAC DIL*g6c -> ZERO; rdD",
+          "pipeline_role": "Consumes the PC 0x26 delayed sample. The MAC product from DIL and GPR 0x6C becomes the pending MAC accumulator result; the decoded destination is ZERO."
+        },
+        {
+          "pc": "0x29",
+          "operation": "ALU MOV g63,g5f -> g63; MAC+ g64*g6d -> g64; rdD",
+          "pipeline_role": "Multiplies the current g64 state by GPR 0x6D, accumulates the preceding PC 0x28 product, and schedules the result for g64. The pending g64 write commits at the next slot (PC 0x2A)."
+        },
+        {
+          "pc": "0x1F",
+          "operation": "MAC+ g6e*g64 -> +DOL; dumpD",
+          "pipeline_role": "Uses g64 state as a MAC operand contributing to DOL elsewhere in the repeating program schedule."
+        }
+      ],
+      "bounded_recurrence_shape": "A delayed sample multiplied by 0x6C is accumulated with the prior g64 state multiplied by 0x6D, with the result written back to g64 after a one-slot MAC delay.",
+      "interpretation": "A two-term recursive state update is directly supported by the decoded operations and pipeline ordering. It is structurally consistent with a damping/filter section, but this static trace alone does not establish its audible frequency response or full musical semantics."
+    },
+    {
+      "state_register": "0x61",
+      "input_sample_request_pc": "0x53",
+      "input_sample_consumer_pc": "0x55",
+      "state_update_pc": "0x56",
+      "state_update_commit_slot": "0x57",
+      "state_output_consumer_pc": "0x4C",
+      "schedule_order_note": "PC 0x4C precedes PC 0x53/0x55/0x56 in each program pass and consumes the state from the preceding pass; the newly updated g61 is consumed on the next pass.",
+      "steps": [
+        {
+          "pc": "0x53",
+          "operation": "MAC+ g5e*g0b -> +DOL; rdD",
+          "pipeline_role": "Issues the delayed-RAM read whose result arrives at DIL at PC 0x55."
+        },
+        {
+          "pc": "0x55",
+          "operation": "ALU MOV g5d,DIL -> g5d; MAC DIL*g6c -> ZERO; rdD",
+          "pipeline_role": "Consumes the PC 0x53 delayed sample and creates the pending MAC accumulator product using GPR 0x6C."
+        },
+        {
+          "pc": "0x56",
+          "operation": "ALU MOV g60,g5f -> g60; MAC+ g61*g6d -> g61; rdD",
+          "pipeline_role": "Multiplies the current g61 state by GPR 0x6D, accumulates the preceding PC 0x55 product, and schedules the result for g61. The pending g61 write commits at PC 0x57."
+        },
+        {
+          "pc": "0x4C",
+          "operation": "MAC+ g6e*g61 -> +DOL; dumpD",
+          "pipeline_role": "Uses g61 state as a MAC operand contributing to DOL elsewhere in the repeating program schedule."
+        }
+      ],
+      "bounded_recurrence_shape": "A delayed sample multiplied by 0x6C is accumulated with the prior g61 state multiplied by 0x6D, with the result written back to g61 after a one-slot MAC delay.",
+      "interpretation": "Same decoded two-term recursive topology as the g64 branch. No independent signal path identity is assigned."
+    }
+  ],
+  "comparison_with_7c_7d": {
+    "0x7C_0x7D": "At PCs 0x01/0x08 and 0x04/0x0C, GPR 0x7C or 0x7D multiplies SER0R/SER0L and the decoded MAC destination includes +DOL. These are direct SER0-to-DOL contributions in the listing.",
+    "0x6C_0x6D": "GPR 0x6C multiplies delayed DIL into a pending accumulator product; GPR 0x6D multiplies the previous g64/g61 state and MAC+ accumulates the product into a state-register update. Those state registers later contribute to DOL through GPR 0x6E.",
+    "conclusion": "The 0x6C/0x6D and 0x7C/0x7D pairs occupy distinct operand and destination paths. This is strong static evidence against treating the 0x7C/0x7D setup writes as the DSP's 0x6C/0x6D damping coefficient pair."
+  },
+  "parameter_association": {
+    "os_evidence": "One matched HFD 31/raw40 to 32/raw41 OS trace dispatches selector 0x0A to handler 0xFFF97A2C with A3+8 operation bytes 0A6D6C00 and ordered writes to 0x6D then 0x6C.",
+    "supported_claim": "The OS HFD edit is associated with changing the coefficient pair that the static HALL program uses in the two recursive state-update branches.",
+    "not_established": [
+      "Full HFD value-to-coefficient mapping or exact signed fixed-point formula.",
+      "Audible frequency-response measurement from independently varied coefficients.",
+      "Complete HFD control behavior across every raw state or variation.",
+      "Production plugin behavior or physical hardware validation."
+    ]
+  },
+  "claim_boundary": "Static instruction and modeled pipeline evidence plus a single adjacent OS transition. No new emulator run, audio experiment, firmware change, or plugin change was performed."
+}
