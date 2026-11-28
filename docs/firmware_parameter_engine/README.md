@@ -119,3 +119,11 @@ python3 -m unittest tests.parameter_controls.test_selector01_raw_q23_reference
 python3 -m json.tool docs/firmware_parameter_engine/SELECTOR01_RAW_Q23_EXECUTABLE_REFERENCE_V1.json >/dev/null
 python3 tools/original_os_reference/selector01_raw_q23_reference.py 0x9d 0x89
 ```
+
+`SELECTOR16_BYTE_BROADCAST_EXECUTABLE_REFERENCE_V1.json` records selector `16`'s three unsigned byte reads, two 32-bit left shifts, one streamed GPR destination, and low-24-bit host value. Arithmetic tests cover all byte inputs and check output independence from the incoming upper D2 bits. The existing slot-08 runtime sample (`raw=7F`, GPR `88`) matches request, commit, and DSP first use at `7F7F7F`. The BUS1 REVERB MIX label is temporal correlation only; parameter range and meaning remain unknown. Validate with:
+
+```sh
+python3 -m unittest tests.parameter_controls.test_selector16_byte_broadcast_reference
+python3 -m json.tool docs/firmware_parameter_engine/SELECTOR16_BYTE_BROADCAST_EXECUTABLE_REFERENCE_V1.json >/dev/null
+python3 tools/original_os_reference/selector16_byte_broadcast_reference.py 0x7f 0x88
+```

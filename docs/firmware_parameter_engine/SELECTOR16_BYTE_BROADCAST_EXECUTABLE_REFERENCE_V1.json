@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "selector": "16",
+  "title": "Repeated unsigned byte broadcast into a 24-bit GPR value",
+  "classification": "complete byte-domain arithmetic reference; one runtime slot-08 request/commit/DSP-use match",
+  "source_evidence": {
+    "branch": "research/asr10-parameter-engine-hall-trace",
+    "commit": "92e12c57978c6f2ff911fe34b74f8872438426b9",
+    "artifact": "docs/firmware_parameter_engine/SELECTOR16_REPEATED_BYTE_BROADCAST_V1.json",
+    "artifact_sha256": "c6bd2546d758038f69be69fca9dd32c6bc163a0ab9500001e3251fdf5184755f",
+    "bootrom_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "handler": "FFF9788A",
+    "handler_bytes_sha256": "fd18d9730fb72753786b2b19f88d732b88bc18df14cc1b1320cc55439cad8715"
+  },
+  "handler": {
+    "instructions": [
+      {"pc": "FFF9788A", "instruction": "MOVE.B (A6),D2b"},
+      {"pc": "FFF9788C", "instruction": "ASL.L #8,D2"},
+      {"pc": "FFF9788E", "instruction": "MOVE.B (A6),D2b"},
+      {"pc": "FFF97890", "instruction": "ASL.L #8,D2"},
+      {"pc": "FFF97892", "instruction": "MOVE.B (A6),D2b"},
+      {"pc": "FFF97894", "instruction": "MOVE.B (A2)+,D1b"},
+      {"pc": "FFF97896", "instruction": "JSR $8030"},
+      {"pc": "FFF9789A", "instruction": "RTS"}
+    ],
+    "input": "unsigned byte at A6, read three times",
+    "destination": "one unsigned GPR index byte consumed from A2 after value construction",
+    "longword_semantics": "Each ASL.L shifts all 32 bits left by 8 modulo 2^32. Later MOVE.B operations replace D2's low byte. The host helper consumes low 24 bits, so the final output is independent of the initial upper D2 byte.",
+    "formula": "uint8(raw)*0x010101",
+    "full_handler_input_domain": "0x00..0xFF",
+    "legal_parameter_raw_domain": "not established",
+    "no_table_or_clamp": true
+  },
+  "runtime_sample": {
+    "path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+    "sha256": "2bfc84b7f0374b8b8a0171c4684dadf28d4368390570129518c2222dc3794fb0",
+    "effect_slot": 8,
+    "variation": 1,
+    "panel_action": {"label": "BUS1 REVERB MIX", "display_transition": "25->26", "causality": "temporal transaction correlation only"},
+    "dispatch": {
+      "cycles": 631223248,
+      "target": "FFF9788A",
+      "raw_pointer_a6": "02A7D1",
+      "operation_stream_prefix": ["16", "88", "00", "FF"],
+      "input_raw_byte": "7F",
+      "runtime_reads": [
+        {"pc": "FFF9788A", "address": "02A7D1", "value": "7F"},
+        {"pc": "FFF9788E", "address": "02A7D1", "value": "7F"},
+        {"pc": "FFF97892", "address": "02A7D1", "value": "7F"}
+      ],
+      "destination_gpr": "88"
+    },
+    "expected_transform": "7F7F7F",
+    "host_request": "7F7F7F",
+    "register_commit": "7F7F7F",
+    "dsp_first_use": "7F7F7F",
+    "dsp_value_match": true
+  },
+  "limits": {
+    "legal_raw_domain": "not established",
+    "musical_field_semantics": "not established",
+    "panel_action_is_causal": false,
+    "cross_effect_applicability": "not established by the single runtime sample"
+  },
+  "reference_implementation": {
+    "source": "tools/original_os_reference/selector16_byte_broadcast_reference.py",
+    "source_sha256": "51b280522ae52ad84750c419cc81ac71ec1985903002f23173d50db4e7eee9e8",
+    "focused_test": "tests/parameter_controls/test_selector16_byte_broadcast_reference.py",
+    "focused_test_sha256": "3732ebf970d7590669adf4546830dbb53069c583504d68760bb64d85bfdd8705"
+  },
+  "proprietary_payloads_embedded": false
+}
