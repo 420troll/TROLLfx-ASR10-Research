@@ -494,6 +494,54 @@ bool FactoryRuntime::setRegister(std::uint8_t index, std::uint32_t value, std::u
     return true;
 }
 
+bool FactoryRuntime::setRegisterGroup(const ParameterPoint::RegisterWrite* writes,
+        std::size_t count, std::uint64_t frame) {
+    auto& s = *impl_;
+    if (!s.loaded || !writes || count == 0) {
+        s.set_error(StatusCode::InvalidArgument, "register group is empty or runtime is not loaded");
+        return false;
+    }
+    if (frame < s.dsp_frames) {
+        s.set_error(StatusCode::EventInPast, "register group is scheduled in the past");
+        return false;
+    }
+    const auto status_capacity=static_cast<std::size_t>(
+        std::numeric_limits<std::uint16_t>::max() - s.pending_parameter_writes);
+    if (count > s.events.size() - s.event_count || count > status_capacity) {
+        s.set_error(StatusCode::EventQueueFull, "fixed queue cannot fit complete register group");
+        return false;
+    }
+    for (std::size_t i = 0; i < count; ++i) {
+        if (writes[i].gpr >= 0xc0 || writes[i].value24 > 0x00ffffffu) {
+            s.set_error(StatusCode::InvalidArgument, "register group contains an invalid GPR write");
+            return false;
+        }
+    }
+    const auto apply_frame = s.pending_firmware_writes
+        ? std::max(frame, s.initialization_complete_frame) : frame;
+    const auto generation = s.begin_parameter_write_generation();
+    s.last_parameter_write_applied = false;
+    s.pending_parameter_writes = static_cast<std::uint16_t>(s.pending_parameter_writes + count);
+    for (std::size_t i = 0; i < count; ++i) {
+        Impl::Event event{apply_frame, s.event_order++, writes[i].gpr, writes[i].value24};
+        event.parameter_write = true;
+        event.parameter_group_end = i + 1 == count;
+        event.parameter_generation = generation;
+        event.parameter_generation_complete = i + 1 == count;
+        std::size_t pos = s.event_count;
+        while (pos && (s.events[pos - 1].frame > event.frame ||
+               (s.events[pos - 1].frame == event.frame && s.events[pos - 1].order > event.order))) {
+            s.events[pos] = s.events[pos - 1];
+            --pos;
+        }
+        s.events[pos] = event;
+        ++s.event_count;
+    }
+    s.status.code = StatusCode::Ready;
+    s.message = s.status.message = "complete register group scheduled";
+    return true;
+}
+
 bool FactoryRuntime::stepHallDecayTime(int direction, std::uint64_t frame) {
     auto& s = *impl_;
     using namespace os353;

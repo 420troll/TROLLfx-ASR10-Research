@@ -23,7 +23,7 @@ int main() {
             Parameter::ReverbMixBus1,26)==EncodeStatus::Encoded);
     }
     ASR10FXCollection plugin;
-    assert(plugin.numParams()==64); // old IDs 0..26, V4 controls 27..45, V4.1 routing/visibility parameters 46..63
+    assert(plugin.numParams()==70); // V0.1 ABI remains 0..63; V0.2 appends six HALL editors at 64..69
     plugin.set(0,0.0f); // factory slot 1: HALL
     plugin.set(1,100.0f); plugin.set(2,0.0f); plugin.set(3,0.0f);
     plugin.prepare(48000.0,256);

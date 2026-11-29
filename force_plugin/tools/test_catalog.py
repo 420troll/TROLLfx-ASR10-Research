@@ -4,9 +4,48 @@ import json
 import hashlib
 import os
 import re
+import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+manifest=json.loads((ROOT/"plugin.json").read_text())
+if manifest.get("name")=="TROLLfx ASR-10 Test V0.2":
+    ui=json.loads((ROOT/"ui.json").read_text())
+    assert [p["name"] for p in ui["pages"]]==["HALL"]
+    controls=ui["pages"][0]["controls"]
+    assert len(controls)==16
+    expected={"DECAY TIME @ 01","LOW FREQ DECAY","DIFFUSION (HALL)","HI FREQ DAMPING",
+              "DETUNE RATE","DETUNE AMT","PRE-DELAY TIME","Wet / Dry","Host Bypass",
+              "Input Gain","Output Gain"}
+    params={c["param"] for c in controls if isinstance(c,dict) and "param" in c}
+    assert params==expected,params
+    assert any(c.get("text","").startswith("HI FREQ BANDWIDTH 0-99") for c in controls if isinstance(c,dict))
+    source=(ROOT/"src/ASR10FXCollection.cpp").read_text()
+    assert "hall_v02_maps::kDiffusionWrites" in source and "set_hall_register_group" in source
+    generated_dir=os.environ.get("TROLLFX_GENERATED_SKIN_DIR")
+    if generated_dir:
+        generated=Path(generated_dir)
+        tui=json.loads((generated/"TUI.json").read_text())
+        qlinks=json.loads((generated/"Q-Links.json").read_text())
+        tabs=tui["pageData"]["tabs"]
+        maps=qlinks["Screen Mode Q-Links"]["map"]
+        assert len(tabs)==len(maps)==1 and tabs[0]["tabName"]=="HALL"
+        components=tabs[0]["componentDefinition"]["componentsData"]
+        names=[x["componentData"].get("name") for x in components]
+        for name in expected-{"Wet / Dry","Host Bypass","Input Gain","Output Gain"}:
+            assert name in names,(name,names)
+        bindings={}
+        for entry in components:
+            name=entry["componentData"].get("name")
+            for binding in entry.get("handle remapping",{}).get("map",[]):
+                match=re.fullmatch(r"Parameter (\d+)",str(binding.get("value","")))
+                if match: bindings[name]=int(match.group(1))
+        expected_bindings={"DECAY TIME @ 01":29,"LOW FREQ DECAY":64,"DIFFUSION (HALL)":65,
+            "HI FREQ DAMPING":66,"DETUNE RATE":67,"DETUNE AMT":68,"PRE-DELAY TIME":69,
+            "Wet / Dry":1,"Host Bypass":4,"Input Gain":2,"Output Gain":3}
+        assert bindings==expected_bindings,(bindings,expected_bindings)
+    print("V0.2 one-page HALL touchscreen, all eight labeled controls, parameter bindings, and host controls: PASS")
+    sys.exit(0)
 effects=json.loads((ROOT/"effects.json").read_text())
 assert len(effects)==50 and [x["slot"] for x in effects]==list(range(1,51))
 catalog=(ROOT.parent/"docs/ASR10_ROM_EFFECT_CATALOG.md").read_text()

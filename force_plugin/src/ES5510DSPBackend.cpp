@@ -102,6 +102,15 @@ bool ES5510DSPBackend::set_verified_parameter(
     return runtime.setParameter(descriptor, found->id, display_value, frame);
 }
 
+bool ES5510DSPBackend::set_hall_register_group(std::uint8_t slot,
+        const trollfx::es5510::ParameterPoint::RegisterWrite* writes,
+        std::size_t count) noexcept {
+    if (slot != 1 || active_slot_.load(std::memory_order_acquire) != slot ||
+        status_.load(std::memory_order_acquire) != ES5510BackendStatus::Ready) return false;
+    auto& runtime = runtime_[active_index_.load(std::memory_order_acquire)];
+    return runtime.setRegisterGroup(writes, count, runtime.getStatus().processed_dsp_frames);
+}
+
 trollfx::es5510::HallDecayAdapterResult ES5510DSPBackend::step_hall_decay_time(
         std::uint8_t slot, std::uint8_t variation, int direction) noexcept {
     if (active_slot_.load(std::memory_order_acquire) != slot ||

@@ -43,7 +43,8 @@ struct HallDecayGprWrite {
     std::uint32_t value24;
 };
 
-inline constexpr std::array<HallDecayGprWrite, 5> hall_decay_registers(std::uint8_t raw) {
+inline constexpr std::array<HallDecayGprWrite, 5> hall_decay_registers(
+        std::uint8_t raw, int low_freq_decay_high_byte = -1) {
     if (raw > 127) throw std::invalid_argument("HALL decay raw coefficient must be 7-bit");
     // The OS uses the raw parameter for 6E and the low byte of 5B, but clamps
     // the quadratic coefficient path to 12..76 before computing GPR 03..05.
@@ -53,9 +54,11 @@ inline constexpr std::array<HallDecayGprWrite, 5> hall_decay_registers(std::uint
     const std::int32_t product = d2 * d3;
     const std::int32_t d5 = (product + 0x3fffffff) >> 7; // 68000 ASR.L #7
     const std::uint32_t gpr3 = (static_cast<std::uint32_t>(d2) << 8) & 0x00ffffffu;
-    const auto tag = raw <= 119 ? 8u : 127u - raw;
+    const auto high_byte = low_freq_decay_high_byte >= 0
+        ? static_cast<std::uint32_t>(low_freq_decay_high_byte)
+        : (raw <= 119 ? 8u : 127u - raw);
     return {{{0x6e, static_cast<std::uint32_t>(raw) << 16},
-             {0x5b, (tag << 16) | raw},
+             {0x5b, (high_byte << 16) | raw},
              {0x03, gpr3},
              {0x04, (0u - gpr3) & 0x00ffffffu},
              {0x05, static_cast<std::uint32_t>(d5) & 0x00ffffffu}}};

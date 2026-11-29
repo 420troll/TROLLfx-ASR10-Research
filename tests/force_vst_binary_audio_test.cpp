@@ -74,7 +74,7 @@ int main(int argc,char**argv)try{
  if(argc<5||argc>6){std::cerr<<"usage: vst_binary_test PLUGIN ASSET_ROOT STIMULUS OUTPUT_DIR [missing]\n";return 2;}
  if(setenv("TROLLFX_FACTORY_PACKAGES_DIR",argv[2],1)!=0)throw std::runtime_error("cannot set local factory asset root");
  Stimulus stimulus(argv[3]);std::filesystem::create_directories(argv[4]);
- Plugin plugin(argv[1]);if(plugin.effect->numParams!=64)throw std::runtime_error("unexpected plugin parameter ABI");
+ Plugin plugin(argv[1]);if(plugin.effect->numParams!=70)throw std::runtime_error("V0.2 parameter ABI must retain the first 64 parameters and append six HALL controls");
  if(argc==6&&std::string(argv[5])=="missing"){
   std::size_t cursor=0;BlockResult render;process_frames(plugin,stimulus,2048,cursor,nullptr,&render);
   if(plugin.plain_status()!=1||!plugin.selected_effect_unavailable())throw std::runtime_error("empty local collection was not reported unavailable");

@@ -91,6 +91,10 @@ public:
     // the DSP frame whose zero-based absolute index is scheduled_frame. Calls
     // must be made between audio blocks; events before the next unprocessed frame fail.
     bool setRegister(std::uint8_t index, std::uint32_t value, std::uint64_t scheduled_frame);
+    // Atomically queue one evidence-derived ordered register group. The group
+    // shares the bounded parameter-write queue/generation tracking.
+    bool setRegisterGroup(const ParameterPoint::RegisterWrite* writes, std::size_t count,
+                          std::uint64_t scheduled_frame);
     bool setParameter(const EffectDescriptor& descriptor, const std::string& parameter_id,
                       std::int32_t display_value, std::uint64_t scheduled_frame);
     // Directional OS-style step. Does not accept an LCD scalar because LCD

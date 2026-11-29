@@ -73,17 +73,26 @@ def main():
         (work/'sdk-host-sim.log').write_text(host.stdout+'\n'+host.stderr)
         if host.returncode or 'FAIL' in host.stdout:raise RuntimeError('official SDK host simulator rejected the packaged native VST:\n'+host.stdout+'\n'+host.stderr)
         if not wav.is_file():raise RuntimeError('SDK host simulator produced no test WAV')
+        hall_audio=work/'hall-v02-audio-test'
+        run([a.cxx,'-std=c++17','-O2','-Wall','-Wextra','-Wpedantic','-I',sdk/'framework',
+             ROOT/'tests/hall_vst_audio_v02.cpp','-ldl','-pthread','-o',hall_audio])
+        hall_result=run([hall_audio,plugin],env=env,check=False)
+        if hall_result.returncode or 'HALL_VST_V02_AUDIO_PASS' not in hall_result.stdout:
+            raise RuntimeError('V0.2 HALL parameter audio A/B failed on exact native plugin binary:\n'+hall_result.stdout+'\n'+hall_result.stderr)
+        print(hall_result.stdout,end='')
         index_hash=sha(assets/'provider-index.tsv')
         report={'schema':'trollfx-force-dsp-integration-report-v1','status':'PASS','engine_id':'native-es5510-factory-runtime-v0.1',
           'mock_backend':False,'binary_bound_native_vst':True,'native_binary_sha256':sha(plugin),'arm32_binary_sha256':sha(arm),
           'test_command':'force_plugin/tools/test_packaged_vst.py','input_sha256':input_hash,'output_sha256':output_hash.hexdigest(),
           'asset_index_sha256':index_hash,'asset_collection_slots':audit_result['eligible_slots'],'verified_slots':list(range(1,51)),
-          'plugin_parameter_count':64,
+          'plugin_parameter_count':70,'preserved_v01_parameter_prefix_count':64,
           'verified_factory_parameter_points':19,
           'processed_dsp_frames':50*8192,'non_silent_output_frames':non_silent,'callback_allocations':0,
           'passed_tests':['factory_processing','effect_switching','no_mock_fallback','initialization_validation','stereo_routing',
             'verified_factory_parameter_points','all_19_v4_controls_both_verified_points','hall_room_effect_dependent_edit_routing',
-            'effect_specific_state_isolation','missing_package_silence','state_roundtrip_including_v4_1_router','sdk_host_simulator'],
+            'effect_specific_state_isolation','missing_package_silence','state_roundtrip_including_v4_1_router',
+            'sdk_host_simulator','v02_hall_parameter_audio_ab'],
+          'v02_hall_parameter_audio_ab':'PASS',
           'slot_results':slot_results,'switch_contract':{'fade_out_frames_at_48k':240,'fade_in_frames_at_48k':240,
             'measured_selection_to_ready_frames_are_including_worker_preparation':True},
           'sdk_host_simulator':{'result':'PASS','wav_sha256':sha(wav)},

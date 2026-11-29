@@ -45,6 +45,9 @@ public:
     // write group) for the currently active factory package.
     bool set_verified_parameter(std::uint8_t slot, const char* parameter_id,
                                 std::int32_t display_value) noexcept;
+    bool set_hall_register_group(std::uint8_t slot,
+        const trollfx::es5510::ParameterPoint::RegisterWrite* writes,
+        std::size_t count) noexcept;
     // Must be called between process() blocks on the owning audio thread.
     // The HALL full-range route is compile-time gated off by default.
     trollfx::es5510::HallDecayAdapterResult step_hall_decay_time(

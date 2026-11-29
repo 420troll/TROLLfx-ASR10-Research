@@ -11,6 +11,7 @@
 #include "trollfx/es5510_factory_editor_v03.hpp"
 #include "trollfx/es5510_factory_editor_v04.hpp"
 #include "trollfx/es5510_hall_decay_control.hpp"
+#include "trollfx/es5510_hall_v02_maps.hpp"
 
 #include <algorithm>
 #include <array>
@@ -48,6 +49,20 @@ std::vector<std::string> hallDecayDisplayChoices() {
     std::vector<std::string> choices;
     choices.reserve(100);
     for (int value = 0; value <= 99; ++value) choices.emplace_back(std::to_string(value));
+    return choices;
+}
+
+std::vector<std::string> hallIntegerChoices(int first, int last, bool signed_text=false,
+                                             const char* suffix="") {
+    std::vector<std::string> choices;
+    choices.reserve(static_cast<std::size_t>(last-first+1));
+    for (int value=first; value<=last; ++value) {
+        std::string label;
+        if (signed_text && value>=0) label="+";
+        label += std::to_string(value);
+        label += suffix;
+        choices.push_back(std::move(label));
+    }
     return choices;
 }
 
@@ -150,10 +165,10 @@ class ASR10FXCollection final : public mpc::Plugin {
 
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
-        info.name = "TROLLfx ASR-10 Test V0.1";
+        info.name = "TROLLfx ASR-10 Test V0.2";
         info.vendor = "TROLLfx";
-        info.uniqueId = MPC_FOURCC('T', 'R', 'V', '1');
-        info.version = 100;
+        info.uniqueId = MPC_FOURCC('T', 'R', 'V', '2');
+        info.version = 200;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;
@@ -232,8 +247,27 @@ public:
         auto bank_available = boolParam("edit_bank_available", "BANK SELECT ON", false);
         bank_available.automatable = false;
         edit_bank_available_index_ = addParam(bank_available);
+        // V0.2 appends experimental HALL editors after the complete V0.1 host
+        // parameter list; no existing identity or index is changed.
+        hall_parameter_indices_[0] = addParam(choiceParam("hall_low_freq_decay", "LOW FREQ DECAY",
+            hallIntegerChoices(-99, 99, true), 105));
+        // Qualify this duplicate source label so the generated SDK skin binds
+        // the new HALL control (index 65), not the pre-existing hidden ROOM
+        // parameter whose legacy display name is also simply "DIFFUSION".
+        hall_parameter_indices_[1] = addParam(choiceParam("hall_diffusion", "DIFFUSION (HALL)",
+            hallIntegerChoices(0, 99), 78));
+        hall_parameter_indices_[2] = addParam(choiceParam("hall_hi_freq_damping", "HI FREQ DAMPING",
+            hallIntegerChoices(0, 99), 31));
+        hall_parameter_indices_[3] = addParam(choiceParam("hall_detune_rate", "DETUNE RATE",
+            hallIntegerChoices(0, 99), 26));
+        hall_parameter_indices_[4] = addParam(choiceParam("hall_detune_amount", "DETUNE AMT",
+            hallIntegerChoices(0, 99), 9));
+        hall_parameter_indices_[5] = addParam(choiceParam("hall_pre_delay", "PRE-DELAY TIME",
+            hallIntegerChoices(0, 500, false, " ms"), 30));
+        hall_applied_values_ = {{6, 78, 31, 26, 9, 30}};
         for (auto& changed : v4_control_changed_) changed.store(false, std::memory_order_relaxed);
         for (auto& changed : edit_slot_changed_) changed.store(false, std::memory_order_relaxed);
+        for (auto& changed : hall_parameter_changed_) changed.store(false, std::memory_order_relaxed);
         refreshDynamicEditWorkspace(false);
     }
 
@@ -392,11 +426,39 @@ public:
 
     void parameterChanged(int index, float) override {
         if (syncing_edit_workspace_.load(std::memory_order_acquire)) return;
+        for (std::size_t i=0; i<hall_parameter_indices_.size(); ++i) {
+            if (hall_parameter_indices_[i] == index) {
+                // The recovered LFD register table is valid only at the
+                // captured DECAY 40/raw-52 anchor. Do not leave a touchscreen
+                // value that cannot be applied: reject the edit at other
+                // DECAY values and return the control to its captured anchor
+                // setting (+6). This is intentionally explicit until the
+                // joint DECAY x LFD calculation is recovered.
+                if (i == 0 && getInt(hall_decay_full_range_parameter_index_) != 40) {
+                    syncing_edit_workspace_.store(true, std::memory_order_release);
+                    set(hall_parameter_indices_[0], 105); // choice ordinal for +6
+                    syncing_edit_workspace_.store(false, std::memory_order_release);
+                    hall_parameter_changed_[0].store(false, std::memory_order_release);
+                    return;
+                }
+                hall_parameter_changed_[i].store(true, std::memory_order_release);
+                return;
+            }
+        }
         if (index == Fx) {
             refreshDynamicEditWorkspace(true);
             return;
         }
         if (index == hall_decay_full_range_parameter_index_) {
+            // The OS-derived LFD capture is anchored at DECAY 40. When DECAY
+            // changes, its own five-register group recalculates GPR 0x5B;
+            // reset the unsupported joint LFD offset to the captured +6
+            // anchor rather than showing a stale value that no longer
+            // describes the DSP state.
+            syncing_edit_workspace_.store(true, std::memory_order_release);
+            set(hall_parameter_indices_[0], 105); // choice ordinal for +6
+            syncing_edit_workspace_.store(false, std::memory_order_release);
+            hall_parameter_changed_[0].store(false, std::memory_order_release);
             hall_decay_full_range_changed_.store(true, std::memory_order_release);
             hall_full_control_enabled_.store(true, std::memory_order_release);
             const auto selected = static_cast<std::uint8_t>(std::clamp(getInt(Fx), 0, 49) + 1);
@@ -522,6 +584,13 @@ public:
         if (active != applied_slot_) {
             applied_slot_ = active;
             applied_control_values_.fill(-1);
+            hall_parameter_pending_.fill(false);
+            hall_pending_generations_.fill(0);
+            for (std::size_t i=0; i<hall_applied_values_.size(); ++i) {
+                hall_applied_values_[i]=hall_default_values_[i];
+                const int target=hallDisplayValue(i);
+                hall_parameter_changed_[i].store(target!=hall_default_values_[i], std::memory_order_release);
+            }
             hall_decay_restore_waiting_applied_ = false;
             hall_decay_full_range_write_pending_ = false;
             hall_decay_full_range_pending_generation_ = 0;
@@ -542,6 +611,7 @@ public:
             applyRoutedEditSlots(active, selected);
             applyV4Controls(active);
             applyHallDecayFullRange(active);
+            applyHallExtendedControls(active);
         }
 
         const float* inputs[2] = {context.inputs ? context.inputs[0] : nullptr,
@@ -706,6 +776,83 @@ private:
         }
     }
 
+    int hallDisplayValue(std::size_t control) const noexcept {
+        const int choice=std::max(0, choiceAt(*this, hall_parameter_indices_[control]));
+        return control==0 ? choice-99 : (control==5 ? choice : choice);
+    }
+
+    bool queueHallWrites(const trollfx::es5510::ParameterPoint::RegisterWrite* writes,
+                         std::size_t count, std::size_t control, int value) noexcept {
+        if (!backend_.set_hall_register_group(1, writes, count)) return false;
+        const auto status=backend_.runtime_status();
+        hall_parameter_pending_[control]=true;
+        hall_pending_values_[control]=value;
+        hall_pending_generations_[control]=status.parameter_write_generation;
+        hall_parameter_changed_[control].store(false, std::memory_order_release);
+        return true;
+    }
+
+    void applyHallExtendedControls(std::uint8_t active) noexcept {
+        if (active!=1 || backend_.active_slot()!=1 || backend_.status()!=ES5510BackendStatus::Ready) return;
+        const auto runtime=backend_.runtime_status();
+        for (std::size_t i=0;i<hall_parameter_indices_.size();++i) {
+            if (hall_parameter_pending_[i]) {
+                if (runtime.parameter_write_applied_generation < hall_pending_generations_[i]) continue;
+                hall_applied_values_[i]=hall_pending_values_[i];
+                hall_parameter_pending_[i]=false;
+                hall_pending_generations_[i]=0;
+            }
+            const int target=hallDisplayValue(i);
+            const bool requested=hall_parameter_changed_[i].exchange(false,std::memory_order_acq_rel);
+            if (!requested && target==hall_applied_values_[i]) continue;
+            const bool up=target>=hall_applied_values_[i];
+            std::array<trollfx::es5510::ParameterPoint::RegisterWrite,6> writes{};
+            std::size_t count=0;
+            if (i==0) { // LFD capture is anchored to original DECAY raw 0x34.
+                if (getInt(hall_decay_full_range_parameter_index_)!=40 ||
+                    !runtime.hall_decay_step_available || runtime.hall_decay_raw_code!=52 ||
+                    runtime.parameter_writes_pending!=0) {
+                    hall_parameter_changed_[i].store(true,std::memory_order_release);
+                    continue;
+                }
+                const auto row=static_cast<std::size_t>(target+99);
+                const auto high=up ? trollfx::es5510::hall_v02_maps::kLfdHighUp[row]
+                                   : trollfx::es5510::hall_v02_maps::kLfdHighDown[row];
+                writes[0]={0x5b,((high&0xffu)<<16)|runtime.hall_decay_raw_code}; count=1;
+            } else if (i==1) {
+                const auto row=static_cast<std::size_t>(target);
+                const auto raw=up ? trollfx::es5510::hall_v02_maps::kDiffusionRawUp[row]
+                                  : trollfx::es5510::hall_v02_maps::kDiffusionRawDown[row];
+                if (raw>=trollfx::es5510::hall_v02_maps::kDiffusionWrites.size()) continue;
+                const auto& group=trollfx::es5510::hall_v02_maps::kDiffusionWrites[raw];
+                constexpr std::array<std::uint8_t,6> gprs{{0x07,0x09,0x0a,0x0b,0x0c,0x14}};
+                for (std::size_t n=0;n<count+6;++n) writes[n]={gprs[n],group[n]};
+                count=6;
+            } else if (i==2) {
+                const auto row=static_cast<std::size_t>(target);
+                const auto raw=up ? trollfx::es5510::hall_v02_maps::kHfdRawUp[row]
+                                  : trollfx::es5510::hall_v02_maps::kHfdRawDown[row];
+                if (raw>=trollfx::es5510::hall_v02_maps::kHfdPairs.size()) continue;
+                const auto& pair=trollfx::es5510::hall_v02_maps::kHfdPairs[raw];
+                writes[0]={0x6d,pair[0]}; writes[1]={0x6c,pair[1]}; count=2;
+            } else if (i==3) {
+                const auto row=static_cast<std::size_t>(target);
+                writes[0]={0x6a,up?trollfx::es5510::hall_v02_maps::kDetuneRateUp[row]
+                                   :trollfx::es5510::hall_v02_maps::kDetuneRateDown[row]}; count=1;
+            } else if (i==4) {
+                const auto row=static_cast<std::size_t>(target);
+                writes[0]={0x68,up?trollfx::es5510::hall_v02_maps::kDetuneAmountUp[row]
+                                   :trollfx::es5510::hall_v02_maps::kDetuneAmountDown[row]}; count=1;
+            } else if (i==5) {
+                const auto row=static_cast<std::size_t>(target);
+                const auto& pair=trollfx::es5510::hall_v02_maps::kPredelayWrites[row];
+                writes[0]={0x01,pair[0]}; writes[1]={0x08,pair[1]}; count=2;
+            }
+            if (!queueHallWrites(writes.data(),count,i,target))
+                hall_parameter_changed_[i].store(true,std::memory_order_release);
+        }
+    }
+
     const IValidatedFactoryPackageProvider* provider_ = nullptr;
     ES5510DSPBackend backend_;
     std::uint8_t applied_slot_ = 0; // audio thread only
@@ -728,6 +875,13 @@ private:
     std::array<int, kDynamicEditSlotCount> edit_slot_available_indices_{};
     int edit_bank_parameter_index_ = -1;
     int edit_bank_available_index_ = -1;
+    std::array<int,6> hall_parameter_indices_{};
+    const std::array<int,6> hall_default_values_{{6,78,31,26,9,30}};
+    std::array<int,6> hall_applied_values_{{6,78,31,26,9,30}}; // audio thread only
+    std::array<int,6> hall_pending_values_{}; // audio thread only
+    std::array<std::uint64_t,6> hall_pending_generations_{}; // audio thread only
+    std::array<bool,6> hall_parameter_pending_{}; // audio thread only
+    std::array<std::atomic<bool>,6> hall_parameter_changed_{};
     std::array<std::atomic<bool>, kDynamicEditSlotCount> edit_slot_changed_{};
     std::atomic<bool> syncing_edit_workspace_{false};
     std::atomic<bool> applying_routed_edit_slot_{false};
