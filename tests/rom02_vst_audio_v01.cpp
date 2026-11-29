@@ -35,7 +35,7 @@ int main(int argc,char**argv)try{
  const auto base=render(argv[1]);if(!(base.rms>1e-6)||base.peak>=0.999f)throw std::runtime_error("ROM-02 wet output silent or unsafe");
  struct C{int p,v;const char*n;};
  constexpr std::array<C,16>cases{{{0,0,"DECAY min"},{0,99,"DECAY max"},{1,-99,"LFD min"},{1,99,"LFD max"},{2,0,"DIFFUSION min"},{2,99,"DIFFUSION max"},{3,0,"HFD min"},{3,99,"HFD max"},{4,0,"BANDWIDTH min"},{4,99,"BANDWIDTH max"},{5,0,"DETUNE RATE min"},{5,99,"DETUNE RATE max"},{6,0,"DETUNE AMT min"},{6,99,"DETUNE AMT max"},{7,0,"PRE-DELAY min"},{7,500,"PRE-DELAY max"}}};
- for(const auto&c:cases){const auto changed=render(argv[1],c.p,c.v);const auto d=delta(base,changed);std::cout<<c.n<<" delta="<<d<<" peak="<<changed.peak<<"\n";if(d<=1e-9)throw std::runtime_error(std::string(c.n)+" did not affect output");if(changed.peak>=0.999f)throw std::runtime_error(std::string(c.n)+" output peak unsafe");}
+ for(const auto&c:cases){const auto changed=render(argv[1],c.p,c.v);const auto d=delta(base,changed);std::cout<<c.n<<" delta="<<d<<" peak="<<changed.peak<<"\n";if(c.p==7&&c.v==0){if(d>1e-9)throw std::runtime_error("PRE-DELAY minimum should match the captured 0 ms startup value");}else if(d<=1e-9)throw std::runtime_error(std::string(c.n)+" did not affect output");if(changed.peak>=0.999f)throw std::runtime_error(std::string(c.n)+" output peak unsafe");}
  const auto dry=render(argv[1],8,0);if(delta(base,dry)<=1e-8)throw std::runtime_error("Mix did not affect audio");
  std::cout<<"ROM02_V01_AUDIO_PASS rms="<<base.rms<<" peak="<<base.peak<<" mix_delta="<<delta(base,dry)<<"\n";return 0;
 }catch(const std::exception&e){std::cerr<<"ROM02_V01_AUDIO_FAIL "<<e.what()<<"\n";return 1;}
