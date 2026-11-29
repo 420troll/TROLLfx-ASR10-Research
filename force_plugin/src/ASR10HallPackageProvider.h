@@ -8,7 +8,6 @@ class ASR10HallPackageProvider final {
 public:
     static ASR10HallPackageProvider& instance();
     const trollfx::es5510::ValidatedEffectPackage* hall_package() const noexcept;
-    const std::filesystem::path& asset_root() const noexcept { return root_; }
 
 private:
     ASR10HallPackageProvider();
