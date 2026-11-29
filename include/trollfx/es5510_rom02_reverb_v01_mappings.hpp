@@ -21,7 +21,7 @@ constexpr std::uint32_t affine(int value,int anchor,std::uint32_t raw,std::int64
 inline Group decay_lfd(int decay_display,int lfd_display) noexcept {
     Group g; g.count=5; g.provisional=(decay_display<39||decay_display>40||lfd_display<6||lfd_display>7);
     const auto decay_raw=static_cast<std::uint32_t>(decay_display+11);
-    const auto lfd_raw=static_cast<std::uint32_t>(lfd_display+2);
+    const auto lfd_raw=static_cast<std::uint32_t>(static_cast<std::uint8_t>(lfd_display+2));
     g.writes[0]={0x6e,decay_raw<<16};
     g.writes[1]={0x6c,(lfd_raw<<16)|decay_raw};
     g.writes[2]={0x04,decay_raw<<16};
