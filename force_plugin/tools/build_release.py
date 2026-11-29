@@ -311,9 +311,13 @@ def main():
         if catalog.returncode: raise RuntimeError("generated SDK skin failed the locked editor/catalog checks")
         readelf=shutil.which("arm-linux-gnueabihf-readelf") or shutil.which("readelf")
         if not readelf: raise RuntimeError("readelf is required for explicit architecture/ABI verification")
-        native=stage/"build/native/asr10-fx-collection.so"
-        arm32=staged_out/"VST/asr10-fx-collection-arm32.so"
-        arm64=staged_out/"VST/asr10-fx-collection-arm64.so"
+        # SDK output names are derived from the product name and plugin.json;
+        # do not assume the main collection's historical binary names when
+        # packaging a separately identified research VST.
+        slug=re.sub(r"[^a-z0-9]","-",manifest_data["name"].lower())
+        native=stage/"build"/"native"/(slug+(".dll" if os.name=="nt" else ".so"))
+        arm32=staged_out/manifest_data["file32"]
+        arm64=staged_out/manifest_data["file64"]
         if not native.is_file(): raise RuntimeError("SDK build did not emit the native host-simulator binary")
         if not arm32.is_file() or not arm64.is_file(): raise RuntimeError("SDK build did not emit both ARM package targets")
         integration_report=Path(tempfile.gettempdir())/f"trollfx-force-binary-report-{os.getpid()}.json"
