@@ -5,8 +5,6 @@ import argparse, datetime, hashlib, json, os, platform, re, shutil, subprocess, 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLUGIN_FOLDER = "TROLLfx - VST - ASR10 FX Collection"
-PACKAGE_ROOT = ROOT / "force_plugin" / "dist"
 SDK_BASE_COMMIT = "4521c247a2deae30efb9e93d53fc8f9390c51e81"
 SDK_HEADER_BASE_SHA256 = "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492"
 SDK_HEADER_PATCHED_SHA256 = "d883affa81635e1e63c67faedf6ff5a248be8c5098849c749fd05e2a22619ac0"
@@ -290,7 +288,6 @@ def main():
         integration_report=Path(tempfile.gettempdir())/f"trollfx-hall-v04-audio-{os.getpid()}.json"
         collection=Path(os.environ.get("TROLLFX_FACTORY_PACKAGE_COLLECTION",
             "/home/gamer/research/private-results/asr10-all-50-effects/validated-packages"))
-        host_sim=sdk/".sdk-tools/host_sim"
         binary_test_status="NOT_RUN"; binary_report=None
         if collection.is_dir():
             asset_tmp=Path(tempfile.mkdtemp(prefix="trollfx-v04-assets-"))
