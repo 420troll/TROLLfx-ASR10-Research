@@ -165,10 +165,10 @@ class ASR10FXCollection final : public mpc::Plugin {
 
     static mpc::PluginInfo makeInfo() {
         mpc::PluginInfo info;
-        info.name = "TROLLfx ASR-10 Test V0.2";
+        info.name = "TROLLfx ASR-10 HALL Reverb V0.3";
         info.vendor = "TROLLfx";
-        info.uniqueId = MPC_FOURCC('T', 'R', 'V', '2');
-        info.version = 200;
+        info.uniqueId = MPC_FOURCC('T', 'R', 'V', '3');
+        info.version = 300;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;
@@ -182,7 +182,7 @@ public:
         applied_control_values_.fill(-1);
         using namespace mpc;
         addParam(choiceParam("effect_slot", "FX Slot", effectChoices(provider_), 0));
-        addParam(floatParam("host_wet", "Wet / Dry", 0, 100, 100, "%", 0));
+        addParam(floatParam("host_wet", "Mix", 0, 100, 35, "%", 0));
         addParam(floatParam("host_input_gain", "Input Gain", -24, 24, 0, "dB", 1));
         addParam(floatParam("host_output_gain", "Output Gain", -24, 24, 0, "dB", 1));
         addParam(boolParam("host_bypass", "Host Bypass", false));
@@ -428,19 +428,6 @@ public:
         if (syncing_edit_workspace_.load(std::memory_order_acquire)) return;
         for (std::size_t i=0; i<hall_parameter_indices_.size(); ++i) {
             if (hall_parameter_indices_[i] == index) {
-                // The recovered LFD register table is valid only at the
-                // captured DECAY 40/raw-52 anchor. Do not leave a touchscreen
-                // value that cannot be applied: reject the edit at other
-                // DECAY values and return the control to its captured anchor
-                // setting (+6). This is intentionally explicit until the
-                // joint DECAY x LFD calculation is recovered.
-                if (i == 0 && getInt(hall_decay_full_range_parameter_index_) != 40) {
-                    syncing_edit_workspace_.store(true, std::memory_order_release);
-                    set(hall_parameter_indices_[0], 105); // choice ordinal for +6
-                    syncing_edit_workspace_.store(false, std::memory_order_release);
-                    hall_parameter_changed_[0].store(false, std::memory_order_release);
-                    return;
-                }
                 hall_parameter_changed_[i].store(true, std::memory_order_release);
                 return;
             }
@@ -450,15 +437,11 @@ public:
             return;
         }
         if (index == hall_decay_full_range_parameter_index_) {
-            // The OS-derived LFD capture is anchored at DECAY 40. When DECAY
-            // changes, its own five-register group recalculates GPR 0x5B;
-            // reset the unsupported joint LFD offset to the captured +6
-            // anchor rather than showing a stale value that no longer
-            // describes the DSP state.
-            syncing_edit_workspace_.store(true, std::memory_order_release);
-            set(hall_parameter_indices_[0], 105); // choice ordinal for +6
-            syncing_edit_workspace_.store(false, std::memory_order_release);
-            hall_parameter_changed_[0].store(false, std::memory_order_release);
+            // DECAY rewrites GPR 0x5B as part of its five-register group.
+            // Preserve the selected LFD display value and reapply its captured
+            // packed high byte after the DECAY group has drained.
+            hall_parameter_changed_[0].store(true, std::memory_order_release);
+            hall_lfd_reapply_requested_.store(true, std::memory_order_release);
             hall_decay_full_range_changed_.store(true, std::memory_order_release);
             hall_full_control_enabled_.store(true, std::memory_order_release);
             const auto selected = static_cast<std::uint8_t>(std::clamp(getInt(Fx), 0, 49) + 1);
@@ -586,6 +569,8 @@ public:
             applied_control_values_.fill(-1);
             hall_parameter_pending_.fill(false);
             hall_pending_generations_.fill(0);
+            hall_lfd_applied_high_byte_ = 8;
+            hall_lfd_reapply_requested_.store(false, std::memory_order_release);
             for (std::size_t i=0; i<hall_applied_values_.size(); ++i) {
                 hall_applied_values_[i]=hall_default_values_[i];
                 const int target=hallDisplayValue(i);
@@ -731,6 +716,8 @@ private:
             hall_decay_restore_waiting_applied_ = true;
             hall_decay_full_range_write_pending_ = true;
             hall_decay_full_range_pending_generation_ = runtime.hall_decay_write_generation;
+            hall_parameter_changed_[0].store(true, std::memory_order_release);
+            hall_lfd_reapply_requested_.store(true, std::memory_order_release);
             return;
         }
         if (!hall_full_control_enabled_.load(std::memory_order_acquire)) return;
@@ -752,6 +739,8 @@ private:
             hall_decay_full_range_write_pending_ = true;
             hall_decay_full_range_pending_display_ = target;
             hall_decay_full_range_pending_generation_ = runtime.hall_decay_write_generation;
+            hall_parameter_changed_[0].store(true, std::memory_order_release);
+            hall_lfd_reapply_requested_.store(true, std::memory_order_release);
         }
     }
 
@@ -788,6 +777,7 @@ private:
         hall_parameter_pending_[control]=true;
         hall_pending_values_[control]=value;
         hall_pending_generations_[control]=status.parameter_write_generation;
+        if (control==0) hall_lfd_pending_high_byte_=static_cast<std::uint8_t>((writes[0].value24>>16)&0xffu);
         hall_parameter_changed_[control].store(false, std::memory_order_release);
         return true;
     }
@@ -799,6 +789,7 @@ private:
             if (hall_parameter_pending_[i]) {
                 if (runtime.parameter_write_applied_generation < hall_pending_generations_[i]) continue;
                 hall_applied_values_[i]=hall_pending_values_[i];
+                if (i==0) hall_lfd_applied_high_byte_=hall_lfd_pending_high_byte_;
                 hall_parameter_pending_[i]=false;
                 hall_pending_generations_[i]=0;
             }
@@ -806,18 +797,25 @@ private:
             const bool requested=hall_parameter_changed_[i].exchange(false,std::memory_order_acq_rel);
             if (!requested && target==hall_applied_values_[i]) continue;
             const bool up=target>=hall_applied_values_[i];
+            const bool preserve_lfd_raw=i==0 && target==hall_applied_values_[i] &&
+                hall_lfd_reapply_requested_.load(std::memory_order_acquire);
             std::array<trollfx::es5510::ParameterPoint::RegisterWrite,6> writes{};
             std::size_t count=0;
             if (i==0) { // LFD capture is anchored to original DECAY raw 0x34.
-                if (getInt(hall_decay_full_range_parameter_index_)!=40 ||
-                    !runtime.hall_decay_step_available || runtime.hall_decay_raw_code!=52 ||
+                if (!runtime.hall_decay_step_available ||
                     runtime.parameter_writes_pending!=0) {
                     hall_parameter_changed_[i].store(true,std::memory_order_release);
                     continue;
                 }
                 const auto row=static_cast<std::size_t>(target+99);
-                const auto high=up ? trollfx::es5510::hall_v02_maps::kLfdHighUp[row]
-                                   : trollfx::es5510::hall_v02_maps::kLfdHighDown[row];
+                const auto high=preserve_lfd_raw ? hall_lfd_applied_high_byte_ :
+                    (up ? trollfx::es5510::hall_v02_maps::kLfdHighUp[row]
+                        : trollfx::es5510::hall_v02_maps::kLfdHighDown[row]);
+                // Provisional joint model: the captured OS table supplies the
+                // packed 0x5B high byte at DECAY raw 0x34, while the low byte
+                // carries the current DECAY raw code. Existing matched traces
+                // show this byte separation; full DECAY x LFD cross-validation
+                // is incomplete, so retain this as experimental behavior.
                 writes[0]={0x5b,((high&0xffu)<<16)|runtime.hall_decay_raw_code}; count=1;
             } else if (i==1) {
                 const auto row=static_cast<std::size_t>(target);
@@ -850,6 +848,8 @@ private:
             }
             if (!queueHallWrites(writes.data(),count,i,target))
                 hall_parameter_changed_[i].store(true,std::memory_order_release);
+            else if (i==0)
+                hall_lfd_reapply_requested_.store(false, std::memory_order_release);
         }
     }
 
@@ -882,6 +882,9 @@ private:
     std::array<std::uint64_t,6> hall_pending_generations_{}; // audio thread only
     std::array<bool,6> hall_parameter_pending_{}; // audio thread only
     std::array<std::atomic<bool>,6> hall_parameter_changed_{};
+    std::atomic<bool> hall_lfd_reapply_requested_{false};
+    std::uint8_t hall_lfd_applied_high_byte_=8; // packed state at default LFD +6
+    std::uint8_t hall_lfd_pending_high_byte_=8;
     std::array<std::atomic<bool>, kDynamicEditSlotCount> edit_slot_changed_{};
     std::atomic<bool> syncing_edit_workspace_{false};
     std::atomic<bool> applying_routed_edit_slot_{false};

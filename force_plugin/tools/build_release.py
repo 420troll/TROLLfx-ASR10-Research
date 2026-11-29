@@ -47,11 +47,13 @@ def source_digest() -> str:
             "docs/ASR10_FACTORY_PARAMETER_RECOVERY_V03.json",
             "tests/force_vst_binary_audio_test.cpp",
             "tests/force_vst_wrapper_audio_test.cpp",
-            "tests/hall_vst_audio_v02.cpp",
+            "tests/hall_vst_audio_v03.cpp",
+            "docs/HALL_V03_PROVISIONAL_MAPPINGS.md",
             "tests/fixtures/force_vst_dynamic_display_expectations.hpp",
             "tests/parameter_controls/test_editor_v04.py",
             "tests/parameter_controls/test_editor_registry_v03.py",
             "force_plugin/tools/test_catalog.py",
+            "force_plugin/tools/layout_hall_v03_skin.py",
             "tools/generate_hall_v02_maps.py",
             "force_plugin/tools/test_packaged_vst.py",
             "force_plugin/tools/test_arm32_vst_qemu.py",
@@ -289,9 +291,11 @@ def main():
         qlink_data=json.loads(staged_qlinks.read_text())
         tabs=tui_data.get("pageData",{}).get("tabs",[])
         maps=qlink_data.get("Screen Mode Q-Links",{}).get("map",[])
-        if manifest_data.get("name") == "TROLLfx ASR-10 Test V0.2":
+        if manifest_data.get("name") == "TROLLfx ASR-10 HALL Reverb V0.3":
             if len(tabs)!=1 or len(maps)!=1 or [t.get("tabName") for t in tabs] != ["HALL"]:
-                raise RuntimeError(f"V0.2 requires one HALL page; got {[t.get('tabName') for t in tabs]}")
+                raise RuntimeError(f"V0.3 requires one HALL page; got {[t.get('tabName') for t in tabs]}")
+            layout=run([sys.executable,ROOT/"force_plugin/tools/layout_hall_v03_skin.py",staged_tui],cwd=ROOT)
+            print(layout.stdout,end="")
         elif len(tabs)!=2 or len(maps)!=2 or [t.get("tabName") for t in tabs] != ["MAIN","EFFECT"]:
             raise RuntimeError(f"ASR-10 editor requires static MAIN / EFFECT pages; got {[t.get('tabName') for t in tabs]}")
         generated_maps=[dict(item.get("Q-Links",{})) for item in maps]
@@ -356,8 +360,9 @@ def main():
         try:
             out=temp_pkg/plugin_folder
             shutil.copytree(staged_out,out)
-            if manifest_data.get("name")=="TROLLfx ASR-10 Test V0.2":
+            if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3":
                 (out/"factory-assets-path.txt").write_text("/media/SSD250g/TROLLfx/ASR10/factory-effects\n")
+                shutil.copy2(ROOT/"docs/HALL_V03_PROVISIONAL_MAPPINGS.md",out/"PROVISIONAL_MAPPINGS.txt")
             shutil.copy2(ROOT/"LICENSE",out/"LICENSE")
             shutil.copytree(ROOT/"force_plugin/LICENSES",out/"LICENSES")
             shutil.copy2(ROOT/"force_plugin/README.md",out/"README.txt")
@@ -386,16 +391,16 @@ def main():
                 "binary_test_report_sha256":digest(integration_report) if binary_test_status=="PASS" else None,
                 "packaged_binary_bound_audio_test":"PASS" if binary_test_status=="PASS" else binary_test_status,
                 "playable_release_gate":"BLOCKED_ON_FORCE_EDITOR_VALIDATION" if binary_test_status=="PASS" else "NOT_MET",
-                "force_editor_hardware_validation":{"status":"NOT_RUN","required":("Verify one-page HALL editing, all controls, audio response and state recall on an Akai Force" if manifest_data.get("name")=="TROLLfx ASR-10 Test V0.2" else "Verify static MAIN/EFFECT pages, touch bypass, all Screen/Program Q-Links unassigned, SDK visibleWhen gating, and project state recall on an Akai Force")}},
+                "force_editor_hardware_validation":{"status":"NOT_RUN","required":("Verify the eight paired HALL knobs, provisional cross-DECAY LFD, insert mix and audio response on an Akai Force" if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3" else "Verify static MAIN/EFFECT pages, touch bypass, all Screen/Program Q-Links unassigned, SDK visibleWhen gating, and project state recall on an Akai Force")}},
               "targets":{"native":{"host":platform.machine(),"binary_sha256":digest(native),"host_sim_parameter_dump":"PASS"},**abi},"binaries":{"arm32_sha256":digest(arm32),"arm64_sha256":digest(arm64)},
-              "factory_assets_reference":"/media/SSD250g/TROLLfx/ASR10/factory-effects" if manifest_data.get("name")=="TROLLfx ASR-10 Test V0.2" else None,
+              "factory_assets_reference":"/media/SSD250g/TROLLfx/ASR10/factory-effects" if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3" else None,
               "arm32_qemu_validation":arm_qemu_validation,
               "build_command":"force_plugin/tools/build_candidate.sh --toolchain auto","package_command":"force_plugin/tools/build_candidate.sh --toolchain auto","sdk_validation":{"result":"PASS","errors":int(summary.group(1)),"warnings":int(summary.group(2)),"command":"tools/validate.py"},
               "licensing":{"project":"GPL-3.0-only","sdk_framework":"MIT","proprietary_factory_payloads_included":False}}
             (out/"release-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
             if binary_report is not None:
                 (out/"binary-validation-report.json").write_text(json.dumps(binary_report,indent=2)+"\n")
-            install_note=("Experimental V0.2 research build; playable remains false. Install only as a distinct native SDK plugin directory after explicit approval. Preserve V0.1 and its rollback. Do not use the collection installer.\n" if manifest_data.get("name")=="TROLLfx ASR-10 Test V0.2" else "BUILD CANDIDATE ONLY — NOT PLAYABLE / DO NOT INSTALL.\nThis package has no approved DSP integration verification marker. Use the repository's opt-in installer only for a playable package.\n")
+            install_note=("Experimental HALL Reverb V0.3; playable remains false. Install as a distinct native SDK plugin directory. Preserve V0.1 and V0.2 for comparison. LFD cross-DECAY relationship is provisional; bandwidth is omitted.\n" if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3" else "BUILD CANDIDATE ONLY — NOT PLAYABLE / DO NOT INSTALL.\nThis package has no approved DSP integration verification marker. Use the repository's opt-in installer only for a playable package.\n")
             (out/"INSTALL.txt").write_text(install_note)
             create_checksums(out)
             # Every candidate gets a new immutable destination. Existing

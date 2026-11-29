@@ -1,4 +1,4 @@
-// Exact native SDK VST2 audio A/B for the V0.2 captured HALL controls.
+// Focused native SDK VST2 audio A/B for the V0.3 HALL controls.
 #include "mpc_vst2_abi.h"
 #include <algorithm>
 #include <array>
@@ -39,11 +39,15 @@ struct Plugin {
     float normalized(int index) const { return fx->getParameter(fx,index); }
 };
 struct Audio { std::vector<float> samples; float peak=0; };
-Audio render(const char* path,int changed_index=-1,float target_plain=0,float target_max=1) {
+Audio render(const char* path,int changed_index=-1,float target_plain=0,float target_max=1,
+             int second_index=-1,float second_plain=0,float second_max=1) {
     Plugin p(path);
+    if(std::abs(p.normalized(1)-0.35f)>0.01f)
+        throw std::runtime_error("insert Mix default is not 35 percent");
     p.setPlain(1,100,100); // wet only, matching the V0.1 reference test
     p.setPlain(4,0,1);
     if(changed_index>=0) p.setPlain(changed_index,target_plain,target_max);
+    if(second_index>=0) p.setPlain(second_index,second_plain,second_max);
     std::array<float,kBlock> il{},ir{},ol{},orr{};
     std::uint32_t seed=0xA5102026u;
     Audio a; a.samples.reserve(kFrames*2);
@@ -72,26 +76,23 @@ double delta(const Audio&a,const Audio&b) {
 }
 }
 int main(int argc,char**argv)try {
-    if(argc!=2) throw std::runtime_error("usage: hall_vst_audio_v02 PLUGIN.so");
-    // LFD's captured table is anchored at DECAY 40. Verify the wrapper never
-    // leaves an unsupported LFD value visible after a DECAY change or an edit
-    // attempted at another DECAY setting.
+    if(argc!=2) throw std::runtime_error("usage: hall_vst_audio_v03 PLUGIN.so");
+    // The cross-DECAY relation is provisional. Verify the selected LFD state
+    // survives a DECAY edit and that its captured packed high-byte mapping
+    // still reaches the DSP at a non-40 DECAY setting.
     {
         Plugin p(argv[1]);
         p.setPlain(64,106,198); // LFD +7 at factory DECAY 40
-        p.setPlain(29,80,99);   // changing DECAY invalidates the joint capture
-        const float anchor=105.0f/198.0f;
-        if(std::abs(p.normalized(64)-anchor)>0.002f)
-            throw std::runtime_error("LFD display did not return to captured +6 anchor after DECAY change");
-        p.setPlain(64,106,198); // unsupported edit at DECAY 80 must be rejected
-        if(std::abs(p.normalized(64)-anchor)>0.002f)
-            throw std::runtime_error("LFD accepted an unsupported value away from DECAY 40");
-        std::cout<<"LFD/DECAY captured-anchor synchronization PASS\n";
+        p.setPlain(29,20,99);   // retain LFD +7 while DECAY changes
+        if(std::abs(p.normalized(64)-106.0f/198.0f)>0.002f)
+            throw std::runtime_error("LFD display was reset by a DECAY change");
+        std::cout<<"LFD value preservation across DECAY change PASS\n";
     }
     const auto baseline=render(argv[1]);
     if(baseline.peak>=0.999f) throw std::runtime_error("default HALL level clipped");
     struct Case { const char* name; int index; float value,max; };
-    // Stable V0.1 parameter 29 remains DECAY; V0.2 appends 64..69.
+    // Stable V0.1 parameter 29 remains DECAY; V0.2's six append-only HALL
+    // parameter identities remain available in V0.3.
     const Case cases[]={
         {"DECAY 40->80",29,80,99},
         {"LFD +6->+7",64,106,198},
@@ -99,7 +100,8 @@ int main(int argc,char**argv)try {
         {"HFD 31->50",66,50,99},
         {"DETUNE RATE 26->50",67,50,99},
         {"DETUNE AMT 9->50",68,50,99},
-        {"PRE-DELAY 30->250ms",69,250,500}
+        {"PRE-DELAY 30->250ms",69,250,500},
+        {"INSERT MIX 35->75%",1,75,100}
     };
     bool failed=false;
     for(const auto& c:cases) {
@@ -109,7 +111,13 @@ int main(int argc,char**argv)try {
         std::cout<<c.name<<" rms_delta="<<d<<" peak="<<altered.peak<<" "<<(pass?"PASS":"FAIL")<<"\n";
         failed|=!pass;
     }
-    if(failed) throw std::runtime_error("one or more V0.2 control A/B checks did not change stable audio");
-    std::cout<<"HALL_VST_V02_AUDIO_PASS actual native SDK VST2, deterministic stereo stimulus, finite unclipped output\n";
+    const auto low_decay_only=render(argv[1],29,20,99);
+    const auto low_decay_lfd=render(argv[1],29,20,99,64,106,198);
+    const auto joint_delta=delta(low_decay_only,low_decay_lfd);
+    std::cout<<"LFD at DECAY 20 (+6->+7) rms_delta="<<joint_delta<<" "
+             <<(joint_delta>1e-6?"PASS":"FAIL")<<"\n";
+    failed|=joint_delta<=1e-6;
+    if(failed) throw std::runtime_error("one or more V0.3 control A/B checks did not change stable audio");
+    std::cout<<"HALL_VST_V03_AUDIO_PASS actual native SDK VST2, deterministic stereo stimulus, finite unclipped output\n";
     return 0;
-} catch(const std::exception&e) { std::cerr<<"HALL_VST_V02_AUDIO_FAIL "<<e.what()<<"\n"; return 1; }
+} catch(const std::exception&e) { std::cerr<<"HALL_VST_V03_AUDIO_FAIL "<<e.what()<<"\n"; return 1; }
