@@ -67,7 +67,7 @@ ASR10RoomPackageProvider::ASR10RoomPackageProvider() : root_(discover_asset_root
 
 const trollfx::es5510::ValidatedEffectPackage*
 ASR10RoomPackageProvider::room_package() const noexcept {
-    return registry_.find(1);
+    return registry_.find(3);
 }
 
 std::filesystem::path ASR10RoomPackageProvider::discover_asset_root() const {
