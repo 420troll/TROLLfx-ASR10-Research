@@ -27,53 +27,21 @@ def digest(path: Path) -> str:
 def source_digest() -> str:
     h=hashlib.sha256()
     inputs=("force_plugin/plugin.json","force_plugin/ui.json","force_plugin/src/ASR10FXCollection.cpp",
-            "force_plugin/src/ES5510DSPBackend.cpp","force_plugin/src/ES5510DSPBackend.h",
-            "force_plugin/src/ES5510FactoryPackageProvider.cpp","force_plugin/src/ES5510FactoryPackageProvider.h","force_plugin/effects.json",
+            "force_plugin/src/ASR10HallBackend.cpp","force_plugin/src/ASR10HallBackend.h",
+            "force_plugin/src/ASR10HallPackageProvider.cpp","force_plugin/src/ASR10HallPackageProvider.h","force_plugin/effects.json",
             "src/es5510.cpp","src/es5510.h","src/es5510_capture.h","src/es5510_factory_runtime.cpp",
-            "src/hall_decay_native_adapter.cpp","include/trollfx/hall_decay_native_adapter.hpp",
             "include/trollfx/es5510_hall_decay_control.hpp",
             "include/trollfx/es5510_factory_runtime.hpp","include/trollfx/es5510_factory_registry.hpp",
-            "include/trollfx/es5510_factory_parameter_control_v01.hpp",
-            "include/trollfx/es5510_factory_parameter_discovery_v02.hpp",
-            "include/trollfx/es5510_factory_parameter_discovery_v03.hpp",
-            "include/trollfx/es5510_factory_editor_v03.hpp",
-            "include/trollfx/es5510_factory_editor_v04.hpp",
             "include/trollfx/es5510_hall_v02_maps.hpp",
-            "docs/ASR10_FACTORY_EDITOR_REGISTRY_V03.json",
-            "docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json",
-            "docs/ASR10_TOUCHSCREEN_FIRST_V1.md",
-            "docs/ASR10_FORCE_DYNAMIC_EDITOR_V04.md",
-            "docs/ASR10_FORCE_DYNAMIC_EDITOR_V41.md",
-            "docs/ASR10_FACTORY_PARAMETER_RECOVERY_V03.json",
-            "tests/force_vst_binary_audio_test.cpp",
-            "tests/force_vst_wrapper_audio_test.cpp",
-            "tests/hall_vst_audio_v03.cpp",
-            "docs/HALL_V03_PROVISIONAL_MAPPINGS.md",
-            "tests/fixtures/force_vst_dynamic_display_expectations.hpp",
-            "tests/parameter_controls/test_editor_v04.py",
-            "tests/parameter_controls/test_editor_registry_v03.py",
+            "tests/hall_vst_audio_v04.cpp",
+            "docs/HALL_V04_ARCHITECTURE_CLEANUP.md",
             "force_plugin/tools/test_catalog.py",
-            "force_plugin/tools/layout_hall_v03_skin.py",
-            "tools/generate_hall_v02_maps.py",
-            "force_plugin/tools/test_packaged_vst.py",
-            "force_plugin/tools/test_arm32_vst_qemu.py",
-            "force_plugin/tools/test_es5510_backend.sh",
-            "force_plugin/tools/prepare_native_test_packages.py",
+            "force_plugin/tools/layout_hall_v04_skin.py",
             "force_plugin/tools/prepare_force_assets.py",
-            "force_plugin/tests/test_release_infrastructure.py",
             "force_plugin/tools/build_release.py",
             "force_plugin/patches/mpc_plugin_legacy_state_migration.patch",
-            "force_plugin/src/ASR10VST2TestAPI.h",
-            "tools/force_simulator/tests/test_native_integration.py",
-            "tools/force_simulator/tests/test_skin_layout.py",
-            "force_plugin/tests/fixtures/README.md",
-            "force_plugin/tests/fixtures/hall_decay_legacy_v2_0.chunk",
-            "force_plugin/tests/fixtures/hall_decay_legacy_v2_1.chunk",
-            "tools/parameter_controls/build_editor_registry_v03.py",
-            "tools/parameter_controls/build_editor_v04.py",
             "tools/force_simulator/compact_skin.py")
     inputs += tuple(str(p.relative_to(ROOT)) for p in sorted((ROOT/"force_plugin/assets").rglob("*")) if p.is_file())
-    inputs += ("force_plugin/graphics/v3/asset-manifest.json",)
     for rel in inputs:
         h.update(rel.encode()+b"\0"); h.update((ROOT/rel).read_bytes())
     return h.hexdigest()
@@ -247,31 +215,19 @@ def main():
         shutil.copy2(ROOT/"force_plugin/plugin.json",stage/"plugin.json")
         shutil.copy2(ROOT/"force_plugin/ui.json",stage/"ui.json")
         shutil.copytree(ROOT/"force_plugin/assets",stage/"assets")
-        staged_sources=("force_plugin/src/ASR10FXCollection.cpp","force_plugin/src/ES5510DSPBackend.cpp",
-                        "force_plugin/src/ES5510FactoryPackageProvider.cpp",
-                        "src/es5510.cpp","src/es5510_factory_runtime.cpp",
-                        "src/hall_decay_native_adapter.cpp")
+        staged_sources=("force_plugin/src/ASR10FXCollection.cpp","force_plugin/src/ASR10HallBackend.cpp",
+                        "force_plugin/src/ASR10HallPackageProvider.cpp",
+                        "src/es5510.cpp","src/es5510_factory_runtime.cpp")
         for rel in staged_sources: shutil.copy2(ROOT/rel,stage/"src"/Path(rel).name)
-        shutil.copy2(ROOT/"force_plugin/src/ES5510DSPBackend.h",stage/"src/ES5510DSPBackend.h")
-        shutil.copy2(ROOT/"force_plugin/src/ES5510FactoryPackageProvider.h",stage/"src/ES5510FactoryPackageProvider.h")
+        shutil.copy2(ROOT/"force_plugin/src/ASR10HallBackend.h",stage/"src/ASR10HallBackend.h")
+        shutil.copy2(ROOT/"force_plugin/src/ASR10HallPackageProvider.h",stage/"src/ASR10HallPackageProvider.h")
         for rel in ("src/es5510.h","src/es5510_capture.h","include/trollfx/es5510_factory_runtime.hpp",
                     "include/trollfx/es5510_factory_registry.hpp",
-                    "include/trollfx/es5510_factory_parameter_control_v01.hpp",
-                    "include/trollfx/es5510_factory_parameter_discovery_v02.hpp",
-                    "include/trollfx/es5510_factory_parameter_discovery_v03.hpp",
-                    "include/trollfx/es5510_factory_editor_v03.hpp",
-                    "include/trollfx/es5510_factory_editor_v04.hpp",
                     "include/trollfx/es5510_hall_v02_maps.hpp",
-                    "include/trollfx/hall_decay_native_adapter.hpp",
                     "include/trollfx/es5510_hall_decay_control.hpp"):
             dest=stage/"src"/Path(rel).name if rel.startswith("src/") else stage/"src"/"trollfx"/Path(rel).name
             dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dest)
-        # Native audio verification uses the actual SDK plugin wrapper and the
-        # existing private RUN packages. It is deliberately not a playable marker.
-        test_env=os.environ.copy(); test_env["AKAI_FORCE_SDK"]=str(sdk)
-        tests=run([ROOT/"force_plugin/tools/test_es5510_backend.sh"],cwd=ROOT,env=test_env,check=False)
-        print(tests.stdout,end="")
-        if tests.returncode: raise RuntimeError("validator-gated native backend/VST-wrapper audio tests failed")
+        # Dedicated HALL V0.4 uses its own focused native VST audio test below.
         args=[sys.executable,sdk/"tools/build.py",stage,"--target","all","--toolchain",("gcc" if tc["kind"]=="gcc" else "zig")]
         if tc["kind"] in ("zig","zig-python"): args += ["--zig",tc["arg"]]
         built=run(args,cwd=sdk,env=tc["env"])
@@ -283,6 +239,13 @@ def main():
         staged_qlinks=staged_skins/"Q-Links.json"
         if not staged_tui.is_file() or not staged_qlinks.is_file():
             raise RuntimeError("SDK did not generate the required V4 TUI.json and Q-Links.json; refusing release packaging")
+        # Keep only image assets referenced by the generated skin. The dedicated
+        # HALL page uses the SDK's ordinary rotary image; collection toggles,
+        # faders and segment graphics are not part of this plugin.
+        generated_text=staged_tui.read_text()+staged_qlinks.read_text()
+        for image in staged_skins.glob("*.png"):
+            if image.name not in generated_text:
+                image.unlink()
         # Keep the SDK-generated widget positions and parameter/Q-Link bindings,
         # while fitting long V4.1 value strings into their real label bounds.
         compacted=run([sys.executable,ROOT/"tools/force_simulator/compact_skin.py",staged_tui],cwd=ROOT)
@@ -291,10 +254,10 @@ def main():
         qlink_data=json.loads(staged_qlinks.read_text())
         tabs=tui_data.get("pageData",{}).get("tabs",[])
         maps=qlink_data.get("Screen Mode Q-Links",{}).get("map",[])
-        if manifest_data.get("name") == "TROLLfx ASR-10 HALL Reverb V0.3":
+        if manifest_data.get("name") == "TROLLfx ASR-10 HALL V0.4 Clean":
             if len(tabs)!=1 or len(maps)!=1 or [t.get("tabName") for t in tabs] != ["HALL"]:
-                raise RuntimeError(f"V0.3 requires one HALL page; got {[t.get('tabName') for t in tabs]}")
-            layout=run([sys.executable,ROOT/"force_plugin/tools/layout_hall_v03_skin.py",staged_tui],cwd=ROOT)
+                raise RuntimeError(f"V0.4 requires one HALL page; got {[t.get('tabName') for t in tabs]}")
+            layout=run([sys.executable,ROOT/"force_plugin/tools/layout_hall_v04_skin.py",staged_tui],cwd=ROOT)
             print(layout.stdout,end="")
         elif len(tabs)!=2 or len(maps)!=2 or [t.get("tabName") for t in tabs] != ["MAIN","EFFECT"]:
             raise RuntimeError(f"ASR-10 editor requires static MAIN / EFFECT pages; got {[t.get('tabName') for t in tabs]}")
@@ -324,25 +287,36 @@ def main():
         arm64=staged_out/manifest_data["file64"]
         if not native.is_file(): raise RuntimeError("SDK build did not emit the native host-simulator binary")
         if not arm32.is_file() or not arm64.is_file(): raise RuntimeError("SDK build did not emit both ARM package targets")
-        integration_report=Path(tempfile.gettempdir())/f"trollfx-force-binary-report-{os.getpid()}.json"
+        integration_report=Path(tempfile.gettempdir())/f"trollfx-hall-v04-audio-{os.getpid()}.json"
         collection=Path(os.environ.get("TROLLFX_FACTORY_PACKAGE_COLLECTION",
             "/home/gamer/research/private-results/asr10-all-50-effects/validated-packages"))
         host_sim=sdk/".sdk-tools/host_sim"
         binary_test_status="NOT_RUN"; binary_report=None
-        if collection.is_dir() and host_sim.is_file():
-            test=run([sys.executable,ROOT/"force_plugin/tools/test_packaged_vst.py","--native-plugin",native,
-                      "--arm32-plugin",arm32,"--sdk",sdk,"--collection",collection,"--host-sim",host_sim,
-                      "--report",integration_report],cwd=ROOT,check=False)
-            print(test.stdout,end="")
-            if test.returncode==0 and integration_report.is_file():
-                binary_report=json.loads(integration_report.read_text())
-                binary_test_status="PASS" if binary_report.get("status")=="PASS" else "FAIL"
-            else:
-                binary_test_status="FAIL"
-                print("Binary-bound package test failed; candidate will remain unplayable.",file=sys.stderr)
-                if test.stderr: print(test.stderr,end="",file=sys.stderr)
+        if collection.is_dir():
+            asset_tmp=Path(tempfile.mkdtemp(prefix="trollfx-v04-assets-"))
+            try:
+                assets=asset_tmp/"FactoryAssets"
+                run([sys.executable,ROOT/"force_plugin/tools/prepare_force_assets.py",collection,assets],cwd=ROOT)
+                test_exe=asset_tmp/"hall-vst-audio-v04"
+                cxx=shutil.which("g++") or shutil.which("c++")
+                if not cxx: raise RuntimeError("C++ compiler required for native HALL audio acceptance")
+                run([cxx,"-std=c++17","-O2","-Wall","-Wextra","-Wpedantic",
+                     "-I"+str(sdk/"framework"),ROOT/"tests/hall_vst_audio_v04.cpp","-ldl","-o",test_exe])
+                test_env=os.environ.copy(); test_env["TROLLFX_FACTORY_PACKAGES_DIR"]=str(assets)
+                test=run([test_exe,native],env=test_env,cwd=ROOT,check=False)
+                print(test.stdout,end="")
+                if test.returncode==0:
+                    binary_test_status="PASS"
+                    binary_report={"status":"PASS","test":"hall_vst_audio_v04.cpp","native_binary_sha256":digest(native),
+                        "asset_index_sha256":digest(assets/"provider-index.tsv"),"stdout":test.stdout}
+                    integration_report.write_text(json.dumps(binary_report,indent=2)+"\n")
+                else:
+                    binary_test_status="FAIL"
+                    raise RuntimeError("V0.4 native VST audio acceptance failed: "+test.stdout)
+            finally:
+                shutil.rmtree(asset_tmp,ignore_errors=True)
         else:
-            print("Binary-bound package test not run: set TROLLFX_FACTORY_PACKAGE_COLLECTION to a trusted 50-slot collection.",file=sys.stderr)
+            print("V0.4 native audio test not run: trusted factory package collection unavailable.",file=sys.stderr)
         abi={"arm32":readelf_info(readelf,arm32,"arm32"),"arm64":readelf_info(readelf,arm64,"arm64")}
         qemu_report_path=ROOT/"docs/ASR10_FORCE_DYNAMIC_EDITOR_V41_ARMV7_QEMU.json"
         arm_qemu_validation={"result":"NOT_TESTED","reason":"no exact-candidate ARMv7 QEMU run was performed"}
@@ -360,9 +334,9 @@ def main():
         try:
             out=temp_pkg/plugin_folder
             shutil.copytree(staged_out,out)
-            if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3":
+            if manifest_data.get("name")=="TROLLfx ASR-10 HALL V0.4 Clean":
                 (out/"factory-assets-path.txt").write_text("/media/SSD250g/TROLLfx/ASR10/factory-effects\n")
-                shutil.copy2(ROOT/"docs/HALL_V03_PROVISIONAL_MAPPINGS.md",out/"PROVISIONAL_MAPPINGS.txt")
+                shutil.copy2(ROOT/"docs/HALL_V04_ARCHITECTURE_CLEANUP.md",out/"ARCHITECTURE.txt")
             shutil.copy2(ROOT/"LICENSE",out/"LICENSE")
             shutil.copytree(ROOT/"force_plugin/LICENSES",out/"LICENSES")
             shutil.copy2(ROOT/"force_plugin/README.md",out/"README.txt")
@@ -385,22 +359,22 @@ def main():
                 "sdk_generated_q_link_maps":generated_maps,"locked_q_link_maps":locked_q_link_maps},
               "toolchain":{"kind":tc["kind"],"command":tc["command"],"version":tc["version"],"paths":tc.get("paths",{})},
               "engine":{"implementation":"native ES5510 + FactoryRuntime + validated package adapter",
-                "compiled_sources":["ASR10FXCollection.cpp","ES5510DSPBackend.cpp","ES5510FactoryPackageProvider.cpp","es5510_factory_runtime.cpp","es5510.cpp"],
-                "provider_api":"IValidatedFactoryPackageProvider","production_provider":"local trusted-import index; missing or invalid packages fail closed",
+                "compiled_sources":["ASR10FXCollection.cpp","ASR10HallBackend.cpp","ASR10HallPackageProvider.cpp","es5510_factory_runtime.cpp","es5510.cpp"],
+                "provider_api":"ASR10HallPackageProvider","production_provider":"single validated ROM-01 HALL package from external factory assets; missing or invalid package fails closed",
                 "binary_bound_native_vst_test":binary_test_status,
                 "binary_test_report_sha256":digest(integration_report) if binary_test_status=="PASS" else None,
                 "packaged_binary_bound_audio_test":"PASS" if binary_test_status=="PASS" else binary_test_status,
                 "playable_release_gate":"BLOCKED_ON_FORCE_EDITOR_VALIDATION" if binary_test_status=="PASS" else "NOT_MET",
-                "force_editor_hardware_validation":{"status":"NOT_RUN","required":("Verify the eight paired HALL knobs, provisional cross-DECAY LFD, insert mix and audio response on an Akai Force" if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3" else "Verify static MAIN/EFFECT pages, touch bypass, all Screen/Program Q-Links unassigned, SDK visibleWhen gating, and project state recall on an Akai Force")}},
+                "force_editor_hardware_validation":{"status":"NOT_RUN","required":("Verify the eight HALL controls, insert mix and audio response on an Akai Force" if manifest_data.get("name")=="TROLLfx ASR-10 HALL V0.4 Clean" else "Verify static MAIN/EFFECT pages, touch bypass, all Screen/Program Q-Links unassigned, SDK visibleWhen gating, and project state recall on an Akai Force")}},
               "targets":{"native":{"host":platform.machine(),"binary_sha256":digest(native),"host_sim_parameter_dump":"PASS"},**abi},"binaries":{"arm32_sha256":digest(arm32),"arm64_sha256":digest(arm64)},
-              "factory_assets_reference":"/media/SSD250g/TROLLfx/ASR10/factory-effects" if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3" else None,
+              "factory_assets_reference":"/media/SSD250g/TROLLfx/ASR10/factory-effects" if manifest_data.get("name")=="TROLLfx ASR-10 HALL V0.4 Clean" else None,
               "arm32_qemu_validation":arm_qemu_validation,
               "build_command":"force_plugin/tools/build_candidate.sh --toolchain auto","package_command":"force_plugin/tools/build_candidate.sh --toolchain auto","sdk_validation":{"result":"PASS","errors":int(summary.group(1)),"warnings":int(summary.group(2)),"command":"tools/validate.py"},
               "licensing":{"project":"GPL-3.0-only","sdk_framework":"MIT","proprietary_factory_payloads_included":False}}
             (out/"release-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
             if binary_report is not None:
                 (out/"binary-validation-report.json").write_text(json.dumps(binary_report,indent=2)+"\n")
-            install_note=("Experimental HALL Reverb V0.3; playable remains false. Install as a distinct native SDK plugin directory. Preserve V0.1 and V0.2 for comparison. LFD cross-DECAY relationship is provisional; bandwidth is omitted.\n" if manifest_data.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3" else "BUILD CANDIDATE ONLY — NOT PLAYABLE / DO NOT INSTALL.\nThis package has no approved DSP integration verification marker. Use the repository's opt-in installer only for a playable package.\n")
+            install_note=("Experimental HALL Reverb V0.4 Clean; playable remains false. Install alongside and preserve the archived V0.3 package. Original 48 kHz Experimental48000 rate mode and V0.3 register mappings are retained. LFD joint mapping remains provisional; HIGH FREQ BANDWIDTH is omitted.\n" if manifest_data.get("name")=="TROLLfx ASR-10 HALL V0.4 Clean" else "BUILD CANDIDATE ONLY — NOT PLAYABLE / DO NOT INSTALL.\nThis package has no approved DSP integration verification marker.\n")
             (out/"INSTALL.txt").write_text(install_note)
             create_checksums(out)
             # Every candidate gets a new immutable destination. Existing

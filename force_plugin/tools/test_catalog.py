@@ -9,6 +9,46 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 manifest=json.loads((ROOT/"plugin.json").read_text())
+if manifest.get("name")=="TROLLfx ASR-10 HALL V0.4 Clean":
+    ui=json.loads((ROOT/"ui.json").read_text())
+    assert [p["name"] for p in ui["pages"]]==["HALL"]
+    controls=ui["pages"][0]["controls"]
+    expected=[("DECAY TIME",0),("DIFFUSION",1),("LOW FREQ DECAY",2),
+              ("HI FREQ DAMPING",3),("DETUNE RATE",4),("DETUNE AMT",5),
+              ("PRE-DELAY TIME",6),("Mix",7)]
+    assert [(c["param"],c["widget"]) for c in controls]==[(n,"knob") for n,_ in expected]
+    assert manifest["uid"]=="TRV4" and manifest["version"]=="0.4.0"
+    source=(ROOT/"src/ASR10FXCollection.cpp").read_text()
+    assert "numParams()" in source and "ASR10HallBackend" in source
+    assert "factory_edit_slot_" not in source and "request_effect" not in source
+    assert "hall_v02_maps::kLfdHighUp" in source and "hall_v02_maps::kDiffusionWrites" in source
+    assert "hall_v02_maps::kHfdPairs" in source and "hall_v02_maps::kPredelayWrites" in source
+    generated_dir=os.environ.get("TROLLFX_GENERATED_SKIN_DIR")
+    if generated_dir:
+        generated=Path(generated_dir)
+        tui=json.loads((generated/"TUI.json").read_text())
+        qlinks=json.loads((generated/"Q-Links.json").read_text())
+        tabs=tui["pageData"]["tabs"]
+        assert len(tabs)==1 and tabs[0]["tabName"]=="HALL"
+        widgets=tabs[0]["componentDefinition"]["componentsData"]
+        by_name={w["componentData"].get("name"):w for w in widgets}
+        assert set(by_name)=={name for name,_ in expected},set(by_name)
+        expected_bounds={name:f"{x} {y} 278 107" for name,x,y in (
+            ("DECAY TIME",160,42),("DIFFUSION",842,42),("LOW FREQ DECAY",160,180),
+            ("HI FREQ DAMPING",842,180),("DETUNE RATE",160,318),("DETUNE AMT",842,318),
+            ("PRE-DELAY TIME",160,456),("Mix",842,456))}
+        bindings={}
+        for name,widget in by_name.items():
+            assert widget["bounds"]["bounds"]==expected_bounds[name]
+            for binding in widget["handle remapping"]["map"]:
+                match=re.fullmatch(r"Parameter (\d+)",binding["value"])
+                if match: bindings[name]=int(match.group(1))
+        assert bindings==dict(expected),bindings
+        maps=qlinks["Screen Mode Q-Links"]["map"]
+        assert len(maps)==1 and all(v==-1 for v in maps[0]["Q-Links"].values())
+        assert all(v==-1 for v in qlinks["Program Mode Q-Links"].values())
+    print("V0.4 dedicated HALL page, eight controls, exact parameter bindings, and no Q-Link bindings: PASS")
+    sys.exit(0)
 if manifest.get("name")=="TROLLfx ASR-10 HALL Reverb V0.3":
     ui=json.loads((ROOT/"ui.json").read_text())
     assert [p["name"] for p in ui["pages"]]==["HALL"]
