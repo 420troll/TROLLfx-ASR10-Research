@@ -69,13 +69,14 @@ def main():
             inputs=sources+['force_plugin/src/ASR10RoomBackend.h','force_plugin/src/ASR10RoomPackageProvider.h','include/trollfx/es5510_room_v01_maps.hpp','include/trollfx/es5510_hall_decay_control.hpp','tools/generate_room_decay_map.py','force_plugin/plugin.json','force_plugin/ui.json','force_plugin/tools/build_room_v01.py','force_plugin/tools/prepare_force_assets.py','tests/room_vst_audio_v01.cpp','src/es5510.cpp','src/es5510_factory_runtime.cpp','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','src/es5510.h','src/es5510_capture.h']
             for rel in sorted(set(inputs)): sha.update(rel.encode()+b'\0'); sha.update((ROOT/rel).read_bytes())
             src_hash=sha.hexdigest(); source_commit=git_value(ROOT,'rev-parse','HEAD')
+            (pkg/'binary-validation-report.json').write_text(json.dumps(audio_report,indent=2)+'\n')
             rel={p.relative_to(pkg).as_posix():digest(p) for p in sorted(pkg.rglob('*')) if p.is_file() and p.name not in ('SHA256SUMS','release-manifest.json')}
             info={'schema':'trollfx-room-experimental-candidate-v1','product':folder,'version':'0.1.0','release_channel':'experimental','playable':False,'source_commit':source_commit,'source_inputs_sha256':src_hash,'sdk_commit':sdkcommit,'factory_effect':{'slot':3,'name':'ROOM REVERB','variation':1,'program_sha256':'e9b5a1e019417679aef17c31754e09812640c94156fb5c0aeb4e3e4286416d43','reference_rate_hz':29761.895},'controls':{'DECAY TIME':'captured direction-sensitive 0..99, OS 3.53 ROM-03 VAR1','Mix':'0..100% stereo insert'},'omitted_controls':['LOW FREQ DECAY','DIFFUSION','HI FREQ DAMPING','HI FREQ BANDWIDTH','DETUNE RATE','DETUNE AMT','PRE-DELAY TIME'],'binaries':{'arm32_sha256':digest(out32),'arm64_sha256':digest(out64),'native_sha256':digest(catalog)},'abi':{'arm32':abi32,'arm64':abi64},'package_files_sha256':rel,'validation':{'sdk_package':'PASS','generated_skin':'PASS','native_audio':'PASS','native_audio_report':audio_report,'physical_force':'NOT_RUN'},'assets':'external validated factory assets; no proprietary program payload packaged'}
             (pkg/'release-manifest.json').write_text(json.dumps(info,indent=2)+'\n'); create_checksums(pkg)
             vpath=immutable_candidate_path(ROOT/'force_plugin/dist',manifest_data['version'],src_hash)
             vpath.parent.mkdir(parents=True,exist_ok=True); pkg.rename(vpath)
             if not a.no_zip: create_zip(vpath,vpath.with_suffix('.zip'))
-            print('Candidate:',vpath); print('ARM32 SHA-256:',digest(vpath/manifest_data['file32'])); print('ARM64 SHA-256:',digest(vpath/manifest_data['file64'])); print('Native SHA-256:',digest(vpath/(slug+'.so')))
+            print('Candidate:',vpath); print('ARM32 SHA-256:',digest(vpath/manifest_data['file32'])); print('ARM64 SHA-256:',digest(vpath/manifest_data['file64'])); print('Native SHA-256:',info['binaries']['native_sha256'])
         finally: shutil.rmtree(candidate_tmp,ignore_errors=True)
     finally: shutil.rmtree(stage,ignore_errors=True); shutil.rmtree(sdk,ignore_errors=True)
 if __name__=='__main__': main()
