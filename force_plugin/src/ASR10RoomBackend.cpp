@@ -17,7 +17,7 @@ bool ASR10RoomBackend::prepare(double host_rate_hz) noexcept {
 void ASR10RoomBackend::set_mix(float percent) noexcept {
     wet_.store(std::clamp(std::isfinite(percent) ? percent / 100.0f : 0.0f, 0.0f, 1.0f), std::memory_order_relaxed);
 }
-bool ASR10RoomBackend::set_decay_group(const trollfx::es5510::ParameterPoint::RegisterWrite* writes, std::size_t count) noexcept {
+bool ASR10RoomBackend::set_register_group(const trollfx::es5510::ParameterPoint::RegisterWrite* writes, std::size_t count) noexcept {
     if (!ready_.load(std::memory_order_acquire) || !writes || !count) return false;
     return runtime_.setRegisterGroup(writes, count, runtime_.getStatus().processed_dsp_frames);
 }

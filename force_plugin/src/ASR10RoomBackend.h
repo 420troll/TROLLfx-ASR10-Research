@@ -10,8 +10,8 @@ class ASR10RoomBackend final {
 public:
     bool prepare(double host_rate_hz) noexcept;
     void set_mix(float wet_percent) noexcept;
-    bool set_decay_group(const trollfx::es5510::ParameterPoint::RegisterWrite* writes,
-                         std::size_t count) noexcept;
+    bool set_register_group(const trollfx::es5510::ParameterPoint::RegisterWrite* writes,
+                            std::size_t count) noexcept;
     trollfx::es5510::RuntimeStatus runtime_status() const noexcept;
     void process(const float* const* inputs, float* const* outputs, std::size_t frames) noexcept;
 private:
