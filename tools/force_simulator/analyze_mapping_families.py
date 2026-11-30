@@ -18,19 +18,45 @@ def signed_delta24(old: str, new: str) -> int:
     return delta - 0x1000000 if delta & 0x800000 else delta
 
 
+def normalize_writes(raw: list) -> list[dict] | None:
+    writes = []
+    for item in raw:
+        if isinstance(item, dict) and "gpr" in item and "value24" in item:
+            writes.append({"gpr": str(item["gpr"]).lower(), "value24": item["value24"]})
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            gpr, value = item
+            try:
+                gpr = f"0x{int(gpr):02x}"
+            except (TypeError, ValueError):
+                return None
+            writes.append({"gpr": gpr, "value24": value})
+        else:
+            return None
+    return writes
+
+
 def transition_rows(document: dict) -> list[dict]:
     rows = []
-    for control in document.get("controls", []):
+    if document.get("schema") == "trollfx-asr10-verified-parameter-mappings-v2":
+        controls = []
+        for effect in document.get("effects", []):
+            for parameter in effect.get("parameters", []):
+                controls.append({**parameter, "slot": effect.get("slot"),
+                    "factory_name": effect.get("factory_name", ""),
+                    "verified_points": parameter.get("points", []),
+                    "display_name": parameter.get("ui_label", parameter.get("id", "")),
+                    "record_key": "writes"})
+    else:
+        controls = [{**control, "record_key": "ordered_writes"}
+                    for control in document.get("controls", [])]
+    for control in controls:
         points = control.get("verified_points", [])
         for from_point, to_point in zip(points, points[1:]):
-            before = from_point.get("ordered_writes", [])
-            after = to_point.get("ordered_writes", [])
-            if len(before) != len(after):
+            before = normalize_writes(from_point.get(control["record_key"], []))
+            after = normalize_writes(to_point.get(control["record_key"], []))
+            if before is None or after is None:
                 continue
-            if any(not isinstance(x, dict) or not isinstance(y, dict)
-                   or "gpr" not in x or "gpr" not in y
-                   or "value24" not in x or "value24" not in y
-                   for x, y in zip(before, after)):
+            if len(before) != len(after):
                 continue
             destinations = [str(x["gpr"]).lower() for x in before]
             if destinations != [str(y["gpr"]).lower() for y in after]:
@@ -44,7 +70,7 @@ def transition_rows(document: dict) -> list[dict]:
                 "slot": int(control["slot"]),
                 "factory_name": control.get("factory_name", ""),
                 "variation": int(control.get("variation", 1)),
-                "parameter_id": control.get("parameter_id", ""),
+                "parameter_id": control.get("parameter_id", control.get("id", "")),
                 "display_name": control.get("display_name", ""),
                 "from_value": from_point.get("value"),
                 "to_value": to_point.get("value"),
@@ -52,8 +78,11 @@ def transition_rows(document: dict) -> list[dict]:
                 "to_text": to_point.get("text"),
                 "ordered_gprs": destinations,
                 "signed_delta24": deltas,
-                "mapping_status": control.get("mapping_status", "unknown"),
+                "mapping_status": control.get("mapping_status") or (
+                    "OS_REVERSIBLE_DISCRETE_POINT" if document.get("schema") ==
+                    "trollfx-asr10-verified-parameter-mappings-v2" else "unknown"),
                 "probe_evidence_id": control.get("probe_evidence_id"),
+                "source_schema": document.get("schema", "unknown"),
             })
     return rows
 
@@ -80,16 +109,67 @@ def groups(rows: list[dict], key_name: str) -> list[dict]:
                                           item["ordered_gprs"], item["signed_delta24"]))
 
 
-def analyze(source: Path) -> dict:
-    document = json.loads(source.read_text(encoding="utf-8"))
-    rows = transition_rows(document)
+def pair_relations(documents: list[tuple[Path, dict]]) -> list[dict]:
+    """Report exact multi-point register-pair invariants, never inferred curves."""
+    results = []
+    for source, document in documents:
+        if document.get("schema") == "trollfx-asr10-verified-parameter-mappings-v2":
+            controls = []
+            for effect in document.get("effects", []):
+                for parameter in effect.get("parameters", []):
+                    controls.append((effect.get("slot"), effect.get("factory_name", ""),
+                        parameter.get("id", ""), parameter.get("ui_label", ""),
+                        parameter.get("points", []), "writes"))
+        else:
+            controls = [(c.get("slot"), c.get("factory_name", ""), c.get("parameter_id", ""),
+                c.get("display_name", ""), c.get("verified_points", []), "ordered_writes")
+                for c in document.get("controls", [])]
+        for slot, factory, parameter_id, label, points, write_key in controls:
+            candidates: dict[tuple[str, str, str], list[dict]] = {}
+            for point in points:
+                writes = normalize_writes(point.get(write_key, []))
+                if writes is None or len(writes) < 2:
+                    continue
+                values = []
+                try:
+                    values = [(w["gpr"], int(str(w["value24"]), 16) & 0xFFFFFF) for w in writes]
+                except (TypeError, ValueError):
+                    continue
+                for i, (gpr_a, value_a) in enumerate(values):
+                    for gpr_b, value_b in values[i + 1:]:
+                        total = (value_a + value_b) & 0xFFFFFF
+                        relation = ("signed_24bit_negatives" if total == 0 else
+                                    "q23_complement_sum_0x7fffff" if total == 0x7FFFFF else
+                                    "equal" if value_a == value_b else None)
+                        if relation:
+                            key = (gpr_a, gpr_b, relation)
+                            candidates.setdefault(key, []).append({
+                                "value": point.get("value"), "text": point.get("text"),
+                                "value24": [f"0x{value_a:06x}", f"0x{value_b:06x}"]})
+            for (gpr_a, gpr_b, relation), observations in candidates.items():
+                if len(observations) >= 2:
+                    results.append({"slot": slot, "factory_name": factory,
+                        "parameter_id": parameter_id, "display_name": label,
+                        "ordered_gprs": [gpr_a, gpr_b], "relation": relation,
+                        "observed_point_count": len(observations), "points": observations,
+                        "source_schema": document.get("schema"),
+                        "source_path": source.as_posix(),
+                        "evidence_class": "observed invariant at listed points only"})
+    return results
+
+
+def analyze(sources: list[Path]) -> dict:
+    documents = [(source, json.loads(source.read_text(encoding="utf-8"))) for source in sources]
+    rows = [row for _, document in documents for row in transition_rows(document)]
     return {
-        "schema": "trollfx-mapping-family-scan-v1",
-        "source_schema": document.get("schema"),
-        "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "schema": "trollfx-mapping-family-scan-v2",
+        "sources": [{"path": source.as_posix(), "schema": document.get("schema"),
+                     "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+                    for source, document in documents],
         "transition_count": len(rows),
         "cross_control_same_ordered_destination_and_delta": groups(rows, "ordered_destination_and_delta"),
         "same_delta_vector_across_destinations": groups(rows, "delta_vector"),
+        "register_pair_invariants": pair_relations(documents),
         "limitations": [
             "Identical adjacent deltas do not prove a shared handler or full-domain formula.",
             "Does not infer DSP use, direction symmetry, parameter dependencies or interpolation.",
@@ -100,7 +180,8 @@ def analyze(source: Path) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--input", type=Path, required=True)
+    ap.add_argument("--input", type=Path, action="append", required=True,
+                    help="Mapping evidence file (repeat to combine compatible point catalogs)")
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
     report = analyze(args.input)

@@ -30,6 +30,31 @@ def main() -> int:
     assert len(candidate) == 1
     assert candidate[0]["ordered_gprs"] == []
     assert candidate[0]["evidence_class"].startswith("one-step")
+    v2 = {"schema": "trollfx-asr10-verified-parameter-mappings-v2", "effects": [
+        {"slot": 42, "factory_name": "EQ+COMPRESSOR", "parameters": [
+            {"id": "ratio", "ui_label": "COMP RATIO", "points": [
+                {"value": 4, "text": "4:1", "writes": [[139, "0x1FFFFF"]]},
+                {"value": 5, "text": "5:1", "writes": [[139, "0x199999"]]}]}]},
+        {"slot": 46, "factory_name": "DE-ESSER", "parameters": [
+            {"id": "ratio", "ui_label": "COMP RATIO", "points": [
+                {"value": 4, "text": "4:1", "writes": [[139, "0x1FFFFF"]]},
+                {"value": 5, "text": "5:1", "writes": [[139, "0x199999"]]}]}]},
+        {"slot": 49, "factory_name": "PARAM EQ", "parameters": [
+            {"id": "bass_fc", "ui_label": "BASS FC", "points": [
+                {"value": 100, "text": "100", "writes": [[87, "0x7D5E06"], [88, "0x82A1FA"]]},
+                {"value": 101, "text": "101", "writes": [[87, "0x7D574A"], [88, "0x82A8B6"]]}]}]},
+    ]}
+    v2_rows = MODULE.transition_rows(v2)
+    assert len(v2_rows) == 3
+    assert v2_rows[0]["ordered_gprs"] == ["0x8b"]
+    assert v2_rows[0]["signed_delta24"] == [-419430]
+    assert v2_rows[0]["mapping_status"] == "OS_REVERSIBLE_DISCRETE_POINT"
+    assert len(MODULE.groups(v2_rows, "ordered_destination_and_delta")) == 1
+    invariants = MODULE.pair_relations([(Path("fixture-v2.json"), v2)])
+    assert len(invariants) == 1
+    assert invariants[0]["ordered_gprs"] == ["0x57", "0x58"]
+    assert invariants[0]["relation"] == "signed_24bit_negatives"
+    assert invariants[0]["observed_point_count"] == 2
     print("MAPPING_FAMILY_ANALYZER_TEST_PASS signed24=wrap-safe order=preserved hypotheses_only=true")
     return 0
 

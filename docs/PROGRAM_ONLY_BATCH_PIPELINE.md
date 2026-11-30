@@ -100,12 +100,13 @@ original-hardware fidelity or parameter completeness.
 
 ## Recorded all-50 SDK batch (2026-11-30)
 
-The generated batch had 50 unique targets and the pinned SDK build report
-records **50 built, 0 failed** in 1166.52 seconds using SDK commit
-`4521c247a2deae30efb9e93d53fc8f9390c51e81`. All 50 candidate package checksum
-inventories were independently recomputed from disk and matched their
+The pinned SDK first built all 50 targets with 0 failures in 1166.52 seconds.
+After the reset-hook correction, the committed current source was regenerated
+and rebuilt for all 50 targets with 0 failures in 1165.52 seconds using SDK
+commit `4521c247a2deae30efb9e93d53fc8f9390c51e81`. All 50 current candidate
+checksum inventories were independently recomputed from disk and matched their
 `SHA256SUMS`, release manifest ARM32 hashes and build-report ARM32 hashes.
-Native package/controller runtime smokes passed for all 50 earlier in the same
+Native package/controller runtime smokes passed for all 50 earlier in the
 batch effort: finite non-silent wet output with a measurable wet-versus-dry
 difference. That native smoke exercises the shared controller and original
 factory package; it is not a test of each packaged ARM binary. Candidate-bound
@@ -122,16 +123,14 @@ The sanitized build summary is in
 Private package payloads, factory identity hashes and generated candidate
 directories remain local and untracked.
 
-All 50 generated wrapper translation units also passed a strict Linux C++17
-syntax check (`-Wall -Wextra -Wpedantic -Werror`) against a minimal local shim
-for the SDK plugin API. This checks generated syntax only; it does not replace
-compilation against the actual Akai SDK. On the deterministic test signal,
-slots 28 and 30 reached near-full-scale output (expected possible amp/distortion
-behavior, not yet physically level-reviewed); the batch smoke does not apply
-attenuation or claim calibrated output levels.
+The current 50-target run compiled every generated wrapper against the actual
+Akai SDK and validated native, ARM32 and ARM64 outputs, package UI resources,
+metadata and ABI. The earlier Linux C++17 syntax-only check remains a fast
+development check. On the deterministic test signal, slots 28 and 30 reached
+near-full-scale output (possible amp/distortion behavior; not physically
+level-reviewed); the shared-runtime smoke does not apply attenuation or claim
+calibrated levels.
 
-That successful 50-target build predates the wrapper reset-lifecycle correction
-above. The scripts now support selective builds, live per-slot progress and
-validated resume, but the corrected wrapper has not yet been rebuilt against the
-SDK. Preserve the earlier candidates unchanged; rebuild selected/all targets
-from the current generator when producing a current-source experimental set.
+The pre-fix candidate set remains unchanged for rollback/comparison. The
+corrected-source set is separate and local. Both are experimental; neither is
+hardware-approved by this build report.

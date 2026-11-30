@@ -1,17 +1,17 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 18:30 UTC
+Last updated: 2026-11-30 08:42 UTC
 Branch: `feature/common-production-engine-v1`
-Current task: consolidate and improve the all-50 factory-program batch pipeline, then resume original OS parameter-mapping families. A separate independent build completed all 50 native/ARM32/ARM64 packages in 1166.52 seconds with zero failures; all 50 on-disk package checksum inventories were independently recomputed and matched. The generator now fixes VST name length and SDK reset lifecycle; selection, resumable progress and candidate-bound manifest validation have been added and focused tests pass. Earlier candidate folders remain unchanged and are historical relative to the reset fix.
-Latest published source commit: `c95aa15ee0256264053f95c772e3ac81fa191a3a`. Local implementation changes are being tested before commit. See [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md) and the sanitized [`FACTORY_PROGRAM_BATCH_BUILD_20261130.md`](docs/FACTORY_PROGRAM_BATCH_BUILD_20261130.md).
-Next checkpoint: commit/push the tested build improvements; rebuild at least one corrected-wrapper target as an SDK smoke, then use selection/resume for the rest. Continue reusable firmware conversion analysis without altering approved binaries.
+Current task: preserve the completed current-source all-50 program-only batch, then continue original OS conversion-family recovery. The reset-corrected SDK build completed 50 native/ARM32/ARM64 packages in 1165.52 seconds with zero failures; all 50 package checksum inventories and source/slot bindings were independently verified. The generator is reproducible and supports slot selection, live progress and verified resume. The V2+V5 evidence analyzer reports signed transitions and multi-point pair invariants without promoting hypotheses.
+Latest published implementation commit: `565bf068f8406b9595423f3bd3bf39cd60a3973e`; current build and mapping checkpoint docs are being published. See [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md), [`FACTORY_PROGRAM_BATCH_BUILD_20261130.md`](docs/FACTORY_PROGRAM_BATCH_BUILD_20261130.md), and [`FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md`](docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md).
+Next checkpoint: publish the verified corrected-source batch and family analyzer, then run the matched HALL/ROOM LFD trace from existing initialized emulator checkpoints.
 
 ## Status
 
 - **M1 — Developer Ready:** PARTIAL. APC can integrate the shared core and ROOM/SMALL PLATE controllers from one portable API after this checkpoint is pushed; MSVC/CMake integration still needs APC/Windows CI.
 - **M2 — Hardware Ready:** COMPLETE for the approved ROOM Shared V0.2 (`TRR3`, latest user result FULL PASS) and SMALL PLATE V0.2 (`TRP1`); both are archived. SMALL PLATE V0.3 is a separate uninstalled listening candidate.
-- **M3 — Production Ready:** IN PROGRESS, approximately **90%**. All 50 original factory programs have been compiled for native, ARM32 and ARM64 by the pinned SDK. All 50 candidate checksum inventories were independently verified. The generator now handles the SDK 31-byte product-name limit and calls the cached controller reset required by the SDK lifecycle. The current generated-wrapper correction still needs an SDK rebuild before those outputs are current-source candidates. A scanner groups 30 observed transitions into four exact destination/delta repeats and six shared-delta candidates.
-- **Production readiness:** NOT READY for hardware use of this batch. Earlier packages are experimental and predate the wrapper reset correction; candidate-bound ARM audio and physical Force checks were not run. Installation remains entirely separate and was not performed.
+- **M3 — Production Ready:** IN PROGRESS, approximately **92%**. The reset-corrected current source built all 50 native/ARM32/ARM64 packages with the pinned SDK; zero failures, 1165.52 seconds, and 50/50 package checksum/identity verification. The generator enforces the SDK 31-byte VST name limit, calls cached controller reset, and supports selection/resume. V2+V5 analysis covers 46 transition records and retains only evidence-backed candidate families.
+- **Production readiness:** NOT READY for physical use. Generated effects expose host Mix only; candidate ARM audio and Force behavior remain untested, most factory mappings are incomplete, and APC MSVC integration is pending. Installation was not performed.
 - **Preservation:** Approved binaries, packages, factory assets and existing Force installation were not modified. Local candidate/archive directories remain untracked and preserved.
 
 ## Current all-50 coverage snapshot
@@ -51,11 +51,11 @@ Since that report was generated, ROM-17 SMALL PLATE L/R BALANCE gained an indepe
 | 8 | Memory optimization | IN PROGRESS | 50% | 2 MiB live DRAM per instance plus shared immutable checkpoint; no target RSS measurement. |
 | 9 | Effect definition schema | IN PROGRESS | 92% | Two definitions include mapping provenance; scale stable mapping/dependency data to all slots. |
 | 10 | Automatic parameter registration | IN PROGRESS | 78% | Definition-driven ROOM/PLATE registration; generic factory fallback registers one stable host Mix parameter across 50 generated targets. |
-| 11 | Automatic touchscreen generation | IN PROGRESS | 84% | Generic batch emits one Mix control/page per target; SDK-generated TUI validation awaits SDK availability. |
-| 12 | Automated compile/package pipeline | IN PROGRESS | 94% | A pinned SDK run built all 50 slots for native/ARM32/ARM64 in 1166.52 s, 0 failed; all candidate checksum inventories verified. Added 31-byte name guard, cached reset, slot selection, per-slot progress, atomic report checkpoints, resume validation and artifact-bound manifest records. Corrected wrapper has not yet been SDK-built. |
+| 11 | Automatic touchscreen generation | COMPLETE for fallback | 100% | All 50 targets passed pinned SDK-generated TUI/Q-Link validation; one Mix page per target. |
+| 12 | Automated compile/package pipeline | COMPLETE for program-only builds | 100% | Current-source 50-slot native/ARM32/ARM64 build passed in 1165.52 s; 0 failed. Independently checked 50 manifests and full package checksum sets. Selection, progress, resume and artifact binding are tested. This does not imply complete DSP mapping or hardware approval. |
 | 13 | ROOM compatibility build | COMPLETE | 100% | TRR3 archived and hardware approved; immutable package untouched. |
 | 14 | SMALL PLATE full-range controls | COMPLETE (experimental mappings) | 100% | TRP1 archived and hardware approved; some mapping fidelity remains provisional. |
-| 15 | GitHub publication | IN PROGRESS | 95% | Batch-generation and mapping-family evidence checkpoints pushed; the SDK-build checkpoint remains pending. |
+| 15 | GitHub publication | IN PROGRESS | 98% | Corrected-source batch and V2+V5 mapping-family report are ready for this checkpoint; local factory identities and binaries remain unpublished. |
 | 16 | APC handoff | IN PROGRESS | 85% | Portable target and integration example documented; APC still needs MSVC build. |
 | 17 | Force testing of ROOM/PLATE | COMPLETE | 100% | User confirmed both releases pass; no deployment in this task. |
 
@@ -63,12 +63,12 @@ Since that report was generated, ROM-17 SMALL PLATE L/R BALANCE gained an indepe
 
 - The 50 program-only targets intentionally expose no unsupported factory DSP edits. Parameter mappings remain partial (14 slots have some evidence; 36 are currently unverified), but this does not block original-program playback with host Mix.
 - The local validated 50-package collection is private. The report consumes its manifest locally and emits status only; do not commit packages or captures.
-- Historical all-50 binaries and candidates exist locally and are preserved; they predate the generated wrapper reset correction and should not be represented as current-source packages. Rebuild the corrected wrapper before creating a new hardware candidate set. SDK and Zig toolchain are now available locally at `/mnt/c/Users/Gamer/research/AkaiForceSDK` and `/tmp/trollfx-force-zig/ziglang/zig`; do not publish private package indexes or payloads.
+- Historical and reset-corrected all-50 candidate sets are preserved locally. The current set is source/hash-bound but candidate ARM audio and physical Force testing remain undone. Do not publish private package indexes, payloads or per-slot factory identities.
 - CMake and MSVC are unavailable in this Linux environment. APC/Windows CI must validate CMake install/export and x64 compilation.
 
 ## Discovery and mapping status
 
-The current catalog is documentation-derived (594 entries across 50 slots). Automated OS discovery has previously enumerated factory editors and captured representative parameter edits, LCD values and host-write activity for all 50 slots; the sanitized readiness report currently indexes 19 point mappings. The discovery tools can select ROM/variation, navigate to a displayed parameter, perform bounded edits, and correlate ordered GPR host writes against a matched idle window. They do not yet automatically recover every parameter's complete raw domain, arithmetic, register application, DSP consumption and audio response. Ambiguous writes, direct calculation-handler tracing, interaction grids and promotion to production mappings still need targeted manual analysis. Bounded representative sweeps are automatable; no complete unattended all-parameter mapping campaign is currently evidenced as finished.
+The current catalog is documentation-derived (594 entries across 50 slots). Automated OS discovery has enumerated factory editors and captured representative edits for all slots; the sanitized readiness report indexes 19 point mappings. Three independent read-only audits found no confirmed shared 68000 calculation handler or lookup routine. The combined V2+V5 analyzer groups 46 transitions into 8 exact ordered-destination signatures and 9 cross-destination delta candidates, plus 18 register-pair invariants at the listed points; these remain observations, not verified shared transformations. See [`FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md`](docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md). Complete domains, caller/handler fingerprints, arithmetic/table access, DSP application and audio response still require focused tracing.
 
 Potential reuse is promising but unproven at scale: reuse should be keyed by demonstrated dispatcher/handler, operation stream, lookup inputs and destination group, not by similar parameter names. ROOM and SMALL PLATE definitions show that parameter registration and touchscreen bindings can be generated, while coefficient/controller algorithms remain explicit C++.
 
@@ -79,7 +79,7 @@ Potential reuse is promising but unproven at scale: reuse should be keyed by dem
 - Useful independent analysis: APC should validate the platform-independent controller target with MSVC x64; a reviewer can inspect the generated Akai wrapper against SDK lifecycle constraints when the pinned SDK becomes available. Mapping-family analysis should continue from the 19 existing point captures without changing this program-only path.
 - Windows VST Codex/APC owns JUCE VST3, desktop GUI, MSVC build validation and Windows packaging. This repository owns the portable ES5510 core, effect controllers/definitions and canonical mapping data. Integration depends on publishing the generic controller/header and APC validating the portable CMake target on Windows; APC does not need the Akai SDK or this repository's GUI wrapper.
 - The program-only path now generates from the importer-validated provider index, not pre-existing plugin manifests or per-effect builder scripts. It requires exactly one package identity per slot 1–50, checks package/index hashes and route metadata, and emits no unverified DSP controls. Stable IDs F001–F050 are reserved in the VST registry.
-- `generate_factory_program_batch.py` and `build_factory_program_batch.py` provide an all-50 generation and SDK build/package path. The builder reuses one pinned SDK overlay, supports selected slots and validated resume, emits live progress/checkpoints, and creates separate immutable `playable:false` candidates; installation remains separate. A prior all-50 SDK batch and native shared-runtime smoke passed. New reset-lifecycle code is focused-tested but awaits an SDK rebuild.
+- `generate_factory_program_batch.py` and `build_factory_program_batch.py` provide an all-50 generation and SDK build/package path. The reset-corrected current source built all 50; the builder supports selected slots, live progress and validated resume. It emits immutable `playable:false` candidates; installation remains separate. Candidate audio is explicitly unrun.
 - Mapping definitions should grow build-time primitives for integer affine, signed fixed-point, complementary pairs, exact lookups, piecewise maps, enumerations, ordered groups and dependencies. Generated plugins should use compact C++/tables; no runtime JSON interpretation or emulator belongs in production. Custom C++ remains for mappings that do not fit a verified primitive.
 - Cross-effect reuse candidates are hypotheses only: reverb Mix GPR 0x7C/0x7A; complementary HF damping 0x6C/0x6D; shared PHASER/FLANGER rate conversion; factory-rate-scaled delay increments; compressor ratio `floor(0x7FFFFF / ratio)`; and signed EQ frequency coefficients. Verify shared firmware handlers/tables and domains before reuse.
 - ROM-17 SMALL PLATE balance now has an OS 3.53 variation-1 full displayed-domain capture in both directions, with ordered A5/A4 pairs and direction-dependent duplicate values. Do not transfer it to ROM-18/21–24 without independent evidence.
@@ -87,15 +87,15 @@ Potential reuse is promising but unproven at scale: reuse should be keyed by dem
 
 ## Next three milestones
 
-1. **Corrected wrapper SDK smoke:** build selected target(s), verify reset state and candidate checksums; then resume/build the full set from current source.
-2. **Portable/APC integration:** publish a minimal CMake consumer target and get an MSVC x64 build from APC while retaining Linux/ARM builds.
-3. **Shared mapping families:** normalize catalog rows into editable controls/evidence classes, then implement/test reusable conversions only where OS handler/data evidence supports reuse.
+1. **Parameter trace:** matched HALL/ROOM LOW FREQ DECAY edits from identical initialized checkpoints, varying DECAY and edit order, with bounded dispatcher/handler and arithmetic tracing.
+2. **Conversion-family verification:** trace PHASER/FLANGER rate and ROM-42 compressor ratio candidates through selectors, operation streams and lookup/arithmetic evidence.
+3. **Portable/APC integration:** obtain an MSVC x64 build of the shared CMake targets while retaining Linux/ARM support.
 
 No user decision is needed for these steps. The principal external dependency is APC's Windows/MSVC validation; package payload access remains local and must not be published.
 
 ## Minimum next work
 
-1. Use the installed pinned SDK/toolchain with the new selected-slot/resume path to verify the reset-corrected wrapper, then rebuild the full batch.
+1. Use selected-slot/resume for focused revisions; the corrected current-source 50-target SDK build is complete.
 2. Have APC compile the portable CMake target on MSVC x64 and report portability defects.
 3. Add reviewed effect mappings incrementally and update the 50-slot readiness report without overstating captured-point evidence.
 

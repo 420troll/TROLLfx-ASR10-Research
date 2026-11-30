@@ -1,0 +1,1749 @@
+{
+  "schema": "trollfx-mapping-family-scan-v2",
+  "sources": [
+    {
+      "path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "sha256": "31fd75d16b187945ff9f267fc552343610786dea11b95512317e70323dd9ec27"
+    },
+    {
+      "path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "sha256": "9dc708e0a91dcbc1ee21382d57a296a7588244b2c093fa461377453e98843688"
+    }
+  ],
+  "transition_count": 46,
+  "cross_control_same_ordered_destination_and_delta": [
+    {
+      "ordered_gprs": [
+        "0x7c"
+      ],
+      "signed_delta24": [
+        131072
+      ],
+      "observations": [
+        {
+          "slot": 6,
+          "factory_name": "CHORUS+REVRB",
+          "variation": 1,
+          "parameter_id": "bus1_rev_after_chor",
+          "display_name": "BUS1 REV AFTER CHOR",
+          "from_value": 25,
+          "to_value": 26,
+          "from_text": "25",
+          "to_text": "26",
+          "ordered_gprs": [
+            "0x7c"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-06-var1-bus1-rev-after-chor-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 1,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus1",
+          "display_name": "REVERB MIX BUS1",
+          "from_value": 28,
+          "to_value": 29,
+          "from_text": "28",
+          "to_text": "29",
+          "ordered_gprs": [
+            "0x7c"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        },
+        {
+          "slot": 2,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus1",
+          "display_name": "REVERB MIX BUS1",
+          "from_value": 25,
+          "to_value": 26,
+          "from_text": "25",
+          "to_text": "26",
+          "ordered_gprs": [
+            "0x7c"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 3,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [
+        "0x01",
+        "0x08"
+      ],
+      "signed_delta24": [
+        7680,
+        7680
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "pre_delay_time",
+          "display_name": "PRE-DELAY TIME",
+          "from_value": 30,
+          "to_value": 31,
+          "from_text": "30",
+          "to_text": "31",
+          "ordered_gprs": [
+            "0x01",
+            "0x08"
+          ],
+          "signed_delta24": [
+            7680,
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-pre-delay-time-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "pre_delay_time",
+          "display_name": "PRE-DELAY TIME",
+          "from_value": 1,
+          "to_value": 2,
+          "from_text": "1",
+          "to_text": "2",
+          "ordered_gprs": [
+            "0x01",
+            "0x08"
+          ],
+          "signed_delta24": [
+            7680,
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-pre-delay-time-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [
+        "0x5b"
+      ],
+      "signed_delta24": [
+        65536
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "low_freq_decay",
+          "display_name": "LOW FREQ DECAY",
+          "from_value": 6,
+          "to_value": 7,
+          "from_text": "+6",
+          "to_text": "+7",
+          "ordered_gprs": [
+            "0x5b"
+          ],
+          "signed_delta24": [
+            65536
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-low-freq-decay-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "low_freq_decay",
+          "display_name": "LOW FREQ DECAY",
+          "from_value": 6,
+          "to_value": 7,
+          "from_text": "+6",
+          "to_text": "+7",
+          "ordered_gprs": [
+            "0x5b"
+          ],
+          "signed_delta24": [
+            65536
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-low-freq-decay-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [
+        "0x60"
+      ],
+      "signed_delta24": [
+        3677
+      ],
+      "observations": [
+        {
+          "slot": 39,
+          "factory_name": "PITCH SHIFT",
+          "variation": 1,
+          "parameter_id": "vc1_fine",
+          "display_name": "VC1 FINE",
+          "from_value": -5,
+          "to_value": -4,
+          "from_text": "-5",
+          "to_text": "-4",
+          "ordered_gprs": [
+            "0x60"
+          ],
+          "signed_delta24": [
+            3677
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-39-var1-vc1-semi-fine-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 41,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "voice1_fine",
+          "display_name": "VOICE1 FINE",
+          "from_value": -11,
+          "to_value": -10,
+          "from_text": "-11",
+          "to_text": "-10",
+          "ordered_gprs": [
+            "0x60"
+          ],
+          "signed_delta24": [
+            3677
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [
+        "0x68"
+      ],
+      "signed_delta24": [
+        128
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "detune_amount",
+          "display_name": "DETUNE AMT",
+          "from_value": 9,
+          "to_value": 10,
+          "from_text": "9",
+          "to_text": "10",
+          "ordered_gprs": [
+            "0x68"
+          ],
+          "signed_delta24": [
+            128
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-detune-amt-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "detune_amount",
+          "display_name": "DETUNE AMT",
+          "from_value": 8,
+          "to_value": 9,
+          "from_text": "8",
+          "to_text": "9",
+          "ordered_gprs": [
+            "0x68"
+          ],
+          "signed_delta24": [
+            128
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-detune-amt-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [
+        "0x6a"
+      ],
+      "signed_delta24": [
+        196
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "detune_rate",
+          "display_name": "DETUNE RATE",
+          "from_value": 26,
+          "to_value": 27,
+          "from_text": "26",
+          "to_text": "27",
+          "ordered_gprs": [
+            "0x6a"
+          ],
+          "signed_delta24": [
+            196
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-detune-rate-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "detune_rate",
+          "display_name": "DETUNE RATE",
+          "from_value": 26,
+          "to_value": 27,
+          "from_text": "26",
+          "to_text": "27",
+          "ordered_gprs": [
+            "0x6a"
+          ],
+          "signed_delta24": [
+            196
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-detune-rate-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [
+        "0x6c",
+        "0x6d"
+      ],
+      "signed_delta24": [
+        -65536,
+        65536
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "hi_freq_damping",
+          "display_name": "HI FREQ DAMPING",
+          "from_value": 31,
+          "to_value": 32,
+          "from_text": "31",
+          "to_text": "32",
+          "ordered_gprs": [
+            "0x6c",
+            "0x6d"
+          ],
+          "signed_delta24": [
+            -65536,
+            65536
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        },
+        {
+          "slot": 3,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "hi_freq_damping",
+          "display_name": "HI FREQ DAMPING",
+          "from_value": 9,
+          "to_value": 10,
+          "from_text": "9",
+          "to_text": "10",
+          "ordered_gprs": [
+            "0x6c",
+            "0x6d"
+          ],
+          "signed_delta24": [
+            -65536,
+            65536
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [
+        "0x7a"
+      ],
+      "signed_delta24": [
+        131072
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus2",
+          "display_name": "REVERB MIX BUS2",
+          "from_value": 28,
+          "to_value": 29,
+          "from_text": "28",
+          "to_text": "29",
+          "ordered_gprs": [
+            "0x7a"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        },
+        {
+          "slot": 2,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus2",
+          "display_name": "REVERB MIX BUS2",
+          "from_value": 25,
+          "to_value": 26,
+          "from_text": "25",
+          "to_text": "26",
+          "ordered_gprs": [
+            "0x7a"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    }
+  ],
+  "same_delta_vector_across_destinations": [
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        7680
+      ],
+      "observations": [
+        {
+          "slot": 4,
+          "factory_name": "DUAL DELAYS",
+          "variation": 1,
+          "parameter_id": "dual_bs1_time_r",
+          "display_name": "BS1 TIME R",
+          "from_value": 700,
+          "to_value": 701,
+          "from_text": "700",
+          "to_text": "701",
+          "ordered_gprs": [
+            "0x0c"
+          ],
+          "signed_delta24": [
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-04-var1-bs1-time-r-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 4,
+          "factory_name": "DUAL DELAYS",
+          "variation": 1,
+          "parameter_id": "dual_bs2_time_l",
+          "display_name": "BS2 TIME L",
+          "from_value": 50,
+          "to_value": 51,
+          "from_text": "50",
+          "to_text": "51",
+          "ordered_gprs": [
+            "0x0f"
+          ],
+          "signed_delta24": [
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-04-var1-bs2-time-l-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 38,
+          "factory_name": "8-VOICE CHOR",
+          "variation": 1,
+          "parameter_id": "l_regen_time",
+          "display_name": "L REGEN TIME",
+          "from_value": 300,
+          "to_value": 301,
+          "from_text": "300",
+          "to_text": "301",
+          "ordered_gprs": [
+            "0x45"
+          ],
+          "signed_delta24": [
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-38-var1-l-regen-time-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 38,
+          "factory_name": "8-VOICE CHOR",
+          "variation": 1,
+          "parameter_id": "r_regen_time",
+          "display_name": "R REGEN TIME",
+          "from_value": 300,
+          "to_value": 301,
+          "from_text": "300",
+          "to_text": "301",
+          "ordered_gprs": [
+            "0x43"
+          ],
+          "signed_delta24": [
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-38-var1-r-regen-time-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 4,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "delay_time_l",
+          "display_name": "BS1 TIME L",
+          "from_value": 350,
+          "to_value": 351,
+          "from_text": "350",
+          "to_text": "351",
+          "ordered_gprs": [
+            "0x0b"
+          ],
+          "signed_delta24": [
+            7680
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 5,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        131072
+      ],
+      "observations": [
+        {
+          "slot": 6,
+          "factory_name": "CHORUS+REVRB",
+          "variation": 1,
+          "parameter_id": "bus1_rev_after_chor",
+          "display_name": "BUS1 REV AFTER CHOR",
+          "from_value": 25,
+          "to_value": 26,
+          "from_text": "25",
+          "to_text": "26",
+          "ordered_gprs": [
+            "0x7c"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-06-var1-bus1-rev-after-chor-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 1,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus1",
+          "display_name": "REVERB MIX BUS1",
+          "from_value": 28,
+          "to_value": 29,
+          "from_text": "28",
+          "to_text": "29",
+          "ordered_gprs": [
+            "0x7c"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        },
+        {
+          "slot": 1,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus2",
+          "display_name": "REVERB MIX BUS2",
+          "from_value": 28,
+          "to_value": 29,
+          "from_text": "28",
+          "to_text": "29",
+          "ordered_gprs": [
+            "0x7a"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        },
+        {
+          "slot": 2,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus1",
+          "display_name": "REVERB MIX BUS1",
+          "from_value": 25,
+          "to_value": 26,
+          "from_text": "25",
+          "to_text": "26",
+          "ordered_gprs": [
+            "0x7c"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        },
+        {
+          "slot": 2,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "reverb_mix_bus2",
+          "display_name": "REVERB MIX BUS2",
+          "from_value": 25,
+          "to_value": 26,
+          "from_text": "25",
+          "to_text": "26",
+          "ordered_gprs": [
+            "0x7a"
+          ],
+          "signed_delta24": [
+            131072
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 5,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        -65793
+      ],
+      "observations": [
+        {
+          "slot": 4,
+          "factory_name": "DUAL DELAYS",
+          "variation": 1,
+          "parameter_id": "dual_bus2_feedback",
+          "display_name": "BUS2 FEEDBACK",
+          "from_value": 25,
+          "to_value": 26,
+          "from_text": "25",
+          "to_text": "26",
+          "ordered_gprs": [
+            "0x07"
+          ],
+          "signed_delta24": [
+            -65793
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-04-var1-bus2-feedback-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 8,
+          "factory_name": "FLANGER+REV",
+          "variation": 1,
+          "parameter_id": "flange_depth",
+          "display_name": "FLANGE DEPTH",
+          "from_value": 99,
+          "to_value": 98,
+          "from_text": "99",
+          "to_text": "98",
+          "ordered_gprs": [
+            "0x88"
+          ],
+          "signed_delta24": [
+            -65793
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-08-var1-flange-depth-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 38,
+          "factory_name": "8-VOICE CHOR",
+          "variation": 1,
+          "parameter_id": "chorus_regen",
+          "display_name": "CHORUS REGEN",
+          "from_value": 13,
+          "to_value": 14,
+          "from_text": "13",
+          "to_text": "14",
+          "ordered_gprs": [
+            "0x8a"
+          ],
+          "signed_delta24": [
+            -65793
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-38-var1-chorus-regen-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 38,
+          "factory_name": "8-VOICE CHOR",
+          "variation": 1,
+          "parameter_id": "delay_regen",
+          "display_name": "DELAY REGEN",
+          "from_value": 47,
+          "to_value": 48,
+          "from_text": "47",
+          "to_text": "48",
+          "ordered_gprs": [
+            "0x89"
+          ],
+          "signed_delta24": [
+            -65793
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-38-var1-delay-regen-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 4,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        65536
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "low_freq_decay",
+          "display_name": "LOW FREQ DECAY",
+          "from_value": 6,
+          "to_value": 7,
+          "from_text": "+6",
+          "to_text": "+7",
+          "ordered_gprs": [
+            "0x5b"
+          ],
+          "signed_delta24": [
+            65536
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-low-freq-decay-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "low_freq_decay",
+          "display_name": "LOW FREQ DECAY",
+          "from_value": 6,
+          "to_value": 7,
+          "from_text": "+6",
+          "to_text": "+7",
+          "ordered_gprs": [
+            "0x5b"
+          ],
+          "signed_delta24": [
+            65536
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-low-freq-decay-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 6,
+          "factory_name": "CHORUS+REVRB",
+          "variation": 1,
+          "parameter_id": "chorus_feedback",
+          "display_name": "CHORUS FEEDBACK",
+          "from_value": 9,
+          "to_value": 10,
+          "from_text": "+9",
+          "to_text": "+10",
+          "ordered_gprs": [
+            "0x86"
+          ],
+          "signed_delta24": [
+            65536
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-06-var1-chorus-feedback-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "decay_time",
+          "display_name": "DECAY TIME",
+          "from_value": 64,
+          "to_value": 65,
+          "from_text": "64",
+          "to_text": "65",
+          "ordered_gprs": [
+            "0x6e"
+          ],
+          "signed_delta24": [
+            65536
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 4,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        128
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "detune_amount",
+          "display_name": "DETUNE AMT",
+          "from_value": 9,
+          "to_value": 10,
+          "from_text": "9",
+          "to_text": "10",
+          "ordered_gprs": [
+            "0x68"
+          ],
+          "signed_delta24": [
+            128
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-detune-amt-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "detune_amount",
+          "display_name": "DETUNE AMT",
+          "from_value": 8,
+          "to_value": 9,
+          "from_text": "8",
+          "to_text": "9",
+          "ordered_gprs": [
+            "0x68"
+          ],
+          "signed_delta24": [
+            128
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-detune-amt-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 6,
+          "factory_name": "CHORUS+REVRB",
+          "variation": 1,
+          "parameter_id": "chorus_rate_amount",
+          "display_name": "CHORUS RATE AMT",
+          "from_value": 39,
+          "to_value": 40,
+          "from_text": "39",
+          "to_text": "40",
+          "ordered_gprs": [
+            "0x8d"
+          ],
+          "signed_delta24": [
+            128
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-06-var1-chorus-rate-amt-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 3,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        -65536,
+        65536
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "hi_freq_damping",
+          "display_name": "HI FREQ DAMPING",
+          "from_value": 31,
+          "to_value": 32,
+          "from_text": "31",
+          "to_text": "32",
+          "ordered_gprs": [
+            "0x6c",
+            "0x6d"
+          ],
+          "signed_delta24": [
+            -65536,
+            65536
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        },
+        {
+          "slot": 3,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "hi_freq_damping",
+          "display_name": "HI FREQ DAMPING",
+          "from_value": 9,
+          "to_value": 10,
+          "from_text": "9",
+          "to_text": "10",
+          "ordered_gprs": [
+            "0x6c",
+            "0x6d"
+          ],
+          "signed_delta24": [
+            -65536,
+            65536
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        196
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "detune_rate",
+          "display_name": "DETUNE RATE",
+          "from_value": 26,
+          "to_value": 27,
+          "from_text": "26",
+          "to_text": "27",
+          "ordered_gprs": [
+            "0x6a"
+          ],
+          "signed_delta24": [
+            196
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-detune-rate-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "detune_rate",
+          "display_name": "DETUNE RATE",
+          "from_value": 26,
+          "to_value": 27,
+          "from_text": "26",
+          "to_text": "27",
+          "ordered_gprs": [
+            "0x6a"
+          ],
+          "signed_delta24": [
+            196
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-detune-rate-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        3677
+      ],
+      "observations": [
+        {
+          "slot": 39,
+          "factory_name": "PITCH SHIFT",
+          "variation": 1,
+          "parameter_id": "vc1_fine",
+          "display_name": "VC1 FINE",
+          "from_value": -5,
+          "to_value": -4,
+          "from_text": "-5",
+          "to_text": "-4",
+          "ordered_gprs": [
+            "0x60"
+          ],
+          "signed_delta24": [
+            3677
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-39-var1-vc1-semi-fine-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 41,
+          "factory_name": "",
+          "variation": 1,
+          "parameter_id": "voice1_fine",
+          "display_name": "VOICE1 FINE",
+          "from_value": -11,
+          "to_value": -10,
+          "from_text": "-11",
+          "to_text": "-10",
+          "ordered_gprs": [
+            "0x60"
+          ],
+          "signed_delta24": [
+            3677
+          ],
+          "mapping_status": "OS_REVERSIBLE_DISCRETE_POINT",
+          "probe_evidence_id": null,
+          "source_schema": "trollfx-asr10-verified-parameter-mappings-v2"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    },
+    {
+      "ordered_gprs": [],
+      "signed_delta24": [
+        7680,
+        7680
+      ],
+      "observations": [
+        {
+          "slot": 1,
+          "factory_name": "HALL REVERB",
+          "variation": 1,
+          "parameter_id": "pre_delay_time",
+          "display_name": "PRE-DELAY TIME",
+          "from_value": 30,
+          "to_value": 31,
+          "from_text": "30",
+          "to_text": "31",
+          "ordered_gprs": [
+            "0x01",
+            "0x08"
+          ],
+          "signed_delta24": [
+            7680,
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-01-var1-pre-delay-time-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        },
+        {
+          "slot": 3,
+          "factory_name": "ROOM REVERB",
+          "variation": 1,
+          "parameter_id": "pre_delay_time",
+          "display_name": "PRE-DELAY TIME",
+          "from_value": 1,
+          "to_value": 2,
+          "from_text": "1",
+          "to_text": "2",
+          "ordered_gprs": [
+            "0x01",
+            "0x08"
+          ],
+          "signed_delta24": [
+            7680,
+            7680
+          ],
+          "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+          "probe_evidence_id": "slot-03-var1-pre-delay-time-evidence.json",
+          "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05"
+        }
+      ],
+      "distinct_control_count": 2,
+      "evidence_class": "one-step signature match; family hypothesis only"
+    }
+  ],
+  "register_pair_invariants": [
+    {
+      "slot": 1,
+      "factory_name": "HALL REVERB",
+      "parameter_id": "diffusion",
+      "display_name": "DIFFUSION",
+      "ordered_gprs": [
+        "0x07",
+        "0x09"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 78,
+          "text": "78",
+          "value24": [
+            "0x640000",
+            "0x9c0000"
+          ]
+        },
+        {
+          "value": 79,
+          "text": "79",
+          "value24": [
+            "0x650000",
+            "0x9b0000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 1,
+      "factory_name": "HALL REVERB",
+      "parameter_id": "diffusion",
+      "display_name": "DIFFUSION",
+      "ordered_gprs": [
+        "0x0b",
+        "0x0c"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 78,
+          "text": "78",
+          "value24": [
+            "0x4fb000",
+            "0xb05000"
+          ]
+        },
+        {
+          "value": 79,
+          "text": "79",
+          "value24": [
+            "0x507c00",
+            "0xaf8400"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 3,
+      "factory_name": "ROOM REVERB",
+      "parameter_id": "hi_freq_bandwidth",
+      "display_name": "HI FREQ BANDWIDTH",
+      "ordered_gprs": [
+        "0x02",
+        "0x00"
+      ],
+      "relation": "q23_complement_sum_0x7fffff",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 84,
+          "text": "84",
+          "value24": [
+            "0x6c0000",
+            "0x13ffff"
+          ]
+        },
+        {
+          "value": 85,
+          "text": "85",
+          "value24": [
+            "0x6d0000",
+            "0x12ffff"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "parameter_id": "reverb_decay_time",
+      "display_name": "REVERB DECAY TIME",
+      "ordered_gprs": [
+        "0x6e",
+        "0x71"
+      ],
+      "relation": "equal",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 24,
+          "text": "24",
+          "value24": [
+            "0x1f0000",
+            "0x1f0000"
+          ]
+        },
+        {
+          "value": 25,
+          "text": "25",
+          "value24": [
+            "0x200000",
+            "0x200000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "parameter_id": "reverb_decay_time",
+      "display_name": "REVERB DECAY TIME",
+      "ordered_gprs": [
+        "0x6e",
+        "0x72"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 24,
+          "text": "24",
+          "value24": [
+            "0x1f0000",
+            "0xe10000"
+          ]
+        },
+        {
+          "value": 25,
+          "text": "25",
+          "value24": [
+            "0x200000",
+            "0xe00000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "parameter_id": "reverb_decay_time",
+      "display_name": "REVERB DECAY TIME",
+      "ordered_gprs": [
+        "0x71",
+        "0x72"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 24,
+          "text": "24",
+          "value24": [
+            "0x1f0000",
+            "0xe10000"
+          ]
+        },
+        {
+          "value": 25,
+          "text": "25",
+          "value24": [
+            "0x200000",
+            "0xe00000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "parameter_id": "diffusion",
+      "display_name": "DIFFUSION",
+      "ordered_gprs": [
+        "0x5a",
+        "0x5b"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 50,
+          "text": "50",
+          "value24": [
+            "0x400000",
+            "0xc00000"
+          ]
+        },
+        {
+          "value": 51,
+          "text": "51",
+          "value24": [
+            "0x410000",
+            "0xbf0000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 8,
+      "factory_name": "FLANGER+REV",
+      "parameter_id": "flange_center",
+      "display_name": "FLANGE CENTER",
+      "ordered_gprs": [
+        "0x68",
+        "0x67"
+      ],
+      "relation": "equal",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 19,
+          "text": "19",
+          "value24": [
+            "0x006400",
+            "0x006400"
+          ]
+        },
+        {
+          "value": 20,
+          "text": "20",
+          "value24": [
+            "0x006800",
+            "0x006800"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 8,
+      "factory_name": "FLANGER+REV",
+      "parameter_id": "flange_center",
+      "display_name": "FLANGE CENTER",
+      "ordered_gprs": [
+        "0x64",
+        "0x63"
+      ],
+      "relation": "equal",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 19,
+          "text": "19",
+          "value24": [
+            "0x085500",
+            "0x085500"
+          ]
+        },
+        {
+          "value": 20,
+          "text": "20",
+          "value24": [
+            "0x085900",
+            "0x085900"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 8,
+      "factory_name": "FLANGER+REV",
+      "parameter_id": "flange_width",
+      "display_name": "FLANGE WIDTH",
+      "ordered_gprs": [
+        "0x8d",
+        "0x8e"
+      ],
+      "relation": "equal",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 19,
+          "text": "19",
+          "value24": [
+            "0x003232",
+            "0x003232"
+          ]
+        },
+        {
+          "value": 20,
+          "text": "20",
+          "value24": [
+            "0x003434",
+            "0x003434"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-factory-dsp-parameter-mappings-v05",
+      "source_path": "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 1,
+      "factory_name": "",
+      "parameter_id": "decay_time",
+      "display_name": "DECAY TIME",
+      "ordered_gprs": [
+        "0x03",
+        "0x04"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 40,
+          "text": "40",
+          "value24": [
+            "0x340000",
+            "0xcc0000"
+          ]
+        },
+        {
+          "value": 41,
+          "text": "41",
+          "value24": [
+            "0x350000",
+            "0xcb0000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 1,
+      "factory_name": "",
+      "parameter_id": "decay_time",
+      "display_name": "DECAY TIME",
+      "ordered_gprs": [
+        "0x03",
+        "0x6e"
+      ],
+      "relation": "equal",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 40,
+          "text": "40",
+          "value24": [
+            "0x340000",
+            "0x340000"
+          ]
+        },
+        {
+          "value": 41,
+          "text": "41",
+          "value24": [
+            "0x350000",
+            "0x350000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 1,
+      "factory_name": "",
+      "parameter_id": "decay_time",
+      "display_name": "DECAY TIME",
+      "ordered_gprs": [
+        "0x04",
+        "0x6e"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 40,
+          "text": "40",
+          "value24": [
+            "0xcc0000",
+            "0x340000"
+          ]
+        },
+        {
+          "value": 41,
+          "text": "41",
+          "value24": [
+            "0xcb0000",
+            "0x350000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 1,
+      "factory_name": "",
+      "parameter_id": "hi_freq_damping",
+      "display_name": "HI FREQ DAMPING",
+      "ordered_gprs": [
+        "0x6c",
+        "0x6d"
+      ],
+      "relation": "q23_complement_sum_0x7fffff",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 31,
+          "text": "31",
+          "value24": [
+            "0x57ffff",
+            "0x280000"
+          ]
+        },
+        {
+          "value": 32,
+          "text": "32",
+          "value24": [
+            "0x56ffff",
+            "0x290000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 3,
+      "factory_name": "",
+      "parameter_id": "diffusion",
+      "display_name": "DIFFUSION",
+      "ordered_gprs": [
+        "0x07",
+        "0x09"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 50,
+          "text": "50",
+          "value24": [
+            "0x400000",
+            "0xc00000"
+          ]
+        },
+        {
+          "value": 51,
+          "text": "51",
+          "value24": [
+            "0x410000",
+            "0xbf0000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 3,
+      "factory_name": "",
+      "parameter_id": "diffusion",
+      "display_name": "DIFFUSION",
+      "ordered_gprs": [
+        "0x0b",
+        "0x0c"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 50,
+          "text": "50",
+          "value24": [
+            "0x330000",
+            "0xcd0000"
+          ]
+        },
+        {
+          "value": 51,
+          "text": "51",
+          "value24": [
+            "0x33cc00",
+            "0xcc3400"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 3,
+      "factory_name": "",
+      "parameter_id": "hi_freq_damping",
+      "display_name": "HI FREQ DAMPING",
+      "ordered_gprs": [
+        "0x6c",
+        "0x6d"
+      ],
+      "relation": "q23_complement_sum_0x7fffff",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 9,
+          "text": "9",
+          "value24": [
+            "0x73ffff",
+            "0x0c0000"
+          ]
+        },
+        {
+          "value": 10,
+          "text": "10",
+          "value24": [
+            "0x72ffff",
+            "0x0d0000"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    },
+    {
+      "slot": 49,
+      "factory_name": "",
+      "parameter_id": "bass_fc",
+      "display_name": "BASS FC",
+      "ordered_gprs": [
+        "0x57",
+        "0x58"
+      ],
+      "relation": "signed_24bit_negatives",
+      "observed_point_count": 2,
+      "points": [
+        {
+          "value": 100,
+          "text": "100",
+          "value24": [
+            "0x7d5e06",
+            "0x82a1fa"
+          ]
+        },
+        {
+          "value": 101,
+          "text": "101",
+          "value24": [
+            "0x7d574a",
+            "0x82a8b6"
+          ]
+        }
+      ],
+      "source_schema": "trollfx-asr10-verified-parameter-mappings-v2",
+      "source_path": "docs/ASR10_FACTORY_PARAMETER_MAPPINGS_V02.json",
+      "evidence_class": "observed invariant at listed points only"
+    }
+  ],
+  "limitations": [
+    "Identical adjacent deltas do not prove a shared handler or full-domain formula.",
+    "Does not infer DSP use, direction symmetry, parameter dependencies or interpolation.",
+    "Capture provenance and raw-state semantics remain attached to each observation."
+  ]
+}
