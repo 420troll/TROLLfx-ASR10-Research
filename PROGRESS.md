@@ -1,15 +1,15 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 08:42 UTC
+Last updated: 2026-11-30 08:46 UTC
 Branch: `feature/common-production-engine-v1`
 Current task: preserve the completed current-source all-50 program-only batch, then continue original OS conversion-family recovery. The reset-corrected SDK build completed 50 native/ARM32/ARM64 packages in 1165.52 seconds with zero failures; all 50 package checksum inventories and source/slot bindings were independently verified. The generator is reproducible and supports slot selection, live progress and verified resume. The V2+V5 evidence analyzer reports signed transitions and multi-point pair invariants without promoting hypotheses.
-Latest published implementation commit: `565bf068f8406b9595423f3bd3bf39cd60a3973e`; current build and mapping checkpoint docs are being published. See [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md), [`FACTORY_PROGRAM_BATCH_BUILD_20261130.md`](docs/FACTORY_PROGRAM_BATCH_BUILD_20261130.md), and [`FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md`](docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md).
-Next checkpoint: publish the verified corrected-source batch and family analyzer, then run the matched HALL/ROOM LFD trace from existing initialized emulator checkpoints.
+Latest published implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`. The corrected-source 50-package result and V2+V5 family analysis are published. See [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md), [`FACTORY_PROGRAM_BATCH_BUILD_20261130.md`](docs/FACTORY_PROGRAM_BATCH_BUILD_20261130.md), and [`FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md`](docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md).
+Next checkpoint: collect the three scoped firmware trace attempts and continue with the highest-yield matched experiment using existing checkpoints.
 
 ## Status
 
-- **M1 — Developer Ready:** PARTIAL. APC can integrate the shared core and ROOM/SMALL PLATE controllers from one portable API after this checkpoint is pushed; MSVC/CMake integration still needs APC/Windows CI.
-- **M2 — Hardware Ready:** COMPLETE for the approved ROOM Shared V0.2 (`TRR3`, latest user result FULL PASS) and SMALL PLATE V0.2 (`TRP1`); both are archived. SMALL PLATE V0.3 is a separate uninstalled listening candidate.
+- **M1 — Developer Ready:** PARTIAL, approximately **90%**. APC can integrate the shared core/controllers from one portable API; MSVC/CMake integration still needs APC/Windows CI.
+- **M2 — Hardware Ready:** COMPLETE, **100%** for the approved ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`); both are archived. SMALL PLATE V0.3 is a separate uninstalled listening candidate.
 - **M3 — Production Ready:** IN PROGRESS, approximately **92%**. The reset-corrected current source built all 50 native/ARM32/ARM64 packages with the pinned SDK; zero failures, 1165.52 seconds, and 50/50 package checksum/identity verification. The generator enforces the SDK 31-byte VST name limit, calls cached controller reset, and supports selection/resume. V2+V5 analysis covers 46 transition records and retains only evidence-backed candidate families.
 - **Production readiness:** NOT READY for physical use. Generated effects expose host Mix only; candidate ARM audio and Force behavior remain untested, most factory mappings are incomplete, and APC MSVC integration is pending. Installation was not performed.
 - **Preservation:** Approved binaries, packages, factory assets and existing Force installation were not modified. Local candidate/archive directories remain untracked and preserved.
@@ -55,7 +55,7 @@ Since that report was generated, ROM-17 SMALL PLATE L/R BALANCE gained an indepe
 | 12 | Automated compile/package pipeline | COMPLETE for program-only builds | 100% | Current-source 50-slot native/ARM32/ARM64 build passed in 1165.52 s; 0 failed. Independently checked 50 manifests and full package checksum sets. Selection, progress, resume and artifact binding are tested. This does not imply complete DSP mapping or hardware approval. |
 | 13 | ROOM compatibility build | COMPLETE | 100% | TRR3 archived and hardware approved; immutable package untouched. |
 | 14 | SMALL PLATE full-range controls | COMPLETE (experimental mappings) | 100% | TRP1 archived and hardware approved; some mapping fidelity remains provisional. |
-| 15 | GitHub publication | IN PROGRESS | 98% | Corrected-source batch and V2+V5 mapping-family report are ready for this checkpoint; local factory identities and binaries remain unpublished. |
+| 15 | GitHub publication | COMPLETE for this checkpoint | 100% | Corrected-source batch summary and V2+V5 family analysis pushed; local factory identities and binaries remain unpublished. |
 | 16 | APC handoff | IN PROGRESS | 85% | Portable target and integration example documented; APC still needs MSVC build. |
 | 17 | Force testing of ROOM/PLATE | COMPLETE | 100% | User confirmed both releases pass; no deployment in this task. |
 
