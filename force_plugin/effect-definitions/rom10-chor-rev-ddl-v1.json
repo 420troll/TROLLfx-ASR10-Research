@@ -1,0 +1,44 @@
+{
+  "schema": "trollfx-factory-effect-parameter-definition-v1",
+  "effect": {
+    "slot": 10,
+    "name": "CHOR+REV+DDL",
+    "variation": 1,
+    "program_sha256": "20e6fe0f4df56c54b9dfdea4d5b0bd02d1d67558525e89078dcafa15372afd29",
+    "active_program_words": 89,
+    "factory_rate_hz": 29761.895,
+    "package_route": { "host_serial": "0x48", "configured_input_port": 2, "configured_output_port": 1 },
+    "physical_route": { "BUS1": "SER0", "BUS2": "SER2", "BUS3": "SER3", "main_output": "SER1" }
+  },
+  "host_controls": [
+    { "id": "host_mix", "domain": [0, 100], "default": 100, "unit": "%", "purpose": "independent stereo wet/dry" },
+    { "id": "host_bypass", "domain": [false, true], "default": false }
+  ],
+  "variations": [
+    { "value": 1, "name": "WARM CHORUS", "defaults": { "bus1_rev_after_chor": 25, "bus2_reverb_mix": 25, "reverb_decay_time": 24, "low_freq_decay": 5, "hi_freq_damping": 1, "reverb_detune_rate": 36, "reverb_detune_amount": 12, "chorus_rate": 10, "chorus_amount": 28, "chorus_mix": 50, "chorus_feedback": 0, "bus3_ddl_mix": 25, "ddl_time_l_ms": 100, "ddl_time_r_ms": 200, "ddl_feedback": 25, "ddl_fb_mod_source": "WHEEL", "ddl_fb_mod_amount": 0 } },
+    { "value": 2, "name": "FAT CHORUS", "defaults": { "chorus_rate": 24, "chorus_mix": 99 } },
+    { "value": 3, "name": "WIDE POLICE", "defaults": { "chorus_rate": 1, "chorus_amount": 62, "chorus_feedback": 50 } },
+    { "value": 4, "name": "WHEEL-DELAY", "defaults": { "chorus_rate": 30, "chorus_amount": 4, "chorus_mix": 99, "ddl_feedback": 0, "ddl_fb_mod_source": "WHEEL", "ddl_fb_mod_amount": 99 } }
+  ],
+  "parameters": [
+    { "id": "bus1_rev_after_chor", "label": "BUS1 REV AFTER CHOR", "domain": [0, 99], "unit": "", "variation1_default": 25, "bus": 1, "handler": "0xfff978f4", "selector": "0x02", "registers": ["0x7c", "0x7d"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 25<->26; exact complete domain mapping not recovered" },
+    { "id": "bus2_reverb_mix", "label": "BUS2 REVERB MIX", "domain": [0, 99], "unit": "", "variation1_default": 25, "bus": 2, "handler": "0xfff978c6", "selector": "0x0e", "registers": ["0x7a", "0x7b"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 25<->26; exact complete domain mapping not recovered" },
+    { "id": "reverb_decay_time", "label": "REVERB DECAY TIME", "domain": [0, 99], "unit": "", "variation1_default": 24, "handler": "0xfff9792c", "selector": "0x03", "registers": ["0x6e", "0x6c", "0x71", "0x72", "0x73"], "raw_state": "directional identity not yet enumerated", "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 24<->25" },
+    { "id": "low_freq_decay", "label": "LOW FREQ DECAY", "domain": [-99, 99], "unit": "", "variation1_default": 5, "handler": "0xfff97922", "selector": "0x05", "registers": ["0x6e", "0x6c", "0x71", "0x72", "0x73"], "calculation": "unrecovered; coupled to reverb decay", "evidence": "OS 3.53 reversible adjacent capture +5<->+6" },
+    { "id": "hi_freq_damping", "label": "HI FREQ DAMPING", "domain": [0, 99], "unit": "", "variation1_default": 1, "handler": "0xfff97a2c", "selector": "0x0a", "registers": ["0x01", "0x02"], "raw_state": "direction-dependent transition observed", "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 1<->2" },
+    { "id": "reverb_detune_rate", "label": "REVERB DETUNE RATE", "domain": [0, 99], "unit": "", "variation1_default": 36, "handler": "0xfff97a4e", "selector": "0x0b", "registers": ["0x6a"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 36<->37" },
+    { "id": "reverb_detune_amount", "label": "REVERB DETUNE AMT", "domain": [0, 99], "unit": "", "variation1_default": 12, "handler": "0xfff97a66", "selector": "0x0c", "registers": ["0x6d"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 12<->13" },
+    { "id": "chorus_rate", "label": "CHORUS RATE", "domain": [0, 99], "unit": "", "variation1_default": 10, "handler": "0xfff97a74", "selector": "0x0d", "registers": ["0x90", "0x91"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 10<->11" },
+    { "id": "chorus_amount", "label": "CHORUS AMT", "domain": [0, 99], "unit": "", "variation1_default": 28, "handler": "0xfff97a66", "selector": "0x0c", "registers": ["0x8d"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 28<->29" },
+    { "id": "chorus_mix", "label": "CHORUS MIX", "domain": [0, 99], "unit": "", "variation1_default": 50, "handler": "0xfff978e4", "selector": "0x17", "registers": ["0x76", "0x77"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 50<->51" },
+    { "id": "chorus_feedback", "label": "CHORUS FEEDBACK", "domain": [-99, 99], "unit": "", "variation1_default": 0, "handler": "0xfff9787c", "selector": "0x01", "registers": ["0x86"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 0<->+1" },
+    { "id": "bus3_ddl_mix", "label": "BUS3 DDL MIX", "domain": [0, 99], "unit": "", "variation1_default": 25, "bus": 3, "handler": "0xfff978de", "selector": "0x0f", "registers": ["0x00", "0x05"], "calculation": "unrecovered", "evidence": "OS 3.53 reversible adjacent capture 25<->26" },
+    { "id": "ddl_time_l_ms", "label": "DDL TIME L", "domain": [0, 1500], "unit": "ms", "variation1_default": 100, "handler": "0xfff979cc", "selector": "0x07", "registers": ["0x1a"], "calculation": "effect-specific table/arithmetic not recovered; do not transplant other ROM constants", "evidence": "OS 3.53 reversible adjacent capture 100<->101" },
+    { "id": "ddl_time_r_ms", "label": "DDL TIME R", "domain": [0, 1500], "unit": "ms", "variation1_default": 200, "handler": "0xfff979cc", "selector": "0x07", "registers": ["0x1b"], "calculation": "effect-specific table/arithmetic not recovered; do not transplant other ROM constants", "evidence": "OS 3.53 reversible adjacent capture 200<->201" },
+    { "id": "ddl_feedback", "label": "DDL FEEDBACK", "domain": [0, 99], "unit": "", "variation1_default": 25, "handler": "0xfff97a0a", "selector": "0x09", "registers": [], "calculation": "unknown; indirect/stateful destination unresolved", "evidence": "two clean 25<->26 repetitions have no causal non-periodic GPR write" },
+    { "id": "ddl_fb_mod_source", "label": "DDL FB MOD SOURCE", "domain": "OS choice list pending", "variation1_default": "WHEEL", "handler": "0xfff97a84", "selector": "0x00", "registers": [], "calculation": "modulation route unresolved", "evidence": "WHEEL<->PBEND edit captured; no direct GPR write" },
+    { "id": "ddl_fb_mod_amount", "label": "DDL FB MOD AMOUNT", "domain": [-99, 99], "unit": "", "variation1_default": 0, "handler": "0xfff97a84", "selector": "0x00", "registers": [], "calculation": "modulation route unresolved", "evidence": "0<->+1 edit captured; no direct GPR write" }
+  ],
+  "production_status": "research definition; do not expose unmapped controls as functional DSP controls",
+  "evidence_document": "docs/ASR10_ROM10_PARAMETER_RECOVERY_V1.md"
+}
