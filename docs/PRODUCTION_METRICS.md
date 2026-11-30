@@ -1,6 +1,6 @@
 # Common Production Engine V1 — Measured Production Metrics
 
-Updated: 2026-11-30. Source checkpoint: `832b9c3ad39356c454895764645edbf86f41a1ca`.
+Updated: 2026-11-30. Source checkpoint: `832b9c3ad39356c454895764645edbf86f41a1ca` for the approved binaries; current M3 source changes are tracked on `feature/common-production-engine-v1`.
 
 ## Code size
 
@@ -39,3 +39,14 @@ The old reset implementation reopened and parsed the checkpoint into a temporary
 Both manifests are bound to source `832b9c3ad39356c454895764645edbf86f41a1ca` and retain `playable:false`. These are experimental mapping/audio checks, not physical approval or proof of original Ensoniq fidelity.
 
 The two packages were installed on the Force in separate directories. Post-install package checksum validation passed for every manifest entry; ARM32 hashes match the values in the table. One authorized `acvs.service` restart returned active, and the device reconnected over SSH. The user has now confirmed physical hardware PASS for both plugins and reports all parameters visible and working; see `docs/HARDWARE_APPROVED_RELEASES.md` for exact approval records. No CPU/RSS profiling was performed as part of listening approval.
+
+## Host runtime CPU baseline
+
+The existing `tools/audio_validation/benchmark_factory_runtime.sh` rendered 48,000 host frames in `Experimental48000` mode using variable callback blocks (1, 7, 64, 128, 256, 512 and 1,024 frames). Results on the current WSL development host:
+
+| Profile | Checkpoint | Wall time | Throughput | Output RMS / peak |
+|---|---|---:|---:|---|
+| HALL | private `ROM-01-HALL-REVERB/state.esp` | 0.088185 s | 11.34x real time | 0.234859 / 0.379028 |
+| ROM-02 44KHZ REVERB | validated package `run-checkpoint.esp` (SHA-256 `12e34452bd0c1b1285483b36a9b3a0ada02a24e18dd1fc9ca46933bc6428e2cd`) | 0.0461354 s | 21.68x real time | 0.176763 / 0.25 |
+
+These are single-run host baselines, not Force CPU measurements and not a before/after optimization comparison. The first attempt with a legacy ROM-02 snapshot failed because it contains 89 active program words while the 44.1 kHz production package is 60 words; the corrected benchmark used the validated package's 60-word RUN checkpoint. No memory or runtime code was changed by this measurement.

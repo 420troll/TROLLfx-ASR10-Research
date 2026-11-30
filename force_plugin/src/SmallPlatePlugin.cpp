@@ -2,28 +2,17 @@
 #include "mpc_plugin.h"
 #include "SmallPlateBackend.h"
 #include "SmallPlateMappings.h"
+#include "small_plate_parameters_generated.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
 #include <cmath>
 #include <string>
-#include <vector>
-
-namespace {
-std::vector<std::string> choices(int first,int last,bool signed_values=false) {
-    std::vector<std::string> out; out.reserve(static_cast<std::size_t>(last-first+1));
-    for(int i=first;i<=last;++i) {
-        if(signed_values&&i>0) out.push_back("+"+std::to_string(i));
-        else out.push_back(std::to_string(i));
-    }
-    return out;
-}
-}
 
 class SmallPlatePlugin final : public mpc::Plugin {
     enum : int { Decay, PreDelay, HFDamping, HFBandwidth, Diffusion1, Diffusion2,
                  DecayDefinition, ER1, ER2, ER3, ER4, Balance, Mix };
-    static constexpr std::size_t kMapped=12;
+    static constexpr std::size_t kMapped=trollfx::generated::trp1::kDspMappedParameterCount;
     static mpc::PluginInfo info() {
         mpc::PluginInfo p; p.name="TROLLfx ASR10 PLATE V0.2";
         p.vendor="TROLLfx"; p.uniqueId=MPC_FOURCC('T','R','P','1'); p.version=200;
@@ -55,19 +44,7 @@ class SmallPlatePlugin final : public mpc::Plugin {
     }
 public:
     SmallPlatePlugin():mpc::Plugin(info()) {
-        addParam(mpc::floatParam("decay_time","DECAY TIME",0.2f,100.0f,0.71f,"s",2));
-        addParam(mpc::choiceParam("predelay_time","PREDELAY TIME",choices(0,500),0));
-        addParam(mpc::choiceParam("hf_damping","HF DAMPING",choices(0,99),0));
-        addParam(mpc::choiceParam("hf_bandwidth","HF BANDWIDTH",choices(1,99),98));
-        addParam(mpc::choiceParam("diffusion_1","DIFFUS1",choices(0,99),79));
-        addParam(mpc::choiceParam("diffusion_2","DIFFUS2",choices(0,99),87));
-        addParam(mpc::choiceParam("decay_definition","DECAY DEFINITION",choices(0,99),51));
-        addParam(mpc::choiceParam("er_level_1","ER LEV 1",choices(-99,99,true),99));
-        addParam(mpc::choiceParam("er_level_2","ER LEV 2",choices(-99,99,true),99));
-        addParam(mpc::choiceParam("er_level_3","ER LEV 3",choices(-99,99,true),99));
-        addParam(mpc::choiceParam("er_level_4","ER LEV 4",choices(-99,99,true),99));
-        addParam(mpc::choiceParam("lr_balance","L/R BALANCE",choices(-99,99,true),94));
-        addParam(mpc::floatParam("mix","Mix",0.0f,100.0f,35.0f,"%",0));
+        trollfx::generated::trp1::register_parameters(*this);
     }
     void setVst2Parameter(int i,float v) noexcept {
         if(i>=0&&i<numParams()&&std::isfinite(v)) setNormalised(i,v);

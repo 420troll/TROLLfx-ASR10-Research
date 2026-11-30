@@ -51,6 +51,27 @@ python3 force_plugin/tools/build_small_plate_v01.py --sdk /mnt/c/Users/Gamer/res
 
 The scripts produce immutable candidates under `force_plugin/dist/candidates`; neither script deploys. The V0.2 SMALL PLATE build checks SDK ARM32/ARM64 package validation, generated skin identity/bindings, per-control native audio differences, wet output and Mix/dry difference. Both experimental manifests use `playable:false`. Their complete `SHA256SUMS` files pass.
 
+### Definition-driven registration and touchscreen generation
+
+`force_plugin/effect-definitions/schema-v1.json` now describes each control's display range/default, registration kind/range, evidence classification and touchscreen page membership. `force_plugin/tools/generate_ui_from_definition.py` validates definition identity against `plugin.json` and the unique ID registry, verifies every control appears on exactly one page, checks defaults/ranges, and emits both the SDK `ui.json` input and a C++ `register_parameters()` header. ROOM (`TRR3`) and SMALL PLATE (`TRP1`) constructors consume the generated registration headers; their builders generate the UI in the staging project and compare the generated header to the checked-in artifact. This removes duplicated parameter declaration code for these two existing builds while preserving the already approved binaries and installed releases.
+
+Reproduce the definition checks without building a plugin:
+
+```sh
+python3 force_plugin/tools/generate_ui_from_definition.py \
+  --definition force_plugin/effect-definitions/room-v02.json \
+  --plugin force_plugin/plugin.json --registry force_plugin/VST_ID_REGISTRY.json \
+  --check-ui force_plugin/ui.json \
+  --check-header force_plugin/src/room_parameters_generated.hpp
+python3 force_plugin/tools/generate_ui_from_definition.py \
+  --definition force_plugin/effect-definitions/small-plate-v01.json \
+  --plugin force_plugin/small_plate/plugin.json --registry force_plugin/VST_ID_REGISTRY.json \
+  --check-ui force_plugin/small_plate/ui.json \
+  --check-header force_plugin/src/small_plate_parameters_generated.hpp
+```
+
+Effect-specific DSP mapping and asynchronous write scheduling remain hand-written. The next safe generalization is to represent mappings and dependencies in the definition schema; no generic register formula should be inferred from labels.
+
 Focused runtime test:
 
 ```sh
@@ -63,7 +84,7 @@ This passes. GCC still emits `-Wmismatched-new-delete` in the allocation-watcher
 
 ROOM and ROM-02 provider implementation was reduced from two 161-line per-effect files (322 lines) to a shared validator plus two short identity wrappers. The stereo frame loop is one shared allocation-free adapter rather than duplicate backends. The ROOM common-engine build produced 495 KB ARM32 and 583 KB ARM64 binaries; this is a direct build measurement, not a before/after bloat claim because build inputs and SDK overlay changed. The archived ROOM release binaries remain untouched.
 
-The generic runtime still carries legacy HALL control state and methods, and the ES5510 file still has optional research trace code. A future split of the HALL extension from the common runtime and compile-time removal of diagnostic hooks is required before calling the production source minimal. The present deliverable establishes a reusable, safe first common path and a new isolated effect candidate; it is not a mass-production readiness claim.
+The generic runtime still carries legacy HALL control state and methods, and the ES5510 file still has optional research trace code. A future split of the HALL extension from the common runtime and compile-time removal of diagnostic hooks is required before calling the production source minimal. The definition generator currently covers the two validation definitions rather than a library-scale batch. The present deliverable establishes a reusable, safe first common path and reusable definition-driven parameter/UI registration; it is not a mass-production readiness claim.
 
 ROOM/ROM-02 archived manifests retain their original metadata, including historic `physical_force: NOT_RUN`. This sidecar reconciles approval without rewriting archived packages. ROOM Shared and SMALL PLATE were installed to distinct directories; all installed checksums and ARM32 hashes match. One `acvs.service` restart succeeded. The user has since physically tested both and reported PASS: they sound great and every parameter is visible and works. Full approval/archive identity is recorded in [`HARDWARE_APPROVED_RELEASES.md`](HARDWARE_APPROVED_RELEASES.md). Experimental package metadata remains unchanged (`playable:false`).
 

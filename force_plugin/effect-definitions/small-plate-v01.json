@@ -1,6 +1,6 @@
 {
   "schema": "trollfx-effect-definition-v1",
-  "product": "ASR10 PLATE V0.2",
+  "product": "TROLLfx ASR10 PLATE V0.2",
   "uid": "TRP1",
   "factory": {
     "slot": 17,
@@ -26,7 +26,15 @@
       "max": 100.0,
       "default": 0.71,
       "units": "s",
-      "evidence": "captured 0.71/0.73 s anchors at GPR 0x6e=0x1b/0x1c0000; piecewise bounded provisional extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "captured 0.71/0.73 s anchors at GPR 0x6e=0x1b/0x1c0000; piecewise bounded provisional extrapolation",
+      "registration": {
+        "kind": "float",
+        "min": 0.2,
+        "max": 100.0,
+        "default": 0.71,
+        "precision": 2
+      }
     },
     {
       "id": "predelay_time",
@@ -35,7 +43,13 @@
       "max": 500,
       "default": 0,
       "units": "ms",
-      "evidence": "OS 0->1 ms anchors on GPR 0x37/0x22; bounded linear extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->1 ms anchors on GPR 0x37/0x22; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 500
+      }
     },
     {
       "id": "hf_damping",
@@ -43,7 +57,13 @@
       "min": 0,
       "max": 99,
       "default": 0,
-      "evidence": "OS 0->1 anchors on GPR 0x6d/0x6c; bounded linear extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->1 anchors on GPR 0x6d/0x6c; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
     },
     {
       "id": "hf_bandwidth",
@@ -51,7 +71,13 @@
       "min": 1,
       "max": 99,
       "default": 99,
-      "evidence": "matched OS 99->98->99 writes GPR 0x73/0x74 and exact restore; bounded linear extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "matched OS 99->98->99 writes GPR 0x73/0x74 and exact restore; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 1,
+        "choice_max": 99
+      }
     },
     {
       "id": "diffusion_1",
@@ -59,7 +85,13 @@
       "min": 0,
       "max": 99,
       "default": 79,
-      "evidence": "OS 79->80 anchors on GPR 0x75/0x76; bounded linear extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 79->80 anchors on GPR 0x75/0x76; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
     },
     {
       "id": "diffusion_2",
@@ -67,7 +99,13 @@
       "min": 0,
       "max": 99,
       "default": 87,
-      "evidence": "OS 87->88 anchors on GPR 0x77/0x89; bounded linear extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 87->88 anchors on GPR 0x77/0x89; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
     },
     {
       "id": "decay_definition",
@@ -75,7 +113,13 @@
       "min": 0,
       "max": 99,
       "default": 51,
-      "evidence": "OS 51->52 anchors on GPR 0x71/0x72 with +/-2 coefficient steps; bounded linear extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 51->52 anchors on GPR 0x71/0x72 with +/-2 coefficient steps; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
     },
     {
       "id": "er_level_1",
@@ -83,7 +127,13 @@
       "min": -99,
       "max": 99,
       "default": 0,
-      "evidence": "OS 0->+1 anchor on GPR 0xa0; signed bounded extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa0; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      }
     },
     {
       "id": "er_level_2",
@@ -91,7 +141,13 @@
       "min": -99,
       "max": 99,
       "default": 0,
-      "evidence": "OS 0->+1 anchor on GPR 0xa1; signed bounded extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa1; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      }
     },
     {
       "id": "er_level_3",
@@ -99,7 +155,13 @@
       "min": -99,
       "max": 99,
       "default": 0,
-      "evidence": "OS 0->+1 anchor on GPR 0xa2; signed bounded extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa2; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      }
     },
     {
       "id": "er_level_4",
@@ -107,7 +169,13 @@
       "min": -99,
       "max": 99,
       "default": 0,
-      "evidence": "OS 0->+1 anchor on GPR 0xa3; signed bounded extrapolation"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa3; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      }
     },
     {
       "id": "lr_balance",
@@ -115,7 +183,13 @@
       "min": -99,
       "max": 99,
       "default": -5,
-      "evidence": "OS -5->-4 anchor on GPR 0xa5; 0xa4 refreshed unchanged; bounded provisional mapping"
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS -5->-4 anchor on GPR 0xa5; 0xa4 refreshed unchanged; bounded provisional mapping",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      }
     },
     {
       "id": "mix",
@@ -124,7 +198,44 @@
       "max": 100,
       "default": 35,
       "units": "%",
-      "evidence": "shared host stereo insert mixer"
+      "evidence": "host-mix",
+      "evidence_details": "shared host stereo insert mixer",
+      "registration": {
+        "kind": "float",
+        "min": 0,
+        "max": 100,
+        "default": 35,
+        "precision": 0
+      }
     }
-  ]
+  ],
+  "touchscreen": {
+    "theme": "amber",
+    "accent": "ffcf8b32",
+    "pages": [
+      {
+        "name": "REVERB",
+        "controls": [
+          "decay_time",
+          "predelay_time",
+          "hf_damping",
+          "hf_bandwidth",
+          "diffusion_1",
+          "diffusion_2",
+          "decay_definition",
+          "mix"
+        ]
+      },
+      {
+        "name": "EARLY",
+        "controls": [
+          "er_level_1",
+          "er_level_2",
+          "er_level_3",
+          "er_level_4",
+          "lr_balance"
+        ]
+      }
+    ]
+  }
 }

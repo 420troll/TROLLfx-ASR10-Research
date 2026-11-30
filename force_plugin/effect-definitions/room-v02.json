@@ -1,11 +1,172 @@
 {
   "schema": "trollfx-effect-definition-v1",
-  "product": "ASR-10 ROOM V0.2",
-  "uid": "TRR2",
-  "factory": {"slot": 3, "name": "ROOM REVERB", "variation": 1, "program_sha256": "e9b5a1e019417679aef17c31754e09812640c94156fb5c0aeb4e3e4286416d43", "active_words": 89, "rate_hz": 29761.895},
-  "runtime": {"rate_mode": "factory-reference", "host_serial": "0x48", "input_port": 2, "output_port": 1, "dram_words": 1048576, "initialization_schedule": "provider index slot 3; 134 bounded scheduled writes"},
+  "product": "TROLLfx ASR10 ROOM Shared V0.2",
+  "uid": "TRR3",
+  "factory": {
+    "slot": 3,
+    "name": "ROOM REVERB",
+    "variation": 1,
+    "program_sha256": "e9b5a1e019417679aef17c31754e09812640c94156fb5c0aeb4e3e4286416d43",
+    "active_words": 89,
+    "rate_hz": 29761.895
+  },
+  "runtime": {
+    "rate_mode": "factory-reference",
+    "host_serial": "0x48",
+    "input_port": 2,
+    "output_port": 1,
+    "dram_words": 1048576,
+    "initialization_schedule": "provider index slot 3; 134 bounded scheduled writes"
+  },
   "controls": [
-    {"id": "decay_time", "label": "DECAY TIME", "min": 0, "max": 99, "default": 64, "units": "display steps", "evidence": "original-os-complete", "raw_state_persistence": "direction-sensitive state in host parameter and extra state"},
-    {"id": "mix", "label": "Mix", "min": 0, "max": 100, "default": 35, "units": "%", "evidence": "host-mix"}
-  ]
+    {
+      "id": "decay_time",
+      "label": "DECAY TIME",
+      "min": 0,
+      "max": 99,
+      "default": 64,
+      "evidence": "original-os-complete",
+      "evidence_details": "captured direction-sensitive ROM-03 full display range",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
+    },
+    {
+      "id": "low_freq_decay",
+      "label": "LOW FREQ DECAY",
+      "min": -99,
+      "max": 99,
+      "default": 6,
+      "evidence": "original-os-points-only",
+      "evidence_details": "ROOM +6/+7 transition captured; full-range extension remains provisional",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      }
+    },
+    {
+      "id": "diffusion",
+      "label": "DIFFUSION",
+      "min": 0,
+      "max": 99,
+      "default": 50,
+      "evidence": "original-os-points-only",
+      "evidence_details": "ROOM 50/51 transition captured; full range is provisional",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
+    },
+    {
+      "id": "hi_freq_damping",
+      "label": "HI FREQ DAMPING",
+      "min": 0,
+      "max": 99,
+      "default": 9,
+      "evidence": "original-os-points-only",
+      "evidence_details": "ROOM 9/10 transition captured; full range is provisional",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
+    },
+    {
+      "id": "hi_freq_bandwidth",
+      "label": "HI FREQ BANDWIDTH",
+      "min": 0,
+      "max": 99,
+      "default": 84,
+      "evidence": "original-os-points-only",
+      "evidence_details": "ROOM 84/85 transition captured; full range is provisional",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
+    },
+    {
+      "id": "detune_rate",
+      "label": "DETUNE RATE",
+      "min": 0,
+      "max": 99,
+      "default": 26,
+      "evidence": "original-os-points-only",
+      "evidence_details": "ROOM 26/27 transition captured; full range is provisional",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
+    },
+    {
+      "id": "detune_amount",
+      "label": "DETUNE AMT",
+      "min": 0,
+      "max": 99,
+      "default": 8,
+      "evidence": "original-os-points-only",
+      "evidence_details": "ROOM 8/9 transition captured; full range is provisional",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      }
+    },
+    {
+      "id": "pre_delay",
+      "label": "PRE-DELAY TIME",
+      "min": 0,
+      "max": 500,
+      "default": 1,
+      "evidence": "original-os-points-only",
+      "evidence_details": "ROOM 1/2 ms transition captured; full range is provisional",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 500
+      }
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "evidence": "host-mix",
+      "evidence_details": "stereo insert host wet/dry",
+      "units": "%",
+      "registration": {
+        "kind": "float",
+        "min": 0,
+        "max": 100,
+        "default": 35,
+        "precision": 0
+      }
+    }
+  ],
+  "touchscreen": {
+    "theme": "amber",
+    "accent": "ffcf8b32",
+    "pages": [
+      {
+        "name": "ROOM",
+        "controls": [
+          "decay_time",
+          "low_freq_decay",
+          "diffusion",
+          "hi_freq_damping",
+          "hi_freq_bandwidth",
+          "detune_rate",
+          "detune_amount",
+          "pre_delay",
+          "mix"
+        ]
+      }
+    ]
+  }
 }

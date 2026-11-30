@@ -1,30 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "mpc_plugin.h"
 #include "ASR10RoomBackend.h"
+#include "room_parameters_generated.hpp"
 #include "trollfx/es5510_room_v02_mappings.hpp"
 #include <algorithm>
 #include <array>
 #include <atomic>
 #include <cmath>
 #include <string>
-#include <vector>
-
-namespace {
-std::vector<std::string> choices(int first, int last, bool signed_values=false) {
-    std::vector<std::string> out;
-    out.reserve(static_cast<std::size_t>(last-first+1));
-    for (int i=first; i<=last; ++i) {
-        if (signed_values && i>0) out.push_back("+"+std::to_string(i));
-        else out.push_back(std::to_string(i));
-    }
-    return out;
-}
-}
 
 class ASR10RoomPlugin final : public mpc::Plugin {
     enum : int { Decay, LowFreqDecay, Diffusion, HFDamping, HFBandwidth,
                  DetuneRate, DetuneAmount, PreDelay, Mix };
-    static constexpr std::size_t kMappedParameters=8;
+    static constexpr std::size_t kMappedParameters=trollfx::generated::trr3::kDspMappedParameterCount;
     static mpc::PluginInfo info() {
         mpc::PluginInfo p; p.name="TROLLfx ASR10 ROOM Shared V0.2";
         p.vendor="TROLLfx"; p.uniqueId=MPC_FOURCC('T','R','R','3'); p.version=201;
@@ -50,15 +38,7 @@ class ASR10RoomPlugin final : public mpc::Plugin {
     }
 public:
     ASR10RoomPlugin() : mpc::Plugin(info()) {
-        addParam(mpc::choiceParam("decay_time","DECAY TIME",choices(0,99),64));
-        addParam(mpc::choiceParam("low_freq_decay","LOW FREQ DECAY",choices(-99,99,true),105));
-        addParam(mpc::choiceParam("diffusion","DIFFUSION",choices(0,99),50));
-        addParam(mpc::choiceParam("hi_freq_damping","HI FREQ DAMPING",choices(0,99),9));
-        addParam(mpc::choiceParam("hi_freq_bandwidth","HI FREQ BANDWIDTH",choices(0,99),84));
-        addParam(mpc::choiceParam("detune_rate","DETUNE RATE",choices(0,99),26));
-        addParam(mpc::choiceParam("detune_amount","DETUNE AMT",choices(0,99),8));
-        addParam(mpc::choiceParam("pre_delay","PRE-DELAY TIME",choices(0,500),1));
-        addParam(mpc::floatParam("mix","Mix",0.0f,100.0f,35.0f,"%",0));
+        trollfx::generated::trr3::register_parameters(*this);
     }
     void setVst2Parameter(int i,float v) noexcept {
         if(i>=0&&i<numParams()&&std::isfinite(v)) setNormalised(i,v);
