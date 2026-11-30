@@ -190,8 +190,7 @@
         "0x01",
         "0x02"
       ],
-      "raw_state": "direction-dependent transition observed",
-      "calculation": "unrecovered",
+      "calculation": "GPR 0x01=value<<16; GPR 0x02=0x7fffff-(value<<16)",
       "evidence": "OS 3.53 reversible adjacent capture 1<->2"
     },
     {
@@ -208,7 +207,7 @@
       "registers": [
         "0x6a"
       ],
-      "calculation": "unrecovered",
+      "calculation": "OS 3.53 100-word rate table indexed by raw value",
       "evidence": "OS 3.53 reversible adjacent capture 36<->37"
     },
     {
@@ -225,7 +224,7 @@
       "registers": [
         "0x6d"
       ],
-      "calculation": "unrecovered",
+      "calculation": "(value+4)*0x80",
       "evidence": "OS 3.53 reversible adjacent capture 12<->13"
     },
     {
@@ -240,10 +239,9 @@
       "handler": "0xfff97a74",
       "selector": "0x0d",
       "registers": [
-        "0x90",
-        "0x91"
+        "0x90"
       ],
-      "calculation": "unrecovered",
+      "calculation": "((value+8)*0x07f7)>>5",
       "evidence": "OS 3.53 reversible adjacent capture 10<->11"
     },
     {
@@ -260,7 +258,7 @@
       "registers": [
         "0x8d"
       ],
-      "calculation": "unrecovered",
+      "calculation": "(value+8)*0x80",
       "evidence": "OS 3.53 reversible adjacent capture 28<->29"
     },
     {
@@ -393,6 +391,6 @@
       "evidence": "0<->+1 edit captured; no direct GPR write"
     }
   ],
-  "production_status": "Variation-1 mix and independent delay-time controls operational in the shared controller; feedback and original DDL modulation remain research-only",
+  "production_status": "Variation-1 mix, DDL time, HF damping, reverb detune, and chorus rate/amount controls operational in the shared controller; DDL feedback, original DDL modulation, coupled decay, and chorus feedback remain research-only",
   "evidence_document": "docs/ASR10_ROM10_PARAMETER_RECOVERY_V1.md"
 }

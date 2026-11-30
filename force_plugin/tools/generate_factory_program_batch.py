@@ -64,6 +64,25 @@ def rom10_arithmetic_default_writes(encoder: str, value: int) -> list[tuple[int,
     if encoder in ("encode_ddl_time_l", "encode_ddl_time_r"):
         gpr = 0x1a if encoder.endswith("_l") else 0x1b
         return [(gpr, ((value * 30 + 0x4edc + 1) << 8) & 0xffffff)]
+    if encoder == "encode_hi_freq_damping":
+        first = value << 16
+        return [(0x01, first), (0x02, 0x7fffff - first)]
+    if encoder == "encode_chorus_rate":
+        return [(0x90, ((value + 8) * 0x07f7) >> 5)]
+    if encoder == "encode_reverb_detune_amount":
+        return [(0x6d, (value + 4) * 0x80)]
+    if encoder == "encode_chorus_amount":
+        return [(0x8d, (value + 8) * 0x80)]
+    if encoder == "encode_reverb_detune_rate":
+        rate_source = Path(__file__).resolve().parents[2] / "include/trollfx/es5510_hall_v02_maps.hpp"
+        rate_text = rate_source.read_text(encoding="utf-8")
+        match = re.search(r"kDetuneRateUp\s*=\s*\{\{(.*?)\}\};", rate_text, re.S)
+        if not match:
+            raise ValueError("cannot locate shared OS 3.53 detune-rate table")
+        values = [int(x, 16) for x in re.findall(r"0x([0-9a-fA-F]+)u", match.group(1))]
+        if len(values) != 100:
+            raise ValueError("shared OS 3.53 detune-rate table must contain 100 values")
+        return [(0x6a, values[value])]
     raise ValueError(f"unknown ROM-10 arithmetic encoder {encoder}")
 
 

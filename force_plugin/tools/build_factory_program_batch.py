@@ -37,6 +37,7 @@ COPY_SOURCES = [
     "include/trollfx/rom10_factory_mapped_handlers.hpp",
     "include/trollfx/rom10_mix_coefficients.hpp",
     "include/trollfx/rom10_delay_time.hpp",
+    "include/trollfx/es5510_hall_v02_maps.hpp",
 ]
 
 

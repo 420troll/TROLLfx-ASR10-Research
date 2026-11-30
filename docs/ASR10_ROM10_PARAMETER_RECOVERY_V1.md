@@ -92,17 +92,16 @@ modulation enhancement or narrowed source subset is asserted.
 
 ## Production integration status
 
-The shared `FactoryProgramController` now accepts a bounded, allocation-free
-arithmetic encoder in addition to existing exact point arrays. ROM-10
-Variation 1 exposes the four recovered bus/chorus mix controls and independent
-left/right delay times through that path. The original factory program and its
-serial/bus routing remain loaded unchanged. All six factory defaults match the
-validated package initialization schedule; the focused controller exercise
-applies endpoint, midpoint, and default edits and verifies reset restoration.
-DDL feedback remains research-only until its indirect coefficient state is
-traced to effective DSP GPR writes. The original modulation source/amount
-control also remains out of the production map while its runtime route is
-being recovered.
+The shared `FactoryProgramController` accepts bounded, allocation-free
+arithmetic encoders in addition to exact point arrays. ROM-10 Variation 1
+currently exposes eleven controls: four table-driven mixes, independent DDL
+left/right times, high-frequency damping, reverb detune rate and amount, and
+chorus rate and amount. Their encoder defaults match the validated package
+initialization schedule. The original factory program and its serial/bus
+routing remain loaded unchanged, preserving the ROM-10 internal bus topology.
+Focused controller checks apply endpoint, midpoint, and default edits and
+verify reset restoration. DDL feedback and its original modulation route
+remain research-only until their indirect DSP-state destinations are known.
 
 ## Reusable local evidence
 
@@ -116,12 +115,11 @@ being recovered.
 ## Production boundary
 
 Implementation should use full editor domains and firmware-derived formulas or
-lookup tables. Current exact coefficients are only captured anchors, not
-complete production mappings. No coefficient extrapolation is claimed here.
-Unresolved work before ROM-10 listening candidate: recover the handler math or
-full tables for all 14 directly writing controls, trace feedback's indirect
-effect, recover modulation destinations/cadence, and verify non-default bus
-mix response with isolated routed audio.
+lookup tables. DDL feedback GPR destinations, its modulation routing and signed
+amount transform, coupled reverb/low-frequency decay updates, and chorus
+feedback remain unresolved. Non-default bus-mix response still needs isolated
+routed-audio verification. These gaps do not block listening to the existing
+original-firmware Windows VST3 emulator candidate.
 
 ## Provisional mix handler added after table extraction attempt
 

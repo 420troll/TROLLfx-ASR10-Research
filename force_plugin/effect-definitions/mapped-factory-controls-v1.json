@@ -3880,6 +3880,96 @@
       "factory_variation": 1,
       "controls": [
         {
+          "id": "hi_freq_damping",
+          "label": "HI FREQ DAMPING",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 1,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
+            "encoder": "encode_hi_freq_damping",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 arithmetic/table handler; variation-1 default checked against validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "reverb_detune_rate",
+          "label": "REVERB DETUNE RATE",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 36,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
+            "encoder": "encode_reverb_detune_rate",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 arithmetic/table handler; variation-1 default checked against validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "reverb_detune_amount",
+          "label": "REVERB DETUNE AMT",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 12,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
+            "encoder": "encode_reverb_detune_amount",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 arithmetic/table handler; variation-1 default checked against validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "chorus_rate",
+          "label": "CHORUS RATE",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 10,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
+            "encoder": "encode_chorus_rate",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 arithmetic/table handler; variation-1 default checked against validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "chorus_amount",
+          "label": "CHORUS AMT",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 28,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
+            "encoder": "encode_chorus_amount",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 arithmetic/table handler; variation-1 default checked against validated factory initialization schedule"
+          }
+        },
+        {
           "id": "bus1_rev_after_chor",
           "label": "BUS1 REV AFTER CHOR",
           "units": "",
@@ -3891,7 +3981,7 @@
           "mapping": {
             "type": "rom10-arithmetic",
             "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
-            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
             "encoder": "encode_bus1_reverb_after_chorus",
             "variation_scope": "1",
             "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
@@ -3909,7 +3999,7 @@
           "mapping": {
             "type": "rom10-arithmetic",
             "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
-            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
             "encoder": "encode_bus2_reverb_mix",
             "variation_scope": "1",
             "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
@@ -3927,7 +4017,7 @@
           "mapping": {
             "type": "rom10-arithmetic",
             "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
-            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
             "encoder": "encode_bus3_ddl_mix",
             "variation_scope": "1",
             "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
@@ -3945,7 +4035,7 @@
           "mapping": {
             "type": "rom10-arithmetic",
             "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
-            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
             "encoder": "encode_chorus_mix",
             "variation_scope": "1",
             "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
@@ -3963,7 +4053,7 @@
           "mapping": {
             "type": "rom10-arithmetic",
             "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
-            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
             "encoder": "encode_ddl_time_l",
             "variation_scope": "1",
             "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
@@ -3981,7 +4071,7 @@
           "mapping": {
             "type": "rom10-arithmetic",
             "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
-            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "source_sha256": "250bf1ae699934a08962d274dbbdf0ad596820ec0f153134cc451c0c9081da48",
             "encoder": "encode_ddl_time_r",
             "variation_scope": "1",
             "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"

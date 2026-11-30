@@ -2,6 +2,7 @@
 #pragma once
 
 #include "trollfx/factory_program_controller.hpp"
+#include "trollfx/es5510_hall_v02_maps.hpp"
 #include "trollfx/rom10_delay_time.hpp"
 #include "trollfx/rom10_mix_coefficients.hpp"
 
@@ -46,6 +47,59 @@ inline bool encode_chorus_mix(std::int32_t value,
         ParameterPoint::RegisterWrite* out, std::size_t capacity,
         std::size_t& written) noexcept {
     return encode_mix_parameter<MixControl::Chorus>(value, out, capacity, written);
+}
+
+inline bool encode_hi_freq_damping(std::int32_t value,
+        ParameterPoint::RegisterWrite* out, std::size_t capacity,
+        std::size_t& written) noexcept {
+    written = 0;
+    if (value < 0 || value > 99 || !out || capacity < 2) return false;
+    const auto first = static_cast<std::uint32_t>(value) << 16;
+    out[0] = {0x01, first};
+    out[1] = {0x02, 0x007fffffu - first};
+    written = 2;
+    return true;
+}
+
+inline bool encode_chorus_rate(std::int32_t value,
+        ParameterPoint::RegisterWrite* out, std::size_t capacity,
+        std::size_t& written) noexcept {
+    written = 0;
+    if (value < 0 || value > 99 || !out || capacity < 1) return false;
+    const auto product = static_cast<std::uint32_t>(value + 8) * 0x07f7u;
+    out[0] = {0x90, product >> 5};
+    written = 1;
+    return true;
+}
+
+inline bool encode_reverb_detune_amount(std::int32_t value,
+        ParameterPoint::RegisterWrite* out, std::size_t capacity,
+        std::size_t& written) noexcept {
+    written = 0;
+    if (value < 0 || value > 99 || !out || capacity < 1) return false;
+    out[0] = {0x6d, static_cast<std::uint32_t>(value + 4) * 0x80u};
+    written = 1;
+    return true;
+}
+
+inline bool encode_chorus_amount(std::int32_t value,
+        ParameterPoint::RegisterWrite* out, std::size_t capacity,
+        std::size_t& written) noexcept {
+    written = 0;
+    if (value < 0 || value > 99 || !out || capacity < 1) return false;
+    out[0] = {0x8d, static_cast<std::uint32_t>(value + 8) * 0x80u};
+    written = 1;
+    return true;
+}
+
+inline bool encode_reverb_detune_rate(std::int32_t value,
+        ParameterPoint::RegisterWrite* out, std::size_t capacity,
+        std::size_t& written) noexcept {
+    written = 0;
+    if (value < 0 || value > 99 || !out || capacity < 1) return false;
+    out[0] = {0x6a, hall_v02_maps::kDetuneRateUp[static_cast<std::size_t>(value)]};
+    written = 1;
+    return true;
 }
 
 template <DelayTimeChannel Channel>
