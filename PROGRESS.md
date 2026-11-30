@@ -1,16 +1,16 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 05:02 UTC
+Last updated: 2026-11-30 05:08 UTC
 Branch: `feature/common-production-engine-v1`
-Current task: complete the all-50 definition-driven batch path. SMALL PLATE L/R balance correction is implemented and V0.3 is built as a separate, uninstalled experimental candidate.
-Latest published source commit: `4c9f8f0e30cac6422899ffbf4589c5367de26fcd` (directional ROM-17 balance capture integration and V0.3 candidate definition/build support).
+Current task: complete the all-50 definition-driven batch path. SMALL PLATE L/R balance correction is implemented and V0.3 is built as a separate, uninstalled experimental candidate. The batch executor now validates slot uniqueness and actual candidate/checksum output, and retains build logs.
+Latest published source commit: `cdbbe62` (batch executor output verification and retained logs).
 Next common-engine checkpoint: generate program-only targets from exactly 50 unique validated slot identities, then have APC validate the portable target with MSVC x64. Preserve archived V0.2 unchanged.
 
 ## Status
 
 - **M1 — Developer Ready:** PARTIAL. APC can integrate the shared core and ROOM/SMALL PLATE controllers from one portable API after this checkpoint is pushed; MSVC/CMake integration still needs APC/Windows CI.
 - **M2 — Hardware Ready:** COMPLETE for the approved ROOM Shared V0.2 (`TRR3`, latest user result FULL PASS) and SMALL PLATE V0.2 (`TRP1`); both are archived. SMALL PLATE V0.3 is a separate uninstalled listening candidate.
-- **M3 — Production Ready:** IN PROGRESS, approximately **73%**. The engine, real-time reset safety, effect definitions, generators, 50-slot coverage report, safe batch planner and generic factory-program fallback exist; generated standalone wrapper/provider targets and slot-specific validation remain unfinished.
+- **M3 — Production Ready:** IN PROGRESS, approximately **74%**. The engine, real-time reset safety, effect definitions, generators, 50-slot coverage report, output-verifying batch executor and generic factory-program fallback exist; generated standalone wrapper/provider targets and slot-specific validation remain unfinished.
 - **Production readiness:** NOT READY for all-50 batch production.
 - **Preservation:** Approved binaries, packages, factory assets and existing Force installation were not modified. Local candidate/archive directories remain untracked and preserved.
 
@@ -52,7 +52,7 @@ Since that report was generated, ROM-17 SMALL PLATE L/R BALANCE gained an indepe
 | 9 | Effect definition schema | IN PROGRESS | 92% | Two definitions include mapping provenance; scale stable mapping/dependency data to all slots. |
 | 10 | Automatic parameter registration | IN PROGRESS | 70% | ROOM/PLATE generated headers; extend definition-driven runtime metadata. |
 | 11 | Automatic touchscreen generation | IN PROGRESS | 80% | ROOM/PLATE TUI generation and validation; broader widget coverage remains. |
-| 12 | Automated compile/package pipeline | IN PROGRESS | 72% | 50-slot plan/execute driver tested; current plan yields two targets and 48 explicit skips. Generic program-only runtime exists; generated plugin wrappers/providers and reviewed definitions/builders remain. |
+| 12 | Automated compile/package pipeline | IN PROGRESS | 76% | 50-slot planner/executor validates unique slot sets, captures logs and verifies candidate manifests/checksums; plan still yields two configured targets and 48 explicit skips. Program-only target generation remains. |
 | 13 | ROOM compatibility build | COMPLETE | 100% | TRR3 archived and hardware approved; immutable package untouched. |
 | 14 | SMALL PLATE full-range controls | COMPLETE (experimental mappings) | 100% | TRP1 archived and hardware approved; some mapping fidelity remains provisional. |
 | 15 | GitHub publication | IN PROGRESS | 90% | Prior checkpoints pushed; publish current portable controller and batch coverage checkpoint. |
@@ -79,6 +79,7 @@ Potential reuse is promising but unproven at scale: reuse should be keyed by dem
 - Useful independent analysis: (1) review `force_plugin/tools/run_factory_batch.py` and `generate_effect_definition_batch.py` for a safe slot-identity-to-program-only package path; (2) review `force_plugin/effect-definitions/schema-v1.json` for a minimal generic program-only definition and stable parameter metadata; (3) independently inspect `docs/FACTORY_EFFECT_BATCH_READINESS.json` against the sanitized catalog/editor registry, especially whether the 19 point mappings are correctly classified and whether any handler family can be evidenced across slots. These reviews must not invent mappings or edit approved artifacts.
 - Windows VST Codex/APC owns JUCE VST3, desktop GUI, MSVC build validation and Windows packaging. This repository owns the portable ES5510 core, effect controllers/definitions and canonical mapping data. Integration depends on publishing the generic controller/header and APC validating the portable CMake target on Windows; APC does not need the Akai SDK or this repository's GUI wrapper.
 - The batch production design now explicitly requires generation from validated package identities (not pre-existing plugin manifests or hand-written builders), exactly one definition per slot 1–50, duplicate rejection, actual output verification, and retained logs on failure. Compilation, packaging and deployment remain separate stages. Program-only listening candidates may precede parameter completeness, but must expose no unsupported DSP edits.
+- Implemented in the executor: readiness must contain slots 1–50 exactly once; duplicate/invalid planned slots are rejected; per-slot stdout/stderr is retained; success requires exactly one candidate path under `force_plugin/dist/candidates`, slot-matched manifest, `playable:false`, and valid listed SHA-256 files. The fake-builder test covers success and preserved failure logs. Generation of program-only definitions/wrappers from the private validated package manifest remains the next production-path gap.
 - Mapping definitions should grow build-time primitives for integer affine, signed fixed-point, complementary pairs, exact lookups, piecewise maps, enumerations, ordered groups and dependencies. Generated plugins should use compact C++/tables; no runtime JSON interpretation or emulator belongs in production. Custom C++ remains for mappings that do not fit a verified primitive.
 - Cross-effect reuse candidates are hypotheses only: reverb Mix GPR 0x7C/0x7A; complementary HF damping 0x6C/0x6D; shared PHASER/FLANGER rate conversion; factory-rate-scaled delay increments; compressor ratio `floor(0x7FFFFF / ratio)`; and signed EQ frequency coefficients. Verify shared firmware handlers/tables and domains before reuse.
 - ROM-17 SMALL PLATE balance now has an OS 3.53 variation-1 full displayed-domain capture in both directions, with ordered A5/A4 pairs and direction-dependent duplicate values. Do not transfer it to ROM-18/21–24 without independent evidence.
