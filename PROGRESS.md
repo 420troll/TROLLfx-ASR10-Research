@@ -1,10 +1,10 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 09:36 UTC
+Last updated: 2026-11-30 09:37 UTC
 Branch: `feature/common-production-engine-v1`
 Current task: preserve the completed current-source all-50 program-only batch, then continue original OS conversion-family recovery. The reset-corrected SDK build completed 50 native/ARM32/ARM64 packages in 1165.52 seconds with zero failures; all 50 package checksum inventories and source/slot bindings were independently verified. The generator is reproducible and supports slot selection, live progress and verified resume. The V2+V5 evidence analyzer reports signed transitions and multi-point pair invariants without promoting hypotheses.
-Latest pipeline implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest published research checkpoint: `fcf303e610efd3436ac98c853275e89e5b964446`. ROM-42 COMP RATIO has a 35-choice selector-09 table matching every captured output and direct handler-path confirmations on ROM-42/46/47. PHASER/FLANGER RATE has a 100-entry table matching both effects' complete variation-1 UI sweeps in both directions. BASS FC uses selector-09 / handler `0xFFF97A0A` across slots 33–36, 42 and 49, with complementary GPRs `0x57/0x58`; measured deltas vary, so no single linear curve is claimed. A test caught and corrected an evidence-format mistake: RATE table words are zero-extended, while ratio words use a distinct byte-replication expansion.
-Next checkpoint: publish the complete RATE table and expanded BASS FC cross-effect evidence; determine the selector-0B variations and investigate the BASS FC helper/table reads. HALL negative LFD conversion remains unresolved.
+Latest pipeline implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest published research checkpoint: `ff9cbc1d35224f76fd2e2eea3968970e63ff67ba`. ROM-42 COMP RATIO has a 35-choice selector-09 table matching every captured output, with handler-path confirmations on ROM-42/46/47. PHASER/FLANGER RATE has a 100-entry table matching both effects' full variation-1 UI sweeps in both directions. BASS FC uses selector-09 / handler `0xFFF97A0A` across slots 33–36, 42 and 49, with complementary GPRs `0x57/0x58`; measured deltas vary, so no single linear curve is claimed. A targeted test distinguishes the two table expansion rules: RATE words are zero-extended, while COMP RATIO words use byte replication.
+Next checkpoint: finish the selector-0B variation/destination audit and determine whether `0xFFF884BE` participates in BASS FC coefficient generation; investigate the unresolved negative HALL LFD quantizer from existing evidence.
 
 ## Status
 
