@@ -1,0 +1,143 @@
+{
+  "schema": "trollfx-asr10-handler-calculation-evidence-v1",
+  "capture_id": "rom04-rom05-delay-and-rom07-rom08-rate-20261130",
+  "provenance": {
+    "firmware": "ASR-10 OS 3.53",
+    "method": "normal factory editor; matched idle and 350->351->350 edits; bounded instruction trace around edits",
+    "runner": "tools/parameter_controls/run_display_driven_probe.py",
+      "private_report_sha256": "809e4a517263355010517588a58bc74f9de4b2579f4961d2164a0aaad54bf457",
+    "private_trace_sha256": {
+      "rom04_up": "cdd660e49df6b6de5a1e47384bfb0fa33a54442205cf7c284bc0a0221b2dbcd3",
+      "rom04_restore": "f0dc296e19642c28ef080d55221244cba7adfa9a6d7b36a041fe83da8f384d15",
+      "rom05_up": "49fdb7e6358de73cd70002039f9b856428436f79e617a4454e2899be46be82ee",
+      "rom05_restore": "7b9eded8afcde1b37c62338344d4ce52db02eea867a8aba1e9088da0d0641974"
+    },
+    "limitations": [
+      "Only variation 1 and positive values 350 and 351 were tested.",
+      "Range limits, negative/overflow behavior and nonzero operation-stream addends remain untested.",
+      "First ES5510 operand consumption of GPR 0x0B was not traced.",
+      "The observed integer multipliers must not be replaced by nominal sample-rate constants."
+    ]
+  },
+  "calculations": [
+    {
+      "slot": 4,
+      "factory_name": "DUAL DELAYS",
+      "variation": 1,
+      "control": "BS1 TIME L",
+      "display_range_documented": "not established by this experiment",
+      "selector": "0x1c",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979cc",
+      "input_word": 350,
+      "operation_arguments": {"destination_gpr": "0x0b", "addend": 0},
+      "executed_arithmetic": "signed input * 30; add operation addend; add 1; shift left 8",
+      "samples": [
+        {"display_ms": 350, "gpr": "0x0b", "value24": "0x290500"},
+        {"display_ms": 351, "gpr": "0x0b", "value24": "0x292300"},
+        {"display_ms": 350, "gpr": "0x0b", "value24": "0x290500"}
+      ],
+      "classification": "verified handler arithmetic at captured points; not a full-domain mapping"
+    },
+    {
+      "slot": 5,
+      "factory_name": "44KHZ DELAYS",
+      "variation": 1,
+      "control": "BS1 TIME L",
+      "display_range_documented": "not established by this experiment",
+      "selector": "0x18",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979e0",
+      "input_word": 350,
+      "operation_arguments": {"destination_gpr": "0x0b", "addend": 0},
+      "executed_arithmetic": "signed input * 44; add operation addend; add 1; shift left 8",
+      "samples": [
+        {"display_ms": 350, "gpr": "0x0b", "value24": "0x3c2900"},
+        {"display_ms": 351, "gpr": "0x0b", "value24": "0x3c5500"},
+        {"display_ms": 350, "gpr": "0x0b", "value24": "0x3c2900"}
+      ],
+      "classification": "verified handler arithmetic at captured points; not a full-domain mapping"
+    }
+  ],
+  "shared_handler_families": [
+    {
+      "family_id": "selector-09-compressor-ratio-coefficient-table",
+      "firmware": "ASR-10 OS 3.53",
+      "selector": "0x09",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a0a",
+      "coefficient_table_base": "0xfffb5972",
+      "lookup_index_expression": "raw_parameter_byte * 2; read 16-bit word then following byte to assemble 24-bit coefficient",
+      "destination_gpr": "0x8b",
+      "observed_rom42_points": [
+        {"display": "4/1", "raw_index": "0x15", "table_address": "0xfffb599c", "coefficient": "0x1fffff"},
+        {"display": "5/1", "raw_index": "0x16", "table_address": "0xfffb599e", "coefficient": "0x199999"},
+        {"display": "10/1", "raw_index": "0x1b", "table_address": "0xfffb59a8", "coefficient": "0x0ccccc"}
+      ],
+      "cross_effect_runtime_confirmation": [
+        {"slot": 46, "factory_name": "DE-ESSER", "variation": 1, "display": "10/1", "raw_index": "0x1b", "coefficient": "0x0ccccc", "selector": "0x09", "handler_pc": "0xfff97a0a"}
+      ],
+      "cross_effect_os_capture_anchors": [
+        {"slot": 42, "factory_name": "EQ+COMPRESSOR", "display": "4/1", "coefficient": "0x1fffff"},
+        {"slot": 46, "factory_name": "DE-ESSER", "display": "4/1", "coefficient": "0x1fffff"},
+        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "display": "4/1", "coefficient": "0x1fffff"},
+        {"slot": 42, "factory_name": "EQ+COMPRESSOR", "display": "5/1", "coefficient": "0x199999"},
+        {"slot": 46, "factory_name": "DE-ESSER", "display": "5/1", "coefficient": "0x199999"},
+        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "display": "5/1", "coefficient": "0x199999"},
+        {"slot": 42, "factory_name": "EQ+COMPRESSOR", "display": "10/1", "coefficient": "0x0ccccc"},
+        {"slot": 46, "factory_name": "DE-ESSER", "display": "10/1", "coefficient": "0x0ccccc"},
+        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "display": "10/1", "coefficient": "0x0ccccc"}
+      ],
+      "private_report_sha256": "411ce1790bc57c83816eae6415c2af4b5bc057a00f494530f09219efb92a3ac0",
+      "private_trace_sha256": {
+        "rom42_four_five": "151334acb95bfb8d3261b88a586af9df9717660175d2ab453d61f1e7d8a6902e",
+        "rom42_four_ten": "4d557985ec415fc7baaccebb3a042fcaaaa54df7543df35f12cdef6fd3a0d8b3",
+        "rom46_ten_restore": "10a99bd75ac23ed01134b5cce5c5498643cd125ff9a5e500821e5750cab016da"
+      },
+      "limitations": [
+        "Only three ROM42 choices and one ROM46 choice were correlated through the bounded runtime handler trace.",
+        "The 35-choice ROM42 display/register capture is preserved separately; remaining display-to-raw indices and full table extent are not yet established.",
+        "ROM47 has matching 4/5/10 display-to-register anchors but no bounded handler trace yet.",
+        "Host write request path is confirmed; DSP commit timing and first microinstruction consumption are not included."
+      ],
+      "classification": "same selector, handler, table and coefficient values confirmed for ROM42 anchors and ROM46 at 10/1; broader cross-effect equivalence is not yet established"
+    },
+    {
+      "family_id": "selector-0b-rate-word-table",
+      "firmware": "ASR-10 OS 3.53",
+      "selector": "0x0b",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a4e",
+      "lookup_table_base": "0xfff856d6",
+      "lookup_index_expression": "raw_parameter_byte * 2",
+      "interpolation": false,
+      "observed_points": [
+        {"display": 20, "raw": "0x14", "coefficient": "0x0003d7"},
+        {"display": 21, "raw": "0x15", "coefficient": "0x00049c"}
+      ],
+      "effects": [
+        {"slot": 7, "factory_name": "PHASER", "variation": 1, "control": "PHASE RATE", "ordered_destinations": ["0x8e"]},
+        {"slot": 8, "factory_name": "FLANGER", "variation": 1, "control": "FLANGE RATE", "ordered_destinations": ["0x85", "0x84"]}
+      ],
+      "matched_no_edit_host_writes": 0,
+      "sanitized_report_sha256": "77b40e72b23269e0c9c9e0379a59ca73709c41bdf62e2648f888adf4e856196b",
+      "private_trace_sha256": {
+        "rom07": "3536095b318a52dd7f13c474573ce49a68a4ce2c6b533c6b65810aab1d8eb470",
+        "rom08": "b7e05b5fa38cef1fecca8775ee25fe247d7c3db73d30c997108cb6c9b3ade73f"
+      },
+      "limitations": [
+        "Only raw indices 0x14 and 0x15 were correlated to display values in both effects.",
+        "Full table extent, legal raw domain, display-to-raw conversion and variation dependencies remain under investigation.",
+        "Periodic GPR 0x86 activity occurs outside this selector handler; its producer and function remain unknown."
+      ],
+      "classification": "same handler and lookup table verified at two adjacent points; full-domain equivalence unverified"
+    }
+  ],
+  "family_assessment": {
+    "common_handler": false,
+    "common_arithmetic_pattern": true,
+    "shared_constant": false,
+    "reusable_build_time_primitive_candidate": "multiply by effect-specific integer; add operation-stream offset; round by +1; shift by 8; write destination GPR",
+    "requires_independent_validation_per_effect": true
+  }
+}

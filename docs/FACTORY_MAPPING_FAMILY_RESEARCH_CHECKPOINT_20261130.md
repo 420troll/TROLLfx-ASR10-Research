@@ -20,7 +20,7 @@ and the source capture artifacts cited below.
   arithmetic *pattern* with distinct selectors/handlers, not one shared
   handler. Ranges, overflow, other addends and first DSP use remain untested.
   Durable compact evidence and private-trace hashes are in
-  [`ASR10_DELAY_TIME_HANDLER_EVIDENCE_V1.json`](ASR10_DELAY_TIME_HANDLER_EVIDENCE_V1.json);
+  [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json);
   the detailed private-trace report is `/tmp/trollfx_delay_handler_trace.md`.
 - **ROM-42 COMP RATIO:** the normal editor exposed 35 choices, from 1:1
   through INF:1. All are preserved as ordered GPR `0x8B` observations in
@@ -30,9 +30,24 @@ and the source capture artifacts cited below.
   the general mapping.
 - **ROM-42/46/47 COMP RATIO anchors:** normal UI edits and reversals at 4:1,
   5:1 and 10:1 match across all three effects (`0x1FFFFF`, `0x199999`,
-  `0x0CCCCC`). This supports reuse of those observed points only. Selector,
-  handler, raw state and calculation internals are not yet correlated.
-  Independent report: `/tmp/trollfx_ratio_cross_effect_4647.md`.
+  `0x0CCCCC`). A bounded runtime trace now shows ROM-42 selector `0x09` →
+  handler `0xFFF97A0A`, which reads raw indices into 24-bit table
+  `0xFFFB5972` and writes GPR `0x8B`; ROM-46 at 10:1 uses the same selector,
+  handler and table. ROM-42 4:1, 5:1 and 10:1 map from raw indices
+  `0x15/0x16/0x1B`. The matching ROM-47 anchors remain panel-only evidence.
+  This is a captured lookup, not a division formula or proof of full-domain
+  equivalence. Details and hashes are in
+  [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json);
+  cross-effect panel report: `/tmp/trollfx_ratio_cross_effect_4647.md`.
+- **ROM-07/08 PHASER/FLANGER RATE:** the previously missed dispatch window is
+  now captured. Both controls use selector `0x0B`, handler `0xFFF97A4E` and
+  word lookup table `0xFFF856D6`; raw `0x14/0x15` returns `0x03D7/0x049C`.
+  PHASER writes GPR `0x8E`; FLANGER applies the same lookup result to GPRs
+  `0x85` then `0x84`. There is no interpolation in the captured handler.
+  This verifies shared handler/table behavior at these points; the full
+  domain and variation dependencies remain open. Periodic GPR `0x86` traffic
+  is outside this handler and remains unassociated. Hash-bound evidence is
+  in [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json).
 - **HALL/ROOM LOW FREQ DECAY:** a matched OS edit trace at HALL DECAY 50/raw
   `0x40` shows selector `0x05` → handler `0xFFF97922`; GPR `0x5B` changes
   with LFD while the HALL companion group is refreshed. The HALL handler
@@ -55,11 +70,6 @@ and the source capture artifacts cited below.
   unknown.
 - HALL/ROOM PRE-DELAY both update ordered GPRs `[0x01, 0x08]` by `0x001E00`
   at the captured adjacent step. Range and conversion identity are unproven.
-- ROM-07 PHASER RATE and ROM-08 FLANGER RATE reversibly show `0x0003D7`→
-  `0x00049C` at display 20→21, with different destination groups (`0x8E`
-  versus `0x84/0x85`). The bounded trace began after the causative write and
-  did not identify either calculation handler. Unattributed `0x86` traffic
-  remains excluded. Report: `/tmp/trollfx-phaser-flanger-rate-trace.md`.
 - ROM-49 BASS FC at 100/101 Hz writes GPRs `0x57/0x58` as signed 24-bit
   negatives at the observed points; the frequency curve and shared EQ
   routine remain unestablished.
@@ -76,13 +86,14 @@ and are not 594 independent DSP controls.
 
 ## Next high-value work
 
-1. Correlate the COMP RATIO 35-choice domain with raw descriptor state and
-   selector/handler/table evidence; sample ROM-46/47 beyond the three anchors.
+1. Correlate the COMP RATIO 35-choice domain with raw indices and extract the
+   complete `0xFFFB5972` table; add bounded ROM-47 handler evidence if possible.
 2. Trace HALL LFD negative and positive display conversion from raw mutation
    through arithmetic at multiple DECAY values and both edit orders. Keep the
    DECAY-99 saturation result as a boundary-specific fact.
-3. Trace the PHASER/FLANGER RATE calculation from before the edit through the
-   first causative dispatcher/handler transaction.
+3. Extract and validate the full selector-0B lookup table and determine the
+   display/raw domain plus effect/variation destination arguments for
+   PHASER/FLANGER RATE.
 4. Extend delay-time traces to range limits and DSP operand use. The exact
    350/351 arithmetic is established for the two handlers; do not substitute
    nominal sample rates for their observed constants.
