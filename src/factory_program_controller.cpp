@@ -9,8 +9,7 @@
 
 namespace trollfx::es5510 {
 namespace {
-constexpr std::size_t kMaximumMappedParameters = 16;
-constexpr std::size_t kMaximumMappedWrites = 4;
+constexpr std::size_t kMaximumMappedWrites = EffectRegistry::kMaxFirmwareEvents;
 }
 
 struct FactoryProgramController::Impl {
@@ -23,27 +22,30 @@ struct FactoryProgramController::Impl {
     std::size_t dry_position = 0;
     const FactoryMappedParameter* mappings = nullptr;
     std::size_t mapping_count = 0;
-    std::array<std::atomic<std::int32_t>, kMaximumMappedParameters> targets{};
-    std::array<std::atomic<bool>, kMaximumMappedParameters> changed{};
-    std::array<std::int32_t, kMaximumMappedParameters> applied{};
+    struct ParameterState {
+        std::atomic<std::int32_t> target{0};
+        std::int32_t applied = 0;
+    };
+    // Allocated once at construction; no per-block allocation or fixed parameter cap.
+    std::unique_ptr<ParameterState[]> parameters;
+    std::size_t next_parameter = 0;
     bool write_pending = false;
     std::size_t pending_parameter = 0;
     std::int32_t pending_value = 0;
     std::uint64_t pending_generation = 0;
 
     Impl(const FactoryMappedParameter* definitions, std::size_t count)
-        : mappings(definitions), mapping_count(count) {
-        const auto initialized = std::min(mapping_count, kMaximumMappedParameters);
-        for (std::size_t i = 0; i < initialized; ++i) {
-            targets[i].store(mappings[i].default_value, std::memory_order_relaxed);
-            changed[i].store(false, std::memory_order_relaxed);
-            applied[i] = mappings[i].default_value;
+        : mappings(definitions), mapping_count(count),
+          parameters(definitions && count ? std::make_unique<ParameterState[]>(count) : nullptr) {
+        if (!parameters) return;
+        for (std::size_t i = 0; i < mapping_count; ++i) {
+            parameters[i].target.store(mappings[i].default_value, std::memory_order_relaxed);
+            parameters[i].applied = mappings[i].default_value;
         }
     }
 
     bool valid_mappings() const noexcept {
-        if (mapping_count > kMaximumMappedParameters) return false;
-        if (mapping_count && !mappings) return false;
+        if (mapping_count && (!mappings || !parameters)) return false;
         for (std::size_t i = 0; i < mapping_count; ++i) {
             const auto& m = mappings[i];
             if (m.id.empty() || m.label.empty() || !m.points || m.minimum > m.maximum ||
@@ -52,7 +54,7 @@ struct FactoryProgramController::Impl {
             for (std::size_t j = 0; j < m.point_count; ++j) {
                 const auto& p = m.points[j];
                 if (p.value != m.minimum + static_cast<std::int32_t>(j) ||
-                    p.write_count == 0 || p.write_count > kMaximumMappedWrites) return false;
+                    !p.writes || p.write_count == 0 || p.write_count > kMaximumMappedWrites) return false;
                 for (std::size_t k = 0; k < p.write_count; ++k)
                     if (p.writes[k].gpr >= 0xc0 || p.writes[k].value24 > 0xffffffu) return false;
             }
@@ -65,38 +67,35 @@ struct FactoryProgramController::Impl {
     void reset_mapping_state() noexcept {
         write_pending = false;
         pending_generation = 0;
-        for (std::size_t i = 0; i < mapping_count; ++i) {
-            applied[i] = mappings[i].default_value;
-            changed[i].store(targets[i].load(std::memory_order_relaxed) != applied[i],
-                             std::memory_order_relaxed);
-        }
+        next_parameter = 0;
+        for (std::size_t i = 0; i < mapping_count; ++i)
+            parameters[i].applied = mappings[i].default_value;
     }
 
     void service_parameter_writes() noexcept {
         const auto status = runtime.getRealtimeStatus();
         if (write_pending && status.parameter_write_applied_generation >= pending_generation) {
-            applied[pending_parameter] = pending_value;
+            parameters[pending_parameter].applied = pending_value;
             write_pending = false;
         }
         if (write_pending || status.parameter_writes_pending != 0) return;
-        for (std::size_t i = 0; i < mapping_count; ++i) {
-            const auto target = targets[i].load(std::memory_order_relaxed);
-            const bool notified = changed[i].exchange(false, std::memory_order_acq_rel);
-            if (target == applied[i]) continue;
-            if (!notified && target == applied[i]) continue;
+        for (std::size_t offset = 0; offset < mapping_count; ++offset) {
+            const auto i = (next_parameter + offset) % mapping_count;
+            const auto target = parameters[i].target.load(std::memory_order_acquire);
+            if (target == parameters[i].applied) continue;
             const auto& mapping = mappings[i];
             const auto point_index = static_cast<std::size_t>(target - mapping.minimum);
             if (point_index >= mapping.point_count) continue;
             const auto& point = mapping.points[point_index];
             const auto frame = status.processed_dsp_frames;
-            if (runtime.setRegisterGroup(point.writes.data(), point.write_count, frame)) {
+            if (runtime.setRegisterGroup(point.writes, point.write_count, frame)) {
                 write_pending = true;
                 pending_parameter = i;
                 pending_value = target;
+                next_parameter = (i + 1) % mapping_count;
                 pending_generation = runtime.getRealtimeStatus().parameter_write_generation;
                 break;
             }
-            changed[i].store(true, std::memory_order_release);
         }
     }
 };
@@ -161,13 +160,12 @@ bool FactoryProgramController::setParameter(std::string_view id, std::int32_t va
         setMix(static_cast<float>(value));
         return true;
     }
-    if (s.mapping_count > kMaximumMappedParameters || (s.mapping_count && !s.mappings)) return false;
+    if (s.mapping_count && (!s.mappings || !s.parameters)) return false;
     for (std::size_t i = 0; i < s.mapping_count; ++i) {
         const auto& mapping = s.mappings[i];
         if (mapping.id != id) continue;
         if (value < mapping.minimum || value > mapping.maximum) return false;
-        s.targets[i].store(value, std::memory_order_relaxed);
-        s.changed[i].store(true, std::memory_order_release);
+        s.parameters[i].target.store(value, std::memory_order_release);
         return true;
     }
     return false;
