@@ -142,7 +142,7 @@ def make_target(effect: dict, mapped: dict | None = None) -> dict:
                 raise ValueError(f"slot {slot} mapped default is outside the supported range")
             for point in points:
                 writes = point.get("writes", [])
-                if not writes or len(writes) > 4 or any(not 0 <= int(w["gpr"]) < 0xc0
+                if not writes or len(writes) > 1024 or any(not 0 <= int(w["gpr"]) < 0xc0
                         or not 0 <= int(w["value24"]) <= 0xffffff for w in writes):
                     raise ValueError(f"slot {slot} has an invalid ordered register group")
             factory_defaults = effect.get("factory_register_defaults", {})
@@ -243,10 +243,13 @@ def write_target(target: dict, out: Path) -> None:
     for ci, control in enumerate(mapped_controls):
         points = control["mapping"]["points"]
         rows = []
+        write_rows = []
         for point in points:
             writes = point["writes"]
-            write_init = ", ".join(f"{{{int(w['gpr'])}, 0x{int(w['value24']):06x}u}}" for w in writes)
-            rows.append(f'    {{{point["value"]}, {cpp_string(str(point.get("label", point["value"])))}, {{{{{write_init}}}}}, {len(writes)}}}')
+            offset = len(write_rows)
+            write_rows.extend(f"    {{{int(w['gpr'])}, 0x{int(w['value24']):06x}u}}" for w in writes)
+            rows.append(f'    {{{point["value"]}, {cpp_string(str(point.get("label", point["value"])))}, kWrites{ci}.data() + {offset}, {len(writes)}}}')
+        mapping_arrays.append(f'inline constexpr std::array<trollfx::es5510::ParameterPoint::RegisterWrite, {len(write_rows)}> kWrites{ci}{{{{\n' + ",\n".join(write_rows) + "\n}};\n")
         mapping_arrays.append(f'inline constexpr std::array<trollfx::es5510::FactoryMappedPoint, {len(rows)}> kPoints{ci}{{{{\n' + ",\n".join(rows) + "\n}};\n")
         mapping_specs.append(f'    {{{cpp_string(control["id"])}, {cpp_string(control["label"])}, {cpp_string(control.get("units", ""))}, {control["minimum"]}, {control["maximum"]}, {control["default"]}, kPoints{ci}.data(), kPoints{ci}.size()}}')
     if mapping_specs:
