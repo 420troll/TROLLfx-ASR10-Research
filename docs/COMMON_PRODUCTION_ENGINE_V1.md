@@ -126,6 +126,8 @@ python3 tests/test_factory_batch_plan.py
 
 This passes. GCC still emits `-Wmismatched-new-delete` in the allocation-watcher test's intentional global `new`/`delete` replacement (malloc/free backing). The test succeeds; this compiler diagnostic has not been hidden or treated as a production allocator finding.
 
+The new `tools/force_simulator/analyze_mapping_families.py` scans the 30 adjacent transition records in `ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json`, preserving GPR order and signed modulo-24 deltas. The generated [`FACTORY_MAPPING_FAMILY_CANDIDATES_V1.json`](FACTORY_MAPPING_FAMILY_CANDIDATES_V1.json) records four exact destination-plus-delta repeats and six repeated delta-vector candidates. Hall/Room LFD, Detune Rate, Detune Amount and Pre-delay recur exactly at observed adjacent points. These are investigation leads, not proof of shared handlers or full-range formulas.
+
 ## Production cleanup status and limitations
 
 ROOM and ROM-02 provider implementation was reduced from two 161-line per-effect files (322 lines) to a shared validator plus two short identity wrappers. The stereo frame loop is one shared allocation-free adapter rather than duplicate backends. The ROOM common-engine build produced 495 KB ARM32 and 583 KB ARM64 binaries; this is a direct build measurement, not a before/after bloat claim because build inputs and SDK overlay changed. The archived ROOM release binaries remain untouched.
