@@ -26,8 +26,8 @@ class ASR10RoomPlugin final : public mpc::Plugin {
                  DetuneRate, DetuneAmount, PreDelay, Mix };
     static constexpr std::size_t kMappedParameters=8;
     static mpc::PluginInfo info() {
-        mpc::PluginInfo p; p.name="TROLLfx ASR-10 ROOM V0.2";
-        p.vendor="TROLLfx"; p.uniqueId=MPC_FOURCC('T','R','R','2'); p.version=200;
+        mpc::PluginInfo p; p.name="TROLLfx ASR10 ROOM Shared V0.2";
+        p.vendor="TROLLfx"; p.uniqueId=MPC_FOURCC('T','R','R','3'); p.version=201;
         p.isInstrument=false; p.numInputs=2; p.numOutputs=2; return p;
     }
     static int display_value(const ASR10RoomPlugin& self, int i) noexcept {

@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
-"""Place the two ROM-17 pilot controls on one uncluttered Force page."""
+"""Validate the SDK-generated two-page ROM-17 touchscreen layout."""
 import json, sys
 from pathlib import Path
-POSITIONS = [(236, 210), (654, 210)]
-def main(path: Path) -> None:
-    data = json.loads(path.read_text())
-    tabs = data.get("pageData", {}).get("tabs", [])
-    if len(tabs) != 1 or tabs[0].get("tabName") != "SMALL PLATE":
-        raise SystemExit("layout requires exactly one SMALL PLATE page")
-    found = {}
-    for item in tabs[0]["componentDefinition"]["componentsData"]:
-        for binding in item.get("handle remapping", {}).get("map", []):
-            value = binding.get("value", "")
+EXPECTED = {
+    "REVERB": {0:"DECAY TIME",1:"PREDELAY TIME",2:"HF DAMPING",3:"HF BANDWIDTH",
+               4:"DIFFUS1",5:"DIFFUS2",6:"DECAY DEFINITION",12:"Mix"},
+    "EARLY": {7:"ER LEV 1",8:"ER LEV 2",9:"ER LEV 3",10:"ER LEV 4",11:"L/R BALANCE"},
+}
+def controls(tab):
+    found={}
+    for item in tab.get("componentDefinition",{}).get("componentsData",[]):
+        for binding in item.get("handle remapping",{}).get("map",[]):
+            value=binding.get("value","")
             if value.startswith("Parameter "):
-                try: index = int(value.split()[1])
-                except (IndexError, ValueError): continue
-                found[index] = item
-    if sorted(found) != [0, 1]:
-        raise SystemExit(f"expected exactly parameters 0 and 1, found {sorted(found)}")
-    if [found[i].get("componentData", {}).get("name") for i in (0, 1)] != ["DECAY TIME", "Mix"]:
-        raise SystemExit("generated skin parameter names do not match the ROM-17 definition")
-    for i, (x, y) in enumerate(POSITIONS): found[i]["bounds"]["bounds"] = f"{x} {y} 390 176"
-    path.write_text(json.dumps(data, indent=2) + "\n")
-    print("SMALL PLATE V0.1 touchscreen layout: one page, two captured controls")
-if __name__ == "__main__":
-    if len(sys.argv) != 2: raise SystemExit("usage: layout_small_plate_v01_skin.py TUI.json")
+                try: index=int(value.split()[1])
+                except (IndexError,ValueError): continue
+                found[index]=item
+    return found
+def main(path:Path)->None:
+    data=json.loads(path.read_text()); tabs=data.get("pageData",{}).get("tabs",[])
+    if [tab.get("tabName") for tab in tabs] != list(EXPECTED):
+        raise SystemExit("generated skin must have REVERB and EARLY pages in order")
+    for tab in tabs:
+        found=controls(tab); expected=EXPECTED[tab["tabName"]]
+        if set(found)!=set(expected): raise SystemExit(f"{tab['tabName']} parameter bindings differ: {sorted(found)}")
+        for index,name in expected.items():
+            actual=found[index].get("componentData",{}).get("name")
+            if actual!=name: raise SystemExit(f"parameter {index} label mismatch: {actual!r} != {name!r}")
+        bounds=[c.get("bounds",{}).get("bounds","") for c in found.values()]
+        if len(bounds)!=len(set(bounds)): raise SystemExit(f"overlapping default SDK bounds on {tab['tabName']}")
+    print("SMALL PLATE V0.2 touchscreen layout: two pages, all 13 parameters visible, unique widget bounds")
+if __name__=="__main__":
+    if len(sys.argv)!=2: raise SystemExit("usage: layout_small_plate_v01_skin.py TUI.json")
     main(Path(sys.argv[1]))
