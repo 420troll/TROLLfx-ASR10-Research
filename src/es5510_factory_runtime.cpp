@@ -123,8 +123,10 @@ struct FactoryRuntime::Impl {
         bool parameter_group_end = false;
         std::uint64_t parameter_generation = 0;
         bool parameter_generation_complete = false;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         std::uint64_t hall_decay_generation = 0;
         bool hall_decay_generation_complete = false;
+#endif
     };
     struct Point { double time = 0.0; float left = 0.0f; float right = 0.0f; };
 
@@ -147,9 +149,13 @@ struct FactoryRuntime::Impl {
     std::uint64_t dsp_frames = 0;
     std::uint64_t applied_writes = 0;
     std::uint64_t next_parameter_write_generation = 0;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     std::uint64_t next_hall_decay_write_generation = 0;
+#endif
     std::uint64_t initialization_complete_frame = 0;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     std::uint64_t next_hall_decay_event_frame = 0;
+#endif
     std::uint16_t pending_firmware_writes = 0;
     std::uint16_t pending_parameter_writes = 0;
     bool last_parameter_write_applied = false;
@@ -160,9 +166,11 @@ struct FactoryRuntime::Impl {
     std::int16_t previous_input_right = 0;
     bool have_previous_input = false;
     bool loaded = false;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     bool hall_decay_step_state_valid = false;
     bool hall_decay_startup_resolution_pending = false;
     std::uint8_t hall_decay_raw = 0;
+#endif
     const char* message = "not loaded";
 
     std::uint8_t input_left() const noexcept { return static_cast<std::uint8_t>(descriptor.routing.input_port * 2); }
@@ -170,6 +178,7 @@ struct FactoryRuntime::Impl {
     std::uint8_t output_left() const noexcept { return static_cast<std::uint8_t>(descriptor.routing.output_port * 2); }
     std::uint8_t output_right() const noexcept { return static_cast<std::uint8_t>(descriptor.routing.output_port * 2 + 1); }
 
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     void clear_hall_decay_editor_state() noexcept {
         hall_decay_step_state_valid = false;
         hall_decay_raw = 0;
@@ -180,7 +189,6 @@ struct FactoryRuntime::Impl {
     }
 
     void resolve_hall_decay_state_from_os_group() noexcept {
-#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         if (!generic || descriptor.slot != 1 || descriptor.factory_variation != 1) {
             clear_hall_decay_editor_state();
             return;
@@ -200,8 +208,8 @@ struct FactoryRuntime::Impl {
             return;
         }
         clear_hall_decay_editor_state();
-#endif
     }
+#endif
 
     void set_error(StatusCode code, const char* text) noexcept {
         status.code = code;
@@ -229,13 +237,17 @@ struct FactoryRuntime::Impl {
         status.parameter_write_generation = 0;
         status.parameter_write_applied_generation = 0;
         next_parameter_write_generation = 0;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         status.hall_decay_write_generation = 0;
         status.hall_decay_write_applied_generation = 0;
         next_hall_decay_write_generation = 0;
+#endif
         pending_firmware_writes = 0;
         pending_parameter_writes = 0;
         initialization_complete_frame = 0;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         next_hall_decay_event_frame = 0;
+#endif
         last_parameter_write_applied = false;
         sync_initialization_status();
     }
@@ -268,8 +280,10 @@ struct FactoryRuntime::Impl {
         if (!generic) return;
         event_count = 0; event_order = 0; pending_firmware_writes = 0;
         initialization_complete_frame = 0;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         next_hall_decay_event_frame = 0;
         bool has_6e = false, has_5b = false, has_03 = false, has_04 = false, has_05 = false;
+#endif
         for (const auto& e : descriptor.firmware_event_schedule) {
             Event event{e.relative_dsp_frame, event_order++, e.gpr, e.value24};
             event.firmware_write = true;
@@ -282,16 +296,22 @@ struct FactoryRuntime::Impl {
             ++pending_firmware_writes;
             initialization_complete_frame = std::max(initialization_complete_frame,
                                                        e.relative_dsp_frame + 1);
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
             has_6e = has_6e || e.gpr == 0x6e;
             has_5b = has_5b || e.gpr == 0x5b;
             has_03 = has_03 || e.gpr == 0x03;
             has_04 = has_04 || e.gpr == 0x04;
             has_05 = has_05 || e.gpr == 0x05;
+#endif
         }
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         hall_decay_startup_resolution_pending = descriptor.slot == 1 && descriptor.factory_variation == 1 &&
             has_6e && has_5b && has_03 && has_04 && has_05;
+#endif
         sync_initialization_status();
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         if (has_6e) clear_hall_decay_editor_state();
+#endif
     }
 
     bool open_checkpoint() {
@@ -368,8 +388,10 @@ struct FactoryRuntime::Impl {
                 last_parameter_write_applied = true;
             if (event.parameter_generation_complete)
                 status.parameter_write_applied_generation = event.parameter_generation;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
             if (event.hall_decay_generation_complete)
                 status.hall_decay_write_applied_generation = event.hall_decay_generation;
+#endif
             for (std::size_t i = 1; i < event_count; ++i) events[i - 1] = events[i];
             --event_count;
             ++applied_writes;
@@ -380,6 +402,7 @@ struct FactoryRuntime::Impl {
         dsp.run_frame();
         add_point(time, dsp.ser_r(output_left()), dsp.ser_r(output_right()));
         ++dsp_frames;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         if (hall_decay_startup_resolution_pending && pending_firmware_writes == 0 &&
             dsp_frames >= initialization_complete_frame) {
             hall_decay_startup_resolution_pending = false;
@@ -397,6 +420,7 @@ struct FactoryRuntime::Impl {
                 resolve_hall_decay_state_from_os_group();
             else clear_hall_decay_editor_state();
         }
+#endif
     }
 };
 
@@ -421,7 +445,9 @@ bool FactoryRuntime::loadEffect(const EffectPackage& p, RateMode mode) {
     }
     s.package = p;
     s.generic = false;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     s.hall_decay_startup_resolution_pending = false;
+#endif
     s.descriptor = {};
     s.descriptor.slot = static_cast<EffectSlot>(p.effect);
     s.descriptor.factory_name = p.effect == EffectId::Rom01Hall ? "ROM-01 HALL REVERB" : "ROM-02 44KHZ REVERB";
@@ -433,7 +459,9 @@ bool FactoryRuntime::loadEffect(const EffectPackage& p, RateMode mode) {
     s.loaded = false;
     if (!s.open_checkpoint()) return false;
     s.loaded = true;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     s.clear_hall_decay_editor_state();
+#endif
     s.mode = mode;
     s.dsp_rate = mode == RateMode::Experimental48000 ? 48000.0 : p.factory_processing_rate_hz;
     s.clear_stream_state();
@@ -467,10 +495,14 @@ bool FactoryRuntime::loadEffect(const ValidatedEffectPackage& p, RateMode mode) 
     s.package.factory_variation = d.factory_variation;
     s.descriptor = d;
     s.generic = true;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     s.hall_decay_startup_resolution_pending = false;
+#endif
     s.loaded = false;
     if (!s.open_checkpoint()) return false;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     s.clear_hall_decay_editor_state();
+#endif
     // Install the descriptor's deterministic firmware post-RUN writes at frame zero.
     s.event_count = 0; s.event_order = 0; s.dsp_frames = 0;
     for (const auto& e : d.firmware_event_schedule) {
@@ -506,7 +538,9 @@ bool FactoryRuntime::reset() {
         s.status.code = StatusCode::InternalError;
         return false;
     }
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     s.clear_hall_decay_editor_state();
+#endif
     s.clear_stream_state();
     s.install_firmware_schedule();
     s.status.code = StatusCode::Ready;
@@ -543,9 +577,11 @@ bool FactoryRuntime::setRegister(std::uint8_t index, std::uint32_t value, std::u
     }
     s.events[pos] = event;
     ++s.event_count;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     if (index == 0x6e) {
         s.clear_hall_decay_editor_state();
     }
+#endif
     s.status.code = StatusCode::Ready;
     s.message = s.status.message = "register event scheduled";
     return true;
@@ -862,6 +898,7 @@ bool FactoryRuntime::setParameter(const EffectDescriptor& d, const std::string& 
                 ++s.event_count;
             }
             s.sync_initialization_status();
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
             bool writes_decay_gpr = false;
             for (std::size_t i = 0; i < write_count; ++i) {
                 const auto& write = point.ordered_writes.empty()
@@ -871,6 +908,7 @@ bool FactoryRuntime::setParameter(const EffectDescriptor& d, const std::string& 
             if (writes_decay_gpr) {
                 s.clear_hall_decay_editor_state();
             }
+#endif
             s.status.code = StatusCode::Ready;
             if (apply_frame > frame)
                 s.message = s.status.message = "parameter edit accepted and deferred until initialization completes";

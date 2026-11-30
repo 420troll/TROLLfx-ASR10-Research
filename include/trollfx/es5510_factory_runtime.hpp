@@ -20,10 +20,12 @@ enum class StatusCode : std::uint8_t {
     UnsupportedRate, EventQueueFull, EventInPast, InternalError
 };
 enum class EffectId : std::uint8_t { Rom01Hall = 1, Rom02Reverb44k = 2 };
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
 enum class HallDecayEditorStateProvenance : std::uint8_t {
     Unknown, ValidatedOsStartupRegisterGroup, OriginalOsEquivalentStep,
     OriginalOsRegisterGroupSelection
 };
+#endif
 
 // Describes an already-evidenced RUN-boundary package. The referenced capture
 // contains the authentic 160-word image slots, 192 GPRs, 22 SPRs, runtime
@@ -59,14 +61,18 @@ struct RuntimeStatus {
     bool last_parameter_write_applied = false;
     std::uint64_t parameter_write_generation = 0;
     std::uint64_t parameter_write_applied_generation = 0;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     std::uint64_t hall_decay_write_generation = 0;
     std::uint64_t hall_decay_write_applied_generation = 0;
+#endif
     std::uint32_t active_program_words = 0;
     std::uint32_t algorithmic_latency_host_frames = 0;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     bool hall_decay_step_available = false;
     std::uint8_t hall_decay_raw_code = 0;
     std::int16_t hall_decay_display_value = -1;
     HallDecayEditorStateProvenance hall_decay_state_provenance = HallDecayEditorStateProvenance::Unknown;
+#endif
     const char* message = "not loaded"; // static storage; valid until next API call
 };
 
