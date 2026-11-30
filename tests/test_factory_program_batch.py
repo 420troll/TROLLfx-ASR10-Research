@@ -34,7 +34,11 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
             "active_program_words": 10, "active_program_sha256": program_sha,
             "sample_rate_hz": 29761.895, "status": "validated",
             "pipeline_reset_acknowledged": True,
-            "host_commit_match": {"verified": True},
+            "host_commit_match": {"verified": True, "active_words": 10},
+            "files": {"run-checkpoint.esp": digest(checkpoint),
+                      "firmware-events.log": digest(history),
+                      "firmware-schedule.csv": digest(schedule)},
+            "firmware_schedule": {"count": 1, "sha256": digest(schedule)},
             "serial_route": {"host_serial": 72,
                              "configured_input_ports": [2],
                              "configured_output_ports": [1]},
@@ -86,6 +90,14 @@ def main() -> int:
         broken = root / "broken-assets"
         broken_index = fixture(broken, range(1, 50))
         invoke(broken_index, root / "broken-generated", False)
+        symlink_root = root / "symlink-assets"
+        symlink_index = fixture(symlink_root)
+        checkpoint = symlink_root / "packages/ROM-01/run-checkpoint.esp"
+        external_copy = root / "checkpoint-copy.esp"
+        external_copy.write_bytes(checkpoint.read_bytes())
+        checkpoint.unlink()
+        checkpoint.symlink_to(external_copy)
+        invoke(symlink_index, root / "symlink-generated", False)
         # And digest tampering must fail before producing plugin sources.
         changed = index.read_text().replace("EFFECT 1", "EDITED 1", 1)
         index.write_text(changed)

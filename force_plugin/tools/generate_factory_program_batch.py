@@ -26,9 +26,11 @@ def under(root: Path, relative: str) -> Path:
     p = Path(relative)
     if p.is_absolute() or ".." in p.parts:
         raise ValueError("provider index contains an unsafe asset path")
-    unresolved = root / p
-    if unresolved.is_symlink():
-        raise ValueError("provider asset must not be a symlink")
+    unresolved = root
+    for part in p.parts:
+        unresolved = unresolved / part
+        if unresolved.is_symlink():
+            raise ValueError("provider asset path must not traverse symlinks")
     resolved = unresolved.resolve(strict=True)
     resolved.relative_to(root.resolve(strict=True))
     if not resolved.is_file() or resolved.is_symlink():
@@ -61,13 +63,21 @@ def parse_index(index: Path) -> list[dict]:
                 raise ValueError(f"provider index digest mismatch for slot {slot}")
         metadata = json.loads(manifest.read_text(encoding="utf-8"))
         routing = metadata.get("serial_route", {})
+        package_files = metadata.get("files", {})
+        schedule_meta = metadata.get("firmware_schedule", {})
         if (metadata.get("effect_id") != slot or metadata.get("display_name") != cols[1]
                 or metadata.get("active_program_words") != int(cols[2])
                 or metadata.get("active_program_sha256") != cols[4]
                 or float(metadata.get("sample_rate_hz", 0)) != float(cols[5])
                 or metadata.get("status") not in (None, "validated")
                 or not metadata.get("pipeline_reset_acknowledged", False)
-                or not metadata.get("host_commit_match", {}).get("verified", False)):
+                or not metadata.get("host_commit_match", {}).get("verified", False)
+                or metadata.get("host_commit_match", {}).get("active_words") != int(cols[2])
+                or package_files.get(Path(cols[8]).name) != cols[9]
+                or package_files.get(Path(cols[10]).name) != cols[11]
+                or package_files.get(Path(cols[12]).name) != cols[13]
+                or schedule_meta.get("count") != int(cols[14])
+                or schedule_meta.get("sha256") != cols[13]):
             raise ValueError(f"trusted package manifest disagrees with index for slot {slot}")
         inputs, outputs = routing.get("configured_input_ports"), routing.get("configured_output_ports")
         if (routing.get("host_serial") is None or len(inputs or []) != 1
