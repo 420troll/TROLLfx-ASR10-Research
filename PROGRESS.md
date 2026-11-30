@@ -1,15 +1,15 @@
 # Common Production Engine — Progress Tracker
 
-Last updated: 2026-11-30 02:52 UTC
+Last updated: 2026-11-30 02:53 UTC
 Current task: M3 common runtime cleanup and definition-driven batch input generation; no additional standalone effect development.
-Latest completed source commit: `1b88845` (diagnostics isolation and its progress record); the batch definition generator has passed the existing two-definition fixtures and awaits its source checkpoint.
+Latest completed source commit: `57b52c9` (batch definition generation and machine-readable build plan).
 Developer readiness: M1 COMPLETE for starting isolated Codex 2 integration after this documentation checkpoint is pushed.
 Hardware testing readiness: M2 COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) both passed user Force hardware testing.
 Production readiness: NOT READY; HALL and diagnostic code still remains in common ES5510 source.
 Current blockers: none for the hardware-approved builds. The diagnostics switch passes native runtime tests in both modes; no ARM plugin package has been rebuilt because approved packages must remain frozen. M3 still needs evidence-backed HALL runtime separation, common build/packaging orchestration, mapping schema growth, library-scale validation, and Force CPU/RSS measurements.
 Next planned task: connect the generated batch plan to a shared SDK build/package orchestrator, then split HALL-only runtime paths with regression coverage.
 Branch: `feature/common-production-engine-v1`
-Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`.
+Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`, `57b52c9`.
 Working tree: source committed; immutable candidate artifacts are local and untracked under `force_plugin/dist/candidates/`.
 
 Percentages are estimates of each checkpoint's stated scope, not release-readiness scores.
@@ -49,10 +49,10 @@ Automatic parameter/UI registration and CPU optimization are useful next steps b
 
 - **M1 — Developer Ready: COMPLETE.** Codex 2 can begin isolated integration using the published provider/runtime/adapter contracts and `docs/CODEX2_HANDOFF.md`. HALL-specific and diagnostic cleanup is explicitly not represented as complete.
 - **M2 — Hardware Ready: COMPLETE.** User tested ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) on the Force and approved both; exact binaries, package archives, hashes and source tags are recorded.
-- **M3 — Production Ready: IN PROGRESS (52%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation, and a batch tool validates them and produces a machine-readable build plan. Production builders select a diagnostics-free trace/snapshot path and runtime tests pass in both modes. HALL isolation, SDK batch orchestration, broader definition coverage and target CPU/RSS measurement remain.
+- **M3 — Production Ready: IN PROGRESS (53%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation, and a batch tool validates them and produces a machine-readable build plan. Production builders select a diagnostics-free trace/snapshot path and runtime tests pass in both modes. HALL isolation, SDK batch orchestration, broader definition coverage and target CPU/RSS measurement remain.
 
 ## Current overall estimate
 
-**Approximately 73% complete** for the requested Common Production Engine V1 scope. M1 and M2 are complete. Definition-driven registration/UI feeds two existing effect build paths, a batch plan is generated from those definitions, and research trace setup is excluded from plugin builds. M3 still needs HALL runtime separation, unified packaging, scalable mapping definitions, and CPU/memory evidence.
+**Approximately 74% complete** for the requested Common Production Engine V1 scope. M1 and M2 are complete. Definition-driven registration/UI feeds two existing effect build paths, a batch plan is generated from those definitions, and research trace setup is excluded from plugin builds. M3 still needs HALL runtime separation, unified packaging, scalable mapping definitions, and CPU/memory evidence.
 
 Estimated remaining effort: roughly **3–6 focused engineering days**, chiefly for runtime separation, definition-driven generation, batch build/package tooling and production measurements.
