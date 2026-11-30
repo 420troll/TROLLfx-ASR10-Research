@@ -94,3 +94,20 @@ Unresolved work before ROM-10 listening candidate: recover the handler math or
 full tables for all 14 directly writing controls, trace feedback's indirect
 effect, recover modulation destinations/cadence, and verify non-default bus
 mix response with isolated routed audio.
+
+## Provisional mix handler added after table extraction attempt
+
+The local Ghidra-seeded OS segment maps at `0xFFF80000`; its payload ends at
+`0xFFFAFC00`, before tables `0xFFFBAA02` and `0xFFFBAB02`. The emulator's
+local split low/high ROMs are boot ROM, not the running OS address space. The
+four handler bodies confirm word indexing, 16-bit reads, an 8-bit left shift,
+then a second complementary lookup at index `0xFE - 2*raw`. Direct lookup uses
+`2*raw`. The shared implementation is
+`include/trollfx/rom10_mix_coefficients.hpp`.
+
+The module preserves the available captures at raw 25/26 for BUS1/BUS2/BUS3,
+and raw 50/51 for CHORUS MIX. Between/beyond those knots the current monotonic
+piecewise-linear lookup is **provisional**, uses bounded endpoint values, and
+is for listening tests only. It is not a recovered firmware table. Replace
+the provisional knots with directly extracted table words when the OS runtime
+memory image is accessible.
