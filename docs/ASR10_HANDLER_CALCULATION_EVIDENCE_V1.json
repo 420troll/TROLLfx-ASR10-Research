@@ -5,7 +5,7 @@
     "firmware": "ASR-10 OS 3.53",
     "method": "normal factory editor; matched idle and 350->351->350 edits; bounded instruction trace around edits",
     "runner": "tools/parameter_controls/run_display_driven_probe.py",
-      "private_report_sha256": "809e4a517263355010517588a58bc74f9de4b2579f4961d2164a0aaad54bf457",
+    "private_report_sha256": "809e4a517263355010517588a58bc74f9de4b2579f4961d2164a0aaad54bf457",
     "private_trace_sha256": {
       "rom04_up": "cdd660e49df6b6de5a1e47384bfb0fa33a54442205cf7c284bc0a0221b2dbcd3",
       "rom04_restore": "f0dc296e19642c28ef080d55221244cba7adfa9a6d7b36a041fe83da8f384d15",
@@ -30,12 +30,27 @@
       "handler_table": "0x8048",
       "handler_pc": "0xfff979cc",
       "input_word": 350,
-      "operation_arguments": {"destination_gpr": "0x0b", "addend": 0},
+      "operation_arguments": {
+        "destination_gpr": "0x0b",
+        "addend": 0
+      },
       "executed_arithmetic": "signed input * 30; add operation addend; add 1; shift left 8",
       "samples": [
-        {"display_ms": 350, "gpr": "0x0b", "value24": "0x290500"},
-        {"display_ms": 351, "gpr": "0x0b", "value24": "0x292300"},
-        {"display_ms": 350, "gpr": "0x0b", "value24": "0x290500"}
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x290500"
+        },
+        {
+          "display_ms": 351,
+          "gpr": "0x0b",
+          "value24": "0x292300"
+        },
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x290500"
+        }
       ],
       "classification": "verified handler arithmetic at captured points; not a full-domain mapping"
     },
@@ -49,17 +64,203 @@
       "handler_table": "0x8048",
       "handler_pc": "0xfff979e0",
       "input_word": 350,
-      "operation_arguments": {"destination_gpr": "0x0b", "addend": 0},
+      "operation_arguments": {
+        "destination_gpr": "0x0b",
+        "addend": 0
+      },
       "executed_arithmetic": "signed input * 44; add operation addend; add 1; shift left 8",
       "samples": [
-        {"display_ms": 350, "gpr": "0x0b", "value24": "0x3c2900"},
-        {"display_ms": 351, "gpr": "0x0b", "value24": "0x3c5500"},
-        {"display_ms": 350, "gpr": "0x0b", "value24": "0x3c2900"}
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x3c2900"
+        },
+        {
+          "display_ms": 351,
+          "gpr": "0x0b",
+          "value24": "0x3c5500"
+        },
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x3c2900"
+        }
       ],
       "classification": "verified handler arithmetic at captured points; not a full-domain mapping"
     }
   ],
   "shared_handler_families": [
+    {
+      "family_id": "selector-09-eq-bass-frequency-pair",
+      "firmware": "ASR-10 OS 3.53",
+      "parameter": "BASS FC",
+      "operation_stream_word": "0x0900123c",
+      "selector": "0x09",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a0a",
+      "ordered_destination_gprs": [
+        "0x57",
+        "0x58"
+      ],
+      "observations": [
+        {
+          "slot": 49,
+          "factory_name": "PARAM EQ",
+          "variation": 1,
+          "display_transition_hz": "100->101->100",
+          "gpr_0x57": [
+            "0x7d5e06",
+            "0x7d574a",
+            "0x7d5e06"
+          ],
+          "gpr_0x58": [
+            "0x82a1fa",
+            "0x82a8b6",
+            "0x82a1fa"
+          ],
+          "up_delta24": [
+            -1724,
+            1724
+          ]
+        },
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "variation": 1,
+          "display_transition_hz": "200->201->200",
+          "gpr_0x57": [
+            "0x7abc70",
+            "0x7ab5b4",
+            "0x7abc70"
+          ],
+          "gpr_0x58": [
+            "0x854390",
+            "0x854a4c",
+            "0x854390"
+          ],
+          "up_delta24": [
+            -1724,
+            1724
+          ]
+        },
+        {
+          "slot": 33,
+          "factory_name": "EQ+CHOR+DDL",
+          "variation": 1,
+          "display_transition_hz": "120->121->120",
+          "gpr_0x57": [
+            "0x7cd74f",
+            "0x7cd092",
+            "0x7cd74f"
+          ],
+          "gpr_0x58": [
+            "0x8328b1",
+            "0x832f6e",
+            "0x8328b1"
+          ],
+          "up_delta24": [
+            -1725,
+            1725
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "0bf328808be2a838ac88d14686ecf66ebacf191c6cabd8a8e346030053fd97d0"
+        },
+        {
+          "slot": 34,
+          "factory_name": "EQ+VIBR+DDL",
+          "variation": 1,
+          "display_transition_hz": "200->201->200",
+          "gpr_0x57": [
+            "0x7abc70",
+            "0x7ab5b4",
+            "0x7abc70"
+          ],
+          "gpr_0x58": [
+            "0x854390",
+            "0x854a4c",
+            "0x854390"
+          ],
+          "up_delta24": [
+            -1724,
+            1724
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "1d8e469234d367131084262b253a7791b85c4ef2c68eccca1b350489f5a984c9"
+        },
+        {
+          "slot": 35,
+          "factory_name": "EQ+FLNGR+DDL",
+          "variation": 1,
+          "display_transition_hz": "500->501->500",
+          "gpr_0x57": [
+            "0x732964",
+            "0x7322fe",
+            "0x732964"
+          ],
+          "gpr_0x58": [
+            "0x8cd69c",
+            "0x8cdd02",
+            "0x8cd69c"
+          ],
+          "up_delta24": [
+            -1638,
+            1638
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "57471cde35bbba5e9e5e2b4f789cbc54c425890e7a34ea0e38284aae90216a74"
+        },
+        {
+          "slot": 36,
+          "factory_name": "EQ+TREM+DDL",
+          "variation": 1,
+          "display_transition_hz": "193->194->193",
+          "gpr_0x57": [
+            "0x7aeb97",
+            "0x7ae4da",
+            "0x7aeb97"
+          ],
+          "gpr_0x58": [
+            "0x851469",
+            "0x851b26",
+            "0x851469"
+          ],
+          "up_delta24": [
+            -1725,
+            1725
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "92ca84feea7cea86705b7dfe3c7a8d53534b3e17bdd9e0de3a80a0c0faf030f6"
+        }
+      ],
+      "common_handler_evidence": "Slots 33-36, 42 and 49 use selector 0x09 and handler 0xFFF97A0A for BASS FC; writes go to ordered GPRs 0x57 and 0x58. Slots 33-36 also have matching register-commit and DSP-use evidence. Shared dispatch is verified, but a complete shared coefficient curve is not.",
+      "private_report_sha256": "19eece20be4089968f7085ac5c7119fb1e16b9ee7fbccdeebe7ada3e79d9e005",
+      "private_source_transaction_sha256": {
+        "rom49": "aa24c9914aaf74db87e93053ac5979c8643047f12043368354d36450388cb23a",
+        "rom42": "747287be810aee72420bd905cf46018e010f88b4556780230af75eabfba7ae93"
+      },
+      "limitations": [
+        "Only one adjacent frequency step was compared per effect; coefficient delta varies by sampled frequency.",
+        "The helper reads ROM/table data, but the coefficient lookup responsible for this transform has not been isolated.",
+        "No full-domain frequency curve or universal affine mapping is established.",
+        "DSP commit/use is confirmed for slots 33-36, not for every listed effect; first-use fidelity remains limited to the captured transactions."
+      ],
+      "classification": "shared selector and handler confirmed across slots 33-36, 42 and 49; complementary pair and DSP use verified for 33-36; full transform not recovered",
+      "helper_pc_evidence": {
+        "address": "0xfff884be",
+        "observed_in_slots": [
+          36,
+          42,
+          49
+        ],
+        "not_seen_in_slots": [
+          33,
+          34,
+          35
+        ],
+        "interpretation": "Its role may be downstream or dependent on capture-window coverage; it is not yet established as required for every BASS FC transform."
+      },
+      "additional_scan_report_sha256": "2949a9e40764414672e4571e5f4214e1435885caccb0a156a14cb3761c21cb70"
+    },
     {
       "family_id": "selector-09-compressor-ratio-coefficient-table",
       "firmware": "ASR-10 OS 3.53",
@@ -70,9 +271,24 @@
       "lookup_index_expression": "raw_parameter_byte * 2; read 16-bit word then following byte to assemble 24-bit coefficient",
       "destination_gpr": "0x8b",
       "observed_rom42_points": [
-        {"display": "4/1", "raw_index": "0x15", "table_address": "0xfffb599c", "coefficient": "0x1fffff"},
-        {"display": "5/1", "raw_index": "0x16", "table_address": "0xfffb599e", "coefficient": "0x199999"},
-        {"display": "10/1", "raw_index": "0x1b", "table_address": "0xfffb59a8", "coefficient": "0x0ccccc"}
+        {
+          "display": "4/1",
+          "raw_index": "0x15",
+          "table_address": "0xfffb599c",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "display": "5/1",
+          "raw_index": "0x16",
+          "table_address": "0xfffb599e",
+          "coefficient": "0x199999"
+        },
+        {
+          "display": "10/1",
+          "raw_index": "0x1b",
+          "table_address": "0xfffb59a8",
+          "coefficient": "0x0ccccc"
+        }
       ],
       "full_selectable_domain_crosscheck": {
         "raw_indices": "0..34",
@@ -83,19 +299,82 @@
         "evidence_artifact": "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json"
       },
       "cross_effect_runtime_confirmation": [
-        {"slot": 46, "factory_name": "DE-ESSER", "variation": 1, "display": "10/1", "raw_index": "0x1b", "coefficient": "0x0ccccc", "selector": "0x09", "handler_pc": "0xfff97a0a"},
-        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "variation": 1, "display": "40/1", "raw_index": "0x21", "coefficient": "0x033333", "selector": "0x09", "handler_pc": "0xfff97a0a"}
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "variation": 1,
+          "display": "10/1",
+          "raw_index": "0x1b",
+          "coefficient": "0x0ccccc",
+          "selector": "0x09",
+          "handler_pc": "0xfff97a0a"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "variation": 1,
+          "display": "40/1",
+          "raw_index": "0x21",
+          "coefficient": "0x033333",
+          "selector": "0x09",
+          "handler_pc": "0xfff97a0a"
+        }
       ],
       "cross_effect_os_capture_anchors": [
-        {"slot": 42, "factory_name": "EQ+COMPRESSOR", "display": "4/1", "coefficient": "0x1fffff"},
-        {"slot": 46, "factory_name": "DE-ESSER", "display": "4/1", "coefficient": "0x1fffff"},
-        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "display": "4/1", "coefficient": "0x1fffff"},
-        {"slot": 42, "factory_name": "EQ+COMPRESSOR", "display": "5/1", "coefficient": "0x199999"},
-        {"slot": 46, "factory_name": "DE-ESSER", "display": "5/1", "coefficient": "0x199999"},
-        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "display": "5/1", "coefficient": "0x199999"},
-        {"slot": 42, "factory_name": "EQ+COMPRESSOR", "display": "10/1", "coefficient": "0x0ccccc"},
-        {"slot": 46, "factory_name": "DE-ESSER", "display": "10/1", "coefficient": "0x0ccccc"},
-        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "display": "10/1", "coefficient": "0x0ccccc"}
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "display": "4/1",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "display": "4/1",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "display": "4/1",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "display": "5/1",
+          "coefficient": "0x199999"
+        },
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "display": "5/1",
+          "coefficient": "0x199999"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "display": "5/1",
+          "coefficient": "0x199999"
+        },
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "display": "10/1",
+          "coefficient": "0x0ccccc"
+        },
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "display": "10/1",
+          "coefficient": "0x0ccccc"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "display": "10/1",
+          "coefficient": "0x0ccccc"
+        }
       ],
       "private_report_sha256": "411ce1790bc57c83816eae6415c2af4b5bc057a00f494530f09219efb92a3ac0",
       "private_trace_sha256": {
@@ -119,14 +398,54 @@
       "handler_pc": "0xfff97a4e",
       "lookup_table_base": "0xfff856d6",
       "lookup_index_expression": "raw_parameter_byte * 2",
+      "coefficient_expansion": "zero_extend_16_bit_table_word_to_24_bits",
       "interpolation": false,
       "observed_points": [
-        {"display": 20, "raw": "0x14", "coefficient": "0x0003d7"},
-        {"display": 21, "raw": "0x15", "coefficient": "0x00049c"}
+        {
+          "display": 20,
+          "raw": "0x14",
+          "coefficient": "0x0003d7"
+        },
+        {
+          "display": 21,
+          "raw": "0x15",
+          "coefficient": "0x00049c"
+        }
       ],
+      "full_domain_validation": {
+        "legal_display_range": "0..99",
+        "table_entries": 100,
+        "words_strictly_increasing_and_unique": true,
+        "normal_os_transactions_exactly_match_table": {
+          "ROM-07 PHASE RATE": true,
+          "ROM-08 FLANGE RATE": true
+        },
+        "tested_variations": [
+          1
+        ],
+        "evidence_artifact": "docs/ASR10_ROM07_08_RATE_TABLE_V1.json",
+        "table_slice_sha256": "d0e783c5da7e386371220942f237b36235825783fb10dae456bdb114554f5d90"
+      },
       "effects": [
-        {"slot": 7, "factory_name": "PHASER", "variation": 1, "control": "PHASE RATE", "ordered_destinations": ["0x8e"]},
-        {"slot": 8, "factory_name": "FLANGER", "variation": 1, "control": "FLANGE RATE", "ordered_destinations": ["0x85", "0x84"]}
+        {
+          "slot": 7,
+          "factory_name": "PHASER",
+          "variation": 1,
+          "control": "PHASE RATE",
+          "ordered_destinations": [
+            "0x8e"
+          ]
+        },
+        {
+          "slot": 8,
+          "factory_name": "FLANGER",
+          "variation": 1,
+          "control": "FLANGE RATE",
+          "ordered_destinations": [
+            "0x85",
+            "0x84"
+          ]
+        }
       ],
       "matched_no_edit_host_writes": 0,
       "sanitized_report_sha256": "77b40e72b23269e0c9c9e0379a59ca73709c41bdf62e2648f888adf4e856196b",
@@ -135,8 +454,9 @@
         "rom08": "b7e05b5fa38cef1fecca8775ee25fe247d7c3db73d30c997108cb6c9b3ade73f"
       },
       "limitations": [
-        "Only raw indices 0x14 and 0x15 were correlated to display values in both effects.",
-        "Full table extent, legal raw domain, display-to-raw conversion and variation dependencies remain under investigation.",
+        "The complete 0..99 display-to-output table is verified in variation 1 only; other variations' operation streams were not live-tested.",
+        "Direct A6 raw-state correlation was captured at 20 and 21; full-domain raw/display identity follows from the UI sweep matching a unique, strictly increasing table.",
+        "The handler has no bounds check; only the documented legal range 0..99 is claimed.",
         "Periodic GPR 0x86 activity occurs outside this selector handler; its producer and function remain unknown."
       ],
       "classification": "same handler and lookup table verified at two adjacent points; full-domain equivalence unverified"

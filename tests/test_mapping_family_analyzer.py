@@ -71,7 +71,21 @@ def main() -> int:
     assert any(x["parameter_id"] == "low_freq_decay" and
                x["display_name"] == "LOW FREQ DECAY"
                for x in MODULE.pair_relations([(Path("lfd.json"), lfd_capture)]))
-    print("MAPPING_FAMILY_ANALYZER_TEST_PASS signed24=wrap-safe order=preserved hypotheses_only=true")
+    rate = json.loads((ROOT / "docs/ASR10_ROM07_08_RATE_TABLE_V1.json").read_text())
+    assert len(rate["entries"]) == 100
+    words = [int(entry["table_word"], 16) for entry in rate["entries"]]
+    assert words == sorted(set(words))
+    for index, entry in enumerate(rate["entries"]):
+        assert entry["raw_index"] == entry["display_value"] == index
+        word = int(entry["table_word"], 16)
+        assert int(entry["emitted_value24"], 16) == word
+    assert all(rate["validation"]["full_domain_matches_normal_os_transactions"].values())
+    ratio = json.loads((ROOT / "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json").read_text())
+    ratio_points = ratio["effects"][0]["parameters"][0]["points"]
+    assert len(ratio_points) == 35
+    assert [x["raw_index"] for x in ratio_points] == list(range(35))
+    assert len(ratio["cross_effect_runtime_evidence"]) == 2
+    print("MAPPING_FAMILY_ANALYZER_TEST_PASS signed24=wrap-safe order=preserved lookup_entries=100+35 groups_hypotheses_only=true")
     return 0
 
 

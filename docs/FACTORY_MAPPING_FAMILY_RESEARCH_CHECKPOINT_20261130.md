@@ -42,15 +42,29 @@ and the source capture artifacts cited below.
   directly traced from A6; the invalid-index guard remains unknown. Details and hashes are in
   [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json);
   cross-effect panel report: `/tmp/trollfx_ratio_cross_effect_4647.md`.
+- **BASS FC / EQ frequency pair:** existing transaction records show ROM-33
+  through ROM-36, ROM-42 and ROM-49 use selector `0x09` → handler
+  `0xFFF97A0A`, writing ordered complementary GPRs `0x57/0x58`. For ROM-33
+  through ROM-36 the exact commits are also matched to first DSP-use values.
+  The measured 1-Hz deltas differ (`0x6BC`, `0x6BD`, `0x666` by sampled
+  point), so the shared handler does not justify a single linear coefficient
+  increment. Helper `0xFFF884BE` is present in recorded events for slots
+  36/42/49, but not slots 33–35; do not call it a universal BASS FC helper
+  yet. Hashes and reversible anchors are in
+  [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json).
 - **ROM-07/08 PHASER/FLANGER RATE:** the previously missed dispatch window is
   now captured. Both controls use selector `0x0B`, handler `0xFFF97A4E` and
   word lookup table `0xFFF856D6`; raw `0x14/0x15` returns `0x03D7/0x049C`.
   PHASER writes GPR `0x8E`; FLANGER applies the same lookup result to GPRs
-  `0x85` then `0x84`. There is no interpolation in the captured handler.
-  This verifies shared handler/table behavior at these points; the full
-  domain and variation dependencies remain open. Periodic GPR `0x86` traffic
-  is outside this handler and remains unassociated. Hash-bound evidence is
-  in [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json).
+  `0x85` then `0x84`. The full 100-entry table is recovered and all UI values
+  0–99 in variation 1 for both effects matched the table exactly in both
+  directions. The direct lookup has no interpolation and emits the 16-bit
+  table word zero-extended to 24 bits. Raw/display identity is supported for
+  the tested variation-1 domains; operation streams in other variations were
+  not live-tested. Periodic GPR `0x86` traffic is outside this handler and
+  remains unassociated. Table and provenance are in
+  [`ASR10_ROM07_08_RATE_TABLE_V1.json`](ASR10_ROM07_08_RATE_TABLE_V1.json);
+  handler evidence is in [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json).
 - **HALL/ROOM LOW FREQ DECAY:** a matched OS edit trace at HALL DECAY 50/raw
   `0x40` shows selector `0x05` → handler `0xFFF97922`; GPR `0x5B` changes
   with LFD while the HALL companion group is refreshed. The HALL handler
@@ -102,15 +116,15 @@ and are not 594 independent DSP controls.
 2. Trace HALL LFD negative and positive display conversion from raw mutation
    through arithmetic at multiple DECAY values and both edit orders. Keep the
    DECAY-99 saturation result as a boundary-specific fact.
-3. Extract and validate the full selector-0B lookup table and determine the
-   display/raw domain plus effect/variation destination arguments for
-   PHASER/FLANGER RATE.
+3. Check operation-stream destinations and variation behavior for the
+   recovered selector-0B rate table, then test another modulation control
+   only if existing captures identify a promising shared selector/table.
 4. Extend delay-time traces to range limits and DSP operand use. The exact
    350/351 arithmetic is established for the two handlers; do not substitute
    nominal sample rates for their observed constants.
-5. Repeat ROM-49 signed-pair anchors on another documented bass-frequency
-   control, while separating coefficient sign pairing from frequency
-   conversion.
+5. Trace the BASS FC helper/table reads on ROM-33 or ROM-34 and compare the
+   varying frequency steps against a second point; keep complementary-pair
+   behavior separate from the nonlinear frequency conversion.
 
 Use initialized checkpoints and bounded traces. Do not repeat all-50 editor
 discovery or infer shared routines from names, adjacent deltas or sparse

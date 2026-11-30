@@ -1,10 +1,10 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 09:29 UTC
+Last updated: 2026-11-30 09:36 UTC
 Branch: `feature/common-production-engine-v1`
 Current task: preserve the completed current-source all-50 program-only batch, then continue original OS conversion-family recovery. The reset-corrected SDK build completed 50 native/ARM32/ARM64 packages in 1165.52 seconds with zero failures; all 50 package checksum inventories and source/slot bindings were independently verified. The generator is reproducible and supports slot selection, live progress and verified resume. The V2+V5 evidence analyzer reports signed transitions and multi-point pair invariants without promoting hypotheses.
-Latest pipeline implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest research checkpoint: `968be0e5189b8b2275249467150d9a12fc2cfd45`. COMP RATIO now has a 35-choice selector-09 lookup, verified against all recorded ROM-42 GPR values and runtime traces on ROM-42/46/47 at representative choices. HALL LFD has a 396-transition restored sweep summary, 128 raw codes and 29 direction-dependent labels; positive packing is established, negative display conversion remains unresolved. Evidence is hash-bound in the machine-readable capture artifacts; proprietary firmware bytes and raw logs remain private.
-Next checkpoint: complete selector-0B RATE table extraction, finish the bounded EQ coefficient-pair trace, and determine whether the negative HALL LFD quantizer can be reconstructed from the current capture set without a new broad sweep.
+Latest pipeline implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest published research checkpoint: `fcf303e610efd3436ac98c853275e89e5b964446`. ROM-42 COMP RATIO has a 35-choice selector-09 table matching every captured output and direct handler-path confirmations on ROM-42/46/47. PHASER/FLANGER RATE has a 100-entry table matching both effects' complete variation-1 UI sweeps in both directions. BASS FC uses selector-09 / handler `0xFFF97A0A` across slots 33–36, 42 and 49, with complementary GPRs `0x57/0x58`; measured deltas vary, so no single linear curve is claimed. A test caught and corrected an evidence-format mistake: RATE table words are zero-extended, while ratio words use a distinct byte-replication expansion.
+Next checkpoint: publish the complete RATE table and expanded BASS FC cross-effect evidence; determine the selector-0B variations and investigate the BASS FC helper/table reads. HALL negative LFD conversion remains unresolved.
 
 ## Status
 

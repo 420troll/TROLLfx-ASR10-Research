@@ -1,0 +1,747 @@
+{
+  "schema": "openasr-selector-0b-rate-table-v1",
+  "firmware_context": "ASR-10 v1.5 paired boot ROM mapped big-endian 68000 at FFF80000; OS 3.53 disk used in normal-edit trace",
+  "handler_address": "0xFFF97A4E",
+  "dispatcher": "0x000071C2",
+  "handler_selector": "0x0B",
+  "handler_table_address": "0x00008048",
+  "handler_table_entry": "0x00008074",
+  "lookup_address": "0xFFF856D6",
+  "range_basis": "documented legal display range 0..99 for ROM-07 PHASE RATE and ROM-08 FLANGE RATE; exact extracted 100-word legal-domain slice. No bounds check in handler; values outside documented range are not asserted legal.",
+  "table_entry_count": 100,
+  "input_interpretation": "The handler uses the stored parameter byte directly as raw table index (raw*2). The complete variation-1 UI sequence 0..99 matched every table output in both effects; 20/0x14 and 21/0x15 were additionally traced directly from A6. The full raw/display identity is therefore confirmed for the tested variation-1 UI domain, while direct A6 capture was not performed for every individual value.",
+  "handler_inputs": "Raw parameter byte and operation-stream destination byte(s). No variation-specific argument is read by this handler. Variations have different stored defaults and may have different operation streams/destinations.",
+  "rom_mapping": "68000 big-endian byte lanes: even address byte from HI ROM, odd address byte from LO ROM; interleaved image base FFF80000. Handler opcode bytes at FFF97A4E match the runtime trace.",
+  "rom_inputs": {
+    "asr-65e0-hi-1.5b.bin": {
+      "size": 131072,
+      "sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    },
+    "asr-648c-lo-1.5b.bin": {
+      "size": 131072,
+      "sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc"
+    },
+    "os353.img": {
+      "sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9"
+    }
+  },
+  "rate_destinations": {
+    "ROM-07 PHASER+REVERB": "0x8E",
+    "ROM-08 FLANGER+REVERB": [
+      "0x85",
+      "0x84"
+    ]
+  },
+  "entries": [
+    {
+      "raw_index": 0,
+      "display_value": 0,
+      "table_word": "0x0027",
+      "emitted_value24": "0x000027"
+    },
+    {
+      "raw_index": 1,
+      "display_value": 1,
+      "table_word": "0x0029",
+      "emitted_value24": "0x000029"
+    },
+    {
+      "raw_index": 2,
+      "display_value": 2,
+      "table_word": "0x002C",
+      "emitted_value24": "0x00002C"
+    },
+    {
+      "raw_index": 3,
+      "display_value": 3,
+      "table_word": "0x002E",
+      "emitted_value24": "0x00002E"
+    },
+    {
+      "raw_index": 4,
+      "display_value": 4,
+      "table_word": "0x0031",
+      "emitted_value24": "0x000031"
+    },
+    {
+      "raw_index": 5,
+      "display_value": 5,
+      "table_word": "0x0034",
+      "emitted_value24": "0x000034"
+    },
+    {
+      "raw_index": 6,
+      "display_value": 6,
+      "table_word": "0x0038",
+      "emitted_value24": "0x000038"
+    },
+    {
+      "raw_index": 7,
+      "display_value": 7,
+      "table_word": "0x003C",
+      "emitted_value24": "0x00003C"
+    },
+    {
+      "raw_index": 8,
+      "display_value": 8,
+      "table_word": "0x0042",
+      "emitted_value24": "0x000042"
+    },
+    {
+      "raw_index": 9,
+      "display_value": 9,
+      "table_word": "0x0047",
+      "emitted_value24": "0x000047"
+    },
+    {
+      "raw_index": 10,
+      "display_value": 10,
+      "table_word": "0x004F",
+      "emitted_value24": "0x00004F"
+    },
+    {
+      "raw_index": 11,
+      "display_value": 11,
+      "table_word": "0x0057",
+      "emitted_value24": "0x000057"
+    },
+    {
+      "raw_index": 12,
+      "display_value": 12,
+      "table_word": "0x0062",
+      "emitted_value24": "0x000062"
+    },
+    {
+      "raw_index": 13,
+      "display_value": 13,
+      "table_word": "0x0070",
+      "emitted_value24": "0x000070"
+    },
+    {
+      "raw_index": 14,
+      "display_value": 14,
+      "table_word": "0x0083",
+      "emitted_value24": "0x000083"
+    },
+    {
+      "raw_index": 15,
+      "display_value": 15,
+      "table_word": "0x009D",
+      "emitted_value24": "0x00009D"
+    },
+    {
+      "raw_index": 16,
+      "display_value": 16,
+      "table_word": "0x00C5",
+      "emitted_value24": "0x0000C5"
+    },
+    {
+      "raw_index": 17,
+      "display_value": 17,
+      "table_word": "0x0106",
+      "emitted_value24": "0x000106"
+    },
+    {
+      "raw_index": 18,
+      "display_value": 18,
+      "table_word": "0x0189",
+      "emitted_value24": "0x000189"
+    },
+    {
+      "raw_index": 19,
+      "display_value": 19,
+      "table_word": "0x0312",
+      "emitted_value24": "0x000312"
+    },
+    {
+      "raw_index": 20,
+      "display_value": 20,
+      "table_word": "0x03D7",
+      "emitted_value24": "0x0003D7"
+    },
+    {
+      "raw_index": 21,
+      "display_value": 21,
+      "table_word": "0x049C",
+      "emitted_value24": "0x00049C"
+    },
+    {
+      "raw_index": 22,
+      "display_value": 22,
+      "table_word": "0x0560",
+      "emitted_value24": "0x000560"
+    },
+    {
+      "raw_index": 23,
+      "display_value": 23,
+      "table_word": "0x0625",
+      "emitted_value24": "0x000625"
+    },
+    {
+      "raw_index": 24,
+      "display_value": 24,
+      "table_word": "0x06E9",
+      "emitted_value24": "0x0006E9"
+    },
+    {
+      "raw_index": 25,
+      "display_value": 25,
+      "table_word": "0x07AE",
+      "emitted_value24": "0x0007AE"
+    },
+    {
+      "raw_index": 26,
+      "display_value": 26,
+      "table_word": "0x0873",
+      "emitted_value24": "0x000873"
+    },
+    {
+      "raw_index": 27,
+      "display_value": 27,
+      "table_word": "0x0937",
+      "emitted_value24": "0x000937"
+    },
+    {
+      "raw_index": 28,
+      "display_value": 28,
+      "table_word": "0x09FC",
+      "emitted_value24": "0x0009FC"
+    },
+    {
+      "raw_index": 29,
+      "display_value": 29,
+      "table_word": "0x0AC1",
+      "emitted_value24": "0x000AC1"
+    },
+    {
+      "raw_index": 30,
+      "display_value": 30,
+      "table_word": "0x0B85",
+      "emitted_value24": "0x000B85"
+    },
+    {
+      "raw_index": 31,
+      "display_value": 31,
+      "table_word": "0x0C4A",
+      "emitted_value24": "0x000C4A"
+    },
+    {
+      "raw_index": 32,
+      "display_value": 32,
+      "table_word": "0x0D0E",
+      "emitted_value24": "0x000D0E"
+    },
+    {
+      "raw_index": 33,
+      "display_value": 33,
+      "table_word": "0x0DD3",
+      "emitted_value24": "0x000DD3"
+    },
+    {
+      "raw_index": 34,
+      "display_value": 34,
+      "table_word": "0x0E98",
+      "emitted_value24": "0x000E98"
+    },
+    {
+      "raw_index": 35,
+      "display_value": 35,
+      "table_word": "0x0F5C",
+      "emitted_value24": "0x000F5C"
+    },
+    {
+      "raw_index": 36,
+      "display_value": 36,
+      "table_word": "0x1021",
+      "emitted_value24": "0x001021"
+    },
+    {
+      "raw_index": 37,
+      "display_value": 37,
+      "table_word": "0x10E5",
+      "emitted_value24": "0x0010E5"
+    },
+    {
+      "raw_index": 38,
+      "display_value": 38,
+      "table_word": "0x11AA",
+      "emitted_value24": "0x0011AA"
+    },
+    {
+      "raw_index": 39,
+      "display_value": 39,
+      "table_word": "0x126F",
+      "emitted_value24": "0x00126F"
+    },
+    {
+      "raw_index": 40,
+      "display_value": 40,
+      "table_word": "0x1333",
+      "emitted_value24": "0x001333"
+    },
+    {
+      "raw_index": 41,
+      "display_value": 41,
+      "table_word": "0x13F8",
+      "emitted_value24": "0x0013F8"
+    },
+    {
+      "raw_index": 42,
+      "display_value": 42,
+      "table_word": "0x14BC",
+      "emitted_value24": "0x0014BC"
+    },
+    {
+      "raw_index": 43,
+      "display_value": 43,
+      "table_word": "0x1581",
+      "emitted_value24": "0x001581"
+    },
+    {
+      "raw_index": 44,
+      "display_value": 44,
+      "table_word": "0x1646",
+      "emitted_value24": "0x001646"
+    },
+    {
+      "raw_index": 45,
+      "display_value": 45,
+      "table_word": "0x170A",
+      "emitted_value24": "0x00170A"
+    },
+    {
+      "raw_index": 46,
+      "display_value": 46,
+      "table_word": "0x17CF",
+      "emitted_value24": "0x0017CF"
+    },
+    {
+      "raw_index": 47,
+      "display_value": 47,
+      "table_word": "0x1893",
+      "emitted_value24": "0x001893"
+    },
+    {
+      "raw_index": 48,
+      "display_value": 48,
+      "table_word": "0x1958",
+      "emitted_value24": "0x001958"
+    },
+    {
+      "raw_index": 49,
+      "display_value": 49,
+      "table_word": "0x1A1D",
+      "emitted_value24": "0x001A1D"
+    },
+    {
+      "raw_index": 50,
+      "display_value": 50,
+      "table_word": "0x1AE1",
+      "emitted_value24": "0x001AE1"
+    },
+    {
+      "raw_index": 51,
+      "display_value": 51,
+      "table_word": "0x1BA6",
+      "emitted_value24": "0x001BA6"
+    },
+    {
+      "raw_index": 52,
+      "display_value": 52,
+      "table_word": "0x1C6A",
+      "emitted_value24": "0x001C6A"
+    },
+    {
+      "raw_index": 53,
+      "display_value": 53,
+      "table_word": "0x1D2F",
+      "emitted_value24": "0x001D2F"
+    },
+    {
+      "raw_index": 54,
+      "display_value": 54,
+      "table_word": "0x1DF4",
+      "emitted_value24": "0x001DF4"
+    },
+    {
+      "raw_index": 55,
+      "display_value": 55,
+      "table_word": "0x1EB8",
+      "emitted_value24": "0x001EB8"
+    },
+    {
+      "raw_index": 56,
+      "display_value": 56,
+      "table_word": "0x1F7D",
+      "emitted_value24": "0x001F7D"
+    },
+    {
+      "raw_index": 57,
+      "display_value": 57,
+      "table_word": "0x2042",
+      "emitted_value24": "0x002042"
+    },
+    {
+      "raw_index": 58,
+      "display_value": 58,
+      "table_word": "0x2106",
+      "emitted_value24": "0x002106"
+    },
+    {
+      "raw_index": 59,
+      "display_value": 59,
+      "table_word": "0x21CB",
+      "emitted_value24": "0x0021CB"
+    },
+    {
+      "raw_index": 60,
+      "display_value": 60,
+      "table_word": "0x228F",
+      "emitted_value24": "0x00228F"
+    },
+    {
+      "raw_index": 61,
+      "display_value": 61,
+      "table_word": "0x2354",
+      "emitted_value24": "0x002354"
+    },
+    {
+      "raw_index": 62,
+      "display_value": 62,
+      "table_word": "0x2419",
+      "emitted_value24": "0x002419"
+    },
+    {
+      "raw_index": 63,
+      "display_value": 63,
+      "table_word": "0x24DD",
+      "emitted_value24": "0x0024DD"
+    },
+    {
+      "raw_index": 64,
+      "display_value": 64,
+      "table_word": "0x25A2",
+      "emitted_value24": "0x0025A2"
+    },
+    {
+      "raw_index": 65,
+      "display_value": 65,
+      "table_word": "0x2666",
+      "emitted_value24": "0x002666"
+    },
+    {
+      "raw_index": 66,
+      "display_value": 66,
+      "table_word": "0x272B",
+      "emitted_value24": "0x00272B"
+    },
+    {
+      "raw_index": 67,
+      "display_value": 67,
+      "table_word": "0x27F0",
+      "emitted_value24": "0x0027F0"
+    },
+    {
+      "raw_index": 68,
+      "display_value": 68,
+      "table_word": "0x28B4",
+      "emitted_value24": "0x0028B4"
+    },
+    {
+      "raw_index": 69,
+      "display_value": 69,
+      "table_word": "0x2979",
+      "emitted_value24": "0x002979"
+    },
+    {
+      "raw_index": 70,
+      "display_value": 70,
+      "table_word": "0x2A3D",
+      "emitted_value24": "0x002A3D"
+    },
+    {
+      "raw_index": 71,
+      "display_value": 71,
+      "table_word": "0x2B02",
+      "emitted_value24": "0x002B02"
+    },
+    {
+      "raw_index": 72,
+      "display_value": 72,
+      "table_word": "0x2BC7",
+      "emitted_value24": "0x002BC7"
+    },
+    {
+      "raw_index": 73,
+      "display_value": 73,
+      "table_word": "0x2C8B",
+      "emitted_value24": "0x002C8B"
+    },
+    {
+      "raw_index": 74,
+      "display_value": 74,
+      "table_word": "0x2D50",
+      "emitted_value24": "0x002D50"
+    },
+    {
+      "raw_index": 75,
+      "display_value": 75,
+      "table_word": "0x2E14",
+      "emitted_value24": "0x002E14"
+    },
+    {
+      "raw_index": 76,
+      "display_value": 76,
+      "table_word": "0x2ED9",
+      "emitted_value24": "0x002ED9"
+    },
+    {
+      "raw_index": 77,
+      "display_value": 77,
+      "table_word": "0x2F9E",
+      "emitted_value24": "0x002F9E"
+    },
+    {
+      "raw_index": 78,
+      "display_value": 78,
+      "table_word": "0x3062",
+      "emitted_value24": "0x003062"
+    },
+    {
+      "raw_index": 79,
+      "display_value": 79,
+      "table_word": "0x3127",
+      "emitted_value24": "0x003127"
+    },
+    {
+      "raw_index": 80,
+      "display_value": 80,
+      "table_word": "0x31EC",
+      "emitted_value24": "0x0031EC"
+    },
+    {
+      "raw_index": 81,
+      "display_value": 81,
+      "table_word": "0x32B0",
+      "emitted_value24": "0x0032B0"
+    },
+    {
+      "raw_index": 82,
+      "display_value": 82,
+      "table_word": "0x3375",
+      "emitted_value24": "0x003375"
+    },
+    {
+      "raw_index": 83,
+      "display_value": 83,
+      "table_word": "0x3439",
+      "emitted_value24": "0x003439"
+    },
+    {
+      "raw_index": 84,
+      "display_value": 84,
+      "table_word": "0x34FE",
+      "emitted_value24": "0x0034FE"
+    },
+    {
+      "raw_index": 85,
+      "display_value": 85,
+      "table_word": "0x35C3",
+      "emitted_value24": "0x0035C3"
+    },
+    {
+      "raw_index": 86,
+      "display_value": 86,
+      "table_word": "0x3687",
+      "emitted_value24": "0x003687"
+    },
+    {
+      "raw_index": 87,
+      "display_value": 87,
+      "table_word": "0x374C",
+      "emitted_value24": "0x00374C"
+    },
+    {
+      "raw_index": 88,
+      "display_value": 88,
+      "table_word": "0x3810",
+      "emitted_value24": "0x003810"
+    },
+    {
+      "raw_index": 89,
+      "display_value": 89,
+      "table_word": "0x38D5",
+      "emitted_value24": "0x0038D5"
+    },
+    {
+      "raw_index": 90,
+      "display_value": 90,
+      "table_word": "0x399A",
+      "emitted_value24": "0x00399A"
+    },
+    {
+      "raw_index": 91,
+      "display_value": 91,
+      "table_word": "0x3A5E",
+      "emitted_value24": "0x003A5E"
+    },
+    {
+      "raw_index": 92,
+      "display_value": 92,
+      "table_word": "0x3B23",
+      "emitted_value24": "0x003B23"
+    },
+    {
+      "raw_index": 93,
+      "display_value": 93,
+      "table_word": "0x3BE7",
+      "emitted_value24": "0x003BE7"
+    },
+    {
+      "raw_index": 94,
+      "display_value": 94,
+      "table_word": "0x3CAC",
+      "emitted_value24": "0x003CAC"
+    },
+    {
+      "raw_index": 95,
+      "display_value": 95,
+      "table_word": "0x3D71",
+      "emitted_value24": "0x003D71"
+    },
+    {
+      "raw_index": 96,
+      "display_value": 96,
+      "table_word": "0x4000",
+      "emitted_value24": "0x004000"
+    },
+    {
+      "raw_index": 97,
+      "display_value": 97,
+      "table_word": "0x6000",
+      "emitted_value24": "0x006000"
+    },
+    {
+      "raw_index": 98,
+      "display_value": 98,
+      "table_word": "0x8000",
+      "emitted_value24": "0x008000"
+    },
+    {
+      "raw_index": 99,
+      "display_value": 99,
+      "table_word": "0xA027",
+      "emitted_value24": "0x00A027"
+    }
+  ],
+  "validation": {
+    "strictly_increasing": true,
+    "unique_words": 100,
+    "anchor20": {
+      "observed_lcd": "20",
+      "observed_raw": "0x14",
+      "observed_write": "0x0003D7",
+      "table_word": "0x03D7"
+    },
+    "anchor21": {
+      "observed_lcd": "21",
+      "observed_raw": "0x15",
+      "observed_write": "0x00049C",
+      "table_word": "0x049C"
+    },
+    "endpoint0": {
+      "table_word": "0x0027",
+      "ui_edit_observed": true
+    },
+    "endpoint99": {
+      "table_word": "0xA027",
+      "ui_edit_observed": true
+    },
+    "full_domain_matches_normal_os_transactions": {
+      "ROM-07 PHASE RATE": true,
+      "ROM-08 FLANGE RATE": true,
+      "interpretation": "All legal display values traversed through original UI controls; ordered writes matched the extracted table exactly. ROM-08 emitted each entry to 0x85 then 0x84."
+    }
+  },
+  "limits": [
+    "The byte following legal raw index 99 begins adjacent ROM table data; no unsupported range extension is claimed.",
+    "Full-domain register transactions were matched in variation 1 for both effects; variations 2-4 defaults are catalogued but their operation streams were not independently traced here.",
+    "The selector-0B handler has no explicit bounds check; values beyond documented 0..99 are not validated or included."
+  ],
+  "table_length_interpretation": "100 legal lookup words (raw/display indices 0..99). The handler has no bounds check; the legal limit comes from the documented UI domain. Bytes beyond raw index 99 are excluded as adjacent ROM data and are not claimed as valid RATE states.",
+  "variation_defaults_from_existing_os_inventory": {
+    "ROM-07 PHASE RATE": {
+      "variation_1": 20,
+      "variation_2": 22,
+      "variation_3": 18,
+      "variation_4": 50
+    },
+    "ROM-08 FLANGE RATE": {
+      "variation_1": 20,
+      "variation_2": 25,
+      "variation_3": 10,
+      "variation_4": 50
+    }
+  },
+  "full_domain_live_validation": {
+    "ROM-07 PHASE RATE": {
+      "normal_os_ui_sequence": "variation 1 factory default 20 -> 0 -> 50 -> 99 -> 0, without switching or resetting within the run",
+      "display_markers": {
+        "at_zero": 0,
+        "at_fifty": 50,
+        "at_99": 99,
+        "back_zero": 0
+      },
+      "marker_expected_coefficients": {
+        "at_zero": "0x0027",
+        "at_fifty": "0x1AE1",
+        "at_99": "0xA027",
+        "back_zero": "0x0027"
+      },
+      "every_step_traversed": "All legal values were traversed through normal panel Up/Down actions; per-step ordered host-register writes were compared against the extracted table.",
+      "ordered_sequence_write_count": 219,
+      "ordered_sequence_exact_table_match": true,
+      "ordered_destinations": [
+        "0x8E"
+      ],
+      "unrelated_boot_or_selection_writes_excluded": true,
+      "run_log_sha256": "8e41244919662b47308111ba2dd1e3b83c555bd0274201faa5d7b2213501ede2",
+      "command_sha256": "32be1dbd47c006d520cd9eac0009dd6bd3de43093b4b75f1281f43040d64703e"
+    },
+    "ROM-08 FLANGE RATE": {
+      "normal_os_ui_sequence": "variation 1 factory default 20 -> 0 -> 50 -> 99 -> 0, without switching or resetting within the run",
+      "display_markers": {
+        "at_zero": 0,
+        "at_fifty": 50,
+        "at_99": 99,
+        "back_zero": 0
+      },
+      "marker_expected_coefficients": {
+        "at_zero": "0x0027",
+        "at_fifty": "0x1AE1",
+        "at_99": "0xA027",
+        "back_zero": "0x0027"
+      },
+      "every_step_traversed": "All legal values were traversed through normal panel Up/Down actions; per-step ordered host-register writes were compared against the extracted table.",
+      "ordered_sequence_write_count": 438,
+      "ordered_sequence_exact_table_match": true,
+      "ordered_destinations": [
+        "0x85",
+        "0x84"
+      ],
+      "unrelated_boot_or_selection_writes_excluded": true,
+      "run_log_sha256": "5247e256c11c60424ce5dca30436ee2a8a3c281fc73d2ca0a9528fdc25979cb2",
+      "command_sha256": "9b074c9db604af6f37ad556c14fb334571429aaf2136638aa4a41152532d7b74"
+    }
+  },
+  "firmware_arguments": {
+    "variation_tested": 1,
+    "variation_limit": "Other variation defaults are listed from existing inventory, but this live full-domain test used variation 1 only. Handler lookup takes the raw byte and operation-stream destination(s); no variation argument was observed in the handler."
+  },
+  "provenance_artifacts": {
+    "sanitized_report_sha256": "e3fbdfc9432941896b9489939185045040f4ab9aaca4cfa8f5fe8f91304cc51c",
+    "interleaved_table_slice_sha256": "d0e783c5da7e386371220942f237b36235825783fb10dae456bdb114554f5d90",
+    "raw_firmware_bytes_are_not_included": true,
+    "private_live_logs_are_not_included": true
+  }
+}
