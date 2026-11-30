@@ -1,10 +1,10 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 09:11 UTC
+Last updated: 2026-11-30 09:14 UTC
 Branch: `feature/common-production-engine-v1`
 Current task: preserve the completed current-source all-50 program-only batch, then continue original OS conversion-family recovery. The reset-corrected SDK build completed 50 native/ARM32/ARM64 packages in 1165.52 seconds with zero failures; all 50 package checksum inventories and source/slot bindings were independently verified. The generator is reproducible and supports slot selection, live progress and verified resume. The V2+V5 evidence analyzer reports signed transitions and multi-point pair invariants without promoting hypotheses.
-Latest published implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest pushed progress commit: `07e3193db55f60a79579c3226e9c4fd658cbfc68`. This working checkpoint adds the 35-choice ROM-42 COMP RATIO capture, matched ROM-46/47 ratio anchors, calculation-level ROM-04/05 delay traces, and HALL/ROOM LFD dispatch plus HALL saturation evidence. Targeted analyzer and JSON validation pass; this checkpoint is being committed and pushed next. See [`FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md`](docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md).
-Next checkpoint: commit and publish these evidence updates, then trace raw-state/handler behavior for LFD across DECAY contexts and COMP RATIO beyond the three shared anchors.
+Latest pipeline implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest research/progress checkpoint: `a03899cd6c7831b14856aaeb1e3e632db0edcb9a`. This checkpoint adds the 35-choice ROM-42 COMP RATIO capture, matched ROM-46/47 ratio anchors, calculation-level ROM-04/05 delay traces, and HALL/ROOM LFD dispatch plus HALL saturation evidence. Targeted analyzer, batch plan, and JSON validation pass. See [`FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md`](docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md).
+Next checkpoint: trace LFD raw-state/handler behavior across DECAY contexts, identify the COMP RATIO calculation path, and capture the causative PHASER/FLANGER rate dispatcher window.
 
 ## Status
 
