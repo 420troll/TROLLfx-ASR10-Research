@@ -37,3 +37,5 @@ The old reset implementation reopened and parsed the checkpoint into a temporary
 | SMALL PLATE V0.2 (`TRP1`) | 504,872 bytes; SHA-256 `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7` | 595,880 bytes; SHA-256 `8db4274efb0fb804781aac74601654b6e2d44c646d85a94b793d10bfc7f7dd80` | PASS; all 12 DSP controls produce measured deltas, wet output and Mix response; peak 0.259014 | SDK PASS; two tabs, 13 valid handles; all `SHA256SUMS` entries pass |
 
 Both manifests are bound to source `832b9c3ad39356c454895764645edbf86f41a1ca` and retain `playable:false`. These are experimental mapping/audio checks, not physical approval or proof of original Ensoniq fidelity.
+
+The two packages were installed on the Force in separate, previously absent directories. Post-install package checksum validation passed for every manifest entry; ARM32 hashes match the values in the table. One authorized `acvs.service` restart returned active, and the device reconnected over SSH. Physical browser discovery and listening have not yet been reported.

@@ -1,13 +1,13 @@
 # Common Production Engine — Progress Tracker
 
-Last updated: 2026-11-30 02:16 UTC
-Current task: install the distinct ROOM compatibility and provisional full-range SMALL PLATE experimental candidates for hardware listening.
-Latest completed source commit: `832b9c3ad39356c454895764645edbf86f41a1ca` (published).
+Last updated: 2026-11-30 02:18 UTC
+Current task: preserve the installed candidates and await hardware listening feedback before further engine work.
+Latest completed source commit: `3ae9aed` (documentation checkpoint; source implementation `832b9c3ad39356c454895764645edbf86f41a1ca`, both published).
 Developer readiness: M1 COMPLETE for starting isolated Codex 2 integration after this documentation checkpoint is pushed.
-Hardware testing readiness: PACKAGE READY; fresh candidates passed package and focused native audio checks; installation is authorized and in progress.
+Hardware testing readiness: INSTALLED / READY FOR USER LISTENING; plugin browser discovery and audible behavior require on-device confirmation.
 Production readiness: NOT READY; legacy HALL and diagnostic code remains in the common runtime.
-Current blockers: none before install; physical audition remains pending. Small Plate extrapolations are provisional and explicitly not original-fidelity claims.
-Next planned task: copy both verified packages to distinct native SDK plugin directories, verify installed hashes/resources, restart `acvs.service` once, and confirm host recovery.
+Current blockers: none for this checkpoint. Physical plugin visibility and listening are pending. Small Plate extrapolations are provisional and explicitly not original-fidelity claims.
+Next planned task: user listens to ROOM Shared V0.2 and SMALL PLATE V0.2 on the Force; then continue common runtime cleanup and definition-driven generation without migrating further approved plugins.
 Branch: `feature/common-production-engine-v1`
 Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`.
 Working tree: source committed; immutable candidate artifacts are local and untracked under `force_plugin/dist/candidates/`.
@@ -32,7 +32,7 @@ Percentages are estimates of each checkpoint's stated scope, not release-readine
 | 14 | SMALL PLATE full-range parameters | COMPLETE (experimental mapping) | 100% | Candidate `0.2.0-candidate-b01c7d358741-20261130T021333.135105Z`; ARM32 SHA `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7`; UID `TRP1` | 13 controls across two tabs, captured anchors plus bounded provisional extrapolation. Focused native audio tests show measurable deltas and safe output. Physical audition pending installation; non-anchor behavior is not claimed original-firmware accurate. |
 | 15 | GitHub publication | COMPLETE | 100% | `origin/feature/common-production-engine-v1` points to `832b9c3` | Candidate provenance and hardware results will be added in the next docs checkpoint. |
 | 16 | Codex 2 developer documentation and handoff | IN PROGRESS | 80% | `docs/COMMON_PRODUCTION_ENGINE_V1.md`, schema, provider, adapter; `7132ab7` | Document final stable APIs after ROOM identity and Small Plate updates; update/push handoff commit. |
-| 17 | Force installation and hardware testing | IN PROGRESS | 75% | Live preflight: ARMv7, `acvs.service` active, 174.4 GiB free, both unique targets absent; preflight read-only | Install two distinct package directories, verify files, perform one authorized restart, confirm service/device recovery. User authorized install/restart for this task. |
+| 17 | Force installation and hardware testing | IN PROGRESS | 85% | Installed ROOM `TRR3` and PLATE `TRP1`; all package checksums pass, installed ARM32 hashes match, one `acvs.service` restart succeeded and SSH reconnected | User to confirm browser discovery and listen. No existing approved plugin directory was replaced. |
 
 ## Minimum prerequisites for Codex 2 to begin
 
@@ -48,7 +48,7 @@ Automatic parameter/UI registration and CPU optimization are useful next steps b
 ## Milestones
 
 - **M1 — Developer Ready: COMPLETE.** Codex 2 can begin isolated integration using the published provider/runtime/adapter contracts and `docs/CODEX2_HANDOFF.md`. HALL-specific and diagnostic cleanup is explicitly not represented as complete.
-- **M2 — Hardware Ready: IN PROGRESS (85%).** Unique ROOM (`TRR3`) and SMALL PLATE (`TRP1`) packages are immutable, hash-verified, SDK validated and pass focused native audio tests. Install/restart and plugin discovery are the remaining gates; user listening is next.
+- **M2 — Hardware Ready: IN PROGRESS (95%).** Unique ROOM (`TRR3`) and SMALL PLATE (`TRP1`) packages are installed and hash-verified after restart. User confirmation of plugin browser discovery and sound remains.
 - **M3 — Production Ready: IN PROGRESS (35%).** The shared runtime path and RT reset safety work, but HALL/diagnostic isolation, definition-driven parameter/UI generation, broad automated builds and measurements remain.
 
 ## Current overall estimate

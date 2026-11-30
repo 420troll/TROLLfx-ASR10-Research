@@ -65,7 +65,14 @@ ROOM and ROM-02 provider implementation was reduced from two 161-line per-effect
 
 The generic runtime still carries legacy HALL control state and methods, and the ES5510 file still has optional research trace code. A future split of the HALL extension from the common runtime and compile-time removal of diagnostic hooks is required before calling the production source minimal. The present deliverable establishes a reusable, safe first common path and a new isolated effect candidate; it is not a mass-production readiness claim.
 
-ROOM/ROM-02 archived manifests retain their original metadata, including historic `physical_force: NOT_RUN`. This sidecar reconciles the later direct user approval without rewriting their archived packages. At the current checkpoint the new ROOM and SMALL PLATE install targets were confirmed absent on the Force; read-only preflight found ARMv7, active `acvs.service`, and 174.4 GiB free. The user's authorization covers installing these two candidates side-by-side and one host restart. The approved installations are excluded from replacement; installation is pending.
+ROOM/ROM-02 archived manifests retain their original metadata, including historic `physical_force: NOT_RUN`. This sidecar reconciles the later direct user approval without rewriting their archived packages. ROOM Shared and SMALL PLATE were installed to distinct new directories after a read-only ARMv7 preflight (174.4 GiB free); all installed package checksum entries and both ARM32 binary hashes match their candidate manifests. One `acvs.service` restart succeeded and SSH reconnected. Existing approved plugin directories were not overwritten. Physical plugin-browser discovery and listening remain for the user to confirm.
+
+Installed paths:
+
+- `/media/SSD250g/VST2 Plugins/TROLLfx - VST - TROLLfx ASR10 ROOM Shared V0.2` (`TRR3`)
+- `/media/SSD250g/VST2 Plugins/TROLLfx - VST - TROLLfx ASR10 PLATE V0.2` (`TRP1`)
+
+If either experimental candidate must be removed, delete only its corresponding directory above and restart `acvs.service`; this does not touch the approved ROOM/HALL/44KHZ/DUAL DELAYS packages.
 
 ## Codex 2 handoff
 
