@@ -80,7 +80,9 @@ int main(int argc, char **argv) {
     uint32_t hex_addr = 0; int hex_len = 0;
     uint32_t table_addr = 0; unsigned table_words = 0; bool table_dump = false;
     uint32_t read_trace_start = 0, read_trace_end = 0; bool read_trace = false;
-    unsigned read_trace_emitted = 0;
+    uint32_t write_trace_start = 0, write_trace_end = 0; bool write_trace = false;
+    double memory_trace_after = 0.0;
+    unsigned read_trace_emitted = 0, write_trace_emitted = 0;
     struct Tone { double t, f, amp, dur; char side; };
     std::vector<Tone> tones;
     struct DTone { double t, f, amp, dur, rate; };
@@ -156,6 +158,17 @@ int main(int argc, char **argv) {
             if (last.empty() || !end || *end || finish > 0xfffffffful || canonical_end <= canonical_start || canonical_end - canonical_start > 0x10000) { fprintf(stderr, "--trace-read-range must map to a nonempty CPU range no larger than 64 KiB\n"); return 2; }
             read_trace_start = canonical_start; read_trace_end = canonical_end; read_trace = true;
         }
+        else if (a == "--trace-write-range") {
+            const std::string first = next(), last = next(); char *end = nullptr;
+            unsigned long start = strtoul(first.c_str(), &end, 16);
+            if (first.empty() || !end || *end || start > 0xfffffffful) { fprintf(stderr, "invalid --trace-write-range start\n"); return 2; }
+            end = nullptr; unsigned long finish = strtoul(last.c_str(), &end, 16);
+            const uint32_t canonical_start = static_cast<uint32_t>(start) & 0xffffff;
+            const uint32_t canonical_end = static_cast<uint32_t>(finish) & 0xffffff;
+            if (last.empty() || !end || *end || finish > 0xfffffffful || canonical_end <= canonical_start || canonical_end - canonical_start > 0x10000) { fprintf(stderr, "--trace-write-range must map to a nonempty CPU range no larger than 64 KiB\n"); return 2; }
+            write_trace_start = canonical_start; write_trace_end = canonical_end; write_trace = true;
+        }
+        else if (a == "--trace-memory-after") memory_trace_after = atof(next().c_str());
         else if (a == "--break") breaks.push_back(strtoul(next().c_str(), 0, 16));
         else if (a == "--trace-after") trace_after = atof(next().c_str());
         else if (a == "--trace-from") { trace_pc = strtoul(next().c_str(), 0, 16); trace_cnt = atoi(next().c_str()); }
@@ -239,10 +252,21 @@ int main(int argc, char **argv) {
     m.di10 = di10;
     m.reset();
     if (read_trace) {
-        m.on_cpu_read = [&m, &read_trace_emitted, read_trace_start, read_trace_end](uint32_t address, int size, uint32_t) {
-            if (address < read_trace_start || address >= read_trace_end || read_trace_emitted >= 4096) return;
+        m.on_cpu_read = [&m, &read_trace_emitted, &memory_trace_after, read_trace_start, read_trace_end](uint32_t address, int size, uint32_t value) {
+            if (m.cycles() / m.cpu_clock < memory_trace_after || address < read_trace_start ||
+                    static_cast<uint64_t>(address) + static_cast<unsigned>(size) > read_trace_end || read_trace_emitted >= 4096) return;
             ++read_trace_emitted;
-            fprintf(stderr, "CPU_READ pc=%06X address=%06X size=%d\n", m.last_pc() & 0xffffff, address, size);
+            fprintf(stderr, "CPU_READ t=%.6f pc=%06X address=%06X size=%d value=%08X\n",
+                    m.cycles() / m.cpu_clock, m.last_pc() & 0xffffff, address, size, value);
+        };
+    }
+    if (write_trace) {
+        m.on_cpu_write = [&m, &write_trace_emitted, &memory_trace_after, write_trace_start, write_trace_end](uint32_t address, int size, uint32_t value) {
+            if (m.cycles() / m.cpu_clock < memory_trace_after || address < write_trace_start ||
+                    static_cast<uint64_t>(address) + static_cast<unsigned>(size) > write_trace_end || write_trace_emitted >= 4096) return;
+            ++write_trace_emitted;
+            fprintf(stderr, "CPU_WRITE t=%.6f pc=%06X address=%06X size=%d value=%08X\n",
+                    m.cycles() / m.cpu_clock, m.last_pc() & 0xffffff, address, size, value);
         };
     }
     m.scsi_fitted = !no_scsi;

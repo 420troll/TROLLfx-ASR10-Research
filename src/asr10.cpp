@@ -73,9 +73,13 @@ static unsigned int cpu_read(unsigned int a, int size) {
 unsigned int m68k_read_memory_8(unsigned int a) { return cpu_read(a, 1); }
 unsigned int m68k_read_memory_16(unsigned int a) { return cpu_read(a, 2); }
 unsigned int m68k_read_memory_32(unsigned int a) { return cpu_read(a, 4); }
-void m68k_write_memory_8(unsigned int a, unsigned int v) { g_machine->write(a, v, 1); }
-void m68k_write_memory_16(unsigned int a, unsigned int v) { g_machine->write(a, v, 2); }
-void m68k_write_memory_32(unsigned int a, unsigned int v) { g_machine->write(a, v, 4); }
+static void cpu_write(unsigned int a, unsigned int v, int size) {
+    g_machine->write(a, v, size);
+    if (g_machine->on_cpu_write) g_machine->on_cpu_write(a & 0xffffff, size, v);
+}
+void m68k_write_memory_8(unsigned int a, unsigned int v) { cpu_write(a, v, 1); }
+void m68k_write_memory_16(unsigned int a, unsigned int v) { cpu_write(a, v, 2); }
+void m68k_write_memory_32(unsigned int a, unsigned int v) { cpu_write(a, v, 4); }
 unsigned int m68k_read_disassembler_8(unsigned int a) { return g_machine->read(a, 1); }
 unsigned int m68k_read_disassembler_16(unsigned int a) { return g_machine->read(a, 2); }
 unsigned int m68k_read_disassembler_32(unsigned int a) { return g_machine->read(a, 4); }

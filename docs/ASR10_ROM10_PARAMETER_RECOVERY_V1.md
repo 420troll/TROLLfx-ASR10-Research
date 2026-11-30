@@ -112,6 +112,12 @@ remain research-only until their indirect DSP-state destinations are known.
 - Existing cross-effect handler calculations: `docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md` and `docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`.
 - Physical bus mapping: emulator `src/asr10.h` and `src/asr10.cpp` in the local research checkout; isolated lane impulse work is retained in local private-results.
 
+The native inspection CLI has bounded `--trace-read-range` and
+`--trace-write-range` probes for live 68000 memory. Both accept CPU addresses
+and are capped at 4096 events per run; `--trace-memory-after` gates events by
+emulated time so boot-time traffic does not consume the cap. Traces contain
+addresses, access sizes, values and PCs and must remain in private results.
+
 ## Production boundary
 
 Implementation should use full editor domains and firmware-derived formulas or
