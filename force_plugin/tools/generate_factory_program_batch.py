@@ -114,8 +114,8 @@ def make_target(effect: dict, mapped: dict | None = None) -> dict:
     folder = f"TROLLfx - VST - {product}"
     result = {**effect, "uid": uid, "product": product, "folder": folder,
             "slug": f"rom-{slot:02d}-{safe}", "mix_default_percent": 35.0,
-            "controls": [{"id": "mix", "label": "Mix", "min": 0,
-                          "max": 100, "default": 35, "units": "%",
+            "controls": [{"id": "mix", "label": "Mix", "minimum": 0,
+                          "maximum": 100, "default": 35, "units": "%",
                           "evidence": "host-mix"}],
             "touchscreen": {"pages": [{"name": "EFFECT", "controls": ["Mix"]}]},
             "dsp_parameters_exposed": 0,
@@ -128,7 +128,7 @@ def make_target(effect: dict, mapped: dict | None = None) -> dict:
             raise ValueError(f"slot {slot} mapped controls target a different factory variation")
         for control in controls:
             mapping = control.get("mapping", {})
-            source = Path(mapping.get("source_artifact", ""))
+            source = Path(__file__).resolve().parents[2] / mapping.get("source_artifact", "")
             if not source.is_file() or sha(source) != mapping.get("source_sha256"):
                 raise ValueError(f"slot {slot} mapping provenance hash mismatch for {control.get('id')}")
             if mapping.get("type") != "exact-lookup":
@@ -165,6 +165,48 @@ def make_target(effect: dict, mapped: dict | None = None) -> dict:
         if len(result["product"].encode("ascii")) > 31:
             raise ValueError(f"VST name exceeds 31 bytes: {result['product']}")
     return result
+
+
+def attach_inventory(target: dict, catalog_effect: dict, shared_controls: list) -> None:
+    """Keep the manual inventory independent of the currently executable mappings."""
+    inventory = []
+    mapped = [c for c in target["controls"] if c["id"] != "mix"]
+    used = set()
+    for entry in catalog_effect["parameters"]:
+        row = dict(entry)
+        # Catalog IDs may have occurrence suffixes; labels must also agree.
+        matches = [c for c in mapped
+                   if c["label"].strip().casefold() == entry["display_name"].strip().casefold()
+                   and (entry["id"] == c["id"] or
+                        re.fullmatch(re.escape(c["id"]) + r"_\d+", entry["id"]))]
+        if len(matches) > 1:
+            raise ValueError(f"ambiguous mapping for slot {target['slot']}: {entry['id']}")
+        if matches:
+            control = matches[0]
+            if control["id"] in used:
+                raise ValueError(f"mapping matches multiple manual entries: {control['id']}")
+            used.add(control["id"])
+            row.update(mapping_status="implemented", runtime_id=control["id"],
+                       runtime_minimum=control["minimum"], runtime_maximum=control["maximum"],
+                       runtime_default=control["default"], mapping_evidence=control.get("evidence"),
+                       hardware_status="not_established_by_generator")
+        else:
+            row.update(mapping_status="unmapped", runtime_id=None,
+                       hardware_status="not_tested")
+        inventory.append(row)
+    extra = sorted({c["id"] for c in mapped} - used)
+    missing = [p["id"] for p in inventory if p["mapping_status"] == "unmapped"]
+    target["parameter_inventory"] = inventory
+    target["parameter_coverage"] = {
+        "documented": len(inventory), "implemented": len(used),
+        "unmapped_ids": missing, "unreconciled_mapping_ids": extra,
+        "catalog_entries_implemented": not missing and not extra,
+        "complete_effect_claim": False,
+        "scope": "effect-specific catalog entries only; shared and cross-referenced controls require reconciliation",
+    }
+    target["shared_documented_controls"] = shared_controls
+    target["manual_cross_references"] = catalog_effect.get("manual_cross_references", [])
+    target["shared_control_applicability"] = "not established per effect"
 
 
 def write_target(target: dict, out: Path) -> None:
@@ -331,6 +373,15 @@ def main() -> int:
     if len(mapped_by_slot) != len(mapped_data.get("effects", [])):
         raise ValueError("duplicate mapped factory slot definitions")
     effects = [make_target(row, mapped_by_slot.get(row["slot"])) for row in parse_index(args.provider_index)]
+    catalog_path = Path(__file__).resolve().parents[2] / "docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    catalog_by_slot = {int(e["slot"]): e for e in catalog["effects"]}
+    if len(catalog["effects"]) != 50 or sorted(catalog_by_slot) != list(range(1, 51)):
+        raise ValueError("manual catalog must contain exactly 50 unique slots")
+    for effect in effects:
+        attach_inventory(effect, catalog_by_slot[effect["slot"]], catalog["shared_documented_controls"])
+    print("PARAMETER_COVERAGE documented=" + str(sum(e["parameter_coverage"]["documented"] for e in effects))
+          + " implemented=" + str(sum(e["parameter_coverage"]["implemented"] for e in effects)))
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
     entries = registry.get("entries", [])
     existing_uids = [entry.get("uid") for entry in entries]
