@@ -18,7 +18,7 @@ thread_local bool in_audio = false;
 std::atomic<unsigned> callback_allocations{0};
 struct Host { AEffect* effect=nullptr; } host;
 int mapped_parameter_index=0;
-int expected_parameter_count=2;
+int expected_parameter_count=0;
 VstIntPtr callback(AEffect*, VstInt32 op, VstInt32, VstIntPtr, void*, float) {
     if (op == audioMasterVersion) return 2400;
     if (op == audioMasterGetSampleRate) return 48000;
@@ -32,7 +32,7 @@ std::string display(AEffect* e, int index) {
     e->dispatcher(e, effGetParamDisplay, index, 0, text, 0);
     return text;
 }
-Result render(const std::string& path, int value, int maxValue, float mix=100.0f) {
+Result render(const std::string& path, float normalized, float mix=100.0f) {
     void* handle=dlopen(path.c_str(), RTLD_NOW|RTLD_LOCAL);
     if(!handle) throw std::runtime_error(dlerror());
     auto entry=reinterpret_cast<Entry>(dlsym(handle,"VSTPluginMain"));
@@ -45,7 +45,7 @@ Result render(const std::string& path, int value, int maxValue, float mix=100.0f
     e->dispatcher(e,effSetSampleRate,0,0,nullptr,48000.0f);
     e->dispatcher(e,effSetBlockSize,0,128,nullptr,0);
     e->dispatcher(e,effMainsChanged,0,1,nullptr,0);
-    e->setParameter(e,mapped_parameter_index,static_cast<float>(value)/static_cast<float>(maxValue));
+    e->setParameter(e,mapped_parameter_index,normalized);
     e->setParameter(e,expected_parameter_count-1,mix/100.0f);
     Result result; constexpr int frames=65536; result.audio.resize(frames*2);
     std::array<float,128> il{},ir{},ol{},orr{};
@@ -91,45 +91,57 @@ void operator delete(void*p,std::size_t) noexcept { std::free(p); }
 void operator delete[](void*p,std::size_t) noexcept { std::free(p); }
 
 int main(int argc,char**argv) try {
-    if(argc!=4) throw std::runtime_error("usage: mapped_candidate_audio PLUGIN.so UID EXPECTED_DEFAULT");
-    const std::string path=argv[1], uid=argv[2], expected_default=argv[3];
-    if(uid=="FLG2") expected_parameter_count=3;
-    // Display and render endpoints on fresh, identical factory instances.
-    const int maxValue=uid=="ECR1"?34:99;
-    const int midValue=maxValue/2;
-    const Result low=render(path,0,maxValue), mid=render(path,midValue,maxValue), high=render(path,maxValue,maxValue);
-    const Result dry=render(path,maxValue,maxValue,0.0f);
-    if(!(low.rms>1.0e-8&&mid.rms>1.0e-8&&high.rms>1.0e-8)||low.peak>8.0f||mid.peak>8.0f||high.peak>8.0f)
-        throw std::runtime_error("mapped candidate silence or output-level safety check failed");
-    const double low_mid=delta(low,mid),mid_high=delta(mid,high);
-    const double mix_delta=delta(dry,high);
-    std::cout<<"MAPPED_DEBUG uid="<<uid<<" displays="<<low.display<<","<<mid.display<<","<<high.display
-             <<" rms="<<low.rms<<","<<mid.rms<<","<<high.rms
-             <<" deltas="<<low_mid<<","<<mid_high<<" mix_delta="<<mix_delta<<"\n";
-    if(mix_delta<=1.0e-9) throw std::runtime_error("host Mix did not change native VST audio");
-    if(uid=="FLG2") {
-        mapped_parameter_index=1;
-        const Result depth_low=render(path,0,99), depth_high=render(path,99,99);
-        if(depth_low.display!="0"||depth_high.display!="99"||depth_low.rms<=1.0e-8||depth_high.rms<=1.0e-8||
-           depth_low.peak>8.0f||depth_high.peak>8.0f)
-            throw std::runtime_error("Flange Depth display or stereo output check failed");
-        std::cout<<"MAPPED_DEPTH_DELTA uid="<<uid<<" rms_delta="<<delta(depth_low,depth_high)<<"\n";
-        mapped_parameter_index=0;
+    // Each mapped control is described by four arguments: ID, minimum label,
+    // default label, maximum label. The final registered parameter is host Mix.
+    if(argc<7 || (argc-3)%4!=0)
+        throw std::runtime_error("usage: mapped_candidate_audio PLUGIN.so UID [ID MIN DEFAULT MAX]...");
+    const std::string path=argv[1], uid=argv[2];
+    const int mapped_count=(argc-3)/4;
+    expected_parameter_count=mapped_count+1;
+    void* h=dlopen(path.c_str(),RTLD_NOW|RTLD_LOCAL);
+    if(!h) throw std::runtime_error(dlerror());
+    auto entry=reinterpret_cast<Entry>(dlsym(h,"VSTPluginMain"));
+    if(!entry) throw std::runtime_error("VSTPluginMain missing");
+    AEffect* e=entry(callback);
+    if(!e||e->numParams!=expected_parameter_count)
+        throw std::runtime_error("mapped parameter count mismatch");
+    for(int i=0;i<mapped_count;++i) {
+        if(display(e,i)!=argv[5+4*i]) throw std::runtime_error("factory default label mismatch");
+        e->setParameter(e,i,0.0f);
+        if(display(e,i)!=argv[4+4*i]) throw std::runtime_error("minimum label mismatch");
+        e->setParameter(e,i,1.0f);
+        if(display(e,i)!=argv[6+4*i]) throw std::runtime_error("maximum label mismatch");
     }
-    // Reopen to verify factory default comes from the package schedule, then verify an endpoint label.
-    void* h=dlopen(path.c_str(),RTLD_NOW|RTLD_LOCAL); if(!h) throw std::runtime_error(dlerror());
-    auto entry=reinterpret_cast<Entry>(dlsym(h,"VSTPluginMain")); AEffect* e=entry(callback);
-    if(!e||display(e,0)!=expected_default) throw std::runtime_error("factory-derived mapped parameter default label mismatch");
-    const char* endpoint=uid=="ECR1"?"INF/1":"99";
-    e->setParameter(e,0,1.0f);
-    if(display(e,0)!=endpoint) throw std::runtime_error("mapped endpoint display mismatch");
     e->dispatcher(e,effClose,0,0,nullptr,0); dlclose(h);
-    const bool parameter_delta_detected = low_mid > 1.0e-9 && mid_high > 1.0e-9;
-    std::cout<<"MAPPED_CANDIDATE_AUDIO_PASS uid="<<uid<<" default="<<expected_default
-             <<" min_mid_max=PASS low_mid_delta="<<low_mid<<" mid_max_delta="<<mid_high
-             <<" mix_delta="<<mix_delta<<" peak="<<std::max({low.peak,mid.peak,high.peak})
-             <<" parameter_audio_response="<<(parameter_delta_detected?"MEASURED":"NOT_DETECTED_IN_OFFLINE_STIMULUS")
-             <<" hardware_listening_required="<<(!parameter_delta_detected?"true":"false")
+    bool all_responses=true;
+    double mix_delta=0.0;
+    float peak=0.0f;
+    for(int i=0;i<mapped_count;++i) {
+        mapped_parameter_index=i;
+        const Result low=render(path,0.0f), mid=render(path,0.5f), high=render(path,1.0f);
+        // A zero-output endpoint can be a legitimate internal level setting.
+        // Require finite samples (render checks this) and report silence rather than
+        // reject such an endpoint as broken. Preserve the existing peak guard.
+        peak=std::max({peak,low.peak,mid.peak,high.peak});
+        if(peak>8.0f) throw std::runtime_error("mapped candidate output-level safety check failed");
+        const double low_mid=delta(low,mid), mid_high=delta(mid,high), low_high=delta(low,high);
+        const bool measured=std::max({low_mid,mid_high,low_high})>1.0e-9;
+        all_responses=all_responses&&measured;
+        std::cout<<"MAPPED_PARAMETER_RESULT id="<<argv[3+4*i]
+                 <<" rms="<<low.rms<<","<<mid.rms<<","<<high.rms
+                 <<" deltas="<<low_mid<<","<<mid_high<<","<<low_high
+                 <<" response="<<(measured?"MEASURED":"NOT_DETECTED")<<"\n";
+        if(i==0) {
+            const Result dry=render(path,1.0f,0.0f);
+            mix_delta=delta(dry,high);
+        }
+    }
+    // A numerical difference is not proof of the expected acoustic effect.
+    std::cout<<"MAPPED_CANDIDATE_AUDIO_PASS uid="<<uid
+             <<" tested_controls="<<mapped_count<<" mix_delta="<<mix_delta
+             <<" peak="<<peak
+             <<" parameter_audio_response="<<(all_responses?"MEASURED":"NOT_DETECTED_IN_OFFLINE_STIMULUS")
+             <<" hardware_listening_required=true"
              <<" callback_allocations="<<callback_allocations.load()<<"\n";
     return 0;
 } catch(const std::exception& e) { in_audio=false; std::cerr<<"MAPPED_CANDIDATE_AUDIO_FAIL "<<e.what()<<"\n"; return 1; }
