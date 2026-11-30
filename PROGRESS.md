@@ -2,14 +2,14 @@
 
 Last updated: 2026-11-30 03:09 UTC
 Current task: M3 compile-time separation of HALL-only runtime state and remaining shared infrastructure work; no additional standalone effect development.
-Latest completed source commit: `89390b7` (validated instances share immutable factory checkpoint snapshots; HALL status/event storage separation is being validated).
+Latest completed source commit: `4bee468` (compile out HALL-specific status and event bookkeeping from non-HALL runtime builds).
 Developer readiness: M1 COMPLETE for starting isolated Codex 2 integration after this documentation checkpoint is pushed.
 Hardware testing readiness: M2 COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) both passed user Force hardware testing.
 Production readiness: NOT READY; compile-time HALL and diagnostic isolation is improving, but full shared-runtime extraction, plan-driven packaging, mapping schema growth and target measurements remain.
 Current blockers: none for the hardware-approved builds. Runtime tests pass and HALL-on/HALL-off sources compile; no approved package was rebuilt or modified. HALL-only status/event fields now compile out of non-HALL builds. Focused host object size is 44,148 bytes with HALL compatibility and 35,845 bytes without it; `RuntimeStatus` falls from 120 to 96 bytes. These are translation-unit/host measurements, not whole-plugin or Force measurements.
 Next planned task: validate all current plugin configurations after HALL state compile-out, then advance the definition-driven batch plan toward an executable multi-package build pipeline.
 Branch: `feature/common-production-engine-v1`
-Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`, `57b52c9`, `8d99771`, `6086970`, `07b2a80`.
+Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`, `57b52c9`, `8d99771`, `6086970`, `07b2a80`, `89390b7`, `4bee468`.
 Working tree: source committed; immutable candidate artifacts are local and untracked under `force_plugin/dist/candidates/`.
 
 Percentages are estimates of each checkpoint's stated scope, not release-readiness scores.
