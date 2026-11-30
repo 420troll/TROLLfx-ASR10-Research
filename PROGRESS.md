@@ -1,16 +1,16 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 04:05 UTC
+Last updated: 2026-11-30 04:06 UTC
 Branch: `feature/common-production-engine-v1`
-Current task: portable effect-controller standardization and 50-slot batch readiness/build pipeline.
-Latest completed source commit: `d3115340e499a7b0ae56bdd7a47d05db0873a2de` (portable controller and all-slot readiness checkpoint; push pending).
-Next checkpoint: add a plan-driven batch compile/package driver that builds only effects with reviewed definitions/controllers and records explicit skips.
+Current task: expand the batch production pipeline and effect-definition/controller coverage across all 50 factory effects.
+Latest completed source commit: `e0dc002a027412b5cf07dcdb6ffcc39ff5d60c6d` (dry-run 50-slot batch build planner; push pending).
+Next checkpoint: add reviewed effect definitions/controllers incrementally and have APC validate the portable target with MSVC x64.
 
 ## Status
 
 - **M1 — Developer Ready:** PARTIAL. APC can integrate the shared core and ROOM/SMALL PLATE controllers from one portable API after this checkpoint is pushed; MSVC/CMake integration still needs APC/Windows CI.
 - **M2 — Hardware Ready:** COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) are hardware approved and archived.
-- **M3 — Production Ready:** IN PROGRESS, approximately **68%**. The engine, real-time reset safety, effect definitions and generators exist; batch compilation/packaging and definitions/controllers for the other 48 ROM slots remain unfinished.
+- **M3 — Production Ready:** IN PROGRESS, approximately **72%**. The engine, real-time reset safety, effect definitions, generators, 50-slot coverage report and safe plan/execute orchestration for configured targets exist; build definitions/controllers for the other 48 ROM slots remain unfinished.
 - **Production readiness:** NOT READY for all-50 batch production.
 - **Preservation:** Approved binaries, packages, factory assets and existing Force installation were not modified. Local candidate/archive directories remain untracked and preserved.
 
@@ -48,7 +48,7 @@ The 19 captured points are not full-range production controller implementations.
 | 9 | Effect definition schema | IN PROGRESS | 92% | Two definitions include mapping provenance; scale stable mapping/dependency data to all slots. |
 | 10 | Automatic parameter registration | IN PROGRESS | 70% | ROOM/PLATE generated headers; extend definition-driven runtime metadata. |
 | 11 | Automatic touchscreen generation | IN PROGRESS | 80% | ROOM/PLATE TUI generation and validation; broader widget coverage remains. |
-| 12 | Automated compile/package pipeline | IN PROGRESS | 55% | Two-definition input plan and shared SDK invocation; batch compile, package and skip/report logic remain. |
+| 12 | Automated compile/package pipeline | IN PROGRESS | 72% | 50-slot plan/execute driver tested; current plan yields two targets and 48 explicit skips. Remaining slots need reviewed definitions/controllers/builders. |
 | 13 | ROOM compatibility build | COMPLETE | 100% | TRR3 archived and hardware approved; immutable package untouched. |
 | 14 | SMALL PLATE full-range controls | COMPLETE (experimental mappings) | 100% | TRP1 archived and hardware approved; some mapping fidelity remains provisional. |
 | 15 | GitHub publication | IN PROGRESS | 90% | Prior checkpoints pushed; publish current portable controller and batch coverage checkpoint. |
@@ -64,9 +64,8 @@ The 19 captured points are not full-range production controller implementations.
 
 ## Minimum next work
 
-1. Push the stable-ID `EffectController` interface, controller extraction, and generated coverage report (`d311534`).
-2. Add a batch driver that consumes build plans, builds only effects with reviewed definitions/controllers, and records explicit skips for the rest.
-3. Add reviewed effect definitions and controllers incrementally, using validated factory package identities and existing mapping evidence.
-4. Have APC compile the portable CMake target on MSVC x64.
+1. Push and publish the dry-run 50-slot build driver (`e0dc002`).
+2. Add reviewed effect definitions and controllers incrementally, using validated factory package identities and existing mapping evidence.
+3. Have APC compile the portable CMake target on MSVC x64.
 
 No additional individual plugin release is planned before the batch production path is usable.
