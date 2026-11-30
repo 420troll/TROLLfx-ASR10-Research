@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -26,6 +27,12 @@ def main() -> int:
     parser.add_argument("--plugin-root", type=Path, required=True)
     parser.add_argument("--registry", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--catalog", type=Path,
+                        help="optional 50-slot manual parameter catalog for coverage report")
+    parser.add_argument("--editor-registry", type=Path,
+                        help="required with --catalog; includes captured mapping evidence")
+    parser.add_argument("--package-manifest", type=Path,
+                        help="optional local validated package index; only sanitized statuses are emitted")
     args = parser.parse_args()
 
     registry = load(args.registry)
@@ -103,6 +110,19 @@ def main() -> int:
     }
     (args.output / "build-plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
     print(f"EFFECT_BATCH_PASS definitions={len(plan_effects)} controls={sum(x['control_count'] for x in plan_effects)}")
+    if args.catalog or args.editor_registry or args.package_manifest:
+        if not args.catalog or not args.editor_registry:
+            print("EFFECT_BATCH_FAIL: --catalog and --editor-registry must be supplied together")
+            return 1
+        report_path = args.output / "factory-readiness.json"
+        command = [sys.executable, str(Path(__file__).with_name("generate_factory_batch_readiness.py")),
+                   "--catalog", str(args.catalog), "--editor-registry", str(args.editor_registry),
+                   "--definitions", str(args.definitions), "--output", str(report_path)]
+        if args.package_manifest:
+            command += ["--package-manifest", str(args.package_manifest)]
+        result = subprocess.run(command, check=False)
+        if result.returncode:
+            return result.returncode
     return 0
 
 

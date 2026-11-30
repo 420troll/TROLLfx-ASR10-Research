@@ -1,11 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "mpc_plugin.h"
 #include "SmallPlateBackend.h"
-#include "SmallPlateMappings.h"
 #include "small_plate_parameters_generated.hpp"
 #include <algorithm>
-#include <array>
-#include <atomic>
 #include <cmath>
 #include <string>
 
@@ -24,24 +21,6 @@ class SmallPlatePlugin final : public mpc::Plugin {
         if(i==ER1||i==ER2||i==ER3||i==ER4||i==Balance) return raw-99;
         return raw;
     }
-    static trollfx::es5510::small_plate::Group make_group(int i,int v) noexcept {
-        using namespace trollfx::es5510::small_plate;
-        switch(i) {
-        case Decay: return decay_time_hundredths(v);
-        case PreDelay: return predelay_ms(v);
-        case HFDamping: return high_freq_damping(v);
-        case HFBandwidth: return high_freq_bandwidth(v);
-        case Diffusion1: return diffusion1(v);
-        case Diffusion2: return diffusion2(v);
-        case DecayDefinition: return decay_definition(v);
-        case ER1: return early_reflection_level(0,v);
-        case ER2: return early_reflection_level(1,v);
-        case ER3: return early_reflection_level(2,v);
-        case ER4: return early_reflection_level(3,v);
-        case Balance: return lr_balance(v);
-        default: return {};
-        }
-    }
 public:
     SmallPlatePlugin():mpc::Plugin(info()) {
         trollfx::generated::trp1::register_parameters(*this);
@@ -50,14 +29,9 @@ public:
         if(i>=0&&i<numParams()&&std::isfinite(v)) setNormalised(i,v);
     }
     void prepare(double rate,int) override {
-        ready_=backend_.prepare(rate); pending_=false; pending_generation_=0; active_parameter_=-1;
-        constexpr std::array<int,kMapped> defaults{{71,0,0,99,79,87,51,0,0,0,0,-5}};
-        applied_=defaults;
+        ready_=backend_.prepare(rate);
     }
     void reset() override {}
-    void parameterChanged(int i,float) override {
-        if(i>=0&&i<static_cast<int>(kMapped)) changed_[static_cast<std::size_t>(i)].store(true,std::memory_order_release);
-    }
     bool formatValue(int i,float plain,std::string& out) override {
         if(i==Decay) { char buffer[24]; std::snprintf(buffer,sizeof buffer,"%.2f s",plain); out=buffer; return true; }
         const int shown=static_cast<int>(std::lround(plain));
@@ -70,24 +44,9 @@ public:
     }
     void process(mpc::ProcessContext& c) override {
         if(!ready_) { if(c.outputs) for(int ch=0;ch<2;++ch) if(c.outputs[ch]) std::fill_n(c.outputs[ch],std::max(0,c.numFrames),0.0f); return; }
-        const auto status=backend_.runtime_status();
-        if(pending_&&status.parameter_write_applied_generation>=pending_generation_) {
-            if(active_parameter_>=0) applied_[static_cast<std::size_t>(active_parameter_)]=pending_value_;
-            pending_=false; active_parameter_=-1;
-        }
-        if(!pending_&&status.parameter_writes_pending==0) {
-            for(std::size_t i=0;i<kMapped;++i) {
-                const int target=value(*this,static_cast<int>(i));
-                changed_[i].exchange(false,std::memory_order_acq_rel);
-                if(target==applied_[i]) continue;
-                const auto group=make_group(static_cast<int>(i),target);
-                if(group.count&&backend_.set_register_group(group.writes.data(),group.count)) {
-                    pending_=true; active_parameter_=static_cast<int>(i); pending_value_=target;
-                    pending_generation_=backend_.runtime_status().parameter_write_generation; break;
-                }
-                changed_[i].store(true,std::memory_order_release);
-            }
-        }
+        for(std::size_t i=0;i<kMapped;++i)
+            backend_.set_parameter(static_cast<trollfx::es5510::SmallPlateParameter>(i),
+                                   value(*this,static_cast<int>(i)));
         backend_.set_mix(get(Mix));
         const float* in[2]={c.inputs?c.inputs[0]:nullptr,c.inputs?c.inputs[1]:nullptr};
         float* out[2]={c.outputs?c.outputs[0]:nullptr,c.outputs?c.outputs[1]:nullptr};
@@ -95,11 +54,7 @@ public:
     }
 private:
     SmallPlateBackend backend_;
-    bool ready_=false,pending_=false;
-    int active_parameter_=-1,pending_value_=0;
-    std::uint64_t pending_generation_=0;
-    std::array<int,kMapped> applied_{};
-    std::array<std::atomic<bool>,kMapped> changed_{};
+    bool ready_=false;
 };
 
 #ifndef TROLLFX_FORCE_PLUGIN_TEST

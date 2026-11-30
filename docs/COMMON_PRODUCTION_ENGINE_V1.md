@@ -14,7 +14,7 @@ The product remains individual stereo insert VST2s with unique four-character ID
 2. `FactoryPackageProvider` validates the external `provider-index.tsv`, canonical asset paths, package manifest, RUN checkpoint, history and ordered startup schedule. This happens while the provider is constructed on the non-audio path.
 3. Each plugin instance owns a `FactoryRuntime`, ES5510 state and 1,048,576-word DRAM image. `loadEffect(ValidatedEffectPackage, FactoryReference)` establishes the original factory program/register state and queues the captured ordered initialization schedule.
 4. `process_stereo_insert()` provides the fixed-stack stereo frame adapter, finite input/output handling, current host-to-factory-rate conversion through `FactoryRuntime`, and the existing latency-aligned host wet/dry ring. It keeps the existing linear interpolation and dry-tail behavior.
-5. Effect-specific controls submit ordered GPR groups through the fixed-capacity runtime queue. These mappings remain per algorithm; no register curve is inferred from similar parameter names.
+5. Effect-specific controllers submit ordered GPR groups through the fixed-capacity runtime queue. The portable `EffectController` contract standardizes prepare, stable-ID parameter updates, mix, reset, stereo processing and compact status. ROOM and SMALL PLATE implement this API; their original mapping functions and ordered write scheduling were extracted without reinterpretation. Definition metadata points to the authoritative C++ mapping function; it does not invent or generate coefficient formulas.
 
 The common pieces are now the package verifier, compact callback-safe status/scheduling surface, stereo adapter, ES5510 interpreter/runtime, SDK overlay, skin layout/build helpers and ID registry. ROOM and ROM-02 retain small identity providers; SMALL PLATE uses the same provider directly. Control definitions remain effect-specific.
 
@@ -74,17 +74,24 @@ python3 force_plugin/tools/generate_ui_from_definition.py \
 
 Effect-specific DSP mapping and asynchronous write scheduling remain hand-written. The next safe generalization is to represent mappings and dependencies in the definition schema; no generic register formula should be inferred from labels.
 
-The batch front end validates all checked-in effect definitions against unique VST metadata and factory-slot identities, then materializes generated inputs plus a machine-readable build plan:
+The batch front end validates all checked-in effect definitions against unique VST metadata and factory-slot identities, then materializes generated inputs plus a machine-readable build plan. Optional catalog inputs make the same command emit a sanitized 50-slot readiness report:
 
 ```sh
 python3 force_plugin/tools/generate_effect_definition_batch.py \
   --definitions force_plugin/effect-definitions \
   --plugin-root force_plugin \
   --registry force_plugin/VST_ID_REGISTRY.json \
+  --catalog docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json \
+  --editor-registry docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json \
+  --package-manifest /path/to/local/validated-packages/collection-manifest.json \
   --output /tmp/asr10-effect-build-inputs
 ```
 
-The current repository has two definitions (ROOM Shared and SMALL PLATE). The batch outputs match their checked-in UI semantics and generated parameter headers. The plan is an input-preparation step, not yet an SDK compile/package orchestrator; extending it across more algorithms depends on adding reviewed definitions and a standardized DSP mapping interface.
+The current repository has two definitions (ROOM and SMALL PLATE). `docs/FACTORY_EFFECT_BATCH_READINESS.json` covers all 50 catalog effects and 594 documented catalog entries; the local validated collection contains packages for all 50. The report lists two portable controller definitions, 22 definition mapping bindings and 19 captured OS/register point mappings. Fourteen slots have some mapping evidence; none is claimed complete under the end-to-end/full-domain criteria, while 36 remain unverified. Captured point mappings are not full-range production-controller evidence. This prepares definitions and coverage but is not yet an SDK compile/package orchestrator; the next stage must batch-build supported definitions and explicitly skip effects lacking reviewed mappings/controllers.
+
+### Initialization schedule count clarification
+
+The earlier `134` ROOM annotation was stale. The local validated capture index records 236 ordered schedule rows for ROM-03 ROOM (slot 3) and 134 for ROM-17 SMALL PLATE (slot 17), each from its own 32,768-frame capture window. ROOM has 236 distinct ordered event IDs ending at relative frame 17,964; SMALL PLATE has 134 ending at frame 406. These are slot-specific captured schedule lengths, not competing counts for one shared initializer. The public ROOM definition now records 236. No factory asset or archived package was modified; private manifest and capture payloads remain local.
 
 All standalone builders now use `build_release.build_sdk_targets()` for the SDK all-target invocation, toolchain selection, production diagnostics define, and HALL compatibility selection. This reduces duplicated command assembly and keeps future builders on the same compile policy. The helper was command-tested for GCC, Zig, and Zig's Python launcher; no effect package was rebuilt for this change.
 

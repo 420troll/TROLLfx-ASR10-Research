@@ -8,6 +8,8 @@
 #include <string>
 #include "trollfx/es5510_factory_registry.hpp"
 
+namespace es5510_capture { struct State; }
+
 #ifndef TROLLFX_ENABLE_HALL_DECAY_COMPAT
 #define TROLLFX_ENABLE_HALL_DECAY_COMPAT 1
 #endif
@@ -107,6 +109,11 @@ public:
     bool loadEffect(const EffectPackage& package, RateMode mode = RateMode::Experimental48000);
     // Generic path: descriptor fields must originate from a locally validated package.
     bool loadEffect(const ValidatedEffectPackage& package, RateMode mode = RateMode::Experimental48000);
+    // Portable host path: provide an already validated immutable checkpoint in
+    // memory. This avoids requiring the runtime library to locate package files.
+    bool loadEffect(const ValidatedEffectPackage& package,
+                    std::shared_ptr<const es5510_capture::State> checkpoint,
+                    RateMode mode = RateMode::Experimental48000);
     bool reset();
     bool setProcessingRate(RateMode mode);
 

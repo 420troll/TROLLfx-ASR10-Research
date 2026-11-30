@@ -34,6 +34,14 @@
         "max": 100.0,
         "default": 0.71,
         "precision": 2
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "decay_time_hundredths",
+        "direction_sensitive": false,
+        "input_transform": "hundredths-of-seconds"
       }
     },
     {
@@ -49,6 +57,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 500
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "predelay_ms",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -63,6 +79,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "high_freq_damping",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -77,6 +101,14 @@
         "kind": "choice",
         "choice_min": 1,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "high_freq_bandwidth",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -91,6 +123,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "diffusion1",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -105,6 +145,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "diffusion2",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -119,6 +167,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "decay_definition",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -133,6 +189,17 @@
         "kind": "choice",
         "choice_min": -99,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          0
+        ]
       }
     },
     {
@@ -147,6 +214,17 @@
         "kind": "choice",
         "choice_min": -99,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          1
+        ]
       }
     },
     {
@@ -161,6 +239,17 @@
         "kind": "choice",
         "choice_min": -99,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          2
+        ]
       }
     },
     {
@@ -175,6 +264,17 @@
         "kind": "choice",
         "choice_min": -99,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          3
+        ]
       }
     },
     {
@@ -189,6 +289,14 @@
         "kind": "choice",
         "choice_min": -99,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "lr_balance",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -206,6 +314,14 @@
         "max": 100,
         "default": 35,
         "precision": 0
+      },
+      "mapping": {
+        "kind": "host-mix",
+        "source": "include/trollfx/stereo_insert_adapter.hpp",
+        "namespace": "trollfx::es5510",
+        "function": "process_stereo_insert",
+        "direction_sensitive": false,
+        "input_transform": "percentage"
       }
     }
   ],

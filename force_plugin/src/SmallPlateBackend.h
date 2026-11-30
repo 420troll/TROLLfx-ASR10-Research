@@ -1,28 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
 #include "FactoryPackageProvider.h"
-#include "trollfx/es5510_factory_runtime.hpp"
-#include <array>
-#include <atomic>
+#include "trollfx/small_plate_effect_controller.hpp"
 #include <cstddef>
-#include <cstdint>
 
 class SmallPlateBackend final {
 public:
     SmallPlateBackend();
     bool prepare(double host_rate_hz) noexcept;
+    bool set_parameter(trollfx::es5510::SmallPlateParameter parameter, int mapping_value) noexcept;
     void set_mix(float percent) noexcept;
-    bool set_register_group(const trollfx::es5510::ParameterPoint::RegisterWrite* writes,
-                            std::size_t count) noexcept;
     trollfx::es5510::RuntimeRealtimeStatus runtime_status() const noexcept;
     void process(const float* const* inputs, float* const* outputs, std::size_t frames) noexcept;
 private:
     FactoryPackageProvider provider_;
-    trollfx::es5510::FactoryRuntime runtime_;
-    std::atomic<bool> ready_{false};
-    std::atomic<float> wet_{0.35f};
-    double host_rate_hz_ = 48000.0;
-    std::uint32_t latency_frames_ = 2;
-    std::array<std::array<float,64>,2> dry_delay_{};
-    std::size_t dry_position_ = 0;
+    trollfx::es5510::SmallPlateEffectController controller_;
 };

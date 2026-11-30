@@ -24,6 +24,13 @@ The old reset implementation reopened and parsed the checkpoint into a temporary
 
 ## Real-time and performance measurements
 
+ROOM and SMALL PLATE now share the host-independent `EffectController`
+lifecycle; existing mapping functions and write scheduling were extracted to
+portable sources without changing their algorithms. Stable definition IDs
+dispatch through `std::string_view`. This source checkpoint has passed focused
+GCC/runtime validation; no new ARM binary, full-plugin size, or target CPU
+measurement is claimed for it.
+
 - `bash tools/audio_validation/test_factory_runtime.sh`: PASS. Allocation watcher observed zero allocation on cached reset, callback status, register-group scheduling and DSP processing paths.
 - The focused runtime test compiles and passes with ES5510 diagnostics both enabled (research default) and disabled (plugin-builder setting). This checks that the switch preserves tested runtime behavior; it is not a full ARM package rebuild or Force CPU measurement.
 - An `-O2` x86-64 object-only comparison of `src/es5510.cpp` measured 34,366 text bytes with diagnostics enabled and 26,022 with diagnostics disabled (8,344 fewer text bytes, 24.3% of this translation unit); BSS fell from 40 bytes to 0. `run_frame()` fell from 8,007 to 4,338 bytes. This is compiler/host-specific object evidence, not whole-plugin size, ARM32 or Force performance data.

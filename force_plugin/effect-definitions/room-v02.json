@@ -16,7 +16,7 @@
     "input_port": 2,
     "output_port": 1,
     "dram_words": 1048576,
-    "initialization_schedule": "provider index slot 3; 134 bounded scheduled writes"
+    "initialization_schedule": "provider index slot 3; 236 ordered bounded scheduled writes in the validated 32768-frame capture window"
   },
   "controls": [
     {
@@ -31,6 +31,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "decay",
+        "direction_sensitive": true,
+        "input_transform": "display-value"
       }
     },
     {
@@ -45,6 +53,14 @@
         "kind": "choice",
         "choice_min": -99,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "low_freq_decay",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -59,6 +75,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "diffusion",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -73,6 +97,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "high_freq_damping",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -87,6 +119,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "high_freq_bandwidth",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -101,6 +141,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "detune_rate",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -115,6 +163,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "detune_amount",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -129,6 +185,14 @@
         "kind": "choice",
         "choice_min": 0,
         "choice_max": 500
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_room_v02_mappings.hpp",
+        "namespace": "trollfx::es5510::room_v02",
+        "function": "pre_delay",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
       }
     },
     {
@@ -146,6 +210,14 @@
         "max": 100,
         "default": 35,
         "precision": 0
+      },
+      "mapping": {
+        "kind": "host-mix",
+        "source": "include/trollfx/stereo_insert_adapter.hpp",
+        "namespace": "trollfx::es5510",
+        "function": "process_stereo_insert",
+        "direction_sensitive": false,
+        "input_transform": "percentage"
       }
     }
   ],

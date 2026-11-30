@@ -1,4 +1,6 @@
 #include "trollfx/es5510_factory_runtime.hpp"
+#include "trollfx/room_effect_controller.hpp"
+#include "trollfx/small_plate_effect_controller.hpp"
 #include "trollfx/es5510_factory_parameter_discovery_v02.hpp"
 #include "trollfx/es5510_factory_parameter_discovery_v03.hpp"
 #include "es5510.h"
@@ -225,6 +227,61 @@ int main() {
         EffectRegistry registry;
         auto short_package=generic_package(17,3,short_path);
         auto long_package=generic_package(50,160,long_path);
+        // A platform-specific provider can supply the already validated
+        // immutable checkpoint directly, without giving the portable runtime
+        // a filesystem path.
+        auto memory_checkpoint = std::make_shared<es5510_capture::State>();
+        FILE* memory_file = std::fopen(short_path.c_str(), "rb");
+        assert(memory_file && es5510_capture::read(memory_file, *memory_checkpoint));
+        std::fclose(memory_file);
+        auto memory_package = generic_package(18,3,short_path);
+        memory_package.descriptor.run_checkpoint_path.clear();
+        FactoryRuntime memory_runtime;
+        assert(memory_runtime.loadEffect(memory_package, memory_checkpoint, RateMode::FactoryReference));
+        assert(memory_runtime.reset());
+        auto room_package=generic_package(3,3,short_path);
+        RoomEffectController room;
+        EffectController& room_api = room;
+        assert(room.prepare(room_package, memory_checkpoint, 48000.0));
+        assert(room.setParameter(RoomParameter::DecayTime,65));
+        assert(room_api.setParameter("decay_time", 66));
+        assert(room_api.setParameter("mix", 40));
+        assert(!room_api.setParameter("unknown_control", 1));
+        assert(room.setParameter(RoomParameter::LowFrequencyDecay,-12));
+        std::array<float,16> room_left_input{},room_right_input{};
+        const float* room_inputs[2]={room_left_input.data(),room_right_input.data()};
+        std::array<float,16> room_left{},room_right{};
+        float* room_outputs[2]={room_left.data(),room_right.data()};
+        const unsigned room_allocations_before=callback_allocations.load();
+        watch_allocations.store(true,std::memory_order_release);
+        room.process(room_inputs,room_outputs,room_left.size());
+        room.process(room_inputs,room_outputs,room_left.size());
+        const auto room_generation=room.getRealtimeStatus().parameter_write_generation;
+        const bool room_reset_ok=room.reset();
+        watch_allocations.store(false,std::memory_order_release);
+        assert(room_reset_ok && callback_allocations.load()==room_allocations_before);
+        assert(room_generation>=2);
+        for(float sample:room_left) assert(std::isfinite(sample));
+        for(float sample:room_right) assert(std::isfinite(sample));
+        auto plate_package=generic_package(17,3,short_path);
+        SmallPlateEffectController plate;
+        EffectController& plate_api = plate;
+        assert(plate.prepare(plate_package, memory_checkpoint, 48000.0));
+        assert(plate.setParameter(SmallPlateParameter::PreDelay,2));
+        assert(plate_api.setParameter("predelay_time", 3));
+        assert(plate_api.setParameter("mix", 45));
+        assert(!plate_api.setParameter("unknown_control", 1));
+        assert(plate.setParameter(SmallPlateParameter::HighFrequencyDamping,20));
+        assert(plate.setParameter(SmallPlateParameter::EarlyReflection1,4));
+        watch_allocations.store(true,std::memory_order_release);
+        plate.process(room_inputs,room_outputs,room_left.size());
+        plate.process(room_inputs,room_outputs,room_left.size());
+        plate.process(room_inputs,room_outputs,room_left.size());
+        const auto plate_generation=plate.getRealtimeStatus().parameter_write_generation;
+        const bool plate_reset_ok=plate.reset();
+        watch_allocations.store(false,std::memory_order_release);
+        assert(plate_reset_ok && callback_allocations.load()==room_allocations_before);
+        assert(plate_generation>=3);
         assert(registry.register_validated(short_package));
         assert(registry.register_validated(long_package));
         assert(registry.size()==2 && registry.find(50));

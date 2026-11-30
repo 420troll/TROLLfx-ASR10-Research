@@ -320,7 +320,7 @@ struct FactoryRuntime::Impl {
             cache_key = package.checkpoint_path + "|" + descriptor.run_checkpoint_sha256 + "|" +
                 std::to_string(package.active_program_words) + "|" +
                 std::to_string(package.factory_variation);
-            factory_checkpoint = find_checkpoint(cache_key);
+            if (!factory_checkpoint) factory_checkpoint = find_checkpoint(cache_key);
         } else factory_checkpoint.reset();
         if (!factory_checkpoint) {
             FILE* file = std::fopen(package.checkpoint_path.c_str(), "rb");
@@ -477,12 +477,19 @@ bool FactoryRuntime::loadEffect(const EffectPackage& p, RateMode mode) {
 }
 
 bool FactoryRuntime::loadEffect(const ValidatedEffectPackage& p, RateMode mode) {
+    return loadEffect(p, {}, mode);
+}
+
+bool FactoryRuntime::loadEffect(const ValidatedEffectPackage& p,
+                                std::shared_ptr<const es5510_capture::State> checkpoint,
+                                RateMode mode) {
     auto& s = *impl_;
     const auto& d = p.descriptor;
     if (!p.validation_receipt_valid || !p.initialization_state_valid || !p.program_identity_valid ||
         !p.pipeline_reset_valid || !p.routing_valid || d.slot < 1 || d.slot > 50 ||
         d.factory_name.empty() || d.active_program_words == 0 || d.active_program_words > 160 ||
-        d.end_word + 1 != d.active_program_words || d.run_checkpoint_path.empty() ||
+        d.end_word + 1 != d.active_program_words || (!checkpoint && d.run_checkpoint_path.empty()) ||
+        d.run_checkpoint_sha256.size() != 64 ||
         !std::isfinite(d.factory_reference_rate_hz) || d.factory_reference_rate_hz < 8000.0 ||
         d.factory_reference_rate_hz > 192000.0 || d.routing.input_port > 3 || d.routing.output_port > 3 ||
         !d.routing.stereo || d.firmware_event_schedule.size() > kEventCapacity) {
@@ -495,6 +502,7 @@ bool FactoryRuntime::loadEffect(const ValidatedEffectPackage& p, RateMode mode) 
     s.package.factory_variation = d.factory_variation;
     s.descriptor = d;
     s.generic = true;
+    s.factory_checkpoint = std::move(checkpoint);
 #if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     s.hall_decay_startup_resolution_pending = false;
 #endif
