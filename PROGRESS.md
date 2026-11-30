@@ -1,16 +1,16 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 06:30 UTC
+Last updated: 2026-11-30 06:34 UTC
 Branch: `feature/common-production-engine-v1`
-Current task: automate individual program-only generation for all 50 effects. Generic definitions/wrappers/providers, a parameterized SDK builder, and an all-slot native runtime audio smoke are implemented. SMALL PLATE V0.3 remains a separate, uninstalled experimental candidate.
-Latest source commit: `cdfb79ded512b895080fc74fe8089d65cb18bc44` (SDK catalog naming fix for the generic batch builder; includes all-50 program-only generation/runtime smoke); see [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md).
+Current task: automate individual program-only generation for all 50 effects and use idle time to group reusable mapping evidence. Generic definitions/wrappers/providers, a parameterized SDK builder, an all-slot native runtime audio smoke, and an adjacent-transition family scanner are implemented. SMALL PLATE V0.3 remains a separate, uninstalled experimental candidate.
+Latest source commit: `6f73db4afd6c3ba6ef815fe6335b4ffa3bfce5af` (mapping-family scanner and candidate report; batch generator/builder checkpoints `a150ce4`, `cdfb79d`); see [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md).
 Next common-engine checkpoint: run 50 SDK builds and package validations with the pinned Akai SDK and ARM32/ARM64 cross toolchain, then have APC validate the portable targets with MSVC x64.
 
 ## Status
 
 - **M1 — Developer Ready:** PARTIAL. APC can integrate the shared core and ROOM/SMALL PLATE controllers from one portable API after this checkpoint is pushed; MSVC/CMake integration still needs APC/Windows CI.
 - **M2 — Hardware Ready:** COMPLETE for the approved ROOM Shared V0.2 (`TRR3`, latest user result FULL PASS) and SMALL PLATE V0.2 (`TRP1`); both are archived. SMALL PLATE V0.3 is a separate uninstalled listening candidate.
-- **M3 — Production Ready:** IN PROGRESS, approximately **80%**. Fifty unique program-only definitions/wrappers/providers are generated from importer-validated package identities; native runtime audio passes for all 50. SDK ARM32/ARM64 compilation and package checks remain unrun because the SDK/toolchain are absent.
+- **M3 — Production Ready:** IN PROGRESS, approximately **81%**. Fifty unique program-only definitions/wrappers/providers are generated from importer-validated package identities; native runtime audio passes for all 50. A scanner groups 30 observed transitions into four exact destination/delta repeats and six shared-delta candidates. SDK ARM32/ARM64 compilation and package checks remain unrun because the SDK/toolchain are absent.
 - **Production readiness:** NOT READY for all-50 compiled plugin production. Generation and native DSP paths are ready; target binaries are not.
 - **Preservation:** Approved binaries, packages, factory assets and existing Force installation were not modified. Local candidate/archive directories remain untracked and preserved.
 
@@ -55,7 +55,7 @@ Since that report was generated, ROM-17 SMALL PLATE L/R BALANCE gained an indepe
 | 12 | Automated compile/package pipeline | IN PROGRESS | 88% | Generic generator emits 50 slot-specific definitions, wrappers/providers, stable IDs and Mix-only touchscreen inputs. One SDK batch builder emits immutable candidates and validates SDK resources, ABIs and checksums. All 50 native controller audio smokes pass; target SDK builds are blocked by missing local SDK/toolchain. |
 | 13 | ROOM compatibility build | COMPLETE | 100% | TRR3 archived and hardware approved; immutable package untouched. |
 | 14 | SMALL PLATE full-range controls | COMPLETE (experimental mappings) | 100% | TRP1 archived and hardware approved; some mapping fidelity remains provisional. |
-| 15 | GitHub publication | IN PROGRESS | 90% | Prior checkpoints pushed; publish this all-50 generation/runtime smoke checkpoint. |
+| 15 | GitHub publication | IN PROGRESS | 95% | Batch-generation and mapping-family evidence checkpoints pushed; the SDK-build checkpoint remains pending. |
 | 16 | APC handoff | IN PROGRESS | 85% | Portable target and integration example documented; APC still needs MSVC build. |
 | 17 | Force testing of ROOM/PLATE | COMPLETE | 100% | User confirmed both releases pass; no deployment in this task. |
 
