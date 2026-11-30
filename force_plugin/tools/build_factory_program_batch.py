@@ -4,7 +4,8 @@
 The local generated target tree contains package hashes and must remain outside
 Git. One pinned Force SDK overlay is reused for the full 50-slot run.
 """
-from __future__ import annotations
+from __future__ import re
+import annotations
 
 import argparse
 import datetime
@@ -162,7 +163,12 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
             if audio.returncode:
                 raise RuntimeError("mapped candidate native VST audio/parameter gate failed:\n"+audio.stdout)
             parameter_audio_measured = "parameter_audio_response=MEASURED" in audio.stdout
-            candidate_audio={"status":"PASS_SIGNAL_AND_MIX",
+            mix_report = re.search(r"\bmix_delta=([0-9.eE+\-]+)", audio.stdout)
+            mix_delta = float(mix_report.group(1)) if mix_report else None
+            candidate_audio={"status":"PASS_FINITE_RENDER_AND_DISPLAY",
+                "host_mix_rms_delta":mix_delta,
+                "host_mix_response":"UNKNOWN" if mix_delta is None else (
+                    "MEASURED" if mix_delta > 1.0e-9 else "NOT_DETECTED"),
                 "mapped_parameter_audio_response":"MEASURED" if parameter_audio_measured else "NOT_DETECTED_IN_OFFLINE_STIMULUS",
                 "hardware_listening_required":True,
                 "test":"tests/factory_mapped_candidate_audio.cpp",
