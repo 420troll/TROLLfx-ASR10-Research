@@ -6,9 +6,14 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import importlib.util
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = ROOT / "force_plugin/tools/generate_factory_program_batch.py"
+BUILDER = ROOT / "force_plugin/tools/build_factory_program_batch.py"
+SPEC = importlib.util.spec_from_file_location("factory_program_generator", GENERATOR)
+GENERATOR_MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(GENERATOR_MODULE)
 
 
 def digest(path: Path) -> str:
@@ -78,14 +83,35 @@ def main() -> int:
         assert len({x["uid"] for x in plan["targets"]}) == 50
         assert all(x["dsp_parameters_exposed"] == 0 and len(x["controls"]) == 1
                    and x["controls"][0]["id"] == "mix" for x in plan["targets"])
+        assert all(len(x["product"].encode("ascii")) <= 31 for x in plan["targets"])
         for slot in range(1, 51):
             target = out / f"slot-{slot:02d}"
             plugin = json.loads((target / "plugin.json").read_text())
             assert plugin["uid"] == f"F{slot:03d}"
+            assert plugin["name"] == plan["targets"][slot - 1]["product"]
             cpp = (target / "FactoryProgramPlugin.cpp").read_text()
             assert "FactoryProgramController" in cpp and "setMix(get(0))" in cpp
             assert "addParam(mpc::floatParam(\"mix\"" in cpp
+            assert "ready_=ready_ && controller_.reset();" in cpp
             assert "setParameter(" not in cpp
+        # SDK VST names are limited to 31 bytes; never rely on silent SDK truncation.
+        too_long = {"slot": 1, "name": "A FACTORY EFFECT NAME THAT IS MUCH TOO LONG"}
+        try:
+            GENERATOR_MODULE.make_target(too_long)
+        except ValueError as exc:
+            assert "VST name exceeds 31 bytes" in str(exc)
+        else:
+            raise AssertionError("overlength VST product name was accepted")
+        selective_report = root / "selective-plan.json"
+        p = subprocess.run([sys.executable, str(BUILDER), "--generated-root", str(out),
+                            "--asset-root", str(index.parent), "--slots", "1,5-6",
+                            "--output", str(selective_report)], text=True,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        assert p.returncode == 0, p.stdout
+        selection = json.loads(selective_report.read_text())
+        assert selection["selected_slots"] == [1, 5, 6]
+        assert selection["summary"]["planned"] == 3
+        assert selection["summary"]["not_selected"] == 47
         # The generator must reject any partial slot set.
         broken = root / "broken-assets"
         broken_index = fixture(broken, range(1, 50))

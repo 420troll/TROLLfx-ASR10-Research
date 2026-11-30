@@ -10,6 +10,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,7 @@ from pathlib import Path
 from build_release import (ROOT, build_sdk_targets, create_checksums, discover_sdk,
     discover_toolchain, digest, git_value, immutable_candidate_path,
     make_patched_sdk_overlay, readelf_info, run)
+from generate_factory_program_batch import parse_index
 
 COPY_SOURCES = [
     "force_plugin/src/FactoryPackageProvider.cpp",
@@ -145,10 +147,19 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
                              "native_sha256": digest(native)},
                 "abi": {"arm32": abi32, "arm64": abi64},
                 "package_files_sha256": files,
-                "validation": {"sdk_package": "PASS", "factory_identity_generation": "PASS",
-                    "shared_runtime_audio_batch_smoke": "PASS-ALL-50",
-                    "candidate_binary_audio": "NOT_RUN",
-                    "physical_force": "NOT_RUN"},
+                # These records bind completed validation to this package's
+                # concrete artifacts. Shared-runtime smokes are documented
+                # separately; they are not promoted to candidate-binary tests.
+                "validation": {
+                    "sdk_package": {"status": "PASS",
+                        "arm32_sha256": digest(pkg / plugin["file32"]),
+                        "arm64_sha256": digest(pkg / plugin["file64"]),
+                        "package_files_sha256": files},
+                    "factory_identity": {"status": "PASS", "slot": definition["slot"],
+                        "program_sha256": definition["program_sha256"],
+                        "definition_sha256": digest(pkg / "effect-definition.json")},
+                    "candidate_binary_audio": {"status": "NOT_RUN"},
+                    "physical_force": {"status": "NOT_RUN"}},
                 "assets": "External validated factory package assets; proprietary payloads are not included."}
             (pkg / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
             create_checksums(pkg)
@@ -171,6 +182,10 @@ def main() -> int:
     ap.add_argument("--sdk", type=Path)
     ap.add_argument("--toolchain", choices=("auto", "zig", "gcc"), default="auto")
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--slots", default="all",
+                    help="Slots to build, e.g. 1,3,8-12; default: all")
+    ap.add_argument("--resume", action="store_true",
+                    help="Resume from the existing --output report; verified packages are skipped")
     ap.add_argument("--execute", action="store_true")
     args = ap.parse_args()
     generated = args.generated_root.resolve(strict=True)
@@ -184,9 +199,46 @@ def main() -> int:
     index = args.asset_root.resolve(strict=True) / "provider-index.tsv"
     if digest(index) != plan.get("provider_index_sha256"):
         raise SystemExit("asset provider index changed after generation")
-    rows = [{"slot": int(t["slot"]), "status": "PLANNED"} for t in targets]
+    validated_inputs = {int(row["slot"]): row for row in parse_index(index)}
+    for target in targets:
+        identity = validated_inputs[int(target["slot"])]
+        identity_fields = ("name", "active_words", "end_word", "program_sha256", "rate_hz",
+                           "variation", "host_serial", "input_port", "output_port",
+                           "package_manifest_sha256")
+        if any(target.get(field) != identity.get(field) for field in identity_fields):
+            raise SystemExit(f"generated slot {target['slot']} identity differs from validated package input")
+    selected: set[int] = set()
+    if args.slots.strip().lower() == "all":
+        selected = set(range(1, 51))
+    else:
+        for item in args.slots.split(","):
+            item = item.strip()
+            if not item:
+                raise SystemExit("--slots contains an empty item")
+            bounds = item.split("-", 1)
+            try:
+                lo = int(bounds[0]); hi = int(bounds[-1])
+            except ValueError as exc:
+                raise SystemExit(f"invalid --slots item: {item}") from exc
+            if lo < 1 or hi > 50 or lo > hi:
+                raise SystemExit(f"slot range outside 1..50: {item}")
+            selected.update(range(lo, hi + 1))
+    if not selected:
+        raise SystemExit("--slots selected no factory slots")
+    resume_data = None
+    if args.resume:
+        if not args.output.is_file():
+            raise SystemExit("--resume requires an existing build report at --output")
+        resume_data = json.loads(args.output.read_text(encoding="utf-8"))
+        if resume_data.get("schema") != "trollfx-program-only-build-v1":
+            raise SystemExit("resume report has an unsupported schema")
+    previous = {int(x["slot"]): x for x in (resume_data or {}).get("effects", [])}
+    rows = [previous.get(int(t["slot"]), {"slot": int(t["slot"]),
+                "status": "PLANNED" if int(t["slot"]) in selected else "NOT_SELECTED"})
+            for t in targets]
     sdk_commit = None
     if args.execute:
+        source_commit = git_value(ROOT, "rev-parse", "HEAD")
         base = discover_sdk(str(args.sdk) if args.sdk else None)
         toolchain = discover_toolchain(base, args.toolchain)
         if toolchain is None:
@@ -194,8 +246,68 @@ def main() -> int:
         overlay, sdk_commit = make_patched_sdk_overlay(base)
         started_all = time.monotonic()
         try:
-            for target in targets:
+            if resume_data and resume_data.get("sdk_commit") != sdk_commit:
+                raise SystemExit("resume report SDK commit differs from the selected SDK")
+            by_slot = {int(t["slot"]): t for t in targets}
+            if resume_data:
+                # Revalidate every completed result against the exact current
+                # generated inputs and candidate files before retaining it.
+                for prior_slot, prior in previous.items():
+                    if prior.get("status") != "BUILT":
+                        continue
+                    source_hash, _ = hash_inputs(generated / f"slot-{prior_slot:02d}")
+                    candidate = (ROOT / prior.get("candidate", "")).resolve()
+                    try:
+                        candidate.relative_to((ROOT / "force_plugin/dist/candidates").resolve())
+                        manifest = json.loads((candidate / "release-manifest.json").read_text(encoding="utf-8"))
+                        expected = {}
+                        for line in (candidate / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+                            sha_value, name = line.split(None, 1)
+                            expected[name.strip().lstrip("*")] = sha_value
+                        actual = {p.relative_to(candidate).as_posix(): digest(p)
+                                  for p in candidate.rglob("*") if p.is_file() and p.name != "SHA256SUMS"}
+                        plugin = json.loads((generated / f"slot-{prior_slot:02d}" / "plugin.json").read_text(encoding="utf-8"))
+                        arm_rel = plugin["file32"]
+                        valid = (expected == actual and manifest.get("playable") is False
+                            and manifest.get("factory_effect", {}).get("slot") == prior_slot
+                            and manifest.get("source_commit") == source_commit
+                            and manifest.get("source_inputs_sha256") == source_hash
+                            and manifest.get("sdk_commit") == sdk_commit
+                            and manifest.get("binaries", {}).get("arm32_sha256") == actual.get(arm_rel)
+                            and prior.get("arm32_sha256") == actual.get(arm_rel))
+                    except (OSError, ValueError, KeyError, TypeError):
+                        valid = False
+                    if not valid:
+                        rows[prior_slot - 1] = {**prior, "status": "STALE",
+                            "reason": "candidate checksums, source commit, SDK or generated source identity no longer match"}
+            todo = []
+            for slot in sorted(selected):
+                if rows[slot - 1].get("status") == "BUILT":
+                    print(f"[resume] slot {slot:02d}: verified existing candidate; skip", flush=True)
+                    continue
+                todo.append(slot)
+            if not resume_data:
+                todo = sorted(selected)
+            def save_checkpoint():
+                report_now = {"schema": "trollfx-program-only-build-v1",
+                    "mode": "execute", "sdk_commit": sdk_commit,
+                    "summary": {"total": 50,
+                        "built": sum(r["status"] == "BUILT" for r in rows),
+                        "planned": sum(r["status"] == "PLANNED" for r in rows),
+                        "failed": sum(r["status"] == "FAILED" for r in rows),
+                        "stale": sum(r["status"] == "STALE" for r in rows),
+                        "not_selected": sum(r["status"] == "NOT_SELECTED" for r in rows)},
+                    "elapsed_seconds": round(time.monotonic() - started_all, 2),
+                    "installation_performed": False, "selected_slots": sorted(selected), "effects": rows}
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                temp_report = args.output.with_name(args.output.name + ".tmp")
+                temp_report.write_text(json.dumps(report_now, indent=2) + "\n", encoding="utf-8")
+                os.replace(temp_report, args.output)
+            save_checkpoint()
+            for position, slot in enumerate(todo, 1):
+                target = by_slot[slot]
                 started = time.monotonic()
+                print(f"[{position}/{len(todo)}] slot {slot:02d} {target['name']}: START", flush=True)
                 try:
                     row = build_one(target, generated, overlay, sdk_commit, toolchain,
                                     args.asset_root.resolve(strict=True),
@@ -210,17 +322,23 @@ def main() -> int:
                            "log": log_path.as_posix(),
                            "elapsed_seconds": round(time.monotonic() - started, 2)}
                 rows[target["slot"] - 1] = row
+                print(f"[{position}/{len(todo)}] slot {slot:02d}: {row['status']} "
+                      f"elapsed={row.get('elapsed_seconds', 0):.2f}s", flush=True)
+                save_checkpoint()
         finally:
             shutil.rmtree(overlay, ignore_errors=True)
     report = {"schema": "trollfx-program-only-build-v1", "mode": "execute" if args.execute else "plan-only",
               "sdk_commit": sdk_commit, "summary": {"total": 50,
                  "built": sum(r["status"] == "BUILT" for r in rows),
                  "planned": sum(r["status"] == "PLANNED" for r in rows),
-                 "failed": sum(r["status"] == "FAILED" for r in rows)},
+                 "failed": sum(r["status"] == "FAILED" for r in rows),
+                 "stale": sum(r["status"] == "STALE" for r in rows),
+                 "not_selected": sum(r["status"] == "NOT_SELECTED" for r in rows)},
               "elapsed_seconds": round(time.monotonic() - started_all, 2) if args.execute else 0,
-              "installation_performed": False, "effects": rows}
+              "installation_performed": False, "selected_slots": sorted(selected), "effects": rows}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if not args.execute or not args.output.exists():
+        args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("PROGRAM_ONLY_BATCH_BUILD_" + ("PASS" if not report["summary"]["failed"] else "FAIL") +
           " " + " ".join(f"{k}={v}" for k, v in report["summary"].items()))
     return 1 if report["summary"]["failed"] else 0

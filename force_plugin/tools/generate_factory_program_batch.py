@@ -102,7 +102,9 @@ def make_target(effect: dict) -> dict:
     slot = effect["slot"]
     uid = f"F{slot:03d}"
     safe = re.sub(r"[^a-z0-9]+", "-", effect["name"].lower()).strip("-")
-    product = f"TROLLfx ASR-10 ROM-{slot:02d} {effect['name']} Program V0.1"
+    product = f"ASR10 {slot:02d} {effect['name']}"
+    if len(product.encode("ascii")) > 31:
+        raise ValueError(f"VST name exceeds 31 bytes: {product}")
     folder = f"TROLLfx - VST - {product}"
     return {**effect, "uid": uid, "product": product, "folder": folder,
             "slug": f"rom-{slot:02d}-{safe}", "mix_default_percent": 35.0,
@@ -155,7 +157,9 @@ public:
         addParam(mpc::floatParam("mix", "Mix", 0.0f, 100.0f, 35.0f, "%", 0));
     }}
     void prepare(double rate, int) override {{ ready_=provider_.package() && controller_.prepare(*provider_.package(), rate); }}
-    void reset() override {{}}
+    // The SDK calls reset() on resume and after state restore. Reinitialize the
+    // cached factory checkpoint and clear stream history without file access.
+    void reset() override {{ ready_=ready_ && controller_.reset(); }}
     bool formatValue(int i, float plain, std::string& out) override {{
         if(i!=0) {{ return false; }}
         out=std::to_string(static_cast<int>(std::lround(plain)))+"%";
@@ -223,7 +227,7 @@ def main() -> int:
         raise ValueError("VST ID registry contains duplicate entries")
     for effect in effects:
         matches = [entry for entry in entries if entry.get("uid") == effect["uid"]]
-        expected_product = effect["product"].removeprefix("TROLLfx ").split(" V0.")[0]
+        expected_product = f"ASR-10 ROM-{effect['slot']:02d} {effect['name']} Program"
         if len(matches) != 1 or not str(matches[0].get("product", "")).startswith(expected_product):
             raise ValueError(f"generated VST ID {effect['uid']} is not uniquely reserved for this factory slot")
     out = args.output.resolve()

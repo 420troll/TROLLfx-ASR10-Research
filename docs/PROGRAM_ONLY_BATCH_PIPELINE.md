@@ -61,10 +61,21 @@ python3 force_plugin/tools/build_factory_program_batch.py \
   --output /tmp/trollfx-program-only-build-report.json --execute
 ```
 
-Each build verifies SDK package validation, TUI/Q-Link output, ARMv7 hard-float
-and AArch64 ABI, and package checksums. Errors are reported per effect, and
-already created immutable candidates are not overwritten. Compilation,
-packaging and installation are separate operations.
+Select individual or multiple slots with `--slots 3` or `--slots 1,4-8`.
+Each selected slot reports start/end and elapsed time. The report is atomically
+checkpointed after each slot; resume an interrupted run with the same output
+path and `--resume`. Resume verifies the candidate manifest, SDK commit,
+generated-source fingerprint, ARM32 hash and complete `SHA256SUMS` inventory.
+Failed or stale selected slots are retried; verified candidates are skipped.
+Compilation, packaging and installation remain separate operations.
+
+The generated wrapper implements the SDK lifecycle `reset()` by restoring the
+already prepared factory checkpoint through `FactoryProgramController::reset`.
+The pinned SDK documents reset calls on resume and after state load. The
+controller reset uses the cached checkpoint and fixed-size DSP state; it does
+not reopen package files or allocate. This correction changes generated plugin
+sources, so candidates built before it are retained as historical artifacts and
+must be rebuilt before they can be called current-source candidates.
 
 ## Native all-slot DSP smoke
 
@@ -87,15 +98,29 @@ prepare failures, silence, non-finite output, excessive peaks and a missing
 wet/dry difference. It is a functional native-runtime check, not a claim of
 original-hardware fidelity or parameter completeness.
 
-## Current execution result
+## Recorded all-50 SDK batch (2026-11-30)
 
-The generated batch has 50 unique targets. All 50 package/controller runtime
-smokes passed on Linux native: finite non-silent wet audio with a measurable
-wet-versus-dry difference. The imported package identities use two factory
-rates (29,761.895 and 44,100 Hz) and one validated stereo route; slot 2 is
-44KHZ REVERB and slot 3 is ROOM REVERB according to the package manifests.
-That is why generation follows the verified provider index rather than the
-simplified collection summary.
+The generated batch had 50 unique targets and the pinned SDK build report
+records **50 built, 0 failed** in 1166.52 seconds using SDK commit
+`4521c247a2deae30efb9e93d53fc8f9390c51e81`. All 50 candidate package checksum
+inventories were independently recomputed from disk and matched their
+`SHA256SUMS`, release manifest ARM32 hashes and build-report ARM32 hashes.
+Native package/controller runtime smokes passed for all 50 earlier in the same
+batch effort: finite non-silent wet output with a measurable wet-versus-dry
+difference. That native smoke exercises the shared controller and original
+factory package; it is not a test of each packaged ARM binary. Candidate-bound
+binary audio and physical Force tests were not run.
+
+The generated names are limited to 31 ASCII bytes, fit the SDK VST name field,
+and match package metadata. Regenerating the input set twice from the same
+provider index and registry produced byte-identical output across 252 files.
+The catalog includes two factory rates (29,761.895 and 44,100 Hz); generation
+uses the validated package index rather than ROM-name assumptions.
+
+The sanitized build summary is in
+[`FACTORY_PROGRAM_BATCH_BUILD_20261130.md`](FACTORY_PROGRAM_BATCH_BUILD_20261130.md).
+Private package payloads, factory identity hashes and generated candidate
+directories remain local and untracked.
 
 All 50 generated wrapper translation units also passed a strict Linux C++17
 syntax check (`-Wall -Wextra -Wpedantic -Werror`) against a minimal local shim
@@ -105,7 +130,8 @@ slots 28 and 30 reached near-full-scale output (expected possible amp/distortion
 behavior, not yet physically level-reviewed); the batch smoke does not apply
 attenuation or claim calibrated output levels.
 
-The Akai SDK and Zig/complete GNU cross-toolchain are not installed in the
-current environment. Therefore ARM32/ARM64 plugin compilation and immutable
-candidate packaging remain pending. The executor was dry-run validated, and
-`--execute` reports the missing SDK instead of generating incomplete packages.
+That successful 50-target build predates the wrapper reset-lifecycle correction
+above. The scripts now support selective builds, live per-slot progress and
+validated resume, but the corrected wrapper has not yet been rebuilt against the
+SDK. Preserve the earlier candidates unchanged; rebuild selected/all targets
+from the current generator when producing a current-source experimental set.
