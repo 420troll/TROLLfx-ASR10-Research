@@ -3870,6 +3870,124 @@
         }
       ],
       "release_id": "0.1.0-experimental"
+    },
+    {
+      "slot": 10,
+      "factory_name": "CHOR+REV+DDL",
+      "uid": "F010",
+      "product": "ASR-10 ROM-10 CHOR+REV+DDL",
+      "version": "0.2.0",
+      "factory_variation": 1,
+      "controls": [
+        {
+          "id": "bus1_rev_after_chor",
+          "label": "BUS1 REV AFTER CHOR",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 25,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "encoder": "encode_bus1_reverb_after_chorus",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "bus2_reverb_mix",
+          "label": "BUS2 REVERB MIX",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 25,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "encoder": "encode_bus2_reverb_mix",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "bus3_ddl_mix",
+          "label": "BUS3 DDL MIX",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 25,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "encoder": "encode_bus3_ddl_mix",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "chorus_mix",
+          "label": "CHORUS MIX",
+          "units": "",
+          "minimum": 0,
+          "maximum": 99,
+          "default": 50,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "encoder": "encode_chorus_mix",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "ddl_time_l_ms",
+          "label": "DDL TIME L",
+          "units": "ms",
+          "minimum": 0,
+          "maximum": 1500,
+          "default": 100,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "encoder": "encode_ddl_time_l",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
+          }
+        },
+        {
+          "id": "ddl_time_r_ms",
+          "label": "DDL TIME R",
+          "units": "ms",
+          "minimum": 0,
+          "maximum": 1500,
+          "default": 200,
+          "widget": "knob",
+          "kind": "integer",
+          "mapping": {
+            "type": "rom10-arithmetic",
+            "source_artifact": "include/trollfx/rom10_factory_mapped_handlers.hpp",
+            "source_sha256": "216ca40fe1bde87db5f8152012c724c8d14d0b47f74e61ef67c3d2f60706efee",
+            "encoder": "encode_ddl_time_r",
+            "variation_scope": "1",
+            "evidence": "OS 3.53 ROM-10 handler arithmetic; default coefficient group cross-checked against the validated factory initialization schedule"
+          }
+        }
+      ]
     }
   ]
 }

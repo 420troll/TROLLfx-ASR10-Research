@@ -10,6 +10,7 @@
 namespace trollfx::es5510 {
 namespace {
 constexpr std::size_t kMaximumMappedWrites = EffectRegistry::kMaxFirmwareEvents;
+constexpr std::size_t kMaximumEncodedWrites = 2;
 }
 
 struct FactoryProgramController::Impl {
@@ -48,9 +49,23 @@ struct FactoryProgramController::Impl {
         if (mapping_count && (!mappings || !parameters)) return false;
         for (std::size_t i = 0; i < mapping_count; ++i) {
             const auto& m = mappings[i];
-            if (m.id.empty() || m.label.empty() || !m.points || m.minimum > m.maximum ||
+            if (m.id.empty() || m.label.empty() || m.minimum > m.maximum ||
                 m.default_value < m.minimum || m.default_value > m.maximum ||
-                m.point_count != static_cast<std::size_t>(m.maximum - m.minimum + 1)) return false;
+                (m.encoder ? (m.points || m.point_count != 0)
+                           : (!m.points || m.point_count != static_cast<std::size_t>(m.maximum - m.minimum + 1)))) return false;
+            if (m.encoder) {
+                std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
+                std::size_t count = 0;
+                if (!m.encoder(m.default_value, encoded.data(), encoded.size(), count) ||
+                    count == 0 || count > encoded.size()) return false;
+                for (std::size_t k = 0; k < count; ++k)
+                    if (encoded[k].gpr >= 0xc0 || encoded[k].value24 > 0xffffffu) return false;
+            }
+            if (m.encoder) {
+                for (std::size_t j = i + 1; j < mapping_count; ++j)
+                    if (m.id == mappings[j].id) return false;
+                continue;
+            }
             for (std::size_t j = 0; j < m.point_count; ++j) {
                 const auto& p = m.points[j];
                 if (p.value != m.minimum + static_cast<std::int32_t>(j) ||
@@ -84,11 +99,22 @@ struct FactoryProgramController::Impl {
             const auto target = parameters[i].target.load(std::memory_order_acquire);
             if (target == parameters[i].applied) continue;
             const auto& mapping = mappings[i];
-            const auto point_index = static_cast<std::size_t>(target - mapping.minimum);
-            if (point_index >= mapping.point_count) continue;
-            const auto& point = mapping.points[point_index];
+            const ParameterPoint::RegisterWrite* writes = nullptr;
+            std::size_t write_count = 0;
+            std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
+            if (mapping.encoder) {
+                if (!mapping.encoder(target, encoded.data(), encoded.size(), write_count) ||
+                    write_count == 0 || write_count > encoded.size()) continue;
+                writes = encoded.data();
+            } else {
+                const auto point_index = static_cast<std::size_t>(target - mapping.minimum);
+                if (point_index >= mapping.point_count) continue;
+                const auto& point = mapping.points[point_index];
+                writes = point.writes;
+                write_count = point.write_count;
+            }
             const auto frame = status.processed_dsp_frames;
-            if (runtime.setRegisterGroup(point.writes, point.write_count, frame)) {
+            if (runtime.setRegisterGroup(writes, write_count, frame)) {
                 write_pending = true;
                 pending_parameter = i;
                 pending_value = target;

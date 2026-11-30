@@ -43,6 +43,30 @@ def cpp_string(value: str) -> str:
     return json.dumps(value)
 
 
+def rom10_arithmetic_default_writes(encoder: str, value: int) -> list[tuple[int, int]]:
+    """Build-time default check for compact firmware-derived ROM-10 handlers."""
+    header = Path(__file__).resolve().parents[2] / "include/trollfx/rom10_mix_coefficients.hpp"
+    source = header.read_text(encoding="utf-8")
+    tables = {}
+    for match in re.finditer(r"kMixTable([AB])\{\{(.*?)\}\};", source, re.S):
+        tables[match.group(1)] = [int(x, 16) for x in re.findall(r"0x([0-9a-fA-F]{4})", match.group(2))]
+    mix = {
+        "encode_bus1_reverb_after_chorus": ((0x7c, 0x7d), "B"),
+        "encode_bus2_reverb_mix": ((0x7a, 0x7b), "B"),
+        "encode_bus3_ddl_mix": ((0x00, 0x05), "A"),
+        "encode_chorus_mix": ((0x76, 0x77), "A"),
+    }
+    if encoder in mix:
+        (first_gpr, second_gpr), table = mix[encoder]
+        index = value * 127 // 99
+        return [(first_gpr, tables[table][index] << 8),
+                (second_gpr, tables[table][127 - index] << 8)]
+    if encoder in ("encode_ddl_time_l", "encode_ddl_time_r"):
+        gpr = 0x1a if encoder.endswith("_l") else 0x1b
+        return [(gpr, ((value * 30 + 0x4edc + 1) << 8) & 0xffffff)]
+    raise ValueError(f"unknown ROM-10 arithmetic encoder {encoder}")
+
+
 def parse_index(index: Path) -> list[dict]:
     root = index.resolve(strict=True).parent
     rows: dict[int, dict] = {}
@@ -131,25 +155,31 @@ def make_target(effect: dict, mapped: dict | None = None) -> dict:
             source = Path(__file__).resolve().parents[2] / mapping.get("source_artifact", "")
             if not source.is_file() or sha(source) != mapping.get("source_sha256"):
                 raise ValueError(f"slot {slot} mapping provenance hash mismatch for {control.get('id')}")
-            if mapping.get("type") != "exact-lookup":
-                raise ValueError(f"slot {slot} uses an unsupported build-time mapping type")
-            points = mapping.get("points", [])
-            if len(points) != control["maximum"] - control["minimum"] + 1:
-                raise ValueError(f"slot {slot} mapping domain is incomplete")
-            if [p.get("value") for p in points] != list(range(control["minimum"], control["maximum"] + 1)):
-                raise ValueError(f"slot {slot} mapping points are not a contiguous ordered domain")
             if not control["minimum"] <= control["default"] <= control["maximum"]:
                 raise ValueError(f"slot {slot} mapped default is outside the supported range")
-            for point in points:
-                writes = point.get("writes", [])
-                if not writes or len(writes) > 1024 or any(not 0 <= int(w["gpr"]) < 0xc0
-                        or not 0 <= int(w["value24"]) <= 0xffffff for w in writes):
-                    raise ValueError(f"slot {slot} has an invalid ordered register group")
             factory_defaults = effect.get("factory_register_defaults", {})
-            default_point = points[control["default"] - control["minimum"]]
-            for write in default_point["writes"]:
-                register = f"{int(write['gpr']):02x}"
-                if factory_defaults.get(register) != int(write["value24"]):
+            if mapping.get("type") == "exact-lookup":
+                points = mapping.get("points", [])
+                if len(points) != control["maximum"] - control["minimum"] + 1:
+                    raise ValueError(f"slot {slot} mapping domain is incomplete")
+                if [p.get("value") for p in points] != list(range(control["minimum"], control["maximum"] + 1)):
+                    raise ValueError(f"slot {slot} mapping points are not a contiguous ordered domain")
+                for point in points:
+                    writes = point.get("writes", [])
+                    if not writes or len(writes) > 1024 or any(not 0 <= int(w["gpr"]) < 0xc0
+                            or not 0 <= int(w["value24"]) <= 0xffffff for w in writes):
+                        raise ValueError(f"slot {slot} has an invalid ordered register group")
+                default_writes = [(int(w["gpr"]), int(w["value24"]))
+                    for w in points[control["default"] - control["minimum"]]["writes"]]
+            elif mapping.get("type") == "rom10-arithmetic":
+                if slot != 10 or not mapping.get("encoder"):
+                    raise ValueError("ROM-10 arithmetic mappings are only valid for slot 10")
+                default_writes = rom10_arithmetic_default_writes(mapping["encoder"], control["default"])
+            else:
+                raise ValueError(f"slot {slot} uses an unsupported build-time mapping type")
+            for register_index, value24 in default_writes:
+                register = f"{register_index:02x}"
+                if factory_defaults.get(register) != value24:
                     raise ValueError(f"slot {slot} default for {control['id']} disagrees with validated factory schedule GPR {register}")
         result.update({"uid": mapped["uid"], "product": mapped["product"],
             "folder": f"TROLLfx - VST - {mapped['product']}",
@@ -241,6 +271,13 @@ def write_target(target: dict, out: Path) -> None:
     mapping_arrays = []
     mapping_specs = []
     for ci, control in enumerate(mapped_controls):
+        mapping = control["mapping"]
+        if mapping.get("type") == "rom10-arithmetic":
+            mapping_specs.append(
+                f'    {{{cpp_string(control["id"])}, {cpp_string(control["label"])}, '
+                f'{cpp_string(control.get("units", ""))}, {control["minimum"]}, {control["maximum"]}, '
+                f'{control["default"]}, nullptr, 0, &trollfx::es5510::rom10::{mapping["encoder"]}}}')
+            continue
         points = control["mapping"]["points"]
         rows = []
         write_rows = []
@@ -253,6 +290,10 @@ def write_target(target: dict, out: Path) -> None:
         mapping_arrays.append(f'inline constexpr std::array<trollfx::es5510::FactoryMappedPoint, {len(rows)}> kPoints{ci}{{{{\n' + ",\n".join(rows) + "\n}};\n")
         mapping_specs.append(f'    {{{cpp_string(control["id"])}, {cpp_string(control["label"])}, {cpp_string(control.get("units", ""))}, {control["minimum"]}, {control["maximum"]}, {control["default"]}, kPoints{ci}.data(), kPoints{ci}.size()}}')
     if mapping_specs:
+        if any(c["mapping"].get("type") == "rom10-arithmetic" for c in mapped_controls):
+            generated_mapping_header = generated_mapping_header.replace(
+                '#include "trollfx/factory_program_controller.hpp"',
+                '#include "trollfx/factory_program_controller.hpp"\n#include "trollfx/rom10_factory_mapped_handlers.hpp"')
         generated_mapping_header += "\n".join(mapping_arrays)
         generated_mapping_header += 'inline constexpr std::array<trollfx::es5510::FactoryMappedParameter, ' + str(len(mapping_specs)) + '> kMappings{{\n' + ",\n".join(mapping_specs) + "\n}};\n"
     else:
@@ -306,6 +347,7 @@ public:
             if(i!=static_cast<int>(p)) continue;
             const auto& m=generated_factory_mapping::kMappings[p];
             if(value<m.minimum||value>m.maximum) return false;
+            if(m.encoder) {{ out=std::to_string(value)+(m.units.empty()?std::string():" "+std::string(m.units)); return true; }}
             const auto& point=m.points[value-m.minimum];
             if(!point.label.empty()) out=std::string(point.label);
             else out=std::to_string(value)+(m.units.empty()?std::string():" "+std::string(m.units));

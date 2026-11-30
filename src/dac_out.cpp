@@ -4,6 +4,7 @@
 #include <algorithm>
 
 namespace {
+constexpr double kPi = 3.14159265358979323846264338327950288;
 // small deterministic generator: every run (and both emulators) get the same "chips"
 struct Rng {
     uint64_t s;
@@ -120,7 +121,7 @@ void DacOut::make_kernel(double in_rate, double out_rate) {
     std::vector<double> aa(2 * M + 1);
     const double i0b = bessel_i0(beta);
     for (int m = -M; m <= M; m++) {
-        double t = m * dt, x = 2 * fc * t, s = x == 0 ? 1 : std::sin(M_PI * x) / (M_PI * x);
+        double t = m * dt, x = 2 * fc * t, s = x == 0 ? 1 : std::sin(kPi * x) / (kPi * x);
         double r = t / Ha, w = std::fabs(r) >= 1 ? 0 : bessel_i0(beta * std::sqrt(1 - r * r)) / i0b;
         aa[m + M] = 2 * fc * s * w;
     }

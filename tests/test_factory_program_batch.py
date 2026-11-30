@@ -71,9 +71,10 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
     return index
 
 
-def invoke(index: Path, output: Path, succeeds: bool) -> str:
+def invoke(index: Path, output: Path, succeeds: bool, mapped_controls: Path) -> str:
     p = subprocess.run([sys.executable, str(GENERATOR), "--provider-index", str(index),
-                        "--output", str(output), "--registry", str(index.parent / "registry.json")], text=True,
+                        "--output", str(output), "--registry", str(index.parent / "registry.json"),
+                        "--mapped-controls", str(mapped_controls)], text=True,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     assert (p.returncode == 0) == succeeds, p.stdout
     return p.stdout
@@ -81,6 +82,10 @@ def invoke(index: Path, output: Path, succeeds: bool) -> str:
 
 def main() -> int:
     mapped_artifact = json.loads((ROOT / "force_plugin/effect-definitions/mapped-factory-controls-v1.json").read_text())
+    # These fixtures test generic generation and older mapped examples. ROM-10
+    # is validated against its private real package in the focused production
+    # integration check, not synthetic schedule rows.
+    mapped_artifact["effects"] = [row for row in mapped_artifact["effects"] if row["slot"] != 10]
     by_slot = {int(row["slot"]): row for row in mapped_artifact["effects"]}
     for slot, artifact_key in ((7, "docs/ASR10_ROM07_08_RATE_TABLE_V1.json"),
                                (8, "docs/ASR10_ROM07_08_RATE_TABLE_V1.json"),
@@ -109,9 +114,11 @@ def main() -> int:
                     for gpr, value in source["writes"]]
     with tempfile.TemporaryDirectory(prefix="trollfx-program-batch-test-") as td:
         root = Path(td)
+        mapped_controls = root / "mapped-controls.json"
+        mapped_controls.write_text(json.dumps(mapped_artifact), encoding="utf-8")
         index = fixture(root / "assets")
         out = root / "generated"
-        assert "slots=50" in invoke(index, out, True)
+        assert "slots=50" in invoke(index, out, True, mapped_controls)
         plan = json.loads((out / "batch-plan.json").read_text())
         assert plan["count"] == 50
         assert [x["slot"] for x in plan["targets"]] == list(range(1, 51))
@@ -178,7 +185,7 @@ def main() -> int:
         # The generator must reject any partial slot set.
         broken = root / "broken-assets"
         broken_index = fixture(broken, range(1, 50))
-        invoke(broken_index, root / "broken-generated", False)
+        invoke(broken_index, root / "broken-generated", False, mapped_controls)
         symlink_root = root / "symlink-assets"
         symlink_index = fixture(symlink_root)
         checkpoint = symlink_root / "packages/ROM-01/run-checkpoint.esp"
@@ -186,11 +193,11 @@ def main() -> int:
         external_copy.write_bytes(checkpoint.read_bytes())
         checkpoint.unlink()
         checkpoint.symlink_to(external_copy)
-        invoke(symlink_index, root / "symlink-generated", False)
+        invoke(symlink_index, root / "symlink-generated", False, mapped_controls)
         # And digest tampering must fail before producing plugin sources.
         changed = index.read_text().replace("EFFECT 1", "EDITED 1", 1)
         index.write_text(changed)
-        invoke(index, root / "tampered-generated", False)
+        invoke(index, root / "tampered-generated", False, mapped_controls)
     print("FACTORY_PROGRAM_BATCH_TEST_PASS generated=50 inventory_coverage_checked=true")
     return 0
 

@@ -24,24 +24,20 @@ int main() try {
         controller.process(inputs,outputs,n);
     };
     for(int i=0;i<32;++i)pump();
-    const auto maximum=generated_factory_mapping::kMappings[0].maximum;
-    if(!controller.setParameter(generated_factory_mapping::kMappings[0].id,maximum)) throw std::runtime_error("mapped setter rejected maximum");
-    for(int i=0;i<256;++i)pump();
     auto status=controller.getRealtimeStatus();
-    if(status.parameter_write_generation==0||status.parameter_write_applied_generation!=status.parameter_write_generation||status.parameter_writes_pending!=0)
-        throw std::runtime_error("mapped ordered write group did not reach applied generation");
-    const auto& mapping=generated_factory_mapping::kMappings[0];
-    const std::array<std::int32_t,4> edit_sequence{{mapping.minimum,
-        mapping.minimum+(mapping.maximum-mapping.minimum)/2,mapping.maximum,mapping.minimum}};
-    for(const auto value:edit_sequence){
-        const auto previous_generation=status.parameter_write_generation;
-        if(!controller.setParameter(mapping.id,value))throw std::runtime_error("repeated mapped edit rejected");
-        for(int i=0;i<256;++i)pump();
-        status=controller.getRealtimeStatus();
-        if(status.parameter_write_generation<=previous_generation||
-           status.parameter_write_applied_generation!=status.parameter_write_generation||
-           status.parameter_writes_pending!=0)
-            throw std::runtime_error("repeated mapped edit did not apply without reset");
+    for(const auto& mapping:generated_factory_mapping::kMappings) {
+        const std::array<std::int32_t,4> edit_sequence{{mapping.minimum,
+            mapping.minimum+(mapping.maximum-mapping.minimum)/2,mapping.maximum,mapping.minimum}};
+        for(const auto value:edit_sequence){
+            const auto previous_generation=status.parameter_write_generation;
+            if(!controller.setParameter(mapping.id,value))throw std::runtime_error("mapped edit rejected");
+            for(int i=0;i<256;++i)pump();
+            status=controller.getRealtimeStatus();
+            if(status.parameter_write_generation<=previous_generation||
+               status.parameter_write_applied_generation!=status.parameter_write_generation||
+               status.parameter_writes_pending!=0)
+                throw std::runtime_error("mapped edit did not apply without reset");
+        }
     }
     for(float x:ol)if(!std::isfinite(x))throw std::runtime_error("nonfinite output");
     if(status.processed_dsp_frames==0)throw std::runtime_error("DSP frame clock did not advance");
@@ -54,8 +50,8 @@ int main() try {
             std::to_string(status.parameter_write_applied_generation)+" pending="+
             std::to_string(status.parameter_writes_pending)+" frames="+
             std::to_string(status.processed_dsp_frames));
-    std::printf("MAPPED_CONTROLLER_PASS slot=%u generation=%llu applied=%llu pending=%u frames=%llu repeated_edits=PASS reset_restore=PASS\n",
-        unsigned(provider.package()->descriptor.slot),static_cast<unsigned long long>(status.parameter_write_generation),
+    std::printf("MAPPED_CONTROLLER_PASS slot=%u controls=%zu generation=%llu applied=%llu pending=%u frames=%llu edge_default_edits=PASS reset_restore=PASS\n",
+        unsigned(provider.package()->descriptor.slot),generated_factory_mapping::kMappings.size(),static_cast<unsigned long long>(status.parameter_write_generation),
         static_cast<unsigned long long>(status.parameter_write_applied_generation),status.parameter_writes_pending,
         static_cast<unsigned long long>(status.processed_dsp_frames));
     return 0;

@@ -34,6 +34,9 @@ COPY_SOURCES = [
     "include/trollfx/factory_program_controller.hpp",
     "include/trollfx/stereo_insert_adapter.hpp",
     "include/trollfx/es5510_hall_decay_control.hpp",
+    "include/trollfx/rom10_factory_mapped_handlers.hpp",
+    "include/trollfx/rom10_mix_coefficients.hpp",
+    "include/trollfx/rom10_delay_time.hpp",
 ]
 
 
@@ -138,10 +141,17 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
                 raise RuntimeError("C++ compiler is required for mapped-candidate native audio test")
             control_args = []
             for control in mapped_controls:
-                points = control["mapping"]["points"]
-                control_args.extend([control["id"], str(points[0]["label"]),
-                    str(points[control["default"]-control["minimum"]]["label"]),
-                    str(points[-1]["label"])])
+                mapping = control["mapping"]
+                if mapping.get("type") == "exact-lookup":
+                    points = mapping["points"]
+                    labels = (str(points[0]["label"]),
+                        str(points[control["default"]-control["minimum"]]["label"]),
+                        str(points[-1]["label"]))
+                else:
+                    unit = control.get("units", "")
+                    labels = tuple(str(value) + (" " + unit if unit else "")
+                        for value in (control["minimum"], control["default"], control["maximum"]))
+                control_args.extend([control["id"], *labels])
             audio_env=os.environ.copy(); audio_env["TROLLFX_FACTORY_PACKAGES_DIR"]=str(asset_root)
             controller_test=stage/"mapped-controller-test"
             controller_sources=[stage/"src/FactoryPackageProvider.cpp",

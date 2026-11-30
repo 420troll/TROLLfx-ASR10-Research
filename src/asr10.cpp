@@ -27,6 +27,7 @@ extern "C" {
 Asr10 *g_machine = nullptr;
 
 namespace {
+constexpr double kPi = 3.14159265358979323846264338327950288;
 struct HostPcmTrace {
     FILE *file = nullptr;
     uint64_t first_frame = 0, frame_count = 0;
@@ -592,12 +593,12 @@ void Asr10::otto_frame() {
             sscanf(frame_sine, "%lf:%lf:%lf", &f, &amplitude, &reference_rate);
             if (esp.take_experiment_run_start()) { phase = 0.0; started = true; }
             const int32_t v = started ? (int32_t)(sin(phase) * amplitude * 524287.0) : 0;
-            if (started) phase += 2 * M_PI * f / reference_rate;
+            if (started) phase += 2 * kPi * f / reference_rate;
             for (int p = 0; p < 4; p++) if (esp_route[p] >= 0) { ch[esp_route[p] * 2] = v; ch[esp_route[p] * 2 + 1] = v; break; }
         } else if (tsine) {
             static double ph = 0; double f = atof(tsine), am = strchr(tsine, ':') ? atof(strchr(tsine, ':') + 1) : 0.25;
             int32_t v = (int32_t)(sin(ph) * am * 524287.0);
-            ph += 2 * M_PI * f / otto.sample_rate(otto_master());
+            ph += 2 * kPi * f / otto.sample_rate(otto_master());
             for (int p = 0; p < 4; p++) if (esp_route[p] >= 0) { ch[esp_route[p] * 2] = v; ch[esp_route[p] * 2 + 1] = v; break; }
         }
         for (int p = 0; p < 4; p++) {

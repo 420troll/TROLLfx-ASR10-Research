@@ -24,8 +24,8 @@ variation. Shared reverb controls are inherited by the ROM-10 cross-reference.
 
 | Control | Domain | V1 default | Handler / selector | Current evidence |
 |---|---:|---:|---|---|
-| BUS1 REV AFTER CHOR | 0..99 | 25 | FFF978F4 / 02 | Ordered GPR 7C/7D; 25→26 exact; full math open |
-| BUS2 REVERB MIX | 0..99 | 25 | FFF978C6 / 0E | Ordered GPR 7A/7B; 25→26 exact; full math open |
+| BUS1 REV AFTER CHOR | 0..99 | 25 | FFF978F4 / 02 | Exact table B pair; ordered GPR 7C/7D |
+| BUS2 REVERB MIX | 0..99 | 25 | FFF978C6 / 0E | Exact table B pair; ordered GPR 7A/7B |
 | REVERB DECAY TIME | 0..99 | 24 | FFF9792C / 03 | Ordered 6E/6C/71/72/73; raw-state/complete function open |
 | LOW FREQ DECAY | -99..+99 | +5 | FFF97922 / 05 | Same ordered five-register family; only one adjacent step recorded |
 | HI FREQ DAMPING | 0..99 | 1 | FFF97A2C / 0A | GPR 01/02 complementary pair; direction-sensitive; full table open |
@@ -33,12 +33,12 @@ variation. Shared reverb controls are inherited by the ROM-10 cross-reference.
 | REVERB DETUNE AMT | 0..99 | 12 | FFF97A66 / 0C | GPR 6D; one adjacent step; handler math open |
 | CHORUS RATE | 0..99 | 10 | FFF97A74 / 0D | Ordered GPR 90/91; one adjacent step; full table/math open |
 | CHORUS AMT | 0..99 | 28 | FFF97A66 / 0C | GPR 8D; one adjacent step; shared dispatch does not prove shared formula |
-| CHORUS MIX | 0..99 | 50 | FFF978E4 / 17 | Ordered GPR 76/77; one adjacent step |
+| CHORUS MIX | 0..99 | 50 | FFF978E4 / 17 | Exact table A pair; ordered GPR 76/77 |
 | CHORUS FEEDBACK | -99..+99 | +0 | FFF9787C / 01 | GPR 86; one adjacent step |
-| BUS3 DDL MIX | 0..99 | 25 | FFF978DE / 0F | GPR 00/05; 25→26 exact; full math open |
-| DDL TIME L | 0..1500 ms | 100 | FFF979CC / 07 | GPR 1A; 100→101 exact |
-| DDL TIME R | 0..1500 ms | 200 | FFF979CC / 07 | GPR 1B; 200→201 exact |
-| DDL FEEDBACK | 0..99 | 25 | FFF97A0A / 09 | Exact complementary coefficient pair recovered; operation stream supplies ordered destination GPRs |
+| BUS3 DDL MIX | 0..99 | 25 | FFF978DE / 0F | Exact table A pair; ordered GPR 00/05 |
+| DDL TIME L | 0..1500 ms | 100 | FFF979CC / 07 | Exact compact arithmetic; GPR 1A |
+| DDL TIME R | 0..1500 ms | 200 | FFF979CC / 07 | Exact compact arithmetic; GPR 1B |
+| DDL FEEDBACK | 0..99 | 25 | FFF97A0A / 09 | Exact complementary coefficient pair and indirect operation indices recovered; final DSP GPR destinations unresolved |
 | DDL FB MOD source + amount | source choice; amount -99..+99 | WHEEL, +0 | FFF97A84 / 00 | Source WHEEL↔PBEND and amount 0↔1 edit transactions found; indirect OS state only; DSP modulation runtime unresolved |
 
 Variation evidence: V2 changes chorus rate to 24 and mix to 99; V3 uses rate
@@ -62,21 +62,23 @@ control records (rate, amount, chorus amount); a shared address is not proof
 that their raw transforms or tables are interchangeable.
 
 DDL time uses selector 07 and handler FFF979CC for both independent channels,
-with distinct destinations GPR 1A and 1B. Other delay-family analysis shows
-that this handler family can calculate a delay address from an indexed table,
-scale, addend, and fixed-point shift, but constants and operation records are
-effect-specific. ROM-10's complete 0..1500 table/arithmetic and overflow limits
-are not yet directly confirmed. Do not transplant ROM-04/05/25 constants.
+with distinct destinations GPR 1A and 1B. ROM-10 reads the millisecond value,
+multiplies by 30, adds operation-stream word `0x4EDC` and one, then shifts left
+eight bits with 24-bit output. The two records share the same addend. This is
+the compact implementation in `include/trollfx/rom10_delay_time.hpp`.
 
 ROM-10 DDL feedback dispatches selector 09 to FFF97A0A, also used by unrelated
 EQ controls. The handler prologue dispatches through the effect operation
 stream; its feedback branch shifts the raw byte left 16 bits for the first
 24-bit coefficient, then computes the complementary coefficient as
-`0x7FFFFF - first`. The operation stream provides the two destination GPR
-indices in write order. `include/trollfx/rom10_ddl_feedback.hpp` preserves that
-ordering and requires those indices from its caller rather than assigning
-unverified destinations. This arithmetic gives raw 0 → `0x000000/0x7FFFFF`,
-25 → `0x190000/0x66FFFF`, and 99 → `0x630000/0x1CFFFF`.
+`0x7FFFFF - first`. The live operation record at A2 contains the ordered bytes
+`0x60, 0x00`; these select the OS table-update operations, not direct DSP GPR
+write destinations. The helper at FFFF8030 copies the updated per-effect state
+row, while no feedback-correlated DSP GPR write appears in the live capture.
+Thus the actual DSP GPR destinations remain unresolved. The standalone
+coefficient calculation in `include/trollfx/rom10_ddl_feedback.hpp` gives raw
+0 → `0x000000/0x7FFFFF`, 25 → `0x190000/0x66FFFF`, and
+99 → `0x630000/0x1CFFFF`.
 
 DDL FB MOD selector 00 dispatches to FFF97A84, whose captured path returns
 without a DSP GPR write. Source changes enter indirect OS state through the
@@ -87,6 +89,20 @@ KEYDN, SUSTN, FSW-L, PATCH, OFF and -99..+99 respectively. The complete
 source-to-modulator routing, signed amount transform, and runtime update
 cadence are not established by the available focused captures, so no host
 modulation enhancement or narrowed source subset is asserted.
+
+## Production integration status
+
+The shared `FactoryProgramController` now accepts a bounded, allocation-free
+arithmetic encoder in addition to existing exact point arrays. ROM-10
+Variation 1 exposes the four recovered bus/chorus mix controls and independent
+left/right delay times through that path. The original factory program and its
+serial/bus routing remain loaded unchanged. All six factory defaults match the
+validated package initialization schedule; the focused controller exercise
+applies endpoint, midpoint, and default edits and verifies reset restoration.
+DDL feedback remains research-only until its indirect coefficient state is
+traced to effective DSP GPR writes. The original modulation source/amount
+control also remains out of the production map while its runtime route is
+being recovered.
 
 ## Reusable local evidence
 

@@ -28,6 +28,11 @@ struct FactoryMappedParameter {
     std::int32_t default_value = 0;
     const FactoryMappedPoint* points = nullptr;
     std::size_t point_count = 0;
+    // Optional compact arithmetic handler. It fills a caller-owned buffer and
+    // returns a nonzero write count, without allocation on the audio thread.
+    using Encoder = bool (*)(std::int32_t, ParameterPoint::RegisterWrite*,
+                             std::size_t, std::size_t&) noexcept;
+    Encoder encoder = nullptr;
 };
 
 // Plays a validated factory algorithm with host stereo Mix. The default
