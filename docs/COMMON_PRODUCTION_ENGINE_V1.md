@@ -72,6 +72,18 @@ python3 force_plugin/tools/generate_ui_from_definition.py \
 
 Effect-specific DSP mapping and asynchronous write scheduling remain hand-written. The next safe generalization is to represent mappings and dependencies in the definition schema; no generic register formula should be inferred from labels.
 
+The batch front end validates all checked-in effect definitions against unique VST metadata and factory-slot identities, then materializes generated inputs plus a machine-readable build plan:
+
+```sh
+python3 force_plugin/tools/generate_effect_definition_batch.py \
+  --definitions force_plugin/effect-definitions \
+  --plugin-root force_plugin \
+  --registry force_plugin/VST_ID_REGISTRY.json \
+  --output /tmp/asr10-effect-build-inputs
+```
+
+The current repository has two definitions (ROOM Shared and SMALL PLATE). The batch outputs match their checked-in UI semantics and generated parameter headers. The plan is an input-preparation step, not yet an SDK compile/package orchestrator; extending it across more algorithms depends on adding reviewed definitions and a standardized DSP mapping interface.
+
 Focused runtime test:
 
 ```sh
