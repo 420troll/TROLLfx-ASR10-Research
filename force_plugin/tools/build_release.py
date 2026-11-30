@@ -16,11 +16,12 @@ def run(args, *, cwd=None, env=None, check=True):
         raise RuntimeError(f"command failed ({p.returncode}): {' '.join(map(str,args))}\n{p.stdout}")
     return p
 
-def build_sdk_targets(sdk: Path, stage: Path, toolchain: dict):
+def build_sdk_targets(sdk: Path, stage: Path, toolchain: dict, *, hall_decay_compat: bool = False):
     """Run the pinned Force SDK for all targets with shared production flags."""
     args = [sys.executable, sdk / "tools/build.py", stage, "--target", "all",
             "--toolchain", ("gcc" if toolchain["kind"] == "gcc" else "zig"),
-            "--define", "TROLLFX_ENABLE_ES5510_DIAGNOSTICS=0"]
+            "--define", "TROLLFX_ENABLE_ES5510_DIAGNOSTICS=0",
+            "--define", f"TROLLFX_ENABLE_HALL_DECAY_COMPAT={1 if hall_decay_compat else 0}"]
     if toolchain["kind"] in ("zig", "zig-python"):
         args += ["--zig", toolchain["arg"]]
     return run(args, cwd=sdk, env=toolchain["env"])
@@ -250,7 +251,7 @@ def main():
             dest=stage/"src"/Path(rel).name if rel.startswith("src/") else stage/"src"/"trollfx"/Path(rel).name
             dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dest)
         # Dedicated HALL V0.4 uses its own focused native VST audio test below.
-        built=build_sdk_targets(sdk,stage,tc)
+        built=build_sdk_targets(sdk,stage,tc,hall_decay_compat=True)
         print(built.stdout,end="")
         staged_out=stage/"build"/plugin_folder
         if not staged_out.is_dir(): raise RuntimeError(f"SDK builder output not found: {staged_out}")

@@ -8,6 +8,10 @@
 #include <string>
 #include "trollfx/es5510_factory_registry.hpp"
 
+#ifndef TROLLFX_ENABLE_HALL_DECAY_COMPAT
+#define TROLLFX_ENABLE_HALL_DECAY_COMPAT 1
+#endif
+
 namespace trollfx::es5510 {
 
 enum class RateMode : std::uint8_t { Experimental48000, FactoryReference };
@@ -112,6 +116,7 @@ public:
                       std::int32_t display_value, std::uint64_t scheduled_frame);
     // Directional OS-style step. Does not accept an LCD scalar because LCD
     // values can correspond to two different raw states.
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     bool stepHallDecayTime(int direction, std::uint64_t scheduled_frame);
     // Select a displayed value by repeatedly following the original OS step
     // path from the current raw state. Duplicate LCD values retain the current
@@ -120,6 +125,7 @@ public:
     // Exact original raw-state restore. The caller must provide one of the
     // 128 OS raw states; this never interpolates register coefficients.
     bool setHallDecayRawCode(std::uint8_t raw_code, std::uint64_t scheduled_frame);
+#endif
 
     // Interleaved stereo float PCM, [-1,+1] nominal. Input/output serial lanes
     // are selected by the validated effect descriptor. Host sample rate is

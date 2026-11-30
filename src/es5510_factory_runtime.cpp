@@ -1,5 +1,7 @@
 #include "trollfx/es5510_factory_runtime.hpp"
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
 #include "trollfx/es5510_hall_decay_control.hpp"
+#endif
 
 #ifndef TROLLFX_HALL_DECAY_NATIVE_GATE
 #define TROLLFX_HALL_DECAY_NATIVE_GATE 0
@@ -156,6 +158,7 @@ struct FactoryRuntime::Impl {
     }
 
     void resolve_hall_decay_state_from_os_group() noexcept {
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
         if (!generic || descriptor.slot != 1 || descriptor.factory_variation != 1) {
             clear_hall_decay_editor_state();
             return;
@@ -175,6 +178,7 @@ struct FactoryRuntime::Impl {
             return;
         }
         clear_hall_decay_editor_state();
+#endif
     }
 
     void set_error(StatusCode code, const char* text) noexcept {
@@ -229,12 +233,14 @@ struct FactoryRuntime::Impl {
         return next_parameter_write_generation;
     }
 
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     std::uint64_t begin_hall_decay_write_generation() noexcept {
         ++next_hall_decay_write_generation;
         if (next_hall_decay_write_generation == 0) ++next_hall_decay_write_generation;
         status.hall_decay_write_generation = next_hall_decay_write_generation;
         return next_hall_decay_write_generation;
     }
+#endif
 
     void install_firmware_schedule() noexcept {
         if (!generic) return;
@@ -557,6 +563,7 @@ bool FactoryRuntime::setRegisterGroup(const ParameterPoint::RegisterWrite* write
     return true;
 }
 
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
 bool FactoryRuntime::stepHallDecayTime(int direction, std::uint64_t frame) {
     auto& s = *impl_;
     using namespace os353;
@@ -770,6 +777,7 @@ bool FactoryRuntime::setHallDecayDisplayValue(int display_value, std::uint64_t f
     s.message = s.status.message = "HALL display target accepted via original OS directional raw-state steps; register groups pending";
     return true;
 }
+#endif
 
 bool FactoryRuntime::setParameter(const EffectDescriptor& d, const std::string& id,
                                   std::int32_t value, std::uint64_t frame) {
