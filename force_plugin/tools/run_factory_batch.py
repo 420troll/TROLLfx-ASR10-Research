@@ -8,6 +8,7 @@ slots are preserved as explicit skips in the report.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -17,6 +18,44 @@ from pathlib import Path
 
 def read(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def exact_slots(rows, label):
+    slots = [int(row["slot"]) for row in rows]
+    if len(slots) != 50 or sorted(slots) != list(range(1, 51)):
+        raise SystemExit(f"{label} must contain every factory slot 1..50 exactly once")
+
+
+def verify_candidate(root: Path, candidate_text: str, expected_slot: int) -> Path:
+    candidate = Path(candidate_text).resolve()
+    candidate.relative_to((root / "force_plugin/dist/candidates").resolve())
+    if not candidate.is_dir():
+        raise ValueError("builder-reported candidate directory does not exist")
+    manifest_path = candidate / "release-manifest.json"
+    checksums_path = candidate / "SHA256SUMS"
+    plugin_path = candidate / "plugin.json"
+    if not all(p.is_file() for p in (manifest_path, checksums_path, plugin_path)):
+        raise ValueError("candidate is missing release-manifest.json, SHA256SUMS or plugin.json")
+    manifest = read(manifest_path)
+    plugin = read(plugin_path)
+    if int(manifest.get("factory_effect", {}).get("slot", -1)) != expected_slot:
+        raise ValueError("candidate manifest factory slot does not match build plan")
+    if manifest.get("playable") is not False:
+        raise ValueError("experimental candidate must retain playable:false")
+    if manifest.get("product") is None or plugin.get("uid") is None:
+        raise ValueError("candidate is missing product or plugin identity")
+    for line in checksums_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        digest, relative = line.split("  ", 1)
+        artifact = (candidate / relative).resolve()
+        artifact.relative_to(candidate)
+        if not artifact.is_file():
+            raise ValueError(f"checksummed candidate file is missing: {relative}")
+        h = hashlib.sha256(artifact.read_bytes()).hexdigest()
+        if h != digest:
+            raise ValueError(f"candidate checksum mismatch: {relative}")
+    return candidate
 
 
 def main() -> int:
@@ -37,9 +76,14 @@ def main() -> int:
         raise SystemExit("batch plan schema mismatch")
     if readiness.get("schema") != "trollfx-factory-batch-readiness-v1":
         raise SystemExit("readiness schema mismatch")
-    if len(readiness.get("effects", [])) != 50:
-        raise SystemExit("readiness report must contain all 50 factory slots")
+    exact_slots(readiness.get("effects", []), "readiness report")
     planned = {int(e["factory"]["slot"]): e for e in build_plan.get("effects", [])}
+    planned_slots = [int(e["factory"]["slot"]) for e in build_plan.get("effects", [])]
+    if len(planned_slots) != len(set(planned_slots)) or any(s not in range(1, 51) for s in planned_slots):
+        raise SystemExit("build plan contains duplicate or invalid factory slots")
+    log_dir = a.output.parent / (a.output.stem + "-logs")
+    if a.execute:
+        log_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for effect in readiness["effects"]:
         slot = int(effect["slot"])
@@ -70,10 +114,30 @@ def main() -> int:
         if a.execute:
             started = time.monotonic()
             result = subprocess.run(command, cwd=root, check=False,
-                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            row["status"] = "BUILT" if result.returncode == 0 else "FAILED"
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    text=True, encoding="utf-8", errors="replace")
+            log_path = log_dir / f"slot-{slot:02d}-{build['uid']}.log"
+            log_path.write_text(result.stdout, encoding="utf-8")
+            row["log"] = log_path.relative_to(a.output.parent).as_posix()
             row["return_code"] = result.returncode
             row["elapsed_seconds"] = round(time.monotonic() - started, 3)
+            if result.returncode:
+                row["status"] = "FAILED"
+                row["reason"] = "builder returned a non-zero exit code; full output retained in log"
+            else:
+                candidates = [line.split("Candidate:", 1)[1].strip()
+                              for line in result.stdout.splitlines() if "Candidate:" in line]
+                if len(candidates) != 1:
+                    row["status"] = "FAILED"
+                    row["reason"] = "builder did not report exactly one candidate path"
+                else:
+                    try:
+                        candidate = verify_candidate(root, candidates[0], slot)
+                        row["candidate"] = candidate.relative_to(root).as_posix()
+                        row["status"] = "BUILT"
+                    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+                        row["status"] = "FAILED"
+                        row["reason"] = f"candidate verification failed: {exc}"
         rows.append(row)
 
     summary = {
