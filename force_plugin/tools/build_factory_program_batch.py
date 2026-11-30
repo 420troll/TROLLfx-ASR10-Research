@@ -21,7 +21,7 @@ from pathlib import Path
 from build_release import (ROOT, build_sdk_targets, create_checksums, discover_sdk,
     discover_toolchain, digest, git_value, immutable_candidate_path,
     make_patched_sdk_overlay, readelf_info, run)
-from generate_factory_program_batch import parse_index
+from generate_factory_program_batch import parse_index, attach_inventory
 
 COPY_SOURCES = [
     "force_plugin/src/FactoryPackageProvider.cpp",
@@ -50,6 +50,7 @@ def hash_inputs(target_dir: Path) -> tuple[str, dict[str, str]]:
              ROOT / "tests/factory_mapped_controller_test.cpp"]
     files += [ROOT / rel for rel in COPY_SOURCES]
     files.append(ROOT / "force_plugin/effect-definitions/mapped-factory-controls-v1.json")
+    files.append(ROOT / "docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json")
     target_definition = json.loads((target_dir / "definition.json").read_text(encoding="utf-8"))
     for control in target_definition.get("controls", []):
         artifact = control.get("mapping", {}).get("source_artifact")
@@ -199,7 +200,10 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
                     "source_artifact":c.get("mapping",{}).get("source_artifact"),
                     "source_sha256":c.get("mapping",{}).get("source_sha256")}
                     for c in definition["controls"]},
-                "omitted_controls": "All unsupported/unmapped factory DSP parameters remain unavailable.",
+                "parameter_coverage": definition["parameter_coverage"],
+                "parameter_inventory": definition["parameter_inventory"],
+                "omitted_controls": [p for p in definition["parameter_inventory"] if p["mapping_status"] == "unmapped"],
+                "shared_control_applicability": definition["shared_control_applicability"],
                 "binaries": {"arm32_sha256": digest(bin32), "arm64_sha256": digest(bin64),
                              "native_sha256": digest(native)},
                 "abi": {"arm32": abi32, "arm64": abi64},
@@ -220,7 +224,7 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
                 "assets": "External validated factory package assets; proprietary payloads are not included."}
             (pkg / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
             create_checksums(pkg)
-            candidate_path = immutable_candidate_path(ROOT / "force_plugin/dist", "0.1.0-experimental", source_hash)
+            candidate_path = immutable_candidate_path(ROOT / "force_plugin/dist", definition.get("version", "0.1.0") + "-experimental", source_hash)
             candidate_path.parent.mkdir(parents=True, exist_ok=True)
             pkg.rename(candidate_path)
             return {"slot": definition["slot"], "status": "BUILT", "candidate": candidate_path.relative_to(ROOT).as_posix(),
@@ -244,6 +248,8 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true",
                     help="Resume from the existing --output report; verified packages are skipped")
     ap.add_argument("--execute", action="store_true")
+    ap.add_argument("--require-catalog-coverage", action="store_true",
+                    help="Reject selected slots with missing or unreconciled catalog entries; not a hardware approval gate")
     args = ap.parse_args()
     generated = args.generated_root.resolve(strict=True)
     plan_path = generated / "batch-plan.json"
@@ -282,6 +288,22 @@ def main() -> int:
             selected.update(range(lo, hi + 1))
     if not selected:
         raise SystemExit("--slots selected no factory slots")
+    catalog = json.loads((ROOT / "docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json").read_text(encoding="utf-8"))
+    by_slot = {int(e["slot"]): e for e in catalog["effects"]}
+    for target in targets:
+        if int(target["slot"]) not in selected:
+            continue
+        expected = dict(target)
+        attach_inventory(expected, by_slot[int(target["slot"])], catalog["shared_documented_controls"])
+        local_definition = json.loads((generated / f"slot-{target['slot']:02d}" / "definition.json").read_text(encoding="utf-8"))
+        if local_definition != target or any(target.get(k) != expected[k] for k in (
+                "parameter_inventory", "parameter_coverage", "shared_documented_controls",
+                "manual_cross_references", "shared_control_applicability")):
+            raise SystemExit(f"slot {target['slot']} inventory/definition changed; regenerate from current sources")
+        coverage = target["parameter_coverage"]
+        print(f"slot {target['slot']:02d}: {coverage['implemented']}/{coverage['documented']} documented entries implemented")
+        if args.require_catalog_coverage and not coverage["catalog_entries_implemented"]:
+            raise SystemExit(f"slot {target['slot']} incomplete catalog coverage: {coverage['unmapped_ids']}")
     resume_data = None
     if args.resume:
         if not args.output.is_file():
