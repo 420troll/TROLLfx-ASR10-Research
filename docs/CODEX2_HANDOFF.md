@@ -1,6 +1,6 @@
 # Codex 2 — Common Engine V1 Integration Handoff
 
-Date: 2026-11-30. Latest source checkpoint: `cdfb79ded512b895080fc74fe8089d65cb18bc44` on `feature/common-production-engine-v1` (initial architecture checkpoint `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`). The generic program-only batch fallback is documented in `PROGRAM_ONLY_BATCH_PIPELINE.md`.
+Date: 2026-11-30. Latest source checkpoint: `6de360979f8c906068a588b02edded78ff251b83` on `feature/common-production-engine-v1` (initial architecture checkpoint `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`). The generic program-only batch fallback is documented in `PROGRAM_ONLY_BATCH_PIPELINE.md`.
 
 ## Stable interfaces available now
 
