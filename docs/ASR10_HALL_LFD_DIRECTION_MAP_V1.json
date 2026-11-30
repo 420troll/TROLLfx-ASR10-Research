@@ -1,0 +1,4242 @@
+{
+  "schema": "trollfx-asr10-lfd-ui-hostwrite-direction-map-v1",
+  "effect": {
+    "slot": 1,
+    "factory_name": "HALL REVERB",
+    "variation": 1
+  },
+  "parameter": {
+    "id": "low_freq_decay",
+    "display_name": "LOW FREQ DECAY",
+    "documented_range": [
+      -99,
+      99
+    ],
+    "register": "0x5B"
+  },
+  "evidence_scope": {
+    "firmware": "ASR-10 OS 3.53",
+    "method": "normal UI display-gated full sweep and exact restoration; host GPR write capture",
+    "sweep_path": "+6 down to -99, up to +99, then down to +6",
+    "transition_count": 396,
+    "all_transitions_captured": true,
+    "all_199_display_values_observed": true,
+    "baseline_decay_raw": "0x34",
+    "note": "raw_register_byte is bits 23..16 of captured GPR 0x5B output; it is not a direct CPU descriptor read.",
+    "private_evidence_sha256": {
+      "capture_json": "60f6d446dc4c062a4b9dfb9fb2c825739da9f8d5ef5d09a02448208bdc413a87",
+      "capture_log": "c49bff4fb035d2ed5fc53f231ba187160266c8f5f6a802a997b647953feaa654"
+    },
+    "private_raw_logs_included": false
+  },
+  "summary": {
+    "distinct_raw_register_bytes": 128,
+    "observed_signed_byte_domain": [
+      -52,
+      75
+    ],
+    "display_labels_with_direction_dependent_raw_byte": 29,
+    "direction_dependent_display_values": [
+      4,
+      1,
+      -1,
+      -4,
+      -8,
+      -12,
+      -15,
+      -19,
+      -22,
+      -26,
+      -29,
+      -33,
+      -36,
+      -40,
+      8,
+      12,
+      15,
+      19,
+      22,
+      26,
+      29,
+      33,
+      36,
+      40,
+      44,
+      47,
+      51,
+      54,
+      58
+    ],
+    "limitations": [
+      "This is one fixed baseline DECAY context and original variation 1.",
+      "Host write output is not direct proof of the parameter descriptor raw byte for each step.",
+      "This mapping preserves observed direction-dependent register states; it does not claim a closed-form signed display-to-raw equation.",
+      "No DSP commit timing, microinstruction consumer, production integration or audio behavior is asserted."
+    ]
+  },
+  "points": [
+    {
+      "display_value": -99,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -98,
+          "to_display": -99,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1098364898,
+          "frame": 2115029
+        }
+      }
+    },
+    {
+      "display_value": -98,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -97,
+          "to_display": -98,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1092759896,
+          "frame": 2104603
+        },
+        "increasing_display": {
+          "from_display": -99,
+          "to_display": -98,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1103973186,
+          "frame": 2125461
+        }
+      }
+    },
+    {
+      "display_value": -97,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -96,
+          "to_display": -97,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1087155528,
+          "frame": 2094178
+        },
+        "increasing_display": {
+          "from_display": -98,
+          "to_display": -97,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1109579918,
+          "frame": 2135890
+        }
+      }
+    },
+    {
+      "display_value": -96,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -95,
+          "to_display": -96,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1081550274,
+          "frame": 2083751
+        },
+        "increasing_display": {
+          "from_display": -97,
+          "to_display": -96,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1115188232,
+          "frame": 2146322
+        }
+      }
+    },
+    {
+      "display_value": -95,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -94,
+          "to_display": -95,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1075945026,
+          "frame": 2073325
+        },
+        "increasing_display": {
+          "from_display": -96,
+          "to_display": -95,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1120790502,
+          "frame": 2156743
+        }
+      }
+    },
+    {
+      "display_value": -94,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -93,
+          "to_display": -94,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1070339606,
+          "frame": 2062898
+        },
+        "increasing_display": {
+          "from_display": -95,
+          "to_display": -94,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1126398280,
+          "frame": 2167174
+        }
+      }
+    },
+    {
+      "display_value": -93,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -92,
+          "to_display": -93,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1064731508,
+          "frame": 2052466
+        },
+        "increasing_display": {
+          "from_display": -94,
+          "to_display": -93,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1132004842,
+          "frame": 2177603
+        }
+      }
+    },
+    {
+      "display_value": -92,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -91,
+          "to_display": -92,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1059125756,
+          "frame": 2042039
+        },
+        "increasing_display": {
+          "from_display": -93,
+          "to_display": -92,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1137611136,
+          "frame": 2188031
+        }
+      }
+    },
+    {
+      "display_value": -91,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -90,
+          "to_display": -91,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1053519856,
+          "frame": 2031611
+        },
+        "increasing_display": {
+          "from_display": -92,
+          "to_display": -91,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1143215978,
+          "frame": 2198457
+        }
+      }
+    },
+    {
+      "display_value": -90,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -89,
+          "to_display": -90,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1047913154,
+          "frame": 2021182
+        },
+        "increasing_display": {
+          "from_display": -91,
+          "to_display": -90,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1148821690,
+          "frame": 2208884
+        }
+      }
+    },
+    {
+      "display_value": -89,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -88,
+          "to_display": -89,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1042306884,
+          "frame": 2010754
+        },
+        "increasing_display": {
+          "from_display": -90,
+          "to_display": -89,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1154429962,
+          "frame": 2219316
+        }
+      }
+    },
+    {
+      "display_value": -88,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -87,
+          "to_display": -88,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1036702118,
+          "frame": 2000328
+        },
+        "increasing_display": {
+          "from_display": -89,
+          "to_display": -88,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1160035246,
+          "frame": 2229743
+        }
+      }
+    },
+    {
+      "display_value": -87,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -86,
+          "to_display": -87,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1031095648,
+          "frame": 1989900
+        },
+        "increasing_display": {
+          "from_display": -88,
+          "to_display": -87,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1165641024,
+          "frame": 2240170
+        }
+      }
+    },
+    {
+      "display_value": -86,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -85,
+          "to_display": -86,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1025490688,
+          "frame": 1979474
+        },
+        "increasing_display": {
+          "from_display": -87,
+          "to_display": -86,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1171247068,
+          "frame": 2250598
+        }
+      }
+    },
+    {
+      "display_value": -85,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -84,
+          "to_display": -85,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1019885472,
+          "frame": 1969047
+        },
+        "increasing_display": {
+          "from_display": -86,
+          "to_display": -85,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1176852358,
+          "frame": 2261024
+        }
+      }
+    },
+    {
+      "display_value": -84,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -83,
+          "to_display": -84,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1014278940,
+          "frame": 1958619
+        },
+        "increasing_display": {
+          "from_display": -85,
+          "to_display": -84,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1182460490,
+          "frame": 2271456
+        }
+      }
+    },
+    {
+      "display_value": -83,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -82,
+          "to_display": -83,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1008671030,
+          "frame": 1948187
+        },
+        "increasing_display": {
+          "from_display": -84,
+          "to_display": -83,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1188065816,
+          "frame": 2281883
+        }
+      }
+    },
+    {
+      "display_value": -82,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -81,
+          "to_display": -82,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1003066932,
+          "frame": 1937763
+        },
+        "increasing_display": {
+          "from_display": -83,
+          "to_display": -82,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1193672132,
+          "frame": 2292311
+        }
+      }
+    },
+    {
+      "display_value": -81,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -80,
+          "to_display": -81,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 997460704,
+          "frame": 1927335
+        },
+        "increasing_display": {
+          "from_display": -82,
+          "to_display": -81,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1199275764,
+          "frame": 2302735
+        }
+      }
+    },
+    {
+      "display_value": -80,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -79,
+          "to_display": -80,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 991854850,
+          "frame": 1916907
+        },
+        "increasing_display": {
+          "from_display": -81,
+          "to_display": -80,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1204881686,
+          "frame": 2313162
+        }
+      }
+    },
+    {
+      "display_value": -79,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -78,
+          "to_display": -79,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 986249622,
+          "frame": 1906481
+        },
+        "increasing_display": {
+          "from_display": -80,
+          "to_display": -79,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1210490294,
+          "frame": 2323595
+        }
+      }
+    },
+    {
+      "display_value": -78,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -77,
+          "to_display": -78,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 980642004,
+          "frame": 1896050
+        },
+        "increasing_display": {
+          "from_display": -79,
+          "to_display": -78,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1216096786,
+          "frame": 2334024
+        }
+      }
+    },
+    {
+      "display_value": -77,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -76,
+          "to_display": -77,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 975038048,
+          "frame": 1885626
+        },
+        "increasing_display": {
+          "from_display": -78,
+          "to_display": -77,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1221702202,
+          "frame": 2344451
+        }
+      }
+    },
+    {
+      "display_value": -76,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -75,
+          "to_display": -76,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 969432442,
+          "frame": 1875199
+        },
+        "increasing_display": {
+          "from_display": -77,
+          "to_display": -76,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1227308058,
+          "frame": 2354878
+        }
+      }
+    },
+    {
+      "display_value": -75,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -74,
+          "to_display": -75,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 963827526,
+          "frame": 1864773
+        },
+        "increasing_display": {
+          "from_display": -76,
+          "to_display": -75,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1232914298,
+          "frame": 2365306
+        }
+      }
+    },
+    {
+      "display_value": -74,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -73,
+          "to_display": -74,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 958222248,
+          "frame": 1854347
+        },
+        "increasing_display": {
+          "from_display": -75,
+          "to_display": -74,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1238521068,
+          "frame": 2375736
+        }
+      }
+    },
+    {
+      "display_value": -73,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -72,
+          "to_display": -73,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 952617492,
+          "frame": 1843921
+        },
+        "increasing_display": {
+          "from_display": -74,
+          "to_display": -73,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1244127260,
+          "frame": 2386164
+        }
+      }
+    },
+    {
+      "display_value": -72,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -71,
+          "to_display": -72,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 947008192,
+          "frame": 1833487
+        },
+        "increasing_display": {
+          "from_display": -73,
+          "to_display": -72,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1249733642,
+          "frame": 2396592
+        }
+      }
+    },
+    {
+      "display_value": -71,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -70,
+          "to_display": -71,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 941402714,
+          "frame": 1823060
+        },
+        "increasing_display": {
+          "from_display": -72,
+          "to_display": -71,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1255337640,
+          "frame": 2407016
+        }
+      }
+    },
+    {
+      "display_value": -70,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -69,
+          "to_display": -70,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 935796960,
+          "frame": 1812633
+        },
+        "increasing_display": {
+          "from_display": -71,
+          "to_display": -70,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1260945746,
+          "frame": 2417448
+        }
+      }
+    },
+    {
+      "display_value": -69,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -68,
+          "to_display": -69,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 930191078,
+          "frame": 1802205
+        },
+        "increasing_display": {
+          "from_display": -70,
+          "to_display": -69,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1266552178,
+          "frame": 2427877
+        }
+      }
+    },
+    {
+      "display_value": -68,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -67,
+          "to_display": -68,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 924584178,
+          "frame": 1791776
+        },
+        "increasing_display": {
+          "from_display": -69,
+          "to_display": -68,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1272159482,
+          "frame": 2438307
+        }
+      }
+    },
+    {
+      "display_value": -67,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -66,
+          "to_display": -67,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 918976796,
+          "frame": 1781345
+        },
+        "increasing_display": {
+          "from_display": -68,
+          "to_display": -67,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1277764290,
+          "frame": 2448733
+        }
+      }
+    },
+    {
+      "display_value": -66,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -65,
+          "to_display": -66,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 913371882,
+          "frame": 1770920
+        },
+        "increasing_display": {
+          "from_display": -67,
+          "to_display": -66,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1283368064,
+          "frame": 2459156
+        }
+      }
+    },
+    {
+      "display_value": -65,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -64,
+          "to_display": -65,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 907765852,
+          "frame": 1760492
+        },
+        "increasing_display": {
+          "from_display": -66,
+          "to_display": -65,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1288974468,
+          "frame": 2469585
+        }
+      }
+    },
+    {
+      "display_value": -64,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -63,
+          "to_display": -64,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 902160160,
+          "frame": 1750064
+        },
+        "increasing_display": {
+          "from_display": -65,
+          "to_display": -64,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1294581346,
+          "frame": 2480014
+        }
+      }
+    },
+    {
+      "display_value": -63,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -62,
+          "to_display": -63,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 896551398,
+          "frame": 1739632
+        },
+        "increasing_display": {
+          "from_display": -64,
+          "to_display": -63,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1300187586,
+          "frame": 2490443
+        }
+      }
+    },
+    {
+      "display_value": -62,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -61,
+          "to_display": -62,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 890946638,
+          "frame": 1729206
+        },
+        "increasing_display": {
+          "from_display": -63,
+          "to_display": -62,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1305794310,
+          "frame": 2500872
+        }
+      }
+    },
+    {
+      "display_value": -61,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -60,
+          "to_display": -61,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 885339934,
+          "frame": 1718777
+        },
+        "increasing_display": {
+          "from_display": -62,
+          "to_display": -61,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1311398574,
+          "frame": 2511296
+        }
+      }
+    },
+    {
+      "display_value": -60,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -59,
+          "to_display": -60,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 879734062,
+          "frame": 1708349
+        },
+        "increasing_display": {
+          "from_display": -61,
+          "to_display": -60,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1317006690,
+          "frame": 2521728
+        }
+      }
+    },
+    {
+      "display_value": -59,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -58,
+          "to_display": -59,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 874128736,
+          "frame": 1697923
+        },
+        "increasing_display": {
+          "from_display": -60,
+          "to_display": -59,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1322612690,
+          "frame": 2532156
+        }
+      }
+    },
+    {
+      "display_value": -58,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -57,
+          "to_display": -58,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 868520474,
+          "frame": 1687491
+        },
+        "increasing_display": {
+          "from_display": -59,
+          "to_display": -58,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1328218098,
+          "frame": 2542583
+        }
+      }
+    },
+    {
+      "display_value": -57,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -56,
+          "to_display": -57,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 862916486,
+          "frame": 1677067
+        },
+        "increasing_display": {
+          "from_display": -58,
+          "to_display": -57,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1333823036,
+          "frame": 2553009
+        }
+      }
+    },
+    {
+      "display_value": -56,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -55,
+          "to_display": -56,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 857309290,
+          "frame": 1666637
+        },
+        "increasing_display": {
+          "from_display": -57,
+          "to_display": -56,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1339429240,
+          "frame": 2563437
+        }
+      }
+    },
+    {
+      "display_value": -55,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -54,
+          "to_display": -55,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 851703582,
+          "frame": 1656209
+        },
+        "increasing_display": {
+          "from_display": -56,
+          "to_display": -55,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1345037010,
+          "frame": 2573868
+        }
+      }
+    },
+    {
+      "display_value": -54,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -53,
+          "to_display": -54,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 846095080,
+          "frame": 1645777
+        },
+        "increasing_display": {
+          "from_display": -55,
+          "to_display": -54,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1350642758,
+          "frame": 2584295
+        }
+      }
+    },
+    {
+      "display_value": -53,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -52,
+          "to_display": -53,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 840489562,
+          "frame": 1635350
+        },
+        "increasing_display": {
+          "from_display": -54,
+          "to_display": -53,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1356249896,
+          "frame": 2594725
+        }
+      }
+    },
+    {
+      "display_value": -52,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -51,
+          "to_display": -52,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 834884316,
+          "frame": 1624923
+        },
+        "increasing_display": {
+          "from_display": -53,
+          "to_display": -52,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1361854108,
+          "frame": 2605150
+        }
+      }
+    },
+    {
+      "display_value": -51,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -50,
+          "to_display": -51,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 829279520,
+          "frame": 1614498
+        },
+        "increasing_display": {
+          "from_display": -52,
+          "to_display": -51,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1367459388,
+          "frame": 2615576
+        }
+      }
+    },
+    {
+      "display_value": -50,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -49,
+          "to_display": -50,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 823674030,
+          "frame": 1604071
+        },
+        "increasing_display": {
+          "from_display": -51,
+          "to_display": -50,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1373067514,
+          "frame": 2626008
+        }
+      }
+    },
+    {
+      "display_value": -49,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -48,
+          "to_display": -49,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 818067122,
+          "frame": 1593641
+        },
+        "increasing_display": {
+          "from_display": -50,
+          "to_display": -49,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1378673360,
+          "frame": 2636435
+        }
+      }
+    },
+    {
+      "display_value": -48,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -47,
+          "to_display": -48,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 812459758,
+          "frame": 1583211
+        },
+        "increasing_display": {
+          "from_display": -49,
+          "to_display": -48,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1384281642,
+          "frame": 2646868
+        }
+      }
+    },
+    {
+      "display_value": -47,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -46,
+          "to_display": -47,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 806854520,
+          "frame": 1572785
+        },
+        "increasing_display": {
+          "from_display": -48,
+          "to_display": -47,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1389884114,
+          "frame": 2657289
+        }
+      }
+    },
+    {
+      "display_value": -46,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -45,
+          "to_display": -46,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 801248666,
+          "frame": 1562357
+        },
+        "increasing_display": {
+          "from_display": -47,
+          "to_display": -46,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1395491916,
+          "frame": 2667720
+        }
+      }
+    },
+    {
+      "display_value": -45,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -44,
+          "to_display": -45,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 795642452,
+          "frame": 1551929
+        },
+        "increasing_display": {
+          "from_display": -46,
+          "to_display": -45,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1401098702,
+          "frame": 2678149
+        }
+      }
+    },
+    {
+      "display_value": -44,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -43,
+          "to_display": -44,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 790034710,
+          "frame": 1541498
+        },
+        "increasing_display": {
+          "from_display": -45,
+          "to_display": -44,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1406704838,
+          "frame": 2688577
+        }
+      }
+    },
+    {
+      "display_value": -43,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -42,
+          "to_display": -43,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 784430768,
+          "frame": 1531074
+        },
+        "increasing_display": {
+          "from_display": -44,
+          "to_display": -43,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1412311698,
+          "frame": 2699007
+        }
+      }
+    },
+    {
+      "display_value": -42,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -41,
+          "to_display": -42,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 778824430,
+          "frame": 1520645
+        },
+        "increasing_display": {
+          "from_display": -43,
+          "to_display": -42,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1417915774,
+          "frame": 2709431
+        }
+      }
+    },
+    {
+      "display_value": -41,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -40,
+          "to_display": -41,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 773218334,
+          "frame": 1510217
+        },
+        "increasing_display": {
+          "from_display": -42,
+          "to_display": -41,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0000",
+          "cycle": 1423523560,
+          "frame": 2719862
+        }
+      }
+    },
+    {
+      "display_value": -40,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -39,
+          "to_display": -40,
+          "raw_register_byte": "0xCD",
+          "gpr_0x5b_value24": "0xCD0034",
+          "cycle": 767611892,
+          "frame": 1499789
+        },
+        "increasing_display": {
+          "from_display": -41,
+          "to_display": -40,
+          "raw_register_byte": "0xCC",
+          "gpr_0x5b_value24": "0xCC0034",
+          "cycle": 1429129776,
+          "frame": 2730290
+        }
+      }
+    },
+    {
+      "display_value": -39,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -38,
+          "to_display": -39,
+          "raw_register_byte": "0xCE",
+          "gpr_0x5b_value24": "0xCE0034",
+          "cycle": 762003778,
+          "frame": 1489357
+        },
+        "increasing_display": {
+          "from_display": -40,
+          "to_display": -39,
+          "raw_register_byte": "0xCE",
+          "gpr_0x5b_value24": "0xCE0034",
+          "cycle": 1434737036,
+          "frame": 2740721
+        }
+      }
+    },
+    {
+      "display_value": -38,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -37,
+          "to_display": -38,
+          "raw_register_byte": "0xCF",
+          "gpr_0x5b_value24": "0xCF0034",
+          "cycle": 756398414,
+          "frame": 1478930
+        },
+        "increasing_display": {
+          "from_display": -39,
+          "to_display": -38,
+          "raw_register_byte": "0xCF",
+          "gpr_0x5b_value24": "0xCF0034",
+          "cycle": 1440341342,
+          "frame": 2751145
+        }
+      }
+    },
+    {
+      "display_value": -37,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -36,
+          "to_display": -37,
+          "raw_register_byte": "0xD0",
+          "gpr_0x5b_value24": "0xD00034",
+          "cycle": 750792880,
+          "frame": 1468503
+        },
+        "increasing_display": {
+          "from_display": -38,
+          "to_display": -37,
+          "raw_register_byte": "0xD0",
+          "gpr_0x5b_value24": "0xD00034",
+          "cycle": 1445945930,
+          "frame": 2761570
+        }
+      }
+    },
+    {
+      "display_value": -36,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -35,
+          "to_display": -36,
+          "raw_register_byte": "0xD2",
+          "gpr_0x5b_value24": "0xD20034",
+          "cycle": 745187170,
+          "frame": 1458076
+        },
+        "increasing_display": {
+          "from_display": -37,
+          "to_display": -36,
+          "raw_register_byte": "0xD1",
+          "gpr_0x5b_value24": "0xD10034",
+          "cycle": 1451552734,
+          "frame": 2772000
+        }
+      }
+    },
+    {
+      "display_value": -35,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -34,
+          "to_display": -35,
+          "raw_register_byte": "0xD3",
+          "gpr_0x5b_value24": "0xD30034",
+          "cycle": 739581784,
+          "frame": 1447649
+        },
+        "increasing_display": {
+          "from_display": -36,
+          "to_display": -35,
+          "raw_register_byte": "0xD3",
+          "gpr_0x5b_value24": "0xD30034",
+          "cycle": 1457159770,
+          "frame": 2782429
+        }
+      }
+    },
+    {
+      "display_value": -34,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -33,
+          "to_display": -34,
+          "raw_register_byte": "0xD4",
+          "gpr_0x5b_value24": "0xD40034",
+          "cycle": 733973178,
+          "frame": 1437217
+        },
+        "increasing_display": {
+          "from_display": -35,
+          "to_display": -34,
+          "raw_register_byte": "0xD4",
+          "gpr_0x5b_value24": "0xD40034",
+          "cycle": 1462765508,
+          "frame": 2792857
+        }
+      }
+    },
+    {
+      "display_value": -33,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -32,
+          "to_display": -33,
+          "raw_register_byte": "0xD6",
+          "gpr_0x5b_value24": "0xD60034",
+          "cycle": 728369066,
+          "frame": 1426792
+        },
+        "increasing_display": {
+          "from_display": -34,
+          "to_display": -33,
+          "raw_register_byte": "0xD5",
+          "gpr_0x5b_value24": "0xD50034",
+          "cycle": 1468371406,
+          "frame": 2803284
+        }
+      }
+    },
+    {
+      "display_value": -32,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -31,
+          "to_display": -32,
+          "raw_register_byte": "0xD7",
+          "gpr_0x5b_value24": "0xD70034",
+          "cycle": 722761702,
+          "frame": 1416362
+        },
+        "increasing_display": {
+          "from_display": -33,
+          "to_display": -32,
+          "raw_register_byte": "0xD7",
+          "gpr_0x5b_value24": "0xD70034",
+          "cycle": 1473976180,
+          "frame": 2813710
+        }
+      }
+    },
+    {
+      "display_value": -31,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -30,
+          "to_display": -31,
+          "raw_register_byte": "0xD8",
+          "gpr_0x5b_value24": "0xD80034",
+          "cycle": 717155198,
+          "frame": 1405933
+        },
+        "increasing_display": {
+          "from_display": -32,
+          "to_display": -31,
+          "raw_register_byte": "0xD8",
+          "gpr_0x5b_value24": "0xD80034",
+          "cycle": 1479584050,
+          "frame": 2824141
+        }
+      }
+    },
+    {
+      "display_value": -30,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -29,
+          "to_display": -30,
+          "raw_register_byte": "0xD9",
+          "gpr_0x5b_value24": "0xD90034",
+          "cycle": 711546984,
+          "frame": 1395501
+        },
+        "increasing_display": {
+          "from_display": -31,
+          "to_display": -30,
+          "raw_register_byte": "0xD9",
+          "gpr_0x5b_value24": "0xD90034",
+          "cycle": 1485190456,
+          "frame": 2834570
+        }
+      }
+    },
+    {
+      "display_value": -29,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -28,
+          "to_display": -29,
+          "raw_register_byte": "0xDB",
+          "gpr_0x5b_value24": "0xDB0034",
+          "cycle": 705942536,
+          "frame": 1385076
+        },
+        "increasing_display": {
+          "from_display": -30,
+          "to_display": -29,
+          "raw_register_byte": "0xDA",
+          "gpr_0x5b_value24": "0xDA0034",
+          "cycle": 1490795332,
+          "frame": 2844996
+        }
+      }
+    },
+    {
+      "display_value": -28,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -27,
+          "to_display": -28,
+          "raw_register_byte": "0xDC",
+          "gpr_0x5b_value24": "0xDC0034",
+          "cycle": 700336314,
+          "frame": 1374648
+        },
+        "increasing_display": {
+          "from_display": -29,
+          "to_display": -28,
+          "raw_register_byte": "0xDC",
+          "gpr_0x5b_value24": "0xDC0034",
+          "cycle": 1496401600,
+          "frame": 2855424
+        }
+      }
+    },
+    {
+      "display_value": -27,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -26,
+          "to_display": -27,
+          "raw_register_byte": "0xDD",
+          "gpr_0x5b_value24": "0xDD0034",
+          "cycle": 694730108,
+          "frame": 1364220
+        },
+        "increasing_display": {
+          "from_display": -28,
+          "to_display": -27,
+          "raw_register_byte": "0xDD",
+          "gpr_0x5b_value24": "0xDD0034",
+          "cycle": 1502006190,
+          "frame": 2865849
+        }
+      }
+    },
+    {
+      "display_value": -26,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -25,
+          "to_display": -26,
+          "raw_register_byte": "0xDF",
+          "gpr_0x5b_value24": "0xDF0034",
+          "cycle": 689124036,
+          "frame": 1353792
+        },
+        "increasing_display": {
+          "from_display": -27,
+          "to_display": -26,
+          "raw_register_byte": "0xDE",
+          "gpr_0x5b_value24": "0xDE0034",
+          "cycle": 1507614076,
+          "frame": 2876280
+        }
+      }
+    },
+    {
+      "display_value": -25,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -24,
+          "to_display": -25,
+          "raw_register_byte": "0xE0",
+          "gpr_0x5b_value24": "0xE00034",
+          "cycle": 683516666,
+          "frame": 1343362
+        },
+        "increasing_display": {
+          "from_display": -26,
+          "to_display": -25,
+          "raw_register_byte": "0xE0",
+          "gpr_0x5b_value24": "0xE00034",
+          "cycle": 1513221056,
+          "frame": 2886710
+        }
+      }
+    },
+    {
+      "display_value": -24,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -23,
+          "to_display": -24,
+          "raw_register_byte": "0xE1",
+          "gpr_0x5b_value24": "0xE10034",
+          "cycle": 677911142,
+          "frame": 1332935
+        },
+        "increasing_display": {
+          "from_display": -25,
+          "to_display": -24,
+          "raw_register_byte": "0xE1",
+          "gpr_0x5b_value24": "0xE10034",
+          "cycle": 1518825852,
+          "frame": 2897136
+        }
+      }
+    },
+    {
+      "display_value": -23,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -22,
+          "to_display": -23,
+          "raw_register_byte": "0xE2",
+          "gpr_0x5b_value24": "0xE20034",
+          "cycle": 672305874,
+          "frame": 1322508
+        },
+        "increasing_display": {
+          "from_display": -24,
+          "to_display": -23,
+          "raw_register_byte": "0xE2",
+          "gpr_0x5b_value24": "0xE20034",
+          "cycle": 1524431542,
+          "frame": 2907563
+        }
+      }
+    },
+    {
+      "display_value": -22,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -21,
+          "to_display": -22,
+          "raw_register_byte": "0xE4",
+          "gpr_0x5b_value24": "0xE40034",
+          "cycle": 666700596,
+          "frame": 1312082
+        },
+        "increasing_display": {
+          "from_display": -23,
+          "to_display": -22,
+          "raw_register_byte": "0xE3",
+          "gpr_0x5b_value24": "0xE30034",
+          "cycle": 1530038350,
+          "frame": 2917992
+        }
+      }
+    },
+    {
+      "display_value": -21,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -20,
+          "to_display": -21,
+          "raw_register_byte": "0xE5",
+          "gpr_0x5b_value24": "0xE50034",
+          "cycle": 661095244,
+          "frame": 1301655
+        },
+        "increasing_display": {
+          "from_display": -22,
+          "to_display": -21,
+          "raw_register_byte": "0xE5",
+          "gpr_0x5b_value24": "0xE50034",
+          "cycle": 1535645580,
+          "frame": 2928422
+        }
+      }
+    },
+    {
+      "display_value": -20,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -19,
+          "to_display": -20,
+          "raw_register_byte": "0xE6",
+          "gpr_0x5b_value24": "0xE60034",
+          "cycle": 655486862,
+          "frame": 1291223
+        },
+        "increasing_display": {
+          "from_display": -21,
+          "to_display": -20,
+          "raw_register_byte": "0xE6",
+          "gpr_0x5b_value24": "0xE60034",
+          "cycle": 1541251600,
+          "frame": 2938850
+        }
+      }
+    },
+    {
+      "display_value": -19,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -18,
+          "to_display": -19,
+          "raw_register_byte": "0xE8",
+          "gpr_0x5b_value24": "0xE80034",
+          "cycle": 649881170,
+          "frame": 1280796
+        },
+        "increasing_display": {
+          "from_display": -20,
+          "to_display": -19,
+          "raw_register_byte": "0xE7",
+          "gpr_0x5b_value24": "0xE70034",
+          "cycle": 1546858464,
+          "frame": 2949280
+        }
+      }
+    },
+    {
+      "display_value": -18,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -17,
+          "to_display": -18,
+          "raw_register_byte": "0xE9",
+          "gpr_0x5b_value24": "0xE90034",
+          "cycle": 644276676,
+          "frame": 1270371
+        },
+        "increasing_display": {
+          "from_display": -19,
+          "to_display": -18,
+          "raw_register_byte": "0xE9",
+          "gpr_0x5b_value24": "0xE90034",
+          "cycle": 1552463048,
+          "frame": 2959705
+        }
+      }
+    },
+    {
+      "display_value": -17,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -16,
+          "to_display": -17,
+          "raw_register_byte": "0xEA",
+          "gpr_0x5b_value24": "0xEA0034",
+          "cycle": 638670484,
+          "frame": 1259942
+        },
+        "increasing_display": {
+          "from_display": -18,
+          "to_display": -17,
+          "raw_register_byte": "0xEA",
+          "gpr_0x5b_value24": "0xEA0034",
+          "cycle": 1558071170,
+          "frame": 2970137
+        }
+      }
+    },
+    {
+      "display_value": -16,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -15,
+          "to_display": -16,
+          "raw_register_byte": "0xEB",
+          "gpr_0x5b_value24": "0xEB0034",
+          "cycle": 633064434,
+          "frame": 1249515
+        },
+        "increasing_display": {
+          "from_display": -17,
+          "to_display": -16,
+          "raw_register_byte": "0xEB",
+          "gpr_0x5b_value24": "0xEB0034",
+          "cycle": 1563676564,
+          "frame": 2980563
+        }
+      }
+    },
+    {
+      "display_value": -15,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -14,
+          "to_display": -15,
+          "raw_register_byte": "0xED",
+          "gpr_0x5b_value24": "0xED0034",
+          "cycle": 627456556,
+          "frame": 1239083
+        },
+        "increasing_display": {
+          "from_display": -16,
+          "to_display": -15,
+          "raw_register_byte": "0xEC",
+          "gpr_0x5b_value24": "0xEC0034",
+          "cycle": 1569281832,
+          "frame": 2990990
+        }
+      }
+    },
+    {
+      "display_value": -14,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -13,
+          "to_display": -14,
+          "raw_register_byte": "0xEE",
+          "gpr_0x5b_value24": "0xEE0034",
+          "cycle": 621852468,
+          "frame": 1228659
+        },
+        "increasing_display": {
+          "from_display": -15,
+          "to_display": -14,
+          "raw_register_byte": "0xEE",
+          "gpr_0x5b_value24": "0xEE0034",
+          "cycle": 1574887470,
+          "frame": 3001417
+        }
+      }
+    },
+    {
+      "display_value": -13,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -12,
+          "to_display": -13,
+          "raw_register_byte": "0xEF",
+          "gpr_0x5b_value24": "0xEF0034",
+          "cycle": 616246694,
+          "frame": 1218232
+        },
+        "increasing_display": {
+          "from_display": -14,
+          "to_display": -13,
+          "raw_register_byte": "0xEF",
+          "gpr_0x5b_value24": "0xEF0034",
+          "cycle": 1580492350,
+          "frame": 3011843
+        }
+      }
+    },
+    {
+      "display_value": -12,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -11,
+          "to_display": -12,
+          "raw_register_byte": "0xF1",
+          "gpr_0x5b_value24": "0xF10034",
+          "cycle": 610641018,
+          "frame": 1207804
+        },
+        "increasing_display": {
+          "from_display": -13,
+          "to_display": -12,
+          "raw_register_byte": "0xF0",
+          "gpr_0x5b_value24": "0xF00034",
+          "cycle": 1586099488,
+          "frame": 3022273
+        }
+      }
+    },
+    {
+      "display_value": -11,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -10,
+          "to_display": -11,
+          "raw_register_byte": "0xF2",
+          "gpr_0x5b_value24": "0xF20034",
+          "cycle": 605034664,
+          "frame": 1197376
+        },
+        "increasing_display": {
+          "from_display": -12,
+          "to_display": -11,
+          "raw_register_byte": "0xF2",
+          "gpr_0x5b_value24": "0xF20034",
+          "cycle": 1591706286,
+          "frame": 3032702
+        }
+      }
+    },
+    {
+      "display_value": -10,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -9,
+          "to_display": -10,
+          "raw_register_byte": "0xF3",
+          "gpr_0x5b_value24": "0xF30034",
+          "cycle": 599426412,
+          "frame": 1186944
+        },
+        "increasing_display": {
+          "from_display": -11,
+          "to_display": -10,
+          "raw_register_byte": "0xF3",
+          "gpr_0x5b_value24": "0xF30034",
+          "cycle": 1597312270,
+          "frame": 3043130
+        }
+      }
+    },
+    {
+      "display_value": -9,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -8,
+          "to_display": -9,
+          "raw_register_byte": "0xF4",
+          "gpr_0x5b_value24": "0xF40034",
+          "cycle": 593822624,
+          "frame": 1176520
+        },
+        "increasing_display": {
+          "from_display": -10,
+          "to_display": -9,
+          "raw_register_byte": "0xF4",
+          "gpr_0x5b_value24": "0xF40034",
+          "cycle": 1602919816,
+          "frame": 3053560
+        }
+      }
+    },
+    {
+      "display_value": -8,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -7,
+          "to_display": -8,
+          "raw_register_byte": "0xF6",
+          "gpr_0x5b_value24": "0xF60034",
+          "cycle": 588216142,
+          "frame": 1166091
+        },
+        "increasing_display": {
+          "from_display": -9,
+          "to_display": -8,
+          "raw_register_byte": "0xF5",
+          "gpr_0x5b_value24": "0xF50034",
+          "cycle": 1608522518,
+          "frame": 3063982
+        }
+      }
+    },
+    {
+      "display_value": -7,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -6,
+          "to_display": -7,
+          "raw_register_byte": "0xF7",
+          "gpr_0x5b_value24": "0xF70034",
+          "cycle": 582610298,
+          "frame": 1155664
+        },
+        "increasing_display": {
+          "from_display": -8,
+          "to_display": -7,
+          "raw_register_byte": "0xF7",
+          "gpr_0x5b_value24": "0xF70034",
+          "cycle": 1614128920,
+          "frame": 3074411
+        }
+      }
+    },
+    {
+      "display_value": -6,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -5,
+          "to_display": -6,
+          "raw_register_byte": "0xF8",
+          "gpr_0x5b_value24": "0xF80034",
+          "cycle": 577003792,
+          "frame": 1145235
+        },
+        "increasing_display": {
+          "from_display": -7,
+          "to_display": -6,
+          "raw_register_byte": "0xF8",
+          "gpr_0x5b_value24": "0xF80034",
+          "cycle": 1619735842,
+          "frame": 3084840
+        }
+      }
+    },
+    {
+      "display_value": -5,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -4,
+          "to_display": -5,
+          "raw_register_byte": "0xF9",
+          "gpr_0x5b_value24": "0xF90034",
+          "cycle": 571396256,
+          "frame": 1134804
+        },
+        "increasing_display": {
+          "from_display": -6,
+          "to_display": -5,
+          "raw_register_byte": "0xF9",
+          "gpr_0x5b_value24": "0xF90034",
+          "cycle": 1625341964,
+          "frame": 3095268
+        }
+      }
+    },
+    {
+      "display_value": -4,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -3,
+          "to_display": -4,
+          "raw_register_byte": "0xFB",
+          "gpr_0x5b_value24": "0xFB0034",
+          "cycle": 565793586,
+          "frame": 1124383
+        },
+        "increasing_display": {
+          "from_display": -5,
+          "to_display": -4,
+          "raw_register_byte": "0xFA",
+          "gpr_0x5b_value24": "0xFA0034",
+          "cycle": 1630947446,
+          "frame": 3105695
+        }
+      }
+    },
+    {
+      "display_value": -3,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -2,
+          "to_display": -3,
+          "raw_register_byte": "0xFC",
+          "gpr_0x5b_value24": "0xFC0034",
+          "cycle": 560185576,
+          "frame": 1113951
+        },
+        "increasing_display": {
+          "from_display": -4,
+          "to_display": -3,
+          "raw_register_byte": "0xFC",
+          "gpr_0x5b_value24": "0xFC0034",
+          "cycle": 1636552716,
+          "frame": 3116122
+        }
+      }
+    },
+    {
+      "display_value": -2,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": -1,
+          "to_display": -2,
+          "raw_register_byte": "0xFD",
+          "gpr_0x5b_value24": "0xFD0034",
+          "cycle": 554580554,
+          "frame": 1103525
+        },
+        "increasing_display": {
+          "from_display": -3,
+          "to_display": -2,
+          "raw_register_byte": "0xFD",
+          "gpr_0x5b_value24": "0xFD0034",
+          "cycle": 1642160714,
+          "frame": 3126553
+        }
+      }
+    },
+    {
+      "display_value": -1,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": 0,
+          "to_display": -1,
+          "raw_register_byte": "0xFF",
+          "gpr_0x5b_value24": "0xFF0034",
+          "cycle": 548972446,
+          "frame": 1093094
+        },
+        "increasing_display": {
+          "from_display": -2,
+          "to_display": -1,
+          "raw_register_byte": "0xFE",
+          "gpr_0x5b_value24": "0xFE0034",
+          "cycle": 1647767470,
+          "frame": 3136982
+        }
+      }
+    },
+    {
+      "display_value": 0,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": 1,
+          "to_display": 0,
+          "raw_register_byte": "0x00",
+          "gpr_0x5b_value24": "0x000034",
+          "cycle": 543365618,
+          "frame": 1082664
+        },
+        "increasing_display": {
+          "from_display": -1,
+          "to_display": 0,
+          "raw_register_byte": "0x00",
+          "gpr_0x5b_value24": "0x000034",
+          "cycle": 1653372086,
+          "frame": 3147408
+        }
+      }
+    },
+    {
+      "display_value": 1,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": 2,
+          "to_display": 1,
+          "raw_register_byte": "0x02",
+          "gpr_0x5b_value24": "0x020034",
+          "cycle": 537761442,
+          "frame": 1072240
+        },
+        "increasing_display": {
+          "from_display": 0,
+          "to_display": 1,
+          "raw_register_byte": "0x01",
+          "gpr_0x5b_value24": "0x010034",
+          "cycle": 1658978532,
+          "frame": 3157836
+        }
+      }
+    },
+    {
+      "display_value": 2,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": 3,
+          "to_display": 2,
+          "raw_register_byte": "0x03",
+          "gpr_0x5b_value24": "0x030034",
+          "cycle": 532154066,
+          "frame": 1061809
+        },
+        "increasing_display": {
+          "from_display": 1,
+          "to_display": 2,
+          "raw_register_byte": "0x03",
+          "gpr_0x5b_value24": "0x030034",
+          "cycle": 1664582836,
+          "frame": 3168261
+        }
+      }
+    },
+    {
+      "display_value": 3,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": 4,
+          "to_display": 3,
+          "raw_register_byte": "0x04",
+          "gpr_0x5b_value24": "0x040034",
+          "cycle": 526547424,
+          "frame": 1051380
+        },
+        "increasing_display": {
+          "from_display": 2,
+          "to_display": 3,
+          "raw_register_byte": "0x04",
+          "gpr_0x5b_value24": "0x040034",
+          "cycle": 1670190430,
+          "frame": 3178692
+        }
+      }
+    },
+    {
+      "display_value": 4,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": 5,
+          "to_display": 4,
+          "raw_register_byte": "0x06",
+          "gpr_0x5b_value24": "0x060034",
+          "cycle": 520939826,
+          "frame": 1040950
+        },
+        "increasing_display": {
+          "from_display": 3,
+          "to_display": 4,
+          "raw_register_byte": "0x05",
+          "gpr_0x5b_value24": "0x050034",
+          "cycle": 1675797976,
+          "frame": 3189122
+        }
+      }
+    },
+    {
+      "display_value": 5,
+      "on_entry": {
+        "decreasing_display": {
+          "from_display": 6,
+          "to_display": 5,
+          "raw_register_byte": "0x07",
+          "gpr_0x5b_value24": "0x070034",
+          "cycle": 516750584,
+          "frame": 1033157
+        },
+        "increasing_display": {
+          "from_display": 4,
+          "to_display": 5,
+          "raw_register_byte": "0x07",
+          "gpr_0x5b_value24": "0x070034",
+          "cycle": 1681402958,
+          "frame": 3199548
+        }
+      }
+    },
+    {
+      "display_value": 6,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 5,
+          "to_display": 6,
+          "raw_register_byte": "0x08",
+          "gpr_0x5b_value24": "0x080034",
+          "cycle": 1687009088,
+          "frame": 3209976
+        },
+        "decreasing_display": {
+          "from_display": 7,
+          "to_display": 6,
+          "raw_register_byte": "0x08",
+          "gpr_0x5b_value24": "0x080034",
+          "cycle": 2729737854,
+          "frame": 5149575
+        }
+      }
+    },
+    {
+      "display_value": 7,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 6,
+          "to_display": 7,
+          "raw_register_byte": "0x09",
+          "gpr_0x5b_value24": "0x090034",
+          "cycle": 1692613622,
+          "frame": 3220402
+        },
+        "decreasing_display": {
+          "from_display": 8,
+          "to_display": 7,
+          "raw_register_byte": "0x09",
+          "gpr_0x5b_value24": "0x090034",
+          "cycle": 2724132194,
+          "frame": 5139148
+        }
+      }
+    },
+    {
+      "display_value": 8,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 7,
+          "to_display": 8,
+          "raw_register_byte": "0x0A",
+          "gpr_0x5b_value24": "0x0A0034",
+          "cycle": 1698221952,
+          "frame": 3230834
+        },
+        "decreasing_display": {
+          "from_display": 9,
+          "to_display": 8,
+          "raw_register_byte": "0x0B",
+          "gpr_0x5b_value24": "0x0B0034",
+          "cycle": 2718527696,
+          "frame": 5128723
+        }
+      }
+    },
+    {
+      "display_value": 9,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 8,
+          "to_display": 9,
+          "raw_register_byte": "0x0C",
+          "gpr_0x5b_value24": "0x0C0034",
+          "cycle": 1703828096,
+          "frame": 3241262
+        },
+        "decreasing_display": {
+          "from_display": 10,
+          "to_display": 9,
+          "raw_register_byte": "0x0C",
+          "gpr_0x5b_value24": "0x0C0034",
+          "cycle": 2712921498,
+          "frame": 5118295
+        }
+      }
+    },
+    {
+      "display_value": 10,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 9,
+          "to_display": 10,
+          "raw_register_byte": "0x0D",
+          "gpr_0x5b_value24": "0x0D0034",
+          "cycle": 1709434872,
+          "frame": 3251691
+        },
+        "decreasing_display": {
+          "from_display": 11,
+          "to_display": 10,
+          "raw_register_byte": "0x0D",
+          "gpr_0x5b_value24": "0x0D0034",
+          "cycle": 2707312910,
+          "frame": 5107862
+        }
+      }
+    },
+    {
+      "display_value": 11,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 10,
+          "to_display": 11,
+          "raw_register_byte": "0x0E",
+          "gpr_0x5b_value24": "0x0E0034",
+          "cycle": 1715038762,
+          "frame": 3262115
+        },
+        "decreasing_display": {
+          "from_display": 12,
+          "to_display": 11,
+          "raw_register_byte": "0x0E",
+          "gpr_0x5b_value24": "0x0E0034",
+          "cycle": 2701707854,
+          "frame": 5097436
+        }
+      }
+    },
+    {
+      "display_value": 12,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 11,
+          "to_display": 12,
+          "raw_register_byte": "0x0F",
+          "gpr_0x5b_value24": "0x0F0034",
+          "cycle": 1720645896,
+          "frame": 3272545
+        },
+        "decreasing_display": {
+          "from_display": 13,
+          "to_display": 12,
+          "raw_register_byte": "0x10",
+          "gpr_0x5b_value24": "0x100034",
+          "cycle": 2696101482,
+          "frame": 5087008
+        }
+      }
+    },
+    {
+      "display_value": 13,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 12,
+          "to_display": 13,
+          "raw_register_byte": "0x11",
+          "gpr_0x5b_value24": "0x110034",
+          "cycle": 1726252886,
+          "frame": 3282975
+        },
+        "decreasing_display": {
+          "from_display": 14,
+          "to_display": 13,
+          "raw_register_byte": "0x11",
+          "gpr_0x5b_value24": "0x110034",
+          "cycle": 2690494858,
+          "frame": 5076579
+        }
+      }
+    },
+    {
+      "display_value": 14,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 13,
+          "to_display": 14,
+          "raw_register_byte": "0x12",
+          "gpr_0x5b_value24": "0x120034",
+          "cycle": 1731858920,
+          "frame": 3293402
+        },
+        "decreasing_display": {
+          "from_display": 15,
+          "to_display": 14,
+          "raw_register_byte": "0x12",
+          "gpr_0x5b_value24": "0x120034",
+          "cycle": 2684887664,
+          "frame": 5066149
+        }
+      }
+    },
+    {
+      "display_value": 15,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 14,
+          "to_display": 15,
+          "raw_register_byte": "0x13",
+          "gpr_0x5b_value24": "0x130034",
+          "cycle": 1737465646,
+          "frame": 3303832
+        },
+        "decreasing_display": {
+          "from_display": 16,
+          "to_display": 15,
+          "raw_register_byte": "0x14",
+          "gpr_0x5b_value24": "0x140034",
+          "cycle": 2679280396,
+          "frame": 5055719
+        }
+      }
+    },
+    {
+      "display_value": 16,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 15,
+          "to_display": 16,
+          "raw_register_byte": "0x15",
+          "gpr_0x5b_value24": "0x150034",
+          "cycle": 1743069750,
+          "frame": 3314256
+        },
+        "decreasing_display": {
+          "from_display": 17,
+          "to_display": 16,
+          "raw_register_byte": "0x15",
+          "gpr_0x5b_value24": "0x150034",
+          "cycle": 2673676626,
+          "frame": 5045295
+        }
+      }
+    },
+    {
+      "display_value": 17,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 16,
+          "to_display": 17,
+          "raw_register_byte": "0x16",
+          "gpr_0x5b_value24": "0x160034",
+          "cycle": 1748677538,
+          "frame": 3324687
+        },
+        "decreasing_display": {
+          "from_display": 18,
+          "to_display": 17,
+          "raw_register_byte": "0x16",
+          "gpr_0x5b_value24": "0x160034",
+          "cycle": 2668069456,
+          "frame": 5034865
+        }
+      }
+    },
+    {
+      "display_value": 18,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 17,
+          "to_display": 18,
+          "raw_register_byte": "0x17",
+          "gpr_0x5b_value24": "0x170034",
+          "cycle": 1754284850,
+          "frame": 3335117
+        },
+        "decreasing_display": {
+          "from_display": 19,
+          "to_display": 18,
+          "raw_register_byte": "0x17",
+          "gpr_0x5b_value24": "0x170034",
+          "cycle": 2662463078,
+          "frame": 5024436
+        }
+      }
+    },
+    {
+      "display_value": 19,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 18,
+          "to_display": 19,
+          "raw_register_byte": "0x18",
+          "gpr_0x5b_value24": "0x180034",
+          "cycle": 1759890388,
+          "frame": 3345544
+        },
+        "decreasing_display": {
+          "from_display": 20,
+          "to_display": 19,
+          "raw_register_byte": "0x19",
+          "gpr_0x5b_value24": "0x190034",
+          "cycle": 2656854982,
+          "frame": 5014005
+        }
+      }
+    },
+    {
+      "display_value": 20,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 19,
+          "to_display": 20,
+          "raw_register_byte": "0x1A",
+          "gpr_0x5b_value24": "0x1A0034",
+          "cycle": 1765495754,
+          "frame": 3355971
+        },
+        "decreasing_display": {
+          "from_display": 21,
+          "to_display": 20,
+          "raw_register_byte": "0x1A",
+          "gpr_0x5b_value24": "0x1A0034",
+          "cycle": 2651250644,
+          "frame": 5003580
+        }
+      }
+    },
+    {
+      "display_value": 21,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 20,
+          "to_display": 21,
+          "raw_register_byte": "0x1B",
+          "gpr_0x5b_value24": "0x1B0034",
+          "cycle": 1771103380,
+          "frame": 3366402
+        },
+        "decreasing_display": {
+          "from_display": 22,
+          "to_display": 21,
+          "raw_register_byte": "0x1B",
+          "gpr_0x5b_value24": "0x1B0034",
+          "cycle": 2645644380,
+          "frame": 4993152
+        }
+      }
+    },
+    {
+      "display_value": 22,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 21,
+          "to_display": 22,
+          "raw_register_byte": "0x1C",
+          "gpr_0x5b_value24": "0x1C0034",
+          "cycle": 1776710104,
+          "frame": 3376831
+        },
+        "decreasing_display": {
+          "from_display": 23,
+          "to_display": 22,
+          "raw_register_byte": "0x1D",
+          "gpr_0x5b_value24": "0x1D0034",
+          "cycle": 2640039612,
+          "frame": 4982726
+        }
+      }
+    },
+    {
+      "display_value": 23,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 22,
+          "to_display": 23,
+          "raw_register_byte": "0x1E",
+          "gpr_0x5b_value24": "0x1E0034",
+          "cycle": 1782315518,
+          "frame": 3387258
+        },
+        "decreasing_display": {
+          "from_display": 24,
+          "to_display": 23,
+          "raw_register_byte": "0x1E",
+          "gpr_0x5b_value24": "0x1E0034",
+          "cycle": 2634432702,
+          "frame": 4972297
+        }
+      }
+    },
+    {
+      "display_value": 24,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 23,
+          "to_display": 24,
+          "raw_register_byte": "0x1F",
+          "gpr_0x5b_value24": "0x1F0034",
+          "cycle": 1787923326,
+          "frame": 3397689
+        },
+        "decreasing_display": {
+          "from_display": 25,
+          "to_display": 24,
+          "raw_register_byte": "0x1F",
+          "gpr_0x5b_value24": "0x1F0034",
+          "cycle": 2628824426,
+          "frame": 4961864
+        }
+      }
+    },
+    {
+      "display_value": 25,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 24,
+          "to_display": 25,
+          "raw_register_byte": "0x20",
+          "gpr_0x5b_value24": "0x200034",
+          "cycle": 1793526090,
+          "frame": 3408111
+        },
+        "decreasing_display": {
+          "from_display": 26,
+          "to_display": 25,
+          "raw_register_byte": "0x20",
+          "gpr_0x5b_value24": "0x200034",
+          "cycle": 2623220596,
+          "frame": 4951441
+        }
+      }
+    },
+    {
+      "display_value": 26,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 25,
+          "to_display": 26,
+          "raw_register_byte": "0x21",
+          "gpr_0x5b_value24": "0x210034",
+          "cycle": 1799130402,
+          "frame": 3418535
+        },
+        "decreasing_display": {
+          "from_display": 27,
+          "to_display": 26,
+          "raw_register_byte": "0x22",
+          "gpr_0x5b_value24": "0x220034",
+          "cycle": 2617613762,
+          "frame": 4941011
+        }
+      }
+    },
+    {
+      "display_value": 27,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 26,
+          "to_display": 27,
+          "raw_register_byte": "0x23",
+          "gpr_0x5b_value24": "0x230034",
+          "cycle": 1804737532,
+          "frame": 3428965
+        },
+        "decreasing_display": {
+          "from_display": 28,
+          "to_display": 27,
+          "raw_register_byte": "0x23",
+          "gpr_0x5b_value24": "0x230034",
+          "cycle": 2612007542,
+          "frame": 4930583
+        }
+      }
+    },
+    {
+      "display_value": 28,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 27,
+          "to_display": 28,
+          "raw_register_byte": "0x24",
+          "gpr_0x5b_value24": "0x240034",
+          "cycle": 1810343494,
+          "frame": 3439393
+        },
+        "decreasing_display": {
+          "from_display": 29,
+          "to_display": 28,
+          "raw_register_byte": "0x24",
+          "gpr_0x5b_value24": "0x240034",
+          "cycle": 2606400888,
+          "frame": 4920154
+        }
+      }
+    },
+    {
+      "display_value": 29,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 28,
+          "to_display": 29,
+          "raw_register_byte": "0x25",
+          "gpr_0x5b_value24": "0x250034",
+          "cycle": 1815949282,
+          "frame": 3449820
+        },
+        "decreasing_display": {
+          "from_display": 30,
+          "to_display": 29,
+          "raw_register_byte": "0x26",
+          "gpr_0x5b_value24": "0x260034",
+          "cycle": 2600794604,
+          "frame": 4909726
+        }
+      }
+    },
+    {
+      "display_value": 30,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 29,
+          "to_display": 30,
+          "raw_register_byte": "0x27",
+          "gpr_0x5b_value24": "0x270034",
+          "cycle": 1821554756,
+          "frame": 3460247
+        },
+        "decreasing_display": {
+          "from_display": 31,
+          "to_display": 30,
+          "raw_register_byte": "0x27",
+          "gpr_0x5b_value24": "0x270034",
+          "cycle": 2595190534,
+          "frame": 4899301
+        }
+      }
+    },
+    {
+      "display_value": 31,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 30,
+          "to_display": 31,
+          "raw_register_byte": "0x28",
+          "gpr_0x5b_value24": "0x280034",
+          "cycle": 1827159680,
+          "frame": 3470673
+        },
+        "decreasing_display": {
+          "from_display": 32,
+          "to_display": 31,
+          "raw_register_byte": "0x28",
+          "gpr_0x5b_value24": "0x280034",
+          "cycle": 2589584338,
+          "frame": 4888873
+        }
+      }
+    },
+    {
+      "display_value": 32,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 31,
+          "to_display": 32,
+          "raw_register_byte": "0x29",
+          "gpr_0x5b_value24": "0x290034",
+          "cycle": 1832768406,
+          "frame": 3481106
+        },
+        "decreasing_display": {
+          "from_display": 33,
+          "to_display": 32,
+          "raw_register_byte": "0x29",
+          "gpr_0x5b_value24": "0x290034",
+          "cycle": 2583978134,
+          "frame": 4878445
+        }
+      }
+    },
+    {
+      "display_value": 33,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 32,
+          "to_display": 33,
+          "raw_register_byte": "0x2A",
+          "gpr_0x5b_value24": "0x2A0034",
+          "cycle": 1838374202,
+          "frame": 3491533
+        },
+        "decreasing_display": {
+          "from_display": 34,
+          "to_display": 33,
+          "raw_register_byte": "0x2B",
+          "gpr_0x5b_value24": "0x2B0034",
+          "cycle": 2578371934,
+          "frame": 4868017
+        }
+      }
+    },
+    {
+      "display_value": 34,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 33,
+          "to_display": 34,
+          "raw_register_byte": "0x2C",
+          "gpr_0x5b_value24": "0x2C0034",
+          "cycle": 1843979334,
+          "frame": 3501960
+        },
+        "decreasing_display": {
+          "from_display": 35,
+          "to_display": 34,
+          "raw_register_byte": "0x2C",
+          "gpr_0x5b_value24": "0x2C0034",
+          "cycle": 2572764184,
+          "frame": 4857586
+        }
+      }
+    },
+    {
+      "display_value": 35,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 34,
+          "to_display": 35,
+          "raw_register_byte": "0x2D",
+          "gpr_0x5b_value24": "0x2D0034",
+          "cycle": 1849586620,
+          "frame": 3512390
+        },
+        "decreasing_display": {
+          "from_display": 36,
+          "to_display": 35,
+          "raw_register_byte": "0x2D",
+          "gpr_0x5b_value24": "0x2D0034",
+          "cycle": 2567159176,
+          "frame": 4847160
+        }
+      }
+    },
+    {
+      "display_value": 36,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 35,
+          "to_display": 36,
+          "raw_register_byte": "0x2E",
+          "gpr_0x5b_value24": "0x2E0034",
+          "cycle": 1855189158,
+          "frame": 3522811
+        },
+        "decreasing_display": {
+          "from_display": 37,
+          "to_display": 36,
+          "raw_register_byte": "0x2F",
+          "gpr_0x5b_value24": "0x2F0034",
+          "cycle": 2561554150,
+          "frame": 4836734
+        }
+      }
+    },
+    {
+      "display_value": 37,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 36,
+          "to_display": 37,
+          "raw_register_byte": "0x30",
+          "gpr_0x5b_value24": "0x300034",
+          "cycle": 1860793896,
+          "frame": 3533237
+        },
+        "decreasing_display": {
+          "from_display": 38,
+          "to_display": 37,
+          "raw_register_byte": "0x30",
+          "gpr_0x5b_value24": "0x300034",
+          "cycle": 2555949784,
+          "frame": 4826309
+        }
+      }
+    },
+    {
+      "display_value": 38,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 37,
+          "to_display": 38,
+          "raw_register_byte": "0x31",
+          "gpr_0x5b_value24": "0x310034",
+          "cycle": 1866402014,
+          "frame": 3543668
+        },
+        "decreasing_display": {
+          "from_display": 39,
+          "to_display": 38,
+          "raw_register_byte": "0x31",
+          "gpr_0x5b_value24": "0x310034",
+          "cycle": 2550342434,
+          "frame": 4815879
+        }
+      }
+    },
+    {
+      "display_value": 39,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 38,
+          "to_display": 39,
+          "raw_register_byte": "0x32",
+          "gpr_0x5b_value24": "0x320034",
+          "cycle": 1872008354,
+          "frame": 3554097
+        },
+        "decreasing_display": {
+          "from_display": 40,
+          "to_display": 39,
+          "raw_register_byte": "0x32",
+          "gpr_0x5b_value24": "0x320034",
+          "cycle": 2544734322,
+          "frame": 4805447
+        }
+      }
+    },
+    {
+      "display_value": 40,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 39,
+          "to_display": 40,
+          "raw_register_byte": "0x33",
+          "gpr_0x5b_value24": "0x330034",
+          "cycle": 1877616080,
+          "frame": 3564528
+        },
+        "decreasing_display": {
+          "from_display": 41,
+          "to_display": 40,
+          "raw_register_byte": "0x34",
+          "gpr_0x5b_value24": "0x340034",
+          "cycle": 2539130384,
+          "frame": 4795023
+        }
+      }
+    },
+    {
+      "display_value": 41,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 40,
+          "to_display": 41,
+          "raw_register_byte": "0x35",
+          "gpr_0x5b_value24": "0x350034",
+          "cycle": 1883220150,
+          "frame": 3574952
+        },
+        "decreasing_display": {
+          "from_display": 42,
+          "to_display": 41,
+          "raw_register_byte": "0x35",
+          "gpr_0x5b_value24": "0x350034",
+          "cycle": 2533523002,
+          "frame": 4784593
+        }
+      }
+    },
+    {
+      "display_value": 42,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 41,
+          "to_display": 42,
+          "raw_register_byte": "0x36",
+          "gpr_0x5b_value24": "0x360034",
+          "cycle": 1888828656,
+          "frame": 3585385
+        },
+        "decreasing_display": {
+          "from_display": 43,
+          "to_display": 42,
+          "raw_register_byte": "0x36",
+          "gpr_0x5b_value24": "0x360034",
+          "cycle": 2527917144,
+          "frame": 4774165
+        }
+      }
+    },
+    {
+      "display_value": 43,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 42,
+          "to_display": 43,
+          "raw_register_byte": "0x37",
+          "gpr_0x5b_value24": "0x370034",
+          "cycle": 1894434544,
+          "frame": 3595812
+        },
+        "decreasing_display": {
+          "from_display": 44,
+          "to_display": 43,
+          "raw_register_byte": "0x37",
+          "gpr_0x5b_value24": "0x370034",
+          "cycle": 2522310234,
+          "frame": 4763735
+        }
+      }
+    },
+    {
+      "display_value": 44,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 43,
+          "to_display": 44,
+          "raw_register_byte": "0x38",
+          "gpr_0x5b_value24": "0x380034",
+          "cycle": 1900039818,
+          "frame": 3606239
+        },
+        "decreasing_display": {
+          "from_display": 45,
+          "to_display": 44,
+          "raw_register_byte": "0x39",
+          "gpr_0x5b_value24": "0x390034",
+          "cycle": 2516703604,
+          "frame": 4753306
+        }
+      }
+    },
+    {
+      "display_value": 45,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 44,
+          "to_display": 45,
+          "raw_register_byte": "0x3A",
+          "gpr_0x5b_value24": "0x3A0034",
+          "cycle": 1905644786,
+          "frame": 3616665
+        },
+        "decreasing_display": {
+          "from_display": 46,
+          "to_display": 45,
+          "raw_register_byte": "0x3A",
+          "gpr_0x5b_value24": "0x3A0034",
+          "cycle": 2511098114,
+          "frame": 4742880
+        }
+      }
+    },
+    {
+      "display_value": 46,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 45,
+          "to_display": 46,
+          "raw_register_byte": "0x3B",
+          "gpr_0x5b_value24": "0x3B0034",
+          "cycle": 1911250074,
+          "frame": 3627091
+        },
+        "decreasing_display": {
+          "from_display": 47,
+          "to_display": 46,
+          "raw_register_byte": "0x3B",
+          "gpr_0x5b_value24": "0x3B0034",
+          "cycle": 2505492226,
+          "frame": 4732452
+        }
+      }
+    },
+    {
+      "display_value": 47,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 46,
+          "to_display": 47,
+          "raw_register_byte": "0x3C",
+          "gpr_0x5b_value24": "0x3C0034",
+          "cycle": 1916857454,
+          "frame": 3637522
+        },
+        "decreasing_display": {
+          "from_display": 48,
+          "to_display": 47,
+          "raw_register_byte": "0x3D",
+          "gpr_0x5b_value24": "0x3D0034",
+          "cycle": 2499886206,
+          "frame": 4722024
+        }
+      }
+    },
+    {
+      "display_value": 48,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 47,
+          "to_display": 48,
+          "raw_register_byte": "0x3E",
+          "gpr_0x5b_value24": "0x3E0034",
+          "cycle": 1922462768,
+          "frame": 3647948
+        },
+        "decreasing_display": {
+          "from_display": 49,
+          "to_display": 48,
+          "raw_register_byte": "0x3E",
+          "gpr_0x5b_value24": "0x3E0034",
+          "cycle": 2494277990,
+          "frame": 4711592
+        }
+      }
+    },
+    {
+      "display_value": 49,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 48,
+          "to_display": 49,
+          "raw_register_byte": "0x3F",
+          "gpr_0x5b_value24": "0x3F0034",
+          "cycle": 1928069010,
+          "frame": 3658376
+        },
+        "decreasing_display": {
+          "from_display": 50,
+          "to_display": 49,
+          "raw_register_byte": "0x3F",
+          "gpr_0x5b_value24": "0x3F0034",
+          "cycle": 2488672104,
+          "frame": 4701165
+        }
+      }
+    },
+    {
+      "display_value": 50,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 49,
+          "to_display": 50,
+          "raw_register_byte": "0x40",
+          "gpr_0x5b_value24": "0x400034",
+          "cycle": 1933675870,
+          "frame": 3668806
+        },
+        "decreasing_display": {
+          "from_display": 51,
+          "to_display": 50,
+          "raw_register_byte": "0x40",
+          "gpr_0x5b_value24": "0x400034",
+          "cycle": 2483065946,
+          "frame": 4690736
+        }
+      }
+    },
+    {
+      "display_value": 51,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 50,
+          "to_display": 51,
+          "raw_register_byte": "0x41",
+          "gpr_0x5b_value24": "0x410034",
+          "cycle": 1939279948,
+          "frame": 3679230
+        },
+        "decreasing_display": {
+          "from_display": 52,
+          "to_display": 51,
+          "raw_register_byte": "0x42",
+          "gpr_0x5b_value24": "0x420034",
+          "cycle": 2477461208,
+          "frame": 4680311
+        }
+      }
+    },
+    {
+      "display_value": 52,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 51,
+          "to_display": 52,
+          "raw_register_byte": "0x43",
+          "gpr_0x5b_value24": "0x430034",
+          "cycle": 1944887992,
+          "frame": 3689662
+        },
+        "decreasing_display": {
+          "from_display": 53,
+          "to_display": 52,
+          "raw_register_byte": "0x43",
+          "gpr_0x5b_value24": "0x430034",
+          "cycle": 2471853726,
+          "frame": 4669880
+        }
+      }
+    },
+    {
+      "display_value": 53,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 52,
+          "to_display": 53,
+          "raw_register_byte": "0x44",
+          "gpr_0x5b_value24": "0x440034",
+          "cycle": 1950494916,
+          "frame": 3700091
+        },
+        "decreasing_display": {
+          "from_display": 54,
+          "to_display": 53,
+          "raw_register_byte": "0x44",
+          "gpr_0x5b_value24": "0x440034",
+          "cycle": 2466246866,
+          "frame": 4659451
+        }
+      }
+    },
+    {
+      "display_value": 54,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 53,
+          "to_display": 54,
+          "raw_register_byte": "0x45",
+          "gpr_0x5b_value24": "0x450034",
+          "cycle": 1956100066,
+          "frame": 3710517
+        },
+        "decreasing_display": {
+          "from_display": 55,
+          "to_display": 54,
+          "raw_register_byte": "0x46",
+          "gpr_0x5b_value24": "0x460034",
+          "cycle": 2460643276,
+          "frame": 4649028
+        }
+      }
+    },
+    {
+      "display_value": 55,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 54,
+          "to_display": 55,
+          "raw_register_byte": "0x47",
+          "gpr_0x5b_value24": "0x470034",
+          "cycle": 1961706346,
+          "frame": 3720946
+        },
+        "decreasing_display": {
+          "from_display": 56,
+          "to_display": 55,
+          "raw_register_byte": "0x47",
+          "gpr_0x5b_value24": "0x470034",
+          "cycle": 2455037028,
+          "frame": 4638599
+        }
+      }
+    },
+    {
+      "display_value": 56,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 55,
+          "to_display": 56,
+          "raw_register_byte": "0x48",
+          "gpr_0x5b_value24": "0x480034",
+          "cycle": 1967309166,
+          "frame": 3731368
+        },
+        "decreasing_display": {
+          "from_display": 57,
+          "to_display": 56,
+          "raw_register_byte": "0x48",
+          "gpr_0x5b_value24": "0x480034",
+          "cycle": 2449431674,
+          "frame": 4628173
+        }
+      }
+    },
+    {
+      "display_value": 57,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 56,
+          "to_display": 57,
+          "raw_register_byte": "0x49",
+          "gpr_0x5b_value24": "0x490034",
+          "cycle": 1972915694,
+          "frame": 3741797
+        },
+        "decreasing_display": {
+          "from_display": 58,
+          "to_display": 57,
+          "raw_register_byte": "0x49",
+          "gpr_0x5b_value24": "0x490034",
+          "cycle": 2443824818,
+          "frame": 4617743
+        }
+      }
+    },
+    {
+      "display_value": 58,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 57,
+          "to_display": 58,
+          "raw_register_byte": "0x4A",
+          "gpr_0x5b_value24": "0x4A0034",
+          "cycle": 1978522612,
+          "frame": 3752226
+        },
+        "decreasing_display": {
+          "from_display": 59,
+          "to_display": 58,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2438216964,
+          "frame": 4607312
+        }
+      }
+    },
+    {
+      "display_value": 59,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 58,
+          "to_display": 59,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 1984128636,
+          "frame": 3762654
+        },
+        "decreasing_display": {
+          "from_display": 60,
+          "to_display": 59,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2432613226,
+          "frame": 4596888
+        }
+      }
+    },
+    {
+      "display_value": 60,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 59,
+          "to_display": 60,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 1989734406,
+          "frame": 3773081
+        },
+        "decreasing_display": {
+          "from_display": 61,
+          "to_display": 60,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2427006856,
+          "frame": 4586460
+        }
+      }
+    },
+    {
+      "display_value": 61,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 60,
+          "to_display": 61,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 1995340406,
+          "frame": 3783509
+        },
+        "decreasing_display": {
+          "from_display": 62,
+          "to_display": 61,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2421400662,
+          "frame": 4576032
+        }
+      }
+    },
+    {
+      "display_value": 62,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 61,
+          "to_display": 62,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2000948038,
+          "frame": 3793940
+        },
+        "decreasing_display": {
+          "from_display": 63,
+          "to_display": 62,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2415794138,
+          "frame": 4565603
+        }
+      }
+    },
+    {
+      "display_value": 63,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 62,
+          "to_display": 63,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2006554056,
+          "frame": 3804368
+        },
+        "decreasing_display": {
+          "from_display": 64,
+          "to_display": 63,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2410187350,
+          "frame": 4555174
+        }
+      }
+    },
+    {
+      "display_value": 64,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 63,
+          "to_display": 64,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2012160418,
+          "frame": 3814796
+        },
+        "decreasing_display": {
+          "from_display": 65,
+          "to_display": 64,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2404583274,
+          "frame": 4544749
+        }
+      }
+    },
+    {
+      "display_value": 65,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 64,
+          "to_display": 65,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2017766138,
+          "frame": 3825224
+        },
+        "decreasing_display": {
+          "from_display": 66,
+          "to_display": 65,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2398978962,
+          "frame": 4534325
+        }
+      }
+    },
+    {
+      "display_value": 66,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 65,
+          "to_display": 66,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2023371002,
+          "frame": 3835649
+        },
+        "decreasing_display": {
+          "from_display": 67,
+          "to_display": 66,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2393372654,
+          "frame": 4523896
+        }
+      }
+    },
+    {
+      "display_value": 67,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 66,
+          "to_display": 67,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2028979288,
+          "frame": 3846081
+        },
+        "decreasing_display": {
+          "from_display": 68,
+          "to_display": 67,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2387767488,
+          "frame": 4513470
+        }
+      }
+    },
+    {
+      "display_value": 68,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 67,
+          "to_display": 68,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2034585778,
+          "frame": 3856510
+        },
+        "decreasing_display": {
+          "from_display": 69,
+          "to_display": 68,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2382160586,
+          "frame": 4503041
+        }
+      }
+    },
+    {
+      "display_value": 69,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 68,
+          "to_display": 69,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2040193256,
+          "frame": 3866941
+        },
+        "decreasing_display": {
+          "from_display": 70,
+          "to_display": 69,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2376553220,
+          "frame": 4492610
+        }
+      }
+    },
+    {
+      "display_value": 70,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 69,
+          "to_display": 70,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2045797256,
+          "frame": 3877365
+        },
+        "decreasing_display": {
+          "from_display": 71,
+          "to_display": 70,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2370947458,
+          "frame": 4482183
+        }
+      }
+    },
+    {
+      "display_value": 71,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 70,
+          "to_display": 71,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2051405526,
+          "frame": 3887797
+        },
+        "decreasing_display": {
+          "from_display": 72,
+          "to_display": 71,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2365341230,
+          "frame": 4471755
+        }
+      }
+    },
+    {
+      "display_value": 72,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 71,
+          "to_display": 72,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2057012244,
+          "frame": 3898226
+        },
+        "decreasing_display": {
+          "from_display": 73,
+          "to_display": 72,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2359735440,
+          "frame": 4461327
+        }
+      }
+    },
+    {
+      "display_value": 73,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 72,
+          "to_display": 73,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2062617584,
+          "frame": 3908653
+        },
+        "decreasing_display": {
+          "from_display": 74,
+          "to_display": 73,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2354127830,
+          "frame": 4450896
+        }
+      }
+    },
+    {
+      "display_value": 74,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 73,
+          "to_display": 74,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2068224430,
+          "frame": 3919082
+        },
+        "decreasing_display": {
+          "from_display": 75,
+          "to_display": 74,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2348524372,
+          "frame": 4440473
+        }
+      }
+    },
+    {
+      "display_value": 75,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 74,
+          "to_display": 75,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2073828058,
+          "frame": 3929505
+        },
+        "decreasing_display": {
+          "from_display": 76,
+          "to_display": 75,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2342919312,
+          "frame": 4430047
+        }
+      }
+    },
+    {
+      "display_value": 76,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 75,
+          "to_display": 76,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2079433754,
+          "frame": 3939933
+        },
+        "decreasing_display": {
+          "from_display": 77,
+          "to_display": 76,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2337313172,
+          "frame": 4419619
+        }
+      }
+    },
+    {
+      "display_value": 77,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 76,
+          "to_display": 77,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2085040292,
+          "frame": 3950362
+        },
+        "decreasing_display": {
+          "from_display": 78,
+          "to_display": 77,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2331707438,
+          "frame": 4409192
+        }
+      }
+    },
+    {
+      "display_value": 78,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 77,
+          "to_display": 78,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2090646688,
+          "frame": 3960790
+        },
+        "decreasing_display": {
+          "from_display": 79,
+          "to_display": 78,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2326100680,
+          "frame": 4398762
+        }
+      }
+    },
+    {
+      "display_value": 79,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 78,
+          "to_display": 79,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2096251978,
+          "frame": 3971217
+        },
+        "decreasing_display": {
+          "from_display": 80,
+          "to_display": 79,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2320493164,
+          "frame": 4388332
+        }
+      }
+    },
+    {
+      "display_value": 80,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 79,
+          "to_display": 80,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2101857920,
+          "frame": 3981644
+        },
+        "decreasing_display": {
+          "from_display": 81,
+          "to_display": 80,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2314890564,
+          "frame": 4377910
+        }
+      }
+    },
+    {
+      "display_value": 81,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 80,
+          "to_display": 81,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2107466190,
+          "frame": 3992076
+        },
+        "decreasing_display": {
+          "from_display": 82,
+          "to_display": 81,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2309282290,
+          "frame": 4367478
+        }
+      }
+    },
+    {
+      "display_value": 82,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 81,
+          "to_display": 82,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2113071914,
+          "frame": 4002504
+        },
+        "decreasing_display": {
+          "from_display": 83,
+          "to_display": 82,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2303676874,
+          "frame": 4357052
+        }
+      }
+    },
+    {
+      "display_value": 83,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 82,
+          "to_display": 83,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2118677192,
+          "frame": 4012930
+        },
+        "decreasing_display": {
+          "from_display": 84,
+          "to_display": 83,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2298068318,
+          "frame": 4346619
+        }
+      }
+    },
+    {
+      "display_value": 84,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 83,
+          "to_display": 84,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2124283002,
+          "frame": 4023358
+        },
+        "decreasing_display": {
+          "from_display": 85,
+          "to_display": 84,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2292463598,
+          "frame": 4336193
+        }
+      }
+    },
+    {
+      "display_value": 85,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 84,
+          "to_display": 85,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2129887342,
+          "frame": 4033782
+        },
+        "decreasing_display": {
+          "from_display": 86,
+          "to_display": 85,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2286861454,
+          "frame": 4325773
+        }
+      }
+    },
+    {
+      "display_value": 86,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 85,
+          "to_display": 86,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2135493306,
+          "frame": 4044210
+        },
+        "decreasing_display": {
+          "from_display": 87,
+          "to_display": 86,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2281254126,
+          "frame": 4315343
+        }
+      }
+    },
+    {
+      "display_value": 87,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 86,
+          "to_display": 87,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2141100080,
+          "frame": 4054639
+        },
+        "decreasing_display": {
+          "from_display": 88,
+          "to_display": 87,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2275648770,
+          "frame": 4304916
+        }
+      }
+    },
+    {
+      "display_value": 88,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 87,
+          "to_display": 88,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2146705836,
+          "frame": 4065067
+        },
+        "decreasing_display": {
+          "from_display": 89,
+          "to_display": 88,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2270042256,
+          "frame": 4294487
+        }
+      }
+    },
+    {
+      "display_value": 89,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 88,
+          "to_display": 89,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2152311676,
+          "frame": 4075494
+        },
+        "decreasing_display": {
+          "from_display": 90,
+          "to_display": 89,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2264434646,
+          "frame": 4284056
+        }
+      }
+    },
+    {
+      "display_value": 90,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 89,
+          "to_display": 90,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2157917544,
+          "frame": 4085922
+        },
+        "decreasing_display": {
+          "from_display": 91,
+          "to_display": 90,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2258829220,
+          "frame": 4273630
+        }
+      }
+    },
+    {
+      "display_value": 91,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 90,
+          "to_display": 91,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2163524442,
+          "frame": 4096351
+        },
+        "decreasing_display": {
+          "from_display": 92,
+          "to_display": 91,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2253223254,
+          "frame": 4263202
+        }
+      }
+    },
+    {
+      "display_value": 92,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 91,
+          "to_display": 92,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2169131386,
+          "frame": 4106781
+        },
+        "decreasing_display": {
+          "from_display": 93,
+          "to_display": 92,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2247617028,
+          "frame": 4252774
+        }
+      }
+    },
+    {
+      "display_value": 93,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 92,
+          "to_display": 93,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2174736618,
+          "frame": 4117207
+        },
+        "decreasing_display": {
+          "from_display": 94,
+          "to_display": 93,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2242010202,
+          "frame": 4242344
+        }
+      }
+    },
+    {
+      "display_value": 94,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 93,
+          "to_display": 94,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2180343104,
+          "frame": 4127636
+        },
+        "decreasing_display": {
+          "from_display": 95,
+          "to_display": 94,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2236404502,
+          "frame": 4231917
+        }
+      }
+    },
+    {
+      "display_value": 95,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 94,
+          "to_display": 95,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2185946480,
+          "frame": 4138059
+        },
+        "decreasing_display": {
+          "from_display": 96,
+          "to_display": 95,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2230798166,
+          "frame": 4221488
+        }
+      }
+    },
+    {
+      "display_value": 96,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 95,
+          "to_display": 96,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2191552862,
+          "frame": 4148488
+        },
+        "decreasing_display": {
+          "from_display": 97,
+          "to_display": 96,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2225191826,
+          "frame": 4211060
+        }
+      }
+    },
+    {
+      "display_value": 97,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 96,
+          "to_display": 97,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2197159218,
+          "frame": 4158916
+        },
+        "decreasing_display": {
+          "from_display": 98,
+          "to_display": 97,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2219585512,
+          "frame": 4200632
+        }
+      }
+    },
+    {
+      "display_value": 98,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 97,
+          "to_display": 98,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2202765984,
+          "frame": 4169345
+        },
+        "decreasing_display": {
+          "from_display": 99,
+          "to_display": 98,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2213976750,
+          "frame": 4190199
+        }
+      }
+    },
+    {
+      "display_value": 99,
+      "on_entry": {
+        "increasing_display": {
+          "from_display": 98,
+          "to_display": 99,
+          "raw_register_byte": "0x4B",
+          "gpr_0x5b_value24": "0x4B0034",
+          "cycle": 2208373148,
+          "frame": 4179775
+        }
+      }
+    }
+  ]
+}

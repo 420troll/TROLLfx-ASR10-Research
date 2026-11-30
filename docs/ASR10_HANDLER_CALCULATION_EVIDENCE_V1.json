@@ -26,7 +26,7 @@
       "variation": 1,
       "control": "BS1 TIME L",
       "display_range_documented": "not established by this experiment",
-      "selector": "0x1c",
+      "selector": "0x07",
       "handler_table": "0x8048",
       "handler_pc": "0xfff979cc",
       "input_word": 350,
@@ -52,7 +52,8 @@
           "value24": "0x290500"
         }
       ],
-      "classification": "verified handler arithmetic at captured points; not a full-domain mapping"
+      "classification": "verified handler arithmetic at captured points; not a full-domain mapping",
+      "selector_table_offset": "0x1c"
     },
     {
       "slot": 5,
@@ -60,7 +61,7 @@
       "variation": 1,
       "control": "BS1 TIME L",
       "display_range_documented": "not established by this experiment",
-      "selector": "0x18",
+      "selector": "0x06",
       "handler_table": "0x8048",
       "handler_pc": "0xfff979e0",
       "input_word": 350,
@@ -86,7 +87,105 @@
           "value24": "0x3c2900"
         }
       ],
-      "classification": "verified handler arithmetic at captured points; not a full-domain mapping"
+      "classification": "verified handler arithmetic at captured points; not a full-domain mapping",
+      "selector_table_offset": "0x18",
+      "display_unit": "milliseconds"
+    },
+    {
+      "slot": 25,
+      "factory_name": "MULTITAP DDL",
+      "variation": 1,
+      "control": "DLY1 TIME",
+      "display_unit": "milliseconds",
+      "selector": "0x07",
+      "selector_table_offset": "0x1c",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979cc",
+      "operation_arguments": {
+        "destination_gpr": "0x1f",
+        "addend": 8
+      },
+      "executed_arithmetic": "signed input * 30; add operation-stream addend 8; add 1; shift left 8",
+      "samples": [
+        {
+          "display_ms": 575,
+          "gpr": "0x1f",
+          "value24": "0x436b00"
+        },
+        {
+          "display_ms": 576,
+          "gpr": "0x1f",
+          "value24": "0x438900"
+        },
+        {
+          "display_ms": 575,
+          "gpr": "0x1f",
+          "value24": "0x436b00"
+        }
+      ],
+      "classification": "same selector/handler as ROM-04 with destination and addend supplied by operation stream; verified at captured points",
+      "private_trace_sha256": "97cb481485c558fbbfbbe65403c6d53ec3e617fffe7a140ab6e2364d5bc0d7db",
+      "private_panel_report_sha256": "96c9003acd44abfc69796e7fb65357d6e4beb82dda2ff0fd25ed01a2785a3252",
+      "limitations": [
+        "Only 575/576 ms and exact restoration were traced.",
+        "Range limits, overflow, nonzero offsets outside this operation and DSP first use remain unverified."
+      ]
+    }
+  ],
+  "dsp_first_use_followups": [
+    {
+      "family_id": "delay-time-gpr0b-implicit-address-use",
+      "effects": [
+        {
+          "slot": 4,
+          "factory_name": "DUAL DELAYS",
+          "factory_rate": 30,
+          "active_program_sha256": "e9b5a1e019417679aef17c31754e09812640c94156fb5c0aeb4e3e4286416d43",
+          "pc_0b_instruction48": "0x7f62623a9000",
+          "pc_0b_operation": "READ,A_DELAY",
+          "dbase": "0x343100",
+          "gpr_0b_350": "0x290500",
+          "gpr_0b_351": "0x292300",
+          "first_delay_request_350": "0x5d36",
+          "first_delay_request_351": "0x5d54",
+          "address_delta_words": 30,
+          "pc_0d_pipeline_return": {
+            "350": "0xee45",
+            "351": "0x0bce"
+          }
+        },
+        {
+          "slot": 5,
+          "factory_name": "44KHZ DELAYS",
+          "factory_rate": 44,
+          "active_program_sha256": "b5a6503360cf63bb94ab6b8c5478d8fe945ac521bb14ba90a16921bfe19faa9",
+          "pc_0b_instruction48": "0x1703ee0d9040",
+          "pc_0b_operation": "READ,A_DELAY",
+          "dbase": "0x7a4aff",
+          "gpr_0b_350": "0x3c2900",
+          "gpr_0b_351": "0x3c5500",
+          "first_delay_request_350": "0xb673",
+          "first_delay_request_351": "0xb69f",
+          "address_delta_words": 44,
+          "pc_0d_pipeline_return": {
+            "350": "0x0000",
+            "351": "0x0000"
+          }
+        }
+      ],
+      "implicit_address_formula": "(DBASE >> memshift) + ((gpr[pc] & 0xffffff) >> memshift), followed by ring/memory masking",
+      "memshift": 8,
+      "memmask": "0xffff00",
+      "delay_length": "0xffffff",
+      "pipeline_caveat": "PC 0x0D returns the PC 0x0B read request, but PC 0x0D/0x0E do not use DIL as an arithmetic source. The later ROM-04 PC 0x0F DIL operation sees the PC 0x0D read return; direct arithmetic consumption of the PC 0x0B payload is not established.",
+      "classification": "GPR 0x0B first affects an implicit delay-memory address; full audible causal lineage not established",
+      "private_report_sha256": "e457a76fb712bf5b2d4f94a050359b87611cf1da1f558135f0d736faf3bddbf0",
+      "native_harness_sha256": "8a1432071f6750cc7dce833572f8c364ea6455ceb0e8385b88a2ec87cd60daa0",
+      "limitations": [
+        "Native emulator diagnostic, not physical ES5510 silicon.",
+        "Only one isolated frame with GPR 0x0B varied; no full initialization schedule or audio comparison.",
+        "Returned delay data was not traced into an arithmetic consumer."
+      ]
     }
   ],
   "shared_handler_families": [
@@ -240,11 +339,11 @@
       },
       "limitations": [
         "Only one adjacent frequency step was compared per effect; coefficient delta varies by sampled frequency.",
-        "The helper reads ROM/table data, but the coefficient lookup responsible for this transform has not been isolated.",
+        "The exact ROM/table reads that generate the BASS FC coefficient pair remain unisolated.",
         "No full-domain frequency curve or universal affine mapping is established.",
-        "DSP commit/use is confirmed for slots 33-36, not for every listed effect; first-use fidelity remains limited to the captured transactions."
+        "DSP commit/use is confirmed for slots 33-36, not for every listed effect; first-use fidelity remains limited to captured transactions."
       ],
-      "classification": "shared selector and handler confirmed across slots 33-36, 42 and 49; complementary pair and DSP use verified for 33-36; full transform not recovered",
+      "classification": "shared selector/handler and complementary pair confirmed across slots 33-36, 42 and 49; FFF884BE is post-write housekeeping in traced ROM-33 path; full transform not recovered",
       "helper_pc_evidence": {
         "address": "0xfff884be",
         "observed_in_slots": [
@@ -257,9 +356,10 @@
           34,
           35
         ],
-        "interpretation": "Its role may be downstream or dependent on capture-window coverage; it is not yet established as required for every BASS FC transform."
+        "interpretation": "A bounded ROM-33 call-path trace shows this helper is invoked after both coefficient writes and services DUART/I/O status plus queued RAM records, with no coefficient-table access in the observed segment. Treat it as post-write housekeeping there; its occurrence in ROM-36 may be the same generic path, but that specific call role was not directly traced."
       },
-      "additional_scan_report_sha256": "2949a9e40764414672e4571e5f4214e1435885caccb0a156a14cb3761c21cb70"
+      "additional_scan_report_sha256": "2949a9e40764414672e4571e5f4214e1435885caccb0a156a14cb3761c21cb70",
+      "private_helper_callpath_report_sha256": "d9bd4d371d27fd400e19784cddeda44202c0647a0b36e094d6701feec0beb94a"
     },
     {
       "family_id": "selector-09-compressor-ratio-coefficient-table",

@@ -11,17 +11,22 @@ and the source capture artifacts cited below.
 
 ## New calculation-level evidence
 
-- **ROM-04/05 delay time:** normal reversible edits at 350→351→350 ms trace
-  through distinct firmware handlers. ROM-04 selector `0x1C` resolves to
-  `0xFFF979CC`, which multiplies the input by `0x1E` (30); ROM-05 selector
-  `0x18` resolves to `0xFFF979E0`, multiplying by `0x2C` (44). Both then add
-  the observed operation-stream addend (zero in these tests), add one, shift
-  left eight and write GPR `0x0B`. Exact outputs restore. This is a reusable
-  arithmetic *pattern* with distinct selectors/handlers, not one shared
-  handler. Ranges, overflow, other addends and first DSP use remain untested.
+- **Delay-time handler family:** ROM-04 DUAL DELAYS raw selector `0x07`
+  indexes table offset `0x1C` and calls `0xFFF979CC`; ROM-05 44KHZ DELAYS raw
+  selector `0x06` indexes offset `0x18` and calls `0xFFF979E0`. The handlers
+  multiply by `0x1E` (30) and `0x2C` (44), respectively, then add the
+  operation-stream addend, add one, shift left eight and write GPR `0x0B`.
+  ROM-25 MULTITAP DDL reuses ROM-04's selector `0x07`/handler `0xFFF979CC`
+  with destination GPR `0x1F` and addend 8. This establishes a parameterized
+  arithmetic family, not one universal handler: constants, destinations and
+  offsets come from separate operation records. Ranges and overflow remain
+  untested. A bounded native ES5510 probe confirms GPR `0x0B` first affects
+  the implicit `READ,A_DELAY` address at PC `0x0B`: the request moves +30
+  words in ROM-04 and +44 in ROM-05. The two-cycle pipeline return is recorded,
+  but neither returned value is shown to feed a later arithmetic operand in
+  this probe. This is address-use evidence, not complete audible lineage.
   Durable compact evidence and private-trace hashes are in
-  [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json);
-  the detailed private-trace report is `/tmp/trollfx_delay_handler_trace.md`.
+  [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json).
 - **ROM-42 COMP RATIO:** the normal editor exposed 35 choices, from 1:1
   through INF:1. All are preserved as ordered GPR `0x8B` observations in
   [`ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json`](ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json).
@@ -48,9 +53,11 @@ and the source capture artifacts cited below.
   through ROM-36 the exact commits are also matched to first DSP-use values.
   The measured 1-Hz deltas differ (`0x6BC`, `0x6BD`, `0x666` by sampled
   point), so the shared handler does not justify a single linear coefficient
-  increment. Helper `0xFFF884BE` is present in recorded events for slots
-  36/42/49, but not slots 33–35; do not call it a universal BASS FC helper
-  yet. Hashes and reversible anchors are in
+  increment. A bounded ROM-33 trace shows `0xFFF884BE` runs after the writes,
+  services I/O status and queued RAM records, and accesses no coefficient
+  table in the observed segment. Treat it as post-write housekeeping there;
+  its occurrence in slots 36/42/49 is consistent but not directly attributed.
+  Hashes and reversible anchors are in
   [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json).
 - **ROM-07/08 PHASER/FLANGER RATE:** the previously missed dispatch window is
   now captured. Both controls use selector `0x0B`, handler `0xFFF97A4E` and
@@ -76,16 +83,19 @@ and the source capture artifacts cited below.
   `0x5B=0x00007F`: the traced add-and-clamp path saturates at `0x7F`, then
   subtracts the decay byte. The remaining HALL writes are recalculated and
   remain constant across those two LFD edits. This resolves the specific
-  boundary question only; it does not recover signed LFD display-to-raw
-  conversion. A separate restored full-domain sweep did capture all 199
+  boundary question only. A separate restored full-domain sweep did capture all 199
   displayed labels and 396/396 host-write transitions, yielding 128 distinct
   signed high-byte raw codes (−52…+75); 29 display labels resolve to different
   raw codes depending on traversal direction. Positive-side packing follows
   `min(LFD_raw, 0x7F−DECAY_raw)` in the tested contexts, with the DECAY byte
   in the low byte of GPR `0x5B`. The older CPU-range trace is incomplete
   (386/389 transition windows), and neither the negative quantizer nor its
-  edge arithmetic is fully recovered.
-  Structured evidence: [`ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json`](ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json).
+  edge arithmetic is fully recovered. The exact direction-specific GPR output
+  for every display label at baseline DECAY raw `0x34` is in
+  [`ASR10_HALL_LFD_DIRECTION_MAP_V1.json`](ASR10_HALL_LFD_DIRECTION_MAP_V1.json).
+  It is not a direct CPU descriptor-byte read or a formula proven to
+  generalize across DECAY values. Structured handler/boundary evidence is in
+  [`ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json`](ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json).
 
 ## Earlier family candidates and limits
 

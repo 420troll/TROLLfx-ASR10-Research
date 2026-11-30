@@ -85,6 +85,21 @@ def main() -> int:
     assert len(ratio_points) == 35
     assert [x["raw_index"] for x in ratio_points] == list(range(35))
     assert len(ratio["cross_effect_runtime_evidence"]) == 2
+    hall_lfd = json.loads((ROOT / "docs/ASR10_HALL_LFD_DIRECTION_MAP_V1.json").read_text())
+    assert len(hall_lfd["points"]) == 199
+    assert hall_lfd["summary"]["distinct_raw_register_bytes"] == 128
+    assert len(hall_lfd["summary"]["direction_dependent_display_values"]) == 29
+    handlers = json.loads((ROOT / "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json").read_text())
+    bass = next(x for x in handlers["shared_handler_families"]
+                if x["family_id"] == "selector-09-eq-bass-frequency-pair")
+    assert {x["slot"] for x in bass["observations"]} == {33, 34, 35, 36, 42, 49}
+    assert all(x.get("register_commit_and_dsp_use_match") for x in bass["observations"] if x["slot"] in {33, 34, 35, 36})
+    delay_use = handlers["dsp_first_use_followups"][0]
+    assert [x["address_delta_words"] for x in delay_use["effects"]] == [30, 44]
+    assert [x["pc_0b_operation"] for x in delay_use["effects"]] == ["READ,A_DELAY", "READ,A_DELAY"]
+    delay_calcs = [x for x in handlers["calculations"] if x["slot"] in {4, 5, 25}]
+    assert [(x["slot"], x["selector"], x["handler_pc"]) for x in delay_calcs] == [
+        (4, "0x07", "0xfff979cc"), (5, "0x06", "0xfff979e0"), (25, "0x07", "0xfff979cc")]
     print("MAPPING_FAMILY_ANALYZER_TEST_PASS signed24=wrap-safe order=preserved lookup_entries=100+35 groups_hypotheses_only=true")
     return 0
 
