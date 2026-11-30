@@ -87,7 +87,24 @@ python3 force_plugin/tools/generate_effect_definition_batch.py \
   --output /tmp/asr10-effect-build-inputs
 ```
 
-The current repository has two definitions (ROOM and SMALL PLATE). `docs/FACTORY_EFFECT_BATCH_READINESS.json` covers all 50 catalog effects and 594 documented catalog entries; the local validated collection contains packages for all 50. The report lists two portable controller definitions, 22 definition mapping bindings and 19 captured OS/register point mappings. Fourteen slots have some mapping evidence; none is claimed complete under the end-to-end/full-domain criteria, while 36 remain unverified. Captured point mappings are not full-range production-controller evidence. This prepares definitions and coverage but is not yet an SDK compile/package orchestrator; the next stage must batch-build supported definitions and explicitly skip effects lacking reviewed mappings/controllers.
+The current repository has two definitions (ROOM and SMALL PLATE). `docs/FACTORY_EFFECT_BATCH_READINESS.json` covers all 50 catalog effects and 594 documented catalog entries; the local validated collection contains packages for all 50. The report lists two portable controller definitions, 22 definition mapping bindings and 19 captured OS/register point mappings. Fourteen slots have some mapping evidence; none is claimed complete under the end-to-end/full-domain criteria, while 36 remain unverified. Captured point mappings are not full-range production-controller evidence.
+
+`run_factory_batch.py` combines the 50-slot readiness report with definitions that declare a reviewed `batch_builder`. It is dry-run by default and writes an explicit 50-row plan. Current result: two configured effect build targets (ROOM and SMALL PLATE) and 48 safely skipped slots. To execute configured builders, pass `--execute --sdk <SDK path>`; this invokes candidate build/package scripts, never installs plugins. Do not execute when only a dry-run plan is wanted. The end-to-end batch runner is now operational for configured definitions, but all-50 generation still awaits definitions/controllers/builders for the other 48 slots.
+
+```sh
+python3 force_plugin/tools/generate_effect_definition_batch.py \
+  --definitions force_plugin/effect-definitions \
+  --plugin-root force_plugin \
+  --registry force_plugin/VST_ID_REGISTRY.json \
+  --catalog docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json \
+  --editor-registry docs/ASR10_FACTORY_EDITOR_REGISTRY_V04.json \
+  --package-manifest /path/to/local/validated-packages/collection-manifest.json \
+  --output /tmp/asr10-effect-batch
+python3 force_plugin/tools/run_factory_batch.py \
+  --build-plan /tmp/asr10-effect-batch/build-plan.json \
+  --readiness /tmp/asr10-effect-batch/factory-readiness.json \
+  --repo-root . --output /tmp/asr10-effect-batch/execution-plan.json
+```
 
 ### Initialization schedule count clarification
 
@@ -101,13 +118,19 @@ Focused runtime test:
 bash tools/audio_validation/test_factory_runtime.sh
 ```
 
+Batch planning regression (temporary output only; no plugin builds):
+
+```sh
+python3 tests/test_factory_batch_plan.py
+```
+
 This passes. GCC still emits `-Wmismatched-new-delete` in the allocation-watcher test's intentional global `new`/`delete` replacement (malloc/free backing). The test succeeds; this compiler diagnostic has not been hidden or treated as a production allocator finding.
 
 ## Production cleanup status and limitations
 
 ROOM and ROM-02 provider implementation was reduced from two 161-line per-effect files (322 lines) to a shared validator plus two short identity wrappers. The stereo frame loop is one shared allocation-free adapter rather than duplicate backends. The ROOM common-engine build produced 495 KB ARM32 and 583 KB ARM64 binaries; this is a direct build measurement, not a before/after bloat claim because build inputs and SDK overlay changed. The archived ROOM release binaries remain untouched.
 
-The generic source still carries legacy HALL status/event storage, although HALL edit APIs and startup recovery are excluded from non-HALL production builds. Some optional diagnostic state remains in shared ES5510 source. A full source-level HALL extension split and complete removal of diagnostic fields are still needed before calling the production source minimal. The definition generator currently covers two validation definitions rather than a library-scale batch, and the batch plan does not yet drive packaging. The present deliverable establishes a reusable, safe first common path and reusable definition-driven registration/UI; it is not a mass-production readiness claim.
+The generic source still carries legacy HALL status/event storage, although HALL edit APIs and startup recovery are excluded from non-HALL production builds. Some optional diagnostic state remains in shared ES5510 source. A full source-level HALL extension split and complete removal of diagnostic fields are still needed before calling the production source minimal. The definition generator and batch driver currently support two configured validation effects; the other 48 slots remain explicitly skipped pending reviewed definitions, controllers and builders. This is not yet a mass-production readiness claim.
 
 ROOM/ROM-02 archived manifests retain their original metadata, including historic `physical_force: NOT_RUN`. This sidecar reconciles approval without rewriting archived packages. ROOM Shared and SMALL PLATE were installed to distinct directories; all installed checksums and ARM32 hashes match. One `acvs.service` restart succeeded. The user physically tested both and reported PASS: they sound great and every parameter is visible and works. Full approval/archive identity is recorded in [`HARDWARE_APPROVED_RELEASES.md`](HARDWARE_APPROVED_RELEASES.md). Experimental package metadata remains unchanged (`playable:false`).
 

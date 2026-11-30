@@ -34,6 +34,15 @@
       },
       "additionalProperties": false
     },
+    "batch_builder": {
+      "type": "object",
+      "required": ["script", "target"],
+      "properties": {
+        "script": {"type": "string", "minLength": 1},
+        "target": {"enum": ["akai-force-sdk"]}
+      },
+      "additionalProperties": false
+    },
     "controls": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/control"}},
     "touchscreen": {"$ref": "#/$defs/touchscreen"}
   },

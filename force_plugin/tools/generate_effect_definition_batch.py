@@ -81,6 +81,21 @@ def main() -> int:
                 print(f"- {error}")
             return 1
 
+        builder = definition.get("batch_builder")
+        builder_record = None
+        if builder:
+            repository_root = Path(__file__).resolve().parents[2]
+            builder_path = (repository_root / builder["script"]).resolve()
+            try:
+                builder_path.relative_to(repository_root)
+            except ValueError:
+                print(f"EFFECT_BATCH_FAIL: builder escapes plugin root: {builder['script']}")
+                return 1
+            if not builder_path.is_file():
+                print(f"EFFECT_BATCH_FAIL: builder script missing: {builder['script']}")
+                return 1
+            builder_record = {"script": builder["script"], "target": builder["target"]}
+
         generated_ui = make_ui(definition)
         generated_header = make_header(definition)
         out = args.output / uid
@@ -97,6 +112,7 @@ def main() -> int:
             "generated_parameter_header": f"{uid}/parameters_generated.hpp",
             "control_count": len(definition["controls"]),
             "page_count": len(generated_ui["pages"]),
+            "batch_builder": builder_record,
         })
 
     plan = {
