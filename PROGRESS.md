@@ -1,15 +1,15 @@
 # Common Production Engine — Progress Tracker
 
-Last updated: 2026-11-30 02:49 UTC
+Last updated: 2026-11-30 02:50 UTC
 Current task: M3 common runtime cleanup, diagnostics build isolation and definition-driven batch infrastructure; no additional standalone effect development.
-Latest completed source commit: `20f9fed` (definition-driven parameter registration and touchscreen generation); diagnostics isolation has passed focused runtime tests and a native object-size comparison and is awaiting its source checkpoint commit.
+Latest completed source commit: `f38d434` (ES5510 diagnostic isolation for plugin builds; source and progress pushed).
 Developer readiness: M1 COMPLETE for starting isolated Codex 2 integration after this documentation checkpoint is pushed.
 Hardware testing readiness: M2 COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) both passed user Force hardware testing.
 Production readiness: NOT READY; HALL and diagnostic code still remains in common ES5510 source.
 Current blockers: none for the hardware-approved builds. The diagnostics switch passes native runtime tests in both modes; no ARM plugin package has been rebuilt because approved packages must remain frozen. M3 still needs evidence-backed HALL runtime separation, common build/packaging orchestration, mapping schema growth, library-scale validation, and Force CPU/RSS measurements.
 Next planned task: finish evidence-backed HALL/research code separation and extract common build/package orchestration around the effect-definition generator.
 Branch: `feature/common-production-engine-v1`
-Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`.
+Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`.
 Working tree: source committed; immutable candidate artifacts are local and untracked under `force_plugin/dist/candidates/`.
 
 Percentages are estimates of each checkpoint's stated scope, not release-readiness scores.
@@ -21,7 +21,7 @@ Percentages are estimates of each checkpoint's stated scope, not release-readine
 | 3 | Common stereo audio backend | COMPLETE | 100% | `include/trollfx/stereo_insert_adapter.hpp`; `7132ab7` | Shared fixed-stack adapter is in ROOM/ROM-02/SMALL PLATE builds; retain its current resampler and dry-tail behavior. |
 | 4 | Real-time reset safety | COMPLETE | 100% | cached snapshot restore and allocation-watcher test; `7132ab7` | Focused test passes; test allocator emits a known `-Wmismatched-new-delete` warning due to malloc/free override. |
 | 5 | Remove legacy HALL-specific runtime code | PENDING | 10% | `src/es5510_factory_runtime.cpp` | HALL editor state, HALL decay functions and legacy effect APIs remain. Requires isolated extension/core split and regression tests. |
-| 6 | Separate research/diagnostic infrastructure | IN PROGRESS | 55% | `TROLLFX_ENABLE_ES5510_DIAGNOSTICS`; both-mode runtime test; object text size reduced 8,344 bytes at host `-O2` | Plugin builders compile out environment parsing, ESP instruction-trace setup, run snapshots and per-instruction register snapshot/FILE tracing. Remaining lightweight trace branches and state fields still need separation; this does not rebuild or alter archived releases. |
+| 6 | Separate research/diagnostic infrastructure | IN PROGRESS | 55% | `TROLLFX_ENABLE_ES5510_DIAGNOSTICS`; `f38d434`; both-mode runtime test; object text size reduced 8,344 bytes at host `-O2` | Plugin builders compile out environment parsing, ESP instruction-trace setup, run snapshots and per-instruction register snapshot/FILE tracing. Remaining lightweight trace branches and state fields still need separation; this does not rebuild or alter archived releases. |
 | 7 | CPU optimization | PENDING | 0% | No benchmark collected | Establish a target Force workload and measure before optimizing. Not required for Codex 2's first integration. |
 | 8 | Memory optimization | IN PROGRESS | 30% | Runtime snapshot and DRAM notes in architecture doc; `7132ab7` | Per-instance live DRAM is 4 MiB, checkpoint snapshot also contains a 4 MiB DRAM image; quantify full peak RSS and consider storage sharing only if safe. |
 | 9 | Effect definition schema | IN PROGRESS | 90% | `force_plugin/effect-definitions/schema-v1.json`; ROOM and SMALL PLATE definitions; `generate_ui_from_definition.py`; `20f9fed` | Schema models registration range, evidence and page membership. Add mapping/group/dependency schema and systematic catalog coverage validation. |
@@ -49,10 +49,10 @@ Automatic parameter/UI registration and CPU optimization are useful next steps b
 
 - **M1 — Developer Ready: COMPLETE.** Codex 2 can begin isolated integration using the published provider/runtime/adapter contracts and `docs/CODEX2_HANDOFF.md`. HALL-specific and diagnostic cleanup is explicitly not represented as complete.
 - **M2 — Hardware Ready: COMPLETE.** User tested ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) on the Force and approved both; exact binaries, package archives, hashes and source tags are recorded.
-- **M3 — Production Ready: IN PROGRESS (49%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation. Production builders now select a diagnostics-free execution path for trace setup/snapshot/writer and runtime tests pass in both modes. HALL isolation, common batch packaging, broader definition coverage and target CPU/RSS measurement remain.
+- **M3 — Production Ready: IN PROGRESS (50%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation. Production builders now select a diagnostics-free execution path for trace setup/snapshot/writer and runtime tests pass in both modes. HALL isolation, common batch packaging, broader definition coverage and target CPU/RSS measurement remain.
 
 ## Current overall estimate
 
-**Approximately 71% complete** for the requested Common Production Engine V1 scope. M1 and M2 are complete. Definition-driven registration/UI now feeds two existing effect build paths, and research trace setup is excluded from plugin builds. M3 still needs HALL runtime separation, unified packaging, scalable mapping definitions, and CPU/memory evidence.
+**Approximately 72% complete** for the requested Common Production Engine V1 scope. M1 and M2 are complete. Definition-driven registration/UI now feeds two existing effect build paths, and research trace setup is excluded from plugin builds. M3 still needs HALL runtime separation, unified packaging, scalable mapping definitions, and CPU/memory evidence.
 
 Estimated remaining effort: roughly **3–6 focused engineering days**, chiefly for runtime separation, definition-driven generation, batch build/package tooling and production measurements.
