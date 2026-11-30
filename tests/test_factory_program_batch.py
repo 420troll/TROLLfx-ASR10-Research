@@ -48,7 +48,7 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
             "files": {"run-checkpoint.esp": digest(checkpoint),
                       "firmware-events.log": digest(history),
                       "firmware-schedule.csv": digest(schedule)},
-            "firmware_schedule": {"count": 1, "sha256": digest(schedule)},
+            "firmware_schedule": {"count": len(default_writes), "sha256": digest(schedule)},
             "serial_route": {"host_serial": 72,
                              "configured_input_ports": [2],
                              "configured_output_ports": [1]},
@@ -57,7 +57,7 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
                "29761.895", str(manifest.relative_to(root)), digest(manifest),
                str(checkpoint.relative_to(root)), digest(checkpoint),
                str(history.relative_to(root)), digest(history),
-               str(schedule.relative_to(root)), digest(schedule), "1"]
+               str(schedule.relative_to(root)), digest(schedule), str(len(default_writes))]
         rows.append("\t".join(row))
     index = root / "provider-index.tsv"
     index.write_text("\n".join(rows) + "\n", encoding="utf-8")
@@ -116,9 +116,25 @@ def main() -> int:
         assert plan["count"] == 50
         assert [x["slot"] for x in plan["targets"]] == list(range(1, 51))
         assert len({x["uid"] for x in plan["targets"]}) == 50
-        assert [x["dsp_parameters_exposed"] for x in plan["targets"]].count(1) == 2
-        assert all(len(x["controls"]) == (3 if x["slot"] == 8 else 2 if x["slot"] in (7,42) else 1)
-                   for x in plan["targets"])
+        catalog = json.loads((ROOT / "docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json").read_text())
+        expected = {e["slot"]: e for e in catalog["effects"]}
+        assert sum(len(t["parameter_inventory"]) for t in plan["targets"]) == sum(
+            len(e["parameters"]) for e in catalog["effects"])
+        for target in plan["targets"]:
+            slot = target["slot"]
+            declared = expected[slot]["parameters"]
+            inventory = target["parameter_inventory"]
+            coverage = target["parameter_coverage"]
+            assert [p["id"] for p in inventory] == [p["id"] for p in declared]
+            assert [p["documented_range"] for p in inventory] == [p["documented_range"] for p in declared]
+            assert len(target["controls"]) == len(by_slot.get(slot, {}).get("controls", [])) + 1
+            assert coverage["implemented"] + len(coverage["unmapped_ids"]) == len(declared)
+            assert coverage["implemented"] + len(coverage["unreconciled_mapping_ids"]) == target["dsp_parameters_exposed"]
+            assert not coverage["complete_effect_claim"]
+            assert [c["id"] for c in target["controls"]].count("mix") == 1
+        flanger = plan["targets"][7]
+        assert "flange_feedback_1" in flanger["parameter_coverage"]["unmapped_ids"]
+        assert "bus1_reverb_mix_1" in flanger["parameter_coverage"]["unmapped_ids"]
         assert [plan["targets"][x-1]["uid"] for x in (7,8,42)] == ["PHR1","FLG2","ECR1"]
         assert plan["targets"][6]["controls"][0]["default"] == 20
         assert plan["targets"][7]["controls"][0]["default"] == 20
@@ -134,7 +150,7 @@ def main() -> int:
             assert "FactoryProgramController" in cpp and "setMix(get(kMixIndex))" in cpp
             assert "addParam(mpc::floatParam(\"mix\"" in cpp
             assert "ready_=ready_ && controller_.reset();" in cpp
-            assert ("setParameter(" in cpp) == (slot in (7,8,42))
+            assert ("setParameter(" in cpp) == bool(by_slot.get(slot, {}).get("controls"))
             generated = (target / "FactoryMappedParameters.hpp").read_text()
             assert ("0x0003d7u" in generated) == (slot in (7,8))
             if slot == 8:
@@ -175,7 +191,7 @@ def main() -> int:
         changed = index.read_text().replace("EFFECT 1", "EDITED 1", 1)
         index.write_text(changed)
         invoke(index, root / "tampered-generated", False)
-    print("FACTORY_PROGRAM_BATCH_TEST_PASS generated=50 mapped_controls=4 exact_tables=335 mix_only_fallback=47")
+    print("FACTORY_PROGRAM_BATCH_TEST_PASS generated=50 inventory_coverage_checked=true")
     return 0
 
 
