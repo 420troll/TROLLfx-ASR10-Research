@@ -1,16 +1,16 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 04:06 UTC
+Last updated: 2026-11-30 04:15 UTC
 Branch: `feature/common-production-engine-v1`
 Current task: expand the batch production pipeline and effect-definition/controller coverage across all 50 factory effects.
-Latest completed source commit: `e0dc002a027412b5cf07dcdb6ffcc39ff5d60c6d` (dry-run 50-slot batch build planner; push pending).
-Next checkpoint: add reviewed effect definitions/controllers incrementally and have APC validate the portable target with MSVC x64.
+Latest completed source commit: `15cb1cf5a2513c6439a79025687067cded26a5a0` (shared factory-only fallback controller; push pending).
+Next checkpoint: make plugin-wrapper/provider generation definition-driven so every validated ROM can get a safe program-only target; then have APC validate the portable target with MSVC x64.
 
 ## Status
 
 - **M1 — Developer Ready:** PARTIAL. APC can integrate the shared core and ROOM/SMALL PLATE controllers from one portable API after this checkpoint is pushed; MSVC/CMake integration still needs APC/Windows CI.
 - **M2 — Hardware Ready:** COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) are hardware approved and archived.
-- **M3 — Production Ready:** IN PROGRESS, approximately **72%**. The engine, real-time reset safety, effect definitions, generators, 50-slot coverage report and safe plan/execute orchestration for configured targets exist; build definitions/controllers for the other 48 ROM slots remain unfinished.
+- **M3 — Production Ready:** IN PROGRESS, approximately **73%**. The engine, real-time reset safety, effect definitions, generators, 50-slot coverage report, safe batch planner and generic factory-program fallback exist; generated standalone wrapper/provider targets and slot-specific validation remain unfinished.
 - **Production readiness:** NOT READY for all-50 batch production.
 - **Preservation:** Approved binaries, packages, factory assets and existing Force installation were not modified. Local candidate/archive directories remain untracked and preserved.
 
@@ -37,7 +37,7 @@ The 19 captured points are not full-range production controller implementations.
 
 | # | Checkpoint | Status | Progress | Current evidence / remaining work |
 |---:|---|---|---:|---|
-| 1 | Shared ES5510 runtime | IN PROGRESS | 87% | Independent runtime per instance works; source-level HALL-specific separation remains incomplete. |
+| 1 | Shared ES5510 runtime | IN PROGRESS | 89% | Independent per-instance runtime plus a mapping-free factory-program controller; source-level HALL-specific separation remains incomplete. |
 | 2 | Common factory package provider | COMPLETE | 100% | Validates external package and checkpoint; keep proprietary assets local. |
 | 3 | Common stereo backend | COMPLETE | 100% | Shared fixed-buffer stereo adapter used by standalone builds. |
 | 4 | Real-time reset safety | COMPLETE | 100% | Cached checkpoint restore; focused allocation watcher passes. |
@@ -48,7 +48,7 @@ The 19 captured points are not full-range production controller implementations.
 | 9 | Effect definition schema | IN PROGRESS | 92% | Two definitions include mapping provenance; scale stable mapping/dependency data to all slots. |
 | 10 | Automatic parameter registration | IN PROGRESS | 70% | ROOM/PLATE generated headers; extend definition-driven runtime metadata. |
 | 11 | Automatic touchscreen generation | IN PROGRESS | 80% | ROOM/PLATE TUI generation and validation; broader widget coverage remains. |
-| 12 | Automated compile/package pipeline | IN PROGRESS | 72% | 50-slot plan/execute driver tested; current plan yields two targets and 48 explicit skips. Remaining slots need reviewed definitions/controllers/builders. |
+| 12 | Automated compile/package pipeline | IN PROGRESS | 72% | 50-slot plan/execute driver tested; current plan yields two targets and 48 explicit skips. Generic program-only runtime exists; generated plugin wrappers/providers and reviewed definitions/builders remain. |
 | 13 | ROOM compatibility build | COMPLETE | 100% | TRR3 archived and hardware approved; immutable package untouched. |
 | 14 | SMALL PLATE full-range controls | COMPLETE (experimental mappings) | 100% | TRP1 archived and hardware approved; some mapping fidelity remains provisional. |
 | 15 | GitHub publication | IN PROGRESS | 90% | Prior checkpoints pushed; publish current portable controller and batch coverage checkpoint. |
@@ -64,8 +64,8 @@ The 19 captured points are not full-range production controller implementations.
 
 ## Minimum next work
 
-1. Push and publish the dry-run 50-slot build driver (`e0dc002`).
-2. Add reviewed effect definitions and controllers incrementally, using validated factory package identities and existing mapping evidence.
-3. Have APC compile the portable CMake target on MSVC x64.
+1. Push and publish the generic factory-program fallback (`15cb1cf`).
+2. Generate standalone wrapper/provider targets from effect definitions and validated slot identities; keep unmapped DSP controls unavailable.
+3. Add reviewed effect mappings incrementally, and have APC compile the portable CMake target on MSVC x64.
 
 No additional individual plugin release is planned before the batch production path is usable.
