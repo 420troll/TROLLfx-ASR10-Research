@@ -1,13 +1,13 @@
 # Common Production Engine — Progress Tracker
 
-Last updated: 2026-11-30 02:18 UTC
-Current task: preserve the installed candidates and await hardware listening feedback before further engine work.
-Latest completed source commit: `3ae9aed` (documentation checkpoint; source implementation `832b9c3ad39356c454895764645edbf86f41a1ca`, both published).
+Last updated: 2026-11-30 02:25 UTC
+Current task: M3 common runtime cleanup and definition-driven generation; no additional standalone effect development.
+Latest completed source commit: `cc44b75` (hardware-install checkpoint; implementation `832b9c3ad39356c454895764645edbf86f41a1ca`).
 Developer readiness: M1 COMPLETE for starting isolated Codex 2 integration after this documentation checkpoint is pushed.
-Hardware testing readiness: INSTALLED / READY FOR USER LISTENING; plugin browser discovery and audible behavior require on-device confirmation.
+Hardware testing readiness: M2 COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) both passed user Force hardware testing.
 Production readiness: NOT READY; legacy HALL and diagnostic code remains in the common runtime.
-Current blockers: none for this checkpoint. Physical plugin visibility and listening are pending. Small Plate extrapolations are provisional and explicitly not original-fidelity claims.
-Next planned task: user listens to ROOM Shared V0.2 and SMALL PLATE V0.2 on the Force; then continue common runtime cleanup and definition-driven generation without migrating further approved plugins.
+Current blockers: no blocker for the approved hardware builds. M3 work remains: HALL/diagnostic separation, runtime/code size optimization evidence, parameter definition as source of truth, generated GUI from definitions, and unified build/package generation.
+Next planned task: inspect and isolate the HALL-only extension and optional trace hooks from the common runtime while preserving approved installed binaries.
 Branch: `feature/common-production-engine-v1`
 Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`.
 Working tree: source committed; immutable candidate artifacts are local and untracked under `force_plugin/dist/candidates/`.
@@ -28,11 +28,11 @@ Percentages are estimates of each checkpoint's stated scope, not release-readine
 | 10 | Automatic parameter registration | PENDING | 15% | Per-effect plugin constructors remain authoritative | Build shared typed registration/metadata helper, preserving effect-specific mappings and stable IDs. |
 | 11 | Automatic touchscreen generation | IN PROGRESS | 35% | Existing SDK `gen_ui.py`, Small Plate/ROOM skin generation; `7132ab7` | Generation works per plugin, but layout is not yet emitted from effect definitions. |
 | 12 | Automated compilation and packaging | IN PROGRESS | 80% | ROOM and SMALL PLATE candidate builders; `7132ab7` | Builders create immutable candidates and validate hashes/ABI; unify builders only after the interface stabilizes. |
-| 13 | ROOM compatibility build | COMPLETE | 100% | Candidate `0.2.0-candidate-19d01a164856-20261130T021128.394437Z`; ARM32 SHA `505744a29d9a772ef43d1d1f06e8116e2bff693b30dd0cd56cf7cf03d0faf06c`; UID `TRR3` | Package checksums, SDK package/skin validation and native nine-control audio tests pass. Physical audition pending installation. |
-| 14 | SMALL PLATE full-range parameters | COMPLETE (experimental mapping) | 100% | Candidate `0.2.0-candidate-b01c7d358741-20261130T021333.135105Z`; ARM32 SHA `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7`; UID `TRP1` | 13 controls across two tabs, captured anchors plus bounded provisional extrapolation. Focused native audio tests show measurable deltas and safe output. Physical audition pending installation; non-anchor behavior is not claimed original-firmware accurate. |
+| 13 | ROOM compatibility build | HARDWARE APPROVED | 100% | Candidate `0.2.0-candidate-19d01a164856-20261130T021128.394437Z`; ARM32 SHA `505744a29d9a772ef43d1d1f06e8116e2bff693b30dd0cd56cf7cf03d0faf06c`; UID `TRR3`; tag `asr10-room-shared-v0.2-hardware-approved` | User reports sound PASS and all parameters visible/working; package archive/hash recorded in `docs/HARDWARE_APPROVED_RELEASES.md`. |
+| 14 | SMALL PLATE full-range parameters | HARDWARE APPROVED (provisional fidelity) | 100% | Candidate `0.2.0-candidate-b01c7d358741-20261130T021333.135105Z`; ARM32 SHA `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7`; UID `TRP1`; tag `asr10-small-plate-v0.2-hardware-approved` | User reports sound PASS and all parameters visible/working. Extrapolations remain provisional versus OS fidelity; archive hashes are in the approval document. |
 | 15 | GitHub publication | COMPLETE | 100% | `origin/feature/common-production-engine-v1` points to `832b9c3` | Candidate provenance and hardware results will be added in the next docs checkpoint. |
 | 16 | Codex 2 developer documentation and handoff | IN PROGRESS | 80% | `docs/COMMON_PRODUCTION_ENGINE_V1.md`, schema, provider, adapter; `7132ab7` | Document final stable APIs after ROOM identity and Small Plate updates; update/push handoff commit. |
-| 17 | Force installation and hardware testing | IN PROGRESS | 85% | Installed ROOM `TRR3` and PLATE `TRP1`; all package checksums pass, installed ARM32 hashes match, one `acvs.service` restart succeeded and SSH reconnected | User to confirm browser discovery and listen. No existing approved plugin directory was replaced. |
+| 17 | Force installation and hardware testing | COMPLETE | 100% | User hardware PASS for installed ROOM `TRR3` and PLATE `TRP1`; exact binaries archived and tagged | None for these builds. No existing approved plugin directory was replaced. |
 
 ## Minimum prerequisites for Codex 2 to begin
 
@@ -48,11 +48,11 @@ Automatic parameter/UI registration and CPU optimization are useful next steps b
 ## Milestones
 
 - **M1 — Developer Ready: COMPLETE.** Codex 2 can begin isolated integration using the published provider/runtime/adapter contracts and `docs/CODEX2_HANDOFF.md`. HALL-specific and diagnostic cleanup is explicitly not represented as complete.
-- **M2 — Hardware Ready: IN PROGRESS (95%).** Unique ROOM (`TRR3`) and SMALL PLATE (`TRP1`) packages are installed and hash-verified after restart. User confirmation of plugin browser discovery and sound remains.
+- **M2 — Hardware Ready: COMPLETE.** User tested ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) on the Force and approved both; exact binaries, package archives, hashes and source tags are recorded.
 - **M3 — Production Ready: IN PROGRESS (35%).** The shared runtime path and RT reset safety work, but HALL/diagnostic isolation, definition-driven parameter/UI generation, broad automated builds and measurements remain.
 
 ## Current overall estimate
 
-**Approximately 65% complete** for the requested Common Production Engine V1 scope. The published shared package/audio path and RT reset fix are in place; distinct ROOM and full-range experimental SMALL PLATE candidates are built. HALL/diagnostic separation, definition-driven parameter/UI generation, CPU measurements and hardware listening remain.
+**Approximately 65% complete** for the requested Common Production Engine V1 scope. M2 is complete, but M3 remains the primary work: HALL/diagnostic separation, definition-driven parameter/UI generation, unified batch packaging, and CPU/memory measurements.
 
-Estimated remaining effort: roughly **3–6 focused engineering days**, chiefly for runtime separation, definition-driven generation and production measurements. Physical sound approval remains dependent on user listening.
+Estimated remaining effort: roughly **3–6 focused engineering days**, chiefly for runtime separation, definition-driven generation, batch build/package tooling and production measurements.
