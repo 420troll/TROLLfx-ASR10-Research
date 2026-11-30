@@ -44,3 +44,7 @@ SMALL PLATE: `TROLLfx ASR10 PLATE V0.2`, ID `TRP1`, same source commit, candidat
 ## Effect definition and generation interface
 
 Use `force_plugin/effect-definitions/schema-v1.json` and `force_plugin/tools/generate_ui_from_definition.py`. The current definition supplies plugin product/UID, factory identity, runtime identity, parameter display ranges/defaults, registration kind/ranges, evidence notes, and ordered touchscreen page membership. The generator checks it against plugin metadata and the VST ID registry, then emits the SDK `ui.json` input and `register_parameters()` C++ header. ROOM and SMALL PLATE are the reference examples. The current schema does not generate effect-specific register mapping algorithms; those remain explicit C++ until dependency/group metadata is defined and validated. Approved package binaries were not regenerated after this infrastructure change.
+
+## Generic program-only batch fallback
+
+For algorithms without a production mapping, use [`PROGRAM_ONLY_BATCH_PIPELINE.md`](PROGRAM_ONLY_BATCH_PIPELINE.md). It generates an individual target from each validated slot identity, uses `FactoryProgramController`, exposes only host Mix, and keeps generation/build/package/install separate. The native Linux audio smoke passed against all 50 validated local package identities. ARM SDK candidates remain pending the pinned Akai SDK and cross toolchain. This fallback makes no claim of DSP-parameter completeness or physical approval.

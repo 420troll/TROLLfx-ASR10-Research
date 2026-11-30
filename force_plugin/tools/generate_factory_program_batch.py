@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Generate local program-only plugin definitions and C++ wrappers for slots 1..50.
+
+Input is the sanitized provider-index.tsv produced by prepare_force_assets.py
+from the trusted private-package importer. Output contains private program
+identities and therefore belongs in a local build directory, never Git.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+
+def sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def under(root: Path, relative: str) -> Path:
+    p = Path(relative)
+    if p.is_absolute() or ".." in p.parts:
+        raise ValueError("provider index contains an unsafe asset path")
+    unresolved = root / p
+    if unresolved.is_symlink():
+        raise ValueError("provider asset must not be a symlink")
+    resolved = unresolved.resolve(strict=True)
+    resolved.relative_to(root.resolve(strict=True))
+    if not resolved.is_file() or resolved.is_symlink():
+        raise ValueError("provider asset is not a regular file")
+    return resolved
+
+
+def cpp_string(value: str) -> str:
+    return json.dumps(value)
+
+
+def parse_index(index: Path) -> list[dict]:
+    root = index.resolve(strict=True).parent
+    rows: dict[int, dict] = {}
+    lines = index.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0] != "TROLLFX_FORCE_ASSETS\t1":
+        raise ValueError("unsupported provider index header")
+    for line in lines[1:]:
+        cols = line.split("\t")
+        if len(cols) != 15:
+            raise ValueError("provider index row must have 15 tab-separated fields")
+        slot = int(cols[0])
+        if slot in rows or slot not in range(1, 51):
+            raise ValueError(f"duplicate or invalid slot {slot}")
+        manifest, checkpoint = under(root, cols[6]), under(root, cols[8])
+        history, schedule = under(root, cols[10]), under(root, cols[12])
+        for artifact, expected in ((manifest, cols[7]), (checkpoint, cols[9]),
+                                   (history, cols[11]), (schedule, cols[13])):
+            if sha(artifact) != expected:
+                raise ValueError(f"provider index digest mismatch for slot {slot}")
+        metadata = json.loads(manifest.read_text(encoding="utf-8"))
+        routing = metadata.get("serial_route", {})
+        if (metadata.get("effect_id") != slot or metadata.get("display_name") != cols[1]
+                or metadata.get("active_program_words") != int(cols[2])
+                or metadata.get("active_program_sha256") != cols[4]
+                or float(metadata.get("sample_rate_hz", 0)) != float(cols[5])
+                or metadata.get("status") not in (None, "validated")
+                or not metadata.get("pipeline_reset_acknowledged", False)
+                or not metadata.get("host_commit_match", {}).get("verified", False)):
+            raise ValueError(f"trusted package manifest disagrees with index for slot {slot}")
+        inputs, outputs = routing.get("configured_input_ports"), routing.get("configured_output_ports")
+        if (routing.get("host_serial") is None or len(inputs or []) != 1
+                or len(outputs or []) != 1 or not 0 <= int(inputs[0]) <= 3
+                or not 0 <= int(outputs[0]) <= 3):
+            raise ValueError(f"slot {slot} lacks a supported stereo route")
+        rows[slot] = {
+            "slot": slot, "name": cols[1], "active_words": int(cols[2]),
+            "end_word": int(cols[3]), "program_sha256": cols[4],
+            "rate_hz": float(cols[5]), "variation": 1,
+            "host_serial": int(routing["host_serial"]),
+            "input_port": int(inputs[0]), "output_port": int(outputs[0]),
+            "event_count": int(cols[14]),
+            "package_manifest_sha256": cols[7],
+        }
+    if sorted(rows) != list(range(1, 51)):
+        raise ValueError(f"provider index must contain slots 1..50 exactly once; got {sorted(rows)}")
+    return [rows[n] for n in range(1, 51)]
+
+
+def make_target(effect: dict) -> dict:
+    slot = effect["slot"]
+    uid = f"F{slot:03d}"
+    safe = re.sub(r"[^a-z0-9]+", "-", effect["name"].lower()).strip("-")
+    product = f"TROLLfx ASR-10 ROM-{slot:02d} {effect['name']} Program V0.1"
+    folder = f"TROLLfx - VST - {product}"
+    return {**effect, "uid": uid, "product": product, "folder": folder,
+            "slug": f"rom-{slot:02d}-{safe}", "mix_default_percent": 35.0,
+            "controls": [{"id": "mix", "label": "Mix", "min": 0,
+                          "max": 100, "default": 35, "units": "%",
+                          "evidence": "host-mix"}],
+            "touchscreen": {"pages": [{"name": "EFFECT", "controls": ["Mix"]}]},
+            "dsp_parameters_exposed": 0,
+            "controller": "trollfx::es5510::FactoryProgramController"}
+
+
+def write_target(target: dict, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    slot = target["slot"]
+    uid = target["uid"]
+    (out / "definition.json").write_text(json.dumps(target, indent=2) + "\n", encoding="utf-8")
+    plugin = {"name": target["product"], "manufacturer": "TROLLfx", "version": "0.1.0",
+              "format": "vst2", "kind": "effect", "uid": target["uid"],
+              "numInputs": 2, "numOutputs": 2, "category": "Effect",
+              "file32": f"VST/{target['slug']}-arm32.so",
+              "file64": f"VST/{target['slug']}-arm64.so",
+              "description": "Experimental original factory-program playback with host stereo Mix. No unverified DSP parameters are exposed.",
+              "license": "GPL-3.0-only", "releaseChannel": "experimental"}
+    (out / "plugin.json").write_text(json.dumps(plugin, indent=2) + "\n", encoding="utf-8")
+    (out / "ui.json").write_text(json.dumps({"kit": {"theme": "amber", "accent": "ffcf8b32"},
+        "pages": [{"name": "EFFECT", "controls": [{"param": "Mix", "widget": "knob", "overlay": "knob"}]}]},
+        indent=2) + "\n", encoding="utf-8")
+    identity = (f"    {target['slot']}, {cpp_string(target['name'])}, "
+                f"{cpp_string(target['program_sha256'])}, {target['active_words']}, "
+                f"{target['end_word']}, {target['rate_hz']:.12g}, {target['variation']}, "
+                f"{{{target['host_serial']}, {target['input_port']}, {target['output_port']}, true}}")
+    (out / "FactoryProgramIdentity.cpp").write_text(
+        '#include "FactoryPackageProvider.h"\n'
+        'const FactoryEffectIdentity kFactoryIdentity{\n' + identity +
+        '\n};\nFactoryPackageProvider make_factory_provider() { return FactoryPackageProvider(kFactoryIdentity); }\n',
+        encoding="utf-8")
+    source = f'''#include "mpc_plugin.h"
+#include "trollfx/factory_program_controller.hpp"
+#include "FactoryPackageProvider.h"
+#include <algorithm>
+#include <cmath>
+#include <string>
+FactoryPackageProvider make_factory_provider();
+class FactoryProgramPlugin final : public mpc::Plugin {{
+    static mpc::PluginInfo info() {{ mpc::PluginInfo p; p.name={cpp_string(target['product'])};
+        p.vendor="TROLLfx"; p.uniqueId=MPC_FOURCC('{uid[0]}','{uid[1]}','{uid[2]}','{uid[3]}');
+        p.version=100; p.isInstrument=false; p.numInputs=2; p.numOutputs=2; return p; }}
+public:
+    FactoryProgramPlugin() : mpc::Plugin(info()), provider_(make_factory_provider()) {{
+        addParam(mpc::floatParam("mix", "Mix", 0.0f, 100.0f, 35.0f, "%", 0));
+    }}
+    void prepare(double rate, int) override {{ ready_=provider_.package() && controller_.prepare(*provider_.package(), rate); }}
+    void reset() override {{}}
+    bool formatValue(int i, float plain, std::string& out) override {{
+        if(i!=0) {{ return false; }}
+        out=std::to_string(static_cast<int>(std::lround(plain)))+"%";
+        return true;
+    }}
+    void process(mpc::ProcessContext& c) override {{
+        if(!ready_) {{
+            if(c.outputs) {{
+                for(int ch=0;ch<2;++ch) {{
+                    if(c.outputs[ch]) std::fill_n(c.outputs[ch],std::max(0,c.numFrames),0.0f);
+                }}
+            }}
+            return;
+        }}
+        controller_.setMix(get(0));
+        const float* in[2]={{c.inputs?c.inputs[0]:nullptr,c.inputs?c.inputs[1]:nullptr}};
+        float* out[2]={{c.outputs?c.outputs[0]:nullptr,c.outputs?c.outputs[1]:nullptr}};
+        controller_.process(in,out,static_cast<std::size_t>(std::max(0,c.numFrames)));
+    }}
+private:
+    FactoryPackageProvider provider_;
+    trollfx::es5510::FactoryProgramController controller_;
+    bool ready_=false;
+}};
+#ifndef TROLLFX_FORCE_PLUGIN_TEST
+namespace {{ void set_parameter(AEffect* e,VstInt32 i,float v) {{ if(e&&e->object&&i==0&&std::isfinite(v))
+    static_cast<FactoryProgramPlugin*>(e->object)->setNormalised(i,v); }} }}
+extern "C" MPC_EXPORT AEffect* VSTPluginMain(audioMasterCallback host) {{
+    if(host!=nullptr&&host(nullptr,audioMasterVersion,0,0,nullptr,0.0f)==0) return nullptr;
+    auto* e=mpc::detail::createEffect(new FactoryProgramPlugin(),host); if(e)e->setParameter=&set_parameter; return e; }}
+#if defined(__APPLE__)
+extern "C" MPC_EXPORT AEffect* main_macho(audioMasterCallback host) {{ return VSTPluginMain(host); }}
+#endif
+#endif
+'''
+    (out / "FactoryProgramPlugin.cpp").write_text(source, encoding="utf-8")
+
+
+def write_identity_table(effects: list[dict], out: Path) -> None:
+    lines = ["#pragma once", '#include "FactoryPackageProvider.h"',
+             "#include <array>", "#include <string>",
+             "inline std::array<FactoryEffectIdentity, 50> factory_program_identities() {",
+             "    return {{"]
+    for e in effects:
+        lines.append(
+            f"        {{{e['slot']}, {cpp_string(e['name'])}, {cpp_string(e['program_sha256'])}, "
+            f"{e['active_words']}, {e['end_word']}, {e['rate_hz']:.12g}, {e['variation']}, "
+            f"{{{e['host_serial']}, {e['input_port']}, {e['output_port']}, true}}}},")
+    lines.extend(["    }};", "}"])
+    (out / "factory_program_identities.hpp").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--provider-index", type=Path, required=True)
+    ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--registry", type=Path,
+                    default=Path(__file__).resolve().parents[1] / "VST_ID_REGISTRY.json")
+    args = ap.parse_args()
+    effects = [make_target(row) for row in parse_index(args.provider_index)]
+    registry = json.loads(args.registry.read_text(encoding="utf-8"))
+    entries = registry.get("entries", [])
+    existing_uids = [entry.get("uid") for entry in entries]
+    if len(existing_uids) != len(set(existing_uids)):
+        raise ValueError("VST ID registry contains duplicate entries")
+    for effect in effects:
+        matches = [entry for entry in entries if entry.get("uid") == effect["uid"]]
+        expected_product = effect["product"].removeprefix("TROLLfx ").split(" V0.")[0]
+        if len(matches) != 1 or not str(matches[0].get("product", "")).startswith(expected_product):
+            raise ValueError(f"generated VST ID {effect['uid']} is not uniquely reserved for this factory slot")
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    for effect in effects:
+        write_target(effect, out / f"slot-{effect['slot']:02d}")
+    write_identity_table(effects, out)
+    plan = {"schema": "trollfx-program-only-batch-v1", "targets": effects,
+            "count": len(effects), "installation_performed": False,
+            "provider_index_sha256": sha(args.provider_index.resolve(strict=True)),
+            "privacy": "Generated identities include private local package hashes; keep this output outside Git."}
+    (out / "batch-plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+    print(f"PROGRAM_ONLY_BATCH_GENERATION_PASS slots={len(effects)} dsp_controls=0 mix_controls={len(effects)}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"PROGRAM_ONLY_BATCH_GENERATION_FAIL: {exc}")
