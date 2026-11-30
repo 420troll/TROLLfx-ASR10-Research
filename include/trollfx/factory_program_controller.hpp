@@ -15,8 +15,8 @@ namespace trollfx::es5510 {
 struct FactoryMappedPoint {
     std::int32_t value = 0;
     std::string_view label{};
-    std::array<ParameterPoint::RegisterWrite, 4> writes{};
-    std::uint8_t write_count = 0;
+    const ParameterPoint::RegisterWrite* writes = nullptr;
+    std::size_t write_count = 0;
 };
 
 struct FactoryMappedParameter {
