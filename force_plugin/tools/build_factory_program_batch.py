@@ -136,9 +136,12 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
             compiler = shutil.which("g++") or shutil.which("c++")
             if not compiler:
                 raise RuntimeError("C++ compiler is required for mapped-candidate native audio test")
-            mapped_control = mapped_controls[0]
-            default_label = str(mapped_control["mapping"]["points"][
-                mapped_control["default"]-mapped_control["minimum"]]["label"])
+            control_args = []
+            for control in mapped_controls:
+                points = control["mapping"]["points"]
+                control_args.extend([control["id"], str(points[0]["label"]),
+                    str(points[control["default"]-control["minimum"]]["label"]),
+                    str(points[-1]["label"])])
             audio_env=os.environ.copy(); audio_env["TROLLFX_FACTORY_PACKAGES_DIR"]=str(asset_root)
             controller_test=stage/"mapped-controller-test"
             controller_sources=[stage/"src/FactoryPackageProvider.cpp",
@@ -155,13 +158,13 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
             run([compiler,"-std=c++17","-O2","-Wall","-Wextra","-Wpedantic",
                  "-I",sdk/"framework",ROOT/"tests/factory_mapped_candidate_audio.cpp",
                  "-ldl","-pthread","-o",harness])
-            audio=run([harness,native,plugin["uid"],default_label],env=audio_env,check=False)
+            audio=run([harness,native,plugin["uid"],*control_args],env=audio_env,check=False)
             if audio.returncode:
                 raise RuntimeError("mapped candidate native VST audio/parameter gate failed:\n"+audio.stdout)
             parameter_audio_measured = "parameter_audio_response=MEASURED" in audio.stdout
             candidate_audio={"status":"PASS_SIGNAL_AND_MIX",
                 "mapped_parameter_audio_response":"MEASURED" if parameter_audio_measured else "NOT_DETECTED_IN_OFFLINE_STIMULUS",
-                "hardware_listening_required":not parameter_audio_measured,
+                "hardware_listening_required":True,
                 "test":"tests/factory_mapped_candidate_audio.cpp",
                 "test_sha256":digest(ROOT/"tests/factory_mapped_candidate_audio.cpp"),
                 "native_binary_sha256":digest(native),"stdout":audio.stdout.strip(),
