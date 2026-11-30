@@ -4,8 +4,9 @@
 The local generated target tree contains package hashes and must remain outside
 Git. One pinned Force SDK overlay is reused for the full 50-slot run.
 """
-from __future__ import re
-import annotations
+from __future__ import annotations
+
+import re
 
 import argparse
 import datetime
