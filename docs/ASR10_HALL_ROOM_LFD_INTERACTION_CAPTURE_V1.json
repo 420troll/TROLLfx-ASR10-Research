@@ -1,0 +1,98 @@
+{
+  "schema": "trollfx-asr10-parameter-register-capture-v1",
+  "capture_id": "hall-room-lfd-decay50-matched-20261130",
+  "provenance": {
+    "firmware": "ASR-10 OS 3.53",
+    "source_branch": "research/asr10-full-factory-parameter-recovery",
+    "source_commit": "64d893ff6c396c366d13187db27e40601d41da14",
+    "cli_sha256": "c89571dcf24513381af68bfe62aa188582a3c810ad0fd28ffca421fbc317ebb6",
+    "runner_sha256": "ea3863a8467322d1512314a8e904de249932f5fea17421cba0d7c1f468935982",
+      "decay99_runner_sha256": "d310c7632991862437e400172d14553f787246a7bea2aaa6dd3e99b3ca74c23a",
+    "private_evidence_sha256": {
+      "hall_log": "6dca708961f3c1127804c68d8698d22e1a5589e03e558912cfcfab4b0b3ca80b",
+      "hall_record": "f3f8f4bfd474aabcbe4aeb02685a299600002380fb45c27d6863235f4668f3c3",
+      "hall_decay99_log": "f13e359dc4b5fa689b0156608442d90c49156822682a346a62667a6d5055f850",
+      "hall_decay99_record": "9cc076ea3c9ff94642144f651b86d6d78c71e0d56f1b4b0a5dad93894f6cb51d",
+      "room_log": "2d147fc17502072fdbc17b8bbbbaf7832c769b158c9a0976570487466886696b",
+      "room_record": "1e3ca3a91088f75d1356a44d24880635fb8f64d4855ede3634fac740e0322b48"
+    },
+    "method": "normal OS boots, Variation 1, display-gated LFD +6→+7→+6 edits with bounded CPU trace aligned to the panel action",
+    "complete_cpu_peripheral_checkpoint_restoration": false,
+    "event_semantics": "ordered CPU host-write requests; timing is not DSP commit or first-operand consumption",
+    "limits": [
+      "Only DECAY display 50 and LFD +6/+7 were tested.",
+      "No negative LFD mapping, full range, other variation, DSP commit timing or first operand consumption is established.",
+      "A DECAY 99 boundary follow-up is now present below; this confirms saturation only at the tested +6/+7 points."
+    ]
+  },
+  "dispatch_evidence": [
+    {"slot": 1, "factory_name": "HALL REVERB", "variation": 1,
+     "dispatcher_pc": "0x71c2", "operation_selector": "0x05", "handler_table": "0x8048",
+     "handler_pc": "0xfff97922", "shared_coefficient_routine_pc": "0xfff97998",
+     "dispatch_return_pc": "0x71e4"},
+    {"slot": 3, "factory_name": "ROOM REVERB", "variation": 1,
+     "dispatcher_pc": "0x71c2", "operation_selector": "0x01", "handler_table": "0x8048",
+     "handler_pc": "0xfff9787c", "dispatch_return_pc": "0x71e4"}
+  ],
+  "effects": [
+    {
+      "slot": 1,
+      "factory_name": "HALL REVERB",
+      "variation": 1,
+      "display_state": [
+        {"id": "decay_time", "display_name": "DECAY TIME", "display_value": "50", "raw_value": "0x40"},
+        {"id": "low_freq_decay", "display_name": "LOW FREQ DECAY", "display_value": "+6/+7", "raw_values": ["0x08", "0x09"]}
+      ],
+      "register_semantics": {
+        "0x5b": "packed high byte LFD raw, low byte DECAY raw in this HALL context; handler checks LFD+DECAY against 0x7F, subtracts DECAY and packs the LFD/DECAY bytes",
+        "0x6e": "direct DECAY raw re-emission",
+        "0x03_0x04_0x05": "re-derived through 0xFFF97998 from the unchanged DECAY raw input, then re-emitted"
+      },
+      "parameters": [
+        {
+          "id": "low_freq_decay",
+          "display_name": "LOW FREQ DECAY",
+          "operating_point": {"decay_display": "50", "decay_raw": "0x40"},
+          "points": [
+            {"value": "+6", "text": "+6", "writes": [[110, "0x400000"], [91, "0x080040"], [3, "0x400000"], [4, "0xc00000"], [5, "0x5fffff"]]},
+            {"value": "+7", "text": "+7", "writes": [[110, "0x400000"], [91, "0x090040"], [3, "0x400000"], [4, "0xc00000"], [5, "0x5fffff"]]},
+            {"value": "+6", "text": "+6", "writes": [[110, "0x400000"], [91, "0x080040"], [3, "0x400000"], [4, "0xc00000"], [5, "0x5fffff"]]}
+          ],
+          "conditional_evidence": [{
+            "operating_point": {"decay_display": "99", "decay_raw": "0x7f"},
+            "sequence": ["+6", "+7", "+6"],
+            "lfd_raw_states": ["0x08", "0x09", "0x08"],
+            "ordered_writes_each_step": [[110, "0x7f0000"], [91, "0x00007f"], [3, "0x4c0000"], [4, "0xb40000"], [5, "0x52dfff"]],
+            "dispatch": {"selector": "0x05", "handler_pc": "0xfff97922", "shared_coefficient_routine_pc": "0xfff97998"},
+            "arithmetic": "LFD raw + DECAY raw = 0x87/0x88; clamp sum to 0x7f, subtract DECAY raw 0x7f, leaving packed LFD byte 0; both edits therefore write 0x5B=0x00007F",
+            "private_log_sha256": "f13e359dc4b5fa689b0156608442d90c49156822682a346a62667a6d5055f850",
+            "private_record_sha256": "9cc076ea3c9ff94642144f651b86d6d78c71e0d56f1b4b0a5dad93894f6cb51d"
+          }]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "factory_name": "ROOM REVERB",
+      "variation": 1,
+      "display_state": [
+        {"id": "decay_time", "display_name": "DECAY TIME", "display_value": "50", "raw_value": null},
+        {"id": "low_freq_decay", "display_name": "LOW FREQ DECAY", "display_value": "+6/+7", "raw_values": ["0x08", "0x09"]}
+      ],
+      "register_semantics": {
+        "0x5b": "LFD raw byte is emitted in the high byte; no additional GPR write was observed in the matched edit window"
+      },
+      "parameters": [
+        {
+          "id": "low_freq_decay",
+          "display_name": "LOW FREQ DECAY",
+          "points": [
+            {"value": "+6", "text": "+6", "writes": [[91, "0x080000"]]},
+            {"value": "+7", "text": "+7", "writes": [[91, "0x090000"]]},
+            {"value": "+6", "text": "+6", "writes": [[91, "0x080000"]]}
+          ]
+        }
+      ]
+    }
+  ]
+}

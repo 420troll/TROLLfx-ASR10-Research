@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused tests for exact, direction-preserving 24-bit transition grouping."""
 import importlib.util
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,21 @@ def main() -> int:
     assert invariants[0]["ordered_gprs"] == ["0x57", "0x58"]
     assert invariants[0]["relation"] == "signed_24bit_negatives"
     assert invariants[0]["observed_point_count"] == 2
+    ratio_capture = json.loads((ROOT / "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json").read_text())
+    ratio_rows = MODULE.transition_rows(ratio_capture)
+    assert len(ratio_capture["effects"][0]["parameters"][0]["points"]) == 35
+    assert len(ratio_rows) == 34
+    assert ratio_rows[0]["mapping_status"] == "OS_CAPTURED_POINT"
+    assert ratio_rows[0]["ordered_gprs"] == ["0x8b"]
+    assert ratio_rows[-1]["to_text"] == "INF/1"
+    lfd_capture = json.loads((ROOT / "docs/ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json").read_text())
+    lfd_rows = MODULE.transition_rows(lfd_capture)
+    assert len(lfd_rows) == 4
+    assert lfd_rows[0]["ordered_gprs"] == ["0x6e", "0x5b", "0x03", "0x04", "0x05"]
+    assert lfd_rows[0]["source_schema"] == "trollfx-asr10-parameter-register-capture-v1"
+    assert any(x["parameter_id"] == "low_freq_decay" and
+               x["display_name"] == "LOW FREQ DECAY"
+               for x in MODULE.pair_relations([(Path("lfd.json"), lfd_capture)]))
     print("MAPPING_FAMILY_ANALYZER_TEST_PASS signed24=wrap-safe order=preserved hypotheses_only=true")
     return 0
 

@@ -37,14 +37,17 @@ def normalize_writes(raw: list) -> list[dict] | None:
 
 def transition_rows(document: dict) -> list[dict]:
     rows = []
-    if document.get("schema") == "trollfx-asr10-verified-parameter-mappings-v2":
+    if document.get("schema") in (
+        "trollfx-asr10-verified-parameter-mappings-v2",
+        "trollfx-asr10-parameter-register-capture-v1"):
         controls = []
         for effect in document.get("effects", []):
             for parameter in effect.get("parameters", []):
                 controls.append({**parameter, "slot": effect.get("slot"),
                     "factory_name": effect.get("factory_name", ""),
                     "verified_points": parameter.get("points", []),
-                    "display_name": parameter.get("ui_label", parameter.get("id", "")),
+                    "display_name": parameter.get("display_name",
+                        parameter.get("ui_label", parameter.get("id", ""))),
                     "record_key": "writes"})
     else:
         controls = [{**control, "record_key": "ordered_writes"}
@@ -79,6 +82,8 @@ def transition_rows(document: dict) -> list[dict]:
                 "ordered_gprs": destinations,
                 "signed_delta24": deltas,
                 "mapping_status": control.get("mapping_status") or (
+                    "OS_CAPTURED_POINT" if document.get("schema") ==
+                    "trollfx-asr10-parameter-register-capture-v1" else
                     "OS_REVERSIBLE_DISCRETE_POINT" if document.get("schema") ==
                     "trollfx-asr10-verified-parameter-mappings-v2" else "unknown"),
                 "probe_evidence_id": control.get("probe_evidence_id"),
@@ -113,12 +118,15 @@ def pair_relations(documents: list[tuple[Path, dict]]) -> list[dict]:
     """Report exact multi-point register-pair invariants, never inferred curves."""
     results = []
     for source, document in documents:
-        if document.get("schema") == "trollfx-asr10-verified-parameter-mappings-v2":
+        if document.get("schema") in (
+            "trollfx-asr10-verified-parameter-mappings-v2",
+            "trollfx-asr10-parameter-register-capture-v1"):
             controls = []
             for effect in document.get("effects", []):
                 for parameter in effect.get("parameters", []):
                     controls.append((effect.get("slot"), effect.get("factory_name", ""),
-                        parameter.get("id", ""), parameter.get("ui_label", ""),
+                        parameter.get("id", ""), parameter.get("display_name",
+                            parameter.get("ui_label", parameter.get("id", ""))),
                         parameter.get("points", []), "writes"))
         else:
             controls = [(c.get("slot"), c.get("factory_name", ""), c.get("parameter_id", ""),
