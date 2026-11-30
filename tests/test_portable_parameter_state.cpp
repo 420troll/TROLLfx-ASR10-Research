@@ -1,9 +1,18 @@
 #include "trollfx/portable_parameter_state.hpp"
 
-#include <cassert>
+#include <cstdio>
+#include <cstdlib>
 #include <cmath>
 #include <cstdint>
 #include <vector>
+
+// Always evaluate test expressions, including in Release/NDEBUG builds.
+#define CHECK(expression) do { \
+    if (!(expression)) { \
+        std::fprintf(stderr, "CHECK failed at line %d: %s\n", __LINE__, #expression); \
+        return EXIT_FAILURE; \
+    } \
+} while (false)
 
 int main() {
     using namespace trollfx::es5510;
@@ -14,28 +23,29 @@ int main() {
     source.parameters = {{"decay_time", 64.0}, {"mix", 42.5}, {"low_freq_decay", -31.0}};
 
     std::vector<std::uint8_t> encoded;
-    assert(serialize_portable_effect_state(source, encoded));
+    CHECK(serialize_portable_effect_state(source, encoded));
     std::vector<std::uint8_t> second;
-    assert(serialize_portable_effect_state(source, second));
-    assert(encoded == second); // deterministic host-state chunk
+    CHECK(serialize_portable_effect_state(source, second));
+    CHECK(encoded == second); // deterministic host-state chunk
 
     PortableEffectState restored;
-    assert(deserialize_portable_effect_state(encoded.data(), encoded.size(), restored));
-    assert(restored.factory_slot == source.factory_slot);
-    assert(restored.variation == source.variation);
-    assert(restored.program_sha256 == source.program_sha256);
-    assert(restored.parameters.size() == source.parameters.size());
+    CHECK(deserialize_portable_effect_state(encoded.data(), encoded.size(), restored));
+    CHECK(restored.factory_slot == source.factory_slot);
+    CHECK(restored.variation == source.variation);
+    CHECK(restored.program_sha256 == source.program_sha256);
+    CHECK(restored.parameters.size() == source.parameters.size());
     for (std::size_t i = 0; i < source.parameters.size(); ++i) {
-        assert(restored.parameters[i].id == source.parameters[i].id);
-        assert(restored.parameters[i].value == source.parameters[i].value);
+        CHECK(restored.parameters[i].id == source.parameters[i].id);
+        CHECK(restored.parameters[i].value == source.parameters[i].value);
     }
 
     auto trailing = encoded;
     trailing.push_back(0);
-    assert(!deserialize_portable_effect_state(trailing.data(), trailing.size(), restored));
+    CHECK(!deserialize_portable_effect_state(trailing.data(), trailing.size(), restored));
     auto malformed = encoded;
+    CHECK(malformed.size() > 46);
     malformed[46] = 0; // empty first stable ID
-    assert(!deserialize_portable_effect_state(malformed.data(), malformed.size(), restored));
+    CHECK(!deserialize_portable_effect_state(malformed.data(), malformed.size(), restored));
     source.parameters.push_back(source.parameters.front());
-    assert(!serialize_portable_effect_state(source, second)); // duplicate IDs are rejected
+    CHECK(!serialize_portable_effect_state(source, second)); // duplicate IDs are rejected
 }
