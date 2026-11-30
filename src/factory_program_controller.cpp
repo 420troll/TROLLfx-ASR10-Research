@@ -49,19 +49,25 @@ struct FactoryProgramController::Impl {
         if (mapping_count && (!mappings || !parameters)) return false;
         for (std::size_t i = 0; i < mapping_count; ++i) {
             const auto& m = mappings[i];
+            const bool has_encoder = m.encoder || m.transition_encoder;
             if (m.id.empty() || m.label.empty() || m.minimum > m.maximum ||
                 m.default_value < m.minimum || m.default_value > m.maximum ||
-                (m.encoder ? (m.points || m.point_count != 0)
+                (has_encoder ? (m.points || m.point_count != 0 ||
+                                (m.encoder && m.transition_encoder))
                            : (!m.points || m.point_count != static_cast<std::size_t>(m.maximum - m.minimum + 1)))) return false;
-            if (m.encoder) {
+            if (has_encoder) {
                 std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
                 std::size_t count = 0;
-                if (!m.encoder(m.default_value, encoded.data(), encoded.size(), count) ||
+                const bool ok = m.transition_encoder
+                    ? m.transition_encoder(m.default_value, m.default_value,
+                                           encoded.data(), encoded.size(), count)
+                    : m.encoder(m.default_value, encoded.data(), encoded.size(), count);
+                if (!ok ||
                     count == 0 || count > encoded.size()) return false;
                 for (std::size_t k = 0; k < count; ++k)
                     if (encoded[k].gpr >= 0xc0 || encoded[k].value24 > 0xffffffu) return false;
             }
-            if (m.encoder) {
+            if (has_encoder) {
                 for (std::size_t j = i + 1; j < mapping_count; ++j)
                     if (m.id == mappings[j].id) return false;
                 continue;
@@ -102,9 +108,12 @@ struct FactoryProgramController::Impl {
             const ParameterPoint::RegisterWrite* writes = nullptr;
             std::size_t write_count = 0;
             std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
-            if (mapping.encoder) {
-                if (!mapping.encoder(target, encoded.data(), encoded.size(), write_count) ||
-                    write_count == 0 || write_count > encoded.size()) continue;
+            if (mapping.encoder || mapping.transition_encoder) {
+                const bool ok = mapping.transition_encoder
+                    ? mapping.transition_encoder(target, parameters[i].applied,
+                                                 encoded.data(), encoded.size(), write_count)
+                    : mapping.encoder(target, encoded.data(), encoded.size(), write_count);
+                if (!ok || write_count == 0 || write_count > encoded.size()) continue;
                 writes = encoded.data();
             } else {
                 const auto point_index = static_cast<std::size_t>(target - mapping.minimum);

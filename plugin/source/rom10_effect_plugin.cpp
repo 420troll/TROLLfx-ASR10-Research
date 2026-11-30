@@ -23,7 +23,7 @@ using namespace Steinberg::Vst;
 using trollfx::es5510::FactoryMappedParameter;
 
 enum : ParamID { kHostMix = 0, kBypass = 1, kMappedBase = 2 };
-constexpr int32 kParameterCount = 13;
+constexpr int32 kParameterCount = 14;
 constexpr int32 kStateMagic = 0x52313031; // R101
 
 const FactoryMappedParameter kMappings[] = {
@@ -49,6 +49,8 @@ const FactoryMappedParameter kMappings[] = {
         &trollfx::es5510::rom10::encode_ddl_time_l},
     {"ddl_time_r_ms", "DDL TIME R", "ms", 0, 1500, 200, nullptr, 0,
         &trollfx::es5510::rom10::encode_ddl_time_r},
+    {"chorus_feedback", "CHORUS FEEDBACK", "", -99, 99, 0, nullptr, 0,
+        nullptr, &trollfx::es5510::rom10::encode_chorus_feedback_transition},
 };
 
 const FactoryEffectIdentity kIdentity{

@@ -33,6 +33,12 @@ struct FactoryMappedParameter {
     using Encoder = bool (*)(std::int32_t, ParameterPoint::RegisterWrite*,
                              std::size_t, std::size_t&) noexcept;
     Encoder encoder = nullptr;
+    // Some original controls map the same displayed value differently based
+    // on edit direction. The previous applied value supplies that direction.
+    using TransitionEncoder = bool (*)(std::int32_t, std::int32_t,
+                                       ParameterPoint::RegisterWrite*,
+                                       std::size_t, std::size_t&) noexcept;
+    TransitionEncoder transition_encoder = nullptr;
 };
 
 // Plays a validated factory algorithm with host stereo Mix. The default

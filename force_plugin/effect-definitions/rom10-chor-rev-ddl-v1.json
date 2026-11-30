@@ -293,8 +293,8 @@
       "registers": [
         "0x86"
       ],
-      "calculation": "unrecovered",
-      "evidence": "OS 3.53 reversible adjacent capture 0<->+1"
+      "calculation": "captured direction-specific signed mapping to GPR 0x86; the 199-label sweep retains distinct up/down coefficients where the OS raw state differs",
+      "evidence": "OS 3.53 Variation 1 complete 0 to +99 to -99 to 0 sweep; all 199 displayed labels captured; 56 labels have direction-dependent raw coefficients; values are preserved in rom10_chorus_feedback.hpp"
     },
     {
       "id": "bus3_ddl_mix",
@@ -391,6 +391,6 @@
       "evidence": "0<->+1 edit captured; no direct GPR write"
     }
   ],
-  "production_status": "Variation-1 mix, DDL time, HF damping, reverb detune, and chorus rate/amount controls operational in the shared controller; DDL feedback, original DDL modulation, coupled decay, and chorus feedback remain research-only",
+  "production_status": "Variation-1 mix, DDL time, HF damping, reverb detune, chorus rate/amount, and direction-aware chorus feedback controls operational in the shared controller; DDL feedback, original DDL modulation, coupled decay, and remaining chorus/reverb mappings remain research-only",
   "evidence_document": "docs/ASR10_ROM10_PARAMETER_RECOVERY_V1.md"
 }

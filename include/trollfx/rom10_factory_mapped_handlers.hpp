@@ -3,6 +3,7 @@
 
 #include "trollfx/factory_program_controller.hpp"
 #include "trollfx/es5510_hall_v02_maps.hpp"
+#include "trollfx/rom10_chorus_feedback.hpp"
 #include "trollfx/rom10_delay_time.hpp"
 #include "trollfx/rom10_mix_coefficients.hpp"
 
@@ -47,6 +48,12 @@ inline bool encode_chorus_mix(std::int32_t value,
         ParameterPoint::RegisterWrite* out, std::size_t capacity,
         std::size_t& written) noexcept {
     return encode_mix_parameter<MixControl::Chorus>(value, out, capacity, written);
+}
+
+inline bool encode_chorus_feedback_transition(std::int32_t value, std::int32_t previous,
+        ParameterPoint::RegisterWrite* out, std::size_t capacity,
+        std::size_t& written) noexcept {
+    return encode_chorus_feedback(value, previous, out, capacity, written);
 }
 
 inline bool encode_hi_freq_damping(std::int32_t value,

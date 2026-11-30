@@ -34,7 +34,7 @@ variation. Shared reverb controls are inherited by the ROM-10 cross-reference.
 | CHORUS RATE | 0..99 | 10 | FFF97A74 / 0D | Ordered GPR 90/91; one adjacent step; full table/math open |
 | CHORUS AMT | 0..99 | 28 | FFF97A66 / 0C | GPR 8D; one adjacent step; shared dispatch does not prove shared formula |
 | CHORUS MIX | 0..99 | 50 | FFF978E4 / 17 | Exact table A pair; ordered GPR 76/77 |
-| CHORUS FEEDBACK | -99..+99 | +0 | FFF9787C / 01 | GPR 86; one adjacent step |
+| CHORUS FEEDBACK | -99..+99 | +0 | FFF9787C / 01 | GPR 86; full signed sweep, 56 labels direction-sensitive |
 | BUS3 DDL MIX | 0..99 | 25 | FFF978DE / 0F | Exact table A pair; ordered GPR 00/05 |
 | DDL TIME L | 0..1500 ms | 100 | FFF979CC / 07 | Exact compact arithmetic; GPR 1A |
 | DDL TIME R | 0..1500 ms | 200 | FFF979CC / 07 | Exact compact arithmetic; GPR 1B |
@@ -93,15 +93,17 @@ modulation enhancement or narrowed source subset is asserted.
 ## Production integration status
 
 The shared `FactoryProgramController` accepts bounded, allocation-free
-arithmetic encoders in addition to exact point arrays. ROM-10 Variation 1
-currently exposes eleven controls: four table-driven mixes, independent DDL
-left/right times, high-frequency damping, reverb detune rate and amount, and
-chorus rate and amount. Their encoder defaults match the validated package
-initialization schedule. The original factory program and its serial/bus
-routing remain loaded unchanged, preserving the ROM-10 internal bus topology.
-Focused controller checks apply endpoint, midpoint, and default edits and
-verify reset restoration. DDL feedback and its original modulation route
-remain research-only until their indirect DSP-state destinations are known.
+arithmetic and transition-aware encoders in addition to exact point arrays.
+ROM-10 Variation 1 now exposes twelve controls: four table-driven mixes,
+independent DDL left/right times, high-frequency damping, reverb detune rate
+and amount, chorus rate and amount, and signed chorus feedback. The feedback
+encoder preserves both OS 3.53 raw-state maps and selects the increasing or
+decreasing map from the previously applied host value. Its full-domain
+variation-1 sweep visits all 199 labels; 56 produce different raw coefficients
+by direction. The original factory program and serial/bus routing remain
+loaded unchanged. DDL feedback and its original modulation route remain
+research-only until their DSP destinations and source/amount behavior are
+resolved.
 
 ## Reusable local evidence
 
@@ -122,10 +124,9 @@ addresses, access sizes, values and PCs and must remain in private results.
 
 Implementation should use full editor domains and firmware-derived formulas or
 lookup tables. DDL feedback GPR destinations, its modulation routing and signed
-amount transform, coupled reverb/low-frequency decay updates, and chorus
-feedback remain unresolved. Non-default bus-mix response still needs isolated
-routed-audio verification. These gaps do not block listening to the existing
-original-firmware Windows VST3 emulator candidate.
+amount transform, coupled reverb/low-frequency decay calculations, and other
+chorus/reverb mappings remain unresolved. Non-default bus-mix response still
+needs isolated routed-audio verification.
 
 ## Provisional mix handler added after table extraction attempt
 
