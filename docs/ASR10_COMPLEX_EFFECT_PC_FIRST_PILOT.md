@@ -1,0 +1,39 @@
+# Complex-effect PC-first pilot: ROM-10 and ROM-35
+
+## Goal
+Complete original effects, not program-only players. Prototype the difficult shared capabilities first, then reuse them across the 50 slots. User listens in Ableton before Force release. Keep approved packages untouched.
+
+## Source audit
+Original Musician's Manual section 5/6, scan pages:
+- https://ensoniq.manymanuals.com/digital-pianos/asr-10/instruction-manual-11191/96 (selectable modulation)
+- https://ensoniq.manymanuals.com/digital-pianos/asr-10/instruction-manual-11191/99 and /100 (chorus/reverb family)
+- https://ensoniq.manymanuals.com/digital-pianos/asr-10/instruction-manual-11191/102 and /103 (ROM-10)
+- https://ensoniq.manymanuals.com/digital-pianos/asr-10/instruction-manual-11191/130 and /131 (ROM-35)
+Current branch source: src/es5510_factory_runtime.cpp uses one stereo pair selected by descriptor.routing.input_port and output_port; processStereo and execute_dsp_frame accept a stereo pair. src/factory_program_controller.cpp uses static exact lookup groups, integer targets and host mix. No public independent three-bus input API or performance modulation layer in this controller. These observations do not establish the physical bus/lane map or cause of ROM-07/08 no-response.
+
+Catalog audit: ROM-10 has four documented entries incl VAR; manual_cross_references=["C"] is truncated. Combined DDL TIME L/R must split into independent controls. ROM-35 has 19 entries incl VAR, excludes two bus mixes and eight documented performance modulation fields. Counts are not completeness claims. Audit cross-references, grouped controls, bus mixes, shared/predefined mod controls and variation applicability for all slots. The 594 inventory is a starting point, not a final denominator.
+
+## Pilot A: ROM-10 CHOR+REV+DDL
+Manual functional routing: BUS1 chorus plus reverb, BUS2 reverb, BUS3 delay (not dry). Recover physical serial lanes from reference emulator, not from assumed bus numbering.
+Inventory candidates: VAR, BUS1 reverb after chorus, BUS2 reverb mix, BUS3 delay mix, independent chorus rate/amount, chorus mix/feedback, reverb decay/LF decay/HF damping/detune rate/detune amount, independent left/right DDL time (0..1500 ms), delay feedback. Manual ROM-10 references ROM-06; explicitly reconcile additional diffusion, bandwidth, early reflections and other cross-referenced fields against the live OS before declaring completeness. Recover modulation applicability and destinations rather than assume all eight fields are present. Defaults/addresses/curves remain unknown until captured.
+PC UX: stereo input, selectable validated bus, host wet/dry separate (100% wet recommended audition setting, not an original factory default), original controls grouped by function; optional simultaneous sends only after lane evidence. No inert knobs presented as functional.
+
+## Pilot B: ROM-35 EQ+FLNGR+DDL
+Recover BUS1 and BUS2 mix, BUS3 dry path, variation, flanger rate/width/center/feedback, notch depth, L/R LFO phase, sample/hold rate, independent L/R regenerative delays and echo delays, echo level, bipolar delay feedback, bass and treble frequencies/gains, EQ trim, two modulation assignments with source/destination/min/max. The manual confirms all eight shared modulation fields for this slot. Reconcile actual live field domains and defaults. The current catalog's 19 entries plus two bus mixes and eight shared fields yields 29 candidate entries incl VAR, before OS reconciliation. Do not assume contiguous frequency values. Preserve negative feedback polarity, phase relationship and sample/hold off behavior.
+This pilot exercises coupled mappings, multiple register writes, signed controls, discrete choices and sparse domains. Reuse for ROM-33/34/36, ROM-26 and modulation families only where evidence supports.
+
+## Shared architecture implementation
+1. Recover original OS bus-to-serial routing by independent L/R impulses/tones on each original voice bus, capture serial input/output lanes and host writes at startup/edit/steady-state; use original ROM emulator and existing private captures. Confirm dry bypass may be outside ES5510; do not invent lanes or feed every lane with the same signal. Document variant-dependent routes. Compare original and standalone on identical input. Include silence for inactive inputs.
+2. Add optional validated multi-input runtime path using fixed-size per-frame lane storage, one ES5510 instance per effect, one shared rate-conversion clock; keep existing processStereo API/approved behavior unchanged. Only map validated input lanes; explicit zeroing of inactive lanes in new path. Preserve stereo output alignment. No allocations, JSON parsing, file I/O, locking or firmware interpreter in callback.
+3. Add thin host input policy: default selected original bus from evidence or explicitly labeled host choice, optional independent sends with documented gain/headroom, advanced multichannel/sidechain only as required; no fake BUS3 control. Original internal bus mixes remain DSP parameters. Host wet/dry and bypass are independent, latency-aligned. Do not sum duplicated dry paths unintentionally.
+4. Expand parameter representation for sparse/discrete displayed values, raw state with duplicate LCD values, direction-dependent transitions and coupled parameter computations. Keep exact static lookup for independent controls. Use compact tables or recovered arithmetic where evidence supports; one canonical handler for editor, MIDI and automation. Queue ordered groups without partial writes. Keep base state and effective modulated state separate; restore base on mod disable. Recover modulation update cadence, source mapping, precedence and destination availability. LFO internal to DSP is not host modulation.
+5. Recover all editable parameters from existing discovery captures and handler families first; sweep missing controls by settled OS edit, raw state, ordered writes, first DSP consumer, reverse/repeat, baseline exclusion, interaction checks for shared GPRs. Capture factory variation identity and actual defaults. Provisional mapping only with bounded domain and evidence; unknowns are explicit. No invented coefficients or guessed register addresses.
+6. Build native JUCE VST3 from the same generated mappings and portable controller, distinct plugin ID, basic editor and state/automation. Compile/load/finite signal quick check; deliver user listening candidate immediately when useful. Do not advance production queue on partial build. Use existing Windows builder rather than duplicate it, verify LF checkout and private asset identity. No Force deployment until requested and user acceptance.
+7. Validate by listening: bus isolation and stereo identity, independent L/R delays and feedback tails, chorus/reverb mix/amount/rate, reverb-only bus, delay-only bus, preset and modulation behavior; ROM-35 signed feedback, phase, sample/hold, EQ and echo. Start at low volume, conservative feedback. Focused regression for >16 parameters and >4 writes once. Do not make lengthy numerical testing a prerequisite for audition.
+
+## Immediate work order
+A. Locate existing local captures for slots 10 and 35 and shared bus-mix, delay, reverb and modulation handlers; reconcile inventory against OS.
+B. Establish physical routes using reference emulator, then implement opt-in routing extension without changing approved stereo path.
+C. Recover ROM-10 complete controls, generate PC candidate and deliver exact binary path and control list. ROM-35 follows as high-complexity parameter pilot.
+D. Reuse proven capabilities backwards to ROM-06/07/08, ROM-04/05 and remaining families. Preserve accepted versions.
+No new binary or firmware mapping is claimed by this document. Private capture assets are not accessible to the GitHub-only reviewer; local implementation and audition remain required.
