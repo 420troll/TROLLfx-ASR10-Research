@@ -1,6 +1,7 @@
 // Additional evidence-bounded ASR-10 controls recovered by the OS 3.53
 // display-driven probe. Populate descriptors on the control thread before
-// registration; FactoryRuntime::setParameter schedules verified write groups.
+// registration as historical research evidence. Production parameter domains
+// and coefficient calculations are owned by effect-specific controllers.
 #pragma once
 
 #include "trollfx/es5510_factory_registry.hpp"

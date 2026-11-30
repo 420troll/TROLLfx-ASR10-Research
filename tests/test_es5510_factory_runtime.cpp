@@ -337,9 +337,10 @@ int main() {
         FactoryRuntime fx;
         assert(fx.loadEffect(*registry.find(17),RateMode::FactoryReference));
         assert(fx.getStatus().active_program_words==3);
-        assert(fx.setParameter(short_package.descriptor,"test",7,0));
-        assert(fx.setParameter(short_package.descriptor,"group",3,0));
-        assert(!fx.setParameter(short_package.descriptor,"test",8,0));
+        const ParameterPoint::RegisterWrite single{0x21,0x654321};
+        const ParameterPoint::RegisterWrite group[]{{0x22,0x111111},{0x23,0x222222}};
+        assert(fx.setRegisterGroup(&single,1,0));
+        assert(fx.setRegisterGroup(group,2,0));
         std::array<float,4> in{},out{};
         assert(fx.processStereo(in.data(),out.data(),2,32000.0));
         assert(fx.getStatus().scheduled_writes_applied==4); // firmware init + single + ordered two-register group
@@ -363,7 +364,8 @@ int main() {
         assert(!init_status.initialization_schedule_complete);
         assert(init_status.firmware_writes_pending==213);
         assert(init_status.initialization_complete_frame==12984);
-        assert(initializing.setParameter(startup.descriptor,"test",7,0));
+        const ParameterPoint::RegisterWrite startup_write{0x21,0x654321};
+        assert(initializing.setRegisterGroup(&startup_write,1,0));
         assert(initializing.getStatus().parameter_writes_pending==1);
         std::array<float,2*256> zero_in{},zero_out{};
         std::uint64_t remaining=12983;
@@ -404,8 +406,10 @@ int main() {
         assert(full_registry.register_validated(near_full));
         FactoryRuntime full_runtime;
         assert(full_runtime.loadEffect(*full_registry.find(47),RateMode::FactoryReference));
-        assert(!full_runtime.setParameter(near_full.descriptor,"group",3,100)); // group must fail atomically
-        assert(full_runtime.setParameter(near_full.descriptor,"test",7,100)); // the one free slot is still available
+        const ParameterPoint::RegisterWrite full_group[]{{0x22,0x111111},{0x23,0x222222}};
+        const ParameterPoint::RegisterWrite full_single{0x21,0x654321};
+        assert(!full_runtime.setRegisterGroup(full_group,2,100)); // group must fail atomically
+        assert(full_runtime.setRegisterGroup(&full_single,1,100)); // the one free slot is still available
         std::vector<float> full_in(2*101),full_out(2*101);
         assert(full_runtime.processStereo(full_in.data(),full_out.data(),101,32017.0));
         assert(full_runtime.getStatus().scheduled_writes_applied==1024);
@@ -426,8 +430,11 @@ int main() {
                 ++supported_controls;
                 FactoryRuntime runtime;
                 assert(runtime.loadEffect(definition,RateMode::FactoryReference));
-                assert(runtime.setParameter(definition.descriptor,parameter.id,
-                                            parameter.verified_points[1].display_value,0));
+                const auto& point=parameter.verified_points[1];
+                const ParameterPoint::RegisterWrite fallback{point.gpr,point.value24};
+                const auto* captured_writes=point.ordered_writes.empty()?&fallback:point.ordered_writes.data();
+                const auto captured_count=point.ordered_writes.empty()?1u:point.ordered_writes.size();
+                assert(runtime.setRegisterGroup(captured_writes,captured_count,0));
                 std::array<float,16> in{},out{};
                 assert(runtime.processStereo(in.data(),out.data(),8,48000.0));
                 const auto writes=parameter.verified_points[1].ordered_writes.empty()
@@ -457,7 +464,8 @@ int main() {
         assert(registry.register_validated(hall));
         FactoryRuntime fx;
         assert(fx.loadEffect(*registry.find(1),RateMode::FactoryReference));
-        assert(fx.setParameter(hall.descriptor,"decay_time",41,0));
+        assert(fx.setRegisterGroup(decay->verified_points[1].ordered_writes.data(),
+                                   decay->verified_points[1].ordered_writes.size(),0));
         std::array<float,32> in{},out{};
         assert(fx.processStereo(in.data(),out.data(),16,48000.0));
         assert(fx.getStatus().scheduled_writes_applied==6); // package init + five ordered writes

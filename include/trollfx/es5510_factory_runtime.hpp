@@ -125,8 +125,6 @@ public:
     // shares the bounded parameter-write queue/generation tracking.
     bool setRegisterGroup(const ParameterPoint::RegisterWrite* writes, std::size_t count,
                           std::uint64_t scheduled_frame);
-    bool setParameter(const EffectDescriptor& descriptor, const std::string& parameter_id,
-                      std::int32_t display_value, std::uint64_t scheduled_frame);
     // Directional OS-style step. Does not accept an LCD scalar because LCD
     // values can correspond to two different raw states.
 #if TROLLFX_ENABLE_HALL_DECAY_COMPAT

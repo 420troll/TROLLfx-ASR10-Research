@@ -28,6 +28,7 @@ public:
     uint32_t latency_frames() const noexcept override;
     size_t memory_bytes() const noexcept override;
 
+    // Research WAV-host probe only; production effects use full-domain controllers.
     trollfx::es5510::factory_parameters_v01::EncodeStatus set_bus_parameter(
         Effect effect, trollfx::es5510::factory_parameters_v01::Parameter parameter, int display_value);
     const char* status_message() const noexcept;

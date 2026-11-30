@@ -1,6 +1,6 @@
 // Additional OS 3.53 controls recovered after the V2 parameter catalog.
 // The points are display-driven, reversible host-write observations. Only the
-// listed values are accepted; no interpolation is implied.
+// listed values were captured; they do not define a production control domain.
 #pragma once
 
 #include "trollfx/es5510_factory_registry.hpp"

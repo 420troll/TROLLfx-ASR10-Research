@@ -63,6 +63,25 @@ static std::vector<float> render_tail(FactoryRuntime& fx) {
     return out;
 }
 
+// Research-only replay of one captured point. Parameter domains and firmware
+// calculations belong to effect controllers, not to FactoryRuntime.
+static void schedule_captured_point(FactoryRuntime& runtime, const EffectDescriptor& descriptor,
+                                    const std::string& id, int value, std::uint64_t frame) {
+    for (const auto& parameter : descriptor.parameters) {
+        if (parameter.id != id) continue;
+        for (const auto& point : parameter.verified_points) {
+            if (point.display_value != value) continue;
+            const ParameterPoint::RegisterWrite fallback{point.gpr,point.value24};
+            const auto* writes=point.ordered_writes.empty()?&fallback:point.ordered_writes.data();
+            const auto count=point.ordered_writes.empty()?1u:point.ordered_writes.size();
+            if (!runtime.setRegisterGroup(writes,count,frame))
+                throw std::runtime_error("captured write group rejected by runtime");
+            return;
+        }
+    }
+    throw std::runtime_error("requested research value has no captured point");
+}
+
 int main(int argc,char**argv) try {
     if (argc!=13) throw std::runtime_error("usage: compare SLOT NAME WORDS PROGRAM_SHA CHECKPOINT CHECKPOINT_SHA RATE SCHEDULE.csv PARAM_ID VALUE_A VALUE_B OUTPUT_PREFIX");
     EffectDescriptor d;
@@ -92,9 +111,8 @@ int main(int argc,char**argv) try {
     warm(a); warm(b);
     const auto frame=a.getStatus().processed_dsp_frames;
     if (frame!=b.getStatus().processed_dsp_frames) throw std::runtime_error("warmup frame counts differ");
-    if (!a.setParameter(accepted->descriptor,argv[9],std::stoi(argv[10]),frame) ||
-        !b.setParameter(accepted->descriptor,argv[9],std::stoi(argv[11]),frame))
-        throw std::runtime_error("runtime rejected verified point: "+std::string(a.getStatus().message)+" / "+b.getStatus().message);
+    schedule_captured_point(a,accepted->descriptor,argv[9],std::stoi(argv[10]),frame);
+    schedule_captured_point(b,accepted->descriptor,argv[9],std::stoi(argv[11]),frame);
     auto before=render_tail(a),after=render_tail(b);
     double eb=0,ea=0,ed=0; float peakb=0,peaka=0,peakd=0; std::size_t finite=0;
     for (std::size_t i=0;i<before.size();++i) {

@@ -1,4 +1,5 @@
-// Evidence-bounded OS 3.53 factory parameter mappings, interface v0.1.
+// Research-only OS 3.53 captured-point mappings, interface v0.1.
+// Do not use this two-point encoder as a production parameter domain.
 #pragma once
 
 #include <cstdint>
