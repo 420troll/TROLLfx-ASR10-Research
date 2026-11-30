@@ -1,6 +1,6 @@
 # Codex 2 — Common Engine V1 Integration Handoff
 
-Date: 2026-11-30. Published source checkpoint: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00` on `feature/common-production-engine-v1`.
+Date: 2026-11-30. Latest published source checkpoint: `832b9c3ad39356c454895764645edbf86f41a1ca` on `feature/common-production-engine-v1` (initial architecture checkpoint `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`).
 
 ## Stable interfaces available now
 
@@ -11,7 +11,7 @@ Date: 2026-11-30. Published source checkpoint: `7132ab734bc7a2ed8471773d5cce4f71
 - `trollfx::es5510::process_stereo_insert(...)` in `include/trollfx/stereo_insert_adapter.hpp` is the common allocation-free stereo host adapter. It uses fixed stack chunks, the existing latency-aligned dry ring and host wet/dry mix. It fails closed to silence when the runtime cannot render.
 - `force_plugin/VST_ID_REGISTRY.json` records reserved four-character VST2 IDs. Allocate a new unique ID before making a separate plugin target.
 
-These interfaces are suitable for beginning ROM-05 work. Use ROM-04 V0.7's own program, checkpoint, factory rate and routing evidence; its 0x48 serial mode and input override must not be copied as assumptions.
+These interfaces are suitable for beginning integration. Codex 2 and Codex 3 are currently paused; no new effect migration is requested now. Use ROM-04 V0.7's own program, checkpoint, factory rate and routing evidence; its 0x48 serial mode and input override must not be copied as assumptions.
 
 ## Adding an effect
 
@@ -33,4 +33,10 @@ bash tools/audio_validation/test_factory_runtime.sh
 
 ## Boundaries and unfinished work
 
-The package-provider, runtime load, ordered scheduling, processing and stereo adapter contracts are stable enough for Codex 2 to start. The VST parameter constructors and formatter code are still registered manually in each plugin; effect-definition JSON is descriptive and not yet the parameter-registration source of truth. Skin generation invokes the SDK generator but layouts are not generated from the effect definition. `es5510_factory_runtime.cpp` still carries HALL decay/editor APIs and legacy effect interfaces, and optional research diagnostics remain in the shared ES5510 source. These are production cleanup tasks, but they do not block an isolated ROM-05 integration if its mappings stay effect-specific and its callbacks use the RT-safe interfaces above.
+The package-provider, runtime load, ordered scheduling, processing and stereo adapter contracts are stable enough to begin integration. The VST parameter constructors and formatter code are still registered manually in each plugin; effect-definition JSON is descriptive and not yet the parameter-registration source of truth. Skin generation invokes the SDK generator but layouts are not generated from the effect definition. `es5510_factory_runtime.cpp` still carries HALL decay/editor APIs and legacy effect interfaces, and optional research diagnostics remain in the shared ES5510 source. These are production cleanup tasks, but they do not block an isolated effect integration if its mappings stay effect-specific and its callbacks use the RT-safe interfaces above.
+
+## Current validation candidates
+
+ROOM compatibility: `TROLLfx ASR10 ROOM Shared V0.2`, ID `TRR3`, source `832b9c3ad39356c454895764645edbf86f41a1ca`, candidate directory `force_plugin/dist/candidates/0.2.0-candidate-19d01a164856-20261130T021128.394437Z`, ARM32 SHA-256 `505744a29d9a772ef43d1d1f06e8116e2bff693b30dd0cd56cf7cf03d0faf06c`.
+
+SMALL PLATE: `TROLLfx ASR10 PLATE V0.2`, ID `TRP1`, same source commit, candidate directory `force_plugin/dist/candidates/0.2.0-candidate-b01c7d358741-20261130T021333.135105Z`, ARM32 SHA-256 `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7`. Its full-range non-anchor mappings are provisional, and the manifest correctly retains `playable:false`. Do not infer Ensoniq fidelity from native audio response alone. Both package manifests and file checksums pass; physical tests are pending.

@@ -30,13 +30,15 @@ The ES5510 interpreter still contains optional research diagnostics in shared so
 
 ### ROOM compatibility candidate
 
-The original archived ROOM V0.2 candidate and hardware approval are unchanged. A new immutable rebuild was generated as the compatibility exercise from the common provider and adapter. It passed SDK package validation, one-page/nine-binding GUI generation, native VST audio, nine parameter extrema, and Mix comparison. Its measured ARM binary sizes are shown in its candidate manifest. It is not a replacement or a new Force installation.
+The archived ROOM V0.2 (`TRR2`) and its hardware approval are unchanged. The compatibility build uses distinct ID `TRR3` and product name `TROLLfx ASR10 ROOM Shared V0.2`, so it can coexist with the approved plugin. Immutable package: `force_plugin/dist/candidates/0.2.0-candidate-19d01a164856-20261130T021128.394437Z`. Source commit: `832b9c3ad39356c454895764645edbf86f41a1ca`; ARM32 SHA-256 `505744a29d9a772ef43d1d1f06e8116e2bff693b30dd0cd56cf7cf03d0faf06c`. SDK package/skin checks and native nine-control extrema/Mix audio test pass. Non-Decay ROOM parameter extensions remain provisional, as declared in the manifest.
 
-### SMALL PLATE Research V0.1
+### SMALL PLATE V0.2
 
 ROM-17 uses the validated 89-word factory microprogram (SHA-256 `784a67346a1c850ee6d5e78d0168a0230149fc19b41dda81ff7ab4b69f3ec72b`) at 29,761.895 Hz, its slot-17 checkpoint and ordered factory init schedule. The original audio path is retained.
 
-The current private evidence supports only a reversible adjacent Decay A/B pair: display 0.71 s writes GPR `0x6e=0x1b0000`; display 0.73 s writes `0x6e=0x1c0000`. Repeated trials restored the exact 0.71 s baseline. An identical-input native replay measured RMS difference 0.000822163 (peak 0.00234985) over 8,192 output frames. The candidate therefore exposes those two captured states by name; it does not invent interpolation or claim the documented full decay range. Mix is the existing host stereo wet/dry control. Other documented SMALL PLATE editing parameters are omitted pending mapping evidence.
+The plugin uses unique ID `TRP1`, product name `TROLLfx ASR10 PLATE V0.2`; immutable package `force_plugin/dist/candidates/0.2.0-candidate-b01c7d358741-20261130T021333.135105Z`; source `832b9c3ad39356c454895764645edbf86f41a1ca`; ARM32 SHA-256 `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7`.
+
+Its 13 parameters cover decay, predelay, HF damping/bandwidth, two diffusion controls, decay definition, four early-reflection levels, L/R balance and host stereo Mix across two touchscreen tabs. Private OS 3.53 ROM-17 variation-1 reversible anchors include decay 0.71/0.73 seconds on GPR `0x6e`; predelay 0/1 ms on ordered GPRs `0x37/0x22`; HFD 0/1 on `0x6d/0x6c`; bandwidth 99/98 on `0x73/0x74`; diffusion anchors on `0x75/0x76` and `0x77/0x89`; decay-definition 51/52 on `0x71/0x72`; ER level controls on `0xa0`–`0xa3`; and balance near -5/-4 on `0xa5` with an unchanged `0xa4` refresh. Full-range values between and beyond captures are bounded provisional extrapolations, not recovered Ensoniq formulas. Native audio checks observed nonzero output deltas for all 12 DSP parameters, Mix response, wet RMS `0.0899619`, peak `0.259014`; SDK-generated two-tab skin and 0..12 parameter bindings validate. The manifest marks the candidate `playable:false`; physical testing is pending.
 
 ## Build and focused validation
 
@@ -47,7 +49,7 @@ python3 force_plugin/tools/build_room_v02.py --sdk /mnt/c/Users/Gamer/research/A
 python3 force_plugin/tools/build_small_plate_v01.py --sdk /mnt/c/Users/Gamer/research/AkaiForceSDK --toolchain auto
 ```
 
-The scripts produce immutable candidates under `force_plugin/dist/candidates`; neither script deploys. SMALL PLATE checks SDK ARM32/ARM64 package validation, generated skin identity/bindings, the captured Decay A/B audio response, wet output and Mix/dry difference. `playable:false` and `physical_force:NOT_RUN` remain explicit.
+The scripts produce immutable candidates under `force_plugin/dist/candidates`; neither script deploys. The V0.2 SMALL PLATE build checks SDK ARM32/ARM64 package validation, generated skin identity/bindings, per-control native audio differences, wet output and Mix/dry difference. Both experimental manifests use `playable:false`. Their complete `SHA256SUMS` files pass.
 
 Focused runtime test:
 
@@ -63,7 +65,7 @@ ROOM and ROM-02 provider implementation was reduced from two 161-line per-effect
 
 The generic runtime still carries legacy HALL control state and methods, and the ES5510 file still has optional research trace code. A future split of the HALL extension from the common runtime and compile-time removal of diagnostic hooks is required before calling the production source minimal. The present deliverable establishes a reusable, safe first common path and a new isolated effect candidate; it is not a mass-production readiness claim.
 
-ROOM/ROM-02 archived manifests retain their original metadata, including historic `physical_force: NOT_RUN`. This sidecar reconciles the later direct user approval without rewriting their archived packages. SMALL PLATE and the rebuilt ROOM compatibility candidate have not been tested on the Force. No Force files or services were touched.
+ROOM/ROM-02 archived manifests retain their original metadata, including historic `physical_force: NOT_RUN`. This sidecar reconciles the later direct user approval without rewriting their archived packages. At the current checkpoint the new ROOM and SMALL PLATE install targets were confirmed absent on the Force; read-only preflight found ARMv7, active `acvs.service`, and 174.4 GiB free. The user's authorization covers installing these two candidates side-by-side and one host restart. The approved installations are excluded from replacement; installation is pending.
 
 ## Codex 2 handoff
 

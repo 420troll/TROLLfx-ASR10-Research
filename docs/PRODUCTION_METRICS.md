@@ -1,6 +1,6 @@
 # Common Production Engine V1 — Measured Production Metrics
 
-Updated: 2026-11-30. Source checkpoint: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`.
+Updated: 2026-11-30. Source checkpoint: `832b9c3ad39356c454895764645edbf86f41a1ca`.
 
 ## Code size
 
@@ -28,3 +28,12 @@ The old reset implementation reopened and parsed the checkpoint into a temporary
 - The same focused test emits GCC `-Wmismatched-new-delete` diagnostics because its test-only global `new` and `delete` replacements use `malloc` and `free`. This is not a confirmed production mismatch and has not been suppressed.
 - No Force CPU utilization, cycle-per-frame, cache-miss or peak-memory measurement is available. No CPU optimization claim is made.
 - The build validator reports ARM32/ARM64 ABI, dependencies and GLIBC ceilings for each candidate. Candidate-specific results are retained in each immutable release manifest.
+
+## Latest ROOM and SMALL PLATE candidates
+
+| Candidate | ARM32 | ARM64 | Focused native audio | Package / GUI |
+|---|---:|---:|---|---|
+| ROOM Shared V0.2 (`TRR3`) | 507,256 bytes; SHA-256 `505744a29d9a772ef43d1d1f06e8116e2bff693b30dd0cd56cf7cf03d0faf06c` | 597,480 bytes; SHA-256 `9b9e796ac9e6bfe2c7d993b477de633464fcaf2cd4ff6ffca67b82d8bb2b7da2` | PASS; all nine exposed parameters min/max, wet output and Mix comparison; peak 0.186327 | SDK PASS; one-page TUI with nine controls; all `SHA256SUMS` entries pass |
+| SMALL PLATE V0.2 (`TRP1`) | 504,872 bytes; SHA-256 `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7` | 595,880 bytes; SHA-256 `8db4274efb0fb804781aac74601654b6e2d44c646d85a94b793d10bfc7f7dd80` | PASS; all 12 DSP controls produce measured deltas, wet output and Mix response; peak 0.259014 | SDK PASS; two tabs, 13 valid handles; all `SHA256SUMS` entries pass |
+
+Both manifests are bound to source `832b9c3ad39356c454895764645edbf86f41a1ca` and retain `playable:false`. These are experimental mapping/audio checks, not physical approval or proof of original Ensoniq fidelity.
