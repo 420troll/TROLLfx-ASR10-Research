@@ -1,12 +1,14 @@
 #include "trollfx/es5510_factory_runtime.hpp"
 #include "trollfx/room_effect_controller.hpp"
 #include "trollfx/small_plate_effect_controller.hpp"
+#include "trollfx/es5510_small_plate_mappings.hpp"
 #include "trollfx/factory_program_controller.hpp"
 #include "trollfx/es5510_factory_parameter_discovery_v02.hpp"
 #include "trollfx/es5510_factory_parameter_discovery_v03.hpp"
 #include "es5510.h"
 
 #include <array>
+#include <algorithm>
 #include <atomic>
 #include <cassert>
 #include <cmath>
@@ -123,6 +125,34 @@ static std::vector<float> render(FactoryRuntime& fx, const std::vector<float>& i
 }
 
 int main() {
+    // ROM-17 balance transitions are direction-sensitive and always refresh
+    // both channel coefficients. This models the requested no-reset edit path.
+    {
+        using trollfx::es5510::small_plate::lr_balance;
+        struct Step { int from; int to; std::uint32_t a4; std::uint32_t a5; };
+        constexpr Step sequence[]={{-5,0,0x7d0000,0x7fff00},
+            {0,-99,0x7fff00,0x000000},{-99,0,0x7d0000,0x7fff00},
+            {0,99,0x000000,0x7fff00},{99,0,0x7d0000,0x7fff00},
+            {0,-99,0x7fff00,0x000000},{-99,99,0x000000,0x7fff00}};
+        for (const auto& step : sequence) {
+            const auto group=lr_balance(step.to,step.from);
+            assert(group.count==2 && !group.provisional);
+            assert(group.writes[0].gpr==0xa5 && group.writes[0].value24==step.a5);
+            assert(group.writes[1].gpr==0xa4 && group.writes[1].value24==step.a4);
+        }
+        for (int value=-99;value<=99;++value) {
+            for (int delta : {-1,1}) {
+                const int previous=std::clamp(value+delta,-99,99);
+                const auto group=lr_balance(value,previous);
+                assert(group.count==2 && group.writes[0].gpr==0xa5 && group.writes[1].gpr==0xa4);
+                assert(group.writes[0].value24<=0x7fff00 && group.writes[1].value24<=0x7fff00);
+                assert(group.writes[0].value24==0x7fff00 || group.writes[1].value24==0x7fff00);
+            }
+        }
+        const auto down=lr_balance(1,2), up=lr_balance(1,0);
+        assert(down.writes[1].value24==0x7a0000);
+        assert(up.writes[1].value24==0x7d0000);
+    }
     const auto hall_path = make_checkpoint(89);
     const auto rom02_path = make_checkpoint(60);
     const auto short_path = make_checkpoint(3);

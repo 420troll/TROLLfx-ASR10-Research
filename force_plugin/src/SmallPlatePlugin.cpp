@@ -6,13 +6,23 @@
 #include <cmath>
 #include <string>
 
+#if __has_include("small_plate_build_config.h")
+#include "small_plate_build_config.h"
+#endif
+#ifndef TROLLFX_SMALL_PLATE_PLUGIN_NAME
+#define TROLLFX_SMALL_PLATE_PLUGIN_NAME "TROLLfx ASR10 PLATE V0.2"
+#define TROLLFX_SMALL_PLATE_VERSION 200
+#define TROLLFX_SMALL_PLATE_PLUGIN_UID MPC_FOURCC('T','R','P','1')
+#define TROLLFX_SMALL_PLATE_GENERATED_NAMESPACE trp1
+#endif
+
 class SmallPlatePlugin final : public mpc::Plugin {
     enum : int { Decay, PreDelay, HFDamping, HFBandwidth, Diffusion1, Diffusion2,
                  DecayDefinition, ER1, ER2, ER3, ER4, Balance, Mix };
-    static constexpr std::size_t kMapped=trollfx::generated::trp1::kDspMappedParameterCount;
+    static constexpr std::size_t kMapped=trollfx::generated::TROLLFX_SMALL_PLATE_GENERATED_NAMESPACE::kDspMappedParameterCount;
     static mpc::PluginInfo info() {
-        mpc::PluginInfo p; p.name="TROLLfx ASR10 PLATE V0.2";
-        p.vendor="TROLLfx"; p.uniqueId=MPC_FOURCC('T','R','P','1'); p.version=200;
+        mpc::PluginInfo p; p.name=TROLLFX_SMALL_PLATE_PLUGIN_NAME;
+        p.vendor="TROLLfx"; p.uniqueId=TROLLFX_SMALL_PLATE_PLUGIN_UID; p.version=TROLLFX_SMALL_PLATE_VERSION;
         p.isInstrument=false; p.numInputs=2; p.numOutputs=2; return p;
     }
     static int value(const SmallPlatePlugin& self,int i) noexcept {
@@ -23,7 +33,7 @@ class SmallPlatePlugin final : public mpc::Plugin {
     }
 public:
     SmallPlatePlugin():mpc::Plugin(info()) {
-        trollfx::generated::trp1::register_parameters(*this);
+        trollfx::generated::TROLLFX_SMALL_PLATE_GENERATED_NAMESPACE::register_parameters(*this);
     }
     void setVst2Parameter(int i,float v) noexcept {
         if(i>=0&&i<numParams()&&std::isfinite(v)) setNormalised(i,v);

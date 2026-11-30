@@ -1,0 +1,361 @@
+{
+  "schema": "trollfx-effect-definition-v1",
+  "product": "TROLLfx ASR10 PLATE V0.3",
+  "uid": "TRP2",
+  "factory": {
+    "slot": 17,
+    "name": "SMALL PLATE",
+    "variation": 1,
+    "program_sha256": "784a67346a1c850ee6d5e78d0168a0230149fc19b41dda81ff7ab4b69f3ec72b",
+    "active_words": 89,
+    "rate_hz": 29761.895
+  },
+  "runtime": {
+    "rate_mode": "factory-reference",
+    "host_serial": "0x48",
+    "input_port": 2,
+    "output_port": 1,
+    "dram_words": 1048576,
+    "initialization_schedule": "provider index slot 17; 134 bounded scheduled writes"
+  },
+  "batch_builder": {
+    "script": "force_plugin/tools/build_small_plate_v03.py",
+    "target": "akai-force-sdk"
+  },
+  "controls": [
+    {
+      "id": "decay_time",
+      "label": "DECAY TIME",
+      "min": 0.2,
+      "max": 100.0,
+      "default": 0.71,
+      "units": "s",
+      "evidence": "original-os-points-only",
+      "evidence_details": "captured 0.71/0.73 s anchors at GPR 0x6e=0x1b/0x1c0000; piecewise bounded provisional extrapolation",
+      "registration": {
+        "kind": "float",
+        "min": 0.2,
+        "max": 100.0,
+        "default": 0.71,
+        "precision": 2
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "decay_time_hundredths",
+        "direction_sensitive": false,
+        "input_transform": "hundredths-of-seconds"
+      }
+    },
+    {
+      "id": "predelay_time",
+      "label": "PREDELAY TIME",
+      "min": 0,
+      "max": 500,
+      "default": 0,
+      "units": "ms",
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->1 ms anchors on GPR 0x37/0x22; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 500
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "predelay_ms",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
+      }
+    },
+    {
+      "id": "hf_damping",
+      "label": "HF DAMPING",
+      "min": 0,
+      "max": 99,
+      "default": 0,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->1 anchors on GPR 0x6d/0x6c; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "high_freq_damping",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
+      }
+    },
+    {
+      "id": "hf_bandwidth",
+      "label": "HF BANDWIDTH",
+      "min": 1,
+      "max": 99,
+      "default": 99,
+      "evidence": "original-os-points-only",
+      "evidence_details": "matched OS 99->98->99 writes GPR 0x73/0x74 and exact restore; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 1,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "high_freq_bandwidth",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
+      }
+    },
+    {
+      "id": "diffusion_1",
+      "label": "DIFFUS1",
+      "min": 0,
+      "max": 99,
+      "default": 79,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 79->80 anchors on GPR 0x75/0x76; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "diffusion1",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
+      }
+    },
+    {
+      "id": "diffusion_2",
+      "label": "DIFFUS2",
+      "min": 0,
+      "max": 99,
+      "default": 87,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 87->88 anchors on GPR 0x77/0x89; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "diffusion2",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
+      }
+    },
+    {
+      "id": "decay_definition",
+      "label": "DECAY DEFINITION",
+      "min": 0,
+      "max": 99,
+      "default": 51,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 51->52 anchors on GPR 0x71/0x72 with +/-2 coefficient steps; bounded linear extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": 0,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "decay_definition",
+        "direction_sensitive": false,
+        "input_transform": "display-value"
+      }
+    },
+    {
+      "id": "er_level_1",
+      "label": "ER LEV 1",
+      "min": -99,
+      "max": 99,
+      "default": 0,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa0; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "er_level_2",
+      "label": "ER LEV 2",
+      "min": -99,
+      "max": 99,
+      "default": 0,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa1; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "er_level_3",
+      "label": "ER LEV 3",
+      "min": -99,
+      "max": 99,
+      "default": 0,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa2; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "er_level_4",
+      "label": "ER LEV 4",
+      "min": -99,
+      "max": 99,
+      "default": 0,
+      "evidence": "original-os-points-only",
+      "evidence_details": "OS 0->+1 anchor on GPR 0xa3; signed bounded extrapolation",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "early_reflection_level",
+        "direction_sensitive": false,
+        "input_transform": "display-value",
+        "fixed_arguments": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "lr_balance",
+      "label": "L/R BALANCE",
+      "min": -99,
+      "max": 99,
+      "default": -5,
+      "evidence": "original-os-complete",
+      "evidence_details": "ROM-17 variation 1 OS 3.53 sweep of all -99..+99 displayed values in both edit directions; ordered GPR 0xa5 then 0xa4 writes; exact captured coefficient pairs including direction-dependent duplicate states. Transaction log SHA-256 9677d4c6e10967f7c239243047530b1c570708c82c7dfb0e96a987850008387c.",
+      "registration": {
+        "kind": "choice",
+        "choice_min": -99,
+        "choice_max": 99
+      },
+      "mapping": {
+        "kind": "cpp-function",
+        "source": "include/trollfx/es5510_small_plate_mappings.hpp",
+        "namespace": "trollfx::es5510::small_plate",
+        "function": "lr_balance",
+        "direction_sensitive": true,
+        "input_transform": "display-value"
+      }
+    },
+    {
+      "id": "mix",
+      "label": "Mix",
+      "min": 0,
+      "max": 100,
+      "default": 35,
+      "units": "%",
+      "evidence": "host-mix",
+      "evidence_details": "shared host stereo insert mixer",
+      "registration": {
+        "kind": "float",
+        "min": 0,
+        "max": 100,
+        "default": 35,
+        "precision": 0
+      },
+      "mapping": {
+        "kind": "host-mix",
+        "source": "include/trollfx/stereo_insert_adapter.hpp",
+        "namespace": "trollfx::es5510",
+        "function": "process_stereo_insert",
+        "direction_sensitive": false,
+        "input_transform": "percentage"
+      }
+    }
+  ],
+  "touchscreen": {
+    "theme": "amber",
+    "accent": "ffcf8b32",
+    "pages": [
+      {
+        "name": "REVERB",
+        "controls": [
+          "decay_time",
+          "predelay_time",
+          "hf_damping",
+          "hf_bandwidth",
+          "diffusion_1",
+          "diffusion_2",
+          "decay_definition",
+          "mix"
+        ]
+      },
+      {
+        "name": "EARLY",
+        "controls": [
+          "er_level_1",
+          "er_level_2",
+          "er_level_3",
+          "er_level_4",
+          "lr_balance"
+        ]
+      }
+    ]
+  }
+}

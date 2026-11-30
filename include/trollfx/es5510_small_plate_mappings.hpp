@@ -3,6 +3,7 @@
 // anchors are bounded experimental extrapolations for hardware listening.
 #pragma once
 #include "trollfx/es5510_factory_registry.hpp"
+#include "trollfx/small_plate_balance_table.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -80,10 +81,20 @@ inline Group early_reflection_level(unsigned index,int value) noexcept {
     return g;
 }
 
-// Capture: balance -5->-4 writes 0xa5 +0x020000; 0xa4 is refreshed unchanged.
-inline Group lr_balance(int value) noexcept {
-    value=std::clamp(value,-99,99); Group g; g.count=2;
-    g.writes[0]={0xa5,u24(std::int64_t(std::clamp(127+2*value,0,255))<<16)};
-    g.writes[1]={0xa4,0x7fff00}; return g;
+// Full ROM-17 OS 3.53 sweep: both GPRs are refreshed on every edit. The
+// attenuated coefficient moves from A5 to A4 across zero; the tables preserve
+// captured duplicate display states that differ with edit direction. Entries
+// encode register bits 23..8 and come from the 396-transition private sweep.
+inline Group lr_balance(int value, int previous_value) noexcept {
+    value=std::clamp(value,-99,99);
+    previous_value=std::clamp(previous_value,-99,99);
+    const auto& table = value < previous_value ? detail::kBalanceDecreasing
+                                                : detail::kBalanceIncreasing;
+    const auto pair=table[static_cast<std::size_t>(value+99)];
+    Group g; g.count=2; g.provisional=false;
+    // Preserve OS write order: A5, then A4, including the unchanged full-gain side.
+    g.writes[0]={0xa5,u24(std::int64_t(pair.a5)<<8)};
+    g.writes[1]={0xa4,u24(std::int64_t(pair.a4)<<8)};
+    return g;
 }
 } // namespace trollfx::es5510::small_plate

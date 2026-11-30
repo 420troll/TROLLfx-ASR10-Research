@@ -16,7 +16,8 @@ constexpr std::array<std::int32_t, kSmallPlateDspParameterCount> kSmallPlateDefa
     71, 0, 0, 99, 79, 87, 51, 0, 0, 0, 0, -5
 }};
 
-small_plate::Group make_group(std::size_t index, std::int32_t value) noexcept {
+small_plate::Group make_group(std::size_t index, std::int32_t value,
+                              std::int32_t previous_value) noexcept {
     using namespace small_plate;
     switch (static_cast<SmallPlateParameter>(index)) {
     case SmallPlateParameter::DecayTime: return decay_time_hundredths(value);
@@ -30,7 +31,7 @@ small_plate::Group make_group(std::size_t index, std::int32_t value) noexcept {
     case SmallPlateParameter::EarlyReflection2: return early_reflection_level(1, value);
     case SmallPlateParameter::EarlyReflection3: return early_reflection_level(2, value);
     case SmallPlateParameter::EarlyReflection4: return early_reflection_level(3, value);
-    case SmallPlateParameter::Balance: return lr_balance(value);
+    case SmallPlateParameter::Balance: return lr_balance(value, previous_value);
     }
     return {};
 }
@@ -99,7 +100,7 @@ struct SmallPlateEffectController::Impl {
             const std::int32_t target = targets[i].load(std::memory_order_relaxed);
             changed[i].exchange(false, std::memory_order_acq_rel);
             if (target == applied[i]) continue;
-            const auto group = make_group(i, target);
+            const auto group = make_group(i, target, applied[i]);
             const auto frame = runtime.getRealtimeStatus().processed_dsp_frames;
             if (group.count && runtime.setRegisterGroup(group.writes.data(), group.count, frame)) {
                 pending = true;
