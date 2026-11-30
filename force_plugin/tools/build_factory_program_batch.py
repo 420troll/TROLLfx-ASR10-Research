@@ -59,6 +59,13 @@ def copy_into(src: Path, dst: Path) -> None:
     shutil.copy2(src, dst)
 
 
+def sdk_catalog_slug(name: str) -> str:
+    slug = "".join(ch.lower() if ch.isalnum() else "-" for ch in name).strip("-")
+    while "--" in slug:
+        slug = slug.replace("--", "-")
+    return slug
+
+
 def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
               toolchain: dict, asset_root: Path, source_commit: str) -> dict:
     started = time.monotonic()
@@ -96,7 +103,7 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
         if not tui.is_file() or not qlinks.is_file():
             raise RuntimeError("SDK did not generate required TUI and Q-Link resources")
         bin32, bin64 = built / plugin["file32"], built / plugin["file64"]
-        native = stage / "build/native" / (definition["slug"] + ".so")
+        native = stage / "build/native" / (sdk_catalog_slug(plugin["name"]) + ".so")
         if not bin32.is_file() or not bin64.is_file() or not native.is_file():
             raise RuntimeError("SDK did not produce native, ARM32 and ARM64 binaries")
         readelf = shutil.which("readelf") or shutil.which("arm-linux-gnueabihf-readelf")
