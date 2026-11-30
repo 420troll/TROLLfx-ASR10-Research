@@ -13,6 +13,9 @@
 #include <cmath>
 #include <cstdio>
 #include <limits>
+#include <mutex>
+#include <unordered_map>
+#include <utility>
 #if defined(TROLLFX_SIMULATOR_TRACE)
 #include <atomic>
 #endif
@@ -23,6 +26,25 @@ constexpr std::size_t kEventCapacity = EffectRegistry::kMaxFirmwareEvents;
 constexpr std::size_t kResampleHistory = 32;
 constexpr std::uint8_t kDefaultInputPort = 2;
 constexpr std::uint8_t kDefaultOutputPort = 1;
+
+using SharedCheckpoint = es5510_capture::State;
+std::mutex g_checkpoint_cache_mutex;
+std::unordered_map<std::string, std::weak_ptr<const SharedCheckpoint>> g_checkpoint_cache;
+
+std::shared_ptr<const SharedCheckpoint> find_checkpoint(const std::string& key) {
+    std::lock_guard<std::mutex> lock(g_checkpoint_cache_mutex);
+    const auto found = g_checkpoint_cache.find(key);
+    return found == g_checkpoint_cache.end() ? nullptr : found->second.lock();
+}
+
+std::shared_ptr<const SharedCheckpoint> publish_checkpoint(
+    const std::string& key, std::shared_ptr<const SharedCheckpoint> candidate) {
+    std::lock_guard<std::mutex> lock(g_checkpoint_cache_mutex);
+    auto& slot = g_checkpoint_cache[key];
+    if (auto existing = slot.lock()) return existing;
+    slot = candidate;
+    return candidate;
+}
 
 std::uint32_t expected_words(EffectId id) {
     switch (id) {
@@ -107,9 +129,9 @@ struct FactoryRuntime::Impl {
     struct Point { double time = 0.0; float left = 0.0f; float right = 0.0f; };
 
     ES5510 dsp;
-    // Parsed once during prepare/load. SDK reset() can run on the audio thread,
-    // so restoring this snapshot must not reopen the checkpoint or allocate.
-    es5510_capture::State factory_checkpoint;
+    // Immutable checkpoint state may be shared by instances of the same
+    // validated package. The DSP/DRAM itself remains instance-local.
+    std::shared_ptr<const es5510_capture::State> factory_checkpoint;
     EffectPackage package;
     EffectDescriptor descriptor;
     bool generic = false;
@@ -273,12 +295,25 @@ struct FactoryRuntime::Impl {
     }
 
     bool open_checkpoint() {
-        FILE* file = std::fopen(package.checkpoint_path.c_str(), "rb");
-        if (!file) { set_error(StatusCode::CaptureRejected, "cannot open private checkpoint"); return false; }
-        const bool ok = es5510_capture::read(file, factory_checkpoint);
-        std::fclose(file);
-        if (!ok) { set_error(StatusCode::CaptureRejected, "invalid or incomplete ES5510 checkpoint"); return false; }
-        if (!dsp.load_capture_after_pipeline_reset(factory_checkpoint)) {
+        std::string cache_key;
+        if (generic) {
+            cache_key = package.checkpoint_path + "|" + descriptor.run_checkpoint_sha256 + "|" +
+                std::to_string(package.active_program_words) + "|" +
+                std::to_string(package.factory_variation);
+            factory_checkpoint = find_checkpoint(cache_key);
+        } else factory_checkpoint.reset();
+        if (!factory_checkpoint) {
+            FILE* file = std::fopen(package.checkpoint_path.c_str(), "rb");
+            if (!file) { set_error(StatusCode::CaptureRejected, "cannot open private checkpoint"); return false; }
+            es5510_capture::State parsed;
+            const bool ok = es5510_capture::read(file, parsed);
+            std::fclose(file);
+            if (!ok) { set_error(StatusCode::CaptureRejected, "invalid or incomplete ES5510 checkpoint"); return false; }
+            auto candidate = std::make_shared<es5510_capture::State>(std::move(parsed));
+            factory_checkpoint = generic ? publish_checkpoint(cache_key, std::move(candidate))
+                                         : std::move(candidate);
+        }
+        if (!dsp.load_capture_after_pipeline_reset(*factory_checkpoint)) {
             set_error(StatusCode::CaptureRejected, "checkpoint state could not be applied to the prepared DSP");
             return false;
         }
@@ -463,8 +498,8 @@ bool FactoryRuntime::reset() {
     // This path is called by the SDK on the audio thread after state loading.
     // The checkpoint and its DRAM image were parsed during prepare(); restore
     // only copies into already-sized storage and performs no file or heap work.
-    if (s.factory_checkpoint.dram.size() != ES5510::DRAM_SIZE ||
-        !s.dsp.load_capture_after_pipeline_reset(s.factory_checkpoint)) {
+    if (!s.factory_checkpoint || s.factory_checkpoint->dram.size() != ES5510::DRAM_SIZE ||
+        !s.dsp.load_capture_after_pipeline_reset(*s.factory_checkpoint)) {
         s.loaded = false;
         // reset() may be called by the host on the audio thread. Do not format
         // or assign a std::string here, even on the exceptional path.
