@@ -60,7 +60,14 @@ and the source capture artifacts cited below.
   subtracts the decay byte. The remaining HALL writes are recalculated and
   remain constant across those two LFD edits. This resolves the specific
   boundary question only; it does not recover signed LFD display-to-raw
-  conversion or prove full-domain behavior.
+  conversion. A separate restored full-domain sweep did capture all 199
+  displayed labels and 396/396 host-write transitions, yielding 128 distinct
+  signed high-byte raw codes (−52…+75); 29 display labels resolve to different
+  raw codes depending on traversal direction. Positive-side packing follows
+  `min(LFD_raw, 0x7F−DECAY_raw)` in the tested contexts, with the DECAY byte
+  in the low byte of GPR `0x5B`. The older CPU-range trace is incomplete
+  (386/389 transition windows), and neither the negative quantizer nor its
+  edge arithmetic is fully recovered.
   Structured evidence: [`ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json`](ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json).
 
 ## Earlier family candidates and limits

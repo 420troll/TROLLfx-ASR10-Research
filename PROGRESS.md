@@ -1,10 +1,10 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 09:23 UTC
+Last updated: 2026-11-30 09:25 UTC
 Branch: `feature/common-production-engine-v1`
 Current task: preserve the completed current-source all-50 program-only batch, then continue original OS conversion-family recovery. The reset-corrected SDK build completed 50 native/ARM32/ARM64 packages in 1165.52 seconds with zero failures; all 50 package checksum inventories and source/slot bindings were independently verified. The generator is reproducible and supports slot selection, live progress and verified resume. The V2+V5 evidence analyzer reports signed transitions and multi-point pair invariants without promoting hypotheses.
-Latest pipeline implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest research checkpoint: `546fe05b4ac4d24029a0fcb00d79f3027a725e35`. The shared PHASER/FLANGER selector-0B lookup and COMP-RATIO selector-09 lookup findings, exact observed indices/values, ordered destinations, hashes and limits are now in [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json). The 84-transition analyzer and batch regression tests pass. See also [`FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md`](docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md).
-Next checkpoint: extract full lookup domains for PHASER/FLANGER RATE and COMP RATIO; complete matched HALL LFD decay-context evidence and ROM-47 handler confirmation if feasible.
+Latest pipeline implementation commit: `c78b7c98c5417e7ea6fe53f621f36e09b91ba8a9`; latest research checkpoint: `8f852df1491cc7e239f42cff2db125e3f8623a1e`. Follow-up reconciliation now adds the complete 396-transition restored HALL LFD sweep summary: 199 display labels, 128 signed raw codes, and 29 direction-dependent labels. Positive-side `0x5B` packing is bounded by `0x7F−DECAY_raw`; negative quantization remains unresolved. The CPU trace still misses 3/389 windows. Research is documented in [`ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json`](docs/ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json) with private evidence hashes; no raw capture payload is published.
+Next checkpoint: extract full lookup domains for PHASER/FLANGER RATE and COMP RATIO; then verify the outstanding negative LFD state conversion through existing trace evidence or one bounded targeted experiment.
 
 ## Status
 

@@ -20,10 +20,49 @@
     "complete_cpu_peripheral_checkpoint_restoration": false,
     "event_semantics": "ordered CPU host-write requests; timing is not DSP commit or first-operand consumption",
     "limits": [
-      "Only DECAY display 50 and LFD +6/+7 were tested.",
-      "No negative LFD mapping, full range, other variation, DSP commit timing or first operand consumption is established.",
-      "A DECAY 99 boundary follow-up is now present below; this confirms saturation only at the tested +6/+7 points."
+      "The bounded CPU instruction trace covers only DECAY display 50 and 99 with LFD +6/+7; it does not capture every transition in the full display sweep.",
+      "Negative raw bytes are signed and the display-to-raw quantizer is direction-sensitive; its exact conversion equation remains unresolved.",
+      "Other variations, DSP commit timing and first operand consumption are not established."
     ]
+  },
+  "full_range_sweep_summary": {
+    "capture_firmware": "ASR-10 OS 3.53",
+    "slot": 1,
+    "variation": 1,
+    "displayed_range": "-99 to +99",
+    "display_labels_observed": 199,
+    "host_write_transitions": 396,
+    "host_write_transitions_complete": 396,
+    "distinct_gpr_0x5b_high_byte_codes": 128,
+    "observed_signed_raw_domain": "-52 to +75",
+    "direction_dependent_display_labels": 29,
+    "baseline_decay_raw": "0x34",
+    "positive_side_observed_packing": {
+      "formula": "gpr_0x5b = (min(lfd_raw, 0x7f - decay_raw) << 16) | decay_raw",
+      "validated_decay_raw_points": ["0x34", "0x40", "0x7f"],
+      "scope": "positive LFD states only; negative-side signed conversion is not described by this formula"
+    },
+    "observed_points": [
+      {"display": "-1", "gpr_0x5b": "0xff0034", "direction_note": "observed signed byte -1"},
+      {"display": "0", "gpr_0x5b": "0x000034"},
+      {"display": "+6", "gpr_0x5b": "0x080034"},
+      {"display": "+7", "gpr_0x5b": "0x090034"},
+      {"display": "+59..+99", "gpr_0x5b": "0x4b0034", "direction_note": "positive upper plateau on upward traversal"},
+      {"display": "-99..about -40/-41", "gpr_0x5b": "0xcc0034", "direction_note": "negative lower plateau threshold varies with traversal direction"}
+    ],
+    "order_test": {
+      "control_sequence": "LFD +4->+5 and DECAY edits in both orders",
+      "decay_displays": [0, 50, 99],
+      "result": "final ordered HALL register group matched for both edit orders at all three tested DECAY settings"
+    },
+    "provenance": {
+      "restored_sweep_sha256": "60f6d446dc4c062a4b9dfb9fb2c825739da9f8d5ef5d09a02448208bdc413a87",
+      "restored_sweep_log_sha256": "c49bff4fb035d2ed5fc53f231ba187160266c8f5f6a802a997b647953feaa654",
+      "cpu_trace_sweep_sha256": "e1c51f9bf5ca926b3a6c25ea1dbd697c6d842deae5469abde1682154b772e381",
+      "cpu_trace_log_sha256": "878f885b556200f93126a131d5385bf841ac698a9bf5b5fbe68c232c57d42b57",
+      "cpu_trace_transition_coverage": "386/389; missing windows: to +99, to -99, final restore from -4"
+    },
+    "classification": "complete restored display/write sweep; host-write evidence, not complete CPU arithmetic trace or production/audio validation"
   },
   "dispatch_evidence": [
     {"slot": 1, "factory_name": "HALL REVERB", "variation": 1,
