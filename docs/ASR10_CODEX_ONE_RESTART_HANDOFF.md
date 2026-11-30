@@ -22,3 +22,16 @@ Build loadable Windows VST3 candidates early, with all recovered controls and ba
 
 ## Avoid duplicated work
 Read AGENTS.md, existing mapping evidence and local research before making new captures. Reuse the 50-slot discovery and handler index; private assets remain local. Check current Git status and worktree inventory before modifying anything. Do not repeat completed discovery or create new frameworks unless a concrete blocker warrants it. Do not silently replace original DSP with approximations.
+
+## Effect-complete development policy (user clarification)
+The development unit is a complete factory effect, not a single parameter. Recovering one parameter is a research milestone only. Do not advance the production effect queue or claim an effect is complete because a binary loads, a host Mix responds, or one mapped control works. Existing partial candidates remain available for early listening and targeted diagnosis, explicitly labeled incomplete.
+
+For each effect:
+- Inventory every original editable field, all applicable cross-referenced and shared controls, variations, modulation sources/destinations and ranges, units, defaults and dependencies. Distinguish structural selections from DSP parameters and host convenience controls. Document applicability and unknowns.
+- Recover the complete editable set from original firmware evidence, using existing captures and reusable handler families first. Keep exact/provisional/unmapped classifications; provisional mappings require evidence of destination and bounded domain. Never fabricate values or expose inert knobs as functional.
+- Implement the entire recovered set in the shared engine and generate both interfaces from the same definitions. Do not fork DSP by platform. Reconcile internal bus mixes, variation-dependent behavior and modulation functionality; host wet/dry is not an original parameter.
+- Deliver Windows VST3 listening candidates promptly, with an explicit list of any missing or provisional controls. A partial candidate can serve a specific diagnostic or user audition, but is not a finished effect and does not justify moving the production queue to another effect.
+- Complete the current effect, collect user acceptance feedback, correct defects, then perform Force acceptance and preserve the approved release. If a genuine research blocker prevents completion, record it precisely and obtain a queue decision rather than silently substituting another one-knob effect.
+- Batch-recover shared parameter families across slots when efficient, but track production readiness per complete effect. No repeated exhaustive automated release gates; quick build/load/safety checks and user listening first.
+
+Initial focus: ROM-08 FLANGER+REVERB, ROM-07 PHASER+REVERB, ROM-42 EQ+COMPRESSOR; do not rebuild approved versions unnecessarily. The current modulation controls have not produced measurable response in the reported offline stimulus, and their root cause is unresolved. Treat the complete original editable set and audible functionality as the target, not the current four mapped controls.
