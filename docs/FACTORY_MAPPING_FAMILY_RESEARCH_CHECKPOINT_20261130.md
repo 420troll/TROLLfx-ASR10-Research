@@ -33,10 +33,13 @@ and the source capture artifacts cited below.
   `0x0CCCCC`). A bounded runtime trace now shows ROM-42 selector `0x09` →
   handler `0xFFF97A0A`, which reads raw indices into 24-bit table
   `0xFFFB5972` and writes GPR `0x8B`; ROM-46 at 10:1 uses the same selector,
-  handler and table. ROM-42 4:1, 5:1 and 10:1 map from raw indices
-  `0x15/0x16/0x1B`. The matching ROM-47 anchors remain panel-only evidence.
-  This is a captured lookup, not a division formula or proof of full-domain
-  equivalence. Details and hashes are in
+  handler and table, and ROM-47 40:1 also uses that same path (`raw=0x21`,
+  output `0x033333`). ROM-42 4:1, 5:1 and 10:1 map from directly traced raw
+  indices `0x15/0x16/0x1B`. The 35-entry ROM-42 table now matches all 35
+  previously captured GPR outputs; unique inverse matches establish each
+  display-choice index in order. This is a captured discrete lookup, not a
+  division formula. The other 32 ROM-42 indices are inverse-matched, not each
+  directly traced from A6; the invalid-index guard remains unknown. Details and hashes are in
   [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json);
   cross-effect panel report: `/tmp/trollfx_ratio_cross_effect_4647.md`.
 - **ROM-07/08 PHASER/FLANGER RATE:** the previously missed dispatch window is
@@ -93,8 +96,9 @@ and are not 594 independent DSP controls.
 
 ## Next high-value work
 
-1. Correlate the COMP RATIO 35-choice domain with raw indices and extract the
-   complete `0xFFFB5972` table; add bounded ROM-47 handler evidence if possible.
+1. Investigate raw descriptor/display choice generation and any invalid-index
+   guard for the now-mapped 35-choice COMP RATIO table; ROM-47 runtime evidence
+   is established at 40:1, with other anchors still panel-only.
 2. Trace HALL LFD negative and positive display conversion from raw mutation
    through arithmetic at multiple DECAY values and both edit orders. Keep the
    DECAY-99 saturation result as a boundary-specific fact.

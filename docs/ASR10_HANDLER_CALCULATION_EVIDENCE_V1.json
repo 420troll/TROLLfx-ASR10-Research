@@ -74,8 +74,17 @@
         {"display": "5/1", "raw_index": "0x16", "table_address": "0xfffb599e", "coefficient": "0x199999"},
         {"display": "10/1", "raw_index": "0x1b", "table_address": "0xfffb59a8", "coefficient": "0x0ccccc"}
       ],
+      "full_selectable_domain_crosscheck": {
+        "raw_indices": "0..34",
+        "display_choices": 35,
+        "coefficient_outputs_match_prior_os_capture": "35/35",
+        "all_outputs_unique": true,
+        "all_inferred_indices_match_display_order": true,
+        "evidence_artifact": "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json"
+      },
       "cross_effect_runtime_confirmation": [
-        {"slot": 46, "factory_name": "DE-ESSER", "variation": 1, "display": "10/1", "raw_index": "0x1b", "coefficient": "0x0ccccc", "selector": "0x09", "handler_pc": "0xfff97a0a"}
+        {"slot": 46, "factory_name": "DE-ESSER", "variation": 1, "display": "10/1", "raw_index": "0x1b", "coefficient": "0x0ccccc", "selector": "0x09", "handler_pc": "0xfff97a0a"},
+        {"slot": 47, "factory_name": "DE-ESSER+REVERB", "variation": 1, "display": "40/1", "raw_index": "0x21", "coefficient": "0x033333", "selector": "0x09", "handler_pc": "0xfff97a0a"}
       ],
       "cross_effect_os_capture_anchors": [
         {"slot": 42, "factory_name": "EQ+COMPRESSOR", "display": "4/1", "coefficient": "0x1fffff"},
@@ -95,9 +104,9 @@
         "rom46_ten_restore": "10a99bd75ac23ed01134b5cce5c5498643cd125ff9a5e500821e5750cab016da"
       },
       "limitations": [
-        "Only three ROM42 choices and one ROM46 choice were correlated through the bounded runtime handler trace.",
-        "The 35-choice ROM42 display/register capture is preserved separately; remaining display-to-raw indices and full table extent are not yet established.",
-        "ROM47 has matching 4/5/10 display-to-register anchors but no bounded handler trace yet.",
+        "The remaining 32 ROM42 raw indices were recovered by unique inverse table-output match to the recorded OS values, not direct A6 capture for every choice.",
+        "ROM47 is directly traced through the shared handler/table at 40/1; its 4/5/10 anchors remain normal panel captures only.",
+        "The observed 35-entry selectable domain does not establish a firmware-side guard against invalid raw indices.",
         "Host write request path is confirmed; DSP commit timing and first microinstruction consumption are not included."
       ],
       "classification": "same selector, handler, table and coefficient values confirmed for ROM42 anchors and ROM46 at 10/1; broader cross-effect equivalence is not yet established"
