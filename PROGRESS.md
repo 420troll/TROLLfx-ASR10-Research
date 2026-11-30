@@ -1,15 +1,15 @@
 # Common Production Engine — Progress Tracker
 
-Last updated: 2026-11-30 03:01 UTC
+Last updated: 2026-11-30 03:02 UTC
 Current task: M3 common runtime cleanup and definition-driven batch compilation; no additional standalone effect development.
-Latest completed source commit: `57b52c9` (batch definition generation and machine-readable build plan); common SDK command orchestration is implemented and under checkpoint validation.
+Latest completed source commit: `8d99771` (shared SDK build invocation for all current standalone builders).
 Developer readiness: M1 COMPLETE for starting isolated Codex 2 integration after this documentation checkpoint is pushed.
 Hardware testing readiness: M2 COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) both passed user Force hardware testing.
 Production readiness: NOT READY; HALL and diagnostic code still remains in common ES5510 source.
 Current blockers: none for the hardware-approved builds. The diagnostics switch passes native runtime tests in both modes; no ARM plugin package has been rebuilt because approved packages must remain frozen. M3 still needs evidence-backed HALL runtime separation, common build/packaging orchestration, mapping schema growth, library-scale validation, and Force CPU/RSS measurements.
 Next planned task: connect plan entries to shared SDK staging/package orchestration, then split HALL-only runtime paths with regression coverage.
 Branch: `feature/common-production-engine-v1`
-Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`, `57b52c9`.
+Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`, `57b52c9`, `8d99771`.
 Working tree: source committed; immutable candidate artifacts are local and untracked under `force_plugin/dist/candidates/`.
 
 Percentages are estimates of each checkpoint's stated scope, not release-readiness scores.
@@ -49,7 +49,7 @@ Automatic parameter/UI registration and CPU optimization are useful next steps b
 
 - **M1 — Developer Ready: COMPLETE.** Codex 2 can begin isolated integration using the published provider/runtime/adapter contracts and `docs/CODEX2_HANDOFF.md`. HALL-specific and diagnostic cleanup is explicitly not represented as complete.
 - **M2 — Hardware Ready: COMPLETE.** User tested ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) on the Force and approved both; exact binaries, package archives, hashes and source tags are recorded.
-- **M3 — Production Ready: IN PROGRESS (55%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation, batch validation emits a machine-readable plan, and current builders use one SDK invocation helper. Production builds select a diagnostics-free trace/snapshot path and runtime tests pass in both modes. HALL isolation, plan-driven package orchestration, broader definitions and target CPU/RSS measurement remain.
+- **M3 — Production Ready: IN PROGRESS (56%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation, batch validation emits a machine-readable plan, and current builders use one SDK invocation helper. Production builds select a diagnostics-free trace/snapshot path and runtime tests pass in both modes. HALL isolation, plan-driven package orchestration, broader definitions and target CPU/RSS measurement remain.
 
 ## Current overall estimate
 
