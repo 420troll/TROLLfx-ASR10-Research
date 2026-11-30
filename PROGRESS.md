@@ -1,13 +1,13 @@
 # Common Production Engine — Progress Tracker
 
-Last updated: 2026-11-30 02:53 UTC
-Current task: M3 common runtime cleanup and definition-driven batch input generation; no additional standalone effect development.
-Latest completed source commit: `57b52c9` (batch definition generation and machine-readable build plan).
+Last updated: 2026-11-30 03:01 UTC
+Current task: M3 common runtime cleanup and definition-driven batch compilation; no additional standalone effect development.
+Latest completed source commit: `57b52c9` (batch definition generation and machine-readable build plan); common SDK command orchestration is implemented and under checkpoint validation.
 Developer readiness: M1 COMPLETE for starting isolated Codex 2 integration after this documentation checkpoint is pushed.
 Hardware testing readiness: M2 COMPLETE. ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) both passed user Force hardware testing.
 Production readiness: NOT READY; HALL and diagnostic code still remains in common ES5510 source.
 Current blockers: none for the hardware-approved builds. The diagnostics switch passes native runtime tests in both modes; no ARM plugin package has been rebuilt because approved packages must remain frozen. M3 still needs evidence-backed HALL runtime separation, common build/packaging orchestration, mapping schema growth, library-scale validation, and Force CPU/RSS measurements.
-Next planned task: connect the generated batch plan to a shared SDK build/package orchestrator, then split HALL-only runtime paths with regression coverage.
+Next planned task: connect plan entries to shared SDK staging/package orchestration, then split HALL-only runtime paths with regression coverage.
 Branch: `feature/common-production-engine-v1`
 Published checkpoints: `7132ab734bc7a2ed8471773d5cce4f71fd48ea00`, `705517d`, `832b9c3`, `dd5d68f`, `20f9fed`, `f38d434`, `57b52c9`.
 Working tree: source committed; immutable candidate artifacts are local and untracked under `force_plugin/dist/candidates/`.
@@ -27,7 +27,7 @@ Percentages are estimates of each checkpoint's stated scope, not release-readine
 | 9 | Effect definition schema | IN PROGRESS | 90% | `force_plugin/effect-definitions/schema-v1.json`; ROOM and SMALL PLATE definitions; `generate_effect_definition_batch.py` | Schema models registration range, evidence and page membership; batch validation rejects duplicate UIDs/slots and emits reproducible build inputs/plan. Add mapping/group/dependency schema and catalog coverage validation. |
 | 10 | Automatic parameter registration | IN PROGRESS | 65% | Generated `room_parameters_generated.hpp`, `small_plate_parameters_generated.hpp`; constructors consume these; `20f9fed` | Two existing plugin constructors now register from generated definitions. Generalize parameter metadata and validation to a generator-facing runtime contract, without generating DSP mapping code prematurely. |
 | 11 | Automatic touchscreen generation | IN PROGRESS | 75% | `generate_ui_from_definition.py`; both builders generate staged SDK input UI from definitions; `20f9fed` | ROOM and SMALL PLATE definition layouts validate. Add generated layout coverage checks across supported widget/page shapes. |
-| 12 | Automated compilation and packaging | IN PROGRESS | 88% | Existing definition-driven builders plus batch input/build-plan generator | Generated plan currently prepares inputs only. Builders still duplicate SDK/package orchestration; next extract a shared runner and connect each plan entry. |
+| 12 | Automated compilation and packaging | IN PROGRESS | 90% | `generate_effect_definition_batch.py`; shared `build_sdk_targets()` | Batch plan prepares definition inputs; all current builders now share SDK invocation/toolchain/diagnostic selection. Package stage/archive logic remains per candidate and the plan does not yet drive a full batch package. |
 | 13 | ROOM compatibility build | HARDWARE APPROVED | 100% | Candidate `0.2.0-candidate-19d01a164856-20261130T021128.394437Z`; ARM32 SHA `505744a29d9a772ef43d1d1f06e8116e2bff693b30dd0cd56cf7cf03d0faf06c`; UID `TRR3`; tag `asr10-room-shared-v0.2-hardware-approved` | User reports sound PASS and all parameters visible/working; package archive/hash recorded in `docs/HARDWARE_APPROVED_RELEASES.md`. |
 | 14 | SMALL PLATE full-range parameters | HARDWARE APPROVED (provisional fidelity) | 100% | Candidate `0.2.0-candidate-b01c7d358741-20261130T021333.135105Z`; ARM32 SHA `94375aa3eaa8e74108d57667a9a1fd771b7281e9438d1348a977d754f93acab7`; UID `TRP1`; tag `asr10-small-plate-v0.2-hardware-approved` | User reports sound PASS and all parameters visible/working. Extrapolations remain provisional versus OS fidelity; archive hashes are in the approval document. |
 | 15 | GitHub publication | COMPLETE | 100% | `origin/feature/common-production-engine-v1` points to `20f9fed`; approval tags and GitHub release archives published | Publish each next cohesive infrastructure checkpoint; package artifacts remain outside Git and are preserved in Releases/local archive. |
@@ -49,10 +49,10 @@ Automatic parameter/UI registration and CPU optimization are useful next steps b
 
 - **M1 — Developer Ready: COMPLETE.** Codex 2 can begin isolated integration using the published provider/runtime/adapter contracts and `docs/CODEX2_HANDOFF.md`. HALL-specific and diagnostic cleanup is explicitly not represented as complete.
 - **M2 — Hardware Ready: COMPLETE.** User tested ROOM Shared V0.2 (`TRR3`) and SMALL PLATE V0.2 (`TRP1`) on the Force and approved both; exact binaries, package archives, hashes and source tags are recorded.
-- **M3 — Production Ready: IN PROGRESS (53%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation, and a batch tool validates them and produces a machine-readable build plan. Production builders select a diagnostics-free trace/snapshot path and runtime tests pass in both modes. HALL isolation, SDK batch orchestration, broader definition coverage and target CPU/RSS measurement remain.
+- **M3 — Production Ready: IN PROGRESS (55%).** The shared runtime path and RT reset safety work. ROOM/SMALL PLATE definitions drive registration and touchscreen generation, batch validation emits a machine-readable plan, and current builders use one SDK invocation helper. Production builds select a diagnostics-free trace/snapshot path and runtime tests pass in both modes. HALL isolation, plan-driven package orchestration, broader definitions and target CPU/RSS measurement remain.
 
 ## Current overall estimate
 
-**Approximately 74% complete** for the requested Common Production Engine V1 scope. M1 and M2 are complete. Definition-driven registration/UI feeds two existing effect build paths, a batch plan is generated from those definitions, and research trace setup is excluded from plugin builds. M3 still needs HALL runtime separation, unified packaging, scalable mapping definitions, and CPU/memory evidence.
+**Approximately 75% complete** for the requested Common Production Engine V1 scope. M1 and M2 are complete. Definition-driven registration/UI feeds two existing effect build paths, a batch plan and shared SDK command path are in place, and research trace setup is excluded from plugin builds. M3 still needs HALL runtime separation, plan-driven packaging, scalable mapping definitions, and CPU/memory evidence.
 
 Estimated remaining effort: roughly **3–6 focused engineering days**, chiefly for runtime separation, definition-driven generation, batch build/package tooling and production measurements.

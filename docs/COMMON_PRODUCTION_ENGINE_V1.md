@@ -84,6 +84,8 @@ python3 force_plugin/tools/generate_effect_definition_batch.py \
 
 The current repository has two definitions (ROOM Shared and SMALL PLATE). The batch outputs match their checked-in UI semantics and generated parameter headers. The plan is an input-preparation step, not yet an SDK compile/package orchestrator; extending it across more algorithms depends on adding reviewed definitions and a standardized DSP mapping interface.
 
+All standalone builders now use `build_release.build_sdk_targets()` for the SDK all-target invocation, toolchain selection and production diagnostics define. This reduces duplicated command assembly and keeps future builders on the same compile policy. The helper was command-tested for GCC, Zig, and Zig's Python launcher; no effect package was rebuilt for this change.
+
 Focused runtime test:
 
 ```sh

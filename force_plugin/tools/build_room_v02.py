@@ -4,7 +4,8 @@ import argparse, datetime, hashlib, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from build_release import (ROOT, digest, run, discover_sdk, discover_toolchain,
     make_patched_sdk_overlay, readelf_info, create_checksums, create_zip, git_value,
-    immutable_candidate_path, unassign_hardware_qlinks, validate_vst_id_registry)
+    immutable_candidate_path, unassign_hardware_qlinks, validate_vst_id_registry,
+    build_sdk_targets)
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--sdk'); ap.add_argument('--toolchain',choices=('auto','zig','gcc'),default='auto'); ap.add_argument('--no-zip',action='store_true'); a=ap.parse_args()
@@ -24,10 +25,7 @@ def main():
         for rel in ['src/es5510.h','src/es5510_capture.h','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','include/trollfx/es5510_room_v01_maps.hpp','include/trollfx/es5510_room_v02_mappings.hpp','include/trollfx/es5510_hall_decay_control.hpp']:
             dst=stage/'src'/(Path(rel).name if rel.startswith('src/') else 'trollfx/'+Path(rel).name); dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dst)
         shutil.copy2(ROOT/'include/trollfx/stereo_insert_adapter.hpp',stage/'src/trollfx/stereo_insert_adapter.hpp')
-        cmd=[sys.executable,sdk/'tools/build.py',stage,'--target','all','--toolchain',('gcc' if tc['kind']=='gcc' else 'zig')]
-        cmd += ['--define','TROLLFX_ENABLE_ES5510_DIAGNOSTICS=0']
-        if tc['kind'] in ('zig','zig-python'): cmd+=['--zig',tc['arg']]
-        b=run(cmd,cwd=sdk,env=tc['env']); print(b.stdout,end='')
+        b=build_sdk_targets(sdk,stage,tc); print(b.stdout,end='')
         built=stage/'build'/folder; tui=built/'Plugin Skins/TUI.json'; qlinks=built/'Plugin Skins/Q-Links.json'
         if not tui.is_file() or not qlinks.is_file(): raise RuntimeError('SDK-generated skin missing TUI or Q-Links')
         run([sys.executable,ROOT/'force_plugin/tools/layout_room_v02_skin.py',tui],cwd=ROOT)
