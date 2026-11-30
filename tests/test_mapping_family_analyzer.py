@@ -97,9 +97,28 @@ def main() -> int:
     delay_use = handlers["dsp_first_use_followups"][0]
     assert [x["address_delta_words"] for x in delay_use["effects"]] == [30, 44]
     assert [x["pc_0b_operation"] for x in delay_use["effects"]] == ["READ,A_DELAY", "READ,A_DELAY"]
-    delay_calcs = [x for x in handlers["calculations"] if x["slot"] in {4, 5, 25}]
+    delay_calcs = [x for x in handlers["calculations"]
+                   if (x["slot"], x.get("control")) in {
+                       (4, "BS1 TIME L"), (5, "BS1 TIME L"), (25, "DLY1 TIME"),
+                       (33, "DLY TIME L")}]
     assert [(x["slot"], x["selector"], x["handler_pc"]) for x in delay_calcs] == [
-        (4, "0x07", "0xfff979cc"), (5, "0x06", "0xfff979e0"), (25, "0x07", "0xfff979cc")]
+        (4, "0x07", "0xfff979cc"), (5, "0x06", "0xfff979e0"),
+        (25, "0x07", "0xfff979cc"), (33, "0x07", "0xfff979cc")]
+    multitap_delay = next(x for x in delay_calcs if x["slot"] == 25)
+    smooth_delay = next(x for x in delay_calcs if x["slot"] == 33)
+    assert multitap_delay["operation_arguments"] == {"destination_gpr": "0x1f", "addend": 8}
+    assert smooth_delay["operation_arguments"] == {"destination_gpr": "0x3f", "addend": 8}
+    assert [x["value24"] for x in smooth_delay["samples"]] == ["0x2bfb00", "0x2c1900", "0x2bfb00"]
+    feedback = next(x for x in handlers["calculations"]
+                    if x["slot"] == 4 and x["control"] == "BUS1 FEEDBACK")
+    assert feedback["selector"] == "0x19" and feedback["handler_pc"] == "0xfff9789c"
+    assert feedback["full_domain_evidence"]["up_down_equal_values"] == "70/98; direction/history-dependent states exist"
+    scalar = next(x for x in handlers["shared_handler_families"]
+                  if x["family_id"] == "selector-10-scalar-gpr-write")
+    assert scalar["handler_pc"] == "0xfff97a86"
+    assert {x["slot"] for x in scalar["observations"]} == {11, 12, 27}
+    assert all(x["commit_and_first_dsp_use"]["value_matches_commit"]
+               for x in scalar["observations"])
     print("MAPPING_FAMILY_ANALYZER_TEST_PASS signed24=wrap-safe order=preserved lookup_entries=100+35 groups_hypotheses_only=true")
     return 0
 

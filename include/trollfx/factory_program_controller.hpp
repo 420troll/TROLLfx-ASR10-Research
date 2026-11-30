@@ -5,15 +5,39 @@
 
 #include <array>
 #include <atomic>
+#include <string_view>
 
 namespace trollfx::es5510 {
 
-// Plays a validated factory algorithm at its captured settings with a stereo
-// insert Mix control. It intentionally rejects all DSP parameter IDs until a
-// reviewed mapping is supplied by an effect-specific controller.
+// Build-time generated, immutable mapping data. Tables preserve the exact
+// ordered host-write group captured from the original OS. An absent mapping
+// remains unavailable; the runtime never interprets JSON or firmware code.
+struct FactoryMappedPoint {
+    std::int32_t value = 0;
+    std::string_view label{};
+    std::array<ParameterPoint::RegisterWrite, 4> writes{};
+    std::uint8_t write_count = 0;
+};
+
+struct FactoryMappedParameter {
+    std::string_view id{};
+    std::string_view label{};
+    std::string_view units{};
+    std::int32_t minimum = 0;
+    std::int32_t maximum = 0;
+    std::int32_t default_value = 0;
+    const FactoryMappedPoint* points = nullptr;
+    std::size_t point_count = 0;
+};
+
+// Plays a validated factory algorithm with host stereo Mix. The default
+// constructor is Mix-only; the mapped constructor accepts immutable
+// build-time-generated parameter tables and applies their ordered groups.
 class FactoryProgramController final : public EffectController {
 public:
     FactoryProgramController();
+    FactoryProgramController(const FactoryMappedParameter* mappings,
+                             std::size_t mapping_count);
     ~FactoryProgramController() override;
     FactoryProgramController(FactoryProgramController&&) noexcept;
     FactoryProgramController& operator=(FactoryProgramController&&) noexcept;

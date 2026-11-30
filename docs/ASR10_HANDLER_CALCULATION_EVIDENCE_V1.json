@@ -24,6 +24,55 @@
       "slot": 4,
       "factory_name": "DUAL DELAYS",
       "variation": 1,
+      "control": "BUS1 FEEDBACK",
+      "selector": "0x19",
+      "selector_table_offset": "0x64",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff9789c",
+      "operation_arguments": {
+        "destination_gpr": "0x06"
+      },
+      "handler_operation": "assemble three bytes read from (A6) into 24-bit value; negate modulo 24 bits; write operation-stream destination",
+      "matched_transition": [
+        {
+          "display": 50,
+          "gpr": "0x06",
+          "value24": "0xbfbfc0"
+        },
+        {
+          "display": 51,
+          "operand_bytes": [
+            "0x41",
+            "0x41",
+            "0x41"
+          ],
+          "gpr": "0x06",
+          "value24": "0xbebebf"
+        },
+        {
+          "display": 50,
+          "gpr": "0x06",
+          "value24": "0xbfbfc0"
+        }
+      ],
+      "full_domain_evidence": {
+        "display_range": "0..99",
+        "stable_gpr_0x06_changes": "98/98 transitions",
+        "up_down_equal_values": "70/98; direction/history-dependent states exist"
+      },
+      "separate_transient": {
+        "gpr": "0x7f",
+        "behavior": "long ramp burst appears only in initial activation/edit window and settles at 0x7fff00; absent during matched steady-state 50<->51 edits",
+        "cause": "unresolved; not attributed to feedback mapping"
+      },
+      "private_trace_sha256": "a7f15132ead5a1c57016143a47ca3fce9b78c1b6717b871c66740368a40f26b3",
+      "private_sweep_sha256": "d1b3bdd5dec5706b396840fe14d1dae62ed5929f5c7531c8718b0a74aa75d3b3",
+      "classification": "handler negation primitive recovered at one reversible point; full UI-to-operand conversion remains direction-sensitive and unverified"
+    },
+    {
+      "slot": 4,
+      "factory_name": "DUAL DELAYS",
+      "variation": 1,
       "control": "BS1 TIME L",
       "display_range_documented": "not established by this experiment",
       "selector": "0x07",
@@ -130,6 +179,45 @@
         "Only 575/576 ms and exact restoration were traced.",
         "Range limits, overflow, nonzero offsets outside this operation and DSP first use remain unverified."
       ]
+    },
+    {
+      "slot": 33,
+      "factory_name": "SMOOTH DELAYS",
+      "variation": 1,
+      "control": "DLY TIME L",
+      "display_unit": "milliseconds",
+      "selector": "0x07",
+      "selector_table_offset": "0x1c",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979cc",
+      "operation_arguments": {
+        "destination_gpr": "0x3f",
+        "addend": 8
+      },
+      "executed_arithmetic": "signed input * 30; add operation-stream addend 8; add 1; shift left 8",
+      "samples": [
+        {
+          "display_ms": 375,
+          "gpr": "0x3f",
+          "value24": "0x2bfb00"
+        },
+        {
+          "display_ms": 376,
+          "gpr": "0x3f",
+          "value24": "0x2c1900"
+        },
+        {
+          "display_ms": 375,
+          "gpr": "0x3f",
+          "value24": "0x2bfb00"
+        }
+      ],
+      "classification": "same selector/handler as ROM-04 and ROM-25; operation-stream destination and addend parameterize the calculation; verified reversible adjacent anchors",
+      "private_trace_sha256": "881806f2cbdcc9f8b78d2ed8006253bcd3905f74d73493a5e48b8bc5f092deca",
+      "limitations": [
+        "Only 375/376 ms and exact restoration were traced.",
+        "Range limits, overflow, other variations and DSP first use remain unverified."
+      ]
     }
   ],
   "dsp_first_use_followups": [
@@ -188,7 +276,155 @@
       ]
     }
   ],
+  "unresolved_delay_controls": [
+    {
+      "slot": 38,
+      "factory_name": "8-VOICE CHOR",
+      "variation": 1,
+      "control": "DELAY REGEN",
+      "display_transition": "47->48->47",
+      "gpr": "0x89",
+      "values24": [
+        "0xc2c2c3",
+        "0xc1c1c2",
+        "0xc2c2c3"
+      ],
+      "matched_idle_host_writes": 0,
+      "selector_handler": "not captured",
+      "full_range": "not captured",
+      "private_evidence_sha256": "c58b722c42d145a0330031cd081f0815b8d623fe4336644a6c11566bdff41101",
+      "classification": "independent reversible register point; do not equate with ROM-04 BUS1 FEEDBACK"
+    }
+  ],
   "shared_handler_families": [
+    {
+      "family_id": "selector-10-scalar-gpr-write",
+      "firmware": "ASR-10 OS 3.53",
+      "selector": "0x10",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a86",
+      "operation_stream_pattern": "0x10RR00FF; RR selects target GPR",
+      "observations": [
+        {
+          "slot": 11,
+          "factory_name": "CMP+DIST+REV",
+          "variation": 1,
+          "control": "DIST GAIN IN",
+          "display_transition": "75->76->75",
+          "operation": "0x108f00ff",
+          "gpr": "0x8f",
+          "values24": [
+            "0x347200",
+            "0x35fa00",
+            "0x347200"
+          ],
+          "commit_and_first_dsp_use": {
+            "pc": "0x2e",
+            "operation": "mac_right",
+            "value_matches_commit": true
+          }
+        },
+        {
+          "slot": 12,
+          "factory_name": "DIST+CHO+REV",
+          "variation": 1,
+          "control": "DIST GAIN IN",
+          "display_transition": "80->81->80",
+          "operation": "0x100500ff",
+          "gpr": "0x05",
+          "values24": [
+            "0x402700",
+            "0x420600",
+            "0x402700"
+          ],
+          "commit_and_first_dsp_use": {
+            "pc": "0x05",
+            "operation": "ram_offset",
+            "value_matches_commit": true
+          }
+        },
+        {
+          "slot": 27,
+          "factory_name": "VCF+DISTORT",
+          "variation": 1,
+          "control": "DIST LEVEL IN",
+          "display_transition": "0->1->0",
+          "operation": "0x10a200ff",
+          "gpr": "0xa2",
+          "values24": [
+            "0x000000",
+            "0x000b00",
+            "0x000000"
+          ],
+          "commit_and_first_dsp_use": {
+            "pc": "0x0f",
+            "operation": "mac_right",
+            "value_matches_commit": true
+          }
+        }
+      ],
+      "related_slot_families_observed": {
+        "distortion_gain_or_level": [
+          11,
+          12,
+          13,
+          27
+        ],
+        "guitar_amp_levels": [
+          28,
+          29,
+          30
+        ],
+        "other_mixed_effect_selector_10_uses": [
+          13,
+          22,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          33,
+          34,
+          35,
+          36,
+          40
+        ]
+      },
+      "private_report_sha256": "c5067f47dd2f021f7aa447ec4f0018c5d680d3ec03e992c624728e30ce35e7dd",
+      "private_transaction_sha256": {
+        "rom11": "e399b58ac6d5009c73a5510620b91de6bb9898bac3ddaab9dbac833c8b3134c0",
+        "rom12": "e36364b16113fd72c6f43d53e95aa1763d2f5865fc81dab554d8ed120001880d",
+        "rom27": "a9260aacc35875d87695b9672566c97c44395286246c9c58bb1a429349638041"
+      },
+      "downstream_conversion_paths": [
+        {
+          "slot": 27,
+          "path": "0xFFF97A86 descriptor A2 -> indirect callback 0xFFF97662 -> local callback path -> emitter argument 0x00000B00 -> GPR 0xA2",
+          "commit_frame": 2336714,
+          "first_dsp_use_frame": 2336715,
+          "first_dsp_use_pc": "0x0f"
+        },
+        {
+          "slot": 11,
+          "path": "0xFFF97A86 descriptor byte 0x61 -> 0xFFF884BE -> FFB0BC/FFB392 RAM/ROM table-driven path -> GPR 0x8F",
+          "commit_frame": 1602581,
+          "first_dsp_use_frame": 1602582,
+          "first_dsp_use_pc": "0x2e"
+        },
+        {
+          "slot": 12,
+          "path": "not traced at arithmetic/callback level"
+        }
+      ],
+      "classification": "shared selector and entry handler, but effect-specific callback/helper branches and no shared coefficient conversion formula established",
+      "limitations": [
+        "Only one adjacent UI step per effect was inspected.",
+        "The handler's calculation versus caller/operation-stream supplied value division is not yet understood.",
+        "Full domains, audio response, and other variations remain unverified."
+      ]
+    },
     {
       "family_id": "selector-09-eq-bass-frequency-pair",
       "firmware": "ASR-10 OS 3.53",

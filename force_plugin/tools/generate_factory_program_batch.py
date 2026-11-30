@@ -8,6 +8,7 @@ identities and therefore belongs in a local build directory, never Git.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -62,6 +63,10 @@ def parse_index(index: Path) -> list[dict]:
             if sha(artifact) != expected:
                 raise ValueError(f"provider index digest mismatch for slot {slot}")
         metadata = json.loads(manifest.read_text(encoding="utf-8"))
+        schedule_rows = list(csv.DictReader(schedule.open(encoding="utf-8", newline="")))
+        final_register_values: dict[str, int] = {}
+        for event in schedule_rows:
+            final_register_values[event["gpr"].lower().removeprefix("0x")] = int(event["value24"], 16)
         routing = metadata.get("serial_route", {})
         package_files = metadata.get("files", {})
         schedule_meta = metadata.get("firmware_schedule", {})
@@ -92,13 +97,14 @@ def parse_index(index: Path) -> list[dict]:
             "input_port": int(inputs[0]), "output_port": int(outputs[0]),
             "event_count": int(cols[14]),
             "package_manifest_sha256": cols[7],
+            "factory_register_defaults": final_register_values,
         }
     if sorted(rows) != list(range(1, 51)):
         raise ValueError(f"provider index must contain slots 1..50 exactly once; got {sorted(rows)}")
     return [rows[n] for n in range(1, 51)]
 
 
-def make_target(effect: dict) -> dict:
+def make_target(effect: dict, mapped: dict | None = None) -> dict:
     slot = effect["slot"]
     uid = f"F{slot:03d}"
     safe = re.sub(r"[^a-z0-9]+", "-", effect["name"].lower()).strip("-")
@@ -106,7 +112,7 @@ def make_target(effect: dict) -> dict:
     if len(product.encode("ascii")) > 31:
         raise ValueError(f"VST name exceeds 31 bytes: {product}")
     folder = f"TROLLfx - VST - {product}"
-    return {**effect, "uid": uid, "product": product, "folder": folder,
+    result = {**effect, "uid": uid, "product": product, "folder": folder,
             "slug": f"rom-{slot:02d}-{safe}", "mix_default_percent": 35.0,
             "controls": [{"id": "mix", "label": "Mix", "min": 0,
                           "max": 100, "default": 35, "units": "%",
@@ -114,6 +120,51 @@ def make_target(effect: dict) -> dict:
             "touchscreen": {"pages": [{"name": "EFFECT", "controls": ["Mix"]}]},
             "dsp_parameters_exposed": 0,
             "controller": "trollfx::es5510::FactoryProgramController"}
+    if mapped:
+        controls = mapped["controls"]
+        if mapped["factory_name"] != effect["name"]:
+            raise ValueError(f"slot {slot} mapped definition effect name does not match validated package identity")
+        if mapped["factory_variation"] != effect["variation"]:
+            raise ValueError(f"slot {slot} mapped controls target a different factory variation")
+        for control in controls:
+            mapping = control.get("mapping", {})
+            source = Path(mapping.get("source_artifact", ""))
+            if not source.is_file() or sha(source) != mapping.get("source_sha256"):
+                raise ValueError(f"slot {slot} mapping provenance hash mismatch for {control.get('id')}")
+            if mapping.get("type") != "exact-lookup":
+                raise ValueError(f"slot {slot} uses an unsupported build-time mapping type")
+            points = mapping.get("points", [])
+            if len(points) != control["maximum"] - control["minimum"] + 1:
+                raise ValueError(f"slot {slot} mapping domain is incomplete")
+            if [p.get("value") for p in points] != list(range(control["minimum"], control["maximum"] + 1)):
+                raise ValueError(f"slot {slot} mapping points are not a contiguous ordered domain")
+            if not control["minimum"] <= control["default"] <= control["maximum"]:
+                raise ValueError(f"slot {slot} mapped default is outside the supported range")
+            for point in points:
+                writes = point.get("writes", [])
+                if not writes or len(writes) > 4 or any(not 0 <= int(w["gpr"]) < 0xc0
+                        or not 0 <= int(w["value24"]) <= 0xffffff for w in writes):
+                    raise ValueError(f"slot {slot} has an invalid ordered register group")
+            factory_defaults = effect.get("factory_register_defaults", {})
+            default_point = points[control["default"] - control["minimum"]]
+            for write in default_point["writes"]:
+                register = f"{int(write['gpr']):02x}"
+                if factory_defaults.get(register) != int(write["value24"]):
+                    raise ValueError(f"slot {slot} default for {control['id']} disagrees with validated factory schedule GPR {register}")
+        result.update({"uid": mapped["uid"], "product": mapped["product"],
+            "folder": f"TROLLfx - VST - {mapped['product']}",
+            "slug": f"rom-{slot:02d}-{safe}", "version": mapped["version"],
+            "controls": controls + [{"id":"mix","label":"Mix","minimum":0,
+                "maximum":100,"default":35,"units":"%","kind":"float",
+                "widget":"knob","evidence":"host-mix"}],
+            "touchscreen":{"pages":[{"name":"EFFECT","controls":[c["label"] for c in controls]+["Mix"]}]},
+            "dsp_parameters_exposed":len(controls),
+            "controller":"trollfx::es5510::FactoryProgramController",
+            "mapping_evidence":"original-os-complete-lookup-domain",
+            "mapping_provenance":mapped})
+        if len(result["product"].encode("ascii")) > 31:
+            raise ValueError(f"VST name exceeds 31 bytes: {result['product']}")
+    return result
 
 
 def write_target(target: dict, out: Path) -> None:
@@ -121,7 +172,7 @@ def write_target(target: dict, out: Path) -> None:
     slot = target["slot"]
     uid = target["uid"]
     (out / "definition.json").write_text(json.dumps(target, indent=2) + "\n", encoding="utf-8")
-    plugin = {"name": target["product"], "manufacturer": "TROLLfx", "version": "0.1.0",
+    plugin = {"name": target["product"], "manufacturer": "TROLLfx", "version": target.get("version", "0.1.0"),
               "format": "vst2", "kind": "effect", "uid": target["uid"],
               "numInputs": 2, "numOutputs": 2, "category": "Effect",
               "file32": f"VST/{target['slug']}-arm32.so",
@@ -129,8 +180,10 @@ def write_target(target: dict, out: Path) -> None:
               "description": "Experimental original factory-program playback with host stereo Mix. No unverified DSP parameters are exposed.",
               "license": "GPL-3.0-only", "releaseChannel": "experimental"}
     (out / "plugin.json").write_text(json.dumps(plugin, indent=2) + "\n", encoding="utf-8")
+    ui_controls = [{"param": c["label"], "widget": c.get("widget", "knob"), "overlay": "knob"}
+                   for c in target["controls"]]
     (out / "ui.json").write_text(json.dumps({"kit": {"theme": "amber", "accent": "ffcf8b32"},
-        "pages": [{"name": "EFFECT", "controls": [{"param": "Mix", "widget": "knob", "overlay": "knob"}]}]},
+        "pages": [{"name": "EFFECT", "controls": ui_controls}]},
         indent=2) + "\n", encoding="utf-8")
     identity = (f"    {target['slot']}, {cpp_string(target['name'])}, "
                 f"{cpp_string(target['program_sha256'])}, {target['active_words']}, "
@@ -141,19 +194,60 @@ def write_target(target: dict, out: Path) -> None:
         'const FactoryEffectIdentity kFactoryIdentity{\n' + identity +
         '\n};\nFactoryPackageProvider make_factory_provider() { return FactoryPackageProvider(kFactoryIdentity); }\n',
         encoding="utf-8")
+    mapped_controls = target["controls"][:-1] if target.get("mapping_provenance") else []
+    generated_mapping_header = '#pragma once\n#include "trollfx/factory_program_controller.hpp"\n#include <array>\n#include <string_view>\nnamespace generated_factory_mapping {\n'
+    mapping_arrays = []
+    mapping_specs = []
+    for ci, control in enumerate(mapped_controls):
+        points = control["mapping"]["points"]
+        rows = []
+        for point in points:
+            writes = point["writes"]
+            write_init = ", ".join(f"{{{int(w['gpr'])}, 0x{int(w['value24']):06x}u}}" for w in writes)
+            rows.append(f'    {{{point["value"]}, {cpp_string(str(point.get("label", point["value"])))}, {{{{{write_init}}}}}, {len(writes)}}}')
+        mapping_arrays.append(f'inline constexpr std::array<trollfx::es5510::FactoryMappedPoint, {len(rows)}> kPoints{ci}{{{{\n' + ",\n".join(rows) + "\n}};\n")
+        mapping_specs.append(f'    {{{cpp_string(control["id"])}, {cpp_string(control["label"])}, {cpp_string(control.get("units", ""))}, {control["minimum"]}, {control["maximum"]}, {control["default"]}, kPoints{ci}.data(), kPoints{ci}.size()}}')
+    if mapping_specs:
+        generated_mapping_header += "\n".join(mapping_arrays)
+        generated_mapping_header += 'inline constexpr std::array<trollfx::es5510::FactoryMappedParameter, ' + str(len(mapping_specs)) + '> kMappings{{\n' + ",\n".join(mapping_specs) + "\n}};\n"
+    else:
+        generated_mapping_header += 'inline constexpr std::array<trollfx::es5510::FactoryMappedParameter, 0> kMappings{};\n'
+    generated_mapping_header += '} // namespace generated_factory_mapping\n'
+    (out / "FactoryMappedParameters.hpp").write_text(generated_mapping_header, encoding="utf-8")
+    registration_lines = []
+    for c in mapped_controls:
+        if c.get("kind") == "enumeration":
+            choices = ", ".join(cpp_string(str(p.get("label", p["value"])))
+                                  for p in c["mapping"]["points"])
+            registration_lines.append(
+                f'addParam(mpc::choiceParam({cpp_string(c["id"])}, {cpp_string(c["label"])}, '
+                f'std::vector<std::string>{{{choices}}}, {c["default"]}));')
+        else:
+            registration_lines.append(
+                f'addParam(mpc::intParam({cpp_string(c["id"])}, {cpp_string(c["label"])}, '
+                f'{c["minimum"]}, {c["maximum"]}, {c["default"]}, {cpp_string(c.get("units", ""))}));')
+    process_parameter_lines = [
+        f'controller_.setParameter({cpp_string(c["id"])}, getInt({i}));'
+        for i, c in enumerate(mapped_controls)]
     source = f'''#include "mpc_plugin.h"
 #include "trollfx/factory_program_controller.hpp"
 #include "FactoryPackageProvider.h"
+#include "FactoryMappedParameters.hpp"
 #include <algorithm>
 #include <cmath>
 #include <string>
+#include <vector>
 FactoryPackageProvider make_factory_provider();
 class FactoryProgramPlugin final : public mpc::Plugin {{
+    static constexpr int kMappedCount = {len(mapped_controls)};
+    static constexpr int kMixIndex = kMappedCount;
     static mpc::PluginInfo info() {{ mpc::PluginInfo p; p.name={cpp_string(target['product'])};
         p.vendor="TROLLfx"; p.uniqueId=MPC_FOURCC('{uid[0]}','{uid[1]}','{uid[2]}','{uid[3]}');
         p.version=100; p.isInstrument=false; p.numInputs=2; p.numOutputs=2; return p; }}
 public:
-    FactoryProgramPlugin() : mpc::Plugin(info()), provider_(make_factory_provider()) {{
+    FactoryProgramPlugin() : mpc::Plugin(info()), provider_(make_factory_provider()),
+        controller_(generated_factory_mapping::kMappings.data(), generated_factory_mapping::kMappings.size()) {{
+        {' '.join(registration_lines)}
         addParam(mpc::floatParam("mix", "Mix", 0.0f, 100.0f, 35.0f, "%", 0));
     }}
     void prepare(double rate, int) override {{ ready_=provider_.package() && controller_.prepare(*provider_.package(), rate); }}
@@ -161,9 +255,18 @@ public:
     // cached factory checkpoint and clear stream history without file access.
     void reset() override {{ ready_=ready_ && controller_.reset(); }}
     bool formatValue(int i, float plain, std::string& out) override {{
-        if(i!=0) {{ return false; }}
-        out=std::to_string(static_cast<int>(std::lround(plain)))+"%";
-        return true;
+        if (i == kMixIndex) {{ out=std::to_string(static_cast<int>(std::lround(plain)))+"%"; return true; }}
+        const int value=static_cast<int>(std::lround(plain));
+        for(std::size_t p=0;p<generated_factory_mapping::kMappings.size();++p) {{
+            if(i!=static_cast<int>(p)) continue;
+            const auto& m=generated_factory_mapping::kMappings[p];
+            if(value<m.minimum||value>m.maximum) return false;
+            const auto& point=m.points[value-m.minimum];
+            if(!point.label.empty()) out=std::string(point.label);
+            else out=std::to_string(value)+(m.units.empty()?std::string():" "+std::string(m.units));
+            return true;
+        }}
+        return false;
     }}
     void process(mpc::ProcessContext& c) override {{
         if(!ready_) {{
@@ -174,7 +277,7 @@ public:
             }}
             return;
         }}
-        controller_.setMix(get(0));
+        {' '.join(process_parameter_lines)} controller_.setMix(get(kMixIndex));
         const float* in[2]={{c.inputs?c.inputs[0]:nullptr,c.inputs?c.inputs[1]:nullptr}};
         float* out[2]={{c.outputs?c.outputs[0]:nullptr,c.outputs?c.outputs[1]:nullptr}};
         controller_.process(in,out,static_cast<std::size_t>(std::max(0,c.numFrames)));
@@ -185,7 +288,7 @@ private:
     bool ready_=false;
 }};
 #ifndef TROLLFX_FORCE_PLUGIN_TEST
-namespace {{ void set_parameter(AEffect* e,VstInt32 i,float v) {{ if(e&&e->object&&i==0&&std::isfinite(v))
+namespace {{ void set_parameter(AEffect* e,VstInt32 i,float v) {{ if(e&&e->object&&i>=0&&i<static_cast<FactoryProgramPlugin*>(e->object)->numParams()&&std::isfinite(v))
     static_cast<FactoryProgramPlugin*>(e->object)->setNormalised(i,v); }} }}
 extern "C" MPC_EXPORT AEffect* VSTPluginMain(audioMasterCallback host) {{
     if(host!=nullptr&&host(nullptr,audioMasterVersion,0,0,nullptr,0.0f)==0) return nullptr;
@@ -218,8 +321,16 @@ def main() -> int:
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--registry", type=Path,
                     default=Path(__file__).resolve().parents[1] / "VST_ID_REGISTRY.json")
+    ap.add_argument("--mapped-controls", type=Path,
+                    default=Path(__file__).resolve().parents[1] / "effect-definitions/mapped-factory-controls-v1.json")
     args = ap.parse_args()
-    effects = [make_target(row) for row in parse_index(args.provider_index)]
+    mapped_data = json.loads(args.mapped_controls.read_text(encoding="utf-8")) if args.mapped_controls.is_file() else {"effects": []}
+    if mapped_data.get("schema") != "trollfx-mapped-factory-controls-v1":
+        raise ValueError("unsupported mapped controls definition schema")
+    mapped_by_slot = {int(x["slot"]): x for x in mapped_data.get("effects", [])}
+    if len(mapped_by_slot) != len(mapped_data.get("effects", [])):
+        raise ValueError("duplicate mapped factory slot definitions")
+    effects = [make_target(row, mapped_by_slot.get(row["slot"])) for row in parse_index(args.provider_index)]
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
     entries = registry.get("entries", [])
     existing_uids = [entry.get("uid") for entry in entries]
@@ -227,7 +338,7 @@ def main() -> int:
         raise ValueError("VST ID registry contains duplicate entries")
     for effect in effects:
         matches = [entry for entry in entries if entry.get("uid") == effect["uid"]]
-        expected_product = f"ASR-10 ROM-{effect['slot']:02d} {effect['name']} Program"
+        expected_product = effect["product"] if effect.get("mapping_provenance") else f"ASR-10 ROM-{effect['slot']:02d} {effect['name']} Program"
         if len(matches) != 1 or not str(matches[0].get("product", "")).startswith(expected_product):
             raise ValueError(f"generated VST ID {effect['uid']} is not uniquely reserved for this factory slot")
     out = args.output.resolve()
@@ -240,7 +351,9 @@ def main() -> int:
             "provider_index_sha256": sha(args.provider_index.resolve(strict=True)),
             "privacy": "Generated identities include private local package hashes; keep this output outside Git."}
     (out / "batch-plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
-    print(f"PROGRAM_ONLY_BATCH_GENERATION_PASS slots={len(effects)} dsp_controls=0 mix_controls={len(effects)}")
+    mapped_count = sum(int(x.get("dsp_parameters_exposed", 0)) for x in effects)
+    mix_only_count = len(effects) - sum(bool(x.get("mapping_provenance")) for x in effects)
+    print(f"FACTORY_BATCH_GENERATION_PASS slots={len(effects)} mapped_controls={mapped_count} mix_only_targets={mix_only_count}")
     return 0
 
 

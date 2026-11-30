@@ -23,6 +23,7 @@ def digest(path: Path) -> str:
 def fixture(root: Path, slots=range(1, 51)) -> Path:
     package_root = root / "packages"
     rows = ["TROLLFX_FORCE_ASSETS\t1"]
+    special_names = {7: "PHASER+REVRB", 8: "FLANGER+REV", 42: "EQ+CMPRESSOR"}
     for slot in slots:
         folder = package_root / f"ROM-{slot:02d}"
         folder.mkdir(parents=True)
@@ -31,11 +32,15 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
         schedule = folder / "firmware-schedule.csv"
         checkpoint.write_bytes(f"checkpoint-{slot}".encode())
         history.write_text(f"event-{slot}\n", encoding="utf-8")
-        schedule.write_text("relative_dsp_frame,event_id,cpu_cycles,gpr,value24\n0,1,10,01,000001\n", encoding="utf-8")
+        default_writes = {7: [("8e", "0003d7")], 8: [("85", "0003d7"), ("84", "0003d7")],
+                          42: [("8b", "1fffff")]}.get(slot, [("01", "000001")])
+        schedule.write_text("relative_dsp_frame,event_id,cpu_cycles,gpr,value24\n" +
+            "".join(f"{i},1,10,{gpr},{value}\n" for i,(gpr,value) in enumerate(default_writes)), encoding="utf-8")
+        name = special_names.get(slot, f"EFFECT {slot}")
         program_sha = hashlib.sha256(f"program-{slot}".encode()).hexdigest()
         manifest = folder / "package.json"
         manifest.write_text(json.dumps({
-            "effect_id": slot, "display_name": f"EFFECT {slot}",
+            "effect_id": slot, "display_name": name,
             "active_program_words": 10, "active_program_sha256": program_sha,
             "sample_rate_hz": 29761.895, "status": "validated",
             "pipeline_reset_acknowledged": True,
@@ -48,7 +53,7 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
                              "configured_input_ports": [2],
                              "configured_output_ports": [1]},
         }), encoding="utf-8")
-        row = [str(slot), f"EFFECT {slot}", "10", "9", program_sha,
+        row = [str(slot), name, "10", "9", program_sha,
                "29761.895", str(manifest.relative_to(root)), digest(manifest),
                str(checkpoint.relative_to(root)), digest(checkpoint),
                str(history.relative_to(root)), digest(history),
@@ -58,7 +63,10 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
     index.write_text("\n".join(rows) + "\n", encoding="utf-8")
     registry = {"schema": "trollfx-vst2-id-registry-v1", "entries": [
         {"uid": f"F{slot:03d}", "product": f"ASR-10 ROM-{slot:02d} EFFECT {slot} Program"}
-        for slot in slots]}
+        for slot in slots] + [
+        {"uid":"PHR1","product":"ASR-10 PHASER+REVERB V0.1"},
+        {"uid":"FLG1","product":"ASR-10 FLANGER+REVERB V0.1"},
+        {"uid":"ECR1","product":"ASR-10 EQ+COMP V0.1"}]}
     (root / "registry.json").write_text(json.dumps(registry), encoding="utf-8")
     return index
 
@@ -72,6 +80,33 @@ def invoke(index: Path, output: Path, succeeds: bool) -> str:
 
 
 def main() -> int:
+    mapped_artifact = json.loads((ROOT / "force_plugin/effect-definitions/mapped-factory-controls-v1.json").read_text())
+    by_slot = {int(row["slot"]): row for row in mapped_artifact["effects"]}
+    for slot, artifact_key in ((7, "docs/ASR10_ROM07_08_RATE_TABLE_V1.json"),
+                               (8, "docs/ASR10_ROM07_08_RATE_TABLE_V1.json"),
+                               (42, "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json")):
+        control = by_slot[slot]["controls"][0]
+        artifact = ROOT / artifact_key
+        assert control["mapping"]["source_artifact"] == artifact_key
+        assert control["mapping"]["source_sha256"] == digest(artifact)
+        evidence = json.loads(artifact.read_text())
+        if slot in (7, 8):
+            for point, captured in zip(control["mapping"]["points"], evidence["entries"], strict=True):
+                assert point["value"] == captured["display_value"] == captured["raw_index"]
+                assert point["writes"][0]["value24"] == int(captured["emitted_value24"], 16)
+                expected_gprs = [0x8E] if slot == 7 else [0x85, 0x84]
+                assert [write["gpr"] for write in point["writes"]] == expected_gprs
+                assert all(write["value24"] == int(captured["emitted_value24"], 16)
+                           for write in point["writes"])
+        else:
+            captured = next(e for e in evidence["effects"] if e["slot"] == 42)
+            source_points = captured["parameters"][0]["points"]
+            for point, source in zip(control["mapping"]["points"], source_points, strict=True):
+                assert point["value"] == source["raw_index"]
+                assert point["label"] == source["text"]
+                assert [(w["gpr"], w["value24"]) for w in point["writes"]] == [
+                    (int(gpr, 16) if isinstance(gpr, str) else gpr, int(value, 16))
+                    for gpr, value in source["writes"]]
     with tempfile.TemporaryDirectory(prefix="trollfx-program-batch-test-") as td:
         root = Path(td)
         index = fixture(root / "assets")
@@ -81,19 +116,31 @@ def main() -> int:
         assert plan["count"] == 50
         assert [x["slot"] for x in plan["targets"]] == list(range(1, 51))
         assert len({x["uid"] for x in plan["targets"]}) == 50
-        assert all(x["dsp_parameters_exposed"] == 0 and len(x["controls"]) == 1
-                   and x["controls"][0]["id"] == "mix" for x in plan["targets"])
+        assert [x["dsp_parameters_exposed"] for x in plan["targets"]].count(1) == 3
+        assert all(len(x["controls"]) == (2 if x["slot"] in (7,8,42) else 1)
+                   for x in plan["targets"])
+        assert [plan["targets"][x-1]["uid"] for x in (7,8,42)] == ["PHR1","FLG1","ECR1"]
+        assert plan["targets"][6]["controls"][0]["default"] == 20
+        assert plan["targets"][7]["controls"][0]["default"] == 20
+        assert plan["targets"][41]["controls"][0]["mapping"]["points"][21]["label"] == "4/1"
+        assert plan["targets"][41]["controls"][0]["mapping"]["points"][34]["label"] == "INF/1"
         assert all(len(x["product"].encode("ascii")) <= 31 for x in plan["targets"])
         for slot in range(1, 51):
             target = out / f"slot-{slot:02d}"
             plugin = json.loads((target / "plugin.json").read_text())
-            assert plugin["uid"] == f"F{slot:03d}"
+            assert plugin["uid"] == plan["targets"][slot - 1]["uid"]
             assert plugin["name"] == plan["targets"][slot - 1]["product"]
             cpp = (target / "FactoryProgramPlugin.cpp").read_text()
-            assert "FactoryProgramController" in cpp and "setMix(get(0))" in cpp
+            assert "FactoryProgramController" in cpp and "setMix(get(kMixIndex))" in cpp
             assert "addParam(mpc::floatParam(\"mix\"" in cpp
             assert "ready_=ready_ && controller_.reset();" in cpp
-            assert "setParameter(" not in cpp
+            assert ("setParameter(" in cpp) == (slot in (7,8,42))
+            generated = (target / "FactoryMappedParameters.hpp").read_text()
+            assert ("0x0003d7u" in generated) == (slot in (7,8))
+            if slot == 8:
+                assert generated.index("{133, 0x0003d7u}") < generated.index("{132, 0x0003d7u}")
+            if slot == 42:
+                assert "0x1fffffu" in generated and "0x000000u" in generated
         # SDK VST names are limited to 31 bytes; never rely on silent SDK truncation.
         too_long = {"slot": 1, "name": "A FACTORY EFFECT NAME THAT IS MUCH TOO LONG"}
         try:
@@ -128,7 +175,7 @@ def main() -> int:
         changed = index.read_text().replace("EFFECT 1", "EDITED 1", 1)
         index.write_text(changed)
         invoke(index, root / "tampered-generated", False)
-    print("FACTORY_PROGRAM_BATCH_TEST_PASS generated=50 unique_uids=50 mix_only=true")
+    print("FACTORY_PROGRAM_BATCH_TEST_PASS generated=50 mapped_controls=3 exact_tables=235 mix_only_fallback=47")
     return 0
 
 

@@ -40,12 +40,23 @@ COPY_SOURCES = [
 def hash_inputs(target_dir: Path) -> tuple[str, dict[str, str]]:
     files = [target_dir / "definition.json", target_dir / "plugin.json", target_dir / "ui.json",
              target_dir / "FactoryProgramPlugin.cpp", target_dir / "FactoryProgramIdentity.cpp",
+             target_dir / "FactoryMappedParameters.hpp",
              target_dir.parent / "batch-plan.json",
              ROOT / "force_plugin/tools/generate_factory_program_batch.py",
              ROOT / "force_plugin/tools/build_factory_program_batch.py",
              ROOT / "force_plugin/tools/build_release.py",
-             ROOT / "force_plugin/VST_ID_REGISTRY.json"]
+             ROOT / "force_plugin/VST_ID_REGISTRY.json",
+             ROOT / "tests/factory_mapped_candidate_audio.cpp",
+             ROOT / "tests/factory_mapped_controller_test.cpp"]
     files += [ROOT / rel for rel in COPY_SOURCES]
+    files.append(ROOT / "force_plugin/effect-definitions/mapped-factory-controls-v1.json")
+    target_definition = json.loads((target_dir / "definition.json").read_text(encoding="utf-8"))
+    for control in target_definition.get("controls", []):
+        artifact = control.get("mapping", {}).get("source_artifact")
+        if artifact:
+            source = (ROOT / artifact).resolve(strict=True)
+            source.relative_to(ROOT.resolve())
+            files.append(source)
     files += [p for p in (ROOT / "force_plugin/assets").rglob("*") if p.is_file()]
     records = {}
     h = hashlib.sha256()
@@ -85,6 +96,7 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
         shutil.copytree(ROOT / "force_plugin/assets", stage / "assets")
         for name in ("FactoryProgramPlugin.cpp", "FactoryProgramIdentity.cpp"):
             copy_into(target_dir / name, stage / "src" / name)
+        copy_into(target_dir / "FactoryMappedParameters.hpp", stage / "src" / "FactoryMappedParameters.hpp")
         for rel in COPY_SOURCES:
             src = ROOT / rel
             if rel.startswith("force_plugin/src/"):
@@ -117,6 +129,45 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
         if validation.returncode:
             raise RuntimeError("SDK package validation failed:\n" + validation.stdout)
 
+        mapped_controls = definition.get("mapping_provenance", {}).get("controls", [])
+        candidate_audio = {"status":"NOT_APPLICABLE"}
+        if mapped_controls:
+            compiler = shutil.which("g++") or shutil.which("c++")
+            if not compiler:
+                raise RuntimeError("C++ compiler is required for mapped-candidate native audio test")
+            mapped_control = mapped_controls[0]
+            default_label = str(mapped_control["mapping"]["points"][
+                mapped_control["default"]-mapped_control["minimum"]]["label"])
+            audio_env=os.environ.copy(); audio_env["TROLLFX_FACTORY_PACKAGES_DIR"]=str(asset_root)
+            controller_test=stage/"mapped-controller-test"
+            controller_sources=[stage/"src/FactoryPackageProvider.cpp",
+                stage/"src/FactoryProgramIdentity.cpp",stage/"src/factory_program_controller.cpp",
+                stage/"src/es5510_factory_runtime.cpp",stage/"src/es5510.cpp"]
+            run([compiler,"-std=c++17","-O2","-Wall","-Wextra","-Wpedantic",
+                 "-I",stage/"src","-I",stage/"src/trollfx","-I",ROOT/"include",
+                 "-I",ROOT/"src",ROOT/"tests/factory_mapped_controller_test.cpp",
+                 *controller_sources,"-ldl","-pthread","-o",controller_test])
+            controller_result=run([controller_test],env=audio_env,check=False)
+            if controller_result.returncode:
+                raise RuntimeError("mapped controller applied-write/reset gate failed:\n"+controller_result.stdout)
+            harness = stage / "mapped-candidate-audio-test"
+            run([compiler,"-std=c++17","-O2","-Wall","-Wextra","-Wpedantic",
+                 "-I",sdk/"framework",ROOT/"tests/factory_mapped_candidate_audio.cpp",
+                 "-ldl","-pthread","-o",harness])
+            audio=run([harness,native,plugin["uid"],default_label],env=audio_env,check=False)
+            if audio.returncode:
+                raise RuntimeError("mapped candidate native VST audio/parameter gate failed:\n"+audio.stdout)
+            parameter_audio_measured = "parameter_audio_response=MEASURED" in audio.stdout
+            candidate_audio={"status":"PASS_SIGNAL_AND_MIX",
+                "mapped_parameter_audio_response":"MEASURED" if parameter_audio_measured else "NOT_DETECTED_IN_OFFLINE_STIMULUS",
+                "hardware_listening_required":not parameter_audio_measured,
+                "test":"tests/factory_mapped_candidate_audio.cpp",
+                "test_sha256":digest(ROOT/"tests/factory_mapped_candidate_audio.cpp"),
+                "native_binary_sha256":digest(native),"stdout":audio.stdout.strip(),
+                "controller_test":"tests/factory_mapped_controller_test.cpp",
+                "controller_test_sha256":digest(ROOT/"tests/factory_mapped_controller_test.cpp"),
+                "controller_stdout":controller_result.stdout.strip()}
+
         candidate_tmp = Path(tempfile.mkdtemp(prefix=".factory-program-candidate-", dir=ROOT / "force_plugin"))
         try:
             pkg = candidate_tmp / definition["folder"]
@@ -131,7 +182,7 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
                      if p.is_file() and p.name not in ("SHA256SUMS", "release-manifest.json")}
             manifest = {
                 "schema": "trollfx-program-only-experimental-v1", "product": definition["product"],
-                "version": "0.1.0", "release_channel": "experimental", "playable": False,
+                "version": definition.get("version", "0.1.0"), "release_channel": "experimental", "playable": False,
                 "source_commit": source_commit, "source_inputs_sha256": source_hash,
                 "source_inputs": source_inputs, "sdk_commit": sdk_commit,
                 "factory_effect": {"slot": definition["slot"], "name": definition["name"],
@@ -141,8 +192,14 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
                     "routing": {"host_serial": definition["host_serial"],
                                 "input_port": definition["input_port"],
                                 "output_port": definition["output_port"]}},
-                "controls": {"Mix": "host stereo wet/dry, 0..100%; no unsupported DSP parameters exposed"},
-                "omitted_controls": "All factory DSP parameters; no reviewed runtime controller mappings are included in program-only targets.",
+                "controls": {c["label"]: {"id":c["id"],"range":[c["minimum"],c["maximum"]],
+                    "default":c["default"],"units":c.get("units",""),
+                    "evidence":c.get("evidence","host-mix"),
+                    "mapping_type":c.get("mapping",{}).get("type","host-mix"),
+                    "source_artifact":c.get("mapping",{}).get("source_artifact"),
+                    "source_sha256":c.get("mapping",{}).get("source_sha256")}
+                    for c in definition["controls"]},
+                "omitted_controls": "All unsupported/unmapped factory DSP parameters remain unavailable.",
                 "binaries": {"arm32_sha256": digest(bin32), "arm64_sha256": digest(bin64),
                              "native_sha256": digest(native)},
                 "abi": {"arm32": abi32, "arm64": abi64},
@@ -158,7 +215,7 @@ def build_one(effect: dict, generated: Path, sdk: Path, sdk_commit: str,
                     "factory_identity": {"status": "PASS", "slot": definition["slot"],
                         "program_sha256": definition["program_sha256"],
                         "definition_sha256": digest(pkg / "effect-definition.json")},
-                    "candidate_binary_audio": {"status": "NOT_RUN"},
+                    "candidate_binary_audio": candidate_audio,
                     "physical_force": {"status": "NOT_RUN"}},
                 "assets": "External validated factory package assets; proprietary payloads are not included."}
             (pkg / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

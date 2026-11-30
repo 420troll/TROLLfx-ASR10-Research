@@ -38,6 +38,7 @@ target_link_libraries(asr10-cli asr10core)
 add_executable(trollfx-audio-host
   src/trollfx_audio_host_cli.cpp src/experimental_audio_host.cpp
   src/factory_runtime_audio_adapter.cpp src/es5510_factory_runtime.cpp
+  src/factory_program_controller.cpp
   src/es5510.cpp src/wav_io.cpp)
 target_include_directories(trollfx-audio-host PRIVATE include src)
 

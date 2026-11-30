@@ -59,6 +59,18 @@ and the source capture artifacts cited below.
   its occurrence in slots 36/42/49 is consistent but not directly attributed.
   Hashes and reversible anchors are in
   [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json).
+- **Distortion/guitar scalar writes:** ROM-11 DIST GAIN IN, ROM-12 DIST GAIN
+  IN and ROM-27 DIST LEVEL IN use selector `0x10` → handler `0xFFF97A86`.
+  Their operation words encode different target GPRs (`0x8F`, `0x05`, `0xA2`)
+  and their coefficient scales differ. Each matched UI edit/reversal has an
+  applied register commit and a matching first DSP-use event. This is strong
+  evidence for shared selector-level dispatch, including use by guitar-amp
+  levels, but the downstream value paths differ: ROM-27's callback emits
+  `0x000B00`, while ROM-11 enters `0xFFF884BE` then table-driven helpers. Do
+  not treat selector `0x10` as a common coefficient formula. Compact
+  hash-bound evidence is in
+  [`ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json`](ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json);
+  report: `/tmp/trollfx_specialized_selector10_audit.md`.
 - **ROM-07/08 PHASER/FLANGER RATE:** the previously missed dispatch window is
   now captured. Both controls use selector `0x0B`, handler `0xFFF97A4E` and
   word lookup table `0xFFF856D6`; raw `0x14/0x15` returns `0x03D7/0x049C`.
@@ -135,6 +147,9 @@ and are not 594 independent DSP controls.
 5. Trace the BASS FC helper/table reads on ROM-33 or ROM-34 and compare the
    varying frequency steps against a second point; keep complementary-pair
    behavior separate from the nonlinear frequency conversion.
+6. Trace selector-10's handler entry/exit and caller inputs for one clean
+   distortion control and ROM-27 DIST LEVEL IN to determine whether conversion
+   is performed before dispatch or by reusable handler logic.
 
 Use initialized checkpoints and bounded traces. Do not repeat all-50 editor
 discovery or infer shared routines from names, adjacent deltas or sparse
