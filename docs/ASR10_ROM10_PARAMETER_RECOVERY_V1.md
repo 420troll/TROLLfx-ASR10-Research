@@ -38,8 +38,8 @@ variation. Shared reverb controls are inherited by the ROM-10 cross-reference.
 | BUS3 DDL MIX | 0..99 | 25 | FFF978DE / 0F | GPR 00/05; 25→26 exact; full math open |
 | DDL TIME L | 0..1500 ms | 100 | FFF979CC / 07 | GPR 1A; 100→101 exact |
 | DDL TIME R | 0..1500 ms | 200 | FFF979CC / 07 | GPR 1B; 200→201 exact |
-| DDL FEEDBACK | 0..99 | 25 | FFF97A0A / 09 | Two clean 25→26→25 probes show no non-periodic GPR write; destination/lineage unresolved |
-| DDL FB MOD source + amount | source choice; amount -99..+99 | WHEEL, +0 | FFF97A84 / 00 | Source WHEEL↔PBEND and amount 0↔1 edit transactions found; no direct DSP GPR writes; modulation runtime unresolved |
+| DDL FEEDBACK | 0..99 | 25 | FFF97A0A / 09 | Exact complementary coefficient pair recovered; operation stream supplies ordered destination GPRs |
+| DDL FB MOD source + amount | source choice; amount -99..+99 | WHEEL, +0 | FFF97A84 / 00 | Source WHEEL↔PBEND and amount 0↔1 edit transactions found; indirect OS state only; DSP modulation runtime unresolved |
 
 Variation evidence: V2 changes chorus rate to 24 and mix to 99; V3 uses rate
 1, amount 62 and feedback +50; V4 uses rate 30, amount 4, mix 99, DDL
@@ -69,12 +69,24 @@ effect-specific. ROM-10's complete 0..1500 table/arithmetic and overflow limits
 are not yet directly confirmed. Do not transplant ROM-04/05/25 constants.
 
 ROM-10 DDL feedback dispatches selector 09 to FFF97A0A, also used by unrelated
-EQ controls. Since repeated clean feedback edits have no causal register writes,
-the destination may be indirect, stateful, or modulation-driven; no GPR route
-is asserted here. DDL FB MOD selector 00 dispatches FFF97A84 but captured
-source and amount edits likewise emitted no DSP register writes. The source
-choice enumeration, modulation lookup, update cadence, and audible destination
-remain unresolved. These controls are inventoried but not yet production-ready.
+EQ controls. The handler prologue dispatches through the effect operation
+stream; its feedback branch shifts the raw byte left 16 bits for the first
+24-bit coefficient, then computes the complementary coefficient as
+`0x7FFFFF - first`. The operation stream provides the two destination GPR
+indices in write order. `include/trollfx/rom10_ddl_feedback.hpp` preserves that
+ordering and requires those indices from its caller rather than assigning
+unverified destinations. This arithmetic gives raw 0 → `0x000000/0x7FFFFF`,
+25 → `0x190000/0x66FFFF`, and 99 → `0x630000/0x1CFFFF`.
+
+DDL FB MOD selector 00 dispatches to FFF97A84, whose captured path returns
+without a DSP GPR write. Source changes enter indirect OS state through the
+firmware's state update path; amount changes likewise touch OS state, not a
+direct DSP destination. The editor/manual source choices and signed amount
+domain remain represented as WHEEL, PBEND, PRESS, PEDAL, XCTRL, KBD, VEL,
+KEYDN, SUSTN, FSW-L, PATCH, OFF and -99..+99 respectively. The complete
+source-to-modulator routing, signed amount transform, and runtime update
+cadence are not established by the available focused captures, so no host
+modulation enhancement or narrowed source subset is asserted.
 
 ## Reusable local evidence
 
