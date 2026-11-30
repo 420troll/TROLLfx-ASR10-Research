@@ -25,6 +25,7 @@ def main():
             dst=stage/'src'/(Path(rel).name if rel.startswith('src/') else 'trollfx/'+Path(rel).name); dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dst)
         shutil.copy2(ROOT/'include/trollfx/stereo_insert_adapter.hpp',stage/'src/trollfx/stereo_insert_adapter.hpp')
         cmd=[sys.executable,sdk/'tools/build.py',stage,'--target','all','--toolchain',('gcc' if tc['kind']=='gcc' else 'zig')]
+        cmd += ['--define','TROLLFX_ENABLE_ES5510_DIAGNOSTICS=0']
         if tc['kind'] in ('zig','zig-python'): cmd+=['--zig',tc['arg']]
         b=run(cmd,cwd=sdk,env=tc['env']); print(b.stdout,end='')
         built=stage/'build'/folder; tui=built/'Plugin Skins/TUI.json'; qlinks=built/'Plugin Skins/Q-Links.json'

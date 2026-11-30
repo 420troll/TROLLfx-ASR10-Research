@@ -9,21 +9,34 @@
 #include <string>
 #include "es5510_capture.h"
 
+// Research emulation builds retain the original trace/capture controls. Plugin
+// builders set this to 0 so optional tracing, environment parsing, and per-frame
+// diagnostic state are absent from production binaries.
+#ifndef TROLLFX_ENABLE_ES5510_DIAGNOSTICS
+#define TROLLFX_ENABLE_ES5510_DIAGNOSTICS 1
+#endif
+
 class ES5510 {
 public:
     static constexpr uint32_t DRAM_SIZE = 1 << 20;   // 16-bit words (ASR-10 has 256KB = 128K words, wraps)
     ES5510();
     void reset();
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     void set_hostlog_time(double seconds) { hostlog_time = seconds; }
+#endif
 
     uint8_t host_r(int offset);
     void    host_w(int offset, uint8_t data);
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     // Host CPU context for correlating parameter-driven ES5510 commits.
     void set_host_context(uint64_t cycles, uint32_t pc) { host_cycles = cycles; host_pc = pc; }
     uint64_t host_frame_count() const { return frame_count; }
+#endif
     uint32_t register_value(uint8_t reg) { return static_cast<uint32_t>(rd(reg)) & 0x00ffffffu; }
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     // Research-only execution context for correlating ESP frame boundaries with the host.
     void set_frame_context(uint64_t cycles, uint32_t pc) { host_cycles = cycles; host_pc = pc; }
+#endif
 
     // serial ports: index 0..7 = 0L,0R,1L,1R,2L,2R,3L,3R
     int16_t ser_r(int i) const { return ser[i]; }
@@ -31,6 +44,7 @@ public:
 
     void set_halt(bool h);
     bool halted() const { return state == HALTED; }
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     void arm_experiment_run_capture(uint32_t active_words) {
         experiment_capture_words = active_words;
         experiment_capture_armed = true;
@@ -46,6 +60,7 @@ public:
         experiment_run_start_pending = false;
         return pending;
     }
+#endif
     uint8_t serial_ctl() const { return host_serial; }   // bits 2-5: SER0-3 are outputs
     uint32_t active_program_words() const;
 
@@ -68,7 +83,9 @@ public:
     // thread. The destination DRAM is retained and only copied in place.
     bool load_capture_after_pipeline_reset(const es5510_capture::State& state) noexcept;
     // Optional test-only trace; null by default. Caller owns the FILE lifetime.
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     void set_diagnostic_trace(FILE *f) { diagnostic_trace = f; }
+#endif
 
 private:
     enum { RUNNING, HALTED } state = HALTED;
@@ -144,12 +161,13 @@ private:
     void decode(int i);
     void finish_dec(Dec &d);
     bool itrace = false, hostlog = false, pipelog = false;   // optional diagnostic traces
-    uint64_t host_cycles = 0, host_event = 0, frame_count = 0;
+    uint64_t host_cycles = 0, host_event = 0;
     uint64_t ram_trace_event = 0;
     uint32_t host_pc = 0;
     double hostlog_time = 0.0;              // headless-runner timestamp, diagnostic only
     FILE *diagnostic_trace = nullptr;
     uint64_t diagnostic_frame = 0;
+    uint64_t frame_count = 0;
     std::vector<int16_t> dram;
 
     int32_t dol_latch = 0, dil_latch = 0, gpr_latch = 0;

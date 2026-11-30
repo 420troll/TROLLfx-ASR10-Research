@@ -8,6 +8,12 @@
 #include <vector>
 #include <algorithm>
 
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
+#define ESP_DIAG_IF(condition) if (condition)
+#else
+#define ESP_DIAG_IF(condition) if constexpr (false)
+#endif
+
 #if defined(__GNUC__) || defined(__clang__)
 #define ESP_INLINE __attribute__((always_inline)) inline
 #else
@@ -70,6 +76,7 @@ const ES5510::RamCtl ES5510::RAMCTL[8] = {
 };
 
 ES5510::ES5510() : dram(DRAM_SIZE) {
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     hostlog = getenv("ESP_HOSTLOG") != nullptr;
     pipelog = getenv("ESP_PIPELOG") != nullptr;
     const char *frame_log = getenv("ESP_FRAMELOG");
@@ -78,6 +85,9 @@ ES5510::ES5510() : dram(DRAM_SIZE) {
     if (const char *frame = getenv("ESP_RUN_SNAPSHOT_FRAME")) run_snapshot_frame = strtoull(frame, nullptr, 10);
     if (const char *dir = getenv("ESP_RUN_SNAPSHOT_DIR")) run_snapshot_dir = dir;
     experiment_capture_mode = getenv("ESP_EXPERIMENT_CAPTURE_WORDS") != nullptr;
+#else
+    hostlog = pipelog = itrace = false;
+#endif
     reset();
 }
 
@@ -88,16 +98,22 @@ uint32_t ES5510::active_program_words() const {
 }
 
 void ES5510::set_halt(bool h) {
-    if (pipelog && h != halt_asserted)
+    const bool changed = h != halt_asserted;
+    halt_asserted = h;
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
+    ESP_DIAG_IF(pipelog && changed)
         fprintf(stderr, "ESPPHASE kind=pa4_%s frame=%llu cycles=%llu host_pc=%06x\n",
                 h ? "halt_assert" : "run_release", (unsigned long long)frame_count,
                 (unsigned long long)host_cycles, host_pc);
-    halt_asserted = h;
     if (h && experiment_capture_armed) experiment_capture_saw_halt = true;
     if (!h && experiment_capture_saw_halt) {
         experiment_run_start_pending = true;
         experiment_capture_saw_halt = false;
     }
+#else
+    (void)changed;
+    (void)h;
+#endif
 }
 
 void ES5510::reset() {
@@ -176,7 +192,7 @@ void ES5510::host_w(int offset, uint8_t data) {
     case 0x0f: {   // writing DADR HI starts the transfer; DADR is left-justified like the GPR offsets
         dadr_latch = (dadr_latch & 0x00ffff) | (data << 16);
         int a = (dadr_latch & memmask) >> memshift;
-        if (hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x ram %s ctl=%02x dadr=%06x -> word %05x dol=%04x t=%.6f\n",
+        ESP_DIAG_IF(hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x ram %s ctl=%02x dadr=%06x -> word %05x dol=%04x t=%.6f\n",
                              (unsigned long long)++host_event, (unsigned long long)host_cycles,
                              (unsigned long long)frame_count, host_pc, (ram_ctl & 0x80) ? "rd" : "wr",
                              ram_ctl, dadr_latch, a, (dol_latch >> 8) & 0xffff, hostlog_time);
@@ -192,9 +208,9 @@ void ES5510::host_w(int offset, uint8_t data) {
         if (host_control & 2) {
             if (state == HALTED) {
                 std::fill(dram.begin(), dram.end(), 0);
-                if (pipelog) fprintf(stderr, "ESPPHASE kind=host_dram_clear frame=%llu cycles=%llu pc=%06x halted=1\n",
+                ESP_DIAG_IF(pipelog) fprintf(stderr, "ESPPHASE kind=host_dram_clear frame=%llu cycles=%llu pc=%06x halted=1\n",
                                      (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc);
-            } else if (pipelog) {
+            } else ESP_DIAG_IF(pipelog) {
                 fprintf(stderr, "ESPPHASE kind=host_dram_clear_ignored frame=%llu cycles=%llu pc=%06x halted=0\n",
                         (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc);
             }
@@ -204,12 +220,12 @@ void ES5510::host_w(int offset, uint8_t data) {
     case 0x14: ram_ctl = data; break;
     case 0x18:
         host_serial = data;
-        if (pipelog) fprintf(stderr, "ESPPHASE kind=serial_config frame=%llu cycles=%llu pc=%06x value=%02x\n",
+        ESP_DIAG_IF(pipelog) fprintf(stderr, "ESPPHASE kind=serial_config frame=%llu cycles=%llu pc=%06x value=%02x\n",
                              (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc, data);
         break;
     case 0x1f:   // Halt Enable: immediate halt when HALT is asserted (pending pipeline work is lost)
         if (halt_asserted) {
-            if (pipelog) fprintf(stderr, "ESPPHASE kind=halt frame=%llu cycles=%llu pc=%06x host_control=%02x\n",
+            ESP_DIAG_IF(pipelog) fprintf(stderr, "ESPPHASE kind=halt frame=%llu cycles=%llu pc=%06x host_control=%02x\n",
                                  (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc, host_control);
             state = HALTED; host_control &= ~0x04;
             load_transaction_seen = false;
@@ -217,7 +233,7 @@ void ES5510::host_w(int offset, uint8_t data) {
             load_instruction_addresses.fill(false);
             mulacc.write_result = alu.write_result = false;
             ram = ram_p = ram_pp = Ram{}; dol_count = 0;
-            if (pipelog) fprintf(stderr, "ESPPHASE kind=host_halt_pipeline_reset frame=%llu cycles=%llu pc=%06x alu_pending=0 mac_pending=0 ram_slots_cleared=3 dol_count=0\n",
+            ESP_DIAG_IF(pipelog) fprintf(stderr, "ESPPHASE kind=host_halt_pipeline_reset frame=%llu cycles=%llu pc=%06x alu_pending=0 mac_pending=0 ram_slots_cleared=3 dol_count=0\n",
                                  (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc);
         }
         break;
@@ -238,16 +254,16 @@ void ES5510::host_w(int offset, uint8_t data) {
         }
         break;
     case 0xa0:
-        if (hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x gpr %02x <- %06x t=%.6f\n", (unsigned long long)++host_event, (unsigned long long)host_cycles, (unsigned long long)frame_count, host_pc, data, gpr_latch & 0xffffff, hostlog_time);
+        ESP_DIAG_IF(hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x gpr %02x <- %06x t=%.6f\n", (unsigned long long)++host_event, (unsigned long long)host_cycles, (unsigned long long)frame_count, host_pc, data, gpr_latch & 0xffffff, hostlog_time);
         if (state == HALTED) ++load_gpr_commits;
         write_reg(data, gpr_latch); break;
     case 0xc0:
-        if (hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x instr %02x <- %012llx t=%.6f\n", (unsigned long long)++host_event, (unsigned long long)host_cycles, (unsigned long long)frame_count, host_pc, data, (unsigned long long)instr_latch, hostlog_time);
+        ESP_DIAG_IF(hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x instr %02x <- %012llx t=%.6f\n", (unsigned long long)++host_event, (unsigned long long)host_cycles, (unsigned long long)frame_count, host_pc, data, (unsigned long long)instr_latch, hostlog_time);
         if (data < 0xa0) {
             if (state == HALTED) {
                 if (!load_transaction_seen) {
                     load_transaction_seen = true;
-                    if (pipelog) fprintf(stderr, "ESPPHASE kind=instruction_upload_start frame=%llu cycles=%llu pc=%06x address=%02x\n",
+                    ESP_DIAG_IF(pipelog) fprintf(stderr, "ESPPHASE kind=instruction_upload_start frame=%llu cycles=%llu pc=%06x address=%02x\n",
                                          (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc, data);
                 }
                 ++load_instruction_commits; load_instruction_addresses[data] = true;
@@ -256,12 +272,12 @@ void ES5510::host_w(int offset, uint8_t data) {
         }
         break;
     case 0xe0:
-        if (hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x both %02x <- %012llx / %06x t=%.6f\n", (unsigned long long)++host_event, (unsigned long long)host_cycles, (unsigned long long)frame_count, host_pc, data, (unsigned long long)instr_latch, gpr_latch & 0xffffff, hostlog_time);
+        ESP_DIAG_IF(hostlog) fprintf(stderr, "ESPHOST event=%llu cycles=%llu frame=%llu pc=%06x both %02x <- %012llx / %06x t=%.6f\n", (unsigned long long)++host_event, (unsigned long long)host_cycles, (unsigned long long)frame_count, host_pc, data, (unsigned long long)instr_latch, gpr_latch & 0xffffff, hostlog_time);
         if (data < 0xa0) {
             if (state == HALTED) {
                 if (!load_transaction_seen) {
                     load_transaction_seen = true;
-                    if (pipelog) fprintf(stderr, "ESPPHASE kind=instruction_upload_start frame=%llu cycles=%llu pc=%06x address=%02x\n",
+                    ESP_DIAG_IF(pipelog) fprintf(stderr, "ESPPHASE kind=instruction_upload_start frame=%llu cycles=%llu pc=%06x address=%02x\n",
                                          (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc, data);
                 }
                 ++load_instruction_commits; load_instruction_addresses[data] = true;
@@ -397,7 +413,7 @@ ESP_INLINE void ES5510::mul_writeback() {
     mac_overflow = (mulacc.result < -((int64_t)1 << 47) || mulacc.result >= ((int64_t)1 << 47));
     machl = mulacc.result;
     int32_t tmp = mac_overflow ? (machl < 0 ? 0x00800000 : 0x007fffff) : (int32_t)((mulacc.result & 0x0000ffffff000000ULL) >> 24);
-    if (itrace) fprintf(stderr, "  pc%02x MUL c=%06x d=%06x acc=%d -> %06x machl=%012llx\n", pc, mulacc.cValue & 0xffffff, mulacc.dValue & 0xffffff, mulacc.accumulate, tmp & 0xffffff, (unsigned long long)(machl & 0xffffffffffffULL));
+    ESP_DIAG_IF(itrace) fprintf(stderr, "  pc%02x MUL c=%06x d=%06x acc=%d -> %06x machl=%012llx\n", pc, mulacc.cValue & 0xffffff, mulacc.dValue & 0xffffff, mulacc.accumulate, tmp & 0xffffff, (unsigned long long)(machl & 0xffffffffffffULL));
     if (mulacc.dst & REG) wr(mulacc.cReg, tmp);
     if (mulacc.dst & DELAY) write_to_dol(tmp);
 }
@@ -408,7 +424,7 @@ ESP_INLINE void ES5510::alu_writeback() {
     if (alu.op == 0xf) return;      // END: no ALU result
     uint8_t flags = ccr;
     alu.result = alu_operation(alu.op, alu.aValue, alu.bValue, flags);
-    if (itrace) fprintf(stderr, "  pc%02x ALU op=%x a=%06x b=%06x -> %06x ccr=%02x dil=%04x\n", pc, alu.op, alu.aValue & 0xffffff, alu.bValue & 0xffffff, alu.result & 0xffffff, flags, dil & 0xffff);
+    ESP_DIAG_IF(itrace) fprintf(stderr, "  pc%02x ALU op=%x a=%06x b=%06x -> %06x ccr=%02x dil=%04x\n", pc, alu.op, alu.aValue & 0xffffff, alu.bValue & 0xffffff, alu.result & 0xffffff, flags, dil & 0xffff);
     bool wrote_ccr = false;
     if (alu.op != 4) {
         if (alu.dst & REG) { wr(alu.aReg, alu.result); wrote_ccr = alu.aReg == 0xfa; }
@@ -422,7 +438,7 @@ ESP_INLINE void ES5510::alu_writeback() {
 ESP_INLINE void ES5510::ram_write_cycle(const Ram &r) {
     if (r.cycle != READ) {
         if (r.cycle == WRITE && !r.io) {
-            if (pipelog && frame_trace_remaining > 0)
+            ESP_DIAG_IF(pipelog && frame_trace_remaining > 0)
                 fprintf(stderr, "ESPRAM event=%llu kind=write frame=%llu pc=%02x io=0 address=%08x data=%04x\n",
                         (unsigned long long)++ram_trace_event, (unsigned long long)frame_count,
                         pc, (unsigned)r.address, (unsigned)(uint16_t)dol[0]);
@@ -479,6 +495,7 @@ void ES5510::finish_dec(Dec &d) {
 void ES5510::run_frame() {
     ++frame_count;
     struct ServeRead { ES5510 *e; ~ServeRead() { if (e->read_pending >= 0) { e->gpr_latch = e->gpr[e->read_pending] & 0xffffff; e->read_pending = -1; } } } serve{ this };
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     static const char *trace = getenv("ESP_TRACE");     // debug: "every,reg,reg,..." (hex GPR numbers)
     static long frames = 0;
     if (trace && state == RUNNING) {
@@ -493,9 +510,13 @@ void ES5510::run_frame() {
         static long itf = getenv("ESP_ITRACE") ? atol(getenv("ESP_ITRACE")) : -1;
         itrace = (itf >= 0 && frames >= itf && frames < itf + 2);
     }
+#else
+    itrace = false;
+#endif
     if (state == HALTED) {
         if (halt_asserted) { host_control &= ~0x04; return; }
         state = RUNNING; host_control |= 0x04; pc = 0;
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
         int program_end = -1;
         for (int i = 0; i < 160; ++i) {
             if (((instr[i] >> 12) & 0xf) == 0xf) { program_end = i; break; }
@@ -509,7 +530,7 @@ void ES5510::run_frame() {
         frame_trace_remaining = selected_run ? frame_trace_limit : 0;
         frame_trace_index = 0;
         trace_output_pending = selected_run && frame_trace_remaining > 0;
-        if (pipelog) {
+        ESP_DIAG_IF(pipelog) {
             uint32_t unique = 0; int end_index = -1;
             for (int i = 0; i < 160; ++i) {
                 if (load_instruction_addresses[i]) ++unique;
@@ -531,7 +552,7 @@ void ES5510::run_frame() {
             FILE *capture = fopen(path, "wb");
             const bool ok = capture && write_capture(capture);
             if (capture) fclose(capture);
-            if (pipelog)
+            ESP_DIAG_IF(pipelog)
                 fprintf(stderr, "ESPPHASE kind=run_snapshot frame=%llu cycles=%llu host_pc=%06x pc=%02x ok=%u path=%s\n",
                         (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc, pc,
                         (unsigned)ok, path);
@@ -540,9 +561,12 @@ void ES5510::run_frame() {
             experiment_run_capture_complete = true;
             experiment_run_capture_complete_frame = frame_count;
         }
+#endif
     }
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
     const uint64_t trace_frame = diagnostic_frame++;
-    if (pipelog && frame_trace_remaining > 0) {
+#endif
+    ESP_DIAG_IF(pipelog && frame_trace_remaining > 0) {
         fprintf(stderr, "ESPPFRAME kind=input index=%u frame=%llu cycles=%llu host_pc=%06x serial=%02x lanes=%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x\n",
                 frame_trace_index, (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc, host_serial,
                 (uint16_t)ser[0], (uint16_t)ser[1], (uint16_t)ser[2], (uint16_t)ser[3],
@@ -595,25 +619,29 @@ void ES5510::run_frame() {
             gpr[243] = mac_overflow ? (machl < 0 ? 0x00800000 : 0x007fffff) : (int32_t)((machl >> 24) & 0x00ffffff); } \
         else write_reg((uint8_t)r_, (v)); } while (0)
     for (int i = 0; i < 160 + 2; i++) {
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
         const uint8_t trace_pc = pc;
+#endif
         const Dec &d = dec[pc];
-        if (pipelog && trace_first_instruction) {
+        ESP_DIAG_IF(pipelog && trace_first_instruction) {
             fprintf(stderr, "ESPPHASE kind=first_instruction frame=%llu cycles=%llu host_pc=%06x pc=%02x word=%012llx\n",
                     (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc,
                     pc, (unsigned long long)(instr[pc] & 0xffffffffffffULL));
             trace_first_instruction = false;
         }
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
         int32_t trace_before[0x104];
         if (diagnostic_trace) {
             for (int ri = 0; ri < 0x104; ++ri) trace_before[ri] = gpr[ri];
             fprintf(diagnostic_trace, "I,%llu,%02x,%012llx\n", (unsigned long long)trace_frame,
                     pc, (unsigned long long)(instr[pc] & 0xffffffffffffULL));
         }
+#endif
         // the RAM pipeline: the read issued two cycles ago arrives in DIL
         r2 = r1; r1 = r0;
         if (r2.cycle != WRITE) {
             dil = r2.io ? 0 : dram_r(r2.address);
-            if (pipelog && frame_trace_remaining > 0)
+            ESP_DIAG_IF(pipelog && frame_trace_remaining > 0)
                 fprintf(stderr, "ESPRAM event=%llu kind=read frame=%llu pc=%02x io=%u address=%08x data=%04x\n",
                         (unsigned long long)++ram_trace_event, (unsigned long long)frame_count,
                         pc, (unsigned)r2.io, (unsigned)r2.address, (unsigned)(uint16_t)dil);
@@ -635,6 +663,7 @@ void ES5510::run_frame() {
         case A_TABLE_B: r0.address = (((bbase & memmask) + offset) & memmask) >> memshift; break;
         default: r0.address = offset & 0x00fffff0; break;
         }
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
         if (diagnostic_trace) {
             fprintf(diagnostic_trace, "RQ,%llu,%02x,%u,%u,%08x\n", (unsigned long long)trace_frame,
                     pc, (unsigned)d.ram_cycle, (unsigned)d.ram_access, (unsigned)r0.address);
@@ -642,6 +671,7 @@ void ES5510::run_frame() {
                     (unsigned long long)trace_frame, pc, (unsigned)r2.io, (unsigned)r2.address,
                     (unsigned)(uint16_t)dil);
         }
+#endif
         // the previous instruction's multiplier result
         if (mw) {
             mw = false;
@@ -684,34 +714,38 @@ void ES5510::run_frame() {
         aw = !skip || d.op == 4;
         if (d.op == 0xf) {
             alu_operation_end();
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
             if (diagnostic_trace && r1.cycle == WRITE && !r1.io && dol_count > 0)
                 fprintf(diagnostic_trace, "RW,%llu,%02x,%08x,%04x\n", (unsigned long long)trace_frame,
                         pc, (unsigned)r1.address, (unsigned)(uint16_t)dol[0]);
-            ram_write_cycle(r1);
-            pc = 0;
-            if (state == HALTED) { store(); drain_pipeline(); load(); }
             if (diagnostic_trace) {
                 for (int ri = 0; ri < 0x104; ++ri) if (trace_before[ri] != gpr[ri])
                     fprintf(diagnostic_trace, "W,%llu,%02x,%03x,%06x\n", (unsigned long long)trace_frame,
                             trace_pc, ri, (unsigned)gpr[ri] & 0xffffff);
                 fprintf(diagnostic_trace, "END,%llu,%02x\n", (unsigned long long)trace_frame, trace_pc);
             }
+#endif
+            ram_write_cycle(r1);
+            pc = 0;
+            if (state == HALTED) { store(); drain_pipeline(); load(); }
             break;                        // (END)
         }
         if (d.one_operand) ab = gpr[d.b1_src];
         else { aa = gpr[d.a_src]; ab = gpr[d.bReg]; }
+#if TROLLFX_ENABLE_ES5510_DIAGNOSTICS
         if (diagnostic_trace && r1.cycle == WRITE && !r1.io && dol_count > 0)
             fprintf(diagnostic_trace, "RW,%llu,%02x,%08x,%04x\n", (unsigned long long)trace_frame,
                     pc, (unsigned)r1.address, (unsigned)(uint16_t)dol[0]);
-        ram_write_cycle(r1);
         if (diagnostic_trace) for (int ri = 0; ri < 0x104; ++ri) if (trace_before[ri] != gpr[ri])
             fprintf(diagnostic_trace, "W,%llu,%02x,%03x,%06x\n", (unsigned long long)trace_frame,
                     pc, ri, (unsigned)gpr[ri] & 0xffffff);
+#endif
+        ram_write_cycle(r1);
         if (++pc >= 160) pc = 0;
     }
 #undef ESP_WRITE_SPECIAL
     store();
-    if (pipelog && trace_output_pending) {
+    ESP_DIAG_IF(pipelog && trace_output_pending) {
         fprintf(stderr, "ESPPFRAME kind=output index=%u frame=%llu cycles=%llu host_pc=%06x serial=%02x lanes=%04x,%04x,%04x,%04x,%04x,%04x,%04x,%04x\n",
                 frame_trace_index, (unsigned long long)frame_count, (unsigned long long)host_cycles, host_pc, host_serial,
                 (uint16_t)ser[0], (uint16_t)ser[1], (uint16_t)ser[2], (uint16_t)ser[3],
@@ -861,3 +895,5 @@ bool ES5510::load_capture_after_pipeline_reset(const es5510_capture::State& s) n
     gpr[DIL_SRC]=static_cast<int32_t>((uint32_t)(uint16_t)dil<<8);
     return true;
 }
+
+#undef ESP_DIAG_IF

@@ -25,6 +25,8 @@ The old reset implementation reopened and parsed the checkpoint into a temporary
 ## Real-time and performance measurements
 
 - `bash tools/audio_validation/test_factory_runtime.sh`: PASS. Allocation watcher observed zero allocation on cached reset, callback status, register-group scheduling and DSP processing paths.
+- The focused runtime test compiles and passes with ES5510 diagnostics both enabled (research default) and disabled (plugin-builder setting). This checks that the switch preserves tested runtime behavior; it is not a full ARM package rebuild or Force CPU measurement.
+- An `-O2` x86-64 object-only comparison of `src/es5510.cpp` measured 34,366 text bytes with diagnostics enabled and 26,022 with diagnostics disabled (8,344 fewer text bytes, 24.3% of this translation unit); BSS fell from 40 bytes to 0. `run_frame()` fell from 8,007 to 4,338 bytes. This is compiler/host-specific object evidence, not whole-plugin size, ARM32 or Force performance data.
 - The same focused test emits GCC `-Wmismatched-new-delete` diagnostics because its test-only global `new` and `delete` replacements use `malloc` and `free`. This is not a confirmed production mismatch and has not been suppressed.
 - No Force CPU utilization, cycle-per-frame, cache-miss or peak-memory measurement is available. No CPU optimization claim is made.
 - The build validator reports ARM32/ARM64 ABI, dependencies and GLIBC ceilings for each candidate. Candidate-specific results are retained in each immutable release manifest.

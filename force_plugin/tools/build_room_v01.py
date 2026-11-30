@@ -21,6 +21,7 @@ def main():
         for rel in ['src/es5510.h','src/es5510_capture.h','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','include/trollfx/es5510_room_v01_maps.hpp','include/trollfx/es5510_hall_decay_control.hpp']:
             dst=stage/'src'/(Path(rel).name if rel.startswith('src/') else 'trollfx/'+Path(rel).name); dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dst)
         cmd=[sys.executable,sdk/'tools/build.py',stage,'--target','all','--toolchain',('gcc' if tc['kind']=='gcc' else 'zig')]
+        cmd += ['--define','TROLLFX_ENABLE_ES5510_DIAGNOSTICS=0']
         if tc['kind'] in ('zig','zig-python'): cmd+=['--zig',tc['arg']]
         b=run(cmd,cwd=sdk,env=tc['env']); print(b.stdout,end='')
         built=stage/'build'/folder; tui=built/'Plugin Skins/TUI.json'; qlinks=built/'Plugin Skins/Q-Links.json'

@@ -242,6 +242,7 @@ def main():
             dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dest)
         # Dedicated HALL V0.4 uses its own focused native VST audio test below.
         args=[sys.executable,sdk/"tools/build.py",stage,"--target","all","--toolchain",("gcc" if tc["kind"]=="gcc" else "zig")]
+        args += ["--define", "TROLLFX_ENABLE_ES5510_DIAGNOSTICS=0"]
         if tc["kind"] in ("zig","zig-python"): args += ["--zig",tc["arg"]]
         built=run(args,cwd=sdk,env=tc["env"])
         print(built.stdout,end="")
