@@ -1,7 +1,6 @@
-// Provisional ROM-10 full-range mix mappings for listening tests.
-// Exact OS 3.53 handler table arithmetic is not yet recovered. Captured
-// adjacent anchors are preserved; unmeasured values use bounded linear
-// interpolation over a monotonic full-range curve. Do not label exact.
+// OS 3.53 ROM-10 mix coefficients extracted from live CPU memory at FFFBAA02 and FFFBAB02.
+// The original handlers index words by the 7-bit stored setting, then read the
+// complementary word at 127-index. Each 16-bit word is shifted left eight bits.
 #pragma once
 
 #include "trollfx/es5510_factory_registry.hpp"
@@ -11,51 +10,73 @@
 
 namespace trollfx::es5510::rom10 {
 
+inline constexpr std::array<std::uint16_t, 128> kMixTableA{{
+    0x0000, 0x0195, 0x032a, 0x04c0, 0x0654, 0x07e9, 0x097d, 0x0b11,
+    0x0ca5, 0x0e38, 0x0fca, 0x115c, 0x12ed, 0x147e, 0x160e, 0x179c,
+    0x192a, 0x1ab7, 0x1c43, 0x1dce, 0x1f57, 0x20df, 0x2266, 0x23ec,
+    0x2570, 0x26f3, 0x2875, 0x29f4, 0x2b72, 0x2cef, 0x2e69, 0x2fe2,
+    0x3159, 0x32ce, 0x3441, 0x35b2, 0x3721, 0x388d, 0x39f8, 0x3b60,
+    0x3cc6, 0x3e29, 0x3f8a, 0x40e9, 0x4245, 0x439e, 0x44f5, 0x4649,
+    0x479b, 0x48e9, 0x4a35, 0x4b7d, 0x4cc3, 0x4e06, 0x4f46, 0x5082,
+    0x51bc, 0x52f2, 0x5425, 0x5555, 0x5681, 0x57aa, 0x58d0, 0x59f2,
+    0x5b11, 0x5c2c, 0x5d43, 0x5e57, 0x5f67, 0x6073, 0x617c, 0x6280,
+    0x6381, 0x647e, 0x6577, 0x666c, 0x675d, 0x684a, 0x6933, 0x6a18,
+    0x6af9, 0x6bd5, 0x6cad, 0x6d81, 0x6e51, 0x6f1c, 0x6fe3, 0x70a6,
+    0x7164, 0x721e, 0x72d3, 0x7384, 0x7430, 0x74d8, 0x757b, 0x761a,
+    0x76b4, 0x7749, 0x77da, 0x7866, 0x78ed, 0x796f, 0x79ed, 0x7a66,
+    0x7ada, 0x7b49, 0x7bb4, 0x7c1a, 0x7c7a, 0x7cd6, 0x7d2d, 0x7d7f,
+    0x7dcd, 0x7e15, 0x7e58, 0x7e97, 0x7ed0, 0x7f05, 0x7f34, 0x7f5f,
+    0x7f84, 0x7fa5, 0x7fc0, 0x7fd7, 0x7fe8, 0x7ff5, 0x7ffc, 0x7fff,
+}};
+
+inline constexpr std::array<std::uint16_t, 128> kMixTableB{{
+    0x0000, 0x0000, 0x0100, 0x0200, 0x0400, 0x0700, 0x0900, 0x0a80,
+    0x0c00, 0x0e00, 0x1000, 0x1200, 0x1380, 0x1500, 0x1680, 0x1800,
+    0x1900, 0x1b00, 0x1d00, 0x1f00, 0x2000, 0x2200, 0x2400, 0x2580,
+    0x2700, 0x2900, 0x2b00, 0x2d00, 0x2f00, 0x3080, 0x3200, 0x3380,
+    0x3500, 0x3700, 0x3900, 0x3b00, 0x3d00, 0x3f00, 0x4100, 0x4300,
+    0x4500, 0x4700, 0x4900, 0x4b00, 0x4d00, 0x4f00, 0x5100, 0x5300,
+    0x5500, 0x5800, 0x5a00, 0x5c00, 0x5f00, 0x6200, 0x6500, 0x6700,
+    0x6a00, 0x6d00, 0x6f00, 0x7200, 0x7500, 0x7700, 0x7a00, 0x7d00,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+    0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+}};
+
 enum class MixControl : std::uint8_t { Bus1ReverbAfterChorus, Bus2Reverb, Bus3Delay, Chorus };
 
 struct MixCurve {
     std::uint8_t first_gpr;
     std::uint8_t second_gpr;
-    std::uint32_t anchor_index;
-    std::uint32_t table_at_0;
-    std::uint32_t table_at_50;
-    std::uint32_t table_at_52;
-    std::uint32_t table_at_198;
-    std::uint32_t table_at_202;
-    std::uint32_t table_at_204;
-    std::uint32_t table_at_254;
+    std::uint8_t table; // 0 = FFFBAA02, 1 = FFFBAB02
 };
 
 inline constexpr std::array<MixCurve, 4> kMixCurves{{
-    {0x7c, 0x7d, 50, 0x000000, 0x350000, 0x370000, 0x7fff00, 0x7fff00, 0x7fff00, 0x7fff00},
-    {0x7a, 0x7b, 50, 0x000000, 0x350000, 0x370000, 0x7fff00, 0x7fff00, 0x7fff00, 0x7fff00},
-    {0x00, 0x05, 50, 0x000000, 0x315900, 0x32ce00, 0x757b00, 0x761a00, 0x761a00, 0x7fff00},
-    {0x76, 0x77, 100, 0x000000, 0x5b1100, 0x5c2c00, 0x58d000, 0x59f200, 0x59f200, 0x7fff00}
+    {0x7c, 0x7d, 1},
+    {0x7a, 0x7b, 1},
+    {0x00, 0x05, 0},
+    {0x76, 0x77, 0}
 }};
 
-inline constexpr std::uint32_t interpolate(std::uint32_t x, std::uint32_t x0,
-        std::uint32_t y0, std::uint32_t x1, std::uint32_t y1) noexcept {
-    if (x1 == x0) return y1;
-    const std::int64_t dy = static_cast<std::int64_t>(y1) - y0;
-    const std::int64_t dx = static_cast<std::int64_t>(x) - x0;
-    const std::int64_t span = static_cast<std::int64_t>(x1) - x0;
-    const std::int64_t value = static_cast<std::int64_t>(y0) + (dy * dx + (dy >= 0 ? span / 2 : -span / 2)) / span;
-    return static_cast<std::uint32_t>(value < 0 ? 0 : value > 0x7fff00 ? 0x7fff00 : value);
+// OS editor values 0..99 are represented in the handlers as 7-bit indices.
+// The native conversion is floor(value*127/99); the 68000 then uses byte offset
+// 2*index, and complementary byte offset 0xFE - 2*index.
+inline constexpr std::uint32_t table_index(std::uint32_t value) noexcept {
+    return value * 127u / 99u;
 }
 
-inline std::uint32_t table_value(const MixCurve& c, std::uint32_t index) noexcept {
-    const std::array<std::uint32_t, 6> x{{0, c.anchor_index, c.anchor_index + 2,
-        252 - c.anchor_index, 254 - c.anchor_index, 254}};
-    const std::array<std::uint32_t, 6> y{{c.table_at_0, c.table_at_50, c.table_at_52,
-        c.table_at_198, c.table_at_202, c.table_at_254}};
-    for (std::size_t i = 1; i < x.size(); ++i)
-        if (index <= x[i]) return interpolate(index, x[i - 1], y[i - 1], x[i], y[i]);
-    return y.back();
-}
-
-inline std::uint32_t coefficient(const MixCurve& curve, bool second, std::int32_t value) noexcept {
-    const auto v = static_cast<std::uint32_t>(value < 0 ? 0 : value > 99 ? 99 : value);
-    return table_value(curve, second ? 254u - 2u * v : 2u * v);
+inline constexpr std::uint32_t coefficient(const MixCurve& curve, bool second,
+                                            std::int32_t value) noexcept {
+    const auto raw = static_cast<std::uint32_t>(value < 0 ? 0 : value > 99 ? 99 : value);
+    const auto index = table_index(raw);
+    const auto word_index = second ? 127u - index : index;
+    const auto word = curve.table == 0 ? kMixTableA[word_index] : kMixTableB[word_index];
+    return static_cast<std::uint32_t>(word) << 8;
 }
 
 inline bool encode(MixControl control, std::int32_t value,
