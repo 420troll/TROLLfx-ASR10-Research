@@ -1,0 +1,223 @@
+// Windows/desktop VST3 effect for the recovered ROM-10 factory program.
+#include "public.sdk/source/vst/vstsinglecomponenteffect.h"
+#include "public.sdk/source/vst/vstparameters.h"
+#include "public.sdk/source/main/pluginfactory.h"
+#include "pluginterfaces/vst/ivstparameterchanges.h"
+#include "pluginterfaces/vst/ivstaudioprocessor.h"
+#include "pluginterfaces/base/ustring.h"
+#include "base/source/fstreamer.h"
+#include "trollfx/factory_program_controller.hpp"
+#include "trollfx/rom10_factory_mapped_handlers.hpp"
+#include "FactoryPackageProvider.h"
+
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <cmath>
+#include <cstdint>
+#include <memory>
+
+namespace {
+using namespace Steinberg;
+using namespace Steinberg::Vst;
+using trollfx::es5510::FactoryMappedParameter;
+
+enum : ParamID { kHostMix = 0, kBypass = 1, kMappedBase = 2 };
+constexpr int32 kParameterCount = 13;
+constexpr int32 kStateMagic = 0x52313031; // R101
+
+const FactoryMappedParameter kMappings[] = {
+    {"hi_freq_damping", "HI FREQ DAMPING", "", 0, 99, 1, nullptr, 0,
+        &trollfx::es5510::rom10::encode_hi_freq_damping},
+    {"reverb_detune_rate", "REVERB DETUNE RATE", "", 0, 99, 36, nullptr, 0,
+        &trollfx::es5510::rom10::encode_reverb_detune_rate},
+    {"reverb_detune_amount", "REVERB DETUNE AMT", "", 0, 99, 12, nullptr, 0,
+        &trollfx::es5510::rom10::encode_reverb_detune_amount},
+    {"chorus_rate", "CHORUS RATE", "", 0, 99, 10, nullptr, 0,
+        &trollfx::es5510::rom10::encode_chorus_rate},
+    {"chorus_amount", "CHORUS AMT", "", 0, 99, 28, nullptr, 0,
+        &trollfx::es5510::rom10::encode_chorus_amount},
+    {"bus1_rev_after_chor", "BUS1 REV AFTER CHOR", "", 0, 99, 25, nullptr, 0,
+        &trollfx::es5510::rom10::encode_bus1_reverb_after_chorus},
+    {"bus2_reverb_mix", "BUS2 REVERB MIX", "", 0, 99, 25, nullptr, 0,
+        &trollfx::es5510::rom10::encode_bus2_reverb_mix},
+    {"bus3_ddl_mix", "BUS3 DDL MIX", "", 0, 99, 25, nullptr, 0,
+        &trollfx::es5510::rom10::encode_bus3_ddl_mix},
+    {"chorus_mix", "CHORUS MIX", "", 0, 99, 50, nullptr, 0,
+        &trollfx::es5510::rom10::encode_chorus_mix},
+    {"ddl_time_l_ms", "DDL TIME L", "ms", 0, 1500, 100, nullptr, 0,
+        &trollfx::es5510::rom10::encode_ddl_time_l},
+    {"ddl_time_r_ms", "DDL TIME R", "ms", 0, 1500, 200, nullptr, 0,
+        &trollfx::es5510::rom10::encode_ddl_time_r},
+};
+
+const FactoryEffectIdentity kIdentity{
+    10, "CHOR+REV+DDL", "20e6fe0f4df56c54b9dfdea4d5b0bd02d1d67558525e89078dcafa15372afd29",
+    89, 88, 29761.895, 1, {72, 2, 1, true}
+};
+
+const FUID kPluginUID(0x8D21B961, 0x7C054F62, 0xA91E2710, 0x10C4D733);
+
+class Rom10Effect final : public SingleComponentEffect {
+public:
+    Rom10Effect() : controller_(kMappings, std::size(kMappings)) {}
+    static FUnknown* createInstance(void*) { return static_cast<IAudioProcessor*>(new Rom10Effect); }
+
+    tresult PLUGIN_API initialize(FUnknown* context) SMTG_OVERRIDE {
+        const auto result = SingleComponentEffect::initialize(context);
+        if (result != kResultOk) return result;
+        addAudioInput(STR16("Host Stereo -> ES5510 SER2"), SpeakerArr::kStereo, kMain, BusInfo::kDefaultActive);
+        addAudioOutput(STR16("ES5510 SER1 -> Host Stereo"), SpeakerArr::kStereo, kMain, BusInfo::kDefaultActive);
+
+        auto* mixParameter = new RangeParameter(STR16("Mix"), kHostMix, STR16("%"),
+            0.0, 100.0, 35.0, 100, ParameterInfo::kCanAutomate);
+        mixParameter->setPrecision(0);
+        parameters.addParameter(mixParameter);
+        parameters.addParameter(STR16("Bypass"), nullptr, 1, 0.0,
+            ParameterInfo::kCanAutomate | ParameterInfo::kIsBypass, kBypass);
+        for (std::size_t i = 0; i < std::size(kMappings); ++i) {
+            const auto& mapping = kMappings[i];
+            String128 name;
+            UString(name, 128).fromAscii(mapping.label.data());
+            String128 units;
+            UString(units, 128).fromAscii(mapping.units.data());
+            auto* parameter = new RangeParameter(name, kMappedBase + static_cast<ParamID>(i),
+                mapping.units.empty() ? nullptr : units, mapping.minimum, mapping.maximum,
+                mapping.default_value, mapping.maximum - mapping.minimum,
+                ParameterInfo::kCanAutomate);
+            parameter->setPrecision(0);
+            parameters.addParameter(parameter);
+        }
+
+        provider_ = std::make_unique<FactoryPackageProvider>(kIdentity);
+        if (!provider_->package() || !controller_.prepare(*provider_->package(), sampleRate_))
+            return kResultFalse;
+        controller_.setMix(35.0f);
+        return kResultOk;
+    }
+
+    tresult PLUGIN_API setupProcessing(ProcessSetup& setup) SMTG_OVERRIDE {
+        sampleRate_ = setup.sampleRate;
+        if (!provider_ || !provider_->package() ||
+            !controller_.prepare(*provider_->package(), setup.sampleRate)) return kResultFalse;
+        latencySamples_ = static_cast<uint32>(std::ceil(setup.sampleRate / kIdentity.factory_rate_hz) + 1.0);
+        controller_.setMix(static_cast<float>(parameters.getParameter(kHostMix)->toPlain(0.35)));
+        return SingleComponentEffect::setupProcessing(setup);
+    }
+
+    uint32 PLUGIN_API getLatencySamples() SMTG_OVERRIDE { return latencySamples_; }
+
+    tresult PLUGIN_API canProcessSampleSize(int32 size) SMTG_OVERRIDE {
+        return size == kSample32 ? kResultTrue : kResultFalse;
+    }
+
+    tresult PLUGIN_API setBusArrangements(SpeakerArrangement* inputs, int32 numIns,
+                                          SpeakerArrangement* outputs, int32 numOuts) SMTG_OVERRIDE {
+        if (numIns != 1 || numOuts != 1 || inputs[0] != SpeakerArr::kStereo ||
+            outputs[0] != SpeakerArr::kStereo) return kResultFalse;
+        return SingleComponentEffect::setBusArrangements(inputs, numIns, outputs, numOuts);
+    }
+
+    tresult PLUGIN_API process(ProcessData& data) SMTG_OVERRIDE {
+        applyParameterChanges(data.inputParameterChanges);
+        if (data.numSamples <= 0 || data.numOutputs < 1 || !data.outputs[0].channelBuffers32)
+            return kResultOk;
+        if (data.outputs[0].numChannels < 2) return kResultOk;
+        auto* outputLeft = data.outputs[0].channelBuffers32[0];
+        auto* outputRight = data.outputs[0].channelBuffers32[1];
+        if (!outputLeft || !outputRight) return kResultOk;
+        data.outputs[0].silenceFlags = 0;
+
+        const float* inputLeft = nullptr;
+        const float* inputRight = nullptr;
+        if (data.numInputs > 0 && data.inputs[0].numChannels >= 2 &&
+            data.inputs[0].channelBuffers32) {
+            inputLeft = data.inputs[0].channelBuffers32[0];
+            inputRight = data.inputs[0].channelBuffers32[1];
+        }
+        const float* inputs[2]{inputLeft, inputRight};
+        float* outputs[2]{outputLeft, outputRight};
+        if (bypass_.load(std::memory_order_relaxed)) {
+            for (int32 i = 0; i < data.numSamples; ++i) {
+                outputLeft[i] = inputLeft ? inputLeft[i] : 0.0f;
+                outputRight[i] = inputRight ? inputRight[i] : 0.0f;
+            }
+        } else {
+            controller_.process(inputs, outputs, static_cast<std::size_t>(data.numSamples));
+        }
+        return kResultOk;
+    }
+
+    tresult PLUGIN_API getState(IBStream* state) SMTG_OVERRIDE {
+        IBStreamer stream(state, kLittleEndian);
+        if (!stream.writeInt32(kStateMagic) || !stream.writeInt32(kParameterCount)) return kResultFalse;
+        for (int32 id = 0; id < kParameterCount; ++id)
+            if (!stream.writeDouble(getParamNormalized(static_cast<ParamID>(id)))) return kResultFalse;
+        return kResultOk;
+    }
+
+    tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE {
+        IBStreamer stream(state, kLittleEndian);
+        int32 magic = 0, count = 0;
+        if (!stream.readInt32(magic) || magic != kStateMagic || !stream.readInt32(count) ||
+            count != kParameterCount) return kResultFalse;
+        for (int32 id = 0; id < kParameterCount; ++id) {
+            double normalized = 0.0;
+            if (!stream.readDouble(normalized)) return kResultFalse;
+            normalized = std::clamp(normalized, 0.0, 1.0);
+            setParamNormalized(static_cast<ParamID>(id), normalized);
+            applyParameter(static_cast<ParamID>(id), normalized);
+        }
+        return kResultOk;
+    }
+
+    IPlugView* PLUGIN_API createView(FIDString) SMTG_OVERRIDE { return nullptr; }
+
+    OBJ_METHODS(Rom10Effect, SingleComponentEffect)
+    tresult PLUGIN_API queryInterface(const TUID iid, void** obj) SMTG_OVERRIDE {
+        return SingleComponentEffect::queryInterface(iid, obj);
+    }
+    REFCOUNT_METHODS(SingleComponentEffect)
+
+private:
+    void applyParameter(ParamID id, ParamValue normalized) noexcept {
+        if (id == kHostMix) {
+            const auto* parameter = parameters.getParameter(kHostMix);
+            if (parameter) controller_.setMix(static_cast<float>(parameter->toPlain(normalized)));
+        } else if (id == kBypass) {
+            bypass_.store(normalized >= 0.5, std::memory_order_relaxed);
+        } else if (id >= kMappedBase && id < kMappedBase + std::size(kMappings)) {
+            const auto index = static_cast<std::size_t>(id - kMappedBase);
+            const auto* parameter = parameters.getParameter(id);
+            if (!parameter) return;
+            const auto value = static_cast<std::int32_t>(std::llround(parameter->toPlain(normalized)));
+            controller_.setParameter(kMappings[index].id, value);
+        }
+    }
+
+    void applyParameterChanges(IParameterChanges* changes) noexcept {
+        if (!changes) return;
+        for (int32 i = 0; i < changes->getParameterCount(); ++i) {
+            auto* queue = changes->getParameterData(i);
+            if (!queue || queue->getPointCount() <= 0) continue;
+            int32 offset = 0;
+            ParamValue value = 0.0;
+            if (queue->getPoint(queue->getPointCount() - 1, offset, value) == kResultOk)
+                applyParameter(queue->getParameterId(), value);
+        }
+    }
+
+    double sampleRate_ = 48000.0;
+    uint32 latencySamples_ = 2;
+    std::atomic<bool> bypass_{false};
+    std::unique_ptr<FactoryPackageProvider> provider_;
+    trollfx::es5510::FactoryProgramController controller_;
+};
+} // namespace
+
+BEGIN_FACTORY_DEF("TROLLfx", "https://trollfx.audio", "support@trollfx.audio")
+    DEF_CLASS2(INLINE_UID_FROM_FUID(kPluginUID), PClassInfo::kManyInstances,
+        kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL", 0,
+        Steinberg::Vst::PlugType::kFx, "1.0.0", kVstVersionString,
+        Rom10Effect::createInstance)
+END_FACTORY

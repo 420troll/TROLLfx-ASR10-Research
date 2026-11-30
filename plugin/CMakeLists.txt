@@ -135,6 +135,44 @@ if(SMTG_MAC)
     COMPANY_NAME "ASR10emu")
 endif()
 
+# ---------------------------------------------------------------- mapped ROM-10 effect VST3
+# This is a separate audio effect plug-in. Factory package assets remain
+# external/private; the bundle contains only a local path to the validated set.
+set(ROM10_FACTORY_ASSET_ROOT "" CACHE STRING
+    "Local private directory containing provider-index.tsv and validated ROM-10 assets")
+set(rom10_target TrollfxASR10ChorRevDdl)
+set(rom10_sources
+  source/rom10_effect_plugin.cpp
+  ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+  ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+  ${EMU}/src/factory_program_controller.cpp
+  ${EMU}/src/es5510_factory_runtime.cpp)
+smtg_add_vst3plugin(${rom10_target} ${rom10_sources})
+target_include_directories(${rom10_target} PRIVATE
+  source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src)
+target_link_libraries(${rom10_target} PRIVATE sdk asr10core_pic)
+smtg_target_add_plugin_resources(${rom10_target}
+  RESOURCES "${CMAKE_CURRENT_SOURCE_DIR}/rom10-routing.txt")
+if(UNIX AND NOT APPLE)
+  target_link_libraries(${rom10_target} PRIVATE ${CMAKE_DL_LIBS})
+endif()
+if(MINGW)
+  target_link_libraries(${rom10_target} PRIVATE ole32 oleaut32 uuid shell32 version)
+  target_link_options(${rom10_target} PRIVATE -static)
+endif()
+if(SMTG_MAC)
+  smtg_target_set_bundle(${rom10_target}
+    BUNDLE_IDENTIFIER "audio.trollfx.asr10.chorrevddl.vst3"
+    COMPANY_NAME "TROLLfx")
+endif()
+if(ROM10_FACTORY_ASSET_ROOT STREQUAL "")
+  message(STATUS "ROM-10 effect bundle will look for factory assets in its local FactoryAssets directory")
+else()
+  set(rom10_asset_config "${PROJECT_BINARY_DIR}/factory-assets-path.txt")
+  file(WRITE "${rom10_asset_config}" "${ROM10_FACTORY_ASSET_ROOT}\n")
+  smtg_target_add_plugin_resources(${rom10_target} RESOURCES "${rom10_asset_config}")
+endif()
+
 # ---------------------------------------------------------------- offline test host (optional)
 option(ASR10_VST_TESTHOST "Build the minimal offline test host" OFF)
 if(ASR10_VST_TESTHOST)

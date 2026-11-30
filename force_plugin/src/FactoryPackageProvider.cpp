@@ -16,6 +16,11 @@
 #include <vector>
 #if defined(__linux__)
 #include <dlfcn.h>
+#elif defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
 #endif
 
 namespace {
@@ -75,16 +80,29 @@ std::filesystem::path FactoryPackageProvider::discover_asset_root() const {
     Dl_info info{};
     if (dladdr(reinterpret_cast<void*>(&package_provider_anchor), &info) && info.dli_fname)
         module = std::filesystem::absolute(info.dli_fname);
+#elif defined(_WIN32)
+    HMODULE handle = nullptr;
+    if (GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+                           GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                           reinterpret_cast<LPCWSTR>(&package_provider_anchor), &handle)) {
+        std::wstring path(32768, L'\0');
+        const auto length = GetModuleFileNameW(handle, path.data(), static_cast<DWORD>(path.size()));
+        if (length && length < path.size()) {
+            path.resize(length);
+            module = std::filesystem::path(path);
+        }
+    }
 #endif
-    const auto plugin_dir = module.empty() ? std::filesystem::current_path()
-                                            : module.parent_path().parent_path();
-    std::ifstream config(plugin_dir / "factory-assets-path.txt");
+    const auto content_dir = module.empty() ? std::filesystem::current_path()
+                                             : module.parent_path().parent_path();
+    std::ifstream config(content_dir / "Resources" / "factory-assets-path.txt");
+    if (!config) config.open(content_dir / "factory-assets-path.txt");
     std::string configured;
     if (config && std::getline(config, configured) && !configured.empty()) {
         const std::filesystem::path path(configured);
-        return path.is_absolute() ? path : plugin_dir / path;
+        return path.is_absolute() ? path : content_dir / path;
     }
-    return plugin_dir / "FactoryAssets";
+    return content_dir / "FactoryAssets";
 }
 
 void FactoryPackageProvider::load_package() {
