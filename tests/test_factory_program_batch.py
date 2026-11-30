@@ -32,7 +32,7 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
         schedule = folder / "firmware-schedule.csv"
         checkpoint.write_bytes(f"checkpoint-{slot}".encode())
         history.write_text(f"event-{slot}\n", encoding="utf-8")
-        default_writes = {7: [("8e", "0003d7")], 8: [("85", "0003d7"), ("84", "0003d7")],
+        default_writes = {7: [("8e", "0003d7")], 8: [("85", "0003d7"), ("84", "0003d7"), ("88", "7f7f7f")],
                           42: [("8b", "1fffff")]}.get(slot, [("01", "000001")])
         schedule.write_text("relative_dsp_frame,event_id,cpu_cycles,gpr,value24\n" +
             "".join(f"{i},1,10,{gpr},{value}\n" for i,(gpr,value) in enumerate(default_writes)), encoding="utf-8")
@@ -65,7 +65,7 @@ def fixture(root: Path, slots=range(1, 51)) -> Path:
         {"uid": f"F{slot:03d}", "product": f"ASR-10 ROM-{slot:02d} EFFECT {slot} Program"}
         for slot in slots] + [
         {"uid":"PHR1","product":"ASR-10 PHASER+REVERB V0.1"},
-        {"uid":"FLG1","product":"ASR-10 FLANGER+REVERB V0.1"},
+        {"uid":"FLG2","product":"ASR-10 FLANGER+REVERB V0.2"},
         {"uid":"ECR1","product":"ASR-10 EQ+COMP V0.1"}]}
     (root / "registry.json").write_text(json.dumps(registry), encoding="utf-8")
     return index
@@ -116,10 +116,10 @@ def main() -> int:
         assert plan["count"] == 50
         assert [x["slot"] for x in plan["targets"]] == list(range(1, 51))
         assert len({x["uid"] for x in plan["targets"]}) == 50
-        assert [x["dsp_parameters_exposed"] for x in plan["targets"]].count(1) == 3
-        assert all(len(x["controls"]) == (2 if x["slot"] in (7,8,42) else 1)
+        assert [x["dsp_parameters_exposed"] for x in plan["targets"]].count(1) == 2
+        assert all(len(x["controls"]) == (3 if x["slot"] == 8 else 2 if x["slot"] in (7,42) else 1)
                    for x in plan["targets"])
-        assert [plan["targets"][x-1]["uid"] for x in (7,8,42)] == ["PHR1","FLG1","ECR1"]
+        assert [plan["targets"][x-1]["uid"] for x in (7,8,42)] == ["PHR1","FLG2","ECR1"]
         assert plan["targets"][6]["controls"][0]["default"] == 20
         assert plan["targets"][7]["controls"][0]["default"] == 20
         assert plan["targets"][41]["controls"][0]["mapping"]["points"][21]["label"] == "4/1"
@@ -175,7 +175,7 @@ def main() -> int:
         changed = index.read_text().replace("EFFECT 1", "EDITED 1", 1)
         index.write_text(changed)
         invoke(index, root / "tampered-generated", False)
-    print("FACTORY_PROGRAM_BATCH_TEST_PASS generated=50 mapped_controls=3 exact_tables=235 mix_only_fallback=47")
+    print("FACTORY_PROGRAM_BATCH_TEST_PASS generated=50 mapped_controls=4 exact_tables=335 mix_only_fallback=47")
     return 0
 
 

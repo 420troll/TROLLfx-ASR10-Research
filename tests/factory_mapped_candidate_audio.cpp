@@ -17,6 +17,8 @@ namespace {
 thread_local bool in_audio = false;
 std::atomic<unsigned> callback_allocations{0};
 struct Host { AEffect* effect=nullptr; } host;
+int mapped_parameter_index=0;
+int expected_parameter_count=2;
 VstIntPtr callback(AEffect*, VstInt32 op, VstInt32, VstIntPtr, void*, float) {
     if (op == audioMasterVersion) return 2400;
     if (op == audioMasterGetSampleRate) return 48000;
@@ -36,15 +38,15 @@ Result render(const std::string& path, int value, int maxValue, float mix=100.0f
     auto entry=reinterpret_cast<Entry>(dlsym(handle,"VSTPluginMain"));
     if(!entry) throw std::runtime_error("VSTPluginMain missing");
     AEffect* e=entry(callback);
-    if(!e||e->magic!=kEffectMagic||e->numInputs!=2||e->numOutputs!=2||e->numParams!=2||!e->processReplacing)
+    if(!e||e->magic!=kEffectMagic||e->numInputs!=2||e->numOutputs!=2||e->numParams!=expected_parameter_count||!e->processReplacing)
         throw std::runtime_error("mapped VST ABI/parameter registration mismatch");
     host.effect=e;
     e->dispatcher(e,effOpen,0,0,nullptr,0);
     e->dispatcher(e,effSetSampleRate,0,0,nullptr,48000.0f);
     e->dispatcher(e,effSetBlockSize,0,128,nullptr,0);
     e->dispatcher(e,effMainsChanged,0,1,nullptr,0);
-    e->setParameter(e,0,static_cast<float>(value)/static_cast<float>(maxValue));
-    e->setParameter(e,1,mix/100.0f);
+    e->setParameter(e,mapped_parameter_index,static_cast<float>(value)/static_cast<float>(maxValue));
+    e->setParameter(e,expected_parameter_count-1,mix/100.0f);
     Result result; constexpr int frames=65536; result.audio.resize(frames*2);
     std::array<float,128> il{},ir{},ol{},orr{};
     std::uint32_t rng=0x10fca551u;
@@ -70,7 +72,7 @@ Result render(const std::string& path, int value, int maxValue, float mix=100.0f
         }
     }
     result.rms=std::sqrt(energy/result.audio.size());
-    result.display=display(e,0);
+    result.display=display(e,mapped_parameter_index);
     e->dispatcher(e,effMainsChanged,0,0,nullptr,0);
     e->dispatcher(e,effClose,0,0,nullptr,0);
     dlclose(handle); host.effect=nullptr;
@@ -91,6 +93,7 @@ void operator delete[](void*p,std::size_t) noexcept { std::free(p); }
 int main(int argc,char**argv) try {
     if(argc!=4) throw std::runtime_error("usage: mapped_candidate_audio PLUGIN.so UID EXPECTED_DEFAULT");
     const std::string path=argv[1], uid=argv[2], expected_default=argv[3];
+    if(uid=="FLG2") expected_parameter_count=3;
     // Display and render endpoints on fresh, identical factory instances.
     const int maxValue=uid=="ECR1"?34:99;
     const int midValue=maxValue/2;
@@ -104,6 +107,15 @@ int main(int argc,char**argv) try {
              <<" rms="<<low.rms<<","<<mid.rms<<","<<high.rms
              <<" deltas="<<low_mid<<","<<mid_high<<" mix_delta="<<mix_delta<<"\n";
     if(mix_delta<=1.0e-9) throw std::runtime_error("host Mix did not change native VST audio");
+    if(uid=="FLG2") {
+        mapped_parameter_index=1;
+        const Result depth_low=render(path,0,99), depth_high=render(path,99,99);
+        if(depth_low.display!="0"||depth_high.display!="99"||depth_low.rms<=1.0e-8||depth_high.rms<=1.0e-8||
+           depth_low.peak>8.0f||depth_high.peak>8.0f)
+            throw std::runtime_error("Flange Depth display or stereo output check failed");
+        std::cout<<"MAPPED_DEPTH_DELTA uid="<<uid<<" rms_delta="<<delta(depth_low,depth_high)<<"\n";
+        mapped_parameter_index=0;
+    }
     // Reopen to verify factory default comes from the package schedule, then verify an endpoint label.
     void* h=dlopen(path.c_str(),RTLD_NOW|RTLD_LOCAL); if(!h) throw std::runtime_error(dlerror());
     auto entry=reinterpret_cast<Entry>(dlsym(h,"VSTPluginMain")); AEffect* e=entry(callback);
