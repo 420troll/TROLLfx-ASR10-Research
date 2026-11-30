@@ -11,6 +11,7 @@ for diagnostics in 1 0; do
     "$root/src/es5510_factory_runtime.cpp" "$root/src/es5510.cpp" \
     "$root/src/room_effect_controller.cpp" \
     "$root/src/small_plate_effect_controller.cpp" \
+    "$root/src/factory_program_controller.cpp" \
     -o "$out/test-es5510-factory-runtime-$diagnostics"
   "$out/test-es5510-factory-runtime-$diagnostics"
 done

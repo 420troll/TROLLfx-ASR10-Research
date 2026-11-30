@@ -2,6 +2,7 @@
 // provider validates its assets and supplies an immutable parsed checkpoint.
 #include "trollfx/room_effect_controller.hpp"
 #include "trollfx/small_plate_effect_controller.hpp"
+#include "trollfx/factory_program_controller.hpp"
 #include "trollfx/portable_parameter_state.hpp"
 #include "es5510_capture.h"
 
@@ -39,6 +40,21 @@ bool render_small_plate_block(const ValidatedEffectPackage& package,
     controller.setMix(mix_percent);
     controller.process(inputs, outputs, frames);
     return controller.reset();
+}
+
+bool render_factory_program_only(const ValidatedEffectPackage& package,
+                                 std::shared_ptr<const es5510_capture::State> checkpoint,
+                                 float mix_percent,
+                                 const float* const* inputs,
+                                 float* const* outputs,
+                                 std::size_t frames,
+                                 double host_rate_hz) {
+    FactoryProgramController controller;
+    EffectController& common_api = controller;
+    if (!common_api.prepare(package, std::move(checkpoint), host_rate_hz)) return false;
+    common_api.setMix(mix_percent);
+    common_api.process(inputs, outputs, frames);
+    return common_api.reset();
 }
 
 bool serialize_host_parameters(std::uint8_t factory_slot, std::uint8_t variation,

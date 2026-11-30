@@ -34,6 +34,9 @@ def main() -> int:
     registry_by_slot = {int(e["slot"]): e for e in registry["effects"]}
     catalog_by_slot = {int(e["slot"]): e for e in catalog["effects"]}
     packages_by_slot = {}
+    generic_controller_available = (
+        Path(__file__).resolve().parents[2] / "include/trollfx/factory_program_controller.hpp"
+    ).is_file()
     if args.package_manifest:
         manifest = read(args.package_manifest)
         packages_by_slot = {int(p["id"]): p for p in manifest.get("slots", [])}
@@ -72,6 +75,7 @@ def main() -> int:
             "captured_os_register_mapping_count": len(captured),
             "captured_mapping_ids": [p["id"] for p in captured],
             "portable_definition": definition is not None,
+            "factory_program_only_fallback_available": generic_controller_available,
             "definition_mapped_control_count": mapped_definition_count,
             "factory_package_status": (package.get("status") if package else "not-checked"),
             "mapping_readiness": status,
@@ -95,6 +99,7 @@ def main() -> int:
             "documented_parameter_entries": totals["documented_parameters"],
             "validated_factory_packages": sum(r["factory_package_status"] == "validated" for r in rows),
             "portable_effect_definitions": sum(r["portable_definition"] for r in rows),
+            "generic_factory_program_controller_available": generic_controller_available,
             "definition_mapped_controls": totals["definition_mapped_controls"],
             "captured_os_register_point_mappings": totals["captured_point_mappings"],
             "mapping_readiness_counts": {k: totals[k] for k in ("complete", "partial", "missing", "unverified")},

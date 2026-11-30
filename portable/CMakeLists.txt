@@ -11,7 +11,8 @@ add_library(trollfx_es5510 STATIC
   ../src/es5510.cpp
   ../src/es5510_factory_runtime.cpp
   ../src/room_effect_controller.cpp
-  ../src/small_plate_effect_controller.cpp)
+  ../src/small_plate_effect_controller.cpp
+  ../src/factory_program_controller.cpp)
 add_library(trollfx::es5510 ALIAS trollfx_es5510)
 set_target_properties(trollfx_es5510 PROPERTIES EXPORT_NAME es5510 POSITION_INDEPENDENT_CODE ON)
 target_compile_features(trollfx_es5510 PUBLIC cxx_std_17)

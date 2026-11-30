@@ -50,6 +50,14 @@ the existing implementations in `es5510_small_plate_mappings.hpp`. Register
 destinations, ordered groups, directional DECAY selection and mapping formulas
 were moved without reinterpretation.
 
+For a validated factory slot that has no reviewed parameter mapping yet,
+`FactoryProgramController` supplies the same lifecycle and processes the
+factory program with stereo Mix only. It rejects every DSP parameter ID. This
+lets a generated standalone target provide the original algorithm while
+keeping unsupported editing unavailable; it is a generic runtime option, not
+an assertion that each of the 50 packages has already passed slot-specific
+audio acceptance.
+
 Host lifecycle:
 
 1. The host-specific package provider validates the factory package and

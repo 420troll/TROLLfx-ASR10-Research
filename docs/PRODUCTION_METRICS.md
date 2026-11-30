@@ -29,7 +29,11 @@ lifecycle; existing mapping functions and write scheduling were extracted to
 portable sources without changing their algorithms. Stable definition IDs
 dispatch through `std::string_view`. This source checkpoint has passed focused
 GCC/runtime validation; no new ARM binary, full-plugin size, or target CPU
-measurement is claimed for it.
+measurement is claimed for it. The generic factory-program fallback was added
+for effects with no controller mapping; a host GCC static-archive smoke build
+of the current core is 195 KiB, which is not comparable to the SDK ARM package
+sizes below. CMake/MSVC and Akai SDK package builds remain unavailable in this
+container.
 
 - `bash tools/audio_validation/test_factory_runtime.sh`: PASS. Allocation watcher observed zero allocation on cached reset, callback status, register-group scheduling and DSP processing paths.
 - The focused runtime test compiles and passes with ES5510 diagnostics both enabled (research default) and disabled (plugin-builder setting). This checks that the switch preserves tested runtime behavior; it is not a full ARM package rebuild or Force CPU measurement.

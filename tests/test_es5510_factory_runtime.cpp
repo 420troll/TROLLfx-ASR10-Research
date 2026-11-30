@@ -1,6 +1,7 @@
 #include "trollfx/es5510_factory_runtime.hpp"
 #include "trollfx/room_effect_controller.hpp"
 #include "trollfx/small_plate_effect_controller.hpp"
+#include "trollfx/factory_program_controller.hpp"
 #include "trollfx/es5510_factory_parameter_discovery_v02.hpp"
 #include "trollfx/es5510_factory_parameter_discovery_v03.hpp"
 #include "es5510.h"
@@ -239,6 +240,24 @@ int main() {
         FactoryRuntime memory_runtime;
         assert(memory_runtime.loadEffect(memory_package, memory_checkpoint, RateMode::FactoryReference));
         assert(memory_runtime.reset());
+        FactoryProgramController factory_program;
+        EffectController& generic_api = factory_program;
+        assert(generic_api.prepare(memory_package, memory_checkpoint, 48000.0));
+        assert(!generic_api.setParameter("unmapped_control", 1));
+        generic_api.setMix(50.0f);
+        std::array<float,16> generic_input_left{}, generic_input_right{};
+        const float* generic_inputs[2]={generic_input_left.data(),generic_input_right.data()};
+        std::array<float,16> generic_left{}, generic_right{};
+        float* generic_outputs[2]={generic_left.data(),generic_right.data()};
+        const unsigned generic_allocations_before=callback_allocations.load();
+        watch_allocations.store(true,std::memory_order_release);
+        generic_api.process(generic_inputs,generic_outputs,generic_left.size());
+        generic_api.process(generic_inputs,generic_outputs,generic_left.size());
+        const bool generic_reset_ok=generic_api.reset();
+        watch_allocations.store(false,std::memory_order_release);
+        assert(generic_reset_ok && callback_allocations.load()==generic_allocations_before);
+        for(float sample:generic_left) assert(std::isfinite(sample));
+        for(float sample:generic_right) assert(std::isfinite(sample));
         auto room_package=generic_package(3,3,short_path);
         RoomEffectController room;
         EffectController& room_api = room;
