@@ -1,0 +1,70 @@
+# Common Production Engine V1 — implementation checkpoint
+
+## Scope and preserved baselines
+
+This work is isolated on `feature/common-production-engine-v1` in `/home/gamer/worktrees/asr10-common-production-engine-v1`. It does not edit the primary checkout, archived candidates or installed Force plugins. The hardware-approved references and immutable binary identities are recorded in [`COMMON_ENGINE_V1_BASELINES.json`](COMMON_ENGINE_V1_BASELINES.json).
+
+Codex 2's ROM-04 V0.7 technical review (`d2a6bdd1db220b0bbf09d3f2818f0b5b121333e9`) was read from `TROLLfx-5510-FX/docs/V0.7_TECHNICAL_REVIEW.md`. Its source `a0466e9699d5bd49c37084df0d8fb1b05d296cc6` is hardware approved. The maintenance cleanup branch `maintenance/dual-delays-v07-source-cleanup` at `7cf9b6e8781a1569b3d264827a35f8a878287199` removes only a redundant include and duplicate message assignment; it does not fix callback reset I/O/allocation, HALL state in the generic runtime or production-linked diagnostics. Codex 2's repository was inspected read-only and remains unchanged.
+
+The product remains individual stereo insert VST2s with unique four-character IDs. There is no combined 50-effect browser or shared mutable DSP instance.
+
+## Common runtime path
+
+1. A small per-effect identity fixes ROM slot/name, variation, program SHA-256, active word count, factory clock and serial/input/output routing.
+2. `FactoryPackageProvider` validates the external `provider-index.tsv`, canonical asset paths, package manifest, RUN checkpoint, history and ordered startup schedule. This happens while the provider is constructed on the non-audio path.
+3. Each plugin instance owns a `FactoryRuntime`, ES5510 state and 1,048,576-word DRAM image. `loadEffect(ValidatedEffectPackage, FactoryReference)` establishes the original factory program/register state and queues the captured ordered initialization schedule.
+4. `process_stereo_insert()` provides the fixed-stack stereo frame adapter, finite input/output handling, current host-to-factory-rate conversion through `FactoryRuntime`, and the existing latency-aligned host wet/dry ring. It keeps the existing linear interpolation and dry-tail behavior.
+5. Effect-specific controls submit ordered GPR groups through the fixed-capacity runtime queue. These mappings remain per algorithm; no register curve is inferred from similar parameter names.
+
+The common pieces are now the package verifier, compact callback-safe status/scheduling surface, stereo adapter, ES5510 interpreter/runtime, SDK overlay, skin layout/build helpers and ID registry. ROOM and ROM-02 retain small identity providers; SMALL PLATE uses the same provider directly. Control definitions remain effect-specific.
+
+### Audio-thread safety correction
+
+The Akai SDK calls plugin `reset()` after state load on the audio callback and contains a lazy `prepare()` fallback in `internalProcess()`. The isolated SDK overlay now makes that pre-prepare callback fail closed by clearing provided outputs; it never calls `prepare()` there.
+
+`FactoryRuntime` now parses the full checkpoint during non-real-time prepare/load and retains it. Reset restores the already-sized DSP/DRAM state from the cached snapshot; it does not reopen the checkpoint or allocate the temporary 2 MiB DRAM buffer. Reset avoids dynamic status-string formatting on success and failure. A compact `RuntimeRealtimeStatus` is used by plugin callbacks rather than copying the human-readable status strings. Successful `setRegisterGroup()` and every `processStereo()` block no longer assign strings. The focused allocation watcher tests reset, status read, group scheduling and DSP processing; they report zero allocations.
+
+The ES5510 interpreter still contains optional research diagnostics in shared source. Production plugin wrappers do not set those environment switches, but compile-time elimination/isolation of every research trace branch remains an outstanding cleanup item; this checkpoint does not claim that all trace code has been removed from shipping binaries.
+
+## Effect-specific initial candidates
+
+### ROOM compatibility candidate
+
+The original archived ROOM V0.2 candidate and hardware approval are unchanged. A new immutable rebuild was generated as the compatibility exercise from the common provider and adapter. It passed SDK package validation, one-page/nine-binding GUI generation, native VST audio, nine parameter extrema, and Mix comparison. Its measured ARM binary sizes are shown in its candidate manifest. It is not a replacement or a new Force installation.
+
+### SMALL PLATE Research V0.1
+
+ROM-17 uses the validated 89-word factory microprogram (SHA-256 `784a67346a1c850ee6d5e78d0168a0230149fc19b41dda81ff7ab4b69f3ec72b`) at 29,761.895 Hz, its slot-17 checkpoint and ordered factory init schedule. The original audio path is retained.
+
+The current private evidence supports only a reversible adjacent Decay A/B pair: display 0.71 s writes GPR `0x6e=0x1b0000`; display 0.73 s writes `0x6e=0x1c0000`. Repeated trials restored the exact 0.71 s baseline. An identical-input native replay measured RMS difference 0.000822163 (peak 0.00234985) over 8,192 output frames. The candidate therefore exposes those two captured states by name; it does not invent interpolation or claim the documented full decay range. Mix is the existing host stereo wet/dry control. Other documented SMALL PLATE editing parameters are omitted pending mapping evidence.
+
+## Build and focused validation
+
+From this worktree, with the pinned SDK at `/mnt/c/Users/Gamer/research/AkaiForceSDK` and available Zig 0.17.1:
+
+```sh
+python3 force_plugin/tools/build_room_v02.py --sdk /mnt/c/Users/Gamer/research/AkaiForceSDK --toolchain auto --no-zip
+python3 force_plugin/tools/build_small_plate_v01.py --sdk /mnt/c/Users/Gamer/research/AkaiForceSDK --toolchain auto
+```
+
+The scripts produce immutable candidates under `force_plugin/dist/candidates`; neither script deploys. SMALL PLATE checks SDK ARM32/ARM64 package validation, generated skin identity/bindings, the captured Decay A/B audio response, wet output and Mix/dry difference. `playable:false` and `physical_force:NOT_RUN` remain explicit.
+
+Focused runtime test:
+
+```sh
+bash tools/audio_validation/test_factory_runtime.sh
+```
+
+This passes. GCC still emits `-Wmismatched-new-delete` in the allocation-watcher test's intentional global `new`/`delete` replacement (malloc/free backing). The test succeeds; this compiler diagnostic has not been hidden or treated as a production allocator finding.
+
+## Production cleanup status and limitations
+
+ROOM and ROM-02 provider implementation was reduced from two 161-line per-effect files (322 lines) to a shared validator plus two short identity wrappers. The stereo frame loop is one shared allocation-free adapter rather than duplicate backends. The ROOM common-engine build produced 495 KB ARM32 and 583 KB ARM64 binaries; this is a direct build measurement, not a before/after bloat claim because build inputs and SDK overlay changed. The archived ROOM release binaries remain untouched.
+
+The generic runtime still carries legacy HALL control state and methods, and the ES5510 file still has optional research trace code. A future split of the HALL extension from the common runtime and compile-time removal of diagnostic hooks is required before calling the production source minimal. The present deliverable establishes a reusable, safe first common path and a new isolated effect candidate; it is not a mass-production readiness claim.
+
+ROOM/ROM-02 archived manifests retain their original metadata, including historic `physical_force: NOT_RUN`. This sidecar reconciles the later direct user approval without rewriting their archived packages. SMALL PLATE and the rebuilt ROOM compatibility candidate have not been tested on the Force. No Force files or services were touched.
+
+## Codex 2 handoff
+
+Use `FactoryPackageProvider` with a per-effect immutable identity and `FactoryRuntime` per instance. Include `include/trollfx/stereo_insert_adapter.hpp`, `src/es5510_factory_runtime.cpp`, `src/es5510.cpp`, the capture headers and the existing SDK safety overlay. The effect must supply its factory slot, active program hash/word count, rate, variation, routing, package schedule and its own control mapping. For ROM-05, do not copy ROM-04 register destinations or its port-0 override; validate the ROM-05 route against its checkpoint/program evidence first. Keep ROM-04 V0.7 package/source untouched.

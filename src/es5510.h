@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <array>
 #include <string>
+#include "es5510_capture.h"
 
 class ES5510 {
 public:
@@ -63,6 +64,9 @@ public:
     // Resume a captured RUN boundary only when external evidence establishes
     // that HALT reset the omitted in-flight pipeline before this checkpoint.
     bool load_capture_after_pipeline_reset(FILE *f);
+    // Reapply a checkpoint already parsed and allocated on a non-real-time
+    // thread. The destination DRAM is retained and only copied in place.
+    bool load_capture_after_pipeline_reset(const es5510_capture::State& state) noexcept;
     // Optional test-only trace; null by default. Caller owns the FILE lifetime.
     void set_diagnostic_trace(FILE *f) { diagnostic_trace = f; }
 

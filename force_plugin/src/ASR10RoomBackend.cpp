@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "ASR10RoomBackend.h"
+#include "trollfx/stereo_insert_adapter.hpp"
 #include <algorithm>
 #include <cmath>
 bool ASR10RoomBackend::prepare(double host_rate_hz) noexcept {
@@ -19,34 +20,11 @@ void ASR10RoomBackend::set_mix(float percent) noexcept {
 }
 bool ASR10RoomBackend::set_register_group(const trollfx::es5510::ParameterPoint::RegisterWrite* writes, std::size_t count) noexcept {
     if (!ready_.load(std::memory_order_acquire) || !writes || !count) return false;
-    return runtime_.setRegisterGroup(writes, count, runtime_.getStatus().processed_dsp_frames);
+    return runtime_.setRegisterGroup(writes, count, runtime_.getRealtimeStatus().processed_dsp_frames);
 }
-trollfx::es5510::RuntimeStatus ASR10RoomBackend::runtime_status() const noexcept { return runtime_.getStatus(); }
+trollfx::es5510::RuntimeRealtimeStatus ASR10RoomBackend::runtime_status() const noexcept { return runtime_.getRealtimeStatus(); }
 void ASR10RoomBackend::process(const float* const* inputs, float* const* outputs, std::size_t frames) noexcept {
-    if (!outputs || !outputs[0] || !outputs[1]) return;
-    const bool ready = ready_.load(std::memory_order_acquire);
-    const float mix = wet_.load(std::memory_order_relaxed);
-    for (std::size_t base = 0; base < frames; base += kChunk) {
-        const auto count = std::min(kChunk, frames - base);
-        std::array<float,kChunk*2> input{};
-        std::array<float,kChunk*2> effected{};
-        for (std::size_t i=0; i<count; ++i) {
-            const float l = inputs && inputs[0] ? inputs[0][base+i] : 0.0f;
-            const float r = inputs && inputs[1] ? inputs[1][base+i] : 0.0f;
-            input[2*i] = std::isfinite(l) ? l : 0.0f;
-            input[2*i+1] = std::isfinite(r) ? r : 0.0f;
-        }
-        const bool rendered = ready && runtime_.processStereo(input.data(), effected.data(), count, host_rate_hz_);
-        for (std::size_t i=0; i<count; ++i) {
-            const auto read = (dry_position_ + dry_delay_[0].size() - latency_frames_) % dry_delay_[0].size();
-            const float dl = latency_frames_ ? dry_delay_[0][read] : input[2*i];
-            const float dr = latency_frames_ ? dry_delay_[1][read] : input[2*i+1];
-            dry_delay_[0][dry_position_] = input[2*i]; dry_delay_[1][dry_position_] = input[2*i+1];
-            dry_position_ = (dry_position_+1)%dry_delay_[0].size();
-            const float ol = rendered ? dl*(1.0f-mix)+effected[2*i]*mix : 0.0f;
-            const float orr = rendered ? dr*(1.0f-mix)+effected[2*i+1]*mix : 0.0f;
-            outputs[0][base+i] = std::isfinite(ol) ? ol : 0.0f;
-            outputs[1][base+i] = std::isfinite(orr) ? orr : 0.0f;
-        }
-    }
+    trollfx::es5510::process_stereo_insert(runtime_, ready_.load(std::memory_order_acquire),
+        host_rate_hz_, latency_frames_, wet_.load(std::memory_order_relaxed), inputs, outputs,
+        frames, dry_delay_, dry_position_);
 }

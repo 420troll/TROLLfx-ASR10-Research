@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+
+namespace trollfx::es5510 {
+
+// Allocation-free stereo host/DSP adapter shared by standalone effect targets.
+// The fixed latency ring aligns the dry branch with the factory-rate wet path;
+// it intentionally preserves the existing linear-resampler/tail behavior.
+template <class Runtime, std::size_t Chunk = 256, std::size_t Delay = 64>
+inline void process_stereo_insert(Runtime& runtime, bool ready, double host_rate_hz,
+                                  std::uint32_t latency_frames, float wet,
+                                  const float* const* inputs, float* const* outputs,
+                                  std::size_t frames,
+                                  std::array<std::array<float, Delay>, 2>& dry_delay,
+                                  std::size_t& dry_position) noexcept {
+    if (!outputs || !outputs[0] || !outputs[1]) return;
+    for (std::size_t base = 0; base < frames; base += Chunk) {
+        const auto count = std::min(Chunk, frames - base);
+        std::array<float, Chunk * 2> input{};
+        std::array<float, Chunk * 2> effected{};
+        for (std::size_t i = 0; i < count; ++i) {
+            const float l = inputs && inputs[0] ? inputs[0][base + i] : 0.0f;
+            const float r = inputs && inputs[1] ? inputs[1][base + i] : 0.0f;
+            input[2 * i] = std::isfinite(l) ? l : 0.0f;
+            input[2 * i + 1] = std::isfinite(r) ? r : 0.0f;
+        }
+        const bool rendered = ready && runtime.processStereo(input.data(), effected.data(), count,
+                                                               host_rate_hz);
+        for (std::size_t i = 0; i < count; ++i) {
+            const auto read = (dry_position + Delay - latency_frames) % Delay;
+            const float dl = latency_frames ? dry_delay[0][read] : input[2 * i];
+            const float dr = latency_frames ? dry_delay[1][read] : input[2 * i + 1];
+            dry_delay[0][dry_position] = input[2 * i];
+            dry_delay[1][dry_position] = input[2 * i + 1];
+            dry_position = (dry_position + 1) % Delay;
+            const float ol = rendered ? dl * (1.0f - wet) + effected[2 * i] * wet : 0.0f;
+            const float orr = rendered ? dr * (1.0f - wet) + effected[2 * i + 1] * wet : 0.0f;
+            outputs[0][base + i] = std::isfinite(ol) ? ol : 0.0f;
+            outputs[1][base + i] = std::isfinite(orr) ? orr : 0.0f;
+        }
+    }
+}
+
+} // namespace trollfx::es5510

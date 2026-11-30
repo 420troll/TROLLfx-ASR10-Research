@@ -32,6 +32,29 @@ void operator delete[](void* p) noexcept { std::free(p); }
 void operator delete(void* p,std::size_t) noexcept { std::free(p); }
 void operator delete[](void* p,std::size_t) noexcept { std::free(p); }
 
+static bool reset_without_allocation(FactoryRuntime& runtime) {
+    const auto before = callback_allocations.load(std::memory_order_relaxed);
+    watch_allocations.store(true, std::memory_order_release);
+    const bool ok = runtime.reset();
+    watch_allocations.store(false, std::memory_order_release);
+    return ok && callback_allocations.load(std::memory_order_relaxed) == before;
+}
+
+static bool callback_status_schedule_and_process_without_allocation(FactoryRuntime& runtime) {
+    constexpr ParameterPoint::RegisterWrite write{0x21, 0x123456};
+    std::array<float, 8> input{{0.1f, -0.1f, 0.0f, 0.0f, 0.2f, -0.2f, 0.0f, 0.0f}};
+    std::array<float, 8> output{};
+    const auto before = callback_allocations.load(std::memory_order_relaxed);
+    watch_allocations.store(true, std::memory_order_release);
+    const auto current = runtime.getRealtimeStatus();
+    const bool queued = runtime.setRegisterGroup(&write, 1, current.processed_dsp_frames);
+    const bool processed = runtime.processStereo(input.data(), output.data(), 4, 48000.0);
+    const auto after = runtime.getRealtimeStatus();
+    watch_allocations.store(false, std::memory_order_release);
+    return queued && processed && after.parameter_write_generation != 0 &&
+           callback_allocations.load(std::memory_order_relaxed) == before;
+}
+
 static std::string make_checkpoint(unsigned words) {
     const auto path = (std::filesystem::temp_directory_path() /
         ("es5510-runtime-synthetic-" + std::to_string(words) + ".esp")).string();
@@ -109,6 +132,9 @@ int main() {
         assert(fx.loadEffect(package(EffectId::Rom01Hall,hall_path)));
         assert(fx.getStatus().active_program_words==89);
         assert(fx.getStatus().processing_rate_hz==48000.0);
+        assert(reset_without_allocation(fx));
+        assert(callback_status_schedule_and_process_without_allocation(fx));
+        assert(reset_without_allocation(fx));
         assert(fx.setRegister(0x20,0x123456,0));
         assert(!fx.setRegister(0xc0,0,0));
         assert(!fx.setRegister(0x20,0x1000000,0));
@@ -131,7 +157,7 @@ int main() {
         }
         const auto one_block=render(fx,input,{frames});
         assert(fx.getStatus().scheduled_writes_applied==1);
-        assert(fx.reset());
+        assert(reset_without_allocation(fx));
         assert(fx.setRegister(0x20,0x123456,0));
         const auto variable=render(fx,input,{1,7,64,128,256,512,1024});
         assert(one_block==variable);
@@ -169,6 +195,13 @@ int main() {
         assert(fx.processStereo(four_in.data()+12,four_out.data()+12,1,48000.0));
         assert(fx.getStatus().scheduled_writes_applied==1);
         assert(!fx.setRegister(0x21,0,3));
+        // reset() must restore the prepared checkpoint even if its source file
+        // is unavailable, and it must not allocate in the SDK audio-thread path.
+        const auto hidden_checkpoint = hall_path + ".temporarily-hidden";
+        std::filesystem::rename(hall_path, hidden_checkpoint);
+        const bool reset_ok = reset_without_allocation(fx);
+        std::filesystem::rename(hidden_checkpoint, hall_path);
+        assert(reset_ok);
         assert(fx.loadEffect(package(EffectId::Rom02Reverb44k,rom02_path),RateMode::FactoryReference));
         assert(fx.getStatus().effect==EffectId::Rom02Reverb44k);
         assert(fx.getStatus().active_program_words==60);

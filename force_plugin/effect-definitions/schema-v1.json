@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trollfx.invalid/schemas/effect-definition-v1.json",
+  "title": "TROLLfx standalone ES5510 effect definition",
+  "type": "object",
+  "required": ["schema", "product", "uid", "factory", "runtime", "controls"],
+  "properties": {
+    "schema": {"const": "trollfx-effect-definition-v1"},
+    "product": {"type": "string"},
+    "uid": {"type": "string", "pattern": "^[A-Z0-9]{4}$"},
+    "factory": {"type": "object", "required": ["slot", "name", "variation", "program_sha256", "active_words", "rate_hz"], "properties": {
+      "slot": {"type": "integer", "minimum": 1, "maximum": 50}, "name": {"type": "string"},
+      "variation": {"type": "integer", "minimum": 1}, "program_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "active_words": {"type": "integer", "minimum": 1}, "rate_hz": {"type": "number", "exclusiveMinimum": 0}
+    }, "additionalProperties": false},
+    "runtime": {"type": "object", "required": ["rate_mode", "host_serial", "input_port", "output_port", "dram_words", "initialization_schedule"], "properties": {
+      "rate_mode": {"enum": ["factory-reference", "compatibility-48000"]}, "host_serial": {"type": "string"},
+      "input_port": {"type": "integer", "minimum": 0}, "output_port": {"type": "integer", "minimum": 0},
+      "dram_words": {"type": "integer", "minimum": 1}, "initialization_schedule": {"type": "string"}
+    }, "additionalProperties": false},
+    "controls": {"type": "array", "items": {"$ref": "#/$defs/control"}}
+  },
+  "$defs": {"control": {"type": "object", "required": ["id", "label", "min", "max", "default", "evidence"], "properties": {
+    "id": {"type": "string"}, "label": {"type": "string"}, "min": {"type": "number"}, "max": {"type": "number"},
+    "default": {"type": "number"}, "units": {"type": "string"}, "evidence": {"enum": ["original-os-complete", "original-os-points-only", "provisional", "host-mix"]},
+    "ordered_register_groups": {"type": "array", "items": {"type": "object"}}, "dependencies": {"type": "array", "items": {"type": "string"}},
+    "raw_state_persistence": {"type": "string"}
+  }, "additionalProperties": false}},
+  "additionalProperties": false
+}

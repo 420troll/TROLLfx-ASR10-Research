@@ -105,6 +105,9 @@ struct FactoryRuntime::Impl {
     struct Point { double time = 0.0; float left = 0.0f; float right = 0.0f; };
 
     ES5510 dsp;
+    // Parsed once during prepare/load. SDK reset() can run on the audio thread,
+    // so restoring this snapshot must not reopen the checkpoint or allocate.
+    es5510_capture::State factory_checkpoint;
     EffectPackage package;
     EffectDescriptor descriptor;
     bool generic = false;
@@ -266,9 +269,13 @@ struct FactoryRuntime::Impl {
     bool open_checkpoint() {
         FILE* file = std::fopen(package.checkpoint_path.c_str(), "rb");
         if (!file) { set_error(StatusCode::CaptureRejected, "cannot open private checkpoint"); return false; }
-        const bool ok = dsp.load_capture_after_pipeline_reset(file);
+        const bool ok = es5510_capture::read(file, factory_checkpoint);
         std::fclose(file);
         if (!ok) { set_error(StatusCode::CaptureRejected, "invalid or incomplete ES5510 checkpoint"); return false; }
+        if (!dsp.load_capture_after_pipeline_reset(factory_checkpoint)) {
+            set_error(StatusCode::CaptureRejected, "checkpoint state could not be applied to the prepared DSP");
+            return false;
+        }
         if (dsp.active_program_words() != package.active_program_words) {
             set_error(StatusCode::PackageRejected, "checkpoint active program length does not match package");
             return false;
@@ -447,12 +454,21 @@ bool FactoryRuntime::loadEffect(const ValidatedEffectPackage& p, RateMode mode) 
 bool FactoryRuntime::reset() {
     auto& s = *impl_;
     if (!s.loaded) { s.set_error(StatusCode::Empty, "no effect is loaded"); return false; }
-    if (!s.open_checkpoint()) { s.loaded = false; return false; }
+    // This path is called by the SDK on the audio thread after state loading.
+    // The checkpoint and its DRAM image were parsed during prepare(); restore
+    // only copies into already-sized storage and performs no file or heap work.
+    if (s.factory_checkpoint.dram.size() != ES5510::DRAM_SIZE ||
+        !s.dsp.load_capture_after_pipeline_reset(s.factory_checkpoint)) {
+        s.loaded = false;
+        // reset() may be called by the host on the audio thread. Do not format
+        // or assign a std::string here, even on the exceptional path.
+        s.status.code = StatusCode::InternalError;
+        return false;
+    }
     s.clear_hall_decay_editor_state();
     s.clear_stream_state();
     s.install_firmware_schedule();
     s.status.code = StatusCode::Ready;
-    s.message = s.status.message = "reset to validated RUN checkpoint";
     return true;
 }
 
@@ -498,22 +514,22 @@ bool FactoryRuntime::setRegisterGroup(const ParameterPoint::RegisterWrite* write
         std::size_t count, std::uint64_t frame) {
     auto& s = *impl_;
     if (!s.loaded || !writes || count == 0) {
-        s.set_error(StatusCode::InvalidArgument, "register group is empty or runtime is not loaded");
+        s.status.code = StatusCode::InvalidArgument;
         return false;
     }
     if (frame < s.dsp_frames) {
-        s.set_error(StatusCode::EventInPast, "register group is scheduled in the past");
+        s.status.code = StatusCode::EventInPast;
         return false;
     }
     const auto status_capacity=static_cast<std::size_t>(
         std::numeric_limits<std::uint16_t>::max() - s.pending_parameter_writes);
     if (count > s.events.size() - s.event_count || count > status_capacity) {
-        s.set_error(StatusCode::EventQueueFull, "fixed queue cannot fit complete register group");
+        s.status.code = StatusCode::EventQueueFull;
         return false;
     }
     for (std::size_t i = 0; i < count; ++i) {
         if (writes[i].gpr >= 0xc0 || writes[i].value24 > 0x00ffffffu) {
-            s.set_error(StatusCode::InvalidArgument, "register group contains an invalid GPR write");
+            s.status.code = StatusCode::InvalidArgument;
             return false;
         }
     }
@@ -538,7 +554,6 @@ bool FactoryRuntime::setRegisterGroup(const ParameterPoint::RegisterWrite* write
         ++s.event_count;
     }
     s.status.code = StatusCode::Ready;
-    s.message = s.status.message = "complete register group scheduled";
     return true;
 }
 
@@ -827,10 +842,10 @@ bool FactoryRuntime::setParameter(const EffectDescriptor& d, const std::string& 
 
 bool FactoryRuntime::processStereo(const float* input, float* output, std::size_t frames, double host_rate) {
     auto& s = *impl_;
-    if (!s.loaded) { s.set_error(StatusCode::Empty, "no effect is loaded"); return false; }
-    if ((!input || !output) && frames) { s.set_error(StatusCode::InvalidArgument, "audio pointers are null"); return false; }
+    if (!s.loaded) { s.status.code = StatusCode::Empty; return false; }
+    if ((!input || !output) && frames) { s.status.code = StatusCode::InvalidArgument; return false; }
     if (!std::isfinite(host_rate) || host_rate < 8000.0 || host_rate > 192000.0) {
-        s.set_error(StatusCode::InvalidArgument, "host rate must be between 8 kHz and 192 kHz"); return false;
+        s.status.code = StatusCode::InvalidArgument; return false;
     }
     if (std::fabs(host_rate - s.host_rate) > 0.0001) {
         s.host_rate = host_rate;
@@ -870,8 +885,15 @@ bool FactoryRuntime::processStereo(const float* input, float* output, std::size_
     s.status.processed_dsp_frames = s.dsp_frames;
     s.status.scheduled_writes_applied = s.applied_writes;
     s.status.code = StatusCode::Ready;
-    s.message = s.status.message = "processing";
     return true;
+}
+
+RuntimeRealtimeStatus FactoryRuntime::getRealtimeStatus() const noexcept {
+    const auto& status = impl_->status;
+    return {status.code, status.processed_dsp_frames, status.parameter_write_generation,
+            status.parameter_write_applied_generation, status.parameter_writes_pending,
+            status.firmware_writes_pending, status.initialization_schedule_complete,
+            status.last_parameter_write_applied};
 }
 
 RuntimeStatus FactoryRuntime::getStatus() const noexcept {

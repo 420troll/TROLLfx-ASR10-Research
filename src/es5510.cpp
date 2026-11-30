@@ -825,6 +825,11 @@ bool ES5510::write_capture(FILE *f) {
 bool ES5510::load_capture_after_pipeline_reset(FILE *f) {
     es5510_capture::State s;
     if (!es5510_capture::read(f, s)) return false;
+    return load_capture_after_pipeline_reset(s);
+}
+
+bool ES5510::load_capture_after_pipeline_reset(const es5510_capture::State& s) noexcept {
+    if (s.dram.size() != dram.size()) return false;
     // The format omits in-flight ALU/MAC/RAM/DOL slots. This API therefore
     // always starts from the pipeline-reset state; callers must validate the
     // corresponding external HALT/reset evidence before using it.
@@ -851,7 +856,7 @@ bool ES5510::load_capture_after_pipeline_reset(FILE *f) {
     sigreg=s.spr[249-234]; mulshift=((sigreg>>22)&1)?1:2;
     ccr=static_cast<uint8_t>((s.spr[250-234]>>16)&FLAG_MASK);
     cmr=static_cast<uint8_t>((s.spr[251-234]>>16)&(FLAG_MASK|FLAG_NOT));
-    for (std::size_t i=0;i<dram.size();++i) dram[i]=s.dram[i];
+    std::copy(s.dram.begin(), s.dram.end(), dram.begin());
     ram=ram_p=ram_pp=Ram{}; alu=Alu{}; mulacc=Mac{}; dol[0]=dol[1]=0; dol_count=0;
     gpr[DIL_SRC]=static_cast<int32_t>((uint32_t)(uint16_t)dil<<8);
     return true;

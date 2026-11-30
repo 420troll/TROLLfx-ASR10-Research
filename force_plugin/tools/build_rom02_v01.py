@@ -4,21 +4,23 @@ import argparse,hashlib,json,os,shutil,subprocess,sys,tempfile
 from pathlib import Path
 from build_release import (ROOT,digest,run,discover_sdk,discover_toolchain,
     make_patched_sdk_overlay,readelf_info,create_checksums,create_zip,git_value,
-    immutable_candidate_path,unassign_hardware_qlinks)
+    immutable_candidate_path,unassign_hardware_qlinks,validate_vst_id_registry)
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--sdk');ap.add_argument('--toolchain',choices=('auto','zig','gcc'),default='auto');ap.add_argument('--no-zip',action='store_true');a=ap.parse_args()
  manifest=json.loads((ROOT/'force_plugin/rom02/plugin.json').read_text())
+ validate_vst_id_registry(ROOT/'force_plugin/rom02/plugin.json',ROOT/'force_plugin/VST_ID_REGISTRY.json')
  folder=f"{manifest['manufacturer']} - VST - {manifest['name']}"
  sdkbase=discover_sdk(a.sdk);tc=discover_toolchain(sdkbase,a.toolchain);sdk,sdkcommit=make_patched_sdk_overlay(sdkbase)
  stage=Path(tempfile.mkdtemp(prefix='.trollfx-rom02-v01-',dir=sdk/'plugins'))
  try:
   (stage/'src').mkdir();shutil.copy2(ROOT/'force_plugin/rom02/plugin.json',stage/'plugin.json');shutil.copy2(ROOT/'force_plugin/rom02/ui.json',stage/'ui.json');shutil.copytree(ROOT/'force_plugin/assets',stage/'assets')
-  sources=['force_plugin/src/ASR1044ReverbPlugin.cpp','force_plugin/src/ASR1044ReverbBackend.cpp','force_plugin/src/ASR1044ReverbPackageProvider.cpp','src/es5510.cpp','src/es5510_factory_runtime.cpp']
-  headers=['force_plugin/src/ASR1044ReverbBackend.h','force_plugin/src/ASR1044ReverbPackageProvider.h']
+  sources=['force_plugin/src/ASR1044ReverbPlugin.cpp','force_plugin/src/ASR1044ReverbBackend.cpp','force_plugin/src/ASR1044ReverbPackageProvider.cpp','force_plugin/src/FactoryPackageProvider.cpp','src/es5510.cpp','src/es5510_factory_runtime.cpp']
+  headers=['force_plugin/src/ASR1044ReverbBackend.h','force_plugin/src/ASR1044ReverbPackageProvider.h','force_plugin/src/FactoryPackageProvider.h']
   for rel in sources+headers:shutil.copy2(ROOT/rel,stage/'src'/Path(rel).name)
   for rel in ['src/es5510.h','src/es5510_capture.h','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','include/trollfx/es5510_rom02_reverb_v01_mappings.hpp','include/trollfx/es5510_hall_decay_control.hpp']:
    dst=stage/'src'/(Path(rel).name if rel.startswith('src/') else 'trollfx/'+Path(rel).name);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/rel,dst)
+  shutil.copy2(ROOT/'include/trollfx/stereo_insert_adapter.hpp',stage/'src/trollfx/stereo_insert_adapter.hpp')
   cmd=[sys.executable,sdk/'tools/build.py',stage,'--target','all','--toolchain',('gcc' if tc['kind']=='gcc' else 'zig')]
   if tc['kind'] in ('zig','zig-python'):cmd+=['--zig',tc['arg']]
   b=run(cmd,cwd=sdk,env=tc['env']);print(b.stdout,end='')
@@ -61,7 +63,7 @@ def main():
    pkg=candidate_tmp/folder;shutil.copytree(built,pkg)
    (pkg/'factory-assets-path.txt').write_text('/media/SSD250g/TROLLfx/ASR10/factory-effects\n')
    shutil.copy2(ROOT/'LICENSE',pkg/'LICENSE');shutil.copytree(ROOT/'force_plugin/LICENSES',pkg/'LICENSES');shutil.copy2(ROOT/'force_plugin/README.md',pkg/'README.txt')
-   inputs=sources+headers+['include/trollfx/es5510_rom02_reverb_v01_mappings.hpp','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','include/trollfx/es5510_hall_decay_control.hpp','src/es5510.cpp','src/es5510_factory_runtime.cpp','src/es5510.h','src/es5510_capture.h','force_plugin/rom02/plugin.json','force_plugin/rom02/ui.json','force_plugin/tools/layout_rom02_v01_skin.py','force_plugin/tools/build_rom02_v01.py','force_plugin/tools/prepare_force_assets.py','tests/rom02_vst_audio_v01.cpp']
+   inputs=sources+headers+['include/trollfx/stereo_insert_adapter.hpp','include/trollfx/es5510_rom02_reverb_v01_mappings.hpp','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','include/trollfx/es5510_hall_decay_control.hpp','src/es5510.cpp','src/es5510_factory_runtime.cpp','src/es5510.h','src/es5510_capture.h','force_plugin/rom02/plugin.json','force_plugin/rom02/ui.json','force_plugin/tools/layout_rom02_v01_skin.py','force_plugin/tools/build_rom02_v01.py','force_plugin/tools/prepare_force_assets.py','tests/rom02_vst_audio_v01.cpp']
    sh=hashlib.sha256()
    for rel in sorted(set(inputs)):sh.update(rel.encode()+b'\0');sh.update((ROOT/rel).read_bytes())
    source_hash=sh.hexdigest();source_commit=git_value(ROOT,'rev-parse','HEAD')

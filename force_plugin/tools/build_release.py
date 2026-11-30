@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SDK_BASE_COMMIT = "4521c247a2deae30efb9e93d53fc8f9390c51e81"
 SDK_HEADER_BASE_SHA256 = "d77aaf02e97d1e25ca852e4577c22f1a3edbae06d7c597fcb3c69ea296e27492"
-SDK_HEADER_PATCHED_SHA256 = "d883affa81635e1e63c67faedf6ff5a248be8c5098849c749fd05e2a22619ac0"
+SDK_HEADER_PATCHED_SHA256 = "d3c25d022f768c4845610b8c799ddbfdde95c0b4a017586311e5e043e88436a4"
 
 def run(args, *, cwd=None, env=None, check=True):
     p = subprocess.run([str(x) for x in args], cwd=cwd, env=env, text=True,
@@ -21,6 +21,21 @@ def digest(path: Path) -> str:
     with path.open('rb') as f:
         for block in iter(lambda:f.read(1024*1024),b''): h.update(block)
     return h.hexdigest()
+
+def validate_vst_id_registry(plugin_json: Path, registry_json: Path) -> None:
+    """Refuse to build if a standalone product ID is unreserved or duplicated."""
+    plugin=json.loads(plugin_json.read_text())
+    registry=json.loads(registry_json.read_text())
+    entries=registry.get("entries",[])
+    ids=[entry.get("uid") for entry in entries]
+    if not ids or len(ids)!=len(set(ids)):
+        raise RuntimeError("VST ID registry is empty or contains duplicate IDs")
+    matches=[entry for entry in entries if entry.get("uid")==plugin.get("uid")]
+    if len(matches)!=1:
+        raise RuntimeError(f"plugin UID {plugin.get('uid')} must have exactly one registry entry")
+    product=plugin.get("name","").removeprefix("TROLLfx ").split(" V0.")[0]
+    if not matches[0].get("product","").startswith(product):
+        raise RuntimeError("plugin name does not match the product assigned to its VST ID")
 
 def source_digest() -> str:
     h=hashlib.sha256()

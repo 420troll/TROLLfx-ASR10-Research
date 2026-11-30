@@ -1,0 +1,11 @@
+{
+  "schema": "trollfx-effect-definition-v1",
+  "product": "ASR-10 SMALL PLATE Research V0.1",
+  "uid": "TRP1",
+  "factory": {"slot": 17, "name": "SMALL PLATE", "variation": 1, "program_sha256": "784a67346a1c850ee6d5e78d0168a0230149fc19b41dda81ff7ab4b69f3ec72b", "active_words": 89, "rate_hz": 29761.895},
+  "runtime": {"rate_mode": "factory-reference", "host_serial": "0x48", "input_port": 2, "output_port": 1, "dram_words": 1048576, "initialization_schedule": "provider index slot 17; 134 bounded scheduled writes"},
+  "controls": [
+    {"id": "decay_time_captured_ab", "label": "DECAY TIME", "min": 0, "max": 1, "default": 0, "units": "captured state selector", "evidence": "original-os-points-only", "ordered_register_groups": [{"display": "0.71 s", "writes": [{"gpr": "0x6e", "value24": "0x1b0000"}]}, {"display": "0.73 s", "writes": [{"gpr": "0x6e", "value24": "0x1c0000"}]}], "raw_state_persistence": "VST choice index"},
+    {"id": "mix", "label": "Mix", "min": 0, "max": 100, "default": 35, "units": "%", "evidence": "host-mix"}
+  ]
+}

@@ -12,10 +12,9 @@ public:
     void set_mix(float wet_percent) noexcept;
     bool set_register_group(const trollfx::es5510::ParameterPoint::RegisterWrite* writes,
                             std::size_t count) noexcept;
-    trollfx::es5510::RuntimeStatus runtime_status() const noexcept;
+    trollfx::es5510::RuntimeRealtimeStatus runtime_status() const noexcept;
     void process(const float* const* inputs, float* const* outputs, std::size_t frames) noexcept;
 private:
-    static constexpr std::size_t kChunk = 256;
     const ASR1044ReverbPackageProvider* provider_ = &ASR1044ReverbPackageProvider::instance();
     trollfx::es5510::FactoryRuntime runtime_;
     std::atomic<bool> ready_{false};

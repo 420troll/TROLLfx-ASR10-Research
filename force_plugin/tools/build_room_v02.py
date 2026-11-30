@@ -4,22 +4,24 @@ import argparse, datetime, hashlib, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from build_release import (ROOT, digest, run, discover_sdk, discover_toolchain,
     make_patched_sdk_overlay, readelf_info, create_checksums, create_zip, git_value,
-    immutable_candidate_path, unassign_hardware_qlinks)
+    immutable_candidate_path, unassign_hardware_qlinks, validate_vst_id_registry)
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--sdk'); ap.add_argument('--toolchain',choices=('auto','zig','gcc'),default='auto'); ap.add_argument('--no-zip',action='store_true'); a=ap.parse_args()
     manifest_data=json.loads((ROOT/'force_plugin/plugin.json').read_text())
+    validate_vst_id_registry(ROOT/'force_plugin/plugin.json',ROOT/'force_plugin/VST_ID_REGISTRY.json')
     folder=f"{manifest_data['manufacturer']} - VST - {manifest_data['name']}"
     sdkbase=discover_sdk(a.sdk); tc=discover_toolchain(sdkbase,a.toolchain); sdk,sdkcommit=make_patched_sdk_overlay(sdkbase)
     stage=Path(tempfile.mkdtemp(prefix='.trollfx-room-v02-',dir=sdk/'plugins'))
     try:
         (stage/'src').mkdir(); shutil.copy2(ROOT/'force_plugin/plugin.json',stage/'plugin.json'); shutil.copy2(ROOT/'force_plugin/ui.json',stage/'ui.json'); shutil.copytree(ROOT/'force_plugin/assets',stage/'assets')
-        sources=['force_plugin/src/ASR10RoomPlugin.cpp','force_plugin/src/ASR10RoomBackend.cpp','force_plugin/src/ASR10RoomPackageProvider.cpp','src/es5510.cpp','src/es5510_factory_runtime.cpp']
+        sources=['force_plugin/src/ASR10RoomPlugin.cpp','force_plugin/src/ASR10RoomBackend.cpp','force_plugin/src/ASR10RoomPackageProvider.cpp','force_plugin/src/FactoryPackageProvider.cpp','src/es5510.cpp','src/es5510_factory_runtime.cpp']
         for rel in sources: shutil.copy2(ROOT/rel,stage/'src'/Path(rel).name)
-        for rel in ['force_plugin/src/ASR10RoomBackend.h','force_plugin/src/ASR10RoomPackageProvider.h']:
+        for rel in ['force_plugin/src/ASR10RoomBackend.h','force_plugin/src/ASR10RoomPackageProvider.h','force_plugin/src/FactoryPackageProvider.h']:
             shutil.copy2(ROOT/rel,stage/'src'/Path(rel).name)
         for rel in ['src/es5510.h','src/es5510_capture.h','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','include/trollfx/es5510_room_v01_maps.hpp','include/trollfx/es5510_room_v02_mappings.hpp','include/trollfx/es5510_hall_decay_control.hpp']:
             dst=stage/'src'/(Path(rel).name if rel.startswith('src/') else 'trollfx/'+Path(rel).name); dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/rel,dst)
+        shutil.copy2(ROOT/'include/trollfx/stereo_insert_adapter.hpp',stage/'src/trollfx/stereo_insert_adapter.hpp')
         cmd=[sys.executable,sdk/'tools/build.py',stage,'--target','all','--toolchain',('gcc' if tc['kind']=='gcc' else 'zig')]
         if tc['kind'] in ('zig','zig-python'): cmd+=['--zig',tc['arg']]
         b=run(cmd,cwd=sdk,env=tc['env']); print(b.stdout,end='')
@@ -67,7 +69,7 @@ def main():
             (pkg/'factory-assets-path.txt').write_text('/media/SSD250g/TROLLfx/ASR10/factory-effects\n')
             shutil.copy2(ROOT/'LICENSE',pkg/'LICENSE'); shutil.copytree(ROOT/'force_plugin/LICENSES',pkg/'LICENSES'); shutil.copy2(ROOT/'force_plugin/README.md',pkg/'README.txt')
             sha=hashlib.sha256()
-            inputs=sources+['force_plugin/src/ASR10RoomBackend.h','force_plugin/src/ASR10RoomPackageProvider.h','include/trollfx/es5510_room_v01_maps.hpp','include/trollfx/es5510_room_v02_mappings.hpp','include/trollfx/es5510_hall_decay_control.hpp','tools/generate_room_decay_map.py','force_plugin/plugin.json','force_plugin/ui.json','force_plugin/tools/build_room_v02.py','force_plugin/tools/prepare_force_assets.py','tests/room_vst_audio_v02.cpp','src/es5510.cpp','src/es5510_factory_runtime.cpp','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','src/es5510.h','src/es5510_capture.h']
+            inputs=sources+['force_plugin/src/ASR10RoomBackend.h','force_plugin/src/ASR10RoomPackageProvider.h','force_plugin/src/FactoryPackageProvider.h','include/trollfx/stereo_insert_adapter.hpp','include/trollfx/es5510_room_v01_maps.hpp','include/trollfx/es5510_room_v02_mappings.hpp','include/trollfx/es5510_hall_decay_control.hpp','tools/generate_room_decay_map.py','force_plugin/plugin.json','force_plugin/ui.json','force_plugin/tools/build_room_v02.py','force_plugin/tools/prepare_force_assets.py','tests/room_vst_audio_v02.cpp','src/es5510.cpp','src/es5510_factory_runtime.cpp','include/trollfx/es5510_factory_runtime.hpp','include/trollfx/es5510_factory_registry.hpp','src/es5510.h','src/es5510_capture.h']
             for rel in sorted(set(inputs)): sha.update(rel.encode()+b'\0'); sha.update((ROOT/rel).read_bytes())
             src_hash=sha.hexdigest(); source_commit=git_value(ROOT,'rev-parse','HEAD')
             (pkg/'binary-validation-report.json').write_text(json.dumps(audio_report,indent=2)+'\n')

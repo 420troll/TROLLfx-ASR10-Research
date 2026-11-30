@@ -10,12 +10,12 @@
 
 namespace trollfx::es5510 {
 
-enum class EffectId : std::uint8_t { Rom01Hall = 1, Rom02Reverb44k = 2 };
 enum class RateMode : std::uint8_t { Experimental48000, FactoryReference };
 enum class StatusCode : std::uint8_t {
     Empty, Ready, InvalidArgument, PackageRejected, CaptureRejected,
     UnsupportedRate, EventQueueFull, EventInPast, InternalError
 };
+enum class EffectId : std::uint8_t { Rom01Hall = 1, Rom02Reverb44k = 2 };
 enum class HallDecayEditorStateProvenance : std::uint8_t {
     Unknown, ValidatedOsStartupRegisterGroup, OriginalOsEquivalentStep,
     OriginalOsRegisterGroupSelection
@@ -64,6 +64,19 @@ struct RuntimeStatus {
     std::int16_t hall_decay_display_value = -1;
     HallDecayEditorStateProvenance hall_decay_state_provenance = HallDecayEditorStateProvenance::Unknown;
     const char* message = "not loaded"; // static storage; valid until next API call
+};
+
+// Compact callback-safe status. Unlike RuntimeStatus it contains no owning
+// strings, so reading it cannot allocate while a host process callback runs.
+struct RuntimeRealtimeStatus {
+    StatusCode code = StatusCode::Empty;
+    std::uint64_t processed_dsp_frames = 0;
+    std::uint64_t parameter_write_generation = 0;
+    std::uint64_t parameter_write_applied_generation = 0;
+    std::uint32_t parameter_writes_pending = 0;
+    std::uint32_t firmware_writes_pending = 0;
+    bool initialization_schedule_complete = false;
+    bool last_parameter_write_applied = false;
 };
 
 // Not thread-safe: load/reset/rate/event control calls must occur between
@@ -115,6 +128,7 @@ public:
                        std::size_t frames, double host_rate_hz);
 
     RuntimeStatus getStatus() const noexcept;
+    RuntimeRealtimeStatus getRealtimeStatus() const noexcept;
 
 private:
     struct Impl;
