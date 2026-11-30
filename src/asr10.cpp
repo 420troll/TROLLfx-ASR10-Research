@@ -63,9 +63,15 @@ HostPcmTrace &host_pcm_trace() { static HostPcmTrace trace; return trace; }
 
 // --------------------------------------------------------------- Musashi glue
 extern "C" {
-unsigned int m68k_read_memory_8(unsigned int a) { return g_machine->read(a, 1); }
-unsigned int m68k_read_memory_16(unsigned int a) { return g_machine->read16(a); }
-unsigned int m68k_read_memory_32(unsigned int a) { return g_machine->read32(a); }
+static unsigned int cpu_read(unsigned int a, int size) {
+    const unsigned int value = size == 1 ? g_machine->read(a, 1) :
+        (size == 2 ? g_machine->read16(a) : g_machine->read32(a));
+    if (g_machine->on_cpu_read) g_machine->on_cpu_read(a & 0xffffff, size, value);
+    return value;
+}
+unsigned int m68k_read_memory_8(unsigned int a) { return cpu_read(a, 1); }
+unsigned int m68k_read_memory_16(unsigned int a) { return cpu_read(a, 2); }
+unsigned int m68k_read_memory_32(unsigned int a) { return cpu_read(a, 4); }
 void m68k_write_memory_8(unsigned int a, unsigned int v) { g_machine->write(a, v, 1); }
 void m68k_write_memory_16(unsigned int a, unsigned int v) { g_machine->write(a, v, 2); }
 void m68k_write_memory_32(unsigned int a, unsigned int v) { g_machine->write(a, v, 4); }
@@ -478,6 +484,18 @@ uint32_t Asr10::read(uint32_t a, int sz) {
         return ((uint32_t)rom[o] << 24) | (rom[(o + 1) & m] << 16) | (rom[(o + 2) & m] << 8) | rom[(o + 3) & m];
     }
     return io_read(t, a, sz);
+}
+
+bool Asr10::inspect_cpu_memory(uint32_t address, uint8_t *out, size_t length) const {
+    if ((!out && length) || address > 0xffffff || length > 0x1000000u - address) return false;
+    for (size_t i = 0; i < length; ++i) {
+        const uint32_t a = address + static_cast<uint32_t>(i);
+        const PageType type = rmap[a >> 13];
+        if (type == P_RAM) out[i] = ram[a & ram_mask];
+        else if (type == P_ROM && !rom.empty()) out[i] = rom[a & (static_cast<uint32_t>(rom.size()) - 1)];
+        else return false;
+    }
+    return true;
 }
 
 void Asr10::write(uint32_t a, uint32_t v, int sz) {

@@ -85,6 +85,9 @@ public:
 
     // memory access (bus)
     uint32_t read(uint32_t a, int sz);
+    // Read-only inspection of mapped CPU RAM/ROM. Returns false for unmapped or
+    // device pages; does not perform I/O or alter emulator state.
+    bool inspect_cpu_memory(uint32_t address, uint8_t *out, size_t length) const;
     void     write(uint32_t a, uint32_t v, int sz);
 
     M68302 imp;
@@ -151,6 +154,7 @@ public:
 
     // diagnostic hooks
     std::function<void(uint32_t)> on_instr;
+    std::function<void(uint32_t, int, uint32_t)> on_cpu_read;
 
 private:
     enum PageType : uint8_t { P_RAM, P_ROM, P_INT, P_OTTO, P_IO3, P_CS1, P_NONE };

@@ -78,6 +78,8 @@ int main(int argc, char **argv) {
     bool esp_list = false, otto_dump = false;
     uint32_t dis_addr = 0; int dis_n = 0;
     uint32_t hex_addr = 0; int hex_len = 0;
+    uint32_t table_addr = 0; unsigned table_words = 0; bool table_dump = false;
+    uint32_t read_trace_start = 0, read_trace_end = 0; bool read_trace = false;
     struct Tone { double t, f, amp, dur; char side; };
     std::vector<Tone> tones;
     struct DTone { double t, f, amp, dur, rate; };
@@ -135,6 +137,24 @@ int main(int argc, char **argv) {
             if (c != std::string::npos) { in_wav_t = atof(v.substr(0, c).c_str()); in_wav = v.substr(c + 1); }
         }
         else if (a == "--hexdump") { hex_addr = strtoul(next().c_str(), 0, 16); hex_len = atoi(next().c_str()); }
+        else if (a == "--dump-table") {
+            const std::string address = next(), words = next(); char *end = nullptr;
+            unsigned long parsed_address = strtoul(address.c_str(), &end, 16);
+            if (address.empty() || !end || *end || parsed_address > 0xfffffffful) { fprintf(stderr, "invalid --dump-table address\n"); return 2; }
+            end = nullptr; unsigned long parsed_words = strtoul(words.c_str(), &end, 10);
+            if (words.empty() || !end || *end || parsed_words == 0 || parsed_words > 1024) { fprintf(stderr, "--dump-table word count must be 1..1024\n"); return 2; }
+            table_addr = static_cast<uint32_t>(parsed_address) & 0xffffff; table_words = static_cast<unsigned>(parsed_words); table_dump = true;
+        }
+        else if (a == "--trace-read-range") {
+            const std::string first = next(), last = next(); char *end = nullptr;
+            unsigned long start = strtoul(first.c_str(), &end, 16);
+            if (first.empty() || !end || *end || start > 0xfffffffful) { fprintf(stderr, "invalid --trace-read-range start\n"); return 2; }
+            end = nullptr; unsigned long finish = strtoul(last.c_str(), &end, 16);
+            const uint32_t canonical_start = static_cast<uint32_t>(start) & 0xffffff;
+            const uint32_t canonical_end = static_cast<uint32_t>(finish) & 0xffffff;
+            if (last.empty() || !end || *end || finish > 0xfffffffful || canonical_end <= canonical_start || canonical_end - canonical_start > 0x10000) { fprintf(stderr, "--trace-read-range must map to a nonempty CPU range no larger than 64 KiB\n"); return 2; }
+            read_trace_start = canonical_start; read_trace_end = canonical_end; read_trace = true;
+        }
         else if (a == "--break") breaks.push_back(strtoul(next().c_str(), 0, 16));
         else if (a == "--trace-after") trace_after = atof(next().c_str());
         else if (a == "--trace-from") { trace_pc = strtoul(next().c_str(), 0, 16); trace_cnt = atoi(next().c_str()); }
@@ -217,6 +237,14 @@ int main(int argc, char **argv) {
     m.fdc.log = fdc_log;
     m.di10 = di10;
     m.reset();
+    if (read_trace) {
+        unsigned emitted = 0;
+        m.on_cpu_read = [&m, &emitted, read_trace_start, read_trace_end](uint32_t address, int size, uint32_t) {
+            if (address < read_trace_start || address >= read_trace_end || emitted >= 4096) return;
+            ++emitted;
+            fprintf(stderr, "CPU_READ pc=%06X address=%06X size=%d\n", m.last_pc() & 0xffffff, address, size);
+        };
+    }
     m.scsi_fitted = !no_scsi;
     m.scsi.log = scsi_log;
     for (auto &d : scsi_dirs) fprintf(stderr, "%s", m.scsi.attach_dir(d).c_str());
@@ -656,6 +684,17 @@ int main(int argc, char **argv) {
     for (int k = 0; k < dis_n; k++) {
         char buf[128]; int l = m68k_disassemble(buf, dis_addr, M68K_CPU_TYPE_68000);
         fprintf(stderr, "%06X: %s\n", dis_addr, buf); dis_addr += l;
+    }
+    if (table_dump) {
+        std::vector<uint8_t> bytes(static_cast<size_t>(table_words) * 2);
+        if (!m.inspect_cpu_memory(table_addr, bytes.data(), bytes.size())) {
+            fprintf(stderr, "MEMORY_TABLE address=%06X words=%u status=unmapped_or_nonmemory\n", table_addr, table_words);
+        } else {
+            fprintf(stderr, "MEMORY_TABLE address=%06X words=%u status=readable values=", table_addr, table_words);
+            for (unsigned i = 0; i < table_words; ++i)
+                fprintf(stderr, "%s%04X", i ? "," : "", (bytes[i * 2] << 8) | bytes[i * 2 + 1]);
+            fputc('\n', stderr);
+        }
     }
     for (int k = 0; k < hex_len; k += 16) {
         fprintf(stderr, "%06X:", hex_addr + k);
