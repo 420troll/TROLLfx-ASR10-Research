@@ -1,9 +1,9 @@
 # Common ES5510 Production Engine — Progress
 
-Last updated: 2026-11-30 06:27 UTC
+Last updated: 2026-11-30 06:28 UTC
 Branch: `feature/common-production-engine-v1`
 Current task: automate individual program-only generation for all 50 effects. Generic definitions/wrappers/providers, a parameterized SDK builder, and an all-slot native runtime audio smoke are implemented. SMALL PLATE V0.3 remains a separate, uninstalled experimental candidate.
-Latest source checkpoint pending publication: all-50 program-only batch path; see [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md).
+Latest source commit: `a150ce44a9f081edf6edf917d408ebbdf3c7cbc3` (all-50 program-only generation and native runtime smoke); see [`PROGRAM_ONLY_BATCH_PIPELINE.md`](docs/PROGRAM_ONLY_BATCH_PIPELINE.md).
 Next common-engine checkpoint: run 50 SDK builds and package validations with the pinned Akai SDK and ARM32/ARM64 cross toolchain, then have APC validate the portable targets with MSVC x64.
 
 ## Status
