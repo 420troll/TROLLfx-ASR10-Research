@@ -33,3 +33,8 @@ The four 20-field internal display arrays have been imported from the all-ROM co
 ## WIDTH / FLANGE CENTER observations
 
 Existing VAR1 traces show exact ordered register writes for WIDTH 4→5 and FLANGE CENTER 1→2 in the coefficient file. WIDTH touches GPR 0x8D, 0x6A and 0x6B; CENTER leaves 0x8D unchanged and touches 0x6A/0x6B. In both traces 0x6A and 0x6B move by +0x1000. The reverse transitions do not restore every pre-edit value, so the records do not establish a full-range formula; peer coupling or stateful update behavior remains unresolved.
+
+
+## Serial and delay-memory snapshot findings
+
+The private ES5510 snapshot contains an 89-word ROM-35 program and host serial control `0x48`. Decoding the serial operands shows reads from SER0, SER2 and SER3 channel pairs, then writes to SER1 L/R; the host control enables SER1 output. This establishes DSP port direction/use, not the physical BUS1/BUS2 assignment. The same runtime snapshot reports `memsiz=0xFF`, `memmask=0xFFFF00`, `memincrement=0x100`, `memshift=8`, and a 1,048,576-word emulator DRAM mask. These are checkpoint configuration values, not the ASR hardware capacity or proof of combined delay/echo allocation limits. Details are in `routing.json` and `dsp-register-usage.json`.

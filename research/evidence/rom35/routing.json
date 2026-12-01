@@ -18,14 +18,72 @@
       "default_display": "90"
     }
   ],
-  "input_serial_ports": null,
+  "input_serial_ports": [
+    "SER0L",
+    "SER0R",
+    "SER2L",
+    "SER2R",
+    "SER3L",
+    "SER3R"
+  ],
   "input_bus_assignments": null,
-  "output_serial_ports": null,
+  "output_serial_ports": [
+    "SER1L",
+    "SER1R"
+  ],
   "processing_order": null,
   "internal_dry_wet_summing": null,
-  "delay_ram_organization": null,
+  "delay_ram_organization": {
+    "capture_memory_configuration": {
+      "memsiz": "0x0000FF",
+      "memmask": "0xFFFF00",
+      "memincrement": "0x000100",
+      "memshift": 8,
+      "dram_words": 1048576,
+      "dram_mask": "0x0FFFFF"
+    },
+    "capture_scope": "Values read from the local ROM-35 ES5510 snapshot at a runtime point; the snapshot is not a variation-1 factory baseline and does not establish hardware RAM capacity.",
+    "parameter_offset_relation_observed": "DLY TIME L GPR 0x34 maps display milliseconds to byte/word-shifted address offset values 0x000900..0xAFD100. Offset arithmetic is detailed in coefficient-calculations.json.",
+    "physical_allocation_limit": "Unresolved. Four independent channel maximums and wrap/overlap behavior have not been exercised."
+  },
   "feedback_paths": null,
   "lfo_and_sample_hold_internal_behavior": "Manual/schema describes internal flanger LFO and S/H; exact DSP operands and timing not decoded.",
-  "signal_path_status": "Historical audio render succeeded for slot 35, but no isolated physical input-pair routing capture is present. Do not infer bus-to-serial assignments from BUS labels.",
-  "variation_specific_routing": "Not checked beyond VAR 1."
+  "signal_path_status": "Serial direction and program operand ports derived from the local 89-word ROM-35 snapshot. Physical bus-to-port assignment, processing order, dry/wet summing and variation-specific routing remain unresolved.",
+  "variation_specific_routing": "Not checked beyond VAR 1.",
+  "program_operand_routing_observation": {
+    "source": "Private ROM-35 ES5510 run snapshot; first END at word index 88 (89 active words). Program decoded locally using emulator instruction field semantics; no raw microprogram is exported.",
+    "host_serial_control_hex": "0x48",
+    "serial_direction_interpretation": "Emulator documents host_serial bits 2-5 as SER0-SER3 output enables. 0x48 sets bit 3 (SER1 output); program operands read from serial GPRs 0L/R, 2L/R, 3L/R and write serial GPRs 1L/R.",
+    "serial_operand_instruction_indices": {
+      "SER0L": [
+        83,
+        87
+      ],
+      "SER0R": [
+        81,
+        87
+      ],
+      "SER2L": [
+        80,
+        82
+      ],
+      "SER2R": [
+        82,
+        84
+      ],
+      "SER3L": [
+        79
+      ],
+      "SER3R": [
+        80
+      ],
+      "SER1L": [
+        86
+      ],
+      "SER1R": [
+        87
+      ]
+    },
+    "physical_bus_assignment": "Unresolved: serial port operand usage and direction are established, but which ports carry BUS1/BUS2 and dry input requires isolated input-pair capture."
+  }
 }

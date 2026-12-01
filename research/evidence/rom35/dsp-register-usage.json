@@ -1028,7 +1028,18 @@
       ]
     }
   ],
-  "program_operands": "No decoded microprogram operand relationships exported; the local selected probe proves the specific DSP PC/operand consumer for committed values.",
-  "delay_memory_relationships": null,
+  "program_operands": "Derived from the local ROM-35 ES5510 run snapshot (first END at 0x58, 89 active words): serial operand references are SER0L/R at PCs 0x51,0x53,0x57; SER2L/R at PCs 0x50,0x52,0x54; SER3L/R at PCs 0x4F,0x50; output writes SER1L at PC 0x56 and SER1R at PC 0x57. The host serial control is 0x48, setting the documented SER1 output-enable bit. No complete instruction image is included.",
+  "delay_memory_relationships": {
+    "snapshot_configuration": {
+      "memsiz": "0x0000FF",
+      "memmask": "0xFFFF00",
+      "memincrement": "0x000100",
+      "memshift": 8,
+      "dram_words": 1048576,
+      "dram_mask": "0x0FFFFF"
+    },
+    "offset_probe": "DLY TIME L GPR 0x34 confirms ((30*ms+9)<<8) at 0,1,2,300,586,1113,1500 ms.",
+    "limitations": "Snapshot is a runtime capture; its DRAM allocation is emulator configuration and not proof of physical hardware capacity. Aggregate channel partitioning and wrap constraints unresolved."
+  },
   "rom10_differences": "No equivalence to ROM-10 is assumed; ROM-35 register destinations and handlers must be established from its own capture."
 }
