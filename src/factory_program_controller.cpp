@@ -10,7 +10,9 @@
 namespace trollfx::es5510 {
 namespace {
 constexpr std::size_t kMaximumMappedWrites = EffectRegistry::kMaxFirmwareEvents;
-constexpr std::size_t kMaximumEncodedWrites = 5;
+// Eight-voice chorus and dual-section guitar filters need eight ordered writes.
+constexpr std::size_t kMaximumEncodedWrites = 8;
+static_assert(kMaximumEncodedWrites <= kMaximumMappedWrites);
 }
 
 struct FactoryProgramController::Impl {
