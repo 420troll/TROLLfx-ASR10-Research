@@ -1,0 +1,4646 @@
+{
+  "schema": "trollfx-reverb-direct-raw-state-audit-v1",
+  "date": "2026-12-01",
+  "source_commit": "4ab99a5",
+  "source_blob": "b899935abd3ad3ec1c856ab16683c1c5087ae684",
+  "source_path": "research/evidence/shared-calculations/rom14-24-decay-detune-raw-observations.json",
+  "scope": "64 existing local trace observations, 44 distinct ROM/control/display/state/write combinations, ROM14–21 actually represented. No new local experiments. Read-only research on accepted effects.",
+  "summary": {
+    "captured": 64,
+    "distinct": 44,
+    "roms": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "families": {
+      "packed_decay": {
+        "captured": 12,
+        "distinct": 6,
+        "roms": [
+          14,
+          15,
+          16
+        ],
+        "all_writes": true,
+        "all_raw_reads": true,
+        "all_requests": true,
+        "all_dsp_use": true,
+        "display_checks": 0,
+        "display_matches": 0
+      },
+      "packed_lf": {
+        "captured": 12,
+        "distinct": 6,
+        "roms": [
+          14,
+          15,
+          16
+        ],
+        "all_writes": true,
+        "all_raw_reads": true,
+        "all_requests": true,
+        "all_dsp_use": true,
+        "display_checks": 12,
+        "display_matches": 12
+      },
+      "definition": {
+        "captured": 16,
+        "distinct": 14,
+        "roms": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "all_writes": true,
+        "all_raw_reads": true,
+        "all_requests": true,
+        "all_dsp_use": true,
+        "display_checks": 16,
+        "display_matches": 16
+      },
+      "rate": {
+        "captured": 6,
+        "distinct": 6,
+        "roms": [
+          14,
+          15,
+          16
+        ],
+        "all_writes": true,
+        "all_raw_reads": true,
+        "all_requests": true,
+        "all_dsp_use": true,
+        "display_checks": 6,
+        "display_matches": 6
+      },
+      "depth": {
+        "captured": 6,
+        "distinct": 6,
+        "roms": [
+          14,
+          15,
+          16
+        ],
+        "all_writes": true,
+        "all_raw_reads": true,
+        "all_requests": true,
+        "all_dsp_use": true,
+        "display_checks": 6,
+        "display_matches": 6
+      },
+      "single_decay": {
+        "captured": 12,
+        "distinct": 6,
+        "roms": [
+          17,
+          18,
+          21
+        ],
+        "all_writes": true,
+        "all_raw_reads": true,
+        "all_requests": true,
+        "all_dsp_use": true,
+        "display_checks": 0,
+        "display_matches": 0
+      }
+    }
+  },
+  "method": "Use original dispatch A6 raw state bytes and actual RAM reads, predict ordered committed writes without inferring the raw bytes from the writes; verify request event, commit and matching DSP consumption. Retain all capture identities including duplicate anchors.",
+  "encoder_contracts": {
+    "packed_decay": {
+      "selector": "03",
+      "descriptor": "036e5b00",
+      "raw": "q = state[0], LF byte = state[1] (dispatch snapshot; separate memory read of q)",
+      "writes": "6E=q<<16; 5B=(LF_byte<<16)|q; 6F=q<<16; 70=-(q<<16) mod 2^24",
+      "classification": "Exact at 12 observations / 6 distinct states; no full seconds display conversion."
+    },
+    "packed_lf": {
+      "selector": "05",
+      "descriptor": "056e5b00",
+      "raw": "LF byte = A6 dispatch state[0]; decay byte q is read at A6-1 by handler PC F9792E",
+      "writes": "6E=q<<16; 5B=(LF_byte<<16)|q",
+      "display": "sign(lf)*floor((100*abs(lf)+32)/128)",
+      "classification": "Exact at 12 observations / 6 distinct states. Do not unnecessarily rewrite 6F/70 on LF-only edits; existing controller paired callback can carry edit-specific write count."
+    },
+    "single_decay": {
+      "selector": "01",
+      "writes": "descriptor byte 1 destination, q<<16; ROM17/18 6E, ROM21 98",
+      "classification": "Raw state to register verified at sampled points; seconds mapping missing."
+    },
+    "definition": {
+      "selectors": [
+        "09",
+        "01"
+      ],
+      "writes": "71=q<<16; selector09 additionally 72=-(q<<16) mod 2^24",
+      "display": "floor((100*q+32)/128)"
+    },
+    "depth": {
+      "selector": "09",
+      "descriptor": "090045fa",
+      "observed_operands": "0x02B792=0068 destination, 0x02B794=0040, 0x02B796=0000",
+      "candidate": "(floor(q*64/128)<<8), equivalent floor(q/2)<<8 for the observed operands",
+      "classification": "Candidate arithmetic fits six traces; only four raw indices (0,1,20,21). Operand roles, nonzero second operand, shift/rounding and legal domain not yet directly recovered. Do not generalize formula beyond observed operand combination.",
+      "display": "floor((100*q+32)/128)"
+    },
+    "rate": {
+      "selector": "09",
+      "lookup": "BE16[0xFB5F08 + 2*q], zero-extended to 24 bits; GPR6A",
+      "classification": "Reconfirmed exact observed table reads; full table not exported."
+    }
+  },
+  "next_local_probes": [
+    "Priority: actual raw decay display table or display-rendering operation for ROM14/15/16/18, including per-effect scale/limits; no more adjacent baseline captures.",
+    "Read operation instructions and arithmetic intermediates for depth at 02BB58–02BB68 (ROM16; ROM14/15 +2). Confirm shift and second operand role; one interior raw 2 or 3 and one near maximum if static decoding is insufficient.",
+    "Direct numerical table extraction of legal entries at 0xFB5F08, 0xFB5AAF, 0xFB564A remains needed. No private ROM files or raw trace export.",
+    "Keep approved plugins immutable; no production release or build claim."
+  ],
+  "rows": [
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 0.79,
+      "direction": "up",
+      "raw_byte": 33,
+      "raw_decay": 33,
+      "raw_lf_signed": -6,
+      "state": "21:fa:00:00:5e:7f:46:4c",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000021"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "210000"
+        ],
+        [
+          "5b",
+          "fa0021"
+        ],
+        [
+          "6f",
+          "210000"
+        ],
+        [
+          "70",
+          "df0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "210000"
+        ],
+        [
+          "5b",
+          "fa0021"
+        ],
+        [
+          "6f",
+          "210000"
+        ],
+        [
+          "70",
+          "df0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14737",
+          "commit_frame": "1653791",
+          "first_use_frame": "1653792"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14738",
+          "commit_frame": "1653798",
+          "first_use_frame": "1653799"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "14739",
+          "commit_frame": "1653801",
+          "first_use_frame": "1653802"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "14740",
+          "commit_frame": "1653806",
+          "first_use_frame": "1653807"
+        }
+      ],
+      "capture_sha256": "df48449f3589645cc7c6d47f59149da37e03612b92907ec63f10c8dbd1737812",
+      "transaction": 5,
+      "dispatch": 35,
+      "cycles": 824173770
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 0.78,
+      "direction": "down",
+      "raw_byte": 32,
+      "raw_decay": 32,
+      "raw_lf_signed": -6,
+      "state": "20:fa:00:00:5e:7f:46:4c",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000020"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fa0020"
+        ],
+        [
+          "6f",
+          "200000"
+        ],
+        [
+          "70",
+          "e00000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fa0020"
+        ],
+        [
+          "6f",
+          "200000"
+        ],
+        [
+          "70",
+          "e00000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14741",
+          "commit_frame": "1661925",
+          "first_use_frame": "1661926"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14742",
+          "commit_frame": "1661927",
+          "first_use_frame": "1661928"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "14743",
+          "commit_frame": "1661935",
+          "first_use_frame": "1661936"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "14744",
+          "commit_frame": "1661937",
+          "first_use_frame": "1661938"
+        }
+      ],
+      "capture_sha256": "df48449f3589645cc7c6d47f59149da37e03612b92907ec63f10c8dbd1737812",
+      "transaction": 6,
+      "dispatch": 36,
+      "cycles": 828546206
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": -3,
+      "direction": "up",
+      "raw_byte": 252,
+      "raw_decay": 32,
+      "raw_lf_signed": -4,
+      "state": "fc:00:00:5e:7f:46:4c:22",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000020",
+          "size": 1
+        }
+      ],
+      "display_candidate": -3,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fc0020"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fc0020"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14749",
+          "commit_frame": "1717828",
+          "first_use_frame": "1717829"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14750",
+          "commit_frame": "1717831",
+          "first_use_frame": "1717832"
+        }
+      ],
+      "capture_sha256": "df48449f3589645cc7c6d47f59149da37e03612b92907ec63f10c8dbd1737812",
+      "transaction": 9,
+      "dispatch": 39,
+      "cycles": 858599818
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": -4,
+      "direction": "down",
+      "raw_byte": 251,
+      "raw_decay": 32,
+      "raw_lf_signed": -5,
+      "state": "fb:00:00:5e:7f:46:4c:22",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000020",
+          "size": 1
+        }
+      ],
+      "display_candidate": -4,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fb0020"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fb0020"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14751",
+          "commit_frame": "1725925",
+          "first_use_frame": "1725926"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14752",
+          "commit_frame": "1725930",
+          "first_use_frame": "1725931"
+        }
+      ],
+      "capture_sha256": "df48449f3589645cc7c6d47f59149da37e03612b92907ec63f10c8dbd1737812",
+      "transaction": 10,
+      "dispatch": 40,
+      "cycles": 862952996
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 0.79,
+      "direction": "up",
+      "raw_byte": 33,
+      "raw_decay": 33,
+      "raw_lf_signed": -6,
+      "state": "21:fa:00:00:5e:7f:46:4c",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000021"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "210000"
+        ],
+        [
+          "5b",
+          "fa0021"
+        ],
+        [
+          "6f",
+          "210000"
+        ],
+        [
+          "70",
+          "df0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "210000"
+        ],
+        [
+          "5b",
+          "fa0021"
+        ],
+        [
+          "6f",
+          "210000"
+        ],
+        [
+          "70",
+          "df0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14737",
+          "commit_frame": "1653791",
+          "first_use_frame": "1653792"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14738",
+          "commit_frame": "1653798",
+          "first_use_frame": "1653799"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "14739",
+          "commit_frame": "1653801",
+          "first_use_frame": "1653802"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "14740",
+          "commit_frame": "1653806",
+          "first_use_frame": "1653807"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 5,
+      "dispatch": 35,
+      "cycles": 824173770
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 0.78,
+      "direction": "down",
+      "raw_byte": 32,
+      "raw_decay": 32,
+      "raw_lf_signed": -6,
+      "state": "20:fa:00:00:5e:7f:46:4c",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000020"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fa0020"
+        ],
+        [
+          "6f",
+          "200000"
+        ],
+        [
+          "70",
+          "e00000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fa0020"
+        ],
+        [
+          "6f",
+          "200000"
+        ],
+        [
+          "70",
+          "e00000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14741",
+          "commit_frame": "1661925",
+          "first_use_frame": "1661926"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14742",
+          "commit_frame": "1661927",
+          "first_use_frame": "1661928"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "14743",
+          "commit_frame": "1661935",
+          "first_use_frame": "1661936"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "14744",
+          "commit_frame": "1661937",
+          "first_use_frame": "1661938"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 6,
+      "dispatch": 36,
+      "cycles": 828546206
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": -3,
+      "direction": "up",
+      "raw_byte": 252,
+      "raw_decay": 32,
+      "raw_lf_signed": -4,
+      "state": "fc:00:00:5e:7f:46:4c:22",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000020",
+          "size": 1
+        }
+      ],
+      "display_candidate": -3,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fc0020"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fc0020"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14749",
+          "commit_frame": "1717828",
+          "first_use_frame": "1717829"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14750",
+          "commit_frame": "1717831",
+          "first_use_frame": "1717832"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 9,
+      "dispatch": 39,
+      "cycles": 858599818
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": -4,
+      "direction": "down",
+      "raw_byte": 251,
+      "raw_decay": 32,
+      "raw_lf_signed": -5,
+      "state": "fb:00:00:5e:7f:46:4c:22",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000020",
+          "size": 1
+        }
+      ],
+      "display_candidate": -4,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fb0020"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "200000"
+        ],
+        [
+          "5b",
+          "fb0020"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "1c",
+          "role": "mac_right",
+          "commit_event": "14751",
+          "commit_frame": "1725925",
+          "first_use_frame": "1725926"
+        },
+        {
+          "gpr": "5b",
+          "pc": "1d",
+          "role": "mac_right",
+          "commit_event": "14752",
+          "commit_frame": "1725930",
+          "first_use_frame": "1725931"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 10,
+      "dispatch": 40,
+      "cycles": 862952996
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 27,
+      "direction": "up",
+      "raw_byte": 35,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "23:10:00:7f:00:08:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb38",
+        "address": "02ba1a",
+        "value": "00000023"
+      },
+      "additional_reads": [],
+      "display_candidate": 27,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "230000"
+        ],
+        [
+          "72",
+          "dd0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "230000"
+        ],
+        [
+          "72",
+          "dd0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "06",
+          "role": "mac_right",
+          "commit_event": "14767",
+          "commit_frame": "1891552",
+          "first_use_frame": "1891553"
+        },
+        {
+          "gpr": "72",
+          "pc": "07",
+          "role": "mac_right",
+          "commit_event": "14768",
+          "commit_frame": "1891557",
+          "first_use_frame": "1891558"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 17,
+      "dispatch": 48,
+      "cycles": 951993856
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 26,
+      "direction": "down",
+      "raw_byte": 34,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "22:10:00:7f:00:08:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb38",
+        "address": "02ba1a",
+        "value": "00000022"
+      },
+      "additional_reads": [],
+      "display_candidate": 26,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "220000"
+        ],
+        [
+          "72",
+          "de0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "220000"
+        ],
+        [
+          "72",
+          "de0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "06",
+          "role": "mac_right",
+          "commit_event": "14769",
+          "commit_frame": "1899656",
+          "first_use_frame": "1899657"
+        },
+        {
+          "gpr": "72",
+          "pc": "07",
+          "role": "mac_right",
+          "commit_event": "14770",
+          "commit_frame": "1899659",
+          "first_use_frame": "1899660"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 18,
+      "dispatch": 49,
+      "cycles": 956350472
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DETUN RATE",
+      "family": "rate",
+      "display": 17,
+      "direction": "up",
+      "raw_byte": 17,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "11:00:7f:00:08:00:00:00",
+      "descriptor": "0900123c",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb04",
+        "address": "02ba1b",
+        "value": "00000011"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb0e",
+          "address": "fb5f2a",
+          "value": "0000006b",
+          "size": 2
+        }
+      ],
+      "display_candidate": 17,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6a",
+          "00006b"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6a",
+          "00006b"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6a",
+          "pc": "2a",
+          "role": "mac_left",
+          "commit_event": "14771",
+          "commit_frame": "1923639",
+          "first_use_frame": "1923640"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 19,
+      "dispatch": 50,
+      "cycles": 969243638
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DETUN RATE",
+      "family": "rate",
+      "display": 16,
+      "direction": "down",
+      "raw_byte": 16,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "10:00:7f:00:08:00:00:00",
+      "descriptor": "0900123c",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb04",
+        "address": "02ba1b",
+        "value": "00000010"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb0e",
+          "address": "fb5f28",
+          "value": "00000061",
+          "size": 2
+        }
+      ],
+      "display_candidate": 16,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6a",
+          "000061"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6a",
+          "000061"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6a",
+          "pc": "2a",
+          "role": "mac_left",
+          "commit_event": "14772",
+          "commit_frame": "1931745",
+          "first_use_frame": "1931746"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 20,
+      "dispatch": 51,
+      "cycles": 973601544
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DEPTH",
+      "family": "depth",
+      "display": 1,
+      "direction": "up",
+      "raw_byte": 1,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "01:7f:00:08:00:00:00:0b",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb5e",
+        "address": "02ba1c",
+        "value": "00000001"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb60",
+          "address": "02b794",
+          "value": "00000040",
+          "size": 2
+        },
+        {
+          "pc": "02bb64",
+          "address": "02b796",
+          "value": "00000000",
+          "size": 2
+        }
+      ],
+      "display_candidate": 1,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "68",
+          "pc": "2b",
+          "role": "mac_left",
+          "commit_event": "14773",
+          "commit_frame": "1955761",
+          "first_use_frame": "1955762"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 21,
+      "dispatch": 52,
+      "cycles": 986512468
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "DEPTH",
+      "family": "depth",
+      "display": 0,
+      "direction": "down",
+      "raw_byte": 0,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "00:7f:00:08:00:00:00:0b",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb5e",
+        "address": "02ba1c",
+        "value": "00000000"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb60",
+          "address": "02b794",
+          "value": "00000040",
+          "size": 2
+        },
+        {
+          "pc": "02bb64",
+          "address": "02b796",
+          "value": "00000000",
+          "size": 2
+        }
+      ],
+      "display_candidate": 0,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "68",
+          "pc": "2b",
+          "role": "mac_left",
+          "commit_event": "14774",
+          "commit_frame": "1963866",
+          "first_use_frame": "1963867"
+        }
+      ],
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction": 22,
+      "dispatch": 53,
+      "cycles": 990869948
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 1.02,
+      "direction": "up",
+      "raw_byte": 36,
+      "raw_decay": 36,
+      "raw_lf_signed": 12,
+      "state": "24:0c:00:07:34:55:63:63",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000024"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "240000"
+        ],
+        [
+          "5b",
+          "0c0024"
+        ],
+        [
+          "6f",
+          "240000"
+        ],
+        [
+          "70",
+          "dc0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "240000"
+        ],
+        [
+          "5b",
+          "0c0024"
+        ],
+        [
+          "6f",
+          "240000"
+        ],
+        [
+          "70",
+          "dc0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15396",
+          "commit_frame": "1703061",
+          "first_use_frame": "1703062"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15397",
+          "commit_frame": "1703065",
+          "first_use_frame": "1703066"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "15398",
+          "commit_frame": "1703068",
+          "first_use_frame": "1703069"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "15399",
+          "commit_frame": "1703071",
+          "first_use_frame": "1703072"
+        }
+      ],
+      "capture_sha256": "d9718d9a7204f7d08d0c8b69efe7a5716430ac28f0cde38a9f57d78ab6ea38bd",
+      "transaction": 5,
+      "dispatch": 35,
+      "cycles": 850615548
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 1,
+      "direction": "down",
+      "raw_byte": 35,
+      "raw_decay": 35,
+      "raw_lf_signed": 12,
+      "state": "23:0c:00:07:34:55:63:63",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000023"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ],
+        [
+          "6f",
+          "230000"
+        ],
+        [
+          "70",
+          "dd0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ],
+        [
+          "6f",
+          "230000"
+        ],
+        [
+          "70",
+          "dd0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15400",
+          "commit_frame": "1711194",
+          "first_use_frame": "1711195"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15401",
+          "commit_frame": "1711196",
+          "first_use_frame": "1711197"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "15402",
+          "commit_frame": "1711201",
+          "first_use_frame": "1711202"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "15403",
+          "commit_frame": "1711204",
+          "first_use_frame": "1711205"
+        }
+      ],
+      "capture_sha256": "d9718d9a7204f7d08d0c8b69efe7a5716430ac28f0cde38a9f57d78ab6ea38bd",
+      "transaction": 6,
+      "dispatch": 36,
+      "cycles": 854987724
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 10,
+      "direction": "up",
+      "raw_byte": 13,
+      "raw_decay": 35,
+      "raw_lf_signed": 13,
+      "state": "0d:00:07:34:55:63:63:1c",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000023",
+          "size": 1
+        }
+      ],
+      "display_candidate": 10,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0d0023"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0d0023"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15408",
+          "commit_frame": "1767120",
+          "first_use_frame": "1767121"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15409",
+          "commit_frame": "1767125",
+          "first_use_frame": "1767126"
+        }
+      ],
+      "capture_sha256": "d9718d9a7204f7d08d0c8b69efe7a5716430ac28f0cde38a9f57d78ab6ea38bd",
+      "transaction": 9,
+      "dispatch": 39,
+      "cycles": 885053824
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 9,
+      "direction": "down",
+      "raw_byte": 12,
+      "raw_decay": 35,
+      "raw_lf_signed": 12,
+      "state": "0c:00:07:34:55:63:63:1c",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000023",
+          "size": 1
+        }
+      ],
+      "display_candidate": 9,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15410",
+          "commit_frame": "1775225",
+          "first_use_frame": "1775226"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15411",
+          "commit_frame": "1775232",
+          "first_use_frame": "1775233"
+        }
+      ],
+      "capture_sha256": "d9718d9a7204f7d08d0c8b69efe7a5716430ac28f0cde38a9f57d78ab6ea38bd",
+      "transaction": 10,
+      "dispatch": 40,
+      "cycles": 889410938
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 1.02,
+      "direction": "up",
+      "raw_byte": 36,
+      "raw_decay": 36,
+      "raw_lf_signed": 12,
+      "state": "24:0c:00:07:34:55:63:63",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000024"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "240000"
+        ],
+        [
+          "5b",
+          "0c0024"
+        ],
+        [
+          "6f",
+          "240000"
+        ],
+        [
+          "70",
+          "dc0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "240000"
+        ],
+        [
+          "5b",
+          "0c0024"
+        ],
+        [
+          "6f",
+          "240000"
+        ],
+        [
+          "70",
+          "dc0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15396",
+          "commit_frame": "1703061",
+          "first_use_frame": "1703062"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15397",
+          "commit_frame": "1703065",
+          "first_use_frame": "1703066"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "15398",
+          "commit_frame": "1703068",
+          "first_use_frame": "1703069"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "15399",
+          "commit_frame": "1703071",
+          "first_use_frame": "1703072"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 5,
+      "dispatch": 35,
+      "cycles": 850615548
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 1,
+      "direction": "down",
+      "raw_byte": 35,
+      "raw_decay": 35,
+      "raw_lf_signed": 12,
+      "state": "23:0c:00:07:34:55:63:63",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba12",
+        "value": "00000023"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ],
+        [
+          "6f",
+          "230000"
+        ],
+        [
+          "70",
+          "dd0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ],
+        [
+          "6f",
+          "230000"
+        ],
+        [
+          "70",
+          "dd0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15400",
+          "commit_frame": "1711194",
+          "first_use_frame": "1711195"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15401",
+          "commit_frame": "1711196",
+          "first_use_frame": "1711197"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "15402",
+          "commit_frame": "1711201",
+          "first_use_frame": "1711202"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "15403",
+          "commit_frame": "1711204",
+          "first_use_frame": "1711205"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 6,
+      "dispatch": 36,
+      "cycles": 854987724
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 10,
+      "direction": "up",
+      "raw_byte": 13,
+      "raw_decay": 35,
+      "raw_lf_signed": 13,
+      "state": "0d:00:07:34:55:63:63:1c",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000023",
+          "size": 1
+        }
+      ],
+      "display_candidate": 10,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0d0023"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0d0023"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15408",
+          "commit_frame": "1767120",
+          "first_use_frame": "1767121"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15409",
+          "commit_frame": "1767125",
+          "first_use_frame": "1767126"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 9,
+      "dispatch": 39,
+      "cycles": 885053824
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 9,
+      "direction": "down",
+      "raw_byte": 12,
+      "raw_decay": 35,
+      "raw_lf_signed": 12,
+      "state": "0c:00:07:34:55:63:63:1c",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba12",
+          "value": "00000023",
+          "size": 1
+        }
+      ],
+      "display_candidate": 9,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "230000"
+        ],
+        [
+          "5b",
+          "0c0023"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "17",
+          "role": "mac_right",
+          "commit_event": "15410",
+          "commit_frame": "1775225",
+          "first_use_frame": "1775226"
+        },
+        {
+          "gpr": "5b",
+          "pc": "18",
+          "role": "mac_right",
+          "commit_event": "15411",
+          "commit_frame": "1775232",
+          "first_use_frame": "1775233"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 10,
+      "dispatch": 40,
+      "cycles": 889410938
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 23,
+      "direction": "up",
+      "raw_byte": 30,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "1e:10:00:7f:00:00:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb38",
+        "address": "02ba1a",
+        "value": "0000001e"
+      },
+      "additional_reads": [],
+      "display_candidate": 23,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "1e0000"
+        ],
+        [
+          "72",
+          "e20000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "1e0000"
+        ],
+        [
+          "72",
+          "e20000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "06",
+          "role": "mac_right",
+          "commit_event": "15424",
+          "commit_frame": "1954442",
+          "first_use_frame": "1954443"
+        },
+        {
+          "gpr": "72",
+          "pc": "07",
+          "role": "mac_right",
+          "commit_event": "15425",
+          "commit_frame": "1954446",
+          "first_use_frame": "1954447"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 15,
+      "dispatch": 47,
+      "cycles": 985757950
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 22,
+      "direction": "down",
+      "raw_byte": 29,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "1d:10:00:7f:00:00:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb38",
+        "address": "02ba1a",
+        "value": "0000001d"
+      },
+      "additional_reads": [],
+      "display_candidate": 22,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "1d0000"
+        ],
+        [
+          "72",
+          "e30000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "1d0000"
+        ],
+        [
+          "72",
+          "e30000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "06",
+          "role": "mac_right",
+          "commit_event": "15426",
+          "commit_frame": "1962545",
+          "first_use_frame": "1962546"
+        },
+        {
+          "gpr": "72",
+          "pc": "07",
+          "role": "mac_right",
+          "commit_event": "15427",
+          "commit_frame": "1962548",
+          "first_use_frame": "1962549"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 16,
+      "dispatch": 48,
+      "cycles": 990114338
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DETUN RATE",
+      "family": "rate",
+      "display": 17,
+      "direction": "up",
+      "raw_byte": 17,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "11:00:7f:00:00:00:00:00",
+      "descriptor": "0900123c",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb04",
+        "address": "02ba1b",
+        "value": "00000011"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb0e",
+          "address": "fb5f2a",
+          "value": "0000006b",
+          "size": 2
+        }
+      ],
+      "display_candidate": 17,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6a",
+          "00006b"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6a",
+          "00006b"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6a",
+          "pc": "2a",
+          "role": "mac_left",
+          "commit_event": "15428",
+          "commit_frame": "1986532",
+          "first_use_frame": "1986533"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 17,
+      "dispatch": 49,
+      "cycles": 1003009548
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DETUN RATE",
+      "family": "rate",
+      "display": 16,
+      "direction": "down",
+      "raw_byte": 16,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "10:00:7f:00:00:00:00:00",
+      "descriptor": "0900123c",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb04",
+        "address": "02ba1b",
+        "value": "00000010"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb0e",
+          "address": "fb5f28",
+          "value": "00000061",
+          "size": 2
+        }
+      ],
+      "display_candidate": 16,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6a",
+          "000061"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6a",
+          "000061"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6a",
+          "pc": "2a",
+          "role": "mac_left",
+          "commit_event": "15429",
+          "commit_frame": "1994637",
+          "first_use_frame": "1994638"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 18,
+      "dispatch": 50,
+      "cycles": 1007366616
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DEPTH",
+      "family": "depth",
+      "display": 1,
+      "direction": "up",
+      "raw_byte": 1,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "01:7f:00:00:00:00:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb5e",
+        "address": "02ba1c",
+        "value": "00000001"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb60",
+          "address": "02b794",
+          "value": "00000040",
+          "size": 2
+        },
+        {
+          "pc": "02bb64",
+          "address": "02b796",
+          "value": "00000000",
+          "size": 2
+        }
+      ],
+      "display_candidate": 1,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "68",
+          "pc": "2b",
+          "role": "mac_left",
+          "commit_event": "15430",
+          "commit_frame": "2018659",
+          "first_use_frame": "2018660"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 19,
+      "dispatch": 51,
+      "cycles": 1020280718
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "DEPTH",
+      "family": "depth",
+      "display": 0,
+      "direction": "down",
+      "raw_byte": 0,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "00:7f:00:00:00:00:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb5e",
+        "address": "02ba1c",
+        "value": "00000000"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb60",
+          "address": "02b794",
+          "value": "00000040",
+          "size": 2
+        },
+        {
+          "pc": "02bb64",
+          "address": "02b796",
+          "value": "00000000",
+          "size": 2
+        }
+      ],
+      "display_candidate": 0,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "68",
+          "pc": "2b",
+          "role": "mac_left",
+          "commit_event": "15431",
+          "commit_frame": "2026756",
+          "first_use_frame": "2026757"
+        }
+      ],
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction": 20,
+      "dispatch": 52,
+      "cycles": 1024634122
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 2.86,
+      "direction": "up",
+      "raw_byte": 57,
+      "raw_decay": 57,
+      "raw_lf_signed": 19,
+      "state": "39:13:00:0a:17:7f:47:40",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba10",
+        "value": "00000039"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "390000"
+        ],
+        [
+          "5b",
+          "130039"
+        ],
+        [
+          "6f",
+          "390000"
+        ],
+        [
+          "70",
+          "c70000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "390000"
+        ],
+        [
+          "5b",
+          "130039"
+        ],
+        [
+          "6f",
+          "390000"
+        ],
+        [
+          "70",
+          "c70000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16048",
+          "commit_frame": "1752294",
+          "first_use_frame": "1752295"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16049",
+          "commit_frame": "1752298",
+          "first_use_frame": "1752299"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "16050",
+          "commit_frame": "1752301",
+          "first_use_frame": "1752302"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "16051",
+          "commit_frame": "1752307",
+          "first_use_frame": "1752308"
+        }
+      ],
+      "capture_sha256": "239e2097beae0943ffa657e308e7425b5f71a8d97081c6eb2ef101aa7f0e317e",
+      "transaction": 5,
+      "dispatch": 35,
+      "cycles": 877033590
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 2.81,
+      "direction": "down",
+      "raw_byte": 56,
+      "raw_decay": 56,
+      "raw_lf_signed": 19,
+      "state": "38:13:00:0a:17:7f:47:40",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba10",
+        "value": "00000038"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "130038"
+        ],
+        [
+          "6f",
+          "380000"
+        ],
+        [
+          "70",
+          "c80000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "130038"
+        ],
+        [
+          "6f",
+          "380000"
+        ],
+        [
+          "70",
+          "c80000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16052",
+          "commit_frame": "1760425",
+          "first_use_frame": "1760426"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16053",
+          "commit_frame": "1760428",
+          "first_use_frame": "1760429"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "16054",
+          "commit_frame": "1760436",
+          "first_use_frame": "1760437"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "16055",
+          "commit_frame": "1760438",
+          "first_use_frame": "1760439"
+        }
+      ],
+      "capture_sha256": "239e2097beae0943ffa657e308e7425b5f71a8d97081c6eb2ef101aa7f0e317e",
+      "transaction": 6,
+      "dispatch": 36,
+      "cycles": 881405004
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 16,
+      "direction": "up",
+      "raw_byte": 21,
+      "raw_decay": 56,
+      "raw_lf_signed": 21,
+      "state": "15:00:0a:17:7f:47:40:20",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba10",
+          "value": "00000038",
+          "size": 1
+        }
+      ],
+      "display_candidate": 16,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "150038"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "150038"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16060",
+          "commit_frame": "1816351",
+          "first_use_frame": "1816352"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16061",
+          "commit_frame": "1816358",
+          "first_use_frame": "1816359"
+        }
+      ],
+      "capture_sha256": "239e2097beae0943ffa657e308e7425b5f71a8d97081c6eb2ef101aa7f0e317e",
+      "transaction": 9,
+      "dispatch": 39,
+      "cycles": 911470800
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 15,
+      "direction": "down",
+      "raw_byte": 20,
+      "raw_decay": 56,
+      "raw_lf_signed": 20,
+      "state": "14:00:0a:17:7f:47:40:20",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba10",
+          "value": "00000038",
+          "size": 1
+        }
+      ],
+      "display_candidate": 15,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "140038"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "140038"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16062",
+          "commit_frame": "1824485",
+          "first_use_frame": "1824486"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16063",
+          "commit_frame": "1824488",
+          "first_use_frame": "1824489"
+        }
+      ],
+      "capture_sha256": "239e2097beae0943ffa657e308e7425b5f71a8d97081c6eb2ef101aa7f0e317e",
+      "transaction": 10,
+      "dispatch": 40,
+      "cycles": 915843806
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 2.86,
+      "direction": "up",
+      "raw_byte": 57,
+      "raw_decay": 57,
+      "raw_lf_signed": 19,
+      "state": "39:13:00:0a:17:7f:47:40",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba10",
+        "value": "00000039"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "390000"
+        ],
+        [
+          "5b",
+          "130039"
+        ],
+        [
+          "6f",
+          "390000"
+        ],
+        [
+          "70",
+          "c70000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "390000"
+        ],
+        [
+          "5b",
+          "130039"
+        ],
+        [
+          "6f",
+          "390000"
+        ],
+        [
+          "70",
+          "c70000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16048",
+          "commit_frame": "1752294",
+          "first_use_frame": "1752295"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16049",
+          "commit_frame": "1752298",
+          "first_use_frame": "1752299"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "16050",
+          "commit_frame": "1752301",
+          "first_use_frame": "1752302"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "16051",
+          "commit_frame": "1752307",
+          "first_use_frame": "1752308"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 5,
+      "dispatch": 35,
+      "cycles": 877033590
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "packed_decay",
+      "display": 2.81,
+      "direction": "down",
+      "raw_byte": 56,
+      "raw_decay": 56,
+      "raw_lf_signed": 19,
+      "state": "38:13:00:0a:17:7f:47:40",
+      "descriptor": "036e5b00",
+      "selector": "0x03",
+      "handler": "0xfff9792c",
+      "raw_read": {
+        "pc": "f9792e",
+        "address": "02ba10",
+        "value": "00000038"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "130038"
+        ],
+        [
+          "6f",
+          "380000"
+        ],
+        [
+          "70",
+          "c80000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "130038"
+        ],
+        [
+          "6f",
+          "380000"
+        ],
+        [
+          "70",
+          "c80000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16052",
+          "commit_frame": "1760425",
+          "first_use_frame": "1760426"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16053",
+          "commit_frame": "1760428",
+          "first_use_frame": "1760429"
+        },
+        {
+          "gpr": "6f",
+          "pc": "04",
+          "role": "mac_right",
+          "commit_event": "16054",
+          "commit_frame": "1760436",
+          "first_use_frame": "1760437"
+        },
+        {
+          "gpr": "70",
+          "pc": "05",
+          "role": "mac_right",
+          "commit_event": "16055",
+          "commit_frame": "1760438",
+          "first_use_frame": "1760439"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 6,
+      "dispatch": 36,
+      "cycles": 881405004
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 16,
+      "direction": "up",
+      "raw_byte": 21,
+      "raw_decay": 56,
+      "raw_lf_signed": 21,
+      "state": "15:00:0a:17:7f:47:40:20",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba10",
+          "value": "00000038",
+          "size": 1
+        }
+      ],
+      "display_candidate": 16,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "150038"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "150038"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16060",
+          "commit_frame": "1816351",
+          "first_use_frame": "1816352"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16061",
+          "commit_frame": "1816358",
+          "first_use_frame": "1816359"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 9,
+      "dispatch": 39,
+      "cycles": 911470800
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "LF DECAY TIME",
+      "family": "packed_lf",
+      "display": 15,
+      "direction": "down",
+      "raw_byte": 20,
+      "raw_decay": 56,
+      "raw_lf_signed": 20,
+      "state": "14:00:0a:17:7f:47:40:20",
+      "descriptor": "056e5b00",
+      "selector": "0x05",
+      "handler": "0xfff97922",
+      "raw_read": null,
+      "additional_reads": [
+        {
+          "pc": "f9792e",
+          "address": "02ba10",
+          "value": "00000038",
+          "size": 1
+        }
+      ],
+      "display_candidate": 15,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "140038"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "380000"
+        ],
+        [
+          "5b",
+          "140038"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "12",
+          "role": "mac_right",
+          "commit_event": "16062",
+          "commit_frame": "1824485",
+          "first_use_frame": "1824486"
+        },
+        {
+          "gpr": "5b",
+          "pc": "13",
+          "role": "mac_left",
+          "commit_event": "16063",
+          "commit_frame": "1824488",
+          "first_use_frame": "1824489"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 10,
+      "dispatch": 40,
+      "cycles": 915843806
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 26,
+      "direction": "up",
+      "raw_byte": 33,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "21:19:14:40:00:69:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb36",
+        "address": "02ba18",
+        "value": "00000021"
+      },
+      "additional_reads": [],
+      "display_candidate": 26,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "210000"
+        ],
+        [
+          "72",
+          "df0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "210000"
+        ],
+        [
+          "72",
+          "df0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "06",
+          "role": "mac_right",
+          "commit_event": "16078",
+          "commit_frame": "1990114",
+          "first_use_frame": "1990115"
+        },
+        {
+          "gpr": "72",
+          "pc": "07",
+          "role": "mac_right",
+          "commit_event": "16079",
+          "commit_frame": "1990119",
+          "first_use_frame": "1990120"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 17,
+      "dispatch": 48,
+      "cycles": 1004885746
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 25,
+      "direction": "down",
+      "raw_byte": 32,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "20:19:14:40:00:69:00:00",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb36",
+        "address": "02ba18",
+        "value": "00000020"
+      },
+      "additional_reads": [],
+      "display_candidate": 25,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "200000"
+        ],
+        [
+          "72",
+          "e00000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "200000"
+        ],
+        [
+          "72",
+          "e00000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "06",
+          "role": "mac_right",
+          "commit_event": "16080",
+          "commit_frame": "1998217",
+          "first_use_frame": "1998218"
+        },
+        {
+          "gpr": "72",
+          "pc": "07",
+          "role": "mac_right",
+          "commit_event": "16081",
+          "commit_frame": "1998220",
+          "first_use_frame": "1998221"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 18,
+      "dispatch": 49,
+      "cycles": 1009241810
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DETUN RATE",
+      "family": "rate",
+      "display": 26,
+      "direction": "up",
+      "raw_byte": 26,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "1a:14:40:00:69:00:00:00",
+      "descriptor": "0900123c",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb02",
+        "address": "02ba19",
+        "value": "0000001a"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb0c",
+          "address": "fb5f3c",
+          "value": "000000e2",
+          "size": 2
+        }
+      ],
+      "display_candidate": 26,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6a",
+          "0000e2"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6a",
+          "0000e2"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6a",
+          "pc": "28",
+          "role": "mac_left",
+          "commit_event": "16082",
+          "commit_frame": "2022233",
+          "first_use_frame": "2022234"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 19,
+      "dispatch": 50,
+      "cycles": 1022152982
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DETUN RATE",
+      "family": "rate",
+      "display": 25,
+      "direction": "down",
+      "raw_byte": 25,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "19:14:40:00:69:00:00:00",
+      "descriptor": "0900123c",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb02",
+        "address": "02ba19",
+        "value": "00000019"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb0c",
+          "address": "fb5f3a",
+          "value": "000000d1",
+          "size": 2
+        }
+      ],
+      "display_candidate": 25,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "6a",
+          "0000d1"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6a",
+          "0000d1"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6a",
+          "pc": "28",
+          "role": "mac_left",
+          "commit_event": "16083",
+          "commit_frame": "2030336",
+          "first_use_frame": "2030337"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 20,
+      "dispatch": 51,
+      "cycles": 1026508824
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DEPTH",
+      "family": "depth",
+      "display": 16,
+      "direction": "up",
+      "raw_byte": 21,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "15:40:00:69:00:00:00:78",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb5c",
+        "address": "02ba1a",
+        "value": "00000015"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb5e",
+          "address": "02b794",
+          "value": "00000040",
+          "size": 2
+        },
+        {
+          "pc": "02bb62",
+          "address": "02b796",
+          "value": "00000000",
+          "size": 2
+        }
+      ],
+      "display_candidate": 16,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "68",
+          "000a00"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "68",
+          "000a00"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "68",
+          "pc": "29",
+          "role": "mac_left",
+          "commit_event": "16084",
+          "commit_frame": "2054353",
+          "first_use_frame": "2054354"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 21,
+      "dispatch": 52,
+      "cycles": 1039420482
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "DEPTH",
+      "family": "depth",
+      "display": 15,
+      "direction": "down",
+      "raw_byte": 20,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "14:40:00:69:00:00:00:78",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02bb5c",
+        "address": "02ba1a",
+        "value": "00000014"
+      },
+      "additional_reads": [
+        {
+          "pc": "02bb5e",
+          "address": "02b794",
+          "value": "00000040",
+          "size": 2
+        },
+        {
+          "pc": "02bb62",
+          "address": "02b796",
+          "value": "00000000",
+          "size": 2
+        }
+      ],
+      "display_candidate": 15,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "68",
+          "000a00"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "68",
+          "000a00"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "68",
+          "pc": "29",
+          "role": "mac_left",
+          "commit_event": "16085",
+          "commit_frame": "2062454",
+          "first_use_frame": "2062455"
+        }
+      ],
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction": 22,
+      "dispatch": 53,
+      "cycles": 1043775462
+    },
+    {
+      "rom": 17,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 0.73,
+      "direction": "up",
+      "raw_byte": 28,
+      "raw_decay": 28,
+      "raw_lf_signed": null,
+      "state": "1c:ff:00:00:00:7f:4f:57",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6e8",
+        "value": "0000001c"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "1c0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "1c0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "16610",
+          "commit_frame": "1801383",
+          "first_use_frame": "1801384"
+        }
+      ],
+      "capture_sha256": "2e94451e45453bfc6da9e27121d08324020bdbafd7b6bcb24acc7af0ea6b7470",
+      "transaction": 5,
+      "dispatch": 27,
+      "cycles": 903377462
+    },
+    {
+      "rom": 17,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 0.71,
+      "direction": "down",
+      "raw_byte": 27,
+      "raw_decay": 27,
+      "raw_lf_signed": null,
+      "state": "1b:ff:00:00:00:7f:4f:57",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6e8",
+        "value": "0000001b"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "1b0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "1b0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "16611",
+          "commit_frame": "1809517",
+          "first_use_frame": "1809518"
+        }
+      ],
+      "capture_sha256": "2e94451e45453bfc6da9e27121d08324020bdbafd7b6bcb24acc7af0ea6b7470",
+      "transaction": 6,
+      "dispatch": 28,
+      "cycles": 907750158
+    },
+    {
+      "rom": 17,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 0.73,
+      "direction": "up",
+      "raw_byte": 28,
+      "raw_decay": 28,
+      "raw_lf_signed": null,
+      "state": "1c:ff:00:00:00:7f:4f:57",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6e8",
+        "value": "0000001c"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "1c0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "1c0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "16610",
+          "commit_frame": "1801383",
+          "first_use_frame": "1801384"
+        }
+      ],
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction": 5,
+      "dispatch": 27,
+      "cycles": 903377462
+    },
+    {
+      "rom": 17,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 0.71,
+      "direction": "down",
+      "raw_byte": 27,
+      "raw_decay": 27,
+      "raw_lf_signed": null,
+      "state": "1b:ff:00:00:00:7f:4f:57",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6e8",
+        "value": "0000001b"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "1b0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "1b0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "16611",
+          "commit_frame": "1809517",
+          "first_use_frame": "1809518"
+        }
+      ],
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction": 6,
+      "dispatch": 28,
+      "cycles": 907750158
+    },
+    {
+      "rom": 17,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 52,
+      "direction": "up",
+      "raw_byte": 67,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "43:00:00:00:00:f9:0b:02",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02a7b2",
+        "address": "02a6f0",
+        "value": "00000043"
+      },
+      "additional_reads": [],
+      "display_candidate": 52,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "430000"
+        ],
+        [
+          "72",
+          "bd0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "430000"
+        ],
+        [
+          "72",
+          "bd0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "0a",
+          "role": "mac_right",
+          "commit_event": "16630",
+          "commit_frame": "2007141",
+          "first_use_frame": "2007142"
+        },
+        {
+          "gpr": "72",
+          "pc": "0b",
+          "role": "mac_right",
+          "commit_event": "16631",
+          "commit_frame": "2007145",
+          "first_use_frame": "2007146"
+        }
+      ],
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction": 15,
+      "dispatch": 38,
+      "cycles": 1013992670
+    },
+    {
+      "rom": 17,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 51,
+      "direction": "down",
+      "raw_byte": 66,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "42:00:00:00:00:f9:0b:02",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02a7b2",
+        "address": "02a6f0",
+        "value": "00000042"
+      },
+      "additional_reads": [],
+      "display_candidate": 51,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "420000"
+        ],
+        [
+          "72",
+          "be0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "420000"
+        ],
+        [
+          "72",
+          "be0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "0a",
+          "role": "mac_right",
+          "commit_event": "16632",
+          "commit_frame": "2015245",
+          "first_use_frame": "2015246"
+        },
+        {
+          "gpr": "72",
+          "pc": "0b",
+          "role": "mac_right",
+          "commit_event": "16633",
+          "commit_frame": "2015249",
+          "first_use_frame": "2015250"
+        }
+      ],
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction": 16,
+      "dispatch": 39,
+      "cycles": 1018349400
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 2.67,
+      "direction": "up",
+      "raw_byte": 82,
+      "raw_decay": 82,
+      "raw_lf_signed": null,
+      "state": "52:ff:00:00:3e:4f:63:63",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6ec",
+        "value": "00000052"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "520000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "520000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "17219",
+          "commit_frame": "1850632",
+          "first_use_frame": "1850633"
+        }
+      ],
+      "capture_sha256": "8e20ca25bf2fac430ecfb7dee93d46b9acfafb930cc85384c295a19097d60f97",
+      "transaction": 5,
+      "dispatch": 27,
+      "cycles": 929808506
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 2.6,
+      "direction": "down",
+      "raw_byte": 81,
+      "raw_decay": 81,
+      "raw_lf_signed": null,
+      "state": "51:ff:00:00:3e:4f:63:63",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6ec",
+        "value": "00000051"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "510000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "510000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "17220",
+          "commit_frame": "1858765",
+          "first_use_frame": "1858766"
+        }
+      ],
+      "capture_sha256": "8e20ca25bf2fac430ecfb7dee93d46b9acfafb930cc85384c295a19097d60f97",
+      "transaction": 6,
+      "dispatch": 28,
+      "cycles": 934180836
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 2.67,
+      "direction": "up",
+      "raw_byte": 82,
+      "raw_decay": 82,
+      "raw_lf_signed": null,
+      "state": "52:ff:00:00:3e:4f:63:63",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6ec",
+        "value": "00000052"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "520000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "520000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "17219",
+          "commit_frame": "1850632",
+          "first_use_frame": "1850633"
+        }
+      ],
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction": 5,
+      "dispatch": 27,
+      "cycles": 929808506
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 2.6,
+      "direction": "down",
+      "raw_byte": 81,
+      "raw_decay": 81,
+      "raw_lf_signed": null,
+      "state": "51:ff:00:00:3e:4f:63:63",
+      "descriptor": "016e00ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6ec",
+        "value": "00000051"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "6e",
+          "510000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "6e",
+          "510000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "6e",
+          "pc": "05",
+          "role": "alu_operand",
+          "commit_event": "17220",
+          "commit_frame": "1858765",
+          "first_use_frame": "1858766"
+        }
+      ],
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction": 6,
+      "dispatch": 28,
+      "cycles": 934180836
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 47,
+      "direction": "up",
+      "raw_byte": 60,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "3c:1b:00:00:00:fc:0b:02",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02a7b6",
+        "address": "02a6f4",
+        "value": "0000003c"
+      },
+      "additional_reads": [],
+      "display_candidate": 47,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "3c0000"
+        ],
+        [
+          "72",
+          "c40000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "3c0000"
+        ],
+        [
+          "72",
+          "c40000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "0a",
+          "role": "mac_right",
+          "commit_event": "17237",
+          "commit_frame": "2070005",
+          "first_use_frame": "2070006"
+        },
+        {
+          "gpr": "72",
+          "pc": "0b",
+          "role": "mac_right",
+          "commit_event": "17238",
+          "commit_frame": "2070009",
+          "first_use_frame": "2070010"
+        }
+      ],
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction": 13,
+      "dispatch": 37,
+      "cycles": 1047743102
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 46,
+      "direction": "down",
+      "raw_byte": 59,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "3b:1b:00:00:00:fc:0b:02",
+      "descriptor": "090045fa",
+      "selector": "0x09",
+      "handler": "0xfff97a0a",
+      "raw_read": {
+        "pc": "02a7b6",
+        "address": "02a6f4",
+        "value": "0000003b"
+      },
+      "additional_reads": [],
+      "display_candidate": 46,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "3b0000"
+        ],
+        [
+          "72",
+          "c50000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "3b0000"
+        ],
+        [
+          "72",
+          "c50000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "0a",
+          "role": "mac_right",
+          "commit_event": "17239",
+          "commit_frame": "2078108",
+          "first_use_frame": "2078109"
+        },
+        {
+          "gpr": "72",
+          "pc": "0b",
+          "role": "mac_right",
+          "commit_event": "17240",
+          "commit_frame": "2078111",
+          "first_use_frame": "2078112"
+        }
+      ],
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction": 14,
+      "dispatch": 38,
+      "cycles": 1052099466
+    },
+    {
+      "rom": 19,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 31,
+      "direction": "up",
+      "raw_byte": 40,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "28:01:ae:27:ff:0b:0a:00",
+      "descriptor": "017100ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02b8e3",
+        "value": "00000028"
+      },
+      "additional_reads": [],
+      "display_candidate": 31,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "280000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "280000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "45",
+          "role": "alu_operand",
+          "commit_event": "17892",
+          "commit_frame": "2162310",
+          "first_use_frame": "2162311"
+        }
+      ],
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction": 13,
+      "dispatch": 36,
+      "cycles": 1097306530
+    },
+    {
+      "rom": 19,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 30,
+      "direction": "down",
+      "raw_byte": 39,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "27:01:ae:27:ff:0b:0a:00",
+      "descriptor": "017100ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02b8e3",
+        "value": "00000027"
+      },
+      "additional_reads": [],
+      "display_candidate": 30,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "270000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "270000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "45",
+          "role": "alu_operand",
+          "commit_event": "17893",
+          "commit_frame": "2170422",
+          "first_use_frame": "2170423"
+        }
+      ],
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction": 14,
+      "dispatch": 37,
+      "cycles": 1101667164
+    },
+    {
+      "rom": 20,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 55,
+      "direction": "up",
+      "raw_byte": 71,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "47:0b:00:00:00:00:00:00",
+      "descriptor": "017100ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6c9",
+        "value": "00000047"
+      },
+      "additional_reads": [],
+      "display_candidate": 55,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "470000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "470000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "44",
+          "role": "alu_operand",
+          "commit_event": "18534",
+          "commit_frame": "2205499",
+          "first_use_frame": "2205500"
+        }
+      ],
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction": 21,
+      "dispatch": 40,
+      "cycles": 1120481350
+    },
+    {
+      "rom": 20,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 54,
+      "direction": "down",
+      "raw_byte": 70,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "46:0b:00:00:00:00:00:00",
+      "descriptor": "017100ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6c9",
+        "value": "00000046"
+      },
+      "additional_reads": [],
+      "display_candidate": 54,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "460000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "460000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "44",
+          "role": "alu_operand",
+          "commit_event": "18535",
+          "commit_frame": "2213601",
+          "first_use_frame": "2213602"
+        }
+      ],
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction": 22,
+      "dispatch": 41,
+      "cycles": 1124837002
+    },
+    {
+      "rom": 20,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 55,
+      "direction": "up",
+      "raw_byte": 71,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "47:0b:00:00:00:00:00:00",
+      "descriptor": "017100ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6c9",
+        "value": "00000047"
+      },
+      "additional_reads": [],
+      "display_candidate": 55,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "470000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "470000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "44",
+          "role": "alu_operand",
+          "commit_event": "18534",
+          "commit_frame": "2205499",
+          "first_use_frame": "2205500"
+        }
+      ],
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction": 21,
+      "dispatch": 40,
+      "cycles": 1120481350
+    },
+    {
+      "rom": 20,
+      "variation": 1,
+      "control": "DECAY DEFINITION",
+      "family": "definition",
+      "display": 54,
+      "direction": "down",
+      "raw_byte": 70,
+      "raw_decay": null,
+      "raw_lf_signed": null,
+      "state": "46:0b:00:00:00:00:00:00",
+      "descriptor": "017100ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02a6c9",
+        "value": "00000046"
+      },
+      "additional_reads": [],
+      "display_candidate": 54,
+      "display_match": true,
+      "observed_writes": [
+        [
+          "71",
+          "460000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "71",
+          "460000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "71",
+          "pc": "44",
+          "role": "alu_operand",
+          "commit_event": "18535",
+          "commit_frame": "2213601",
+          "first_use_frame": "2213602"
+        }
+      ],
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction": 22,
+      "dispatch": 41,
+      "cycles": 1124837002
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 1.77,
+      "direction": "up",
+      "raw_byte": 77,
+      "raw_decay": 77,
+      "raw_lf_signed": null,
+      "state": "4d:05:e7:f9:00:58:59:4a",
+      "descriptor": "019800ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02b998",
+        "value": "0000004d"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "98",
+          "4d0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "98",
+          "4d0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "98",
+          "pc": "49",
+          "role": "alu_operand",
+          "commit_event": "19167",
+          "commit_frame": "2062566",
+          "first_use_frame": "2062567"
+        }
+      ],
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction": 9,
+      "dispatch": 36,
+      "cycles": 1043588612
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 1.73,
+      "direction": "down",
+      "raw_byte": 76,
+      "raw_decay": 76,
+      "raw_lf_signed": null,
+      "state": "4c:05:e7:f9:00:58:59:4a",
+      "descriptor": "019800ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02b998",
+        "value": "0000004c"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "98",
+          "4c0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "98",
+          "4c0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "98",
+          "pc": "49",
+          "role": "alu_operand",
+          "commit_event": "19168",
+          "commit_frame": "2070687",
+          "first_use_frame": "2070688"
+        }
+      ],
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction": 10,
+      "dispatch": 37,
+      "cycles": 1047954508
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 1.77,
+      "direction": "up",
+      "raw_byte": 77,
+      "raw_decay": 77,
+      "raw_lf_signed": null,
+      "state": "4d:05:e7:f9:00:58:59:4a",
+      "descriptor": "019800ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02b998",
+        "value": "0000004d"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "98",
+          "4d0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "98",
+          "4d0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "98",
+          "pc": "49",
+          "role": "alu_operand",
+          "commit_event": "19167",
+          "commit_frame": "2062566",
+          "first_use_frame": "2062567"
+        }
+      ],
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction": 9,
+      "dispatch": 36,
+      "cycles": 1043588612
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "DECAY TIME",
+      "family": "single_decay",
+      "display": 1.73,
+      "direction": "down",
+      "raw_byte": 76,
+      "raw_decay": 76,
+      "raw_lf_signed": null,
+      "state": "4c:05:e7:f9:00:58:59:4a",
+      "descriptor": "019800ff",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "raw_read": {
+        "pc": "f9787e",
+        "address": "02b998",
+        "value": "0000004c"
+      },
+      "additional_reads": [],
+      "display_candidate": null,
+      "display_match": null,
+      "observed_writes": [
+        [
+          "98",
+          "4c0000"
+        ]
+      ],
+      "predicted_writes": [
+        [
+          "98",
+          "4c0000"
+        ]
+      ],
+      "write_match": true,
+      "raw_read_match": true,
+      "request_match": true,
+      "dsp_match": true,
+      "dsp_consumers": [
+        {
+          "gpr": "98",
+          "pc": "49",
+          "role": "alu_operand",
+          "commit_event": "19168",
+          "commit_frame": "2070687",
+          "first_use_frame": "2070688"
+        }
+      ],
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction": 10,
+      "dispatch": 37,
+      "cycles": 1047954508
+    }
+  ]
+}
