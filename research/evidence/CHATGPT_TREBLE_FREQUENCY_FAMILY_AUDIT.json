@@ -1,0 +1,792 @@
+{
+  "schema": "trollfx-treble-frequency-family-audit-v1",
+  "date": "2026-12-01",
+  "source_branch": "research/all-rom-firmware-evidence",
+  "scope": "Existing variation-1 transactions only; no local firmware execution or raw ROM reads.",
+  "filter": "Named TREBLE FC edit, one selector-09 dispatch, ordered GPR 0x67/0x68 commits; check exact modulo-24 complement and matching first DSP use for both writes.",
+  "candidate": {
+    "derivation": "Fit the conventional bilinear first-order allpass coefficient to signed observed coefficients; implied rates cluster at 29761.901–29761.911 Hz. Hypothesize 10 MHz / 336 rather than independently fit each anchor.",
+    "expression": "t = tan(pi * display_kHz * 1000 / (10000000/336)); signed = round(8388608*(1-t)/(1+t)); second = (-signed) & 0xffffff",
+    "rate_hz": 29761.904761904763,
+    "zero_cross_hz": 7440.476190476191,
+    "classification": "Numerical candidate, not recovered original firmware arithmetic or table identity."
+  },
+  "summary": {
+    "roms": [
+      33,
+      34,
+      35,
+      36,
+      42,
+      45,
+      46,
+      47,
+      49
+    ],
+    "transactions": 24,
+    "unique_rom_frequency_pairs": 18,
+    "unique_frequency_points": 8,
+    "all_complement": true,
+    "all_dsp_use": true,
+    "max_abs_error_lsb": 1,
+    "exact_frequency_points": 4
+  },
+  "groups": [
+    {
+      "khz": 1,
+      "observed": [
+        "0x677995"
+      ],
+      "signed": 6781333,
+      "candidate": 6781333,
+      "error": 0,
+      "roms": [
+        35,
+        36,
+        45,
+        47
+      ]
+    },
+    {
+      "khz": 2,
+      "observed": [
+        "0x52d1d1"
+      ],
+      "signed": 5427665,
+      "candidate": 5427665,
+      "error": 0,
+      "roms": [
+        35,
+        36,
+        45,
+        47
+      ]
+    },
+    {
+      "khz": 5,
+      "observed": [
+        "0x21b936"
+      ],
+      "signed": 2210102,
+      "candidate": 2210102,
+      "error": 0,
+      "roms": [
+        34,
+        42
+      ]
+    },
+    {
+      "khz": 6,
+      "observed": [
+        "0x139d3c"
+      ],
+      "signed": 1285436,
+      "candidate": 1285436,
+      "error": 0,
+      "roms": [
+        34,
+        42
+      ]
+    },
+    {
+      "khz": 10,
+      "observed": [
+        "0xdc8cf1"
+      ],
+      "signed": -2323215,
+      "candidate": -2323214,
+      "error": 1,
+      "roms": [
+        33
+      ]
+    },
+    {
+      "khz": 11,
+      "observed": [
+        "0xcd81d6"
+      ],
+      "signed": -3309098,
+      "candidate": -3309097,
+      "error": 1,
+      "roms": [
+        33,
+        49
+      ]
+    },
+    {
+      "khz": 12,
+      "observed": [
+        "0xbd26c6"
+      ],
+      "signed": -4380986,
+      "candidate": -4380985,
+      "error": 1,
+      "roms": [
+        46,
+        49
+      ]
+    },
+    {
+      "khz": 13,
+      "observed": [
+        "0xaae133"
+      ],
+      "signed": -5578445,
+      "candidate": -5578444,
+      "error": 1,
+      "roms": [
+        46
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "rom": 33,
+      "variation": 1,
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction_id": 25,
+      "dispatch": 52,
+      "direction": "up",
+      "display_khz": 11,
+      "display_gain_db": 1,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xcd81d6"
+        ],
+        [
+          "0x68",
+          "0x327e2a"
+        ]
+      ],
+      "first_signed": -3309098,
+      "candidate_signed": -3309097,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 33,
+      "variation": 1,
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction_id": 26,
+      "dispatch": 53,
+      "direction": "down",
+      "display_khz": 10,
+      "display_gain_db": 1,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xdc8cf1"
+        ],
+        [
+          "0x68",
+          "0x23730f"
+        ]
+      ],
+      "first_signed": -2323215,
+      "candidate_signed": -2323214,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 34,
+      "variation": 1,
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction_id": 23,
+      "dispatch": 51,
+      "direction": "up",
+      "display_khz": 6,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x139d3c"
+        ],
+        [
+          "0x68",
+          "0xec62c4"
+        ]
+      ],
+      "first_signed": 1285436,
+      "candidate_signed": 1285436,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 34,
+      "variation": 1,
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction_id": 24,
+      "dispatch": 52,
+      "direction": "down",
+      "display_khz": 5,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x21b936"
+        ],
+        [
+          "0x68",
+          "0xde46ca"
+        ]
+      ],
+      "first_signed": 2210102,
+      "candidate_signed": 2210102,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 35,
+      "variation": 1,
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 33,
+      "dispatch": 62,
+      "direction": "up",
+      "display_khz": 2,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "first_signed": 5427665,
+      "candidate_signed": 5427665,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 35,
+      "variation": 1,
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 34,
+      "dispatch": 63,
+      "direction": "down",
+      "display_khz": 1,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "first_signed": 6781333,
+      "candidate_signed": 6781333,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 36,
+      "variation": 1,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction_id": 29,
+      "dispatch": 54,
+      "direction": "up",
+      "display_khz": 2,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "first_signed": 5427665,
+      "candidate_signed": 5427665,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 36,
+      "variation": 1,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction_id": 30,
+      "dispatch": 55,
+      "direction": "down",
+      "display_khz": 1,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "first_signed": 6781333,
+      "candidate_signed": 6781333,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 36,
+      "variation": 1,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction_id": 29,
+      "dispatch": 54,
+      "direction": "up",
+      "display_khz": 2,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "first_signed": 5427665,
+      "candidate_signed": 5427665,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 36,
+      "variation": 1,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction_id": 30,
+      "dispatch": 55,
+      "direction": "down",
+      "display_khz": 1,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "first_signed": 6781333,
+      "candidate_signed": 6781333,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 42,
+      "variation": 1,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction_id": 21,
+      "dispatch": 42,
+      "direction": "up",
+      "display_khz": 6,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x139d3c"
+        ],
+        [
+          "0x68",
+          "0xec62c4"
+        ]
+      ],
+      "first_signed": 1285436,
+      "candidate_signed": 1285436,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 42,
+      "variation": 1,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction_id": 22,
+      "dispatch": 43,
+      "direction": "down",
+      "display_khz": 5,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x21b936"
+        ],
+        [
+          "0x68",
+          "0xde46ca"
+        ]
+      ],
+      "first_signed": 2210102,
+      "candidate_signed": 2210102,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 42,
+      "variation": 1,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction_id": 21,
+      "dispatch": 42,
+      "direction": "up",
+      "display_khz": 6,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x139d3c"
+        ],
+        [
+          "0x68",
+          "0xec62c4"
+        ]
+      ],
+      "first_signed": 1285436,
+      "candidate_signed": 1285436,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 42,
+      "variation": 1,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction_id": 22,
+      "dispatch": 43,
+      "direction": "down",
+      "display_khz": 5,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x21b936"
+        ],
+        [
+          "0x68",
+          "0xde46ca"
+        ]
+      ],
+      "first_signed": 2210102,
+      "candidate_signed": 2210102,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 45,
+      "variation": 1,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction_id": 15,
+      "dispatch": 35,
+      "direction": "up",
+      "display_khz": 2,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "first_signed": 5427665,
+      "candidate_signed": 5427665,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 45,
+      "variation": 1,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction_id": 16,
+      "dispatch": 36,
+      "direction": "down",
+      "display_khz": 1,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "first_signed": 6781333,
+      "candidate_signed": 6781333,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 46,
+      "variation": 1,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction_id": 29,
+      "dispatch": 58,
+      "direction": "up",
+      "display_khz": 13,
+      "display_gain_db": 24,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xaae133"
+        ],
+        [
+          "0x68",
+          "0x551ecd"
+        ]
+      ],
+      "first_signed": -5578445,
+      "candidate_signed": -5578444,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 46,
+      "variation": 1,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction_id": 30,
+      "dispatch": 59,
+      "direction": "down",
+      "display_khz": 12,
+      "display_gain_db": 24,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xbd26c6"
+        ],
+        [
+          "0x68",
+          "0x42d93a"
+        ]
+      ],
+      "first_signed": -4380986,
+      "candidate_signed": -4380985,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 47,
+      "variation": 1,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction_id": 29,
+      "dispatch": 59,
+      "direction": "up",
+      "display_khz": 2,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "first_signed": 5427665,
+      "candidate_signed": 5427665,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 47,
+      "variation": 1,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction_id": 30,
+      "dispatch": 60,
+      "direction": "down",
+      "display_khz": 1,
+      "display_gain_db": 0,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "first_signed": 6781333,
+      "candidate_signed": 6781333,
+      "error_lsb": 0,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 49,
+      "variation": 1,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction_id": 17,
+      "dispatch": 36,
+      "direction": "up",
+      "display_khz": 12,
+      "display_gain_db": 4,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xbd26c6"
+        ],
+        [
+          "0x68",
+          "0x42d93a"
+        ]
+      ],
+      "first_signed": -4380986,
+      "candidate_signed": -4380985,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 49,
+      "variation": 1,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction_id": 18,
+      "dispatch": 37,
+      "direction": "down",
+      "display_khz": 11,
+      "display_gain_db": 4,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xcd81d6"
+        ],
+        [
+          "0x68",
+          "0x327e2a"
+        ]
+      ],
+      "first_signed": -3309098,
+      "candidate_signed": -3309097,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 49,
+      "variation": 1,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction_id": 17,
+      "dispatch": 36,
+      "direction": "up",
+      "display_khz": 12,
+      "display_gain_db": 4,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xbd26c6"
+        ],
+        [
+          "0x68",
+          "0x42d93a"
+        ]
+      ],
+      "first_signed": -4380986,
+      "candidate_signed": -4380985,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    },
+    {
+      "rom": 49,
+      "variation": 1,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction_id": 18,
+      "dispatch": 37,
+      "direction": "down",
+      "display_khz": 11,
+      "display_gain_db": 4,
+      "ordered_gpr_writes": [
+        [
+          "0x67",
+          "0xcd81d6"
+        ],
+        [
+          "0x68",
+          "0x327e2a"
+        ]
+      ],
+      "first_signed": -3309098,
+      "candidate_signed": -3309097,
+      "error_lsb": 1,
+      "complement_exact": true,
+      "dsp_use_matches": true
+    }
+  ],
+  "production_audit": {
+    "source_branch": "chatgpt/rom25-pc-v02",
+    "files": [
+      {
+        "path": "include/trollfx/rom35_factory_mapped_handlers.hpp",
+        "finding": "encode_treble_fc always-positive exponential continuation; contradicts shared signed observations at 10..13 kHz."
+      },
+      {
+        "path": "include/trollfx/rom42_factory_mapped_handlers.hpp",
+        "finding": "treble always-positive exponential continuation above 6 kHz; same shared evidence contradicts it."
+      },
+      {
+        "path": "include/trollfx/pc_batch01_handlers.hpp",
+        "finding": "batch01::treble preserves signs at several anchors but uses sparse signed interpolation and extrapolation to 15 kHz; affects ROM33/34/36."
+      }
+    ],
+    "recommendation": "One shared signed coefficient encoder, exact observed anchors, provisional formula for unobserved legal points below Nyquist. Do not change accepted versions. 15 kHz is above candidate Nyquist 14880.95 Hz: do not wrap, extrapolate or assume clamp as original without evidence. Use new version after resolving upper endpoint and explicit listening test."
+  },
+  "next_local_evidence": "If available from existing sweep or static read, export only named TREBLE FC raw indices, coefficient read/commit and DSP use at missing integer kHz 3,4,7,8,9,14,15, especially 15; recover table/operation path if possible. No repeated all-ROM capture.",
+  "limitations": [
+    "Candidate was chosen using the captured samples; 1-LSB residual does not prove exact original algorithm. Eight distinct frequencies only, not the full displayed domain.",
+    "All nine slots match ordered pair invariant at their observed points; no proof all gains, variations, sample rates or other slots share the same full mapping.",
+    "No production edit, build, deployment or listening approval. Preserve existing accepted packages."
+  ]
+}
