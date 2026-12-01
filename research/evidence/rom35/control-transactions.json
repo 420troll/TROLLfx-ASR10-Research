@@ -5,24 +5,33 @@
     "name": "EQ+FLNGR+DDL",
     "variation": 1
   },
-  "source": {
-    "capture": "asr10-resumable-discovery-20261127 batch-b-scaled-v1 slot 35",
-    "local_file": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
-    "payload_exported": false,
-    "method": "offline cycle-window join; event inclusion is temporal correlation, not proof that every nearby memory event was caused by the edit"
-  },
+  "capture_scope": "Existing all-effect editor pilot transactions. Multiple captured batches and ROOM follow-ups remain separate trials.",
+  "source_captures": [
+    {
+      "local_path": "/home/gamer/research/private-results/asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_count": 44,
+      "payload_exported": false
+    }
+  ],
   "transaction_count": 44,
   "transactions": [
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 1,
+      "action_id": "effect_pilot_2",
+      "control_label": "BUS2 MIX",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "BUS2 MIX=90           ",
       "panel_after": "BUS2 MIX=91           ",
+      "begin_cycles": 1367768676,
+      "stable_display_cycles": 1368121018,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 30,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x0e",
           "table_target": "0xfff978c6"
         }
@@ -61,7 +70,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2666845,
           "dsp_pc": "0x54",
           "register": "0x7a",
           "role": "mac_right",
@@ -70,7 +78,6 @@
           "value_match": true
         },
         {
-          "frame": 2666849,
           "dsp_pc": "0x50",
           "register": "0x7b",
           "role": "mac_right",
@@ -81,15 +88,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 2,
+      "action_id": "effect_pilot_2",
+      "control_label": "BUS2 MIX",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "BUS2 MIX=91           ",
       "panel_after": "BUS2 MIX=90           ",
+      "begin_cycles": 1372124984,
+      "stable_display_cycles": 1372477314,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 31,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x0e",
           "table_target": "0xfff978c6"
         }
@@ -128,7 +141,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2674945,
           "dsp_pc": "0x54",
           "register": "0x7a",
           "role": "mac_right",
@@ -137,7 +149,6 @@
           "value_match": true
         },
         {
-          "frame": 2674947,
           "dsp_pc": "0x50",
           "register": "0x7b",
           "role": "mac_right",
@@ -148,15 +159,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 3,
+      "action_id": "effect_pilot_3",
+      "control_label": "FLANGERATE",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "FLANGERATE=31 WIDTH=4 ",
       "panel_after": "FLANGERATE=32 WIDTH=4 ",
+      "begin_cycles": 1385017870,
+      "stable_display_cycles": 1385370290,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 32,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -184,7 +201,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2698928,
           "dsp_pc": "0x1e",
           "register": "0x90",
           "role": "mac_right",
@@ -195,15 +211,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 4,
+      "action_id": "effect_pilot_3",
+      "control_label": "FLANGERATE",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "FLANGERATE=32 WIDTH=4 ",
       "panel_after": "FLANGERATE=31 WIDTH=4 ",
+      "begin_cycles": 1389374974,
+      "stable_display_cycles": 1389727326,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 33,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -231,7 +253,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2707032,
           "dsp_pc": "0x1e",
           "register": "0x90",
           "role": "mac_right",
@@ -242,15 +263,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 5,
+      "action_id": "effect_pilot_4",
+      "control_label": "WIDTH",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "FLANGERATE=31 WIDTH=4 ",
       "panel_after": "FLANGERATE=31 WIDTH=5 ",
+      "begin_cycles": 1402285526,
+      "stable_display_cycles": 1402637932,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 34,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -300,7 +327,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2731049,
           "dsp_pc": "0x1e",
           "register": "0x8d",
           "role": "alu_operand",
@@ -309,7 +335,6 @@
           "value_match": true
         },
         {
-          "frame": 2731053,
           "dsp_pc": "0x27",
           "register": "0x6a",
           "role": "alu_right",
@@ -318,7 +343,6 @@
           "value_match": true
         },
         {
-          "frame": 2731059,
           "dsp_pc": "0x2a",
           "register": "0x6b",
           "role": "alu_right",
@@ -329,15 +353,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 6,
+      "action_id": "effect_pilot_4",
+      "control_label": "WIDTH",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "FLANGERATE=31 WIDTH=5 ",
       "panel_after": "FLANGERATE=31 WIDTH=4 ",
+      "begin_cycles": 1406642324,
+      "stable_display_cycles": 1406994700,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 35,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -387,7 +417,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2739153,
           "dsp_pc": "0x1e",
           "register": "0x8d",
           "role": "alu_operand",
@@ -396,7 +425,6 @@
           "value_match": true
         },
         {
-          "frame": 2739160,
           "dsp_pc": "0x27",
           "register": "0x6a",
           "role": "alu_right",
@@ -405,7 +433,6 @@
           "value_match": true
         },
         {
-          "frame": 2739163,
           "dsp_pc": "0x2a",
           "register": "0x6b",
           "role": "alu_right",
@@ -416,15 +443,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 7,
+      "action_id": "effect_pilot_5",
+      "control_label": "FLANGE CENTER",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "FLANGE CENTER=1       ",
       "panel_after": "FLANGE CENTER=2       ",
+      "begin_cycles": 1419473254,
+      "stable_display_cycles": 1419825628,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 36,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -474,7 +507,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2763019,
           "dsp_pc": "0x1e",
           "register": "0x8d",
           "role": "alu_operand",
@@ -483,7 +515,6 @@
           "value_match": true
         },
         {
-          "frame": 2763024,
           "dsp_pc": "0x27",
           "register": "0x6a",
           "role": "alu_right",
@@ -492,7 +523,6 @@
           "value_match": true
         },
         {
-          "frame": 2763027,
           "dsp_pc": "0x2a",
           "register": "0x6b",
           "role": "alu_right",
@@ -503,15 +533,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 8,
+      "action_id": "effect_pilot_5",
+      "control_label": "FLANGE CENTER",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "FLANGE CENTER=2       ",
       "panel_after": "FLANGE CENTER=1       ",
+      "begin_cycles": 1423829840,
+      "stable_display_cycles": 1424182250,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 37,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -561,7 +597,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2771123,
           "dsp_pc": "0x1e",
           "register": "0x8d",
           "role": "alu_operand",
@@ -570,7 +605,6 @@
           "value_match": true
         },
         {
-          "frame": 2771128,
           "dsp_pc": "0x27",
           "register": "0x6a",
           "role": "alu_right",
@@ -579,7 +613,6 @@
           "value_match": true
         },
         {
-          "frame": 2771131,
           "dsp_pc": "0x2a",
           "register": "0x6b",
           "role": "alu_right",
@@ -590,15 +623,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 9,
+      "action_id": "effect_pilot_6",
+      "control_label": "FLANGE FEEDBACK",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "FLANGE FEEDBACK=-35   ",
       "panel_after": "FLANGE FEEDBACK=-34   ",
+      "begin_cycles": 1436692114,
+      "stable_display_cycles": 1437044452,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 38,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x01",
           "table_target": "0xfff9787c"
         }
@@ -626,7 +665,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2795048,
           "dsp_pc": "0x45",
           "register": "0x96",
           "role": "mac_right",
@@ -637,15 +675,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 10,
+      "action_id": "effect_pilot_6",
+      "control_label": "FLANGE FEEDBACK",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "FLANGE FEEDBACK=-34   ",
       "panel_after": "FLANGE FEEDBACK=-35   ",
+      "begin_cycles": 1441049010,
+      "stable_display_cycles": 1441401354,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 39,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x01",
           "table_target": "0xfff9787c"
         }
@@ -673,7 +717,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2803152,
           "dsp_pc": "0x45",
           "register": "0x96",
           "role": "mac_right",
@@ -684,15 +727,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 11,
+      "action_id": "effect_pilot_7",
+      "control_label": "NOTCH DEPTH",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "NOTCH DEPTH=-99       ",
       "panel_after": "NOTCH DEPTH=-98       ",
+      "begin_cycles": 1453895490,
+      "stable_display_cycles": 1454247856,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 40,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x16",
           "table_target": "0xfff9788a"
         }
@@ -720,7 +769,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2827048,
           "dsp_pc": "0x46",
           "register": "0x99",
           "role": "alu_operand",
@@ -731,15 +779,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 12,
+      "action_id": "effect_pilot_7",
+      "control_label": "NOTCH DEPTH",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "NOTCH DEPTH=-98       ",
       "panel_after": "NOTCH DEPTH=-99       ",
+      "begin_cycles": 1458252144,
+      "stable_display_cycles": 1458604536,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 41,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x16",
           "table_target": "0xfff9788a"
         }
@@ -767,7 +821,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2835153,
           "dsp_pc": "0x46",
           "register": "0x99",
           "role": "alu_operand",
@@ -778,15 +831,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 13,
+      "action_id": "effect_pilot_8",
+      "control_label": "L/R LFO",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "L/R LFO=OUT-OF-PHASE  ",
       "panel_after": "L/R LFO=IN-PHASE      ",
+      "begin_cycles": 1471115092,
+      "stable_display_cycles": 1471467446,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 42,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x16",
           "table_target": "0xfff9788a"
         }
@@ -814,7 +873,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2859079,
           "dsp_pc": "0x24",
           "register": "0x91",
           "role": "alu_right",
@@ -825,15 +883,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 14,
+      "action_id": "effect_pilot_8",
+      "control_label": "L/R LFO",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "L/R LFO=IN-PHASE      ",
       "panel_after": "L/R LFO=OUT-OF-PHASE  ",
+      "begin_cycles": 1475471900,
+      "stable_display_cycles": 1475824256,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 43,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x16",
           "table_target": "0xfff9788a"
         }
@@ -861,7 +925,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2867183,
           "dsp_pc": "0x24",
           "register": "0x91",
           "role": "alu_right",
@@ -872,15 +935,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 15,
+      "action_id": "effect_pilot_9",
+      "control_label": "SAMPLE/HOLD RATE",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "SAMPLE/HOLD RATE=0    ",
       "panel_after": "SAMPLE/HOLD RATE=1    ",
+      "begin_cycles": 1488333960,
+      "stable_display_cycles": 1488686320,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 44,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -908,7 +977,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2891108,
           "dsp_pc": "0x21",
           "register": "0x98",
           "role": "alu_right",
@@ -919,15 +987,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 16,
+      "action_id": "effect_pilot_9",
+      "control_label": "SAMPLE/HOLD RATE",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "SAMPLE/HOLD RATE=1    ",
       "panel_after": "SAMPLE/HOLD RATE=0    ",
+      "begin_cycles": 1492691050,
+      "stable_display_cycles": 1493043552,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 45,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -955,7 +1029,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2899212,
           "dsp_pc": "0x21",
           "register": "0x98",
           "role": "alu_right",
@@ -966,15 +1039,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 17,
+      "action_id": "effect_pilot_10",
+      "control_label": "DLY TIME L",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "DLY TIME L=300  R=300 ",
       "panel_after": "DLY TIME L=301  R=300 ",
+      "begin_cycles": 1505585604,
+      "stable_display_cycles": 1505938044,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 46,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1002,7 +1081,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2923198,
           "dsp_pc": "0x34",
           "register": "0x34",
           "role": "ram_offset",
@@ -1013,15 +1091,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 18,
+      "action_id": "effect_pilot_10",
+      "control_label": "DLY TIME L",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "DLY TIME L=301  R=300 ",
       "panel_after": "DLY TIME L=300  R=300 ",
+      "begin_cycles": 1509942470,
+      "stable_display_cycles": 1510294898,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 47,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1049,7 +1133,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2931302,
           "dsp_pc": "0x34",
           "register": "0x34",
           "role": "ram_offset",
@@ -1060,15 +1143,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 19,
+      "action_id": "effect_pilot_11",
+      "control_label": "R",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "DLY TIME L=300  R=300 ",
       "panel_after": "DLY TIME L=300  R=301 ",
+      "begin_cycles": 1522853220,
+      "stable_display_cycles": 1523205540,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 48,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1096,7 +1185,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2955318,
           "dsp_pc": "0x47",
           "register": "0x47",
           "role": "ram_offset",
@@ -1107,15 +1195,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 20,
+      "action_id": "effect_pilot_11",
+      "control_label": "R",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "DLY TIME L=300  R=301 ",
       "panel_after": "DLY TIME L=300  R=300 ",
+      "begin_cycles": 1527209880,
+      "stable_display_cycles": 1527562238,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 49,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1143,7 +1237,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2963421,
           "dsp_pc": "0x47",
           "register": "0x47",
           "role": "ram_offset",
@@ -1154,15 +1247,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 21,
+      "action_id": "effect_pilot_12",
+      "control_label": "DELAY FEEDBACK",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "DELAY FEEDBACK=+0     ",
       "panel_after": "DELAY FEEDBACK=+1     ",
+      "begin_cycles": 1540054914,
+      "stable_display_cycles": 1540407274,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 50,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x01",
           "table_target": "0xfff9787c"
         }
@@ -1190,7 +1289,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2987313,
           "dsp_pc": "0x39",
           "register": "0x89",
           "role": "alu_operand",
@@ -1201,15 +1299,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 22,
+      "action_id": "effect_pilot_12",
+      "control_label": "DELAY FEEDBACK",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "DELAY FEEDBACK=+1     ",
       "panel_after": "DELAY FEEDBACK=+0     ",
+      "begin_cycles": 1544411188,
+      "stable_display_cycles": 1544763554,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 51,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x01",
           "table_target": "0xfff9787c"
         }
@@ -1237,7 +1341,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 2995418,
           "dsp_pc": "0x39",
           "register": "0x89",
           "role": "alu_operand",
@@ -1248,15 +1351,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 23,
+      "action_id": "effect_pilot_13",
+      "control_label": "ECHOTIME L",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "ECHOTIME L=300  R=300 ",
       "panel_after": "ECHOTIME L=301  R=300 ",
+      "begin_cycles": 1557305426,
+      "stable_display_cycles": 1557657790,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 52,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1284,7 +1393,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3019403,
           "dsp_pc": "0x4a",
           "register": "0x4a",
           "role": "ram_offset",
@@ -1295,15 +1403,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 24,
+      "action_id": "effect_pilot_13",
+      "control_label": "ECHOTIME L",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "ECHOTIME L=301  R=300 ",
       "panel_after": "ECHOTIME L=300  R=300 ",
+      "begin_cycles": 1561661726,
+      "stable_display_cycles": 1562014074,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 53,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1331,7 +1445,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3027505,
           "dsp_pc": "0x4a",
           "register": "0x4a",
           "role": "ram_offset",
@@ -1342,15 +1455,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 25,
+      "action_id": "effect_pilot_14",
+      "control_label": "R",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "ECHOTIME L=300  R=300 ",
       "panel_after": "ECHOTIME L=300  R=301 ",
+      "begin_cycles": 1574570712,
+      "stable_display_cycles": 1574923174,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 54,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1378,7 +1497,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3051518,
           "dsp_pc": "0x4b",
           "register": "0x4b",
           "role": "ram_offset",
@@ -1389,15 +1507,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 26,
+      "action_id": "effect_pilot_14",
+      "control_label": "R",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "ECHOTIME L=300  R=301 ",
       "panel_after": "ECHOTIME L=300  R=300 ",
+      "begin_cycles": 1578928000,
+      "stable_display_cycles": 1579280476,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 55,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x07",
           "table_target": "0xfff979cc"
         }
@@ -1425,7 +1549,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3059625,
           "dsp_pc": "0x4b",
           "register": "0x4b",
           "role": "ram_offset",
@@ -1436,15 +1559,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 27,
+      "action_id": "effect_pilot_15",
+      "control_label": "ECHO LEVEL",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "ECHO LEVEL=0          ",
       "panel_after": "ECHO LEVEL=1          ",
+      "begin_cycles": 1591741554,
+      "stable_display_cycles": 1592094006,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 56,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x10",
           "table_target": "0xfff97a86"
         }
@@ -1472,7 +1601,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3083460,
           "dsp_pc": "0x4c",
           "register": "0x8a",
           "role": "mac_right",
@@ -1483,15 +1611,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 28,
+      "action_id": "effect_pilot_15",
+      "control_label": "ECHO LEVEL",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "ECHO LEVEL=1          ",
       "panel_after": "ECHO LEVEL=0          ",
+      "begin_cycles": 1596098628,
+      "stable_display_cycles": 1596451016,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 57,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x10",
           "table_target": "0xfff97a86"
         }
@@ -1519,7 +1653,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3091561,
           "dsp_pc": "0x4c",
           "register": "0x8a",
           "role": "mac_right",
@@ -1530,15 +1663,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 29,
+      "action_id": "effect_pilot_16",
+      "control_label": "BASS FC",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "BASS FC=500  GAIN=+0  ",
       "panel_after": "BASS FC=501  GAIN=+0  ",
+      "begin_cycles": 1608993872,
+      "stable_display_cycles": 1609346260,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 58,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -1577,7 +1716,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3115551,
           "dsp_pc": "0x06",
           "register": "0x57",
           "role": "mac_right",
@@ -1586,7 +1724,6 @@
           "value_match": true
         },
         {
-          "frame": 3115556,
           "dsp_pc": "0x05",
           "register": "0x58",
           "role": "mac_right",
@@ -1597,15 +1734,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 30,
+      "action_id": "effect_pilot_16",
+      "control_label": "BASS FC",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "BASS FC=501  GAIN=+0  ",
       "panel_after": "BASS FC=500  GAIN=+0  ",
+      "begin_cycles": 1613350850,
+      "stable_display_cycles": 1613703256,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 59,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -1644,7 +1787,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3123654,
           "dsp_pc": "0x06",
           "register": "0x57",
           "role": "mac_right",
@@ -1653,7 +1795,6 @@
           "value_match": true
         },
         {
-          "frame": 3123657,
           "dsp_pc": "0x05",
           "register": "0x58",
           "role": "mac_right",
@@ -1664,15 +1805,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 31,
+      "action_id": "effect_pilot_17",
+      "control_label": "GAIN",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "BASS FC=500  GAIN=+0  ",
       "panel_after": "BASS FC=500  GAIN=+1  ",
+      "begin_cycles": 1626245882,
+      "stable_display_cycles": 1626598470,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 60,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -1700,7 +1847,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3147643,
           "dsp_pc": "0x07",
           "register": "0x56",
           "role": "mac_right",
@@ -1711,15 +1857,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 32,
+      "action_id": "effect_pilot_17",
+      "control_label": "GAIN",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "BASS FC=500  GAIN=+1  ",
       "panel_after": "BASS FC=500  GAIN=+0  ",
+      "begin_cycles": 1630603328,
+      "stable_display_cycles": 1630955664,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 61,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -1747,7 +1899,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3155745,
           "dsp_pc": "0x07",
           "register": "0x56",
           "role": "mac_right",
@@ -1758,15 +1909,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 33,
+      "action_id": "effect_pilot_18",
+      "control_label": "TREBLE FC",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "TREBLE FC=1  GAIN=+0  ",
       "panel_after": "TREBLE FC=2  GAIN=+0  ",
+      "begin_cycles": 1643497088,
+      "stable_display_cycles": 1643849380,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 62,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -1805,7 +1962,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3179730,
           "dsp_pc": "0x0c",
           "register": "0x67",
           "role": "mac_right",
@@ -1814,7 +1970,6 @@
           "value_match": true
         },
         {
-          "frame": 3179737,
           "dsp_pc": "0x0b",
           "register": "0x68",
           "role": "mac_right",
@@ -1825,15 +1980,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 34,
+      "action_id": "effect_pilot_18",
+      "control_label": "TREBLE FC",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "TREBLE FC=2  GAIN=+0  ",
       "panel_after": "TREBLE FC=1  GAIN=+0  ",
+      "begin_cycles": 1647853364,
+      "stable_display_cycles": 1648205826,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 63,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -1872,7 +2033,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3187834,
           "dsp_pc": "0x0c",
           "register": "0x67",
           "role": "mac_right",
@@ -1881,7 +2041,6 @@
           "value_match": true
         },
         {
-          "frame": 3187839,
           "dsp_pc": "0x0b",
           "register": "0x68",
           "role": "mac_right",
@@ -1892,15 +2051,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 35,
+      "action_id": "effect_pilot_19",
+      "control_label": "GAIN",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "TREBLE FC=1  GAIN=+0  ",
       "panel_after": "TREBLE FC=1  GAIN=+1  ",
+      "begin_cycles": 1660748596,
+      "stable_display_cycles": 1661100914,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 64,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -1939,7 +2104,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3211820,
           "dsp_pc": "0x0e",
           "register": "0x65",
           "role": "mac_right",
@@ -1948,7 +2112,6 @@
           "value_match": true
         },
         {
-          "frame": 3211822,
           "dsp_pc": "0x0d",
           "register": "0x66",
           "role": "mac_right",
@@ -1959,15 +2122,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 36,
+      "action_id": "effect_pilot_19",
+      "control_label": "GAIN",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "TREBLE FC=1  GAIN=+1  ",
       "panel_after": "TREBLE FC=1  GAIN=+0  ",
+      "begin_cycles": 1665104802,
+      "stable_display_cycles": 1665457216,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 65,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x09",
           "table_target": "0xfff97a0a"
         }
@@ -2006,7 +2175,6 @@
       ],
       "dsp_uses": [
         {
-          "frame": 3219922,
           "dsp_pc": "0x0e",
           "register": "0x65",
           "role": "mac_right",
@@ -2015,7 +2183,6 @@
           "value_match": true
         },
         {
-          "frame": 3219925,
           "dsp_pc": "0x0d",
           "register": "0x66",
           "role": "mac_right",
@@ -2026,15 +2193,21 @@
       ]
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 37,
+      "action_id": "effect_pilot_22",
+      "control_label": "DST1",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "DST1=BUS1 MIX         ",
       "panel_after": "DST1=BUS2 MIX         ",
+      "begin_cycles": 1726883680,
+      "stable_display_cycles": 1727236096,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 68,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x1c",
           "table_target": "0xfffb792c"
         }
@@ -2050,15 +2223,21 @@
       "dsp_uses": []
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 38,
+      "action_id": "effect_pilot_22",
+      "control_label": "DST1",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "DST1=BUS2 MIX         ",
       "panel_after": "DST1=BUS1 MIX         ",
+      "begin_cycles": 1731240216,
+      "stable_display_cycles": 1731592622,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 69,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x1c",
           "table_target": "0xfffb792c"
         }
@@ -2074,15 +2253,21 @@
       "dsp_uses": []
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 39,
+      "action_id": "effect_pilot_23",
+      "control_label": "MIN1",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "MIN1=0                ",
       "panel_after": "MIN1=1                ",
+      "begin_cycles": 1744022334,
+      "stable_display_cycles": 1744374706,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 70,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x00",
           "table_target": "0xfff97a84"
         }
@@ -2093,15 +2278,21 @@
       "dsp_uses": []
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 40,
+      "action_id": "effect_pilot_23",
+      "control_label": "MIN1",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "MIN1=1                ",
       "panel_after": "MIN1=0                ",
+      "begin_cycles": 1748379120,
+      "stable_display_cycles": 1748715492,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 71,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x00",
           "table_target": "0xfff97a84"
         }
@@ -2112,15 +2303,21 @@
       "dsp_uses": []
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 41,
+      "action_id": "effect_pilot_26",
+      "control_label": "DST2",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "DST2=ECHO LEVEL       ",
       "panel_after": "DST2=BASS FC          ",
+      "begin_cycles": 1810126302,
+      "stable_display_cycles": 1810478620,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 74,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x1d",
           "table_target": "0xfffb799c"
         }
@@ -2136,15 +2333,21 @@
       "dsp_uses": []
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 42,
+      "action_id": "effect_pilot_26",
+      "control_label": "DST2",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "DST2=BASS FC          ",
       "panel_after": "DST2=ECHO LEVEL       ",
+      "begin_cycles": 1814483108,
+      "stable_display_cycles": 1814835476,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 75,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x1d",
           "table_target": "0xfffb799c"
         }
@@ -2160,15 +2363,21 @@
       "dsp_uses": []
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 43,
+      "action_id": "effect_pilot_27",
+      "control_label": "MIN2",
+      "iteration": 1,
       "direction": "up",
       "panel_before": "MIN2=0                ",
       "panel_after": "MIN2=1                ",
+      "begin_cycles": 1827265390,
+      "stable_display_cycles": 1827601796,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 76,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x00",
           "table_target": "0xfff97a84"
         }
@@ -2179,15 +2388,21 @@
       "dsp_uses": []
     },
     {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
       "transaction_id": 44,
+      "action_id": "effect_pilot_27",
+      "control_label": "MIN2",
+      "iteration": 1,
       "direction": "down",
       "panel_before": "MIN2=1                ",
       "panel_after": "MIN2=0                ",
+      "begin_cycles": 1831606248,
+      "stable_display_cycles": 1831958632,
       "boundary_basis": "existing panel begin/stable-display cycle markers",
       "dispatches": [
         {
           "dispatch": 77,
-          "pc": "0071c2",
+          "pc": "0x0071c2",
           "selector": "0x00",
           "table_target": "0xfff97a84"
         }
@@ -2198,9 +2413,31 @@
       "dsp_uses": []
     }
   ],
+  "event_join_caveat": "Cycle-window correlation does not establish that each nearby event was caused by the panel edit.",
   "limitations": [
-    "Events are joined by time window; temporal correlation is not proof every nearby event was caused by the edit.",
-    "This is one-step V1 evidence, not full-range mappings or coefficient formulas.",
-    "Raw memory events, logs, ROM/firmware and captures are excluded."
-  ]
+    "Adjacent points do not establish full-domain formulas, raw conversions, direction/history laws or coupled-parameter behavior.",
+    "Only dispatch, handler, register request/commit and selected DSP-use records are exported. Raw memory events, logs, ROM/firmware images and captures are excluded."
+  ],
+  "independent_flange_rate_anchor": {
+    "display_transition": [
+      31,
+      32,
+      31
+    ],
+    "register": "0x90",
+    "values24": [
+      "0x000145",
+      "0x00015d",
+      "0x000145"
+    ],
+    "selector": "0x09",
+    "handler": "0xFFF97A0A",
+    "dsp_use": {
+      "dsp_pc": "0x1E",
+      "role": "mac_right",
+      "value_match": true
+    },
+    "source": "/home/gamer/research/private-results/asr10-time-mod-control/rom35-flange-rate/slot-35-flange-rate.log",
+    "payload_exported": false
+  }
 }

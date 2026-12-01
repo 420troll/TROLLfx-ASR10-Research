@@ -6,11 +6,11 @@
   "completeness": {
     "rom_count": 50,
     "parameter_count": 616,
-    "roms_with_any_mapping_points": 16,
+    "roms_with_any_mapping_points": 50,
     "fully_mapped_parameters": 0,
-    "partially_mapped_parameters": 71,
-    "unresolved_parameters": 545,
-    "unmatched_mapping_evidence_records": 16,
+    "partially_mapped_parameters": 377,
+    "unresolved_parameters": 239,
+    "unmatched_mapping_evidence_records": 220,
     "rom35_point_observed_controls": 22,
     "roms_ready_for_implementation": []
   },
@@ -79,7 +79,8 @@
         "reverb_mix_bus1",
         "reverb_mix_bus2"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": []
     },
     {
       "rom": 2,
@@ -93,19 +94,23 @@
       "total_discovered_parameters": 9,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
-        "evidence:reverb_mix_bus1",
-        "evidence:reverb_mix_bus2"
-      ],
-      "unresolved_mappings": [
         "decay_time_1",
-        "detune_amt_1",
         "detune_rate_1",
         "diffusion_1",
-        "effect_variation",
+        "evidence:AMT",
+        "evidence:REVERB MIX BUS1",
+        "evidence:REVERB MIX BUS2",
+        "evidence:REVERB MIX BUS3",
+        "evidence:reverb_mix_bus1",
+        "evidence:reverb_mix_bus2",
         "hi_freq_bandwidth_1",
         "hi_freq_damping_1",
         "low_freq_decay_1",
         "pre_delay_time_1"
+      ],
+      "unresolved_mappings": [
+        "detune_amt_1",
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "unresolved",
@@ -128,7 +133,8 @@
         "research/evidence/rom02/initialization-summary.json",
         "research/evidence/rom02/dsp-register-usage.json",
         "research/evidence/rom02/source-index.json",
-        "research/evidence/rom02/README.md"
+        "research/evidence/rom02/README.md",
+        "research/evidence/rom02/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for decay_time_1.",
@@ -145,7 +151,22 @@
         "reverb_mix_bus1",
         "reverb_mix_bus2"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 26,
+      "transaction_control_labels": [
+        "AMT",
+        "DECAY TIME",
+        "DETUNE RATE",
+        "DIFFUSION",
+        "HI FREQ BANDWIDTH",
+        "HI FREQ DAMPING",
+        "LOW FREQ DECAY",
+        "PRE-DELAY TIME",
+        "REVERB MIX BUS1",
+        "REVERB MIX BUS2",
+        "REVERB MIX BUS3"
+      ]
     },
     {
       "rom": 3,
@@ -163,6 +184,10 @@
         "detune_amt_1",
         "detune_rate_1",
         "diffusion_1",
+        "evidence:AMT",
+        "evidence:REVERB MIX BUS1",
+        "evidence:REVERB MIX BUS2",
+        "evidence:REVERB MIX BUS3",
         "hi_freq_bandwidth_1",
         "hi_freq_damping_1",
         "low_freq_decay_1",
@@ -192,7 +217,8 @@
         "research/evidence/rom03/initialization-summary.json",
         "research/evidence/rom03/dsp-register-usage.json",
         "research/evidence/rom03/source-index.json",
-        "research/evidence/rom03/README.md"
+        "research/evidence/rom03/README.md",
+        "research/evidence/rom03/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for decay_time_1.",
@@ -206,7 +232,22 @@
         "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 78,
+      "transaction_control_labels": [
+        "AMT",
+        "DECAY TIME",
+        "DETUNE RATE",
+        "DIFFUSION",
+        "HI FREQ BANDWIDTH",
+        "HI FREQ DAMPING",
+        "LOW FREQ DECAY",
+        "PRE-DELAY TIME",
+        "REVERB MIX BUS1",
+        "REVERB MIX BUS2",
+        "REVERB MIX BUS3"
+      ]
     },
     {
       "rom": 4,
@@ -220,6 +261,13 @@
       "total_discovered_parameters": 4,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
+        "evidence:BS1 TIME L",
+        "evidence:BS2 TIME L",
+        "evidence:BUS1 DELAY MIX",
+        "evidence:BUS1 FEEDBACK",
+        "evidence:BUS2 DELAY MIX",
+        "evidence:BUS2 FEEDBACK",
+        "evidence:R",
         "evidence:delay_time_l",
         "evidence:dual_bs1_time_r",
         "evidence:dual_bs2_time_l",
@@ -252,7 +300,8 @@
         "research/evidence/rom04/initialization-summary.json",
         "research/evidence/rom04/dsp-register-usage.json",
         "research/evidence/rom04/source-index.json",
-        "research/evidence/rom04/README.md"
+        "research/evidence/rom04/README.md",
+        "research/evidence/rom04/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_and_2_delay_mix_1.",
@@ -267,7 +316,18 @@
         "dual_bs2_time_l",
         "dual_bus2_feedback"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 16,
+      "transaction_control_labels": [
+        "BS1 TIME L",
+        "BS2 TIME L",
+        "BUS1 DELAY MIX",
+        "BUS1 FEEDBACK",
+        "BUS2 DELAY MIX",
+        "BUS2 FEEDBACK",
+        "R"
+      ]
     },
     {
       "rom": 5,
@@ -281,6 +341,13 @@
       "total_discovered_parameters": 4,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
+        "evidence:BS1 TIME L",
+        "evidence:BS2 TIME L",
+        "evidence:BUS1 DELAY MIX",
+        "evidence:BUS1 FEEDBACK",
+        "evidence:BUS2 DELAY MIX",
+        "evidence:BUS2 FEEDBACK",
+        "evidence:R",
         "evidence:delay_time_l"
       ],
       "unresolved_mappings": [
@@ -310,7 +377,8 @@
         "research/evidence/rom05/initialization-summary.json",
         "research/evidence/rom05/dsp-register-usage.json",
         "research/evidence/rom05/source-index.json",
-        "research/evidence/rom05/README.md"
+        "research/evidence/rom05/README.md",
+        "research/evidence/rom05/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_and_2_delay_mix_1.",
@@ -322,7 +390,18 @@
       "unmatched_mapping_evidence_ids": [
         "delay_time_l"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 16,
+      "transaction_control_labels": [
+        "BS1 TIME L",
+        "BS2 TIME L",
+        "BUS1 DELAY MIX",
+        "BUS1 FEEDBACK",
+        "BUS2 DELAY MIX",
+        "BUS2 FEEDBACK",
+        "R"
+      ]
     },
     {
       "rom": 6,
@@ -337,17 +416,25 @@
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
         "bus1_rev_after_chor_1",
+        "bus2_reverb_mix_1",
         "chorus_feedback_1",
         "chorus_rate_1",
+        "early_rflection_lev_1",
+        "evidence:AMT",
+        "evidence:DIFFUSION",
+        "evidence:HI FREQ BANDWIDTH",
+        "evidence:HI FREQ DAMPING",
+        "evidence:LOW FREQ DECAY",
+        "evidence:REVERB DECAY TIME",
+        "evidence:REVERB DETUNE AMT",
+        "evidence:REVERB DETUNE RATE",
         "evidence:chorus_rate_amount",
         "evidence:diffusion",
         "evidence:reverb_decay_time"
       ],
       "unresolved_mappings": [
-        "bus2_reverb_mix_1",
         "chorus_amt_1",
         "chorus_mix_1",
-        "early_rflection_lev_1",
         "effect_variation"
       ],
       "variation_recovery": {
@@ -371,7 +458,8 @@
         "research/evidence/rom06/initialization-summary.json",
         "research/evidence/rom06/dsp-register-usage.json",
         "research/evidence/rom06/source-index.json",
-        "research/evidence/rom06/README.md"
+        "research/evidence/rom06/README.md",
+        "research/evidence/rom06/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_rev_after_chor_1.",
@@ -389,7 +477,24 @@
         "diffusion",
         "reverb_decay_time"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 54,
+      "transaction_control_labels": [
+        "AMT",
+        "BUS1 REV AFTER CHOR",
+        "BUS2 REVERB MIX",
+        "CHORUS FEEDBACK",
+        "CHORUS RATE",
+        "DIFFUSION",
+        "EARLY RFLECTION LEV",
+        "HI FREQ BANDWIDTH",
+        "HI FREQ DAMPING",
+        "LOW FREQ DECAY",
+        "REVERB DECAY TIME",
+        "REVERB DETUNE AMT",
+        "REVERB DETUNE RATE"
+      ]
     },
     {
       "rom": 7,
@@ -403,16 +508,24 @@
       "total_discovered_parameters": 8,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
-        "phase_rate_1"
-      ],
-      "unresolved_mappings": [
         "bus1_reverb_mix_1",
         "bus2_reverb_mix_1",
-        "effect_variation",
+        "evidence:DIFFUSION",
+        "evidence:EARLY RFLECTION LEV",
+        "evidence:HI FREQ BANDWIDTH",
+        "evidence:HI FREQ DAMPING",
+        "evidence:LOW FREQ DECAY",
+        "evidence:REVERB DECAY TIME",
+        "evidence:REVERB DETUNE AMT",
+        "evidence:REVERB DETUNE RATE",
         "phase_center_1",
-        "phase_depth_1",
         "phase_feedback_1",
+        "phase_rate_1",
         "phase_width_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "phase_depth_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -435,7 +548,8 @@
         "research/evidence/rom07/initialization-summary.json",
         "research/evidence/rom07/dsp-register-usage.json",
         "research/evidence/rom07/source-index.json",
-        "research/evidence/rom07/README.md"
+        "research/evidence/rom07/README.md",
+        "research/evidence/rom07/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_reverb_mix_1.",
@@ -457,6 +571,24 @@
           "source": "research/evidence/rom07/coefficient-calculations.json",
           "limitation": "Variations 2-4 were not independently checked for operation-stream destinations or initialization."
         }
+      ],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 60,
+      "transaction_control_labels": [
+        "BUS1 REVERB MIX",
+        "BUS2 REVERB MIX",
+        "DIFFUSION",
+        "EARLY RFLECTION LEV",
+        "HI FREQ BANDWIDTH",
+        "HI FREQ DAMPING",
+        "LOW FREQ DECAY",
+        "PHASE CENTER",
+        "PHASE FEEDBACK",
+        "PHASE RATE",
+        "PHASE WIDTH",
+        "REVERB DECAY TIME",
+        "REVERB DETUNE AMT",
+        "REVERB DETUNE RATE"
       ]
     },
     {
@@ -471,16 +603,24 @@
       "total_discovered_parameters": 8,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
+        "bus1_reverb_mix_1",
+        "bus2_reverb_mix_1",
+        "evidence:DIFFUSION",
+        "evidence:EARLY RFLECTION LEV",
+        "evidence:HI FREQ BANDWIDTH",
+        "evidence:HI FREQ DAMPING",
+        "evidence:LOW FREQ DECAY",
+        "evidence:REVERB DECAY TIME",
+        "evidence:REVERB DETUNE AMT",
+        "evidence:REVERB DETUNE RATE",
         "flange_center_1",
         "flange_depth_1",
+        "flange_feedback_1",
         "flange_rate_1",
         "flange_width_1"
       ],
       "unresolved_mappings": [
-        "bus1_reverb_mix_1",
-        "bus2_reverb_mix_1",
-        "effect_variation",
-        "flange_feedback_1"
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -503,7 +643,8 @@
         "research/evidence/rom08/initialization-summary.json",
         "research/evidence/rom08/dsp-register-usage.json",
         "research/evidence/rom08/source-index.json",
-        "research/evidence/rom08/README.md"
+        "research/evidence/rom08/README.md",
+        "research/evidence/rom08/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_reverb_mix_1.",
@@ -525,6 +666,24 @@
           "source": "research/evidence/rom08/coefficient-calculations.json",
           "limitation": "Variations 2-4 were not independently checked for operation-stream destinations or initialization."
         }
+      ],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 60,
+      "transaction_control_labels": [
+        "BUS1 REVERB MIX",
+        "BUS2 REVERB MIX",
+        "DIFFUSION",
+        "EARLY RFLECTION LEV",
+        "FLANGE CENTER",
+        "FLANGE FEEDBACK",
+        "FLANGE RATE",
+        "FLANGE WIDTH",
+        "HI FREQ BANDWIDTH",
+        "HI FREQ DAMPING",
+        "LOW FREQ DECAY",
+        "REVERB DECAY TIME",
+        "REVERB DETUNE AMT",
+        "REVERB DETUNE RATE"
       ]
     },
     {
@@ -538,18 +697,24 @@
       },
       "total_discovered_parameters": 10,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "bus1_rev_after_roto_1",
         "bus2_reverb_mix_1",
-        "dist_gain_in_out_in_and_out_1",
         "distortion_filter_1",
-        "effect_variation",
+        "evidence:DIFFUSION",
+        "evidence:DIST GAIN IN",
+        "evidence:HI FREQ DAMPING",
+        "evidence:OUT",
+        "evidence:REVERB DECAY TIME",
         "fast_slow_switch_1",
         "rotor_fast_1",
         "rotor_inertia_1",
         "rotor_slow_1",
         "speaker_gain_1"
+      ],
+      "unresolved_mappings": [
+        "dist_gain_in_out_in_and_out_1",
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -572,7 +737,8 @@
         "research/evidence/rom09/initialization-summary.json",
         "research/evidence/rom09/dsp-register-usage.json",
         "research/evidence/rom09/source-index.json",
-        "research/evidence/rom09/README.md"
+        "research/evidence/rom09/README.md",
+        "research/evidence/rom09/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_rev_after_roto_1.",
@@ -586,7 +752,24 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 26,
+      "transaction_control_labels": [
+        "BUS1 REV AFTER ROTO",
+        "BUS2 REVERB MIX",
+        "DIFFUSION",
+        "DIST GAIN IN",
+        "DISTORTION FILTER",
+        "FAST-SLOW SWITCH",
+        "HI FREQ DAMPING",
+        "OUT",
+        "REVERB DECAY TIME",
+        "ROTOR FAST",
+        "ROTOR INERTIA",
+        "ROTOR SLOW",
+        "SPEAKER GAIN"
+      ]
     },
     {
       "rom": 10,
@@ -611,6 +794,8 @@
         "ddl_feedback_modulation",
         "ddl_time_l",
         "ddl_time_r",
+        "evidence:AMT",
+        "evidence:R",
         "hi_freq_damping",
         "low_freq_decay",
         "reverb_decay_time",
@@ -641,7 +826,8 @@
         "research/evidence/rom10/initialization-summary.json",
         "research/evidence/rom10/dsp-register-usage.json",
         "research/evidence/rom10/source-index.json",
-        "research/evidence/rom10/README.md"
+        "research/evidence/rom10/README.md",
+        "research/evidence/rom10/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus3_ddl_mix_1.",
@@ -651,7 +837,26 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 34,
+      "transaction_control_labels": [
+        "AMT",
+        "BUS1 REV AFTER CHOR",
+        "BUS2 REVERB MIX",
+        "BUS3 DDL MIX",
+        "CHORUS FEEDBACK",
+        "CHORUS MIX",
+        "CHORUS RATE",
+        "DDL FEEDBACK",
+        "DDL TIME L",
+        "HI FREQ DAMPING",
+        "LOW FREQ DECAY",
+        "R",
+        "REVERB DECAY TIME",
+        "REVERB DETUNE AMT",
+        "REVERB DETUNE RATE"
+      ]
     },
     {
       "rom": 11,
@@ -664,15 +869,23 @@
       },
       "total_discovered_parameters": 7,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "bus1_rev_after_dist_1",
         "compressor_threshld_1",
         "dist_flange_rate_1",
+        "evidence:BUS2 REVERB MIX",
+        "evidence:DIST GAIN IN",
+        "evidence:DIST LPF",
+        "evidence:HI FREQ DAMPING",
+        "evidence:HPF",
+        "evidence:OUT",
+        "evidence:REVERB DECAY TIME",
+        "system_feedback_1"
+      ],
+      "unresolved_mappings": [
         "dist_gain_in_and_out_1",
         "dist_lpf_hpf_1",
-        "effect_variation",
-        "system_feedback_1"
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -695,7 +908,8 @@
         "research/evidence/rom11/initialization-summary.json",
         "research/evidence/rom11/dsp-register-usage.json",
         "research/evidence/rom11/source-index.json",
-        "research/evidence/rom11/README.md"
+        "research/evidence/rom11/README.md",
+        "research/evidence/rom11/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_rev_after_dist_1.",
@@ -708,7 +922,22 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 26,
+      "transaction_control_labels": [
+        "BUS1 REV AFTER DIST",
+        "BUS2 REVERB MIX",
+        "COMPRESSOR THRESHLD",
+        "DIST FLANGE RATE",
+        "DIST GAIN IN",
+        "DIST LPF",
+        "HI FREQ DAMPING",
+        "HPF",
+        "OUT",
+        "REVERB DECAY TIME",
+        "SYSTEM FEEDBACK"
+      ]
     },
     {
       "rom": 12,
@@ -721,15 +950,29 @@
       },
       "total_discovered_parameters": 8,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
-        "bus1_dist_into_chor_mix_1",
+      "partially_recovered_mappings": [
         "bus3_reverb_mix_1",
         "chor_into_rev_mix_1",
         "dist_filter_fc_1",
+        "distortion_mix_1",
+        "evidence:AMT",
+        "evidence:CHORUS MIX",
+        "evidence:CHORUS RATE",
+        "evidence:DIST GAIN IN",
+        "evidence:EARLY RFLECTION LEV",
+        "evidence:HI FREQ BANDWIDTH",
+        "evidence:HI FREQ DAMPING",
+        "evidence:LOW FREQ DECAY",
+        "evidence:OUT",
+        "evidence:Q",
+        "evidence:REVERB DECAY TIME",
+        "evidence:REVERB DETUNE AMT",
+        "evidence:REVERB DETUNE RATE"
+      ],
+      "unresolved_mappings": [
+        "bus1_dist_into_chor_mix_1",
         "dist_filter_q_1",
         "dist_gain_in_and_out_1",
-        "distortion_mix_1",
         "effect_variation"
       ],
       "variation_recovery": {
@@ -753,7 +996,8 @@
         "research/evidence/rom12/initialization-summary.json",
         "research/evidence/rom12/dsp-register-usage.json",
         "research/evidence/rom12/source-index.json",
-        "research/evidence/rom12/README.md"
+        "research/evidence/rom12/README.md",
+        "research/evidence/rom12/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_dist_into_chor_mix_1.",
@@ -767,7 +1011,28 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 38,
+      "transaction_control_labels": [
+        "AMT",
+        "BUS3 REVERB MIX",
+        "CHOR INTO REV MIX",
+        "CHORUS MIX",
+        "CHORUS RATE",
+        "DIST FILTER FC",
+        "DIST GAIN IN",
+        "DISTORTION MIX",
+        "EARLY RFLECTION LEV",
+        "HI FREQ BANDWIDTH",
+        "HI FREQ DAMPING",
+        "LOW FREQ DECAY",
+        "OUT",
+        "Q",
+        "REVERB DECAY TIME",
+        "REVERB DETUNE AMT",
+        "REVERB DETUNE RATE"
+      ]
     },
     {
       "rom": 13,
@@ -780,12 +1045,22 @@
       },
       "total_discovered_parameters": 4,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "bus1_rev_after_dist_1",
-        "effect_variation",
-        "wah_filter_center_1",
+        "evidence:BUS2 REVERB MIX",
+        "evidence:COMPRESSOR THRESHLD",
+        "evidence:DIST GAIN IN",
+        "evidence:OUT",
+        "evidence:RANGE MOD",
+        "evidence:REVERB DAMPING",
+        "evidence:REVERB DECAY TIME",
+        "evidence:SYSTEM FEEDBACK",
+        "evidence:WAH CENTER",
         "wah_range_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "wah_filter_center_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -808,7 +1083,8 @@
         "research/evidence/rom13/initialization-summary.json",
         "research/evidence/rom13/dsp-register-usage.json",
         "research/evidence/rom13/source-index.json",
-        "research/evidence/rom13/README.md"
+        "research/evidence/rom13/README.md",
+        "research/evidence/rom13/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bus1_rev_after_dist_1.",
@@ -818,7 +1094,22 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 24,
+      "transaction_control_labels": [
+        "BUS1 REV AFTER DIST",
+        "BUS2 REVERB MIX",
+        "COMPRESSOR THRESHLD",
+        "DIST GAIN IN",
+        "OUT",
+        "RANGE MOD",
+        "REVERB DAMPING",
+        "REVERB DECAY TIME",
+        "SYSTEM FEEDBACK",
+        "WAH CENTER",
+        "WAH RANGE"
+      ]
     },
     {
       "rom": 14,
@@ -831,29 +1122,37 @@
       },
       "total_discovered_parameters": 21,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "decay_definition_1",
-        "decay_time_small_room_1",
-        "detune_depth_1",
-        "detune_rate_1",
         "diffus1_1",
         "diffus2_1",
-        "effect_variation",
-        "hall_reverb2_1",
-        "hf_bandwidth_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:DECAY TIME",
+        "evidence:DEPTH",
+        "evidence:DETUN RATE",
+        "evidence:POSITN BAL",
+        "evidence:SEND",
         "hf_damping_1",
-        "large_room_1",
         "lf_decay_time_1",
-        "positn_bal_1_to_3_1",
         "predelay_time_1",
-        "primary_send_level_1",
-        "ref_2_send_1",
         "refl_1_level_1",
-        "refl_1_send_1",
         "refl_1_time_1",
         "refl_2_level_1",
         "refl_2_time_1"
+      ],
+      "unresolved_mappings": [
+        "decay_time_small_room_1",
+        "detune_depth_1",
+        "detune_rate_1",
+        "effect_variation",
+        "hall_reverb2_1",
+        "hf_bandwidth_1",
+        "large_room_1",
+        "positn_bal_1_to_3_1",
+        "primary_send_level_1",
+        "ref_2_send_1",
+        "refl_1_send_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -876,7 +1175,8 @@
         "research/evidence/rom14/initialization-summary.json",
         "research/evidence/rom14/dsp-register-usage.json",
         "research/evidence/rom14/source-index.json",
-        "research/evidence/rom14/README.md"
+        "research/evidence/rom14/README.md",
+        "research/evidence/rom14/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
@@ -890,7 +1190,28 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 58,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DECAY DEFINITION",
+        "DECAY TIME",
+        "DEPTH",
+        "DETUN RATE",
+        "DIFFUS1",
+        "DIFFUS2",
+        "HF DAMPING",
+        "LF DECAY TIME",
+        "POSITN BAL",
+        "PREDELAY TIME",
+        "REFL1 LEVEL",
+        "REFL1 TIME",
+        "REFL2 LEVEL",
+        "REFL2 TIME",
+        "SEND"
+      ]
     },
     {
       "rom": 15,
@@ -903,9 +1224,25 @@
       },
       "total_discovered_parameters": 21,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "decay_definition_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:DECAY TIME",
+        "evidence:DEPTH",
+        "evidence:DETUN RATE",
+        "evidence:POSITN BAL",
+        "evidence:SEND",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "lf_decay_time_1",
+        "predelay_time_1",
+        "refl_1_level_1",
+        "refl_1_time_1",
+        "refl_2_level_1",
+        "refl_2_time_1"
+      ],
+      "unresolved_mappings": [
         "decay_time_small_room_1",
         "detune_depth_1",
         "detune_rate_1",
@@ -913,19 +1250,11 @@
         "diffus2_1",
         "effect_variation",
         "hall_reverb2_1",
-        "hf_bandwidth_1",
-        "hf_damping_1",
         "large_room_1",
-        "lf_decay_time_1",
         "positn_bal_1_to_3_1",
-        "predelay_time_1",
         "primary_send_level_1",
         "ref_2_send_1",
-        "refl_1_level_1",
-        "refl_1_send_1",
-        "refl_1_time_1",
-        "refl_2_level_1",
-        "refl_2_time_1"
+        "refl_1_send_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -948,7 +1277,8 @@
         "research/evidence/rom15/initialization-summary.json",
         "research/evidence/rom15/dsp-register-usage.json",
         "research/evidence/rom15/source-index.json",
-        "research/evidence/rom15/README.md"
+        "research/evidence/rom15/README.md",
+        "research/evidence/rom15/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
@@ -962,7 +1292,27 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 58,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DECAY DEFINITION",
+        "DECAY TIME",
+        "DEPTH",
+        "DETUN RATE",
+        "HF BANDWIDTH",
+        "HF DAMPING",
+        "LF DECAY TIME",
+        "POSITN BAL",
+        "PREDELAY TIME",
+        "REFL1 LEVEL",
+        "REFL1 TIME",
+        "REFL2 LEVEL",
+        "REFL2 TIME",
+        "SEND"
+      ]
     },
     {
       "rom": 16,
@@ -975,28 +1325,37 @@
       },
       "total_discovered_parameters": 21,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "decay_definition_1",
+        "diffus1_1",
+        "diffus2_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:DECAY TIME",
+        "evidence:DEPTH",
+        "evidence:DETUN RATE",
+        "evidence:POSITN BAL",
+        "evidence:PRIMARY SEND LEV",
+        "evidence:SEND",
+        "hf_damping_1",
+        "lf_decay_time_1",
+        "predelay_time_1",
+        "refl_1_level_1",
+        "refl_1_time_1",
+        "refl_2_level_1"
+      ],
+      "unresolved_mappings": [
         "decay_time_small_room_1",
         "detune_depth_1",
         "detune_rate_1",
-        "diffus1_1",
-        "diffus2_1",
         "effect_variation",
         "hall_reverb2_1",
         "hf_bandwidth_1",
-        "hf_damping_1",
         "large_room_1",
-        "lf_decay_time_1",
         "positn_bal_1_to_3_1",
-        "predelay_time_1",
         "primary_send_level_1",
         "ref_2_send_1",
-        "refl_1_level_1",
         "refl_1_send_1",
-        "refl_1_time_1",
-        "refl_2_level_1",
         "refl_2_time_1"
       ],
       "variation_recovery": {
@@ -1020,7 +1379,8 @@
         "research/evidence/rom16/initialization-summary.json",
         "research/evidence/rom16/dsp-register-usage.json",
         "research/evidence/rom16/source-index.json",
-        "research/evidence/rom16/README.md"
+        "research/evidence/rom16/README.md",
+        "research/evidence/rom16/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
@@ -1034,7 +1394,28 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 60,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DECAY DEFINITION",
+        "DECAY TIME",
+        "DEPTH",
+        "DETUN RATE",
+        "DIFFUS1",
+        "DIFFUS2",
+        "HF DAMPING",
+        "LF DECAY TIME",
+        "POSITN BAL",
+        "PREDELAY TIME",
+        "PRIMARY SEND LEV",
+        "REFL1 LEVEL",
+        "REFL1 TIME",
+        "REFL2 LEVEL",
+        "SEND"
+      ]
     },
     {
       "rom": 17,
@@ -1047,17 +1428,23 @@
       },
       "total_discovered_parameters": 12,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "decay_definition_1",
-        "decay_time_small_plate_1",
         "diffus1_1",
         "diffus2_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:DECAY TIME",
+        "evidence:ER LEV",
+        "evidence:PREDELAY TIME",
+        "hf_damping_1",
+        "l_r_balance_1"
+      ],
+      "unresolved_mappings": [
+        "decay_time_small_plate_1",
         "effect_variation",
         "er_lev_1_to_4_1",
         "hf_bandwidth_1",
-        "hf_damping_1",
-        "l_r_balance_1",
         "large_plate_1",
         "large_plate_2",
         "predelay_time_small_plate_1"
@@ -1083,7 +1470,8 @@
         "research/evidence/rom17/initialization-summary.json",
         "research/evidence/rom17/dsp-register-usage.json",
         "research/evidence/rom17/source-index.json",
-        "research/evidence/rom17/README.md"
+        "research/evidence/rom17/README.md",
+        "research/evidence/rom17/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
@@ -1097,7 +1485,23 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [
+        "Correlate L/R BALANCE edits with ordered register commits and first DSP use; display range -99..+99 is already scanned."
+      ],
+      "transaction_observation_count": 44,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DECAY DEFINITION",
+        "DECAY TIME",
+        "DIFFUS1",
+        "DIFFUS2",
+        "ER LEV",
+        "HF DAMPING",
+        "L/R BALANCE",
+        "PREDELAY TIME"
+      ]
     },
     {
       "rom": 18,
@@ -1110,17 +1514,23 @@
       },
       "total_discovered_parameters": 12,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "decay_definition_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:DECAY TIME",
+        "evidence:ER LEV",
+        "evidence:PREDELAY TIME",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "l_r_balance_1"
+      ],
+      "unresolved_mappings": [
         "decay_time_small_plate_1",
         "diffus1_1",
         "diffus2_1",
         "effect_variation",
         "er_lev_1_to_4_1",
-        "hf_bandwidth_1",
-        "hf_damping_1",
-        "l_r_balance_1",
         "large_plate_1",
         "large_plate_2",
         "predelay_time_small_plate_1"
@@ -1146,7 +1556,8 @@
         "research/evidence/rom18/initialization-summary.json",
         "research/evidence/rom18/dsp-register-usage.json",
         "research/evidence/rom18/source-index.json",
-        "research/evidence/rom18/README.md"
+        "research/evidence/rom18/README.md",
+        "research/evidence/rom18/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
@@ -1160,7 +1571,20 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 44,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DECAY DEFINITION",
+        "DECAY TIME",
+        "ER LEV",
+        "HF BANDWIDTH",
+        "HF DAMPING",
+        "L/R BALANCE",
+        "PREDELAY TIME"
+      ]
     },
     {
       "rom": 19,
@@ -1173,19 +1597,21 @@
       },
       "total_discovered_parameters": 11,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
         "decay_definition_1",
-        "diffus1_1",
-        "diffus2_1",
-        "effect_variation",
+        "evidence:BUS2 MIX",
         "hf_damping_1",
         "hold_time_1",
         "release_time_1",
         "slapback_level_1",
         "slapback_time_1",
         "trigger_threshold_1"
+      ],
+      "unresolved_mappings": [
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1208,7 +1634,8 @@
         "research/evidence/rom19/initialization-summary.json",
         "research/evidence/rom19/dsp-register-usage.json",
         "research/evidence/rom19/source-index.json",
-        "research/evidence/rom19/README.md"
+        "research/evidence/rom19/README.md",
+        "research/evidence/rom19/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -1222,7 +1649,20 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 24,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "BUS2 MIX",
+        "DECAY DEFINITION",
+        "HF DAMPING",
+        "HOLD TIME",
+        "RELEASE TIME",
+        "SLAPBACK LEVEL",
+        "SLAPBACK TIME",
+        "TRIGGER THRESHOLD"
+      ]
     },
     {
       "rom": 20,
@@ -1235,18 +1675,21 @@
       },
       "total_discovered_parameters": 10,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
         "decay_definition_1",
         "diffus1_1",
         "diffus2_1",
-        "effect_variation",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
         "hf_damping_1",
         "hold_time_1",
         "pre_trigger_time_1",
         "release_time_1",
         "trigger_threshold_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1269,7 +1712,8 @@
         "research/evidence/rom20/initialization-summary.json",
         "research/evidence/rom20/dsp-register-usage.json",
         "research/evidence/rom20/source-index.json",
-        "research/evidence/rom20/README.md"
+        "research/evidence/rom20/README.md",
+        "research/evidence/rom20/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -1283,7 +1727,22 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 52,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DECAY DEFINITION",
+        "DIFFUS1",
+        "DIFFUS2",
+        "HF DAMPING",
+        "HOLD TIME",
+        "PRE-TRIGGER TIME",
+        "RELEASE TIME",
+        "TRIGGER THRESHOLD"
+      ]
     },
     {
       "rom": 21,
@@ -1296,23 +1755,27 @@
       },
       "total_discovered_parameters": 15,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
         "decay_time_1",
         "definition_1",
         "diffus1_1",
         "diffus2_1",
-        "effect_variation",
-        "er_lev_1_to_4_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:ER LEV",
         "hf_damping_1",
         "hold_time_1",
         "l_r_balance_1",
         "release_time_1",
-        "retrigger_thresh_1",
         "slapback_1",
         "slapback_level_1",
         "trigger_thresh_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "er_lev_1_to_4_1",
+        "retrigger_thresh_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1335,7 +1798,8 @@
         "research/evidence/rom21/initialization-summary.json",
         "research/evidence/rom21/dsp-register-usage.json",
         "research/evidence/rom21/source-index.json",
-        "research/evidence/rom21/README.md"
+        "research/evidence/rom21/README.md",
+        "research/evidence/rom21/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -1349,7 +1813,26 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 84,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DECAY TIME",
+        "DEFINITION",
+        "DIFFUS1",
+        "DIFFUS2",
+        "ER LEV",
+        "HF DAMPING",
+        "HOLD TIME",
+        "L/R BALANCE",
+        "RELEASE TIME",
+        "SLAPBACK",
+        "SLAPBACK LEVEL",
+        "TRIGGER THRESH"
+      ]
     },
     {
       "rom": 22,
@@ -1362,23 +1845,31 @@
       },
       "total_discovered_parameters": 16,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "densty_1_1",
         "densty_2_1",
         "diffus1_1",
         "diffus2_1",
-        "effect_variation",
-        "env_lev_1_to_9_1",
+        "evidence:<ENV LEV> 83 82 74 0",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:ENV LEV",
+        "evidence:PRIMARY SEND LEV",
+        "evidence:REFL1 TIME",
+        "evidence:REFL2 TIME",
         "hf_bandwidth_1",
         "hf_damping_1",
         "l_r_balance_1",
+        "refl_1_send_level_1",
+        "refl_2_send_level_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "env_lev_1_to_9_1",
         "non_lin_2_1",
         "non_lin_2_2",
         "primary_send_level_1",
-        "refl_1_send_level_1",
         "refl_1_time_non_lin_1_3_1",
-        "refl_2_send_level_1",
         "refl_2_time_non_lin_1_3_1"
       ],
       "variation_recovery": {
@@ -1402,7 +1893,8 @@
         "research/evidence/rom22/initialization-summary.json",
         "research/evidence/rom22/dsp-register-usage.json",
         "research/evidence/rom22/source-index.json",
-        "research/evidence/rom22/README.md"
+        "research/evidence/rom22/README.md",
+        "research/evidence/rom22/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for densty_1_1.",
@@ -1416,7 +1908,27 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 100,
+      "transaction_control_labels": [
+        "<ENV LEV> 83 82 74 0",
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DENSTY1",
+        "DENSTY2",
+        "DIFFUS1",
+        "DIFFUS2",
+        "ENV LEV",
+        "HF BANDWIDTH",
+        "HF DAMPING",
+        "L/R BALANCE",
+        "PRIMARY SEND LEV",
+        "REFL1 SEND LEVEL",
+        "REFL1 TIME",
+        "REFL2 SEND LEVEL",
+        "REFL2 TIME"
+      ]
     },
     {
       "rom": 23,
@@ -1429,23 +1941,30 @@
       },
       "total_discovered_parameters": 16,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "densty_1_1",
         "densty_2_1",
         "diffus1_1",
         "diffus2_1",
-        "effect_variation",
-        "env_lev_1_to_9_1",
+        "evidence:<ENV LEV> 0 0 0 30",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:ENV LEV",
+        "evidence:PRIMARY SEND LEV",
+        "evidence:REFL1 TIME",
         "hf_bandwidth_1",
         "hf_damping_1",
         "l_r_balance_1",
+        "refl_1_send_level_1",
+        "refl_2_send_level_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "env_lev_1_to_9_1",
         "non_lin_2_1",
         "non_lin_2_2",
         "primary_send_level_1",
-        "refl_1_send_level_1",
         "refl_1_time_non_lin_1_3_1",
-        "refl_2_send_level_1",
         "refl_2_time_non_lin_1_3_1"
       ],
       "variation_recovery": {
@@ -1469,7 +1988,8 @@
         "research/evidence/rom23/initialization-summary.json",
         "research/evidence/rom23/dsp-register-usage.json",
         "research/evidence/rom23/source-index.json",
-        "research/evidence/rom23/README.md"
+        "research/evidence/rom23/README.md",
+        "research/evidence/rom23/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for densty_1_1.",
@@ -1483,7 +2003,26 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 92,
+      "transaction_control_labels": [
+        "<ENV LEV> 0 0 0 30",
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DENSTY1",
+        "DENSTY2",
+        "DIFFUS1",
+        "DIFFUS2",
+        "ENV LEV",
+        "HF BANDWIDTH",
+        "HF DAMPING",
+        "L/R BALANCE",
+        "PRIMARY SEND LEV",
+        "REFL1 SEND LEVEL",
+        "REFL1 TIME",
+        "REFL2 SEND LEVEL"
+      ]
     },
     {
       "rom": 24,
@@ -1496,23 +2035,31 @@
       },
       "total_discovered_parameters": 16,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "densty_1_1",
         "densty_2_1",
         "diffus1_1",
         "diffus2_1",
-        "effect_variation",
-        "env_lev_1_to_9_1",
+        "evidence:<ENV LEV> 70 70 45 20",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:ENV LEV",
+        "evidence:PRIMARY SEND LEV",
+        "evidence:REFL1 TIME",
+        "evidence:REFL2 TIME",
         "hf_bandwidth_1",
         "hf_damping_1",
         "l_r_balance_1",
+        "refl_1_send_level_1",
+        "refl_2_send_level_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "env_lev_1_to_9_1",
         "non_lin_2_1",
         "non_lin_2_2",
         "primary_send_level_1",
-        "refl_1_send_level_1",
         "refl_1_time_non_lin_1_3_1",
-        "refl_2_send_level_1",
         "refl_2_time_non_lin_1_3_1"
       ],
       "variation_recovery": {
@@ -1536,7 +2083,8 @@
         "research/evidence/rom24/initialization-summary.json",
         "research/evidence/rom24/dsp-register-usage.json",
         "research/evidence/rom24/source-index.json",
-        "research/evidence/rom24/README.md"
+        "research/evidence/rom24/README.md",
+        "research/evidence/rom24/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for densty_1_1.",
@@ -1550,7 +2098,27 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 100,
+      "transaction_control_labels": [
+        "<ENV LEV> 70 70 45 20",
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DENSTY1",
+        "DENSTY2",
+        "DIFFUS1",
+        "DIFFUS2",
+        "ENV LEV",
+        "HF BANDWIDTH",
+        "HF DAMPING",
+        "L/R BALANCE",
+        "PRIMARY SEND LEV",
+        "REFL1 SEND LEVEL",
+        "REFL1 TIME",
+        "REFL2 SEND LEVEL",
+        "REFL2 TIME"
+      ]
     },
     {
       "rom": 25,
@@ -1563,14 +2131,23 @@
       },
       "total_discovered_parameters": 6,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "dly_1_level_1",
+        "dly_1_time_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:BUS3 MIX",
+        "evidence:DLY2 TIME",
+        "evidence:DLY3 TIME",
+        "evidence:DLY4 TIME",
+        "evidence:PAN",
+        "evidence:RGN",
+        "regen_damping_1"
+      ],
+      "unresolved_mappings": [
         "dly_1_pan_1",
         "dly_1_rgn_1",
-        "dly_1_time_1",
-        "effect_variation",
-        "regen_damping_1"
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1593,7 +2170,8 @@
         "research/evidence/rom25/initialization-summary.json",
         "research/evidence/rom25/dsp-register-usage.json",
         "research/evidence/rom25/source-index.json",
-        "research/evidence/rom25/README.md"
+        "research/evidence/rom25/README.md",
+        "research/evidence/rom25/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for dly_1_level_1.",
@@ -1605,7 +2183,22 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 56,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "BUS3 MIX",
+        "DLY1 LEVEL",
+        "DLY1 TIME",
+        "DLY2 TIME",
+        "DLY3 TIME",
+        "DLY4 TIME",
+        "PAN",
+        "REGEN DAMPING",
+        "RGN"
+      ]
     },
     {
       "rom": 26,
@@ -1618,24 +2211,29 @@
       },
       "total_discovered_parameters": 16,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
-        "bass_fc_1",
+      "partially_recovered_mappings": [
         "delay_regen_1",
         "dly_cross_regen_1",
         "dly_time_l_1",
+        "evidence:BUS2 MIX",
+        "evidence:BUS3 MIX",
+        "evidence:R",
+        "evidence:WIDTH",
+        "l_r_lfo_1",
+        "lfo_rate_1",
+        "regen_damping_1",
+        "treble_fc_1"
+      ],
+      "unresolved_mappings": [
+        "bass_fc_1",
         "dly_time_r_1",
         "effect_variation",
         "eq_trim_1",
         "gain_1",
         "gain_2",
-        "l_r_lfo_1",
-        "lfo_rate_1",
         "lfo_width_1",
         "r_delay_input_1",
-        "r_output_level_1",
-        "regen_damping_1",
-        "treble_fc_1"
+        "r_output_level_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1658,7 +2256,8 @@
         "research/evidence/rom26/initialization-summary.json",
         "research/evidence/rom26/dsp-register-usage.json",
         "research/evidence/rom26/source-index.json",
-        "research/evidence/rom26/README.md"
+        "research/evidence/rom26/README.md",
+        "research/evidence/rom26/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
@@ -1672,7 +2271,23 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 34,
+      "transaction_control_labels": [
+        "BUS2 MIX",
+        "BUS3 MIX",
+        "DELAY REGEN",
+        "DLY CROSS REGEN",
+        "DLY TIME L",
+        "GAIN",
+        "L/R LFO",
+        "LFO RATE",
+        "R",
+        "REGEN DAMPING",
+        "TREBLE FC",
+        "WIDTH"
+      ]
     },
     {
       "rom": 27,
@@ -1685,21 +2300,24 @@
       },
       "total_discovered_parameters": 13,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_1",
         "dist_level_in_1",
         "dist_level_out_1",
-        "distortion_bypass_1",
-        "effect_variation",
+        "evidence:BUS2 MIX",
+        "evidence:BUS3 MIX",
         "post_dist_env_fol_1",
         "post_dist_vcf_fc_1",
         "post_dist_vcf_q_1",
         "pre_dist_env_fol_1",
         "pre_dist_vcf_fc_1",
-        "pre_dist_vcf_q_1",
         "pre_eq_hp_fc_1",
         "release_1"
+      ],
+      "unresolved_mappings": [
+        "distortion_bypass_1",
+        "effect_variation",
+        "pre_dist_vcf_q_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1722,7 +2340,8 @@
         "research/evidence/rom27/initialization-summary.json",
         "research/evidence/rom27/dsp-register-usage.json",
         "research/evidence/rom27/source-index.json",
-        "research/evidence/rom27/README.md"
+        "research/evidence/rom27/README.md",
+        "research/evidence/rom27/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_1.",
@@ -1736,7 +2355,23 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 32,
+      "transaction_control_labels": [
+        "ATTACK",
+        "BUS2 MIX",
+        "BUS3 MIX",
+        "DIST LEVEL IN",
+        "DIST LEVEL OUT",
+        "POST-DIST ENV FOL",
+        "POST-DIST VCF FC",
+        "POST-DIST VCF Q",
+        "PRE-DIST ENV FOL",
+        "PRE-DIST VCF FC",
+        "PRE-EQ HP FC",
+        "RELEASE"
+      ]
     },
     {
       "rom": 28,
@@ -1750,28 +2385,31 @@
       "total_discovered_parameters": 20,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
-        "preamp_gain_1"
-      ],
-      "unresolved_mappings": [
-        "effect_variation",
         "eq1_fc_1",
         "eq1_q_1",
         "eq2_fc_1",
         "eq2_q_1",
-        "gain_1",
-        "gain_2",
+        "evidence:BUS2 MIX",
+        "evidence:G",
+        "evidence:ON",
         "gate_off_1",
-        "gate_on_1",
         "gate_release_1",
         "high_pass_fc_1",
         "low_pass_fc_1",
         "output_level_1",
         "pre_eq_fc_1",
-        "pre_eq_gain_1",
         "pre_eq_high_1",
         "pre_eq_q_1",
         "pre_eq_trim_1",
+        "preamp_gain_1",
         "tube_bias_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "gain_1",
+        "gain_2",
+        "gate_on_1",
+        "pre_eq_gain_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1794,7 +2432,8 @@
         "research/evidence/rom28/initialization-summary.json",
         "research/evidence/rom28/dsp-register-usage.json",
         "research/evidence/rom28/source-index.json",
-        "research/evidence/rom28/README.md"
+        "research/evidence/rom28/README.md",
+        "research/evidence/rom28/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -1808,7 +2447,30 @@
         "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 48,
+      "transaction_control_labels": [
+        "BUS2 MIX",
+        "EQ1 FC",
+        "EQ1 Q",
+        "EQ2 FC",
+        "EQ2 Q",
+        "G",
+        "GAIN",
+        "GATE OFF",
+        "GATE RELEASE",
+        "HIGH PASS FC",
+        "LOW PASS FC",
+        "ON",
+        "OUTPUT LEVEL",
+        "PRE-EQ FC",
+        "PRE-EQ HIGH",
+        "PRE-EQ Q",
+        "PRE-EQ TRIM",
+        "PREAMP GAIN",
+        "TUBE BIAS"
+      ]
     },
     {
       "rom": 29,
@@ -1821,28 +2483,32 @@
       },
       "total_discovered_parameters": 20,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
-        "effect_variation",
+      "partially_recovered_mappings": [
         "eq1_fc_1",
         "eq1_q_1",
         "eq2_fc_1",
         "eq2_q_1",
-        "gain_1",
-        "gain_2",
+        "evidence:BUS2 MIX",
+        "evidence:G",
+        "evidence:ON",
         "gate_off_1",
-        "gate_on_1",
         "gate_release_1",
         "high_pass_fc_1",
         "low_pass_fc_1",
         "output_level_1",
         "pre_eq_fc_1",
-        "pre_eq_gain_1",
         "pre_eq_high_1",
         "pre_eq_q_1",
-        "pre_eq_trim_1",
         "preamp_gain_1",
         "tube_bias_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "gain_1",
+        "gain_2",
+        "gate_on_1",
+        "pre_eq_gain_1",
+        "pre_eq_trim_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1865,7 +2531,8 @@
         "research/evidence/rom29/initialization-summary.json",
         "research/evidence/rom29/dsp-register-usage.json",
         "research/evidence/rom29/source-index.json",
-        "research/evidence/rom29/README.md"
+        "research/evidence/rom29/README.md",
+        "research/evidence/rom29/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -1879,7 +2546,29 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 46,
+      "transaction_control_labels": [
+        "BUS2 MIX",
+        "EQ1 FC",
+        "EQ1 Q",
+        "EQ2 FC",
+        "EQ2 Q",
+        "G",
+        "GAIN",
+        "GATE OFF",
+        "GATE RELEASE",
+        "HIGH PASS FC",
+        "LOW PASS FC",
+        "ON",
+        "OUTPUT LEVEL",
+        "PRE-EQ FC",
+        "PRE-EQ HIGH",
+        "PRE-EQ Q",
+        "PREAMP GAIN",
+        "TUBE BIAS"
+      ]
     },
     {
       "rom": 30,
@@ -1892,28 +2581,32 @@
       },
       "total_discovered_parameters": 20,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
-        "effect_variation",
+      "partially_recovered_mappings": [
         "eq1_fc_1",
         "eq1_q_1",
         "eq2_fc_1",
         "eq2_q_1",
+        "evidence:BUS2 MIX",
+        "evidence:G",
+        "evidence:ON",
         "expansion_ratio_1",
-        "gain_1",
-        "gain_2",
         "gate_off_1",
-        "gate_on_1",
         "gate_release_1",
         "high_pass_fc_1",
         "low_pass_fc_1",
         "output_level_1",
         "pre_eq_fc_1",
-        "pre_eq_gain_1",
         "pre_eq_q_1",
-        "pre_eq_trim_1",
         "preamp_gain_1",
         "threshold_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "gain_1",
+        "gain_2",
+        "gate_on_1",
+        "pre_eq_gain_1",
+        "pre_eq_trim_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1936,7 +2629,8 @@
         "research/evidence/rom30/initialization-summary.json",
         "research/evidence/rom30/dsp-register-usage.json",
         "research/evidence/rom30/source-index.json",
-        "research/evidence/rom30/README.md"
+        "research/evidence/rom30/README.md",
+        "research/evidence/rom30/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -1950,7 +2644,29 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 46,
+      "transaction_control_labels": [
+        "BUS2 MIX",
+        "EQ1 FC",
+        "EQ1 Q",
+        "EQ2 FC",
+        "EQ2 Q",
+        "EXPANSION RATIO",
+        "G",
+        "GAIN",
+        "GATE OFF",
+        "GATE RELEASE",
+        "HIGH PASS FC",
+        "LOW PASS FC",
+        "ON",
+        "OUTPUT LEVEL",
+        "PRE-EQ FC",
+        "PRE-EQ Q",
+        "PREAMP GAIN",
+        "THRESHOLD"
+      ]
     },
     {
       "rom": 31,
@@ -1963,10 +2679,11 @@
       },
       "total_discovered_parameters": 2,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
-        "effect_variation",
+      "partially_recovered_mappings": [
         "output_gain_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -1989,7 +2706,8 @@
         "research/evidence/rom31/initialization-summary.json",
         "research/evidence/rom31/dsp-register-usage.json",
         "research/evidence/rom31/source-index.json",
-        "research/evidence/rom31/README.md"
+        "research/evidence/rom31/README.md",
+        "research/evidence/rom31/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -1997,7 +2715,12 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 10,
+      "transaction_control_labels": [
+        "OUTPUT GAIN"
+      ]
     },
     {
       "rom": 32,
@@ -2010,14 +2733,20 @@
       },
       "total_discovered_parameters": 6,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
-        "effect_variation",
+      "partially_recovered_mappings": [
+        "evidence:BUS2 MIX",
+        "evidence:MID2 FC",
+        "evidence:MID2 Q",
+        "evidence:MID3 FC",
+        "evidence:MID3 Q",
         "gain_1",
-        "input_trim_1",
         "mid1_fc_1",
         "mid1_q_1",
         "output_gain_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "input_trim_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2040,7 +2769,8 @@
         "research/evidence/rom32/initialization-summary.json",
         "research/evidence/rom32/dsp-register-usage.json",
         "research/evidence/rom32/source-index.json",
-        "research/evidence/rom32/README.md"
+        "research/evidence/rom32/README.md",
+        "research/evidence/rom32/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -2052,7 +2782,20 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 30,
+      "transaction_control_labels": [
+        "BUS2 MIX",
+        "GAIN",
+        "MID1 FC",
+        "MID1 Q",
+        "MID2 FC",
+        "MID2 Q",
+        "MID3 FC",
+        "MID3 Q",
+        "OUTPUT GAIN"
+      ]
     },
     {
       "rom": 33,
@@ -2065,24 +2808,28 @@
       },
       "total_discovered_parameters": 16,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "bass_fc_1",
         "chor_rate_1",
-        "chor_width_1",
         "chorus_center_1",
         "delay_regen_1",
         "dly_time_l_1",
-        "dly_time_r_1",
         "echo_level_1",
         "echotime_l_1",
+        "evidence:BUS2 MIX",
+        "evidence:R",
+        "evidence:WIDTH",
+        "treble_fc_1"
+      ],
+      "unresolved_mappings": [
+        "chor_width_1",
+        "dly_time_r_1",
         "echotime_r_1",
         "effect_variation",
         "eq_trim_1",
         "gain_1",
         "gain_2",
-        "l_r_lfo_1",
-        "treble_fc_1"
+        "l_r_lfo_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2105,7 +2852,8 @@
         "research/evidence/rom33/initialization-summary.json",
         "research/evidence/rom33/dsp-register-usage.json",
         "research/evidence/rom33/source-index.json",
-        "research/evidence/rom33/README.md"
+        "research/evidence/rom33/README.md",
+        "research/evidence/rom33/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
@@ -2119,7 +2867,23 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 36,
+      "transaction_control_labels": [
+        "BASS FC",
+        "BUS2 MIX",
+        "CHOR RATE",
+        "CHORUS CENTER",
+        "DELAY REGEN",
+        "DLY TIME L",
+        "ECHO LEVEL",
+        "ECHOTIME L",
+        "GAIN",
+        "R",
+        "TREBLE FC",
+        "WIDTH"
+      ]
     },
     {
       "rom": 34,
@@ -2132,24 +2896,29 @@
       },
       "total_discovered_parameters": 16,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "bass_fc_1",
-        "bass_gain_1",
         "delay_feedback_1",
+        "echo_level_1",
+        "evidence:BUS1 MIX",
+        "evidence:DLY TIME L",
+        "evidence:GAIN",
+        "evidence:R",
+        "sample_hold_rate_1",
+        "treble_fc_1",
+        "vibr_rate_1",
+        "width_1"
+      ],
+      "unresolved_mappings": [
+        "bass_gain_1",
         "delay_time_l_1",
         "delay_time_r_1",
-        "echo_level_1",
         "echotime_l_1",
         "echotime_r_1",
         "effect_variation",
         "eq_trim_1",
         "l_r_lfo_1",
-        "sample_hold_rate_1",
-        "treble_fc_1",
-        "treble_gain_1",
-        "vibr_rate_1",
-        "width_1"
+        "treble_gain_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2172,7 +2941,8 @@
         "research/evidence/rom34/initialization-summary.json",
         "research/evidence/rom34/dsp-register-usage.json",
         "research/evidence/rom34/source-index.json",
-        "research/evidence/rom34/README.md"
+        "research/evidence/rom34/README.md",
+        "research/evidence/rom34/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
@@ -2186,7 +2956,22 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 36,
+      "transaction_control_labels": [
+        "BASS FC",
+        "BUS1 MIX",
+        "DELAY FEEDBACK",
+        "DLY TIME L",
+        "ECHO LEVEL",
+        "GAIN",
+        "R",
+        "SAMPLE/HOLD RATE",
+        "TREBLE FC",
+        "VIBR RATE",
+        "WIDTH"
+      ]
     },
     {
       "rom": 35,
@@ -2211,6 +2996,8 @@
         "echo_level",
         "echo_time_l",
         "echo_time_r",
+        "evidence:GAIN",
+        "evidence:R",
         "flange_center",
         "flange_feedback",
         "flange_rate",
@@ -2264,7 +3051,27 @@
         "Probe isolated bus inputs and recover physical input/output serial pairs."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 44,
+      "transaction_control_labels": [
+        "BASS FC",
+        "BUS2 MIX",
+        "DELAY FEEDBACK",
+        "DLY TIME L",
+        "ECHO LEVEL",
+        "ECHOTIME L",
+        "FLANGE CENTER",
+        "FLANGE FEEDBACK",
+        "FLANGERATE",
+        "GAIN",
+        "L/R LFO",
+        "NOTCH DEPTH",
+        "R",
+        "SAMPLE/HOLD RATE",
+        "TREBLE FC",
+        "WIDTH"
+      ]
     },
     {
       "rom": 36,
@@ -2277,26 +3084,28 @@
       },
       "total_discovered_parameters": 18,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "bass_fc_1",
         "bus1_dly_aft_trem_1",
         "bus2_delay_mix_1",
         "delay_feedback_1",
         "depth_1",
         "dly_time_l_1",
-        "dly_time_r_1",
         "echo_level_1",
         "echo_time_l_1",
-        "echo_time_r_1",
-        "effect_variation",
-        "eq_trim_1",
-        "gain_1",
-        "gain_2",
+        "evidence:R",
         "l_r_lfo_1",
         "sample_hold_rate_1",
         "treble_fc_1",
         "trem_rate_1"
+      ],
+      "unresolved_mappings": [
+        "dly_time_r_1",
+        "echo_time_r_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2319,7 +3128,8 @@
         "research/evidence/rom36/initialization-summary.json",
         "research/evidence/rom36/dsp-register-usage.json",
         "research/evidence/rom36/source-index.json",
-        "research/evidence/rom36/README.md"
+        "research/evidence/rom36/README.md",
+        "research/evidence/rom36/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
@@ -2333,7 +3143,25 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 72,
+      "transaction_control_labels": [
+        "BASS FC",
+        "BUS1 DLY AFT TREM",
+        "BUS2 DELAY MIX",
+        "DELAY FEEDBACK",
+        "DEPTH",
+        "DLY TIME L",
+        "ECHO LEVEL",
+        "ECHOTIME L",
+        "GAIN",
+        "L/R LFO",
+        "R",
+        "SAMPLE/HOLD RATE",
+        "TREBLE FC",
+        "TREM RATE"
+      ]
     },
     {
       "rom": 37,
@@ -2346,19 +3174,22 @@
       },
       "total_discovered_parameters": 11,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "delay_feedback_1",
         "dly_time_l_1",
-        "dly_time_r_1",
-        "effect_variation",
-        "l_r_lfo_1",
+        "evidence:BUS2 MIX",
+        "evidence:R",
         "notch_depth_1",
         "phase_center_1",
         "phase_rate_1",
         "phaser_feedback_1",
         "sample_hold_rate_1",
         "width_1"
+      ],
+      "unresolved_mappings": [
+        "dly_time_r_1",
+        "effect_variation",
+        "l_r_lfo_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2381,7 +3212,8 @@
         "research/evidence/rom37/initialization-summary.json",
         "research/evidence/rom37/dsp-register-usage.json",
         "research/evidence/rom37/source-index.json",
-        "research/evidence/rom37/README.md"
+        "research/evidence/rom37/README.md",
+        "research/evidence/rom37/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for delay_feedback_1.",
@@ -2395,7 +3227,21 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 28,
+      "transaction_control_labels": [
+        "BUS2 MIX",
+        "DELAY FEEDBACK",
+        "DLY TIME L",
+        "NOTCH DEPTH",
+        "PHASE CENTER",
+        "PHASE RATE",
+        "PHASER FEEDBACK",
+        "R",
+        "SAMPLE/HOLD RATE",
+        "WIDTH"
+      ]
     },
     {
       "rom": 38,
@@ -2411,15 +3257,16 @@
       "partially_recovered_mappings": [
         "chorus_regen_1",
         "delay_regen_1",
+        "evidence:BUS1 MIX",
         "evidence:lfo_width",
         "l_regen_time_1",
         "lfo_rate_1",
-        "r_regen_time_1"
+        "r_regen_time_1",
+        "width_1"
       ],
       "unresolved_mappings": [
         "effect_variation",
-        "stereo_spread_1",
-        "width_1"
+        "stereo_spread_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2442,7 +3289,8 @@
         "research/evidence/rom38/initialization-summary.json",
         "research/evidence/rom38/dsp-register-usage.json",
         "research/evidence/rom38/source-index.json",
-        "research/evidence/rom38/README.md"
+        "research/evidence/rom38/README.md",
+        "research/evidence/rom38/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for chorus_regen_1.",
@@ -2458,7 +3306,18 @@
       "unmatched_mapping_evidence_ids": [
         "lfo_width"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 24,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "CHORUS REGEN",
+        "DELAY REGEN",
+        "L REGEN TIME",
+        "LFO RATE",
+        "R REGEN TIME",
+        "WIDTH"
+      ]
     },
     {
       "rom": 39,
@@ -2472,22 +3331,25 @@
       "total_discovered_parameters": 12,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
+        "evidence:BUS1 MIX",
+        "evidence:FINE",
+        "evidence:PAN",
         "evidence:vc1_fine",
         "evidence:vc1_semitone",
         "lfo_rate_1",
-        "quality_1"
+        "quality_1",
+        "vc_1_semi_1",
+        "vc_2_semi_1",
+        "width_1"
       ],
       "unresolved_mappings": [
         "effect_variation",
         "vc_1_fine_1",
         "vc_1_pan_1",
-        "vc_1_semi_1",
         "vc_1_vol_1",
         "vc_2_fine_1",
         "vc_2_pan_1",
-        "vc_2_semi_1",
-        "vc_2_vol_1",
-        "width_1"
+        "vc_2_vol_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2510,7 +3372,8 @@
         "research/evidence/rom39/initialization-summary.json",
         "research/evidence/rom39/dsp-register-usage.json",
         "research/evidence/rom39/source-index.json",
-        "research/evidence/rom39/README.md"
+        "research/evidence/rom39/README.md",
+        "research/evidence/rom39/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -2527,7 +3390,19 @@
         "vc1_fine",
         "vc1_semitone"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 26,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "FINE",
+        "LFO RATE",
+        "PAN",
+        "QUALITY",
+        "VC1 SEMI",
+        "VC2 SEMI",
+        "WIDTH"
+      ]
     },
     {
       "rom": 40,
@@ -2540,18 +3415,25 @@
       },
       "total_discovered_parameters": 14,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "dly_mix_1",
-        "dly_regen_1",
         "dly_time_l_1",
-        "dly_time_r_1",
         "dry_level_to_ddl_1",
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:FINE",
+        "evidence:PAN",
+        "evidence:R",
+        "evidence:REGEN",
+        "vc_1_semi_1",
+        "vc_2_semi_1"
+      ],
+      "unresolved_mappings": [
+        "dly_regen_1",
+        "dly_time_r_1",
         "effect_variation",
         "vc_1_fine_1",
-        "vc_1_semi_1",
         "vc_2_fine_1",
-        "vc_2_semi_1",
         "voice_1_pan_1",
         "voice_1_vol_1",
         "voice_2_pan_1",
@@ -2578,7 +3460,8 @@
         "research/evidence/rom40/initialization-summary.json",
         "research/evidence/rom40/dsp-register-usage.json",
         "research/evidence/rom40/source-index.json",
-        "research/evidence/rom40/README.md"
+        "research/evidence/rom40/README.md",
+        "research/evidence/rom40/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for dly_mix_1.",
@@ -2592,7 +3475,22 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 42,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "DLY MIX",
+        "DLY TIME L",
+        "DRY LEVEL TO DDL",
+        "FINE",
+        "PAN",
+        "R",
+        "REGEN",
+        "VC1 SEMI",
+        "VC2 SEMI"
+      ]
     },
     {
       "rom": 41,
@@ -2606,18 +3504,21 @@
       "total_discovered_parameters": 9,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
-        "evidence:voice1_fine"
+        "evidence:BUS1 MIX",
+        "evidence:BUS2 MIX",
+        "evidence:PAN",
+        "evidence:voice1_fine",
+        "lfo_rate_1",
+        "voice_1_fine_1",
+        "voice_2_fine_1",
+        "width_1"
       ],
       "unresolved_mappings": [
         "effect_variation",
-        "lfo_rate_1",
-        "voice_1_fine_1",
         "voice_1_pan_1",
         "voice_1_vol_1",
-        "voice_2_fine_1",
         "voice_2_pan_1",
-        "voice_2_vol_1",
-        "width_1"
+        "voice_2_vol_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2640,7 +3541,8 @@
         "research/evidence/rom41/initialization-summary.json",
         "research/evidence/rom41/dsp-register-usage.json",
         "research/evidence/rom41/source-index.json",
-        "research/evidence/rom41/README.md"
+        "research/evidence/rom41/README.md",
+        "research/evidence/rom41/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -2656,7 +3558,18 @@
       "unmatched_mapping_evidence_ids": [
         "voice1_fine"
       ],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 28,
+      "transaction_control_labels": [
+        "BUS1 MIX",
+        "BUS2 MIX",
+        "LFO RATE",
+        "PAN",
+        "VOICE1 FINE",
+        "VOICE2 FINE",
+        "WIDTH"
+      ]
     },
     {
       "rom": 42,
@@ -2670,22 +3583,23 @@
       "total_discovered_parameters": 14,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
-        "comp_ratio_1"
-      ],
-      "unresolved_mappings": [
         "bass_fc_1",
         "comp_attack_1",
         "comp_gain_1",
+        "comp_ratio_1",
         "comp_release_1",
         "comp_threshold_1",
+        "evidence:ON",
+        "gate_off_1",
+        "gate_release_1",
+        "treble_fc_1"
+      ],
+      "unresolved_mappings": [
         "effect_variation",
         "eq_trim_1",
         "gain_1",
         "gain_2",
-        "gate_off_1",
-        "gate_on_1",
-        "gate_release_1",
-        "treble_fc_1"
+        "gate_on_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2708,7 +3622,8 @@
         "research/evidence/rom42/initialization-summary.json",
         "research/evidence/rom42/dsp-register-usage.json",
         "research/evidence/rom42/source-index.json",
-        "research/evidence/rom42/README.md"
+        "research/evidence/rom42/README.md",
+        "research/evidence/rom42/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
@@ -2730,6 +3645,21 @@
           "source": "research/evidence/rom42/coefficient-calculations.json",
           "limitation": "Variations 2-4 were not independently checked for operation-stream destinations or initialization."
         }
+      ],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 56,
+      "transaction_control_labels": [
+        "BASS FC",
+        "COMP ATTACK",
+        "COMP GAIN",
+        "COMP RATIO",
+        "COMP RELEASE",
+        "COMP THRESHOLD",
+        "GAIN",
+        "GATE OFF",
+        "GATE RELEASE",
+        "ON",
+        "TREBLE FC"
       ]
     },
     {
@@ -2743,21 +3673,22 @@
       },
       "total_discovered_parameters": 13,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
-        "effect_variation",
         "eq_gain_1",
-        "expansion_ratio_1",
         "high_pass_fc_1",
         "hold_time_1",
-        "low_pass_fc_1",
         "mask_threshold_1",
         "output_gain_1",
         "release_time_1",
         "threshold_1",
         "trigger_mask_1",
         "trigger_time_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "expansion_ratio_1",
+        "low_pass_fc_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2780,7 +3711,8 @@
         "research/evidence/rom43/initialization-summary.json",
         "research/evidence/rom43/dsp-register-usage.json",
         "research/evidence/rom43/source-index.json",
-        "research/evidence/rom43/README.md"
+        "research/evidence/rom43/README.md",
+        "research/evidence/rom43/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -2794,7 +3726,23 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [
+        "Trace threshold raw conversion and identify a stable committed destination/first DSP use; one reversible display edit exists but its host writes are unattributed."
+      ],
+      "transaction_observation_count": 28,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "EQ GAIN",
+        "HIGH PASS FC",
+        "HOLD TIME",
+        "MASK THRESHOLD",
+        "OUTPUT GAIN",
+        "RELEASE TIME",
+        "THRESHOLD",
+        "TRIGGER MASK",
+        "TRIGGER TIME"
+      ]
     },
     {
       "rom": 44,
@@ -2807,12 +3755,9 @@
       },
       "total_discovered_parameters": 14,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
-        "effect_variation",
         "eq_gain_1",
-        "expansion_ratio_1",
         "high_pass_fc_1",
         "hold_time_1",
         "low_pass_fc_1",
@@ -2823,6 +3768,10 @@
         "threshold_1",
         "trigger_mask_1",
         "trigger_time_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "expansion_ratio_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2845,7 +3794,8 @@
         "research/evidence/rom44/initialization-summary.json",
         "research/evidence/rom44/dsp-register-usage.json",
         "research/evidence/rom44/source-index.json",
-        "research/evidence/rom44/README.md"
+        "research/evidence/rom44/README.md",
+        "research/evidence/rom44/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -2859,7 +3809,23 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 32,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "EQ GAIN",
+        "HIGH PASS FC",
+        "HOLD TIME",
+        "LOW PASS FC",
+        "MASK THRESHOLD",
+        "OUTPUT GAIN",
+        "OUTPUT MIX",
+        "RELEASE TIME",
+        "THRESHOLD",
+        "TRIGGER MASK",
+        "TRIGGER TIME"
+      ]
     },
     {
       "rom": 45,
@@ -2872,20 +3838,21 @@
       },
       "total_discovered_parameters": 12,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
         "bass_fc_1",
-        "effect_variation",
-        "eq_trim_1",
         "expansion_ratio_1",
-        "gain_1",
-        "gain_2",
-        "gate_off_1",
-        "gate_on_1",
         "release_time_1",
         "threshold_1",
         "treble_fc_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "gate_off_1",
+        "gate_on_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2908,7 +3875,8 @@
         "research/evidence/rom45/initialization-summary.json",
         "research/evidence/rom45/dsp-register-usage.json",
         "research/evidence/rom45/source-index.json",
-        "research/evidence/rom45/README.md"
+        "research/evidence/rom45/README.md",
+        "research/evidence/rom45/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -2922,7 +3890,18 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 32,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "BASS FC",
+        "EXPANSION RATIO",
+        "GAIN",
+        "RELEASE TIME",
+        "THRESHOLD",
+        "TREBLE FC"
+      ]
     },
     {
       "rom": 46,
@@ -2935,25 +3914,29 @@
       },
       "total_discovered_parameters": 17,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
-        "bass_fc_1",
         "comp_ratio_1",
-        "effect_variation",
         "eq_trim_1",
-        "gain_1",
-        "gain_2",
-        "gain_3",
+        "evidence:MID2 FC",
+        "evidence:MID2 Q",
+        "evidence:ON",
         "gate_off_1",
-        "gate_on_1",
-        "high_pass_fc_1",
         "mid1_fc_1",
         "mid1_q_1",
         "output_gain_1",
         "release_time_1",
         "threshold_1",
         "treble_fc_1"
+      ],
+      "unresolved_mappings": [
+        "bass_fc_1",
+        "effect_variation",
+        "gain_1",
+        "gain_2",
+        "gain_3",
+        "gate_on_1",
+        "high_pass_fc_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -2976,7 +3959,8 @@
         "research/evidence/rom46/initialization-summary.json",
         "research/evidence/rom46/dsp-register-usage.json",
         "research/evidence/rom46/source-index.json",
-        "research/evidence/rom46/README.md"
+        "research/evidence/rom46/README.md",
+        "research/evidence/rom46/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -2990,7 +3974,25 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 54,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "COMP RATIO",
+        "EQ TRIM",
+        "GAIN",
+        "GATE OFF",
+        "MID1 FC",
+        "MID1 Q",
+        "MID2 FC",
+        "MID2 Q",
+        "ON",
+        "OUTPUT GAIN",
+        "RELEASE TIME",
+        "THRESHOLD",
+        "TREBLE FC"
+      ]
     },
     {
       "rom": 47,
@@ -3003,18 +4005,12 @@
       },
       "total_discovered_parameters": 18,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
-      "unresolved_mappings": [
+      "partially_recovered_mappings": [
         "attack_time_1",
         "bass_fc_1",
-        "comp_ratio_1",
-        "effect_variation",
-        "eq_trim_1",
-        "gain_1",
-        "gain_2",
-        "gain_3",
-        "gate_off_1",
-        "gate_on_1",
+        "evidence:MID2 FC",
+        "evidence:MID2 Q",
+        "evidence:ON",
         "high_pass_fc_1",
         "mid1_fc_1",
         "mid1_q_1",
@@ -3023,6 +4019,16 @@
         "release_time_1",
         "threshold_1",
         "treble_fc_1"
+      ],
+      "unresolved_mappings": [
+        "comp_ratio_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "gain_3",
+        "gate_off_1",
+        "gate_on_1"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -3045,7 +4051,8 @@
         "research/evidence/rom47/initialization-summary.json",
         "research/evidence/rom47/dsp-register-usage.json",
         "research/evidence/rom47/source-index.json",
-        "research/evidence/rom47/README.md"
+        "research/evidence/rom47/README.md",
+        "research/evidence/rom47/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for attack_time_1.",
@@ -3059,7 +4066,25 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 46,
+      "transaction_control_labels": [
+        "ATTACK TIME",
+        "BASS FC",
+        "GAIN",
+        "HIGH PASS FC",
+        "MID1 FC",
+        "MID1 Q",
+        "MID2 FC",
+        "MID2 Q",
+        "ON",
+        "OUTPUT GAIN",
+        "OUTPUT MIX",
+        "RELEASE TIME",
+        "THRESHOLD",
+        "TREBLE FC"
+      ]
     },
     {
       "rom": 48,
@@ -3072,11 +4097,14 @@
       },
       "total_discovered_parameters": 4,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "evidence:BUS2 MIX",
+        "evidence:BUS3 MIX",
+        "filter_gain_1",
+        "high_pass_fc_1"
+      ],
       "unresolved_mappings": [
         "effect_variation",
-        "filter_gain_1",
-        "high_pass_fc_1",
         "low_pass_fc_1"
       ],
       "variation_recovery": {
@@ -3100,7 +4128,8 @@
         "research/evidence/rom48/initialization-summary.json",
         "research/evidence/rom48/dsp-register-usage.json",
         "research/evidence/rom48/source-index.json",
-        "research/evidence/rom48/README.md"
+        "research/evidence/rom48/README.md",
+        "research/evidence/rom48/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -3110,7 +4139,15 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 16,
+      "transaction_control_labels": [
+        "BUS2 MIX",
+        "BUS3 MIX",
+        "FILTER GAIN",
+        "HIGH PASS FC"
+      ]
     },
     {
       "rom": 49,
@@ -3124,17 +4161,19 @@
       "total_discovered_parameters": 9,
       "fully_recovered_mappings": [],
       "partially_recovered_mappings": [
-        "bass_fc_1"
+        "bass_fc_1",
+        "evidence:MID2 FC",
+        "evidence:MID2 Q",
+        "mid1_fc_1",
+        "mid1_q_1",
+        "treble_fc_1"
       ],
       "unresolved_mappings": [
         "effect_variation",
         "eq_trim_1",
         "gain_1",
         "gain_2",
-        "gain_3",
-        "mid1_fc_1",
-        "mid1_q_1",
-        "treble_fc_1"
+        "gain_3"
       ],
       "variation_recovery": {
         "status": "partial",
@@ -3157,7 +4196,8 @@
         "research/evidence/rom49/initialization-summary.json",
         "research/evidence/rom49/dsp-register-usage.json",
         "research/evidence/rom49/source-index.json",
-        "research/evidence/rom49/README.md"
+        "research/evidence/rom49/README.md",
+        "research/evidence/rom49/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
@@ -3171,7 +4211,18 @@
         "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 48,
+      "transaction_control_labels": [
+        "BASS FC",
+        "GAIN",
+        "MID1 FC",
+        "MID1 Q",
+        "MID2 FC",
+        "MID2 Q",
+        "TREBLE FC"
+      ]
     },
     {
       "rom": 50,
@@ -3184,11 +4235,12 @@
       },
       "total_discovered_parameters": 4,
       "fully_recovered_mappings": [],
-      "partially_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "filter_gain_1",
+        "high_pass_fc_1"
+      ],
       "unresolved_mappings": [
         "effect_variation",
-        "filter_gain_1",
-        "high_pass_fc_1",
         "low_pass_fc_1"
       ],
       "variation_recovery": {
@@ -3212,7 +4264,8 @@
         "research/evidence/rom50/initialization-summary.json",
         "research/evidence/rom50/dsp-register-usage.json",
         "research/evidence/rom50/source-index.json",
-        "research/evidence/rom50/README.md"
+        "research/evidence/rom50/README.md",
+        "research/evidence/rom50/control-transactions.json"
       ],
       "remaining_firmware_probes": [
         "Recover exact selector/handler and raw/display conversion for effect_variation.",
@@ -3222,7 +4275,13 @@
         "Inspect existing local research for any captured mappings before new firmware probes."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": []
+      "variation_scoped_full_domain_mappings": [],
+      "remaining_specific_firmware_probes": [],
+      "transaction_observation_count": 12,
+      "transaction_control_labels": [
+        "FILTER GAIN",
+        "HIGH PASS FC"
+      ]
     }
   ]
 }

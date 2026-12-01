@@ -30,3 +30,5 @@ python3 tools/export_research_evidence.py \
 ```
 
 Review each index before new experiments. Add curated, source-attributed findings to the effect package; keep private artifacts outside the export. The generated inventory reports unknown raw domains and mappings explicitly.
+
+Existing one-step transaction evidence, when available, is in `control-transactions.json`. These are observed points with event-correlation caveats, not full-range mappings.
