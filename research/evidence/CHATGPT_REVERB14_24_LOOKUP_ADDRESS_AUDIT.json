@@ -1,0 +1,6508 @@
+{
+  "schema": "trollfx-rom14-24-lookup-address-audit-v1",
+  "date": "2026-12-01",
+  "source_commit": "9c85b9f91aad242de3738b2865fec37c437bb1a7",
+  "source_blob": "66fd095d3e95175dfe955e9ce9ddb27f75d25b3f",
+  "join": {
+    "dispatches": 298,
+    "joined": 272,
+    "unmatched": 26,
+    "isolated": 164
+  },
+  "method": "Join ROM, capture batch identified by capture SHA, dispatch ordinal, bounded CPU cycles. For isolated edit windows retain ordered commit lines and ROM data-read candidates (exclude instruction-adjacent reads within 12 bytes of PC). Match address/index and read-to-output relationship where captured.",
+  "families": {
+    "detune_rate": {
+      "base": "0xfb5f08",
+      "stride": 2,
+      "raw": "unsigned byte",
+      "conversion": "16-bit word zero-extended"
+    },
+    "envelope_timing": {
+      "base": "0xfb5aaf",
+      "stride": 3,
+      "raw": "unsigned byte",
+      "conversion": "three consecutive bytes big-endian"
+    },
+    "trigger_threshold": {
+      "base_unsigned": "0xfb564a",
+      "equivalent_signed_zero_base": "0xfb584a",
+      "stride": 2,
+      "raw": "unsigned byte or equivalent signed index",
+      "conversion": "16-bit word << 8"
+    },
+    "mix_balance": {
+      "note": "Observed shared vicinity 0xfb5e54..0xfb5e8e; no common raw-index formula established. Only check read matches one output; some secondary reads absent."
+    },
+    "direct_signed_pair": {
+      "conversion": "q<<16, (-q<<16)&0xffffff; raw captured before handler"
+    },
+    "depth": {
+      "note": "No non-instruction-adjacent ROM reads in sampled bounded events; not proof of no table read."
+    }
+  },
+  "summary": {
+    "direct_signed_pair": {
+      "count": 86,
+      "matched": 86,
+      "failed": 0,
+      "incomplete": 0
+    },
+    "detune_rate": {
+      "count": 6,
+      "matched": 6,
+      "failed": 0,
+      "incomplete": 0
+    },
+    "depth": {
+      "count": 6,
+      "matched": 0,
+      "failed": 0,
+      "incomplete": 6
+    },
+    "mix_balance": {
+      "count": 26,
+      "matched": 24,
+      "failed": 0,
+      "incomplete": 2
+    },
+    "envelope_timing": {
+      "count": 30,
+      "matched": 26,
+      "failed": 0,
+      "incomplete": 4
+    },
+    "trigger_threshold": {
+      "count": 10,
+      "matched": 10,
+      "failed": 0,
+      "incomplete": 0
+    }
+  },
+  "rows": [
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 13,
+      "dispatch": 44,
+      "cycle": 917524412,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=71 DIFFUS2=76",
+      "raw": 71,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "470000"
+        ],
+        [
+          "76",
+          "b90000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4653056,
+        12124160
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x00000047",
+        "address": "0x02ba18"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 14,
+      "dispatch": 45,
+      "cycle": 921879778,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=70 DIFFUS2=76",
+      "raw": 70,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "460000"
+        ],
+        [
+          "76",
+          "ba0000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4587520,
+        12189696
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x00000046",
+        "address": "0x02ba18"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 15,
+      "dispatch": 46,
+      "cycle": 934774788,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=70 DIFFUS2=77",
+      "raw": 77,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "4d0000"
+        ],
+        [
+          "89",
+          "b30000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 55,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5046272,
+        11730944
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x0000004d",
+        "address": "0x02ba19"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 16,
+      "dispatch": 47,
+      "cycle": 939131516,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=70 DIFFUS2=76",
+      "raw": 76,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "4c0000"
+        ],
+        [
+          "89",
+          "b40000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4980736,
+        11796480
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x0000004c",
+        "address": "0x02ba19"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 17,
+      "dispatch": 48,
+      "cycle": 951993856,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=27",
+      "raw": 35,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "230000"
+        ],
+        [
+          "72",
+          "dd0000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2293760,
+        14483456
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x00000023",
+        "address": "0x02ba1a"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 18,
+      "dispatch": 49,
+      "cycle": 956350472,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=26",
+      "raw": 34,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "220000"
+        ],
+        [
+          "72",
+          "de0000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2228224,
+        14548992
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x00000022",
+        "address": "0x02ba1a"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 19,
+      "dispatch": 50,
+      "cycle": 969243638,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=17 DEPTH=0",
+      "raw": 17,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "6a",
+          "00006b"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [
+        {
+          "pc": "0x02bb0e",
+          "address": "0xfb5f2a",
+          "size": 2,
+          "value": "0x0000006b"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "detune_rate",
+      "expected_address": "0xfb5f2a",
+      "expected_coefficient": 107,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb04",
+        "value": "0x00000011",
+        "address": "0x02ba1b"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 20,
+      "dispatch": 51,
+      "cycle": 973601544,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "raw": 16,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "6a",
+          "000061"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [
+        {
+          "pc": "0x02bb0e",
+          "address": "0xfb5f28",
+          "size": 2,
+          "value": "0x00000061"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "detune_rate",
+      "expected_address": "0xfb5f28",
+      "expected_coefficient": 97,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb04",
+        "value": "0x00000010",
+        "address": "0x02ba1b"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 21,
+      "dispatch": 52,
+      "cycle": 986512468,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=1",
+      "raw": 1,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "depth",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb5e",
+        "value": "0x00000001",
+        "address": "0x02ba1c"
+      }
+    },
+    {
+      "rom": 14,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "37b8edf284693e498656f37ffa902aec1c945b0d4e6701d28afb870ac5765597",
+      "transaction_id": 22,
+      "dispatch": 53,
+      "cycle": 990869948,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "raw": 0,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "depth",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb5e",
+        "value": "0x00000000",
+        "address": "0x02ba1c"
+      }
+    },
+    {
+      "rom": 15,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction_id": 15,
+      "dispatch": 47,
+      "cycle": 985757950,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=23",
+      "raw": 30,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "1e0000"
+        ],
+        [
+          "72",
+          "e20000"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        1966080,
+        14811136
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x0000001e",
+        "address": "0x02ba1a"
+      }
+    },
+    {
+      "rom": 15,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction_id": 16,
+      "dispatch": 48,
+      "cycle": 990114338,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=22",
+      "raw": 29,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "1d0000"
+        ],
+        [
+          "72",
+          "e30000"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        1900544,
+        14876672
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb38",
+        "value": "0x0000001d",
+        "address": "0x02ba1a"
+      }
+    },
+    {
+      "rom": 15,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction_id": 17,
+      "dispatch": 49,
+      "cycle": 1003009548,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=17 DEPTH=0",
+      "raw": 17,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "6a",
+          "00006b"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "reads": [
+        {
+          "pc": "0x02bb0e",
+          "address": "0xfb5f2a",
+          "size": 2,
+          "value": "0x0000006b"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "detune_rate",
+      "expected_address": "0xfb5f2a",
+      "expected_coefficient": 107,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb04",
+        "value": "0x00000011",
+        "address": "0x02ba1b"
+      }
+    },
+    {
+      "rom": 15,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction_id": 18,
+      "dispatch": 50,
+      "cycle": 1007366616,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "raw": 16,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "6a",
+          "000061"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "reads": [
+        {
+          "pc": "0x02bb0e",
+          "address": "0xfb5f28",
+          "size": 2,
+          "value": "0x00000061"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "detune_rate",
+      "expected_address": "0xfb5f28",
+      "expected_coefficient": 97,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb04",
+        "value": "0x00000010",
+        "address": "0x02ba1b"
+      }
+    },
+    {
+      "rom": 15,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction_id": 19,
+      "dispatch": 51,
+      "cycle": 1020280718,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=1",
+      "raw": 1,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "depth",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb5e",
+        "value": "0x00000001",
+        "address": "0x02ba1c"
+      }
+    },
+    {
+      "rom": 15,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "782500d7b8bee32e3366d5e327c179e064f952e0bfeaad9cb5c5f16bc8171fae",
+      "transaction_id": 20,
+      "dispatch": 52,
+      "cycle": 1024634122,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "raw": 0,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "68",
+          "000000"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "depth",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb5e",
+        "value": "0x00000000",
+        "address": "0x02ba1c"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 13,
+      "dispatch": 44,
+      "cycle": 970415466,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=72 DIFFUS2=64",
+      "raw": 72,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "480000"
+        ],
+        [
+          "76",
+          "b80000"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4718592,
+        12058624
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb36",
+        "value": "0x00000048",
+        "address": "0x02ba16"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 14,
+      "dispatch": 45,
+      "cycle": 974771324,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=71 DIFFUS2=64",
+      "raw": 71,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "470000"
+        ],
+        [
+          "76",
+          "b90000"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4653056,
+        12124160
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb36",
+        "value": "0x00000047",
+        "address": "0x02ba16"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 15,
+      "dispatch": 46,
+      "cycle": 987666326,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=71 DIFFUS2=65",
+      "raw": 65,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "410000"
+        ],
+        [
+          "89",
+          "bf0000"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4259840,
+        12517376
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb36",
+        "value": "0x00000041",
+        "address": "0x02ba17"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 16,
+      "dispatch": 47,
+      "cycle": 992022662,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=71 DIFFUS2=64",
+      "raw": 64,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "400000"
+        ],
+        [
+          "89",
+          "c00000"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4194304,
+        12582912
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb36",
+        "value": "0x00000040",
+        "address": "0x02ba17"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 17,
+      "dispatch": 48,
+      "cycle": 1004885746,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=26",
+      "raw": 33,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "210000"
+        ],
+        [
+          "72",
+          "df0000"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2162688,
+        14614528
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb36",
+        "value": "0x00000021",
+        "address": "0x02ba18"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 18,
+      "dispatch": 49,
+      "cycle": 1009241810,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=25",
+      "raw": 32,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "200000"
+        ],
+        [
+          "72",
+          "e00000"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2097152,
+        14680064
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb36",
+        "value": "0x00000020",
+        "address": "0x02ba18"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 19,
+      "dispatch": 50,
+      "cycle": 1022152982,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=26 DEPTH=15",
+      "raw": 26,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "6a",
+          "0000e2"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [
+        {
+          "pc": "0x02bb0c",
+          "address": "0xfb5f3c",
+          "size": 2,
+          "value": "0x000000e2"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "detune_rate",
+      "expected_address": "0xfb5f3c",
+      "expected_coefficient": 226,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb02",
+        "value": "0x0000001a",
+        "address": "0x02ba19"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 20,
+      "dispatch": 51,
+      "cycle": 1026508824,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=25 DEPTH=15",
+      "raw": 25,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "6a",
+          "0000d1"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [
+        {
+          "pc": "0x02bb0c",
+          "address": "0xfb5f3a",
+          "size": 2,
+          "value": "0x000000d1"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "detune_rate",
+      "expected_address": "0xfb5f3a",
+      "expected_coefficient": 209,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb02",
+        "value": "0x00000019",
+        "address": "0x02ba19"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 21,
+      "dispatch": 52,
+      "cycle": 1039420482,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=25 DEPTH=16",
+      "raw": 21,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "68",
+          "000a00"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "depth",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb5c",
+        "value": "0x00000015",
+        "address": "0x02ba1a"
+      }
+    },
+    {
+      "rom": 16,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+      "transaction_id": 22,
+      "dispatch": 53,
+      "cycle": 1043775462,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=25 DEPTH=15",
+      "raw": 20,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "68",
+          "000a00"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "depth",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb5c",
+        "value": "0x00000014",
+        "address": "0x02ba1a"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 11,
+      "dispatch": 34,
+      "cycle": 979520726,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=80 DIFFUS2=87",
+      "raw": 80,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "500000"
+        ],
+        [
+          "76",
+          "b00000"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5242880,
+        11534336
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b2",
+        "value": "0x00000050",
+        "address": "0x02a6ee"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 12,
+      "dispatch": 35,
+      "cycle": 983878348,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=79 DIFFUS2=87",
+      "raw": 79,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "4f0000"
+        ],
+        [
+          "76",
+          "b10000"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5177344,
+        11599872
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b2",
+        "value": "0x0000004f",
+        "address": "0x02a6ee"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 13,
+      "dispatch": 36,
+      "cycle": 996772444,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=79 DIFFUS2=88",
+      "raw": 88,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "580000"
+        ],
+        [
+          "89",
+          "a80000"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5767168,
+        11010048
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b2",
+        "value": "0x00000058",
+        "address": "0x02a6ef"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 14,
+      "dispatch": 37,
+      "cycle": 1001128778,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=79 DIFFUS2=87",
+      "raw": 87,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "570000"
+        ],
+        [
+          "89",
+          "a90000"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5701632,
+        11075584
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b2",
+        "value": "0x00000057",
+        "address": "0x02a6ef"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 15,
+      "dispatch": 38,
+      "cycle": 1013992670,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=52",
+      "raw": 67,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "430000"
+        ],
+        [
+          "72",
+          "bd0000"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [],
+      "trace_event_count": 55,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4390912,
+        12386304
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b2",
+        "value": "0x00000043",
+        "address": "0x02a6f0"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 16,
+      "dispatch": 39,
+      "cycle": 1018349400,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=51",
+      "raw": 66,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "420000"
+        ],
+        [
+          "72",
+          "be0000"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [],
+      "trace_event_count": 55,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4325376,
+        12451840
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b2",
+        "value": "0x00000042",
+        "address": "0x02a6f0"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 25,
+      "dispatch": 48,
+      "cycle": 1100229456,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-4",
+      "raw": 250,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "770000"
+        ],
+        [
+          "a4",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [
+        {
+          "pc": "0x02a7e4",
+          "address": "0xfb5e80",
+          "size": 2,
+          "value": "0x00007700"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7ce",
+        "value": "0x000000fa",
+        "address": "0x02a6f5"
+      }
+    },
+    {
+      "rom": 17,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "491f4c3589836c38527852792b86ba302c9a14cd528bf373bd668b953509a6e7",
+      "transaction_id": 26,
+      "dispatch": 49,
+      "cycle": 1104585978,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-5",
+      "raw": 249,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "750000"
+        ],
+        [
+          "a4",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "reads": [
+        {
+          "pc": "0x02a7e4",
+          "address": "0xfb5e7e",
+          "size": 2,
+          "value": "0x00007500"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7ce",
+        "value": "0x000000f9",
+        "address": "0x02a6f5"
+      }
+    },
+    {
+      "rom": 18,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction_id": 13,
+      "dispatch": 37,
+      "cycle": 1047743102,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=47",
+      "raw": 60,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "3c0000"
+        ],
+        [
+          "72",
+          "c40000"
+        ]
+      ],
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3932160,
+        12845056
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b6",
+        "value": "0x0000003c",
+        "address": "0x02a6f4"
+      }
+    },
+    {
+      "rom": 18,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction_id": 14,
+      "dispatch": 38,
+      "cycle": 1052099466,
+      "label": "DECAY DEFINITION",
+      "lcd": "DECAY DEFINITION=46",
+      "raw": 59,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "71",
+          "3b0000"
+        ],
+        [
+          "72",
+          "c50000"
+        ]
+      ],
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3866624,
+        12910592
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7b6",
+        "value": "0x0000003b",
+        "address": "0x02a6f4"
+      }
+    },
+    {
+      "rom": 18,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction_id": 23,
+      "dispatch": 47,
+      "cycle": 1133981314,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-2",
+      "raw": 253,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7a0000"
+        ],
+        [
+          "a4",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "reads": [
+        {
+          "pc": "0x02a7e8",
+          "address": "0xfb5e82",
+          "size": 2,
+          "value": "0x00007a00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7d2",
+        "value": "0x000000fd",
+        "address": "0x02a6f9"
+      }
+    },
+    {
+      "rom": 18,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ef337fca5fe2313a3ca7709060a78f5ced46d6fa768f13ba820695465af885da",
+      "transaction_id": 24,
+      "dispatch": 48,
+      "cycle": 1138334708,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-3",
+      "raw": 252,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7a0000"
+        ],
+        [
+          "a4",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "reads": [
+        {
+          "pc": "0x02a7e8",
+          "address": "0xfb5e82",
+          "size": 2,
+          "value": "0x00007a00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7d2",
+        "value": "0x000000fc",
+        "address": "0x02a6f9"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 1,
+      "dispatch": 22,
+      "cycle": 944895704,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=31",
+      "raw": 40,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7a",
+          "450000"
+        ],
+        [
+          "7b",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02b9c4",
+          "address": "0xfb5e56",
+          "size": 2,
+          "value": "0x00004500"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b9ec",
+        "value": "0x00000028",
+        "address": "0x02b8db"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 2,
+      "dispatch": 23,
+      "cycle": 949252450,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=30",
+      "raw": 39,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7a",
+          "430000"
+        ],
+        [
+          "7b",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02b9c4",
+          "address": "0xfb5e54",
+          "size": 2,
+          "value": "0x00004300"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b9ec",
+        "value": "0x00000027",
+        "address": "0x02b8db"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 3,
+      "dispatch": 24,
+      "cycle": 962100008,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=533 MSEC",
+      "raw": 27,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "00021e"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba00",
+          "address": "0xfb5b00",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba04",
+          "address": "0xfb5b01",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02ba0a",
+          "address": "0xfb5b02",
+          "size": 1,
+          "value": "0x0000001e"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b00",
+      "expected_coefficient": 542,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b99e",
+        "value": "0x0000001b",
+        "address": "0x02b8dc"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 4,
+      "dispatch": 25,
+      "cycle": 966457678,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=500 MSEC",
+      "raw": 26,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "000242"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba00",
+          "address": "0xfb5afd",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba04",
+          "address": "0xfb5afe",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02ba0a",
+          "address": "0xfb5aff",
+          "size": 1,
+          "value": "0x00000042"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5afd",
+      "expected_coefficient": 578,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b99e",
+        "value": "0x0000001a",
+        "address": "0x02b8dc"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 5,
+      "dispatch": 26,
+      "cycle": 979319102,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=533 MSEC",
+      "raw": 27,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "00021e"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba00",
+          "address": "0xfb5b00",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba04",
+          "address": "0xfb5b01",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02ba0a",
+          "address": "0xfb5b02",
+          "size": 1,
+          "value": "0x0000001e"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b00",
+      "expected_coefficient": 542,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b99e",
+        "value": "0x0000001b",
+        "address": "0x02b8dd"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 6,
+      "dispatch": 27,
+      "cycle": 983675624,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=500 MSEC",
+      "raw": 26,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "000242"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba00",
+          "address": "0xfb5afd",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba04",
+          "address": "0xfb5afe",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02ba0a",
+          "address": "0xfb5aff",
+          "size": 1,
+          "value": "0x00000042"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5afd",
+      "expected_coefficient": 578,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b99e",
+        "value": "0x0000001a",
+        "address": "0x02b8dd"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 7,
+      "dispatch": 28,
+      "cycle": 996555990,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME=125 MSEC",
+      "raw": 11,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "00090a"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba00",
+          "address": "0xfb5ad0",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba04",
+          "address": "0xfb5ad1",
+          "size": 1,
+          "value": "0x00000009"
+        },
+        {
+          "pc": "0x02ba0a",
+          "address": "0xfb5ad2",
+          "size": 1,
+          "value": "0x0000000a"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ad0",
+      "expected_coefficient": 2314,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b99e",
+        "value": "0x0000000b",
+        "address": "0x02b8de"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 8,
+      "dispatch": 29,
+      "cycle": 1000911542,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME=100 MSEC",
+      "raw": 10,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "000b4c"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba00",
+          "address": "0xfb5acd",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba04",
+          "address": "0xfb5ace",
+          "size": 1,
+          "value": "0x0000000b"
+        },
+        {
+          "pc": "0x02ba0a",
+          "address": "0xfb5acf",
+          "size": 1,
+          "value": "0x0000004c"
+        }
+      ],
+      "trace_event_count": 55,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5acd",
+      "expected_coefficient": 2892,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02b99e",
+        "value": "0x0000000a",
+        "address": "0x02b8de"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 9,
+      "dispatch": 30,
+      "cycle": 1013790258,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-44",
+      "raw": 212,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "00cb00"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba46",
+          "address": "0xfb57f2",
+          "size": 2,
+          "value": "0x000000cb"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb57f2",
+      "expected_coefficient": 51968,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba1c",
+        "value": "0x000000d4",
+        "address": "0x02b8df"
+      }
+    },
+    {
+      "rom": 19,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+      "transaction_id": 10,
+      "dispatch": 31,
+      "cycle": 1018147504,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-45",
+      "raw": 211,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "00b500"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "reads": [
+        {
+          "pc": "0x02ba46",
+          "address": "0xfb57f0",
+          "size": 2,
+          "value": "0x000000b5"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb57f0",
+      "expected_coefficient": 46336,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba1c",
+        "value": "0x000000d3",
+        "address": "0x02b8df"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 2,
+      "dispatch": 21,
+      "cycle": 952665644,
+      "label": "BUS1 MIX",
+      "lcd": "BUS1 MIX=48",
+      "raw": 62,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7c",
+          "7a0000"
+        ],
+        [
+          "7d",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7a0",
+          "address": "0xfb5e82",
+          "size": 2,
+          "value": "0x00007a00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7c8",
+        "value": "0x0000003e",
+        "address": "0x02a6be"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 3,
+      "dispatch": 22,
+      "cycle": 965480750,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=49",
+      "raw": 63,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7a",
+          "7d0000"
+        ],
+        [
+          "7b",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7a0",
+          "address": "0xfb5e84",
+          "size": 2,
+          "value": "0x00007d00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7c8",
+        "value": "0x0000003f",
+        "address": "0x02a6bf"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 4,
+      "dispatch": 23,
+      "cycle": 969834468,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=48",
+      "raw": 62,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7a",
+          "7a0000"
+        ],
+        [
+          "7b",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7a0",
+          "address": "0xfb5e82",
+          "size": 2,
+          "value": "0x00007a00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7c8",
+        "value": "0x0000003e",
+        "address": "0x02a6bf"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 5,
+      "dispatch": 24,
+      "cycle": 982698738,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=800 MSEC",
+      "raw": 34,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "000169"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5b15",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5b16",
+          "size": 1,
+          "value": "0x00000001"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5b17",
+          "size": 1,
+          "value": "0x00000069"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b15",
+      "expected_coefficient": 361,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000022",
+        "address": "0x02a6c0"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 6,
+      "dispatch": 25,
+      "cycle": 987054832,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=750 MSEC",
+      "raw": 33,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "000181"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5b12",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5b13",
+          "size": 1,
+          "value": "0x00000001"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5b14",
+          "size": 1,
+          "value": "0x00000081"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b12",
+      "expected_coefficient": 385,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000021",
+        "address": "0x02a6c0"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 7,
+      "dispatch": 26,
+      "cycle": 999917316,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=750 MSEC",
+      "raw": 33,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "000181"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 48,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b12",
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000021",
+        "address": "0x02a6c1"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 8,
+      "dispatch": 27,
+      "cycle": 1004273608,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=700 MSEC",
+      "raw": 32,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "00019d"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5b0f",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5b10",
+          "size": 1,
+          "value": "0x00000001"
+        }
+      ],
+      "trace_event_count": 49,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b0f",
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000020",
+        "address": "0x02a6c1"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 9,
+      "dispatch": 28,
+      "cycle": 1017150712,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME=  2 MSEC",
+      "raw": 1,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "0234f7"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5ab2",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5ab3",
+          "size": 1,
+          "value": "0x00000034"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5ab4",
+          "size": 1,
+          "value": "0x000000f7"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ab2",
+      "expected_coefficient": 144631,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000001",
+        "address": "0x02a6c2"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 10,
+      "dispatch": 29,
+      "cycle": 1021506444,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME=  1 MSEC",
+      "raw": 0,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "0469ee"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5aaf",
+          "size": 1,
+          "value": "0x00000004"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5ab0",
+          "size": 1,
+          "value": "0x00000069"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5ab1",
+          "size": 1,
+          "value": "0x000000ee"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5aaf",
+      "expected_coefficient": 289262,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000000",
+        "address": "0x02a6c2"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 11,
+      "dispatch": 30,
+      "cycle": 1034366792,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-1",
+      "raw": 255,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "721500"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a822",
+          "address": "0xfb5848",
+          "size": 2,
+          "value": "0x00007215"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb5848",
+      "expected_coefficient": 7476480,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7f8",
+        "value": "0x000000ff",
+        "address": "0x02a6c3"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 12,
+      "dispatch": 31,
+      "cycle": 1038723978,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-2",
+      "raw": 254,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "65ad00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a822",
+          "address": "0xfb5846",
+          "size": 2,
+          "value": "0x000065ad"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb5846",
+      "expected_coefficient": 6663424,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7f8",
+        "value": "0x000000fe",
+        "address": "0x02a6c3"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 17,
+      "dispatch": 36,
+      "cycle": 1086008956,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=87 DIFFUS2=75",
+      "raw": 87,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "570000"
+        ],
+        [
+          "76",
+          "a90000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5701632,
+        11075584
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x00000057",
+        "address": "0x02a6c7"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 18,
+      "dispatch": 37,
+      "cycle": 1090365466,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=86 DIFFUS2=75",
+      "raw": 86,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "560000"
+        ],
+        [
+          "76",
+          "aa0000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5636096,
+        11141120
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x00000056",
+        "address": "0x02a6c7"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 19,
+      "dispatch": 38,
+      "cycle": 1103261444,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=86 DIFFUS2=76",
+      "raw": 76,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "4c0000"
+        ],
+        [
+          "89",
+          "b40000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4980736,
+        11796480
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x0000004c",
+        "address": "0x02a6c8"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-a-v1",
+      "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+      "transaction_id": 20,
+      "dispatch": 39,
+      "cycle": 1107616660,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=86 DIFFUS2=75",
+      "raw": 75,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "4b0000"
+        ],
+        [
+          "89",
+          "b50000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4915200,
+        11862016
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x0000004b",
+        "address": "0x02a6c8"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 2,
+      "dispatch": 21,
+      "cycle": 952665644,
+      "label": "BUS1 MIX",
+      "lcd": "BUS1 MIX=48",
+      "raw": 62,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7c",
+          "7a0000"
+        ],
+        [
+          "7d",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7a0",
+          "address": "0xfb5e82",
+          "size": 2,
+          "value": "0x00007a00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7c8",
+        "value": "0x0000003e",
+        "address": "0x02a6be"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 3,
+      "dispatch": 22,
+      "cycle": 965480750,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=49",
+      "raw": 63,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7a",
+          "7d0000"
+        ],
+        [
+          "7b",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7a0",
+          "address": "0xfb5e84",
+          "size": 2,
+          "value": "0x00007d00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7c8",
+        "value": "0x0000003f",
+        "address": "0x02a6bf"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 4,
+      "dispatch": 23,
+      "cycle": 969834468,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=48",
+      "raw": 62,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "7a",
+          "7a0000"
+        ],
+        [
+          "7b",
+          "7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7a0",
+          "address": "0xfb5e82",
+          "size": 2,
+          "value": "0x00007a00"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7c8",
+        "value": "0x0000003e",
+        "address": "0x02a6bf"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 5,
+      "dispatch": 24,
+      "cycle": 982698738,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=800 MSEC",
+      "raw": 34,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "000169"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5b15",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5b16",
+          "size": 1,
+          "value": "0x00000001"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5b17",
+          "size": 1,
+          "value": "0x00000069"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b15",
+      "expected_coefficient": 361,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000022",
+        "address": "0x02a6c0"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 6,
+      "dispatch": 25,
+      "cycle": 987054832,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=750 MSEC",
+      "raw": 33,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "000181"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5b12",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5b13",
+          "size": 1,
+          "value": "0x00000001"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5b14",
+          "size": 1,
+          "value": "0x00000081"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b12",
+      "expected_coefficient": 385,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000021",
+        "address": "0x02a6c0"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 7,
+      "dispatch": 26,
+      "cycle": 999917316,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=750 MSEC",
+      "raw": 33,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "000181"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 48,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b12",
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000021",
+        "address": "0x02a6c1"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 8,
+      "dispatch": 27,
+      "cycle": 1004273608,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=700 MSEC",
+      "raw": 32,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "00019d"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5b0f",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5b10",
+          "size": 1,
+          "value": "0x00000001"
+        }
+      ],
+      "trace_event_count": 49,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5b0f",
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000020",
+        "address": "0x02a6c1"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 9,
+      "dispatch": 28,
+      "cycle": 1017150712,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME=  2 MSEC",
+      "raw": 1,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "0234f7"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5ab2",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5ab3",
+          "size": 1,
+          "value": "0x00000034"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5ab4",
+          "size": 1,
+          "value": "0x000000f7"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ab2",
+      "expected_coefficient": 144631,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000001",
+        "address": "0x02a6c2"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 10,
+      "dispatch": 29,
+      "cycle": 1021506444,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME=  1 MSEC",
+      "raw": 0,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "0469ee"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a7dc",
+          "address": "0xfb5aaf",
+          "size": 1,
+          "value": "0x00000004"
+        },
+        {
+          "pc": "0x02a7e0",
+          "address": "0xfb5ab0",
+          "size": 1,
+          "value": "0x00000069"
+        },
+        {
+          "pc": "0x02a7e6",
+          "address": "0xfb5ab1",
+          "size": 1,
+          "value": "0x000000ee"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5aaf",
+      "expected_coefficient": 289262,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a77a",
+        "value": "0x00000000",
+        "address": "0x02a6c2"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 11,
+      "dispatch": 30,
+      "cycle": 1034366792,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-1",
+      "raw": 255,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "721500"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a822",
+          "address": "0xfb5848",
+          "size": 2,
+          "value": "0x00007215"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb5848",
+      "expected_coefficient": 7476480,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7f8",
+        "value": "0x000000ff",
+        "address": "0x02a6c3"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 12,
+      "dispatch": 31,
+      "cycle": 1038723978,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-2",
+      "raw": 254,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "65ad00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [
+        {
+          "pc": "0x02a822",
+          "address": "0xfb5846",
+          "size": 2,
+          "value": "0x000065ad"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb5846",
+      "expected_coefficient": 6663424,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a7f8",
+        "value": "0x000000fe",
+        "address": "0x02a6c3"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 17,
+      "dispatch": 36,
+      "cycle": 1086008956,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=87 DIFFUS2=75",
+      "raw": 87,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "570000"
+        ],
+        [
+          "76",
+          "a90000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5701632,
+        11075584
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x00000057",
+        "address": "0x02a6c7"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 18,
+      "dispatch": 37,
+      "cycle": 1090365466,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=86 DIFFUS2=75",
+      "raw": 86,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "560000"
+        ],
+        [
+          "76",
+          "aa0000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5636096,
+        11141120
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x00000056",
+        "address": "0x02a6c7"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 19,
+      "dispatch": 38,
+      "cycle": 1103261444,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=86 DIFFUS2=76",
+      "raw": 76,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "4c0000"
+        ],
+        [
+          "89",
+          "b40000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4980736,
+        11796480
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x0000004c",
+        "address": "0x02a6c8"
+      }
+    },
+    {
+      "rom": 20,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+      "transaction_id": 20,
+      "dispatch": 39,
+      "cycle": 1107616660,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=86 DIFFUS2=75",
+      "raw": 75,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "4b0000"
+        ],
+        [
+          "89",
+          "b50000"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        4915200,
+        11862016
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02a82e",
+        "value": "0x0000004b",
+        "address": "0x02a6c8"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 5,
+      "dispatch": 32,
+      "cycle": 1009161170,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=  2 MSEC",
+      "raw": 1,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "0234f7"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5ab2",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ab3",
+          "size": 1,
+          "value": "0x00000034"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ab4",
+          "size": 1,
+          "value": "0x000000f7"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ab2",
+      "expected_coefficient": 144631,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000001",
+        "address": "0x02b996"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 6,
+      "dispatch": 33,
+      "cycle": 1013517712,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=  1 MSEC",
+      "raw": 0,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "0469ee"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5aaf",
+          "size": 1,
+          "value": "0x00000004"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ab0",
+          "size": 1,
+          "value": "0x00000069"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ab1",
+          "size": 1,
+          "value": "0x000000ee"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5aaf",
+      "expected_coefficient": 289262,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000000",
+        "address": "0x02b996"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 7,
+      "dispatch": 34,
+      "cycle": 1026364276,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=225 MSEC",
+      "raw": 15,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "000505"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5adc",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5add",
+          "size": 1,
+          "value": "0x00000005"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ade",
+          "size": 1,
+          "value": "0x00000005"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5adc",
+      "expected_coefficient": 1285,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x0000000f",
+        "address": "0x02b997"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 8,
+      "dispatch": 35,
+      "cycle": 1030721356,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=200 MSEC",
+      "raw": 14,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "0005a6"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5ad9",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ada",
+          "size": 1,
+          "value": "0x00000005"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5adb",
+          "size": 1,
+          "value": "0x000000a6"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ad9",
+      "expected_coefficient": 1446,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x0000000e",
+        "address": "0x02b997"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 11,
+      "dispatch": 38,
+      "cycle": 1060850308,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME= 30 MSEC",
+      "raw": 6,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "0025aa"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5ac1",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ac2",
+          "size": 1,
+          "value": "0x00000025"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ac3",
+          "size": 1,
+          "value": "0x000000aa"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ac1",
+      "expected_coefficient": 9642,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000006",
+        "address": "0x02b999"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 12,
+      "dispatch": 39,
+      "cycle": 1065206460,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME= 20 MSEC",
+      "raw": 5,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "00387f"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5abe",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5abf",
+          "size": 1,
+          "value": "0x00000038"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ac0",
+          "size": 1,
+          "value": "0x0000007f"
+        }
+      ],
+      "trace_event_count": 55,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5abe",
+      "expected_coefficient": 14463,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000005",
+        "address": "0x02b999"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 13,
+      "dispatch": 40,
+      "cycle": 1078068740,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-24",
+      "raw": 232,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "080500"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bacc",
+          "address": "0xfb581a",
+          "size": 2,
+          "value": "0x00000805"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb581a",
+      "expected_coefficient": 525568,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baa2",
+        "value": "0x000000e8",
+        "address": "0x02b99a"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 14,
+      "dispatch": 41,
+      "cycle": 1082425656,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-25",
+      "raw": 231,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "072100"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bacc",
+          "address": "0xfb5818",
+          "size": 2,
+          "value": "0x00000721"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb5818",
+      "expected_coefficient": 467200,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baa2",
+        "value": "0x000000e7",
+        "address": "0x02b99a"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 19,
+      "dispatch": 46,
+      "cycle": 1129711208,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=89 DIFFUS2=89",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "590000"
+        ],
+        [
+          "76",
+          "a70000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x00000059",
+        "address": "0x02b99d"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 20,
+      "dispatch": 47,
+      "cycle": 1134067986,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=88 DIFFUS2=89",
+      "raw": 88,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "580000"
+        ],
+        [
+          "76",
+          "a80000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5767168,
+        11010048
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x00000058",
+        "address": "0x02b99d"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 21,
+      "dispatch": 48,
+      "cycle": 1146963928,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=88 DIFFUS2=90",
+      "raw": 90,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "5a0000"
+        ],
+        [
+          "89",
+          "a60000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5898240,
+        10878976
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x0000005a",
+        "address": "0x02b99e"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 22,
+      "dispatch": 49,
+      "cycle": 1151320740,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=88 DIFFUS2=89",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "590000"
+        ],
+        [
+          "89",
+          "a70000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x00000059",
+        "address": "0x02b99e"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 37,
+      "dispatch": 64,
+      "cycle": 1284784574,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+1",
+      "raw": 1,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "7d0000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bb0a",
+          "address": "0xfb5e86",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baf4",
+        "value": "0x00000001",
+        "address": "0x02b9a7"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-a-v1",
+      "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+      "transaction_id": 38,
+      "dispatch": 65,
+      "cycle": 1289140676,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+0",
+      "raw": 0,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "7d0000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bb0a",
+          "address": "0xfb5e86",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baf4",
+        "value": "0x00000000",
+        "address": "0x02b9a7"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 5,
+      "dispatch": 32,
+      "cycle": 1009161170,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=  2 MSEC",
+      "raw": 1,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "0234f7"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5ab2",
+          "size": 1,
+          "value": "0x00000002"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ab3",
+          "size": 1,
+          "value": "0x00000034"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ab4",
+          "size": 1,
+          "value": "0x000000f7"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ab2",
+      "expected_coefficient": 144631,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000001",
+        "address": "0x02b996"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 6,
+      "dispatch": 33,
+      "cycle": 1013517712,
+      "label": "ATTACK TIME",
+      "lcd": "ATTACK TIME=  1 MSEC",
+      "raw": 0,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "92",
+          "0469ee"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5aaf",
+          "size": 1,
+          "value": "0x00000004"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ab0",
+          "size": 1,
+          "value": "0x00000069"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ab1",
+          "size": 1,
+          "value": "0x000000ee"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5aaf",
+      "expected_coefficient": 289262,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000000",
+        "address": "0x02b996"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 7,
+      "dispatch": 34,
+      "cycle": 1026364276,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=225 MSEC",
+      "raw": 15,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "000505"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5adc",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5add",
+          "size": 1,
+          "value": "0x00000005"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ade",
+          "size": 1,
+          "value": "0x00000005"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5adc",
+      "expected_coefficient": 1285,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x0000000f",
+        "address": "0x02b997"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 8,
+      "dispatch": 35,
+      "cycle": 1030721356,
+      "label": "HOLD TIME",
+      "lcd": "HOLD TIME=200 MSEC",
+      "raw": 14,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "91",
+          "0005a6"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5ad9",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ada",
+          "size": 1,
+          "value": "0x00000005"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5adb",
+          "size": 1,
+          "value": "0x000000a6"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ad9",
+      "expected_coefficient": 1446,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x0000000e",
+        "address": "0x02b997"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 11,
+      "dispatch": 38,
+      "cycle": 1060850308,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME= 30 MSEC",
+      "raw": 6,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "0025aa"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5ac1",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5ac2",
+          "size": 1,
+          "value": "0x00000025"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ac3",
+          "size": 1,
+          "value": "0x000000aa"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5ac1",
+      "expected_coefficient": 9642,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000006",
+        "address": "0x02b999"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 12,
+      "dispatch": 39,
+      "cycle": 1065206460,
+      "label": "RELEASE TIME",
+      "lcd": "RELEASE TIME= 20 MSEC",
+      "raw": 5,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "94",
+          "00387f"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02ba86",
+          "address": "0xfb5abe",
+          "size": 1,
+          "value": "0x00000000"
+        },
+        {
+          "pc": "0x02ba8a",
+          "address": "0xfb5abf",
+          "size": 1,
+          "value": "0x00000038"
+        },
+        {
+          "pc": "0x02ba90",
+          "address": "0xfb5ac0",
+          "size": 1,
+          "value": "0x0000007f"
+        }
+      ],
+      "trace_event_count": 55,
+      "family": "envelope_timing",
+      "expected_address": "0xfb5abe",
+      "expected_coefficient": 14463,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02ba70",
+        "value": "0x00000005",
+        "address": "0x02b999"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 13,
+      "dispatch": 40,
+      "cycle": 1078068740,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-24",
+      "raw": 232,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "080500"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bacc",
+          "address": "0xfb581a",
+          "size": 2,
+          "value": "0x00000805"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb581a",
+      "expected_coefficient": 525568,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baa2",
+        "value": "0x000000e8",
+        "address": "0x02b99a"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 14,
+      "dispatch": 41,
+      "cycle": 1082425656,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-25",
+      "raw": 231,
+      "descriptor": "0x0900123c",
+      "commits": [
+        [
+          "93",
+          "072100"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bacc",
+          "address": "0xfb5818",
+          "size": 2,
+          "value": "0x00000721"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "trigger_threshold",
+      "expected_address": "0xfb5818",
+      "expected_coefficient": 467200,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baa2",
+        "value": "0x000000e7",
+        "address": "0x02b99a"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 19,
+      "dispatch": 46,
+      "cycle": 1129711208,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=89 DIFFUS2=89",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "590000"
+        ],
+        [
+          "76",
+          "a70000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x00000059",
+        "address": "0x02b99d"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 20,
+      "dispatch": 47,
+      "cycle": 1134067986,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=88 DIFFUS2=89",
+      "raw": 88,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "580000"
+        ],
+        [
+          "76",
+          "a80000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5767168,
+        11010048
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x00000058",
+        "address": "0x02b99d"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 21,
+      "dispatch": 48,
+      "cycle": 1146963928,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=88 DIFFUS2=90",
+      "raw": 90,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "5a0000"
+        ],
+        [
+          "89",
+          "a60000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5898240,
+        10878976
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x0000005a",
+        "address": "0x02b99e"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 22,
+      "dispatch": 49,
+      "cycle": 1151320740,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=88 DIFFUS2=89",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "590000"
+        ],
+        [
+          "89",
+          "a70000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bad8",
+        "value": "0x00000059",
+        "address": "0x02b99e"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 37,
+      "dispatch": 64,
+      "cycle": 1284784574,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+1",
+      "raw": 1,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "7d0000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bb0a",
+          "address": "0xfb5e86",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baf4",
+        "value": "0x00000001",
+        "address": "0x02b9a7"
+      }
+    },
+    {
+      "rom": 21,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+      "transaction_id": 38,
+      "dispatch": 65,
+      "cycle": 1289140676,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+0",
+      "raw": 0,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "7d0000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "reads": [
+        {
+          "pc": "0x02bb0a",
+          "address": "0xfb5e86",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 54,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baf4",
+        "value": "0x00000000",
+        "address": "0x02b9a7"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 27,
+      "dispatch": 58,
+      "cycle": 1225559926,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=56 DIFFUS2=40",
+      "raw": 56,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "380000"
+        ],
+        [
+          "76",
+          "c80000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3670016,
+        13107200
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000038",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 28,
+      "dispatch": 59,
+      "cycle": 1229916280,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=55 DIFFUS2=40",
+      "raw": 55,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "370000"
+        ],
+        [
+          "76",
+          "c90000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3604480,
+        13172736
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000037",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 29,
+      "dispatch": 60,
+      "cycle": 1242808842,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=55 DIFFUS2=41",
+      "raw": 41,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "290000"
+        ],
+        [
+          "89",
+          "d70000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2686976,
+        14090240
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000029",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 30,
+      "dispatch": 61,
+      "cycle": 1247166656,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=55 DIFFUS2=40",
+      "raw": 40,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "280000"
+        ],
+        [
+          "89",
+          "d80000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 55,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2621440,
+        14155776
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000028",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 31,
+      "dispatch": 62,
+      "cycle": 1260059728,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=85 DENSTY2=37",
+      "raw": 85,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "550000"
+        ],
+        [
+          "91",
+          "ab0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5570560,
+        11206656
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000055",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 32,
+      "dispatch": 63,
+      "cycle": 1264417598,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=84 DENSTY2=37",
+      "raw": 84,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "540000"
+        ],
+        [
+          "91",
+          "ac0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5505024,
+        11272192
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000054",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 33,
+      "dispatch": 64,
+      "cycle": 1277312696,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=84 DENSTY2=38",
+      "raw": 38,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "260000"
+        ],
+        [
+          "93",
+          "da0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2490368,
+        14286848
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000026",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 34,
+      "dispatch": 65,
+      "cycle": 1281668384,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=84 DENSTY2=37",
+      "raw": 37,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "250000"
+        ],
+        [
+          "93",
+          "db0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2424832,
+        14352384
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000025",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 45,
+      "dispatch": 76,
+      "cycle": 1380530640,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+4",
+      "raw": 5,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "770000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8a",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000005",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-a-v1",
+      "capture_sha256": "0c0d4e736f5e32429a6f79783e204d971e199d3505afa34a4d547616577d412e",
+      "transaction_id": 46,
+      "dispatch": 77,
+      "cycle": 1384887332,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+3",
+      "raw": 4,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "770000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8a",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000004",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 27,
+      "dispatch": 58,
+      "cycle": 1225559926,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=56 DIFFUS2=40",
+      "raw": 56,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "380000"
+        ],
+        [
+          "76",
+          "c80000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3670016,
+        13107200
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000038",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 28,
+      "dispatch": 59,
+      "cycle": 1229916280,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=55 DIFFUS2=40",
+      "raw": 55,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "370000"
+        ],
+        [
+          "76",
+          "c90000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3604480,
+        13172736
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000037",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 29,
+      "dispatch": 60,
+      "cycle": 1242808842,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=55 DIFFUS2=41",
+      "raw": 41,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "290000"
+        ],
+        [
+          "89",
+          "d70000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2686976,
+        14090240
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000029",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 30,
+      "dispatch": 61,
+      "cycle": 1247166656,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=55 DIFFUS2=40",
+      "raw": 40,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "280000"
+        ],
+        [
+          "89",
+          "d80000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 55,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2621440,
+        14155776
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000028",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 31,
+      "dispatch": 62,
+      "cycle": 1260059728,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=85 DENSTY2=37",
+      "raw": 85,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "550000"
+        ],
+        [
+          "91",
+          "ab0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5570560,
+        11206656
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000055",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 32,
+      "dispatch": 63,
+      "cycle": 1264417598,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=84 DENSTY2=37",
+      "raw": 84,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "540000"
+        ],
+        [
+          "91",
+          "ac0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5505024,
+        11272192
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000054",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 33,
+      "dispatch": 64,
+      "cycle": 1277312696,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=84 DENSTY2=38",
+      "raw": 38,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "260000"
+        ],
+        [
+          "93",
+          "da0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2490368,
+        14286848
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000026",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 34,
+      "dispatch": 65,
+      "cycle": 1281668384,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=84 DENSTY2=37",
+      "raw": 37,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "250000"
+        ],
+        [
+          "93",
+          "db0000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2424832,
+        14352384
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000025",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 45,
+      "dispatch": 76,
+      "cycle": 1380530640,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+4",
+      "raw": 5,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "770000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8a",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000005",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 22,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "7fff98865ab44ab83fe47960a1250e49e030f75b94a0b34a870f131055d510a1",
+      "transaction_id": 46,
+      "dispatch": 77,
+      "cycle": 1384887332,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+3",
+      "raw": 4,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "770000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8a",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000004",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 27,
+      "dispatch": 58,
+      "cycle": 1251963590,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=90 DIFFUS2=81",
+      "raw": 90,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "5a0000"
+        ],
+        [
+          "76",
+          "a60000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5898240,
+        10878976
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000005a",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 28,
+      "dispatch": 59,
+      "cycle": 1256320824,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=89 DIFFUS2=81",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "590000"
+        ],
+        [
+          "76",
+          "a70000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000059",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 29,
+      "dispatch": 60,
+      "cycle": 1269213862,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=82",
+      "raw": 82,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "520000"
+        ],
+        [
+          "89",
+          "ae0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5373952,
+        11403264
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000052",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 30,
+      "dispatch": 61,
+      "cycle": 1273570142,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=81",
+      "raw": 81,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "510000"
+        ],
+        [
+          "89",
+          "af0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5308416,
+        11468800
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000051",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 31,
+      "dispatch": 62,
+      "cycle": 1286465900,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=79 DENSTY2=37",
+      "raw": 79,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "4f0000"
+        ],
+        [
+          "91",
+          "b10000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5177344,
+        11599872
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000004f",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 32,
+      "dispatch": 63,
+      "cycle": 1290821814,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=78 DENSTY2=37",
+      "raw": 78,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "4e0000"
+        ],
+        [
+          "91",
+          "b20000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5111808,
+        11665408
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000004e",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 33,
+      "dispatch": 64,
+      "cycle": 1303715324,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=78 DENSTY2=38",
+      "raw": 38,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "260000"
+        ],
+        [
+          "93",
+          "da0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2490368,
+        14286848
+      ],
+      "match": true,
+      "raw_memory_read": null
+    },
+    {
+      "rom": 23,
+      "batch": "batch-a-v1",
+      "capture_sha256": "72fd95fd55266b68dca6ea088c61139ecb7c062f17e127cba7bb1734e3ddeb33",
+      "transaction_id": 34,
+      "dispatch": 65,
+      "cycle": 1308073168,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=78 DENSTY2=37",
+      "raw": 37,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "250000"
+        ],
+        [
+          "93",
+          "db0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2424832,
+        14352384
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000025",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 27,
+      "dispatch": 58,
+      "cycle": 1251963590,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=90 DIFFUS2=81",
+      "raw": 90,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "5a0000"
+        ],
+        [
+          "76",
+          "a60000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5898240,
+        10878976
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000005a",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 28,
+      "dispatch": 59,
+      "cycle": 1256320824,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=89 DIFFUS2=81",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "590000"
+        ],
+        [
+          "76",
+          "a70000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000059",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 29,
+      "dispatch": 60,
+      "cycle": 1269213862,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=82",
+      "raw": 82,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "520000"
+        ],
+        [
+          "89",
+          "ae0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5373952,
+        11403264
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000052",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 30,
+      "dispatch": 61,
+      "cycle": 1273570142,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=81",
+      "raw": 81,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "510000"
+        ],
+        [
+          "89",
+          "af0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5308416,
+        11468800
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000051",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 31,
+      "dispatch": 62,
+      "cycle": 1286465900,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=79 DENSTY2=37",
+      "raw": 79,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "4f0000"
+        ],
+        [
+          "91",
+          "b10000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5177344,
+        11599872
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000004f",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 32,
+      "dispatch": 63,
+      "cycle": 1290821814,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=78 DENSTY2=37",
+      "raw": 78,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "4e0000"
+        ],
+        [
+          "91",
+          "b20000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5111808,
+        11665408
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000004e",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 33,
+      "dispatch": 64,
+      "cycle": 1303715324,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=78 DENSTY2=38",
+      "raw": 38,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "260000"
+        ],
+        [
+          "93",
+          "da0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2490368,
+        14286848
+      ],
+      "match": true,
+      "raw_memory_read": null
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 34,
+      "dispatch": 65,
+      "cycle": 1308073168,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=78 DENSTY2=37",
+      "raw": 37,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "250000"
+        ],
+        [
+          "93",
+          "db0000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        2424832,
+        14352384
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000025",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 43,
+      "dispatch": 75,
+      "cycle": 1414238796,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+6",
+      "raw": 8,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "720000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8e",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000008",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 23,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "15e0a4c883893a0c1997c09356122527c979a127e6a5be8138865970f0664cd3",
+      "transaction_id": 44,
+      "dispatch": 76,
+      "cycle": 1418595600,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+5",
+      "raw": 7,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "750000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8c",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000007",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 27,
+      "dispatch": 58,
+      "cycle": 1278424774,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=90 DIFFUS2=83",
+      "raw": 90,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "5a0000"
+        ],
+        [
+          "76",
+          "a60000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5898240,
+        10878976
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000005a",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 28,
+      "dispatch": 59,
+      "cycle": 1282780436,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=89 DIFFUS2=83",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "590000"
+        ],
+        [
+          "76",
+          "a70000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000059",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 29,
+      "dispatch": 60,
+      "cycle": 1295675296,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=84",
+      "raw": 84,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "540000"
+        ],
+        [
+          "89",
+          "ac0000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5505024,
+        11272192
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000054",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 30,
+      "dispatch": 61,
+      "cycle": 1300030984,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=83",
+      "raw": 83,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "530000"
+        ],
+        [
+          "89",
+          "ad0000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5439488,
+        11337728
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000053",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 31,
+      "dispatch": 62,
+      "cycle": 1312926300,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=56 DENSTY2=11",
+      "raw": 56,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "380000"
+        ],
+        [
+          "91",
+          "c80000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3670016,
+        13107200
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000038",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 32,
+      "dispatch": 63,
+      "cycle": 1317282688,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=55 DENSTY2=11",
+      "raw": 55,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "370000"
+        ],
+        [
+          "91",
+          "c90000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3604480,
+        13172736
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000037",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 33,
+      "dispatch": 64,
+      "cycle": 1330175812,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=55 DENSTY2=12",
+      "raw": 12,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "0c0000"
+        ],
+        [
+          "93",
+          "f40000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        786432,
+        15990784
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000000c",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 34,
+      "dispatch": 65,
+      "cycle": 1334532892,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=55 DENSTY2=11",
+      "raw": 11,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "0b0000"
+        ],
+        [
+          "93",
+          "f50000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        720896,
+        16056320
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000000b",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 45,
+      "dispatch": 76,
+      "cycle": 1433396108,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+7",
+      "raw": 9,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "720000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000009",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-a-v1",
+      "capture_sha256": "40a824ffe01fec85ccc3911150839534ccc8e0494fb5d5add4f0f320f780ed67",
+      "transaction_id": 46,
+      "dispatch": 77,
+      "cycle": 1437752728,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+6",
+      "raw": 8,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "720000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8e",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000008",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 27,
+      "dispatch": 58,
+      "cycle": 1278424774,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=90 DIFFUS2=83",
+      "raw": 90,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "5a0000"
+        ],
+        [
+          "76",
+          "a60000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5898240,
+        10878976
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000005a",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 28,
+      "dispatch": 59,
+      "cycle": 1282780436,
+      "label": "DIFFUS1",
+      "lcd": "DIFFUS1=89 DIFFUS2=83",
+      "raw": 89,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "75",
+          "590000"
+        ],
+        [
+          "76",
+          "a70000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5832704,
+        10944512
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000059",
+        "address": "0x02ba03"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 29,
+      "dispatch": 60,
+      "cycle": 1295675296,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=84",
+      "raw": 84,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "540000"
+        ],
+        [
+          "89",
+          "ac0000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5505024,
+        11272192
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000054",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 30,
+      "dispatch": 61,
+      "cycle": 1300030984,
+      "label": "DIFFUS2",
+      "lcd": "DIFFUS1=89 DIFFUS2=83",
+      "raw": 83,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "77",
+          "530000"
+        ],
+        [
+          "89",
+          "ad0000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        5439488,
+        11337728
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000053",
+        "address": "0x02ba04"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 31,
+      "dispatch": 62,
+      "cycle": 1312926300,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=56 DENSTY2=11",
+      "raw": 56,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "380000"
+        ],
+        [
+          "91",
+          "c80000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3670016,
+        13107200
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000038",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 32,
+      "dispatch": 63,
+      "cycle": 1317282688,
+      "label": "DENSTY1",
+      "lcd": "DENSTY1=55 DENSTY2=11",
+      "raw": 55,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "90",
+          "370000"
+        ],
+        [
+          "91",
+          "c90000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        3604480,
+        13172736
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x00000037",
+        "address": "0x02ba05"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 33,
+      "dispatch": 64,
+      "cycle": 1330175812,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=55 DENSTY2=12",
+      "raw": 12,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "0c0000"
+        ],
+        [
+          "93",
+          "f40000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        786432,
+        15990784
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000000c",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 34,
+      "dispatch": 65,
+      "cycle": 1334532892,
+      "label": "DENSTY2",
+      "lcd": "DENSTY1=55 DENSTY2=11",
+      "raw": 11,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "92",
+          "0b0000"
+        ],
+        [
+          "93",
+          "f50000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 54,
+      "family": "direct_signed_pair",
+      "expected_address": null,
+      "expected_coefficient": [
+        720896,
+        16056320
+      ],
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02baea",
+        "value": "0x0000000b",
+        "address": "0x02ba06"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 45,
+      "dispatch": 76,
+      "cycle": 1433396108,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+7",
+      "raw": 9,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "720000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": null,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000009",
+        "address": "0x02ba0f"
+      }
+    },
+    {
+      "rom": 24,
+      "batch": "batch-b-scaled-v1",
+      "capture_sha256": "c04f294bc708d4c4a0932a4d1f145434276217b679b2ffe6b950692c684d3038",
+      "transaction_id": 46,
+      "dispatch": 77,
+      "cycle": 1437752728,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+6",
+      "raw": 8,
+      "descriptor": "0x090045fa",
+      "commits": [
+        [
+          "a5",
+          "7fff00"
+        ],
+        [
+          "a4",
+          "720000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "reads": [
+        {
+          "pc": "0x02bb1c",
+          "address": "0xfb5e8e",
+          "size": 2,
+          "value": "0x00007fff"
+        }
+      ],
+      "trace_event_count": 58,
+      "family": "mix_balance",
+      "expected_address": null,
+      "expected_coefficient": null,
+      "match": true,
+      "raw_memory_read": {
+        "pc": "0x02bb06",
+        "value": "0x00000008",
+        "address": "0x02ba0f"
+      }
+    }
+  ],
+  "limitations": [
+    "Addresses are trace-visible 24-bit addresses, not full CPU virtual aliases.",
+    "Trace windows may be truncated; lack of ROM reads does not exclude lookup outside the bounded export. Incomplete read sequences cannot verify full coefficients.",
+    "Base addresses are inferred by exact index subtraction from observed addresses; detune rate and threshold base may not correspond to legal index zero in physical table. Legal domains and table extents require local confirmation.",
+    "26 unmatched dispatches were not assigned to a named control. Non-isolated joins may be initialization or other parameter effects, and are not used to claim named coefficient mappings.",
+    "Decay/LF decay selectors 03/05 and some decay selector01 are not covered by this selector09 export."
+  ]
+}
