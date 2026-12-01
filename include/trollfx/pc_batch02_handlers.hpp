@@ -28,7 +28,7 @@ inline bool bipolar_pair(int v,Write* w,std::size_t cap,std::size_t& n) noexcept
 template<unsigned Gpr,int Min=0>
 inline bool scalar(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1,Min,99))return false;
-    const int raw=v<0?-int(near_raw(-v)):int(near_raw(v));
+    const int raw=v<0?-int(ceil_raw(-v)):int(ceil_raw(v));
     w[0]={Gpr,(unsigned(raw)&255u)<<16};n=1;return true;
 }
 inline bool position2(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
@@ -60,7 +60,7 @@ inline bool decay(int t,int lf,Write* w,std::size_t cap,std::size_t& n) noexcept
     // Direction-dependent factory anchors; deterministic display approximation.
     if constexpr(Slot==14){if(lf==-4)l=-5;if(lf==-3)l=-4;}
     if constexpr(Slot==16){if(lf==15)l=19;if(lf==16)l=21;}
-    if constexpr(Slot==14){if(lf==-4&&t==T0)l=-6;}
+    if constexpr(Slot==14){if(lf==-4)l=-6;}
     w[0]={0x6e,a};w[1]={0x5b,((unsigned(l)&255u)<<16)|r};
     w[2]={0x6f,a};w[3]={0x70,neg24(a)};n=4;return true;
 }
