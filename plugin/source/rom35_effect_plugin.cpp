@@ -119,9 +119,14 @@ public:
     }
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE {
         IBStreamer s(state,kLittleEndian); int32 magic=0,count=0;
-        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||(count!=kCount&&count!=2)) return kResultFalse;
+        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||(count!=kCount&&count!=2&&count!=9)) return kResultFalse;
         std::array<double,kCount> values{};
-        for(int32 i=0;i<kCount;++i) values[i]=getParamNormalized(i);
+        values[kMix]=0.35;
+        values[kBypass]=0.0;
+        for(std::size_t i=0;i<kMappings.size();++i) {
+            const auto& m=kMappings[i];
+            values[kMappedBase+i]=double(m.default_value-m.minimum)/double(m.maximum-m.minimum);
+        }
         for(int32 i=0;i<count;++i) {
             auto& v=values[i];
             if(!s.readDouble(v)||!std::isfinite(v)) return kResultFalse;
