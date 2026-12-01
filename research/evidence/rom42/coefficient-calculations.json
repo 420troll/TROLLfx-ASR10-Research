@@ -499,7 +499,18 @@
         }
       },
       "cross_effect_runtime_evidence": [],
-      "provenance_scope": "ROM-42 35-choice table; ROM-46/47 only listed anchors unless full slot-specific table is separately captured"
+      "provenance_scope": "ROM-42 35-choice table; ROM-46/47 only listed anchors unless full slot-specific table is separately captured",
+      "independent_numerical_crosscheck": {
+        "date": "2026-12-01",
+        "method": "For each published display choice, parse the finite ratio as an exact decimal rational n/d; compute floor(32767*d/n); INF maps to zero. Expand via (word16 << 8) | (word16 & 0xff). Compare independently to published table_word16 and committed 24-bit write.",
+        "cases": 35,
+        "finite_cases": 34,
+        "infinite_cases": 1,
+        "word16_matches": 35,
+        "emitted_value24_matches": 35,
+        "source_blob_sha": "7b153833505be22eaaeacb8d3fbd014bb9b18af0",
+        "classification": "Numerical equivalence for all published ROM-42 variation-1 choices, not proof that the original CPU computes a division; original observed handler reads a table. No cross-slot or cross-variation extrapolation. Keep verified table/ordinal binding for production unless separately validated."
+      }
     }
   ]
 }
