@@ -19,6 +19,16 @@
       "main_output": "SER1"
     }
   },
+  "input_bus_routing": {
+    "source": "host_stereo",
+    "single_dsp_instance": true,
+    "buses": [
+      {"id": "bus1_input_level", "label": "BUS1 Input Level", "serial_port": 0, "default": 100},
+      {"id": "bus2_input_level", "label": "BUS2 Input Level", "serial_port": 2, "default": 100},
+      {"id": "bus3_input_level", "label": "BUS3 Input Level", "serial_port": 3, "default": 100}
+    ],
+    "solo_controls": ["BUS1 Solo", "BUS2 Solo", "BUS3 Solo"]
+  },
   "host_controls": [
     {
       "id": "host_mix",
@@ -36,6 +46,45 @@
         false,
         true
       ],
+      "default": false
+    },
+    {
+      "id": "bus1_input_level",
+      "label": "BUS1 Input Level",
+      "domain": [0, 100],
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "id": "bus2_input_level",
+      "label": "BUS2 Input Level",
+      "domain": [0, 100],
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "id": "bus3_input_level",
+      "label": "BUS3 Input Level",
+      "domain": [0, 100],
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "id": "bus1_solo",
+      "label": "BUS1 Solo",
+      "domain": [false, true],
+      "default": false
+    },
+    {
+      "id": "bus2_solo",
+      "label": "BUS2 Solo",
+      "domain": [false, true],
+      "default": false
+    },
+    {
+      "id": "bus3_solo",
+      "label": "BUS3 Solo",
+      "domain": [false, true],
       "default": false
     }
   ],
@@ -391,6 +440,6 @@
       "evidence": "0<->+1 edit captured; no direct GPR write"
     }
   ],
-  "production_status": "Variation-1 mix, DDL time, HF damping, reverb detune, chorus rate/amount, and direction-aware chorus feedback controls operational in the shared controller; DDL feedback, original DDL modulation, coupled decay, and remaining chorus/reverb mappings remain research-only",
+  "production_status": "ROM-10 V0.3 adds three independent host sends to verified BUS1/SER0, BUS2/SER2 and BUS3/SER3 inputs of one ES5510 instance, optional bus solos, and retains all twelve currently implemented original controls; DDL feedback destination, original DDL modulation, coupled decay, and remaining chorus/reverb mappings remain research-only",
   "evidence_document": "docs/ASR10_ROM10_PARAMETER_RECOVERY_V1.md"
 }

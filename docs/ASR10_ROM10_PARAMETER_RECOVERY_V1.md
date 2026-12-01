@@ -10,11 +10,11 @@ ROM or firmware payload.
 ROM-10 is the 89-word `CHOR+REV+DDL` program at 29,761.895 Hz. Validated
 package identity: `20e6fe0f4df56c54b9dfdea4d5b0bd02d1d67558525e89078dcafa15372afd29`.
 The package route metadata is host serial `0x48`, configured input port 2 and
-output port 1. Emulator physical bus mapping is BUS1→SER0, BUS2→SER2,
+output port 1. Verified emulator physical bus mapping is BUS1→SER0, BUS2→SER2,
 BUS3→SER3, with SER1 as the main output. These bus labels do not equal serial
-port numbers. The original effect combines its buses internally; the host
-insert must select/route buses explicitly and retain a separate host wet/dry
-mix.
+port numbers. ROM-10 V0.3 feeds three independently controlled stereo sends to
+those serial input pairs within one ES5510 instance. The existing single-bus
+controller path remains the default for effects without a multi-bus definition.
 
 ## Live editor inventory
 
@@ -100,10 +100,11 @@ and amount, chorus rate and amount, and signed chorus feedback. The feedback
 encoder preserves both OS 3.53 raw-state maps and selects the increasing or
 decreasing map from the previously applied host value. Its full-domain
 variation-1 sweep visits all 199 labels; 56 produce different raw coefficients
-by direction. The original factory program and serial/bus routing remain
-loaded unchanged. DDL feedback and its original modulation route remain
-research-only until their DSP destinations and source/amount behavior are
-resolved.
+by direction. The original factory program remains loaded unchanged. Host input
+sends and solo controls are separate from the twelve original mappings. DDL
+feedback and its original modulation route remain research-only: the OS
+coefficient pair and operation indices are known, but the pair's effective DSP
+destination and ordered runtime writes are not yet proven.
 
 ## Reusable local evidence
 
@@ -125,8 +126,9 @@ addresses, access sizes, values and PCs and must remain in private results.
 Implementation should use full editor domains and firmware-derived formulas or
 lookup tables. DDL feedback GPR destinations, its modulation routing and signed
 amount transform, coupled reverb/low-frequency decay calculations, and other
-chorus/reverb mappings remain unresolved. Non-default bus-mix response still
-needs isolated routed-audio verification.
+chorus/reverb mappings remain unresolved. The three-port input path has a
+focused adapter check; Ableton listening must confirm chorus and delay
+audibility and independent solo/send behavior.
 
 ## Provisional mix handler added after table extraction attempt
 

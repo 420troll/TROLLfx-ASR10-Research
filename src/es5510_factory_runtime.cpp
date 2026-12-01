@@ -162,9 +162,8 @@ struct FactoryRuntime::Impl {
     std::array<Point, kResampleHistory> history{};
     std::size_t history_count = 0;
     std::size_t history_next = 0;
-    std::int16_t previous_input_left = 0;
-    std::int16_t previous_input_right = 0;
-    bool have_previous_input = false;
+    std::array<std::int16_t, 8> previous_bus_inputs{};
+    std::size_t previous_bus_count = 0;
     bool loaded = false;
 #if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     bool hall_decay_step_state_valid = false;
@@ -226,8 +225,8 @@ struct FactoryRuntime::Impl {
         dsp_frames = 0;
         applied_writes = 0;
         history_count = history_next = 0;
-        previous_input_left = previous_input_right = 0;
-        have_previous_input = false;
+        previous_bus_inputs.fill(0);
+        previous_bus_count = 0;
         const Point initial{0.0, from_serial(dsp.ser_r(output_left())), from_serial(dsp.ser_r(output_right()))};
         history[0] = initial;
         history_count = 1;
@@ -377,7 +376,9 @@ struct FactoryRuntime::Impl {
         r = before.right;
     }
 
-    void execute_dsp_frame(std::int16_t left, std::int16_t right, double time) noexcept {
+    void execute_dsp_frame(const std::array<std::int16_t, 8>& bus_inputs,
+                           const std::uint8_t* serial_ports, std::size_t bus_count,
+                           double time) noexcept {
         while (event_count && events[0].frame == dsp_frames) {
             const Event event = events[0];
             simulator_trace_write(descriptor.slot, dsp_frames, event.index, event.value);
@@ -397,8 +398,10 @@ struct FactoryRuntime::Impl {
             ++applied_writes;
         }
         sync_initialization_status();
-        dsp.ser_w(input_left(), left);
-        dsp.ser_w(input_right(), right);
+        for (std::size_t bus = 0; bus < bus_count; ++bus) {
+            dsp.ser_w(static_cast<int>(serial_ports[bus] * 2), bus_inputs[2 * bus]);
+            dsp.ser_w(static_cast<int>(serial_ports[bus] * 2 + 1), bus_inputs[2 * bus + 1]);
+        }
         dsp.run_frame();
         add_point(time, dsp.ser_r(output_left()), dsp.ser_r(output_right()));
         ++dsp_frames;
@@ -859,9 +862,25 @@ bool FactoryRuntime::setHallDecayDisplayValue(int display_value, std::uint64_t f
 #endif
 
 bool FactoryRuntime::processStereo(const float* input, float* output, std::size_t frames, double host_rate) {
+    const std::uint8_t port = impl_->descriptor.routing.input_port;
+    return processStereoBuses(input, &port, 1, output, frames, host_rate);
+}
+
+bool FactoryRuntime::processStereoBuses(const float* input, const std::uint8_t* serial_ports,
+                                       std::size_t bus_count, float* output,
+                                       std::size_t frames, double host_rate) {
     auto& s = *impl_;
     if (!s.loaded) { s.status.code = StatusCode::Empty; return false; }
-    if ((!input || !output) && frames) { s.status.code = StatusCode::InvalidArgument; return false; }
+    if (((!input || !output || !serial_ports) && frames) || bus_count == 0 || bus_count > 4) {
+        s.status.code = StatusCode::InvalidArgument; return false;
+    }
+    for (std::size_t bus = 0; bus < bus_count; ++bus) {
+        if (serial_ports[bus] > 3) { s.status.code = StatusCode::InvalidArgument; return false; }
+        for (std::size_t prior = 0; prior < bus; ++prior)
+            if (serial_ports[prior] == serial_ports[bus]) {
+                s.status.code = StatusCode::InvalidArgument; return false;
+            }
+    }
     if (!std::isfinite(host_rate) || host_rate < 8000.0 || host_rate > 192000.0) {
         s.status.code = StatusCode::InvalidArgument; return false;
     }
@@ -875,25 +894,30 @@ bool FactoryRuntime::processStereo(const float* input, float* output, std::size_
     s.status.algorithmic_latency_host_frames = static_cast<std::uint32_t>(output_latency);
     for (std::size_t i = 0; i < frames; ++i) {
         const double now = s.host_frame_time + 1.0;
-        const std::int16_t current_l = to_serial(input[2 * i]);
-        const std::int16_t current_r = to_serial(input[2 * i + 1]);
-        const std::int16_t previous_l = s.have_previous_input ? s.previous_input_left : current_l;
-        const std::int16_t previous_r = s.have_previous_input ? s.previous_input_right : current_r;
+        std::array<std::int16_t, 8> current{};
+        std::array<std::int16_t, 8> previous{};
+        for (std::size_t lane = 0; lane < bus_count * 2; ++lane) {
+            current[lane] = to_serial(input[i * bus_count * 2 + lane]);
+            previous[lane] = s.previous_bus_count == bus_count
+                ? s.previous_bus_inputs[lane] : current[lane];
+        }
         double accumulated = s.phase + ratio;
         std::uint32_t crossing_index = 0;
         while (accumulated >= 1.0) {
             const double crossing = (1.0 - s.phase + crossing_index) / ratio;
             const double f = std::clamp(crossing, 0.0, 1.0);
-            const auto in_l = static_cast<std::int16_t>(std::clamp<long>(std::lround(previous_l + (current_l - previous_l) * f), -32768, 32767));
-            const auto in_r = static_cast<std::int16_t>(std::clamp<long>(std::lround(previous_r + (current_r - previous_r) * f), -32768, 32767));
-            s.execute_dsp_frame(in_l, in_r, now - 1.0 + f);
+            std::array<std::int16_t, 8> interpolated{};
+            for (std::size_t lane = 0; lane < bus_count * 2; ++lane)
+                interpolated[lane] = static_cast<std::int16_t>(std::clamp<long>(
+                    std::lround(previous[lane] + (current[lane] - previous[lane]) * f), -32768, 32767));
+            s.execute_dsp_frame(interpolated, serial_ports, bus_count, now - 1.0 + f);
             accumulated -= 1.0;
             ++crossing_index;
         }
         s.phase = accumulated;
-        s.previous_input_left = current_l;
-        s.previous_input_right = current_r;
-        s.have_previous_input = true;
+        for (std::size_t lane = 0; lane < bus_count * 2; ++lane)
+            s.previous_bus_inputs[lane] = current[lane];
+        s.previous_bus_count = bus_count;
         s.host_frame_time = now;
         float left = 0.0f, right = 0.0f;
         s.render_at(now - output_latency, left, right);

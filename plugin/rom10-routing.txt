@@ -1,11 +1,17 @@
-TROLLfx ASR-10 CHOR+REV+DDL
+TROLLfx ASR-10 CHOR+REV+DDL V0.3
 
-Input policy: the plug-in's only stereo input bus maps to the validated ROM-10
-host serial input pair SER2 (DSP lanes 4 and 5). Its stereo output bus reads
-the validated ROM-10 output pair SER1 (DSP lanes 2 and 3). The ROM-10 factory
-program retains its original internal SER0/SER3 routing and levels. No other
-host audio buses are exposed.
+The validated ROM-10 Variation 1 program routes its original buses to ES5510
+serial input pairs BUS1 -> SER0, BUS2 -> SER2, BUS3 -> SER3. SER1 is the
+program's stereo output pair. These mappings come from emulator OTTO-to-ESP
+route state and isolated serial-lane impulse traces; bus numbers do not map
+directly to serial port numbers.
 
-The VST3 exposes the twelve recovered ROM-10 controls, independent host Mix,
-and host bypass. Validated factory package assets are referenced from the
-local path in factory-assets-path.txt and are not bundled here.
+The plug-in presents one stereo host input and sends it to all three serial
+pairs of one ES5510 DSP instance. BUS1, BUS2 and BUS3 input levels are
+independent; when any BUS Solo is enabled, only soloed buses receive input.
+Input sends are applied to their own serial pairs and are not summed before
+the DSP. The stereo output reads SER1. Host Mix and bypass remain separate.
+
+The twelve implemented original ROM-10 controls and six host routing controls
+are exposed independently. Validated factory package assets are referenced
+from the local factory-assets path and are not bundled here.

@@ -23,8 +23,11 @@ using namespace Steinberg::Vst;
 using trollfx::es5510::FactoryMappedParameter;
 
 enum : ParamID { kHostMix = 0, kBypass = 1, kMappedBase = 2 };
-constexpr int32 kParameterCount = 14;
+constexpr int32 kParameterCount = 20;
 constexpr int32 kStateMagic = 0x52313031; // R101
+constexpr ParamID kInputSendBase = kMappedBase + 12;
+constexpr ParamID kInputSoloBase = kInputSendBase + 3;
+constexpr std::array<std::uint8_t, 3> kInputBusSerialPorts{{0, 2, 3}};
 
 const FactoryMappedParameter kMappings[] = {
     {"hi_freq_damping", "HI FREQ DAMPING", "", 0, 99, 1, nullptr, 0,
@@ -58,17 +61,18 @@ const FactoryEffectIdentity kIdentity{
     89, 88, 29761.895, 1, {72, 2, 1, true}
 };
 
-const FUID kPluginUID(0x8D21B961, 0x7C054F62, 0xA91E2710, 0x10C4D733);
+const FUID kPluginUID(0x8D21B962, 0x7C054F62, 0xA91E2710, 0x10C4D734);
 
 class Rom10Effect final : public SingleComponentEffect {
 public:
-    Rom10Effect() : controller_(kMappings, std::size(kMappings)) {}
+    Rom10Effect() : controller_(kMappings, std::size(kMappings),
+                                kInputBusSerialPorts.data(), kInputBusSerialPorts.size()) {}
     static FUnknown* createInstance(void*) { return static_cast<IAudioProcessor*>(new Rom10Effect); }
 
     tresult PLUGIN_API initialize(FUnknown* context) SMTG_OVERRIDE {
         const auto result = SingleComponentEffect::initialize(context);
         if (result != kResultOk) return result;
-        addAudioInput(STR16("Host Stereo -> ES5510 SER2"), SpeakerArr::kStereo, kMain, BusInfo::kDefaultActive);
+        addAudioInput(STR16("Host Stereo -> ROM-10 BUS1/2/3"), SpeakerArr::kStereo, kMain, BusInfo::kDefaultActive);
         addAudioOutput(STR16("ES5510 SER1 -> Host Stereo"), SpeakerArr::kStereo, kMain, BusInfo::kDefaultActive);
 
         auto* mixParameter = new RangeParameter(STR16("Mix"), kHostMix, STR16("%"),
@@ -89,6 +93,23 @@ public:
                 ParameterInfo::kCanAutomate);
             parameter->setPrecision(0);
             parameters.addParameter(parameter);
+        }
+        static constexpr const char* kSendNames[] = {
+            "BUS1 Input Level", "BUS2 Input Level", "BUS3 Input Level"};
+        static constexpr const char* kSoloNames[] = {"BUS1 Solo", "BUS2 Solo", "BUS3 Solo"};
+        for (int32 bus = 0; bus < 3; ++bus) {
+            String128 name;
+            UString(name, 128).fromAscii(kSendNames[bus]);
+            auto* send = new RangeParameter(name, kInputSendBase + bus, STR16("%"),
+                0.0, 100.0, 100.0, 100, ParameterInfo::kCanAutomate);
+            send->setPrecision(0);
+            parameters.addParameter(send);
+        }
+        for (int32 bus = 0; bus < 3; ++bus) {
+            String128 name;
+            UString(name, 128).fromAscii(kSoloNames[bus]);
+            parameters.addParameter(new RangeParameter(name, kInputSoloBase + bus,
+                nullptr, 0.0, 1.0, 0.0, 1, ParameterInfo::kCanAutomate));
         }
 
         provider_ = std::make_unique<FactoryPackageProvider>(kIdentity);
@@ -188,6 +209,14 @@ private:
             if (parameter) controller_.setMix(static_cast<float>(parameter->toPlain(normalized)));
         } else if (id == kBypass) {
             bypass_.store(normalized >= 0.5, std::memory_order_relaxed);
+        } else if (id >= kInputSendBase && id < kInputSendBase + 3) {
+            const auto bus = static_cast<std::size_t>(id - kInputSendBase);
+            const auto* parameter = parameters.getParameter(id);
+            if (parameter) controller_.setInputBusLevel(bus,
+                static_cast<std::int32_t>(std::llround(parameter->toPlain(normalized))));
+        } else if (id >= kInputSoloBase && id < kInputSoloBase + 3) {
+            const auto bus = static_cast<std::size_t>(id - kInputSoloBase);
+            controller_.setInputBusSolo(bus, normalized >= 0.5);
         } else if (id >= kMappedBase && id < kMappedBase + std::size(kMappings)) {
             const auto index = static_cast<std::size_t>(id - kMappedBase);
             const auto* parameter = parameters.getParameter(id);
@@ -219,7 +248,7 @@ private:
 
 BEGIN_FACTORY_DEF("TROLLfx", "https://trollfx.audio", "support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kPluginUID), PClassInfo::kManyInstances,
-        kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL", 0,
-        Steinberg::Vst::PlugType::kFx, "1.0.0", kVstVersionString,
+        kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL V0.3", 0,
+        Steinberg::Vst::PlugType::kFx, "0.3.0", kVstVersionString,
         Rom10Effect::createInstance)
 END_FACTORY

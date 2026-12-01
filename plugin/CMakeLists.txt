@@ -140,7 +140,7 @@ endif()
 # external/private; the bundle contains only a local path to the validated set.
 set(ROM10_FACTORY_ASSET_ROOT "" CACHE STRING
     "Local private directory containing provider-index.tsv and validated ROM-10 assets")
-set(rom10_target TrollfxASR10ChorRevDdl)
+set(rom10_target TrollfxASR10ChorRevDdlV03)
 set(rom10_sources
   source/rom10_effect_plugin.cpp
   ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
@@ -162,7 +162,7 @@ if(MINGW)
 endif()
 if(SMTG_MAC)
   smtg_target_set_bundle(${rom10_target}
-    BUNDLE_IDENTIFIER "audio.trollfx.asr10.chorrevddl.vst3"
+    BUNDLE_IDENTIFIER "audio.trollfx.asr10.chorrevddl.v03.vst3"
     COMPANY_NAME "TROLLfx")
 endif()
 if(ROM10_FACTORY_ASSET_ROOT STREQUAL "")

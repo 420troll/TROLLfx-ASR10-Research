@@ -23,6 +23,10 @@ struct FactoryProgramController::Impl {
     std::size_t dry_position = 0;
     const FactoryMappedParameter* mappings = nullptr;
     std::size_t mapping_count = 0;
+    std::array<std::uint8_t, 4> input_bus_ports{};
+    std::size_t input_bus_count = 0;
+    std::array<std::atomic<std::int32_t>, 4> input_bus_levels{};
+    std::array<std::atomic<bool>, 4> input_bus_solos{};
     struct ParameterState {
         std::atomic<std::int32_t> target{0};
         std::int32_t applied = 0;
@@ -35,9 +39,16 @@ struct FactoryProgramController::Impl {
     std::int32_t pending_value = 0;
     std::uint64_t pending_generation = 0;
 
-    Impl(const FactoryMappedParameter* definitions, std::size_t count)
+    Impl(const FactoryMappedParameter* definitions, std::size_t count,
+         const std::uint8_t* serial_ports = nullptr, std::size_t bus_count = 0)
         : mappings(definitions), mapping_count(count),
           parameters(definitions && count ? std::make_unique<ParameterState[]>(count) : nullptr) {
+        if (serial_ports && bus_count <= input_bus_ports.size()) {
+            input_bus_count = bus_count;
+            std::copy(serial_ports, serial_ports + bus_count, input_bus_ports.begin());
+        }
+        for (auto& level : input_bus_levels) level.store(100, std::memory_order_relaxed);
+        for (auto& solo : input_bus_solos) solo.store(false, std::memory_order_relaxed);
         if (!parameters) return;
         for (std::size_t i = 0; i < mapping_count; ++i) {
             parameters[i].target.store(mappings[i].default_value, std::memory_order_relaxed);
@@ -46,6 +57,12 @@ struct FactoryProgramController::Impl {
     }
 
     bool valid_mappings() const noexcept {
+        if (input_bus_count > input_bus_ports.size()) return false;
+        for (std::size_t i = 0; i < input_bus_count; ++i) {
+            if (input_bus_ports[i] > 3) return false;
+            for (std::size_t j = 0; j < i; ++j)
+                if (input_bus_ports[j] == input_bus_ports[i]) return false;
+        }
         if (mapping_count && (!mappings || !parameters)) return false;
         for (std::size_t i = 0; i < mapping_count; ++i) {
             const auto& m = mappings[i];
@@ -139,6 +156,10 @@ FactoryProgramController::FactoryProgramController() : impl_(new Impl(nullptr, 0
 FactoryProgramController::FactoryProgramController(const FactoryMappedParameter* mappings,
                                                    std::size_t mapping_count)
     : impl_(new Impl(mappings, mapping_count)) {}
+FactoryProgramController::FactoryProgramController(const FactoryMappedParameter* mappings,
+        std::size_t mapping_count, const std::uint8_t* input_bus_serial_ports,
+        std::size_t input_bus_count)
+    : impl_(new Impl(mappings, mapping_count, input_bus_serial_ports, input_bus_count)) {}
 FactoryProgramController::~FactoryProgramController() = default;
 FactoryProgramController::FactoryProgramController(FactoryProgramController&&) noexcept = default;
 FactoryProgramController& FactoryProgramController::operator=(FactoryProgramController&&) noexcept = default;
@@ -206,6 +227,18 @@ bool FactoryProgramController::setParameter(std::string_view id, std::int32_t va
     return false;
 }
 
+bool FactoryProgramController::setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept {
+    if (bus >= impl_->input_bus_count || percent < 0 || percent > 100) return false;
+    impl_->input_bus_levels[bus].store(percent, std::memory_order_release);
+    return true;
+}
+
+bool FactoryProgramController::setInputBusSolo(std::size_t bus, bool enabled) noexcept {
+    if (bus >= impl_->input_bus_count) return false;
+    impl_->input_bus_solos[bus].store(enabled, std::memory_order_release);
+    return true;
+}
+
 void FactoryProgramController::setMix(float wet_percent) noexcept {
     const float wet = std::isfinite(wet_percent)
         ? std::clamp(wet_percent / 100.0f, 0.0f, 1.0f) : 0.0f;
@@ -225,9 +258,22 @@ void FactoryProgramController::process(const float* const* inputs, float* const*
                                        std::size_t frames) noexcept {
     auto& s = *impl_;
     if (s.ready.load(std::memory_order_acquire)) s.service_parameter_writes();
-    process_stereo_insert(s.runtime, s.ready.load(std::memory_order_acquire),
-        s.host_rate_hz, s.latency_frames, s.wet.load(std::memory_order_relaxed),
-        inputs, outputs, frames, s.dry_delay, s.dry_position);
+    if (s.input_bus_count) {
+        std::array<float, 4> levels{};
+        std::array<bool, 4> solos{};
+        for (std::size_t i = 0; i < s.input_bus_count; ++i) {
+            levels[i] = static_cast<float>(s.input_bus_levels[i].load(std::memory_order_acquire)) / 100.0f;
+            solos[i] = s.input_bus_solos[i].load(std::memory_order_acquire);
+        }
+        process_stereo_insert_buses(s.runtime, s.ready.load(std::memory_order_acquire),
+            s.host_rate_hz, s.latency_frames, s.wet.load(std::memory_order_relaxed),
+            inputs, outputs, frames, s.input_bus_ports.data(), s.input_bus_count,
+            levels.data(), solos.data(), s.dry_delay, s.dry_position);
+    } else {
+        process_stereo_insert(s.runtime, s.ready.load(std::memory_order_acquire),
+            s.host_rate_hz, s.latency_frames, s.wet.load(std::memory_order_relaxed),
+            inputs, outputs, frames, s.dry_delay, s.dry_position);
+    }
 }
 
 RuntimeRealtimeStatus FactoryProgramController::getRealtimeStatus() const noexcept {

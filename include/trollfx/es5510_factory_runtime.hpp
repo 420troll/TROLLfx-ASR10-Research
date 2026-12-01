@@ -143,6 +143,12 @@ public:
     // explicit; rate conversion is outside ES5510::run_frame().
     bool processStereo(const float* input_interleaved, float* output_interleaved,
                        std::size_t frames, double host_rate_hz);
+    // Interleaved stereo inputs for up to four independent ES5510 serial ports,
+    // consumed by one DSP instance and one run_frame() per factory frame.
+    bool processStereoBuses(const float* input_interleaved_buses,
+                            const std::uint8_t* serial_input_ports,
+                            std::size_t bus_count, float* output_interleaved,
+                            std::size_t frames, double host_rate_hz);
 
     RuntimeStatus getStatus() const noexcept;
     RuntimeRealtimeStatus getRealtimeStatus() const noexcept;

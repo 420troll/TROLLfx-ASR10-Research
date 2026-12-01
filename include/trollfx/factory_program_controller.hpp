@@ -5,6 +5,7 @@
 
 #include <array>
 #include <atomic>
+#include <cstdint>
 #include <string_view>
 
 namespace trollfx::es5510 {
@@ -49,6 +50,10 @@ public:
     FactoryProgramController();
     FactoryProgramController(const FactoryMappedParameter* mappings,
                              std::size_t mapping_count);
+    FactoryProgramController(const FactoryMappedParameter* mappings,
+                             std::size_t mapping_count,
+                             const std::uint8_t* input_bus_serial_ports,
+                             std::size_t input_bus_count);
     ~FactoryProgramController() override;
     FactoryProgramController(FactoryProgramController&&) noexcept;
     FactoryProgramController& operator=(FactoryProgramController&&) noexcept;
@@ -60,6 +65,8 @@ public:
                  std::shared_ptr<const es5510_capture::State> checkpoint,
                  double host_rate_hz) override;
     bool setParameter(std::string_view stable_id, std::int32_t value) noexcept override;
+    bool setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept;
+    bool setInputBusSolo(std::size_t bus, bool enabled) noexcept;
     void setMix(float wet_percent) noexcept override;
     bool reset() noexcept override;
     void process(const float* const* inputs, float* const* outputs,
