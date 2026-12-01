@@ -23,6 +23,11 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using generated_factory_mapping::kMappings;
 constexpr ParamID kMix=0, kBypass=1, kMappedBase=2;
+#if defined(TROLLFX_PC_BATCH04)
+constexpr double kDefaultMix=100.0;
+#else
+constexpr double kDefaultMix=35.0;
+#endif
 constexpr bool kSplitInput=generated_factory_mapping::kSplitInput;
 constexpr ParamID kMappedEnd=kMappedBase+static_cast<ParamID>(kMappings.size());
 constexpr ParamID kInputRoute=kMappedEnd;
@@ -43,12 +48,22 @@ public:
         if(result!=kResultOk) return result;
         addAudioInput(STR16("Stereo In"),SpeakerArr::kStereo,kMain,BusInfo::kDefaultActive);
         addAudioOutput(STR16("Stereo Out"),SpeakerArr::kStereo,kMain,BusInfo::kDefaultActive);
-        auto* mix=new RangeParameter(STR16("Mix"),kMix,STR16("%"),0,100,35,100,ParameterInfo::kCanAutomate);
+        auto* mix=new RangeParameter(STR16("Mix"),kMix,STR16("%"),0,100,kDefaultMix,100,ParameterInfo::kCanAutomate);
         mix->setPrecision(0); parameters.addParameter(mix);
         parameters.addParameter(STR16("Bypass"),nullptr,1,0,
             ParameterInfo::kCanAutomate|ParameterInfo::kIsBypass,kBypass);
         for(std::size_t i=0;i<kMappings.size();++i) {
             const auto& m=kMappings[i];
+#if defined(TROLLFX_PC_BATCH04)
+            if(m.id=="ratio") {
+                auto* p=new StringListParameter(STR16("Ratio"),kMappedBase+static_cast<ParamID>(i),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+                for(const auto* name:generated_factory_mapping::kRatioLabels) {
+                    String128 label{};UString(label,128).fromAscii(name);p->appendString(label);
+                }
+                p->setNormalized(double(m.default_value)/34.0);
+                parameters.addParameter(p);continue;
+            }
+#endif
             if(m.id=="lr_lfo_phase") {
                 auto* p=new StringListParameter(STR16("L/R LFO"),kMappedBase+static_cast<ParamID>(i),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
                 p->appendString(STR16("Out of phase")); p->appendString(STR16("In phase"));
@@ -145,7 +160,7 @@ public:
         IBStreamer s(state,kLittleEndian); int32 magic=0,count=0;
         if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||count!=kCount) return kResultFalse;
         std::array<double,kCount> values{};
-        values[kMix]=0.35;
+        values[kMix]=kDefaultMix/100.0;
         values[kBypass]=0.0;
         for(std::size_t i=0;i<kMappings.size();++i) {
             const auto& m=kMappings[i];
