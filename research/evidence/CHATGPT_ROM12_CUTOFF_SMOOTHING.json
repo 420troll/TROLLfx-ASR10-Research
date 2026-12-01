@@ -1,0 +1,359 @@
+{
+  "schema": "trollfx-rom12-cutoff-smoothing-and-rom11-feedback-followup-v1",
+  "source_ref": "496c0dc",
+  "source_previous_audit": "f474104",
+  "rom12": {
+    "formula": "state += (target-state) >> 2 (arithmetic signed shift; floor division by 4)",
+    "classification": "Exact candidate tested on observed ramp updates in both directions. Static target write must not reset retained smoothing state: initial ramp state is the old coefficient before target write. Original CPU arithmetic, update cadence, modulation input mixing and state serialization not proven.",
+    "summary": {
+      "updates": 12,
+      "matched": 12
+    },
+    "observations": [
+      {
+        "transaction": 9,
+        "after": "DIST FILTER FC=19 Q=4",
+        "update": 1,
+        "target": 1572864,
+        "previous_control_state": 1507325,
+        "actual": 1523709,
+        "predicted": 1523709,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x173ffd",
+          "used_value": "0x173ffd",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 9,
+        "after": "DIST FILTER FC=19 Q=4",
+        "update": 2,
+        "target": 1572864,
+        "previous_control_state": 1523709,
+        "actual": 1535997,
+        "predicted": 1535997,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x176ffd",
+          "used_value": "0x176ffd",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 9,
+        "after": "DIST FILTER FC=19 Q=4",
+        "update": 3,
+        "target": 1572864,
+        "previous_control_state": 1535997,
+        "actual": 1545213,
+        "predicted": 1545213,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x1793fd",
+          "used_value": "0x1793fd",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 9,
+        "after": "DIST FILTER FC=19 Q=4",
+        "update": 4,
+        "target": 1572864,
+        "previous_control_state": 1545213,
+        "actual": 1552125,
+        "predicted": 1552125,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x17aefd",
+          "used_value": "0x17aefd",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 9,
+        "after": "DIST FILTER FC=19 Q=4",
+        "update": 5,
+        "target": 1572864,
+        "previous_control_state": 1552125,
+        "actual": 1557309,
+        "predicted": 1557309,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x17c33d",
+          "used_value": "0x17c33d",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 9,
+        "after": "DIST FILTER FC=19 Q=4",
+        "update": 6,
+        "target": 1572864,
+        "previous_control_state": 1557309,
+        "actual": 1561197,
+        "predicted": 1561197,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x17d26d",
+          "used_value": "0x17d26d",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 10,
+        "after": "DIST FILTER FC=18 Q=4",
+        "update": 1,
+        "target": 1507328,
+        "previous_control_state": 1572774,
+        "actual": 1556412,
+        "predicted": 1556412,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x17bfbc",
+          "used_value": "0x17bfbc",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 10,
+        "after": "DIST FILTER FC=18 Q=4",
+        "update": 2,
+        "target": 1507328,
+        "previous_control_state": 1556412,
+        "actual": 1544141,
+        "predicted": 1544141,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x178fcd",
+          "used_value": "0x178fcd",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 10,
+        "after": "DIST FILTER FC=18 Q=4",
+        "update": 3,
+        "target": 1507328,
+        "previous_control_state": 1544141,
+        "actual": 1534937,
+        "predicted": 1534937,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x176bd9",
+          "used_value": "0x176bd9",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 10,
+        "after": "DIST FILTER FC=18 Q=4",
+        "update": 4,
+        "target": 1507328,
+        "previous_control_state": 1534937,
+        "actual": 1528034,
+        "predicted": 1528034,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x1750e2",
+          "used_value": "0x1750e2",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 10,
+        "after": "DIST FILTER FC=18 Q=4",
+        "update": 5,
+        "target": 1507328,
+        "previous_control_state": 1528034,
+        "actual": 1522857,
+        "predicted": 1522857,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x173ca9",
+          "used_value": "0x173ca9",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      },
+      {
+        "transaction": 10,
+        "after": "DIST FILTER FC=18 Q=4",
+        "update": 6,
+        "target": 1507328,
+        "previous_control_state": 1522857,
+        "actual": 1518974,
+        "predicted": 1518974,
+        "match": true,
+        "dsp_use": {
+          "dsp_pc": "0x0f",
+          "register": "0x85",
+          "role": "mac_right",
+          "commit_value": "0x172d7e",
+          "used_value": "0x172d7e",
+          "value_match": true
+        },
+        "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+        "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json"
+      }
+    ]
+  },
+  "rom11": {
+    "formula": "word24=(signed_display<<13)&0xffffff",
+    "classification": "First and final writes match both observed settings. Intermediate same-register updates are not a static mapping error. Preserve separate target and continuous state; no exact updater recovered.",
+    "observations": [
+      {
+        "transaction": 21,
+        "after": "SYSTEM FEEDBACK=+0",
+        "target": 0,
+        "first": 0,
+        "last": 0,
+        "all_writes": [
+          {
+            "register": "0x86",
+            "old": "0xffc000",
+            "new": "0x000000",
+            "changed": true
+          },
+          {
+            "register": "0x86",
+            "old": "0x000000",
+            "new": "0xffe000",
+            "changed": true
+          },
+          {
+            "register": "0x86",
+            "old": "0xffe000",
+            "new": "0x000000",
+            "changed": true
+          }
+        ],
+        "dsp_uses": [
+          {
+            "dsp_pc": "0x27",
+            "register": "0x86",
+            "role": "mac_right",
+            "commit_value": "0x000000",
+            "used_value": "0x000000",
+            "value_match": true
+          },
+          {
+            "dsp_pc": "0x27",
+            "register": "0x86",
+            "role": "mac_right",
+            "commit_value": "0xffe000",
+            "used_value": "0xffe000",
+            "value_match": true
+          },
+          {
+            "dsp_pc": "0x27",
+            "register": "0x86",
+            "role": "mac_right",
+            "commit_value": "0x000000",
+            "used_value": "0x000000",
+            "value_match": true
+          }
+        ],
+        "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+        "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json"
+      },
+      {
+        "transaction": 22,
+        "after": "SYSTEM FEEDBACK=-1",
+        "target": 16769024,
+        "first": 16769024,
+        "last": 16769024,
+        "all_writes": [
+          {
+            "register": "0x86",
+            "old": "0x000000",
+            "new": "0xffe000",
+            "changed": true
+          },
+          {
+            "register": "0x86",
+            "old": "0xffe000",
+            "new": "0xffe000",
+            "changed": false
+          }
+        ],
+        "dsp_uses": [
+          {
+            "dsp_pc": "0x27",
+            "register": "0x86",
+            "role": "mac_right",
+            "commit_value": "0xffe000",
+            "used_value": "0xffe000",
+            "value_match": true
+          },
+          {
+            "dsp_pc": "0x27",
+            "register": "0x86",
+            "role": "mac_right",
+            "commit_value": "0xffe000",
+            "used_value": "0xffe000",
+            "value_match": true
+          }
+        ],
+        "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+        "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json"
+      }
+    ],
+    "matched_targets": 2
+  },
+  "local_probe": "Recover actual periodic caller and update cadence on ROM12; verify signed arithmetic and modulation signal summation. ROM11 feedback transient and ROM13 wah range modulation separately trace. No additional broad sweeps."
+}
