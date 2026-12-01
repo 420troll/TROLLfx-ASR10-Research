@@ -1,0 +1,103 @@
+{
+  "rom": 35,
+  "effect_name": "EQ+FLNGR+DDL",
+  "program_identity": {
+    "active_program_words": 89,
+    "reference_sample_rate_hz": 29761.895,
+    "capture_status": "validated",
+    "name": "EQ+FLNGR+DDL"
+  },
+  "total_discovered_parameters": 29,
+  "fully_recovered_mappings": [],
+  "partially_recovered_mappings": [
+    "bass_frequency",
+    "bass_gain",
+    "bus2_mix",
+    "delay_feedback",
+    "delay_time_l",
+    "delay_time_r",
+    "dst1",
+    "dst2",
+    "echo_level",
+    "echo_time_l",
+    "echo_time_r",
+    "evidence:GAIN",
+    "evidence:R",
+    "flange_center",
+    "flange_feedback",
+    "flange_rate",
+    "flange_width",
+    "lr_lfo_phase",
+    "min1",
+    "min2",
+    "notch_depth",
+    "sample_hold_rate",
+    "treble_frequency",
+    "treble_gain"
+  ],
+  "unresolved_mappings": [
+    "bus1_mix",
+    "effect_variation",
+    "eq_trim",
+    "max1",
+    "max2",
+    "mod_src1",
+    "mod_src2"
+  ],
+  "variation_scoped_full_domain_mappings": [
+    {
+      "control_id": "flange_rate",
+      "variation": 1,
+      "domain": [
+        0,
+        99
+      ],
+      "register": "0x90",
+      "formula_status": "unresolved; direct register observations exported in coefficient-calculations.json",
+      "status": "variation_scoped_domain_observed_formula_status_unresolved"
+    }
+  ],
+  "variation_recovery": {
+    "status": "partial",
+    "observed_variation_count": 4
+  },
+  "routing_recovery": "unresolved",
+  "initialization_recovery": "partial",
+  "existing_production_implementation": {
+    "present": true,
+    "status": "uncompiled program-only PC candidate; no verified DSP edit controls are wired",
+    "source_paths": [
+      "plugin/source/rom35_effect_plugin.cpp"
+    ],
+    "mapped_controls_in_production": 0
+  },
+  "evidence_files": [
+    "research/evidence/rom35/parameter-inventory.json",
+    "research/evidence/rom35/parameter-mappings.json",
+    "research/evidence/rom35/coefficient-calculations.json",
+    "research/evidence/rom35/variations.json",
+    "research/evidence/rom35/routing.json",
+    "research/evidence/rom35/initialization-summary.json",
+    "research/evidence/rom35/dsp-register-usage.json",
+    "research/evidence/rom35/source-index.json",
+    "research/evidence/rom35/README.md",
+    "research/evidence/rom35/control-transactions.json"
+  ],
+  "remaining_specific_firmware_probes": [
+    "Recover the exact coefficient formula or lookup table for FLANGERATE and verify every display value has a causally matched register write.",
+    "Compare FLANGERATE behavior across variations 2\u20134.",
+    "For each remaining control, query min/default/max/interior in both directions and coupled peers; correlate ordered committed register groups and first DSP use.",
+    "Compare per-variation program identity, initialization, routing and internal modulation state.",
+    "Probe isolated bus inputs and recover physical input/output serial pairs."
+  ],
+  "status_dimensions": {
+    "inventory_known": true,
+    "parameter_observed": true,
+    "register_destination_recovered": true,
+    "calculation_recovered": false,
+    "full_domain_calculation_verified": false,
+    "routing_verified": false,
+    "production_implemented": true,
+    "user_approved": false
+  }
+}

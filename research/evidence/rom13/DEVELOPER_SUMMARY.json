@@ -1,0 +1,65 @@
+{
+  "rom": 13,
+  "effect_name": "WAH+DIST+REV",
+  "program_identity": {
+    "active_program_words": 89,
+    "reference_sample_rate_hz": 29761.895,
+    "capture_status": "validated",
+    "name": "WAH+DIST+REV"
+  },
+  "total_discovered_parameters": 4,
+  "fully_recovered_mappings": [],
+  "partially_recovered_mappings": [
+    "bus1_rev_after_dist_1",
+    "evidence:BUS2 REVERB MIX",
+    "evidence:COMPRESSOR THRESHLD",
+    "evidence:DIST GAIN IN",
+    "evidence:OUT",
+    "evidence:RANGE MOD",
+    "evidence:REVERB DAMPING",
+    "evidence:REVERB DECAY TIME",
+    "evidence:SYSTEM FEEDBACK",
+    "evidence:WAH CENTER",
+    "wah_range_1"
+  ],
+  "unresolved_mappings": [
+    "effect_variation",
+    "wah_filter_center_1"
+  ],
+  "variation_scoped_full_domain_mappings": [],
+  "variation_recovery": {
+    "status": "partial",
+    "observed_variation_count": 4
+  },
+  "routing_recovery": "unresolved",
+  "initialization_recovery": "unresolved",
+  "existing_production_implementation": {
+    "present": false,
+    "status": "no standalone per-ROM implementation located",
+    "source_paths": [],
+    "mapped_controls_in_production": 0
+  },
+  "evidence_files": [
+    "research/evidence/rom13/parameter-inventory.json",
+    "research/evidence/rom13/parameter-mappings.json",
+    "research/evidence/rom13/coefficient-calculations.json",
+    "research/evidence/rom13/variations.json",
+    "research/evidence/rom13/routing.json",
+    "research/evidence/rom13/initialization-summary.json",
+    "research/evidence/rom13/dsp-register-usage.json",
+    "research/evidence/rom13/source-index.json",
+    "research/evidence/rom13/README.md",
+    "research/evidence/rom13/control-transactions.json"
+  ],
+  "remaining_specific_firmware_probes": [],
+  "status_dimensions": {
+    "inventory_known": true,
+    "parameter_observed": true,
+    "register_destination_recovered": true,
+    "calculation_recovered": false,
+    "full_domain_calculation_verified": false,
+    "routing_verified": false,
+    "production_implemented": false,
+    "user_approved": false
+  }
+}

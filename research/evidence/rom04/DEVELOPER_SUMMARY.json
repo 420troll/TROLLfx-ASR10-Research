@@ -1,0 +1,67 @@
+{
+  "rom": 4,
+  "effect_name": "DUAL DELAYS",
+  "program_identity": {
+    "active_program_words": 89,
+    "reference_sample_rate_hz": 29761.895,
+    "capture_status": "validated",
+    "name": "DUAL DELAYS"
+  },
+  "total_discovered_parameters": 4,
+  "fully_recovered_mappings": [],
+  "partially_recovered_mappings": [
+    "evidence:BS1 TIME L",
+    "evidence:BS2 TIME L",
+    "evidence:BUS1 DELAY MIX",
+    "evidence:BUS1 FEEDBACK",
+    "evidence:BUS2 DELAY MIX",
+    "evidence:BUS2 FEEDBACK",
+    "evidence:R",
+    "evidence:delay_time_l",
+    "evidence:dual_bs1_time_r",
+    "evidence:dual_bs2_time_l",
+    "evidence:dual_bus2_feedback"
+  ],
+  "unresolved_mappings": [
+    "bus1_and_2_delay_mix_1",
+    "bus1_and_2_feedback_1",
+    "delay_time_1",
+    "effect_variation"
+  ],
+  "variation_scoped_full_domain_mappings": [],
+  "variation_recovery": {
+    "status": "partial",
+    "observed_variation_count": 4
+  },
+  "routing_recovery": "unresolved",
+  "initialization_recovery": "unresolved",
+  "existing_production_implementation": {
+    "present": false,
+    "status": "no standalone per-ROM implementation located",
+    "source_paths": [],
+    "mapped_controls_in_production": 0
+  },
+  "evidence_files": [
+    "research/evidence/rom04/parameter-inventory.json",
+    "research/evidence/rom04/parameter-mappings.json",
+    "research/evidence/rom04/coefficient-calculations.json",
+    "research/evidence/rom04/variations.json",
+    "research/evidence/rom04/routing.json",
+    "research/evidence/rom04/initialization-summary.json",
+    "research/evidence/rom04/dsp-register-usage.json",
+    "research/evidence/rom04/source-index.json",
+    "research/evidence/rom04/README.md",
+    "research/evidence/rom04/control-transactions.json"
+  ],
+  "remaining_specific_firmware_probes": [],
+  "status_dimensions": {
+    "inventory_known": true,
+    "parameter_observed": true,
+    "register_destination_recovered": true,
+    "calculation_recovered": false,
+    "full_domain_calculation_verified": false,
+    "routing_verified": false,
+    "production_implemented": false,
+    "user_approved": false
+  }
+}

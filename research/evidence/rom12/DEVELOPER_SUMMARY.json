@@ -1,0 +1,73 @@
+{
+  "rom": 12,
+  "effect_name": "DIST+CHO+REV",
+  "program_identity": {
+    "active_program_words": 89,
+    "reference_sample_rate_hz": 29761.895,
+    "capture_status": "validated",
+    "name": "DIST+CHO+REV"
+  },
+  "total_discovered_parameters": 8,
+  "fully_recovered_mappings": [],
+  "partially_recovered_mappings": [
+    "bus3_reverb_mix_1",
+    "chor_into_rev_mix_1",
+    "dist_filter_fc_1",
+    "distortion_mix_1",
+    "evidence:AMT",
+    "evidence:CHORUS MIX",
+    "evidence:CHORUS RATE",
+    "evidence:DIST GAIN IN",
+    "evidence:EARLY RFLECTION LEV",
+    "evidence:HI FREQ BANDWIDTH",
+    "evidence:HI FREQ DAMPING",
+    "evidence:LOW FREQ DECAY",
+    "evidence:OUT",
+    "evidence:Q",
+    "evidence:REVERB DECAY TIME",
+    "evidence:REVERB DETUNE AMT",
+    "evidence:REVERB DETUNE RATE"
+  ],
+  "unresolved_mappings": [
+    "bus1_dist_into_chor_mix_1",
+    "dist_filter_q_1",
+    "dist_gain_in_and_out_1",
+    "effect_variation"
+  ],
+  "variation_scoped_full_domain_mappings": [],
+  "variation_recovery": {
+    "status": "partial",
+    "observed_variation_count": 4
+  },
+  "routing_recovery": "unresolved",
+  "initialization_recovery": "unresolved",
+  "existing_production_implementation": {
+    "present": false,
+    "status": "no standalone per-ROM implementation located",
+    "source_paths": [],
+    "mapped_controls_in_production": 0
+  },
+  "evidence_files": [
+    "research/evidence/rom12/parameter-inventory.json",
+    "research/evidence/rom12/parameter-mappings.json",
+    "research/evidence/rom12/coefficient-calculations.json",
+    "research/evidence/rom12/variations.json",
+    "research/evidence/rom12/routing.json",
+    "research/evidence/rom12/initialization-summary.json",
+    "research/evidence/rom12/dsp-register-usage.json",
+    "research/evidence/rom12/source-index.json",
+    "research/evidence/rom12/README.md",
+    "research/evidence/rom12/control-transactions.json"
+  ],
+  "remaining_specific_firmware_probes": [],
+  "status_dimensions": {
+    "inventory_known": true,
+    "parameter_observed": true,
+    "register_destination_recovered": true,
+    "calculation_recovered": false,
+    "full_domain_calculation_verified": false,
+    "routing_verified": false,
+    "production_implemented": false,
+    "user_approved": false
+  }
+}

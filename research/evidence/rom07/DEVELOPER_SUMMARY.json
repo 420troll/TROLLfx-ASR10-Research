@@ -1,0 +1,76 @@
+{
+  "rom": 7,
+  "effect_name": "PHASER+REVRB",
+  "program_identity": {
+    "active_program_words": 89,
+    "reference_sample_rate_hz": 29761.895,
+    "capture_status": "validated",
+    "name": "PHASER+REVRB"
+  },
+  "total_discovered_parameters": 8,
+  "fully_recovered_mappings": [],
+  "partially_recovered_mappings": [
+    "bus1_reverb_mix_1",
+    "bus2_reverb_mix_1",
+    "evidence:DIFFUSION",
+    "evidence:EARLY RFLECTION LEV",
+    "evidence:HI FREQ BANDWIDTH",
+    "evidence:HI FREQ DAMPING",
+    "evidence:LOW FREQ DECAY",
+    "evidence:REVERB DECAY TIME",
+    "evidence:REVERB DETUNE AMT",
+    "evidence:REVERB DETUNE RATE",
+    "phase_center_1",
+    "phase_feedback_1",
+    "phase_rate_1",
+    "phase_width_1"
+  ],
+  "unresolved_mappings": [
+    "effect_variation",
+    "phase_depth_1"
+  ],
+  "variation_scoped_full_domain_mappings": [
+    {
+      "parameter_id": "phase_rate_1",
+      "variation": 1,
+      "domain": "full displayed domain",
+      "source": "research/evidence/rom07/coefficient-calculations.json",
+      "limitation": "Variations 2-4 were not independently checked for operation-stream destinations or initialization."
+    }
+  ],
+  "variation_recovery": {
+    "status": "partial",
+    "observed_variation_count": 4
+  },
+  "routing_recovery": "unresolved",
+  "initialization_recovery": "unresolved",
+  "existing_production_implementation": {
+    "present": false,
+    "status": "no standalone per-ROM implementation located",
+    "source_paths": [],
+    "mapped_controls_in_production": 0
+  },
+  "evidence_files": [
+    "research/evidence/rom07/parameter-inventory.json",
+    "research/evidence/rom07/parameter-mappings.json",
+    "research/evidence/rom07/coefficient-calculations.json",
+    "research/evidence/rom07/variations.json",
+    "research/evidence/rom07/routing.json",
+    "research/evidence/rom07/initialization-summary.json",
+    "research/evidence/rom07/dsp-register-usage.json",
+    "research/evidence/rom07/source-index.json",
+    "research/evidence/rom07/README.md",
+    "research/evidence/rom07/control-transactions.json"
+  ],
+  "remaining_specific_firmware_probes": [],
+  "status_dimensions": {
+    "inventory_known": true,
+    "parameter_observed": true,
+    "register_destination_recovered": true,
+    "calculation_recovered": false,
+    "full_domain_calculation_verified": false,
+    "routing_verified": false,
+    "production_implemented": false,
+    "user_approved": false
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "rom": 10,
+  "effect_name": "CHOR+REV+DDL",
+  "program_identity": {
+    "active_program_words": 89,
+    "reference_sample_rate_hz": 29761.895,
+    "capture_status": "validated",
+    "name": "CHOR+REV+DDL"
+  },
+  "total_discovered_parameters": 16,
+  "fully_recovered_mappings": [],
+  "partially_recovered_mappings": [
+    "bus1_rev_after_chor",
+    "bus2_reverb_mix",
+    "bus3_ddl_mix",
+    "chorus_amount",
+    "chorus_feedback",
+    "chorus_mix",
+    "chorus_rate",
+    "ddl_feedback",
+    "ddl_feedback_modulation",
+    "ddl_time_l",
+    "ddl_time_r",
+    "evidence:AMT",
+    "evidence:R",
+    "hi_freq_damping",
+    "low_freq_decay",
+    "reverb_decay_time",
+    "reverb_detune_amount",
+    "reverb_detune_rate"
+  ],
+  "unresolved_mappings": [],
+  "variation_scoped_full_domain_mappings": [],
+  "variation_recovery": {
+    "status": "partial",
+    "observed_variation_count": 4
+  },
+  "routing_recovery": "recovered with caveats",
+  "initialization_recovery": "partial",
+  "existing_production_implementation": {
+    "present": true,
+    "status": "documented V0.4 standalone baseline; approved source is on its own branch, current repository file is a working integration source",
+    "source_paths": [
+      "plugin/source/rom10_effect_plugin.cpp"
+    ],
+    "mapped_controls_in_production": 15
+  },
+  "evidence_files": [
+    "research/evidence/rom10/parameter-inventory.json",
+    "research/evidence/rom10/parameter-mappings.json",
+    "research/evidence/rom10/coefficient-calculations.json",
+    "research/evidence/rom10/variations.json",
+    "research/evidence/rom10/routing.json",
+    "research/evidence/rom10/initialization-summary.json",
+    "research/evidence/rom10/dsp-register-usage.json",
+    "research/evidence/rom10/source-index.json",
+    "research/evidence/rom10/README.md",
+    "research/evidence/rom10/control-transactions.json"
+  ],
+  "remaining_specific_firmware_probes": [],
+  "status_dimensions": {
+    "inventory_known": true,
+    "parameter_observed": true,
+    "register_destination_recovered": true,
+    "calculation_recovered": false,
+    "full_domain_calculation_verified": false,
+    "routing_verified": false,
+    "production_implemented": true,
+    "user_approved": false
+  }
+}
