@@ -27,7 +27,7 @@ def main():
         'namespace generated_factory_mapping {\n'
         'using trollfx::es5510::rom35::kMappings;\n}\n',
         encoding="utf-8")
-    print("ROM-35 identity generated; seven experimental mapped controls.")
+    print("ROM-35 identity generated; eight experimental mapped controls.")
 
 if __name__ == "__main__":
     main()
