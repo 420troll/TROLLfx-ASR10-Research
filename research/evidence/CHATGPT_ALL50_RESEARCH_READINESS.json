@@ -1,0 +1,2728 @@
+{
+  "schema": "trollfx-asr10-all50-research-readiness-v1",
+  "source_baseline": "3227cf0",
+  "production_release": "7058aaf",
+  "firmware_evidence_baseline": "496c0dc",
+  "prior_numerical_baseline": "bc9114e",
+  "new_research": [
+    "47981fa",
+    "6773895"
+  ],
+  "sources": {
+    "registry": {
+      "path": "tools/force_simulator/data/ASR10_FULL_FACTORY_PARAMETER_REGISTRY_V1.json",
+      "blob": "c4f8b5bd8120abbb33a21606ec3cf4c60c32270d"
+    },
+    "catalog": {
+      "path": "docs/ASR10_ROM_EFFECT_CATALOG.json",
+      "blob": "e362d31b46b9d38a0f877f7facd56369388279e8"
+    },
+    "production": "docs/PC_BATCH01_HANDOFF.md through PC_BATCH06_HANDOFF.md; native kMappings in include/trollfx/pc_batch01_handlers.hpp through pc_batch06_handlers.hpp and standalone rom07/08/35/42 headers; ROM10 plugin/source/rom10_effect_plugin.cpp static_assert 15."
+  },
+  "summary": {
+    "slots": 50,
+    "source_native_mappings": 660,
+    "fully_certified_original_equivalence": 0,
+    "named_variation_inventory_slots": 49,
+    "routing_priority_files_checked": 13,
+    "source_candidates": 50
+  },
+  "policy": "V means verified only for explicitly bounded observations, P provisional family or incomplete source, U unresolved. No slot certified complete; no compilation/listening status inferred from source. Separate actual user approval from research equivalence. Intentional single-bus and external performance exclusions not accidental missing functionality. Keep approved binaries immutable.",
+  "records": [
+    {
+      "rom": 1,
+      "name": "HALL REVERB",
+      "production_group": "batch06",
+      "source_native_mapping_count": 7,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "HF bandwidth; native bus controls",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "Hall approved tables/decay arithmetic; direction and coupled LF raw retention review"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "reuse original Hall; do not alter accepted Force binary",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME",
+        "LOW FREQ DECAY",
+        "DIFFUSION",
+        "HI FREQ DAMPING",
+        "HI FREQ BANDWIDTH",
+        "DETUNE RATE",
+        "DETUNE AMT",
+        "PRE-DELAY TIME"
+      ]
+    },
+    {
+      "rom": 2,
+      "name": "44KHZ REVERB",
+      "production_group": "batch06",
+      "source_native_mapping_count": 10,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1; three missing factory variation defaults",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "44-word/ms predelay; coupled LF and decay/raw conversion"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V observed 44 words/ms; U actual rate/END; 60-vs-89 conflict",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "unresolved",
+        "named_lcd_choices": 0,
+        "detail": "No complete captured factory variation inventory; candidate default only."
+      },
+      "next_probe": "identity conflict: manifest 60 vs catalog 89; inspect private asset",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME",
+        "LOW FREQ DECAY",
+        "DIFFUSION",
+        "HI FREQ DAMPING",
+        "HI FREQ BANDWIDTH",
+        "DETUNE RATE",
+        "DETUNE AMT",
+        "PRE-DELAY TIME"
+      ]
+    },
+    {
+      "rom": 3,
+      "name": "ROOM REVERB",
+      "production_group": "batch06",
+      "source_native_mapping_count": 10,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "30-word/ms predelay; reuse approved ROOM; diffusion/decay and LF raw behavior"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V observed 30 words/ms; U actual rate/identity; ROOM/ROM02 conflict",
+        "catalog_active_words": 60,
+        "catalog_rate_hz": 44100,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "ROOM catalog/replay conflict; inspect actual asset",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME",
+        "LOW FREQ DECAY",
+        "DIFFUSION",
+        "HI FREQ DAMPING",
+        "HI FREQ BANDWIDTH",
+        "DETUNE RATE",
+        "DETUNE AMT",
+        "PRE-DELAY TIME"
+      ]
+    },
+    {
+      "rom": 4,
+      "name": "DUAL DELAYS",
+      "production_group": "batch06",
+      "source_native_mapping_count": 4,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "BUS2 intentionally omitted (one-bus insert); verify feedback and mix",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "30-word/ms and +1, feedback raw family"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V 30 words/ms captured; U DRAM bounds/physical rate",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": true
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "physical port-to-B1 and DRAM; validate 2000ms",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 (and 2) DELAY MIX",
+        "BUS1 (and 2) FEEDBACK",
+        "DELAY TIME"
+      ]
+    },
+    {
+      "rom": 5,
+      "name": "44KHZ DELAYS",
+      "production_group": "batch06",
+      "source_native_mapping_count": 4,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "BUS2 intentionally omitted (one-bus insert); verify feedback and mix",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "44-word/ms and +1, feedback raw family"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V 44 words/ms captured; U rate/END/DRAM and max",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": true
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "1300 vs 2000ms disputed; inspect END/cadence/DRAM",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 (and 2) DELAY MIX",
+        "BUS1 (and 2) FEEDBACK",
+        "DELAY TIME"
+      ]
+    },
+    {
+      "rom": 6,
+      "name": "CHORUS+REVRB",
+      "production_group": "batch01",
+      "source_native_mapping_count": 14,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed; verify shared reverb/chorus controls",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "reverb/detune/chorus anchor mappings; raw conversions"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 60,
+        "catalog_rate_hz": 44100,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "compare actual asset clock",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 REV AFTER CHOR",
+        "BUS2 REVERB MIX",
+        "EARLY RFLECTION LEV",
+        "CHORUS RATE",
+        "CHORUS AMT",
+        "CHORUS MIX",
+        "CHORUS FEEDBACK"
+      ]
+    },
+    {
+      "rom": 7,
+      "name": "PHASER+REVRB",
+      "production_group": "standalone",
+      "source_native_mapping_count": 14,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Phase depth not present in source kMappings",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "phase/reverb anchor laws; selector0B rate table; raw conversions"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "protect listening-approved revision",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 REVERB MIX",
+        "BUS2 REVERB MIX",
+        "PHASE CENTER",
+        "PHASE RATE",
+        "PHASE WIDTH",
+        "PHASE FEEDBACK",
+        "PHASE DEPTH"
+      ]
+    },
+    {
+      "rom": 8,
+      "name": "FLANGER+REV",
+      "production_group": "standalone",
+      "source_native_mapping_count": 15,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "flange/reverb anchor laws; selector0B rate table"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "verify width/center/depth and delay/rate on hardware",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 REVERB MIX",
+        "BUS2 REVERB MIX",
+        "FLANGE CENTER",
+        "FLANGE RATE",
+        "FLANGE WIDTH",
+        "FLANGE FEEDBACK",
+        "FLANGE DEPTH"
+      ]
+    },
+    {
+      "rom": 9,
+      "name": "ROT.SPKR+REV",
+      "production_group": "batch05",
+      "source_native_mapping_count": 9,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Rotor fast/slow, inertia and switch",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "static gain, damping, decay and diffusion exact anchors; local ramp 65/65 candidate"
+      },
+      "firmware_processing": {
+        "status": "provisional",
+        "detail": "P: 156 groups, 17 states; 65/65 local ramp fit, caller/cadence/inertia U"
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "priority CPU and routing",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 REV AFTER ROTO",
+        "BUS2 REVERB MIX",
+        "ROTOR FAST",
+        "ROTOR SLOW",
+        "ROTOR INERTIA",
+        "FAST-SLOW SWITCH",
+        "DIST GAIN IN/OUT In and Out",
+        "SPEAKER GAIN",
+        "DISTORTION FILTER"
+      ]
+    },
+    {
+      "rom": 10,
+      "name": "CHOR+REV+DDL",
+      "production_group": "standalone",
+      "source_native_mapping_count": 15,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "original delay handler, coupled decay/LF, direction-dependent feedback/variation state"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "preserve approved PC version; Force separate",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS3 DDL MIX",
+        "DDL TIME L/R",
+        "DDL FEEDBACK"
+      ]
+    },
+    {
+      "rom": 11,
+      "name": "CMP+DIST+REV",
+      "production_group": "batch06",
+      "source_native_mapping_count": 11,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Original modulation source/feedback transition behavior",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "nonlinear gain table; LP/HP scalar; feedback target/settled values"
+      },
+      "firmware_processing": {
+        "status": "provisional",
+        "detail": "P: feedback target and final exact; intermediate GPR86 writes, cadence U"
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "trace GPR86 host transitions",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 REV AFTER DIST",
+        "COMPRESSOR THRESHLD",
+        "DIST GAIN IN and OUT",
+        "DIST LPF/HPF",
+        "DIST FLANGE RATE",
+        "SYSTEM FEEDBACK"
+      ]
+    },
+    {
+      "rom": 12,
+      "name": "DIST+CHO+REV",
+      "production_group": "batch06",
+      "source_native_mapping_count": 17,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1 distortion into chorus; continuous modulation; full Q table",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "nonlinear table; 12/12 quarter-step cutoff; Q4/5 only; pan/mix sine table"
+      },
+      "firmware_processing": {
+        "status": "provisional",
+        "detail": "P: GPR85 quarter-step 12/12; cadence, target modulation and initialization U"
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "trace GPR85 cadence/state, modulation",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 DIST INTO CHOR MIX",
+        "CHOR INTO REV MIX",
+        "BUS3 REVERB MIX",
+        "DIST GAIN IN and OUT",
+        "DIST FILTER FC",
+        "DIST FILTER Q",
+        "DISTORTION MIX"
+      ]
+    },
+    {
+      "rom": 13,
+      "name": "WAH+DIST+REV",
+      "production_group": "batch06",
+      "source_native_mapping_count": 9,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Reverb decay; RANGE MOD source/amount behavior",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "nonlinear table; wah center/range and feedback target anchors"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "U: GPR91 periodic wah range, envelope/controller law"
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "trace GPR91 continuous update",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 REV AFTER DIST",
+        "WAH FILTER CENTER",
+        "WAH RANGE"
+      ]
+    },
+    {
+      "rom": 14,
+      "name": "SMALL ROOM",
+      "production_group": "batch02",
+      "source_native_mapping_count": 22,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No confirmed omitted musical control; B1/B2 and position fields provisional",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "packed decay/LF, detune, reflection destinations; decay display table unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "retain exact raw coupled state",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME Small Room",
+        "Large Room",
+        "Hall Reverb2",
+        "PREDELAY TIME",
+        "LF DECAY TIME",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DECAY DEFINITION",
+        "DETUNE RATE",
+        "DETUNE DEPTH",
+        "PRIMARY SEND LEVEL",
+        "REFL 1 TIME",
+        "REFL 1 LEVEL",
+        "REFL 1 SEND",
+        "REFL 2 TIME",
+        "REFL 2 LEVEL",
+        "REF 2 SEND",
+        "POSITN BAL (1 to 3)"
+      ]
+    },
+    {
+      "rom": 15,
+      "name": "LARGE ROOM",
+      "production_group": "batch02",
+      "source_native_mapping_count": 22,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No confirmed omitted musical control; B1/B2 and position fields provisional",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "packed decay/LF, detune, reflection destinations; decay display table unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "retain exact raw coupled state",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME Small Room",
+        "Large Room",
+        "Hall Reverb2",
+        "PREDELAY TIME",
+        "LF DECAY TIME",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DECAY DEFINITION",
+        "DETUNE RATE",
+        "DETUNE DEPTH",
+        "PRIMARY SEND LEVEL",
+        "REFL 1 TIME",
+        "REFL 1 LEVEL",
+        "REFL 1 SEND",
+        "REFL 2 TIME",
+        "REFL 2 LEVEL",
+        "REF 2 SEND",
+        "POSITN BAL (1 to 3)"
+      ]
+    },
+    {
+      "rom": 16,
+      "name": "HALL REVERB2",
+      "production_group": "batch02",
+      "source_native_mapping_count": 22,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "REFL2 time binding provisional; B1/B2 uncertainty",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "detune depth instruction confirmed; decay/LF and reflection families"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolate reflection2; retain raw",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME Small Room",
+        "Large Room",
+        "Hall Reverb2",
+        "PREDELAY TIME",
+        "LF DECAY TIME",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DECAY DEFINITION",
+        "DETUNE RATE",
+        "DETUNE DEPTH",
+        "PRIMARY SEND LEVEL",
+        "REFL 1 TIME",
+        "REFL 1 LEVEL",
+        "REFL 1 SEND",
+        "REFL 2 TIME",
+        "REFL 2 LEVEL",
+        "REF 2 SEND",
+        "POSITN BAL (1 to 3)"
+      ]
+    },
+    {
+      "rom": 17,
+      "name": "SMALL PLATE",
+      "production_group": "batch06",
+      "source_native_mapping_count": 13,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "HF bandwidth",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "reuse approved SMALL PLATE; predelay 30-word/ms; decay and ER/balance"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "P 30-word/ms predelay; actual rate/DRAM U",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "preserve original Force version",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME Small Plate",
+        "Large Plate",
+        "PREDELAY TIME Small Plate",
+        "Large Plate",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DECAY DEFINITION",
+        "ER LEV (1 to 4)",
+        "L/R BALANCE"
+      ]
+    },
+    {
+      "rom": 18,
+      "name": "LARGE PLATE",
+      "production_group": "batch02",
+      "source_native_mapping_count": 14,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed; B1/B2 uncertainty",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "decay display table, ER and balance raw conversions"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "verify routing and raw defaults",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DECAY TIME Small Plate",
+        "Large Plate",
+        "PREDELAY TIME Small Plate",
+        "Large Plate",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DECAY DEFINITION",
+        "ER LEV (1 to 4)",
+        "L/R BALANCE"
+      ]
+    },
+    {
+      "rom": 19,
+      "name": "REVRSE REVRB",
+      "production_group": "batch02",
+      "source_native_mapping_count": 10,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Diffusion 1/2 missing; B1 provisional",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "shared envelope timing, threshold, slapback; diffusion destination unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolated B1/diffusion edits",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "HOLD TIME",
+        "ATTACK TIME",
+        "RELEASE TIME",
+        "TRIGGER THRESHOLD",
+        "HF DAMPING",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DECAY DEFINITION",
+        "SLAPBACK TIME",
+        "SLAPBACK LEVEL"
+      ]
+    },
+    {
+      "rom": 20,
+      "name": "REVRSE REVB2",
+      "production_group": "batch03",
+      "source_native_mapping_count": 11,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "envelope timing, threshold, pre-trigger address and diffusion anchors"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "confirm full ranges and trigger routing",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "HOLD TIME",
+        "ATTACK TIME",
+        "RELEASE TIME",
+        "TRIGGER THRESHOLD",
+        "PRE-TRIGGER TIME",
+        "HF DAMPING",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DECAY DEFINITION"
+      ]
+    },
+    {
+      "rom": 21,
+      "name": "GATED REVERB",
+      "production_group": "batch03",
+      "source_native_mapping_count": 18,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Retrigger threshold",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "selector00 no direct GPR writes; shared envelope/diffusion"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "U: retrigger selector00, no direct DSP writes"
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "trace CPU retrigger state",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "ATTACK TIME",
+        "HOLD TIME",
+        "DECAY TIME",
+        "RELEASE TIME",
+        "TRIGGER THRESH",
+        "RETRIGGER THRESH",
+        "HF DAMPING",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DEFINITION",
+        "SLAPBACK",
+        "SLAPBACK LEVEL",
+        "ER LEV (1 to 4)",
+        "L/R BALANCE"
+      ]
+    },
+    {
+      "rom": 22,
+      "name": "NLIN REVRB 1",
+      "production_group": "batch03",
+      "source_native_mapping_count": 23,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "shared nonlinear envelope table and reflection/density families"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "verify raw aliases and variation state",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "ENV LEV (1 to 9)",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DENSTY 1",
+        "DENSTY 2",
+        "PRIMARY SEND LEVEL",
+        "REFL 1 TIME Non Lin 1, 3",
+        "Non Lin 2",
+        "REFL 1 SEND LEVEL",
+        "REFL 2 TIME Non Lin 1, 3",
+        "Non Lin 2",
+        "REFL 2 SEND LEVEL",
+        "L/R BALANCE"
+      ]
+    },
+    {
+      "rom": 23,
+      "name": "NLIN REVRB 2",
+      "production_group": "batch03",
+      "source_native_mapping_count": 22,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Reflection 2 time omitted",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "candidate GPR07/1A, offsets58440/61966 at 85ms"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "P REFL2 initialization candidate; 30-word/ms",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolated reversible edit",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "ENV LEV (1 to 9)",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DENSTY 1",
+        "DENSTY 2",
+        "PRIMARY SEND LEVEL",
+        "REFL 1 TIME Non Lin 1, 3",
+        "Non Lin 2",
+        "REFL 1 SEND LEVEL",
+        "REFL 2 TIME Non Lin 1, 3",
+        "Non Lin 2",
+        "REFL 2 SEND LEVEL",
+        "L/R BALANCE"
+      ]
+    },
+    {
+      "rom": 24,
+      "name": "NLIN REVRB 3",
+      "production_group": "batch03",
+      "source_native_mapping_count": 23,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "shared nonlinear envelope table and reflection/density families"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "verify raw aliases and variation state",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "ENV LEV (1 to 9)",
+        "HF DAMPING",
+        "HF BANDWIDTH",
+        "DIFFUS1",
+        "DIFFUS2",
+        "DENSTY 1",
+        "DENSTY 2",
+        "PRIMARY SEND LEVEL",
+        "REFL 1 TIME Non Lin 1, 3",
+        "Non Lin 2",
+        "REFL 1 SEND LEVEL",
+        "REFL 2 TIME Non Lin 1, 3",
+        "Non Lin 2",
+        "REFL 2 SEND LEVEL",
+        "L/R BALANCE"
+      ]
+    },
+    {
+      "rom": 25,
+      "name": "MULTITAP DDL",
+      "production_group": "batch01",
+      "source_native_mapping_count": 15,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Tap2–4 levels; tap2/4 pan; verify range boundary",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "delay offsets and pan/mix sine table; previous panning approved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "P delay offsets and range; physical boundaries U",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "do not change accepted panning",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DLY 1 TIME",
+        "DLY 1 RGN",
+        "DLY 1 LEVEL",
+        "DLY 1 PAN",
+        "REGEN DAMPING"
+      ]
+    },
+    {
+      "rom": 26,
+      "name": "EQ+DELAY LFO",
+      "production_group": "batch05",
+      "source_native_mapping_count": 13,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, right input switch/level, bass FC, EQ trim",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "30-word/ms offset9; rate table; width31*display; feedback anchors"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V 30-word/ms anchors; bounds U",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "capture missing bindings",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DLY TIME L",
+        "DLY TIME R",
+        "LFO RATE",
+        "LFO WIDTH",
+        "L/R LFO",
+        "DELAY REGEN",
+        "DLY CROSS REGEN",
+        "REGEN DAMPING",
+        "R DELAY INPUT",
+        "R OUTPUT LEVEL",
+        "BASS FC",
+        "GAIN",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 27,
+      "name": "VCF+DISTORT",
+      "production_group": "batch06",
+      "source_native_mapping_count": 11,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Pre/post VCF Q, distortion bypass",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "nonlinear gain, envelope timing, scalar FC; Q only two upper anchors; pre-EQ HP unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "trace both Q paths and bypass",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "DIST LEVEL IN",
+        "DIST LEVEL OUT",
+        "PRE-DIST VCF FC",
+        "PRE-DIST VCF Q",
+        "PRE-DIST ENV FOL",
+        "POST-DIST VCF FC",
+        "POST-DIST VCF Q",
+        "POST-DIST ENV FOL",
+        "ATTACK",
+        "RELEASE",
+        "DISTORTION BYPASS",
+        "PRE-EQ HP FC"
+      ]
+    },
+    {
+      "rom": 28,
+      "name": "GUITAR AMP1",
+      "production_group": "batch04",
+      "source_native_mapping_count": 19,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, low-pass FC",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "eight-write 2–15k provisional stable grid; exact EQ/gain tables; high-pass table incomplete"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "extract original eight-word groups",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "PREAMP GAIN",
+        "OUTPUT LEVEL",
+        "TUBE BIAS",
+        "PRE-EQ TRIM",
+        "PRE-EQ HIGH",
+        "PRE-EQ FC",
+        "PRE-EQ GAIN",
+        "PRE-EQ Q",
+        "GATE OFF",
+        "GATE ON",
+        "GATE RELEASE",
+        "HIGH PASS FC",
+        "EQ1 FC",
+        "GAIN",
+        "EQ1 Q",
+        "EQ2 FC",
+        "GAIN",
+        "EQ2 Q",
+        "LOW PASS FC"
+      ]
+    },
+    {
+      "rom": 29,
+      "name": "GUITAR AMP2",
+      "production_group": "batch04",
+      "source_native_mapping_count": 19,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, low-pass FC",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "eight-write 2–15k provisional stable grid; exact EQ/gain tables; high-pass table incomplete"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "extract original eight-word groups",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "PREAMP GAIN",
+        "OUTPUT LEVEL",
+        "TUBE BIAS",
+        "PRE-EQ TRIM",
+        "PRE-EQ HIGH",
+        "PRE-EQ FC",
+        "PRE-EQ GAIN",
+        "PRE-EQ Q",
+        "GATE OFF",
+        "GATE ON",
+        "GATE RELEASE",
+        "HIGH PASS FC",
+        "EQ1 FC",
+        "GAIN",
+        "EQ1 Q",
+        "EQ2 FC",
+        "GAIN",
+        "EQ2 Q",
+        "LOW PASS FC"
+      ]
+    },
+    {
+      "rom": 30,
+      "name": "GUITAR AMP3",
+      "production_group": "batch04",
+      "source_native_mapping_count": 19,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, low-pass FC",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "eight-write 2–15k provisional stable grid; exact EQ/gain tables; high-pass table incomplete"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "extract original eight-word groups",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "PREAMP GAIN",
+        "OUTPUT LEVEL",
+        "PRE-EQ TRIM",
+        "PRE-EQ FC",
+        "PRE-EQ GAIN",
+        "PRE-EQ Q",
+        "EXPANSION RATIO",
+        "THRESHOLD",
+        "GATE OFF",
+        "GATE ON",
+        "GATE RELEASE",
+        "HIGH PASS FC",
+        "EQ1 FC",
+        "GAIN",
+        "EQ1 Q",
+        "EQ2 FC",
+        "GAIN",
+        "EQ2 Q",
+        "LOW PASS FC"
+      ]
+    },
+    {
+      "rom": 31,
+      "name": "SPKR CABINET",
+      "production_group": "batch06",
+      "source_native_mapping_count": 1,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Cabinet variation state (not an extra LCD knob)",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "unresolved",
+        "evidence": "output gain verified anchors only"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": true
+      },
+      "factory_variations": {
+        "status": "unresolved",
+        "named_lcd_choices": 4,
+        "detail": "Four LCD names; hidden cabinet state not restored by gain-only V0.1."
+      },
+      "next_probe": "four hidden coefficient sets; priority physical routing",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "OUTPUT GAIN"
+      ]
+    },
+    {
+      "rom": 32,
+      "name": "TUNABLE SPKR",
+      "production_group": "batch06",
+      "source_native_mapping_count": 11,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, input trim",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "shared mid EQ/Q and dB gain 24/24 combined cross-control observations in final audit (12 dB across ROM31/32/50, 6 mid, 6 Q)"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolate trim binding",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "MID1 FC",
+        "GAIN",
+        "MID1 Q",
+        "INPUT TRIM",
+        "OUTPUT GAIN"
+      ]
+    },
+    {
+      "rom": 33,
+      "name": "EQ+CHOR+DDL",
+      "production_group": "batch01",
+      "source_native_mapping_count": 16,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "EQ trim; B1/phase provisional",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "shared EQ, modulation and delays; width/center coupling"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "verify exact index/offset",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "CHOR RATE",
+        "CHOR WIDTH",
+        "CHORUS CENTER",
+        "L/R LFO",
+        "DLY TIME L",
+        "DLY TIME R",
+        "DELAY REGEN",
+        "ECHOTIME L",
+        "ECHOTIME R",
+        "ECHO LEVEL",
+        "BASS FC",
+        "GAIN",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 34,
+      "name": "EQ+VIBR+DDL",
+      "production_group": "batch01",
+      "source_native_mapping_count": 15,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Left echo time, EQ trim; B2/phase provisional",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "shared EQ/rate, sample-hold and delay anchors"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolate missing controls",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "VIBR RATE",
+        "WIDTH",
+        "L/R LFO",
+        "SAMPLE/HOLD RATE",
+        "DELAY TIME L",
+        "DELAY TIME R",
+        "DELAY FEEDBACK",
+        "ECHOTIME L",
+        "ECHOTIME R",
+        "ECHO LEVEL",
+        "BASS FC",
+        "BASS GAIN",
+        "TREBLE FC",
+        "TREBLE GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 35,
+      "name": "EQ+FLNGR+DDL",
+      "production_group": "standalone",
+      "source_native_mapping_count": 18,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, EQ trim not in current source mapping",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "rate, width, center, feedback, notch, sample/hold and EQ; original tables now available"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "preserve approved V0.3; verify numerical update separately",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "FLANGE RATE",
+        "WIDTH",
+        "FLANGE CENTER",
+        "FLANGE FEEDBACK",
+        "NOTCH DEPTH",
+        "L/R LFO",
+        "SAMPLE/HOLD RATE",
+        "DLY TIME L",
+        "DLY TIME R",
+        "DELAY FEEDBACK",
+        "ECHO TIME L",
+        "ECHO TIME R",
+        "ECHO LEVEL",
+        "BASS FC",
+        "GAIN",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 36,
+      "name": "EQ+TREM+DDL",
+      "production_group": "batch01",
+      "source_native_mapping_count": 16,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "EQ trim",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "shared EQ, tremolo rate/depth, phase and delay anchors"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "verify exact index/offset",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BUS1 DLY AFT TREM",
+        "BUS2 DELAY MIX",
+        "TREM RATE",
+        "DEPTH",
+        "L/R LFO",
+        "SAMPLE/HOLD RATE",
+        "DLY TIME L",
+        "DLY TIME R",
+        "DELAY FEEDBACK",
+        "ECHO TIME L",
+        "ECHO TIME R",
+        "ECHO LEVEL",
+        "BASS FC",
+        "GAIN",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 37,
+      "name": "PHASER+DDL",
+      "production_group": "batch05",
+      "source_native_mapping_count": 10,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, L/R phase",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "rate and sample/hold zero special case; 30-word/ms offset9"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V 30-word/ms anchors; bounds U",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "phase binding; rate/depth raw domain",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "PHASE RATE",
+        "WIDTH",
+        "PHASE CENTER",
+        "PHASER FEEDBACK",
+        "NOTCH DEPTH",
+        "L/R LFO",
+        "SAMPLE/HOLD RATE",
+        "DLY TIME L",
+        "DLY TIME R",
+        "DELAY FEEDBACK"
+      ]
+    },
+    {
+      "rom": 38,
+      "name": "8-VOICE CHOR",
+      "production_group": "batch05",
+      "source_native_mapping_count": 8,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Stereo spread",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "eight oscillator groups at 5/6; master table and multipliers unresolved; delay offsets8/32769"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V 30-word/ms anchors; bounds U",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "trace selector0D, spread",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "LFO RATE",
+        "WIDTH",
+        "STEREO SPREAD",
+        "CHORUS REGEN",
+        "L REGEN TIME",
+        "R REGEN TIME",
+        "DELAY REGEN"
+      ]
+    },
+    {
+      "rom": 39,
+      "name": "PITCH SHIFT",
+      "production_group": "batch05",
+      "source_native_mapping_count": 13,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed; coupled raw pitch/pan behavior incomplete",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "25-entry pitch table; fine interpolation and six quality writes; max-volume pan formula"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "confirm endpoint, raw fine and volume law",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "VC 1 SEMI",
+        "VC 1 FINE",
+        "VC 1 VOL",
+        "VC 1 PAN",
+        "VC 2 SEMI",
+        "VC 2 FINE",
+        "VC 2 VOL",
+        "VC 2 PAN",
+        "QUALITY",
+        "LFO RATE",
+        "WIDTH"
+      ]
+    },
+    {
+      "rom": 40,
+      "name": "PITCH+DDL",
+      "production_group": "batch05",
+      "source_native_mapping_count": 15,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed; coupled raw pitch/pan behavior incomplete",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "distinct 25-entry pitch table; 30-word/ms offset9; signed regeneration; max-volume pan"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "V 30-word/ms anchors; bounds U",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "confirm endpoint, raw fine and volume law",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "VC 1 SEMI",
+        "VC 1 FINE",
+        "VOICE 1 VOL",
+        "VOICE 1 PAN",
+        "VC 2 SEMI",
+        "VC 2 FINE",
+        "VOICE 2 VOL",
+        "VOICE 2 PAN",
+        "DRY LEVEL TO DDL",
+        "DLY TIME L",
+        "DLY TIME R",
+        "DLY MIX",
+        "DLY REGEN"
+      ]
+    },
+    {
+      "rom": 41,
+      "name": "FAST PITCHSH",
+      "production_group": "batch05",
+      "source_native_mapping_count": 10,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "No additional omission confirmed; coupled raw pitch/pan behavior incomplete",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "pitch table/fine interpolation; max-volume pan, rate table"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "confirm raw fine and volume law",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "VOICE 1 FINE",
+        "VOICE 1 VOL",
+        "VOICE 1 PAN",
+        "VOICE 2 FINE",
+        "VOICE 2 VOL",
+        "VOICE 2 PAN",
+        "LFO RATE",
+        "WIDTH"
+      ]
+    },
+    {
+      "rom": 42,
+      "name": "EQ+CMPRESSOR",
+      "production_group": "standalone",
+      "source_native_mapping_count": 12,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "EQ trim",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "ratio table and shared threshold/timing/EQ; endpoint and raw conversions"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "protect listening-approved candidate",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "COMP GAIN",
+        "COMP RATIO",
+        "COMP THRESHOLD",
+        "COMP ATTACK",
+        "COMP RELEASE",
+        "GATE OFF",
+        "GATE ON",
+        "GATE RELEASE",
+        "BASS FC",
+        "GAIN",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 43,
+      "name": "EXPANDER",
+      "production_group": "batch04",
+      "source_native_mapping_count": 10,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Expansion ratio, low-pass FC",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "threshold coupled reciprocal; timing; LP destination unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolate ratio and LP; detector route",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "EXPANSION RATIO",
+        "THRESHOLD",
+        "ATTACK TIME",
+        "RELEASE TIME",
+        "HOLD TIME",
+        "EQ GAIN",
+        "HIGH PASS FC",
+        "LOW PASS FC",
+        "TRIGGER MASK",
+        "TRIGGER TIME",
+        "MASK THRESHOLD",
+        "OUTPUT GAIN"
+      ]
+    },
+    {
+      "rom": 44,
+      "name": "KEYED EXPNDR",
+      "production_group": "batch04",
+      "source_native_mapping_count": 12,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Expansion ratio; external key path",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "threshold coupled reciprocal; LP/HP anchors; mix sine table"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": true
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolated detector routing, ratio and full filter table",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "EXPANSION RATIO",
+        "THRESHOLD",
+        "ATTACK TIME",
+        "RELEASE TIME",
+        "HOLD TIME",
+        "EQ GAIN",
+        "HIGH PASS FC",
+        "LOW PASS FC",
+        "TRIGGER MASK",
+        "TRIGGER TIME",
+        "MASK THRESHOLD",
+        "OUTPUT MIX",
+        "OUTPUT GAIN"
+      ]
+    },
+    {
+      "rom": 45,
+      "name": "INVRS EXPNDR",
+      "production_group": "batch04",
+      "source_native_mapping_count": 8,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Gate off/on, EQ trim",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "expansion ratio candidate; shared threshold/timing/EQ"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolate gate/trim bindings",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "EXPANSION RATIO",
+        "THRESHOLD",
+        "ATTACK TIME",
+        "RELEASE TIME",
+        "GATE OFF",
+        "GATE ON",
+        "BASS FC",
+        "GAIN",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 46,
+      "name": "DE-ESSER",
+      "production_group": "batch04",
+      "source_native_mapping_count": 18,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "High-pass FC; bass destination provisional",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "HP A0 at 8k strongly inferred, signed-bit crossing; EQ/gain/ratio"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolated HP edit and endpoint",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "OUTPUT GAIN",
+        "COMP RATIO",
+        "THRESHOLD",
+        "ATTACK TIME",
+        "RELEASE TIME",
+        "GATE OFF",
+        "GATE ON",
+        "HIGH PASS FC",
+        "BASS FC",
+        "GAIN",
+        "MID1 FC",
+        "GAIN",
+        "MID1 Q",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 47,
+      "name": "DUCKER",
+      "production_group": "batch04",
+      "source_native_mapping_count": 16,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "Ratio, gate-off, high-pass, EQ trim; external detector path",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "HP A0 isolated 4/5Hz; shared mix sine table, EQ/gain/timing"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": true
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "ratio/gate/trim and physical key routing",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "OUTPUT GAIN",
+        "OUTPUT MIX",
+        "COMP RATIO",
+        "THRESHOLD",
+        "ATTACK TIME",
+        "RELEASE TIME",
+        "GATE OFF",
+        "GATE ON",
+        "BASS FC",
+        "GAIN",
+        "MID1 FC",
+        "GAIN",
+        "MID1 Q",
+        "TREBLE FC",
+        "GAIN",
+        "HIGH PASS FC",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 48,
+      "name": "RUMBLE FILTR",
+      "production_group": "batch04",
+      "source_native_mapping_count": 4,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, low-pass FC",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "HP GPR67 anchors; low-pass destination unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolate LP and bus path",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "HIGH PASS FC",
+        "LOW PASS FC",
+        "FILTER GAIN"
+      ]
+    },
+    {
+      "rom": 49,
+      "name": "PARAM EQ",
+      "production_group": "batch04",
+      "source_native_mapping_count": 10,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "EQ trim",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "exact shared EQ tables and Q; trim binding unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Production handoff uses validated/provisional package path; original physical routing not independently certified in this report.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolated trim",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "BASS FC",
+        "GAIN",
+        "MID1 FC",
+        "GAIN",
+        "MID1 Q",
+        "TREBLE FC",
+        "GAIN",
+        "EQ TRIM"
+      ]
+    },
+    {
+      "rom": 50,
+      "name": "VAN DER POL",
+      "production_group": "batch06",
+      "source_native_mapping_count": 2,
+      "native_completeness": {
+        "status": "provisional",
+        "known_gaps": "B1, low-pass FC",
+        "inventory_note": "Legacy registry is grouped and incomplete for some inherited controls; counts are production source arrays, not verified original completeness."
+      },
+      "coefficients": {
+        "status": "provisional",
+        "evidence": "HP GPR67 and filter gain anchors; LP destination unresolved"
+      },
+      "firmware_processing": {
+        "status": "unresolved",
+        "detail": "No separate CPU loop established by this report; presence/absence not certified."
+      },
+      "dsp_timing": {
+        "status": "provisional",
+        "detail": "Catalog snapshot only; actual asset clock and END/DRAM not independently checked in this pass.",
+        "catalog_active_words": 89,
+        "catalog_rate_hz": 29761.895,
+        "catalog_not_authoritative": true
+      },
+      "routing": {
+        "status": "unresolved",
+        "detail": "Slot routing.json explicitly null for physical pairs and signal flow; no original routing proof.",
+        "priority": false
+      },
+      "factory_variations": {
+        "status": "provisional",
+        "named_lcd_choices": 4,
+        "detail": "LCD display defaults available; complete raw/hidden state and routing deltas not verified."
+      },
+      "next_probe": "isolate LP and bus path",
+      "hardware_test": "Verify the actual versioned build in host, bypass/wet, mapped controls, presets, routing where applicable; no new listening approval inferred.",
+      "inventory_labels": [
+        "VAR",
+        "HIGH PASS FC",
+        "LOW PASS FC",
+        "FILTER GAIN"
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "priority": 1,
+      "category": "CPU side",
+      "roms": [
+        9,
+        11,
+        12,
+        13
+      ],
+      "request": "Trace original periodic caller/cadence, raw state and modulation operands; target vs retained state, initialization and switch transitions. ROM09 compare 6773895 lattice; ROM12 compare bf844a6 shift; ROM13 range input and ROM11 transient."
+    },
+    {
+      "priority": 2,
+      "category": "Filters",
+      "roms": [
+        12,
+        27,
+        28,
+        29,
+        30,
+        43,
+        46,
+        47,
+        48,
+        50
+      ],
+      "request": "Complete original guitar eight-write table; isolate ROM43/48/50 LP, ROM46 HP; complete shared HP/LP legal tables; VCF Q 1–25 both families and bypass. Do not extrapolate two-point Q candidates."
+    },
+    {
+      "priority": 3,
+      "category": "Pitch/modulation",
+      "roms": [
+        26,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "request": "Read remaining pan sine 44 words, volume intermediate operands, exact pitch raw/endpoint; ROM38 selector0D master/multipliers/spread; remaining right input/level/B1/phase and EQ trim."
+    },
+    {
+      "priority": 4,
+      "category": "Timing",
+      "roms": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "request": "Inspect actual private provider manifest/END, count execution cycles, physical sample rate vs address slope; DRAM partition and legal max; ROM02 four defaults."
+    },
+    {
+      "priority": 5,
+      "category": "Routing/variations",
+      "roms": [
+        4,
+        5,
+        14,
+        15,
+        16,
+        18,
+        19,
+        25,
+        31,
+        44,
+        47
+      ],
+      "request": "Existing isolated serial captures first; map input/output pairs, wet/dry, B1/B2 and key routes; ROM31 four hidden initialized/settled sets. Expand across all slots incrementally, not generic all-50 resweep."
+    },
+    {
+      "priority": 6,
+      "category": "Remaining controls",
+      "roms": [
+        1,
+        7,
+        12,
+        13,
+        17,
+        19,
+        21,
+        23,
+        25,
+        26,
+        32,
+        34,
+        35,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "request": "See per-ROM missing controls; confirm ROM23 REFL2; ROM19 B1/diffusion, ROM21 retrigger; trim/gate/ratio/delay/pan gaps. Preserve approved releases."
+    }
+  ]
+}
