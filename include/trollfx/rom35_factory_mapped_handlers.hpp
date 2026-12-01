@@ -11,6 +11,7 @@
 #include "trollfx/rom10_mix_coefficients.hpp"
 #include "trollfx/rom35_variation_defaults.hpp"
 #include <array>
+#include <cmath>
 namespace trollfx::es5510::rom35 {
 using Write=ParameterPoint::RegisterWrite;
 template<std::uint8_t Gpr>
@@ -78,18 +79,98 @@ inline bool encode_rate(std::int32_t v,Write* out,std::size_t cap,std::size_t& n
     n=1; return true;
 }
 static_assert(kPreviewRate[31]==0x145 && kPreviewRate[32]==0x15d);
+// V0.3 listening-only estimates, not recovered full-domain firmware laws.
+// ROM33/34/35 echo 0/1; ROM36 echo 70/71 (same selector and GPR).
+// Piecewise interpolation in the integer coefficient domain, with a
+// provisional unity endpoint. Never exceed positive signed Q1.23 range.
+inline bool encode_echo_level(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    n=0; if(!out || !cap || v<0 || v>99) return false;
+    constexpr int x[]={0,1,70,71,99};
+    constexpr unsigned y[]={0,0x000b,0x2c21,0x2d6b,0x7fff};
+    unsigned word=0;
+    if(v<=1) word=y[v];
+    else if(v<=70) {
+        // Curved transition, exact at the captured endpoints.
+        const unsigned t=static_cast<unsigned>(v-1);
+        word=y[1]+((y[2]-y[1])*t*t+2380u)/4761u;
+    } else {
+        const int i=v<=71?2:3;
+        const unsigned d=static_cast<unsigned>(x[i+1]-x[i]);
+        word=y[i]+((y[i+1]-y[i])*static_cast<unsigned>(v-x[i])+d/2)/d;
+    }
+    out[0]={0x8a,word<<8}; n=1; return true;
+}
+// Shared selector 09, coupled WIDTH/CENTER. Matches width 4->5 and
+// center 1->2 committed values, but not all reverse/pre-edit states.
+// Bounds retain a nonnegative center offset; no claim of original law.
+inline bool encode_width_center(std::int32_t width,std::int32_t center,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    n=0; if(!out || cap<3 || width<0 || width>99 || center<0 || center>99) return false;
+    const auto w=static_cast<std::uint32_t>(8*width+17)<<8;
+    const auto c=w+(static_cast<std::uint32_t>(center?16*center-1:0)<<8);
+    out[0]={0x8d,w}; out[1]={0x6a,c}; out[2]={0x6b,(c+0xe31d00u)&0xffffffu};
+    n=3; return true;
+}
+inline bool encode_center_width(std::int32_t center,std::int32_t width,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    return encode_width_center(width,center,out,cap,n);
+}
+inline bool encode_notch(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    n=0; if(!out || !cap || v< -99 || v>99) return false;
+    const auto mag=(static_cast<unsigned>(v<0?-v:v)*128u+99u)/100u;
+    const auto b=static_cast<unsigned>(v<0?-static_cast<int>(mag):static_cast<int>(mag))&255u;
+    out[0]={0x99,b*0x010101u}; n=1; return true;
+}
+inline bool encode_sample_hold(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    n=0; if(!out || !cap || v<0 || v>100) return false;
+    // Exact OFF and first enabled point. Reuse the preview rate curve
+    // as an unverified positive-domain estimate.
+    out[0]={0x98,v==0?0x7fffffu:static_cast<unsigned>(kPreviewRate[static_cast<std::size_t>(v-1)])};
+    n=1; return true;
+}
+// Approximate shelving coefficient curves, anchored at observed points.
+// No original firmware frequency or gain table has been recovered.
+inline bool encode_bass_fc(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    n=0; if(!out || cap<2 || v<0 || v>1000) return false;
+    const int x[]={0,100,101,120,121,193,194,200,201,500,501,1000};
+    const unsigned y[]={0x7fffff,0x7d5e06,0x7d574a,0x7cd74f,0x7cd092,0x7aeb97,0x7ae4da,0x7abc70,0x7ab5b4,0x732964,0x7322fe,0x67a000};
+    std::size_t i=0; while(i+1<11 && v>x[i+1]) ++i;
+    const auto d=static_cast<unsigned>(x[i+1]-x[i]);
+    const auto a=y[i]-static_cast<unsigned>((static_cast<std::uint64_t>(y[i]-y[i+1])*(v-x[i])+d/2)/d);
+    out[0]={0x57,a}; out[1]={0x58,(0u-a)&0xffffffu}; n=2; return true;
+}
+inline bool encode_treble_fc(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    n=0; if(!out || cap<2 || v<1 || v>15) return false;
+    const auto a=v==1?0x677995u:v==2?0x52d1d1u:static_cast<unsigned>(std::llround(0x52d1d1u*std::pow(0x52d1d1u/double(0x677995u),v-2)));
+    out[0]={0x67,a}; out[1]={0x68,(0u-a)&0xffffffu}; n=2; return true;
+}
+template<bool Treble>
+inline bool encode_eq_gain(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
+    n=0; if(!out || cap<(Treble?2u:1u) || v< -48 || v>24) return false;
+    const auto a=v==0?0x8000u:v==1?0x8f00u:static_cast<unsigned>(std::llround(128.0*std::pow(10.0,v/20.0)))<<8;
+    out[0]={Treble?0x65:0x56,a};
+    if(Treble) out[1]={0x66,(0u-a)&0xffffffu};
+    n=Treble?2:1; return true;
+}
 // Stable ordering for this experimental mapped candidate. Do not insert
 // additional controls ahead of these when expanding the VST parameter list.
-inline constexpr std::array<FactoryMappedParameter,9> kMappings{{
-    {"dly_time_l","D Time L","ms",0,1500,300,nullptr,0,&encode_time<0x34>},
-    {"dly_time_r","D Time R","ms",0,1500,300,nullptr,0,&encode_time<0x47>},
-    {"echo_time_l","E Time L","ms",0,1500,300,nullptr,0,&encode_time<0x4a>},
-    {"echo_time_r","E Time R","ms",0,1500,300,nullptr,0,&encode_time<0x4b>},
-    {"delay_feedback","D FB","",-99,99,0,nullptr,0,&encode_feedback<0x89>},
-    {"flange_feedback","F FB","",-99,99,-35,nullptr,0,&encode_feedback<0x96>},
+inline constexpr std::array<FactoryMappedParameter,18> kMappings{{
+    {"dly_time_l","Delay Time L","ms",0,1500,300,nullptr,0,&encode_time<0x34>},
+    {"dly_time_r","Delay Time R","ms",0,1500,300,nullptr,0,&encode_time<0x47>},
+    {"echo_time_l","Echo Time L","ms",0,1500,300,nullptr,0,&encode_time<0x4a>},
+    {"echo_time_r","Echo Time R","ms",0,1500,300,nullptr,0,&encode_time<0x4b>},
+    {"delay_feedback","Delay Feedback","",-99,99,0,nullptr,0,&encode_feedback<0x89>},
+    {"flange_feedback","Flange Feedback","",-99,99,-35,nullptr,0,&encode_feedback<0x96>},
     {"lr_lfo_phase","L/R LFO","",0,1,0,nullptr,0,&encode_phase},
     {"bus2_mix","Bus 2 Mix","",0,99,90,nullptr,0,&encode_bus2_mix},
-    {"flange_rate","F Rate (preview)","",0,99,31,nullptr,0,&encode_rate}
+    {"flange_rate","Flange Rate (preview)","",0,99,31,nullptr,0,&encode_rate},
+    {"echo_level","Echo Level (preview)","",0,99,0,nullptr,0,&encode_echo_level},
+    {"width","Width (preview)","",0,99,4,nullptr,0,nullptr,nullptr,&encode_width_center,"flange_center"},
+    {"flange_center","Flange Center (preview)","",0,99,1,nullptr,0,nullptr,nullptr,&encode_center_width,"width"},
+    {"notch_depth","Notch Depth (preview)","",-99,99,-99,nullptr,0,&encode_notch},
+    {"sample_hold_rate","Sample Hold Rate (preview)","",0,100,0,nullptr,0,&encode_sample_hold},
+    {"bass_fc","Bass FC (preview)","Hz",0,1000,500,nullptr,0,&encode_bass_fc},
+    {"bass_gain","Bass Gain (preview)","dB",-48,24,0,nullptr,0,&encode_eq_gain<false>},
+    {"treble_fc","Treble FC (preview)","kHz",1,15,1,nullptr,0,&encode_treble_fc},
+    {"treble_gain","Treble Gain (preview)","dB",-48,24,0,nullptr,0,&encode_eq_gain<true>}
 }};
 constexpr bool defaultsMatch() noexcept {
     for(const auto& m:kMappings) {
