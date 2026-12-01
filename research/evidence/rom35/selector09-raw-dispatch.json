@@ -1,0 +1,236 @@
+{
+  "schema": "asr10-rom35-selector09-raw-dispatch-evidence-v1",
+  "provenance": {
+    "private_source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-pilot.log",
+    "sha256": "bed95ccaa87556a8b6378a7934c2be67106820e574ceead44ec52ea01bfc84e1",
+    "variation": 1,
+    "control": "BASS FC",
+    "directions": "up 500\u2192501 and down 501\u2192500",
+    "scope": "Local emulator CPU trace excerpts, not exported ROM bytes."
+  },
+  "known_selector_table": {
+    "selector": "0x09",
+    "dispatch_pc": "0x0071c2",
+    "selector_table_base": "0x00008048",
+    "handler_target": "0xfff97a0a",
+    "a3_plus8_descriptor_word": "0x0900123c",
+    "descriptor_bytes": [
+      "0x09",
+      "0x00",
+      "0x12",
+      "0x3c"
+    ],
+    "caveat": "Descriptor field semantics are intentionally not inferred here."
+  },
+  "dispatch_and_handler_trace_lines": [
+    "ESP_PARAM_DISPATCH group=30 dispatch=58 cycles=1609013374 frame=3115548 pc=0071c2 a3=02b7a6 a3p8=0900123c selector=09 table_target=fff97a0a a6=02b9fa sp=001df8 stack_return=00005a18 state=01:f5:00:01:00:00:0b:00 d=00000000:00000000:000003e8:00000002:00000014:00000002:00000000:00000001 a=fff825a9:0002b600:ffff8810:0002b7a6:0000150c:ffff8a34:0002b9fa:00001df8",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=1 cycles=1609013374 pc=0071c2 kind=read region=ram_fast addr=0071c4 size=2 before=00000008 value=00000008",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=2 cycles=1609013406 pc=0071c8 kind=read region=ram addr=02b7ae size=1 before=00000009 value=00000009",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=3 cycles=1609013406 pc=0071cc kind=read region=ram_fast addr=0071ce size=2 before=0000001e value=0000001e",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=4 cycles=1609013438 pc=0071d4 kind=read region=ram_fast addr=0071d6 size=2 before=00008048 value=00008048",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=5 cycles=1609013438 pc=0071d8 kind=read region=ram_fast addr=0071da size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=6 cycles=1609013438 pc=0071d8 kind=read region=ram_fast addr=ff806c size=4 before=fff97a0a value=fff97a0a",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=7 cycles=1609013474 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+    "ESP_PARAM_HANDLER group=30 dispatch=58 cycles=1609013474 pc=fff97a0a target=f97a0a d=00000024:00000000:000003e8:00000002:00000014:00000002:00000000:00000001 a=fff97a0a:0002b600:0002b7af:0002b7a6:0000150c:ffff8a34:0002b9fa:00001df4",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=8 cycles=1609013474 pc=f97a0c kind=read region=rom_fast addr=f97a0e size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=9 cycles=1609013512 pc=f97a12 kind=read region=rom_fast addr=f97a14 size=2 before=00000001 value=00000001",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=10 cycles=1609013512 pc=f97a1a kind=read region=rom_fast addr=f97a1c size=2 before=00000063 value=00000063",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=11 cycles=1609013512 pc=f97a1a kind=read region=ram addr=02b663 size=1 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=12 cycles=1609013544 pc=f97a20 kind=read region=rom_fast addr=f97a22 size=2 before=0000002e value=0000002e",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=13 cycles=1609013544 pc=f97a20 kind=read region=ram_fast addr=02b62e size=2 before=000003e4 value=000003e4",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=14 cycles=1609013544 pc=f97a26 kind=read region=rom_fast addr=f97a28 size=2 before=00001488 value=00001488",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=15 cycles=1609013576 pc=02b7b0 kind=read region=ram_fast addr=02b7b2 size=2 before=00000057 value=00000057",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=16 cycles=1609013576 pc=02b7b4 kind=read region=ram_fast addr=02b7b6 size=2 before=0000048c value=0000048c",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=17 cycles=1609013576 pc=02b7b4 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7b8",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=18 cycles=1609013610 pc=02bc42 kind=read region=ram_fast addr=02bc44 size=4 before=fffb600e value=fffb600e",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=19 cycles=1609013610 pc=02bc4a kind=read region=ram_fast addr=02b9fa size=2 before=000001f5 value=000001f5",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=20 cycles=1609013610 pc=02bc4c kind=read region=ram_fast addr=02bc4e size=2 before=0000ff4c value=0000ff4c",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=21 cycles=1609013610 pc=02bc4c kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bc50",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=22 cycles=1609013652 pc=02bb9a kind=read region=ram_fast addr=02bb9c size=2 before=00001800 value=00001800",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=23 cycles=1609013652 pc=02bb9a kind=write region=ram addr=001dee size=2 before=0000b9f8 value=00000014",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=24 cycles=1609013652 pc=02bb9a kind=write region=ram addr=001dec size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=25 cycles=1609013652 pc=02bb9a kind=write region=ram addr=001dea size=2 before=00000020 value=00000002",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=26 cycles=1609013652 pc=02bb9a kind=write region=ram addr=001de8 size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=27 cycles=1609013652 pc=02bb9e kind=read region=ram_fast addr=02bba0 size=2 before=00004000 value=00004000",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=28 cycles=1609013652 pc=02bb9e kind=write region=ram addr=001de6 size=2 before=00009a54 value=00000057",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=29 cycles=1609013652 pc=02bb9e kind=write region=ram addr=001de4 size=2 before=0000fff8 value=00000000",
+    "ESP_PARAM_MEM group=30 dispatch=58 event=30 cycles=1609013728 pc=02bbb0 kind=read region=rom addr=fb6011 size=1 before=00000079 value=00000079",
+    "ESP_PARAM_HOST_REQUEST group=30 dispatch=58 event=27636 cycles=1609014630 frame=3115550 pc=fff97792 caller=fff97694 source=A0_GPR reg=57 before=732964 requested=7322fe",
+    "ESP_PARAM_REGISTER_COMMIT group=30 dispatch=58 event=27636 cycles=1609014630 dsp_frame=3115550 pc=fff97792 reg=57 old=732964 new=7322fe changed=1",
+    "ESP_PARAM_DSP_USE group=30 dispatch=58 commit_event=27636 generation=2 cycles=1609014870 frame=3115551 dsp_pc=06 reg=57 role=mac_right commit_value=7322fe used_value=7322fe value_match=1",
+    "ESP_PARAM_HOST_REQUEST group=30 dispatch=58 event=27637 cycles=1609017078 frame=3115555 pc=fff97792 caller=fff97694 source=A0_GPR reg=58 before=8cd69c requested=8cdd02",
+    "ESP_PARAM_REGISTER_COMMIT group=30 dispatch=58 event=27637 cycles=1609017078 dsp_frame=3115555 pc=fff97792 reg=58 old=8cd69c new=8cdd02 changed=1",
+    "ESP_PARAM_DSP_USE group=30 dispatch=58 commit_event=27637 generation=2 cycles=1609017582 frame=3115556 dsp_pc=05 reg=58 role=mac_right commit_value=8cdd02 used_value=8cdd02 value_match=1",
+    "ESP_PARAM_DISPATCH group=31 dispatch=59 cycles=1613369602 frame=3123651 pc=0071c2 a3=02b7a6 a3p8=0900123c selector=09 table_target=fff97a0a a6=02b9fa sp=001df8 stack_return=00005a18 state=01:f4:00:01:00:00:0b:00 d=00000000:00000000:000003e8:00000002:00000014:00000002:00000000:ffffffff a=fff825a9:0002b600:ffff8810:0002b7a6:0000150c:ffff8a34:0002b9fa:00001df8",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=1 cycles=1613369602 pc=0071c2 kind=read region=ram_fast addr=0071c4 size=2 before=00000008 value=00000008",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=2 cycles=1613369634 pc=0071c8 kind=read region=ram addr=02b7ae size=1 before=00000009 value=00000009",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=3 cycles=1613369634 pc=0071cc kind=read region=ram_fast addr=0071ce size=2 before=0000001e value=0000001e",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=4 cycles=1613369666 pc=0071d4 kind=read region=ram_fast addr=0071d6 size=2 before=00008048 value=00008048",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=5 cycles=1613369666 pc=0071d8 kind=read region=ram_fast addr=0071da size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=6 cycles=1613369666 pc=0071d8 kind=read region=ram_fast addr=ff806c size=4 before=fff97a0a value=fff97a0a",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=7 cycles=1613369702 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+    "ESP_PARAM_HANDLER group=31 dispatch=59 cycles=1613369702 pc=fff97a0a target=f97a0a d=00000024:00000000:000003e8:00000002:00000014:00000002:00000000:ffffffff a=fff97a0a:0002b600:0002b7af:0002b7a6:0000150c:ffff8a34:0002b9fa:00001df4",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=8 cycles=1613369702 pc=f97a0c kind=read region=rom_fast addr=f97a0e size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=9 cycles=1613369740 pc=f97a12 kind=read region=rom_fast addr=f97a14 size=2 before=00000001 value=00000001",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=10 cycles=1613369740 pc=f97a1a kind=read region=rom_fast addr=f97a1c size=2 before=00000063 value=00000063",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=11 cycles=1613369740 pc=f97a1a kind=read region=ram addr=02b663 size=1 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=12 cycles=1613369772 pc=f97a20 kind=read region=rom_fast addr=f97a22 size=2 before=0000002e value=0000002e",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=13 cycles=1613369772 pc=f97a20 kind=read region=ram_fast addr=02b62e size=2 before=000003e4 value=000003e4",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=14 cycles=1613369772 pc=f97a26 kind=read region=rom_fast addr=f97a28 size=2 before=00001488 value=00001488",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=15 cycles=1613369804 pc=02b7b0 kind=read region=ram_fast addr=02b7b2 size=2 before=00000057 value=00000057",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=16 cycles=1613369804 pc=02b7b4 kind=read region=ram_fast addr=02b7b6 size=2 before=0000048c value=0000048c",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=17 cycles=1613369804 pc=02b7b4 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7b8",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=18 cycles=1613369838 pc=02bc42 kind=read region=ram_fast addr=02bc44 size=4 before=fffb600e value=fffb600e",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=19 cycles=1613369838 pc=02bc4a kind=read region=ram_fast addr=02b9fa size=2 before=000001f4 value=000001f4",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=20 cycles=1613369838 pc=02bc4c kind=read region=ram_fast addr=02bc4e size=2 before=0000ff4c value=0000ff4c",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=21 cycles=1613369838 pc=02bc4c kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bc50",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=22 cycles=1613369880 pc=02bb9a kind=read region=ram_fast addr=02bb9c size=2 before=00001800 value=00001800",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=23 cycles=1613369880 pc=02bb9a kind=write region=ram addr=001dee size=2 before=0000b9f8 value=00000014",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=24 cycles=1613369880 pc=02bb9a kind=write region=ram addr=001dec size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=25 cycles=1613369880 pc=02bb9a kind=write region=ram addr=001dea size=2 before=0000603f value=00000002",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=26 cycles=1613369880 pc=02bb9a kind=write region=ram addr=001de8 size=2 before=000001b6 value=00000000",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=27 cycles=1613369880 pc=02bb9e kind=read region=ram_fast addr=02bba0 size=2 before=00004000 value=00004000",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=28 cycles=1613369880 pc=02bb9e kind=write region=ram addr=001de6 size=2 before=000081f4 value=00000057",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=29 cycles=1613369880 pc=02bb9e kind=write region=ram addr=001de4 size=2 before=0000fff8 value=00000000",
+    "ESP_PARAM_MEM group=31 dispatch=59 event=30 cycles=1613369956 pc=02bbb0 kind=read region=rom addr=fb6011 size=1 before=00000079 value=00000079",
+    "ESP_PARAM_HOST_REQUEST group=31 dispatch=59 event=27638 cycles=1613370854 frame=3123653 pc=fff97792 caller=fff97694 source=A0_GPR reg=57 before=7322fe requested=732964",
+    "ESP_PARAM_REGISTER_COMMIT group=31 dispatch=59 event=27638 cycles=1613370854 dsp_frame=3123653 pc=fff97792 reg=57 old=7322fe new=732964 changed=1",
+    "ESP_PARAM_DSP_USE group=31 dispatch=59 commit_event=27638 generation=3 cycles=1613371062 frame=3123654 dsp_pc=06 reg=57 role=mac_right commit_value=732964 used_value=732964 value_match=1",
+    "ESP_PARAM_HOST_REQUEST group=31 dispatch=59 event=27639 cycles=1613372282 frame=3123656 pc=fff97792 caller=fff97694 source=A0_GPR reg=58 before=8cdd02 requested=8cd69c",
+    "ESP_PARAM_REGISTER_COMMIT group=31 dispatch=59 event=27639 cycles=1613372282 dsp_frame=3123656 pc=fff97792 reg=58 old=8cdd02 new=8cd69c changed=1",
+    "ESP_PARAM_DSP_USE group=31 dispatch=59 commit_event=27639 generation=3 cycles=1613372652 frame=3123657 dsp_pc=05 reg=58 role=mac_right commit_value=8cd69c used_value=8cd69c value_match=1"
+  ],
+  "correlated_panel_transactions": [
+    {
+      "transaction_id": 29,
+      "control_label": "BASS FC",
+      "direction": "up",
+      "panel_before": "BASS FC=500  GAIN=+0  ",
+      "panel_after": "BASS FC=501  GAIN=+0  ",
+      "dispatches": [
+        {
+          "dispatch": 58,
+          "pc": "0x0071c2",
+          "selector": "0x09",
+          "table_target": "0xfff97a0a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 58,
+          "handler_pc": "0xf97a0a"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x57",
+          "before": "0x732964",
+          "requested": "0x7322fe"
+        },
+        {
+          "register": "0x58",
+          "before": "0x8cd69c",
+          "requested": "0x8cdd02"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x732964",
+          "new": "0x7322fe",
+          "changed": true
+        },
+        {
+          "register": "0x58",
+          "old": "0x8cd69c",
+          "new": "0x8cdd02",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x06",
+          "register": "0x57",
+          "role": "mac_right",
+          "commit_value": "0x7322fe",
+          "used_value": "0x7322fe",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x05",
+          "register": "0x58",
+          "role": "mac_right",
+          "commit_value": "0x8cdd02",
+          "used_value": "0x8cdd02",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "transaction_id": 30,
+      "control_label": "BASS FC",
+      "direction": "down",
+      "panel_before": "BASS FC=501  GAIN=+0  ",
+      "panel_after": "BASS FC=500  GAIN=+0  ",
+      "dispatches": [
+        {
+          "dispatch": 59,
+          "pc": "0x0071c2",
+          "selector": "0x09",
+          "table_target": "0xfff97a0a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 59,
+          "handler_pc": "0xf97a0a"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x57",
+          "before": "0x7322fe",
+          "requested": "0x732964"
+        },
+        {
+          "register": "0x58",
+          "before": "0x8cdd02",
+          "requested": "0x8cd69c"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x7322fe",
+          "new": "0x732964",
+          "changed": true
+        },
+        {
+          "register": "0x58",
+          "old": "0x8cdd02",
+          "new": "0x8cd69c",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x06",
+          "register": "0x57",
+          "role": "mac_right",
+          "commit_value": "0x732964",
+          "used_value": "0x732964",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x05",
+          "register": "0x58",
+          "role": "mac_right",
+          "commit_value": "0x8cd69c",
+          "used_value": "0x8cd69c",
+          "value_match": true
+        }
+      ]
+    }
+  ],
+  "trace_interpretation_limit": "The local trace captures dispatch registers, handler PC, instruction immediates, RAM/ROM accesses, and committed GPR requests. No separate operation-descriptor schema or semantic labels for all A3+8 bytes are asserted."
+}
