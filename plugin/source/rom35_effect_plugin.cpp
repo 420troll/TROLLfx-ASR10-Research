@@ -25,10 +25,11 @@ using namespace Steinberg::Vst;
 using generated_factory_mapping::kMappings;
 constexpr ParamID kMix=0, kBypass=1, kMappedBase=2;
 constexpr ParamID kInputRoute=kMappedBase+static_cast<ParamID>(kMappings.size());
-constexpr int32 kCount=static_cast<int32>(kInputRoute+1);
+constexpr ParamID kVariation=kInputRoute+1;
+constexpr int32 kCount=static_cast<int32>(kVariation+1);
 constexpr std::array<std::uint8_t,3> kInputPorts{{0,2,3}};
-constexpr int32 kStateMagic=0x52333531; // R351
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2735,0x35C1A702);
+constexpr int32 kStateMagic=0x52333533; // R353
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2735,0x35C1A703);
 
 class Rom35Effect final : public SingleComponentEffect {
 public:
@@ -67,6 +68,12 @@ public:
         route->appendString(STR16("SER2"));
         route->appendString(STR16("SER3"));
         parameters.addParameter(route);
+        auto* variation=new StringListParameter(STR16("Variation (partial)"),kVariation,nullptr,
+            ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+        for(const auto* name:trollfx::es5510::rom35::kVariationNames) {
+            String128 label{}; UString(label,128).fromAscii(name); variation->appendString(label);
+        }
+        parameters.addParameter(variation);
         provider_.reset(new FactoryPackageProvider(make_factory_provider()));
         if(!provider_->package() || !controller_.prepare(*provider_->package(),48000.0)) return kResultFalse;
         applyAll();
@@ -92,17 +99,20 @@ public:
     }
     tresult PLUGIN_API process(ProcessData& d) SMTG_OVERRIDE {
         if(auto* changes=d.inputParameterChanges) {
+            for(int pass=0;pass<2;++pass)
             for(int32 i=0;i<changes->getParameterCount();++i) {
                 auto* q=changes->getParameterData(i);
-                if(!q || q->getPointCount()<=0 || q->getParameterId()>=static_cast<ParamID>(kCount)) continue;
+                if(!q || q->getPointCount()<=0 || q->getParameterId()>=static_cast<ParamID>(kCount) || ((q->getParameterId()==kVariation)!=(pass==0))) continue;
                 int32 offset=0; ParamValue v=0;
                 if(q->getPoint(q->getPointCount()-1,offset,v)==kResultOk && std::isfinite(v)) {
                     v=std::clamp(v,0.0,1.0);
                     setParamNormalized(q->getParameterId(),v);
-                    apply(q->getParameterId(),v);
+                    if(q->getParameterId()==kVariation) recallVariation(v);
+                    else apply(q->getParameterId(),v);
                 }
             }
         }
+        publishVariation(d.outputParameterChanges);
         if(d.numSamples<=0 || d.numOutputs<1 || !d.outputs ||
             d.outputs[0].numChannels<2 || !d.outputs[0].channelBuffers32) return kResultOk;
         float* out[2]{d.outputs[0].channelBuffers32[0],d.outputs[0].channelBuffers32[1]};
@@ -128,7 +138,7 @@ public:
     }
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE {
         IBStreamer s(state,kLittleEndian); int32 magic=0,count=0;
-        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||(count!=kCount&&count!=2&&count!=9&&count!=10)) return kResultFalse;
+        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||count!=kCount) return kResultFalse;
         std::array<double,kCount> values{};
         values[kMix]=0.35;
         values[kBypass]=0.0;
@@ -151,6 +161,29 @@ public:
     }
     REFCOUNT_METHODS(SingleComponentEffect)
 private:
+    void recallVariation(ParamValue v) noexcept {
+        const auto next=static_cast<std::size_t>(std::llround(v*3.0));
+        for(std::size_t i=0;i<kMappings.size();++i) {
+            const auto& m=kMappings[i];
+            const auto value=trollfx::es5510::rom35::variationDefault(next,m.id);
+            const auto id=kMappedBase+static_cast<ParamID>(i);
+            const auto normalized=double(value-m.minimum)/double(m.maximum-m.minimum);
+            setParamNormalized(id,normalized);
+            controller_.setParameter(m.id,value);
+        }
+        variation_pending_=true;
+    }
+    void publishVariation(IParameterChanges* changes) noexcept {
+        if(!variation_pending_ || !changes) return;
+        bool complete=true;
+        for(std::size_t i=0;i<kMappings.size();++i) {
+            const auto id=kMappedBase+static_cast<ParamID>(i);
+            int32 qi=0,pi=0;
+            auto* q=changes->addParameterData(id,qi);
+            if(!q || q->addPoint(0,getParamNormalized(id),pi)!=kResultOk) complete=false;
+        }
+        variation_pending_=!complete;
+    }
     void apply(ParamID id,ParamValue v) noexcept {
         if(id==kMix) controller_.setMix(static_cast<float>(v*100.0));
         else if(id==kBypass) bypass_=v>=0.5;
@@ -174,12 +207,13 @@ private:
     std::unique_ptr<FactoryPackageProvider> provider_;
     trollfx::es5510::FactoryProgramController controller_;
     bool bypass_=false;
+    bool variation_pending_=false;
     uint32 latency_=3;
 };
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.2 Preview",0,
-        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,
+        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.3 Preview",0,
+        Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,
         Rom35Effect::createInstance)
 END_FACTORY
