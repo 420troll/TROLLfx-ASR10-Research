@@ -276,3 +276,51 @@ if(ASR10_ROM08_PC)
   smtg_target_add_plugin_resources(${rom08_target}
     RESOURCES "${rom08_generated}/factory-assets-path.txt")
 endif()
+
+# ---------------------------------------------------------------- ROM-07 Windows listening candidate
+# Opt-in target; leaves ROM-10 and all approved effects untouched.
+option(ASR10_ROM07_PC "Build ROM-07 original-program listening candidate" OFF)
+set(ROM07_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated factory assets containing provider-index.tsv")
+set(ROM07_RUNTIME_ASSET_ROOT "" CACHE STRING "Asset directory as seen by the Windows host; defaults to the build asset root")
+if(ASR10_ROM07_PC)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(NOT EXISTS "${ROM07_FACTORY_ASSET_ROOT}/provider-index.tsv")
+    message(FATAL_ERROR "Set ROM07_FACTORY_ASSET_ROOT to the local validated assets directory")
+  endif()
+  set(rom07_generated "${PROJECT_BINARY_DIR}/rom07-generated")
+  execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_rom07_pc_identity.py"
+    --provider-index "${ROM07_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${rom07_generated}"
+    RESULT_VARIABLE rom07_gen_result)
+  if(NOT rom07_gen_result EQUAL 0)
+    message(FATAL_ERROR "ROM-07 private identity generation failed")
+  endif()
+  set(rom07_target TrollfxASR10Rom07V01)
+  smtg_add_vst3plugin(${rom07_target}
+    source/rom07_effect_plugin.cpp
+    "${rom07_generated}/FactoryProgramIdentity.cpp"
+    ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+    ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+    ${EMU}/src/factory_program_controller.cpp
+    ${EMU}/src/es5510_factory_runtime.cpp)
+  target_include_directories(${rom07_target} PRIVATE
+    source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${rom07_generated}")
+  target_link_libraries(${rom07_target} PRIVATE sdk asr10core_pic)
+  if(UNIX AND NOT APPLE)
+    target_link_libraries(${rom07_target} PRIVATE ${CMAKE_DL_LIBS})
+  endif()
+  if(MINGW)
+    target_link_libraries(${rom07_target} PRIVATE ole32 oleaut32 uuid shell32 version)
+    target_link_options(${rom07_target} PRIVATE -static)
+  endif()
+  if(SMTG_MAC)
+    smtg_target_set_bundle(${rom07_target}
+      BUNDLE_IDENTIFIER "audio.trollfx.asr10.rom07.v01.vst3"
+      COMPANY_NAME "TROLLfx")
+  endif()
+  if(ROM07_RUNTIME_ASSET_ROOT STREQUAL "")
+    set(ROM07_RUNTIME_ASSET_ROOT "${ROM07_FACTORY_ASSET_ROOT}")
+  endif()
+  file(WRITE "${rom07_generated}/factory-assets-path.txt" "${ROM07_RUNTIME_ASSET_ROOT}\n")
+  smtg_target_add_plugin_resources(${rom07_target}
+    RESOURCES "${rom07_generated}/factory-assets-path.txt")
+endif()
