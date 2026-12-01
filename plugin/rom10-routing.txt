@@ -1,21 +1,18 @@
-TROLLfx ASR-10 CHOR+REV+DDL V0.4
+TROLLfx ASR-10 CHOR+REV+DDL V0.5
 
-The validated ROM-10 Variation 1 program routes its original buses to ES5510
-serial input pairs BUS1 -> SER0, BUS2 -> SER2, BUS3 -> SER3. SER1 is the
-program's stereo output pair. These mappings come from emulator OTTO-to-ESP
-route state and isolated serial-lane impulse traces; bus numbers do not map
-directly to serial port numbers.
+BUS1 -> SER0 (chorus then shared reverb)
+BUS2 -> SER2 (shared reverb only)
+BUS3 -> SER3 (dual delay)
+SER1 -> stereo output
 
-The plug-in presents one stereo host input and sends it to all three serial
-pairs of one ES5510 DSP instance. BUS1, BUS2 and BUS3 input levels are
-independent; when any BUS Solo is enabled, only soloed buses receive input.
-Input sends are applied to their own serial pairs and are not summed before
-the DSP. The stereo output reads SER1. Host Mix and bypass remain separate.
+One stereo host input feeds three independently adjustable sends into one
+original ES5510 program. Solos suppress non-soloed inputs. Host Mix and
+Bypass are independent of the four variation edit buffers.
 
-The twelve implemented original ROM-10 controls and six host routing controls
-are exposed independently. Validated factory package assets are referenced
-from the local factory-assets path and are not bundled here.
-
-V0.4 uses abbreviated Ableton parameter titles (R = reverb, C = chorus,
-D = delay, FB = feedback); stable parameter IDs and domains are unchanged.
-R Decay, R LF Decay, D FB and DDL modulation are not implemented yet.
+15 original audio parameters, four named variations via Var, eight host
+controls. External performance modulation is delegated to host automation.
+WHEEL-DELAY retains base D FB=0; automate D FB externally for wheel behavior.
+Internal chorus and reverb modulation remain intact. Factory displayed
+defaults are recovered for all four variations; coefficients retain the
+V0.4 listening-approved provisional mappings. Variant-specific DSP
+initialization and bit-exact firmware behavior are not independently proven.
