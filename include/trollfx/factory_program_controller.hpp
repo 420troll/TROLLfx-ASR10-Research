@@ -40,6 +40,15 @@ struct FactoryMappedParameter {
                                        ParameterPoint::RegisterWrite*,
                                        std::size_t, std::size_t&) noexcept;
     TransitionEncoder transition_encoder = nullptr;
+    // Optional paired control: encode this value with the currently applied
+    // peer value in a single ordered group. Both controls use the same encoder
+    // family and may be edited independently.
+    using CoupledEncoder = bool (*)(std::int32_t, std::int32_t,
+                                   ParameterPoint::RegisterWrite*, std::size_t,
+                                   std::size_t&) noexcept;
+    CoupledEncoder coupled_encoder = nullptr;
+    std::string_view coupled_peer_id{};
+
 };
 
 // Plays a validated factory algorithm with host stereo Mix. The default
