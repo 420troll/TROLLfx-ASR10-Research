@@ -1,0 +1,947 @@
+{
+  "schema": "trollfx-batch04-v02-one-pole-filter-binding-audit-v1",
+  "sources": {
+    "prior_audit": "e60cfd7",
+    "audit_blob": "d8465b324cc1bba10d9f7a286fb4e2c826082a05",
+    "rom46_transaction_blob": "55b589dd4727302dd637393898f2858840ee3675"
+  },
+  "status": "No complete original one-pole table located in prior 7e584ef memory regions. Direct capture anchors and one strong initialization binding inference. Original legal frequency list, raw indexing and rounding unresolved.",
+  "bindings": [
+    {
+      "roms": [
+        28,
+        29
+      ],
+      "control": "PRE-EQ HIGH",
+      "gpr": "0x9c",
+      "kind": "complement",
+      "status": "isolated edits"
+    },
+    {
+      "roms": [
+        28,
+        29,
+        30
+      ],
+      "control": "HIGH PASS FC",
+      "gpr": "0x9d",
+      "kind": "complement",
+      "status": "isolated edits"
+    },
+    {
+      "roms": [
+        43,
+        44,
+        48
+      ],
+      "control": "HIGH PASS FC",
+      "gpr": "0x67",
+      "kind": "direct",
+      "status": "isolated edits"
+    },
+    {
+      "roms": [
+        47
+      ],
+      "control": "HIGH PASS FC",
+      "gpr": "0xa0",
+      "kind": "direct",
+      "status": "isolated edits"
+    },
+    {
+      "roms": [
+        46
+      ],
+      "control": "HIGH PASS FC",
+      "gpr": "0xa0",
+      "kind": "direct candidate",
+      "status": "strong initialization inference only"
+    },
+    {
+      "roms": [
+        44
+      ],
+      "control": "LOW PASS FC",
+      "gpr": "0x57",
+      "kind": "direct candidate",
+      "status": "isolated edits, only 1400 and 1700 Hz"
+    },
+    {
+      "roms": [
+        43,
+        48
+      ],
+      "control": "LOW PASS FC",
+      "gpr": null,
+      "kind": null,
+      "status": "not independently bound; ROM44 GPR57 candidate only, no write authorization"
+    }
+  ],
+  "summary": {
+    "isolated_rows": 20,
+    "guitar_rows": 10,
+    "detector_highpass_rows": 8,
+    "detector_lowpass_rows": 2,
+    "init_inferred_rows": 1,
+    "variation_filter_lcd_defaults": 64
+  },
+  "nominal_candidate": {
+    "rate_hz": 29761.904761904763,
+    "formula": "t=tan(pi*f/Fs); direct=2*2^23*t/(1+t); guitar=2^23-direct",
+    "classification": "Analytic approximation only. Do not equate the displayed frequency with exact effective frequency or use as original lookup. Preserve observed anchors; high-pass direct candidate may cross signed24 sign bit at high frequencies. ROM46 8000 Hz original word 0x879191 must NOT be clamped to 0x7fffff. Word representation/consumer arithmetic beyond observations needs local trace. Do not assume same behavior at 15000 Hz."
+  },
+  "rom46_init_evidence": {
+    "rom": 46,
+    "control": "HIGH PASS FC",
+    "hz": 8000,
+    "destination": "0xa0",
+    "observed": 8884625,
+    "word24": "0x879191",
+    "signed24": -7892591,
+    "nominal_candidate": 8884632,
+    "residual": -7,
+    "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+    "transaction": 1,
+    "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-46/slot-46-variation-1-transactions.json",
+    "first_dsp_consumer": {
+      "dsp_pc": "0x12",
+      "register": "0xa0",
+      "role": "alu_operand",
+      "commit_value": "0x879191",
+      "used_value": "0x879191",
+      "value_match": true
+    },
+    "classification": "Strong inference from ordered initialization: after gate off/on writes and before bass pair; matches expected 8000 Hz coefficient to 7 LSB. Not an isolated parameter edit."
+  },
+  "anchor_groups": {
+    "guitar_complement": [
+      {
+        "hz": 4,
+        "word24": "0x7fe00d",
+        "unsigned_word": 8380429
+      },
+      {
+        "hz": 5,
+        "word24": "0x7fdace",
+        "unsigned_word": 8379086
+      },
+      {
+        "hz": 26,
+        "word24": "0x7f49cd",
+        "unsigned_word": 8341965
+      },
+      {
+        "hz": 31,
+        "word24": "0x7f2727",
+        "unsigned_word": 8333095
+      },
+      {
+        "hz": 74,
+        "word24": "0x7df9da",
+        "unsigned_word": 8255962
+      },
+      {
+        "hz": 88,
+        "word24": "0x7d96cb",
+        "unsigned_word": 8230603
+      },
+      {
+        "hz": 150,
+        "word24": "0x7beb6e",
+        "unsigned_word": 8121198
+      },
+      {
+        "hz": 175,
+        "word24": "0x7b2227",
+        "unsigned_word": 8069671
+      },
+      {
+        "hz": 600,
+        "word24": "0x6ee76b",
+        "unsigned_word": 7268203
+      },
+      {
+        "hz": 700,
+        "word24": "0x6b6ee7",
+        "unsigned_word": 7040743
+      }
+    ],
+    "detector_highpass": [
+      {
+        "hz": 4,
+        "word24": "0x00201e",
+        "unsigned_word": 8222
+      },
+      {
+        "hz": 5,
+        "word24": "0x002631",
+        "unsigned_word": 9777
+      },
+      {
+        "hz": 210,
+        "word24": "0x058ef2",
+        "unsigned_word": 364274
+      },
+      {
+        "hz": 250,
+        "word24": "0x06955e",
+        "unsigned_word": 431454
+      },
+      {
+        "hz": 850,
+        "word24": "0x14ebd6",
+        "unsigned_word": 1371094
+      },
+      {
+        "hz": 1000,
+        "word24": "0x18866a",
+        "unsigned_word": 1607274
+      },
+      {
+        "hz": 8000,
+        "word24": "0x879191",
+        "unsigned_word": 8884625
+      }
+    ],
+    "detector_lowpass": [
+      {
+        "hz": 1400,
+        "word24": "0x20d48a",
+        "unsigned_word": 2151562
+      },
+      {
+        "hz": 1700,
+        "word24": "0x25ec9a",
+        "unsigned_word": 2485402
+      }
+    ]
+  },
+  "observations": [
+    {
+      "rom": 28,
+      "control": "PRE-EQ HIGH",
+      "hz": 175,
+      "destination": "0x9c",
+      "observed": 8069671,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8084277,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 41,
+      "first_dsp_consumer": {
+        "pc": "0x03",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 28,
+      "control": "PRE-EQ HIGH",
+      "hz": 150,
+      "destination": "0x9c",
+      "observed": 8121198,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8127083,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 42,
+      "first_dsp_consumer": {
+        "pc": "0x03",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 28,
+      "control": "HIGH PASS FC",
+      "hz": 31,
+      "destination": "0x9d",
+      "observed": 8333095,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8333887,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 55,
+      "first_dsp_consumer": {
+        "pc": "0x2c",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 28,
+      "control": "HIGH PASS FC",
+      "hz": 26,
+      "destination": "0x9d",
+      "observed": 8341965,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8342689,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 56,
+      "first_dsp_consumer": {
+        "pc": "0x2c",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ HIGH",
+      "hz": 700,
+      "destination": "0x9c",
+      "observed": 7040743,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 7232272,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 40,
+      "first_dsp_consumer": {
+        "pc": "0x03",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ HIGH",
+      "hz": 600,
+      "destination": "0x9c",
+      "observed": 7268203,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 7388062,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 41,
+      "first_dsp_consumer": {
+        "pc": "0x03",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 29,
+      "control": "HIGH PASS FC",
+      "hz": 5,
+      "destination": "0x9d",
+      "observed": 8379086,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8379758,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 54,
+      "first_dsp_consumer": {
+        "pc": "0x2c",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 29,
+      "control": "HIGH PASS FC",
+      "hz": 4,
+      "destination": "0x9d",
+      "observed": 8380429,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8381527,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 55,
+      "first_dsp_consumer": {
+        "pc": "0x2c",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 30,
+      "control": "HIGH PASS FC",
+      "hz": 88,
+      "destination": "0x9d",
+      "observed": 8230603,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8234193,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 54,
+      "first_dsp_consumer": {
+        "pc": "0x2e",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 30,
+      "control": "HIGH PASS FC",
+      "hz": 74,
+      "destination": "0x9d",
+      "observed": 8255962,
+      "coefficient_kind": "complement",
+      "nominal_candidate": 8258570,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 55,
+      "first_dsp_consumer": {
+        "pc": "0x2e",
+        "role": "mac_right"
+      }
+    },
+    {
+      "rom": 43,
+      "control": "HIGH PASS FC",
+      "hz": 1000,
+      "destination": "0x67",
+      "observed": 1607274,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 1607275,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 32,
+      "first_dsp_consumer": {
+        "pc": "0x01",
+        "role": "alu_operand"
+      }
+    },
+    {
+      "rom": 43,
+      "control": "HIGH PASS FC",
+      "hz": 850,
+      "destination": "0x67",
+      "observed": 1371094,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 1384787,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 33,
+      "first_dsp_consumer": {
+        "pc": "0x01",
+        "role": "alu_operand"
+      }
+    },
+    {
+      "rom": 44,
+      "control": "HIGH PASS FC",
+      "hz": 5,
+      "destination": "0x67",
+      "observed": 9777,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 8850,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 33,
+      "first_dsp_consumer": {
+        "pc": "0x01",
+        "role": "alu_operand"
+      }
+    },
+    {
+      "rom": 44,
+      "control": "HIGH PASS FC",
+      "hz": 4,
+      "destination": "0x67",
+      "observed": 8222,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 7081,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 34,
+      "first_dsp_consumer": {
+        "pc": "0x01",
+        "role": "alu_operand"
+      }
+    },
+    {
+      "rom": 44,
+      "control": "LOW PASS FC",
+      "hz": 1700,
+      "destination": "0x57",
+      "observed": 2485402,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 2576074,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 35,
+      "first_dsp_consumer": {
+        "pc": "0x09",
+        "role": "alu_operand"
+      }
+    },
+    {
+      "rom": 44,
+      "control": "LOW PASS FC",
+      "hz": 1400,
+      "destination": "0x57",
+      "observed": 2151562,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 2173930,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 36,
+      "first_dsp_consumer": {
+        "pc": "0x09",
+        "role": "alu_operand"
+      }
+    },
+    {
+      "rom": 47,
+      "control": "HIGH PASS FC",
+      "hz": 5,
+      "destination": "0xa0",
+      "observed": 9777,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 8850,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 63,
+      "first_dsp_consumer": {}
+    },
+    {
+      "rom": 47,
+      "control": "HIGH PASS FC",
+      "hz": 4,
+      "destination": "0xa0",
+      "observed": 8222,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 7081,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 64,
+      "first_dsp_consumer": {}
+    },
+    {
+      "rom": 48,
+      "control": "HIGH PASS FC",
+      "hz": 250,
+      "destination": "0x67",
+      "observed": 431454,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 431455,
+      "source_blob": "efbee1d951ea57fa2709a2209b9495d6f22ef6d8",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-48/slot-48-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 20,
+      "first_dsp_consumer": {
+        "pc": "0x29",
+        "role": "alu_operand"
+      }
+    },
+    {
+      "rom": 48,
+      "control": "HIGH PASS FC",
+      "hz": 210,
+      "destination": "0x67",
+      "observed": 364274,
+      "coefficient_kind": "direct",
+      "nominal_candidate": 363895,
+      "source_blob": "efbee1d951ea57fa2709a2209b9495d6f22ef6d8",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-48/slot-48-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 21,
+      "first_dsp_consumer": {
+        "pc": "0x29",
+        "role": "alu_operand"
+      }
+    }
+  ],
+  "variation_defaults": [
+    {
+      "rom": 28,
+      "variation": 1,
+      "lcd": "PRE-EQ HIGH= 150",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 1,
+      "lcd": "HIGH PASS FC=  26",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 1,
+      "lcd": "LOW PASS FC=4.0",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 2,
+      "lcd": "PRE-EQ HIGH= 100",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=  88",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 2,
+      "lcd": "LOW PASS FC=3.5",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 3,
+      "lcd": "PRE-EQ HIGH= 125",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 3,
+      "lcd": "HIGH PASS FC=  22",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 3,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 4,
+      "lcd": "PRE-EQ HIGH=   4",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 4,
+      "lcd": "HIGH PASS FC=  15",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 4,
+      "lcd": "LOW PASS FC=6.0",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 29,
+      "variation": 1,
+      "lcd": "PRE-EQ HIGH= 600",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 1,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 1,
+      "lcd": "LOW PASS FC=5.0",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 2,
+      "lcd": "PRE-EQ HIGH=  88",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=  88",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 2,
+      "lcd": "LOW PASS FC=3.5",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 3,
+      "lcd": "PRE-EQ HIGH= 100",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 3,
+      "lcd": "HIGH PASS FC=  13",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 3,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 4,
+      "lcd": "PRE-EQ HIGH= 125",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 4,
+      "lcd": "HIGH PASS FC=  13",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 4,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 30,
+      "variation": 1,
+      "lcd": "HIGH PASS FC=  74",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 1,
+      "lcd": "LOW PASS FC=6.0",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=  37",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 2,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 3,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 3,
+      "lcd": "LOW PASS FC=3.5",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 4,
+      "lcd": "HIGH PASS FC=1000",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 4,
+      "lcd": "LOW PASS FC=6.0",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 43,
+      "variation": 1,
+      "lcd": "HIGH PASS FC= 850",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 43,
+      "variation": 1,
+      "lcd": "LOW PASS FC=15 K",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 43,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 43,
+      "variation": 2,
+      "lcd": "LOW PASS FC=15 K",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 43,
+      "variation": 3,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 43,
+      "variation": 3,
+      "lcd": "LOW PASS FC=15 K",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 43,
+      "variation": 4,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 43,
+      "variation": 4,
+      "lcd": "LOW PASS FC=15 K",
+      "source_blob": "845c379a5967555d63d8eb0038c2da30999626cd"
+    },
+    {
+      "rom": 44,
+      "variation": 1,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 44,
+      "variation": 1,
+      "lcd": "LOW PASS FC=1400",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 44,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 44,
+      "variation": 2,
+      "lcd": "LOW PASS FC= 100",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 44,
+      "variation": 3,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 44,
+      "variation": 3,
+      "lcd": "LOW PASS FC= 100",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 44,
+      "variation": 4,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 44,
+      "variation": 4,
+      "lcd": "LOW PASS FC= 100",
+      "source_blob": "a6d3c61c11c40597e7d83856bc628bbcc305e83a"
+    },
+    {
+      "rom": 46,
+      "variation": 1,
+      "lcd": "HIGH PASS FC=8000",
+      "source_blob": "80df05e8da8cc8feca7842d315cd3ebf230e0768"
+    },
+    {
+      "rom": 46,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=8000",
+      "source_blob": "80df05e8da8cc8feca7842d315cd3ebf230e0768"
+    },
+    {
+      "rom": 46,
+      "variation": 3,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "80df05e8da8cc8feca7842d315cd3ebf230e0768"
+    },
+    {
+      "rom": 46,
+      "variation": 4,
+      "lcd": "HIGH PASS FC=  44",
+      "source_blob": "80df05e8da8cc8feca7842d315cd3ebf230e0768"
+    },
+    {
+      "rom": 47,
+      "variation": 1,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "9e2138b838b7fb3dc526d421adb87a85fdbcb70a"
+    },
+    {
+      "rom": 47,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "9e2138b838b7fb3dc526d421adb87a85fdbcb70a"
+    },
+    {
+      "rom": 47,
+      "variation": 3,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "9e2138b838b7fb3dc526d421adb87a85fdbcb70a"
+    },
+    {
+      "rom": 47,
+      "variation": 4,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "9e2138b838b7fb3dc526d421adb87a85fdbcb70a"
+    },
+    {
+      "rom": 48,
+      "variation": 1,
+      "lcd": "HIGH PASS FC= 210",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    },
+    {
+      "rom": 48,
+      "variation": 1,
+      "lcd": "LOW PASS FC=15 K",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    },
+    {
+      "rom": 48,
+      "variation": 2,
+      "lcd": "HIGH PASS FC=   4",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    },
+    {
+      "rom": 48,
+      "variation": 2,
+      "lcd": "LOW PASS FC=6725",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    },
+    {
+      "rom": 48,
+      "variation": 3,
+      "lcd": "HIGH PASS FC= 600",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    },
+    {
+      "rom": 48,
+      "variation": 3,
+      "lcd": "LOW PASS FC=5650",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    },
+    {
+      "rom": 48,
+      "variation": 4,
+      "lcd": "HIGH PASS FC= 420",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    },
+    {
+      "rom": 48,
+      "variation": 4,
+      "lcd": "LOW PASS FC=11 K",
+      "source_blob": "7da61107cd2bf870566ab7aa145ec56c93d58673"
+    }
+  ],
+  "production_recommendation": "ROM47 high-pass may be exposed using existing exact anchors and bounded provisional direct coefficient curve. ROM46 high-pass has strong evidence for GPR A0; confirm isolated edit at 8000→previous legal value, then implement full domain. Do not invent ROM43/48 low-pass destinations based solely on ROM44. Keep existing approved controls unchanged.",
+  "local_request": [
+    "ROM44 HIGH PASS FC 4→5 and LOW PASS FC 1400→1700: locate raw index and original coefficient and display tables, export complete legal settings with signedness and entry widths; confirm high-frequency sign-bit behavior.",
+    "ROM43 and ROM48 LOW PASS FC: isolate one reversible edit each (factory 15 K default to prior setting); capture ordered register destination, operand, and first DSP consumer. ROM46 HIGH PASS FC 8000→previous setting: confirm A0 and sign handling.",
+    "ROM28/29 guitar PRE-EQ HIGH and HIGH PASS FC: trace existing anchors to establish direct/complement table identity; avoid repeating table reads once located."
+  ]
+}
