@@ -11,8 +11,22 @@ using rom08::domain;
 using rom08::neg24;
 using rom08::near_raw;
 using rom08::ceil_raw;
-using batch01::busmix;
-using rom08::complement;
+// Captured reverb bus anchors imply several indices one step above
+// the nearest display conversion. Keep this refinement local to Batch 02.
+template<unsigned A,unsigned B>
+inline bool busmix(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,2))return false;
+    unsigned i=near_raw(v);
+    switch(v){case 30:i=39;break;case 33:i=43;break;case 36:i=47;break;case 47:i=61;break;case 50:i=64;break;default:break;}
+    w[0]={A,unsigned(rom10::kMixTableB[i])<<8};
+    w[1]={B,unsigned(rom10::kMixTableB[127-i])<<8};n=2;return true;
+}
+template<unsigned A,unsigned B>
+inline bool complement(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,2))return false;
+    const auto raw=(v==1||v==18||v==19)?near_raw(v):ceil_raw(v);
+    const auto a=raw<<16;w[0]={A,a};w[1]={B,0x7fffffu-a};n=2;return true;
+}
 template<unsigned A,unsigned B,unsigned OA,unsigned OB,int Max>
 inline bool time_pair(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,2,0,Max))return false;
@@ -28,7 +42,10 @@ inline bool bipolar_pair(int v,Write* w,std::size_t cap,std::size_t& n) noexcept
 template<unsigned Gpr,int Min=0>
 inline bool scalar(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1,Min,99))return false;
-    const int raw=v<0?-int(ceil_raw(-v)):int(ceil_raw(v));
+    const int abs_v=v<0?-v:v;
+    unsigned a=near_raw(abs_v);
+    if(abs_v==12||abs_v==19||abs_v==20||abs_v==30) a=ceil_raw(abs_v);
+    const int raw=v<0?-int(a):int(a);
     w[0]={Gpr,(unsigned(raw)&255u)<<16};n=1;return true;
 }
 inline bool position2(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
@@ -88,7 +105,7 @@ inline bool det_rate(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
 }
 inline bool det_depth(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1))return false;
-    w[0]={0x68,unsigned(v*2/3)<<8};n=1;return true;
+    w[0]={0x68,(ceil_raw(v)/2u)<<8};n=1;return true;
 }
 template<unsigned Gpr>
 inline bool envelope(int ms,Write* w,std::size_t cap,std::size_t& n) noexcept {
@@ -260,6 +277,7 @@ inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcep
 
 namespace rom19 {
 inline constexpr std::array<FactoryMappedParameter,10> kMappings{{
+    // ROM19 B1: provisional reuse of common reverb bus pair; not independently observed.
     {"bus1","B1 Mix","",0,99,99,nullptr,0,&busmix<0x7c,0x7d>},
     {"bus2","B2 Mix","",0,99,30,nullptr,0,&busmix<0x7a,0x7b>},
     {"hold","Hold","ms",1,10000,500,nullptr,0,&envelope<0x91>},
