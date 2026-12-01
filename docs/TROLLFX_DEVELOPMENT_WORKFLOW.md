@@ -81,9 +81,19 @@ Preserve the hardware-first policy for Force releases, and use PC listening as a
 | 08 | FLANGER+REV V0.1 | Source published; listening feedback not established here | de9ec23 / chatgpt/rom08-pc-v01 |
 | 10 | CHOR+REV+DDL V0.5.1 | Earlier PC variation recall tested; Force test still requested | 289e6c7 / chatgpt/rom10-v05 |
 | 33,34,36,06 | PC Batch 01 | User reports other effects generally worked; preserve | a70306b / chatgpt/pc-batch-01 |
-| 25 | Multitap DDL | Listening issues: reversed pan, ambiguous level-zero and bus routing; V0.2 pan correction published, not yet confirmed | ac68792 / chatgpt/rom25-pc-v02 |
+| 25 | Multitap DDL V0.3 | User listening-approved: split stereo bus feed, exposed controls, presets and corrected panning work | 8652c89 / chatgpt/rom25-pc-v03 |
 
 Batch 01 uses shared C++ frontend, shared coefficient header, generated per-slot identity and one aggregate target: ASR10_PC_BATCH01=ON, TrollfxASR10PCBatch01. See docs/PC_BATCH01_HANDOFF.md. Previous approved HALL, ROOM and SMALL PLATE Force effects must remain preserved.
+
+## Latest production checkpoint and next research assignment
+
+ROM25 V0.3 passed the user's Ableton listening test. Preserve this release. Simultaneous stereo distribution to all three configured serial input ports (33% amplitude each in this preview), no raw port selector, and corrected pan are a successful host insert design for ROM25. Reuse the principle for future applicable multi-bus effects; choose appropriate ports and gain per effect, avoid indiscriminate fan-out to detector/key inputs. The original internal bus topology and missing tap controls remain separate research questions, not grounds to reopen the accepted release. Force still needs its own listening confirmation.
+
+Next candidate batch: ROM14 Small Room, ROM15 Large Room, ROM16 Hall Reverb2, ROM18 Large Plate, ROM19 Reverse Reverb. Existing published data already establish 20 destination/control-specific selector-07 offset groups (56 observed writes, some duplicate captures); see research/evidence/CHATGPT_REVERB_BATCH02_OFFSET_AUDIT.json at b068a23. Candidate equation ((30 * display_ms + offset_words) << 8) modulo 24 bits matches all these observations; actual memory limits and full domains still need confirmation. ROM19 hold/attack/release use small approximately inverse-time coefficients, not the compressor's near-unity smoothing coefficients.
+
+Research Codex: prioritize existing raw decay display/index tables and operation-stream args for ROM14–16/18, detune-rate/depth lookup, missing reflection send/level and balance destinations, ROM19 hold/attack/release table and trigger scale, and delay memory bounds/wrap. Supply compact numerical data and variation provenance. Do not repeat captured offsets or broad sweeps. Extend families across ROM20–24 when inexpensive.
+
+Other ChatGPT's treble audit a891d05 on chatgpt/all50-calculation-family-audit matches eight measured frequencies across nine ROMs within 1 LSB. Use a shared signed coefficient implementation in new development, preserve observed anchors, and recover actual 14/15 kHz endpoint behavior before assuming the bilinear formula beyond Nyquist (~14.881 kHz). Do not revise accepted plugins solely for this refinement. Continue bass-frequency, gain/level and envelope numerical analysis on GitHub, not in redundant local Codex assignments.
 
 ## Reference locations
 
