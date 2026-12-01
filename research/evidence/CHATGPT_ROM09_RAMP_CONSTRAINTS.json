@@ -1,0 +1,244 @@
+{
+  "schema": "trollfx-rom09-local-ramp-numerical-constraints-v1",
+  "source_commit": "5ba2db4",
+  "source_blob": "ba5a723871468472dbf314183dac88a138f1696d",
+  "classification": "Provisional integer-lattice fit of one captured fast/slow switch ramp at inertia39. Relative step index is inferred from monotonic GPR6A increments, not an observed CPU counter. Multiple fits may exist; do not use as a full-domain rotor controller.",
+  "points": [
+    {
+      "n": 0,
+      "values": [
+        1029,
+        5885230,
+        2503366,
+        3768269,
+        6335
+      ],
+      "transaction": 14,
+      "ordinal": 10
+    },
+    {
+      "n": 1,
+      "values": [
+        1082,
+        5888045,
+        2500551,
+        3766862,
+        6321
+      ],
+      "transaction": 17,
+      "ordinal": 0
+    },
+    {
+      "n": 2,
+      "values": [
+        1134,
+        5890861,
+        2497736,
+        3765454,
+        6308
+      ],
+      "transaction": 17,
+      "ordinal": 5
+    },
+    {
+      "n": 3,
+      "values": [
+        1186,
+        5893676,
+        2494920,
+        3764046,
+        6294
+      ],
+      "transaction": 17,
+      "ordinal": 10
+    },
+    {
+      "n": 4,
+      "values": [
+        1239,
+        5896491,
+        2492105,
+        3762639,
+        6280
+      ],
+      "transaction": 17,
+      "ordinal": 15
+    },
+    {
+      "n": 5,
+      "values": [
+        1291,
+        5899306,
+        2489290,
+        3761231,
+        6266
+      ],
+      "transaction": 17,
+      "ordinal": 20
+    },
+    {
+      "n": 6,
+      "values": [
+        1343,
+        5902122,
+        2486474,
+        3759823,
+        6253
+      ],
+      "transaction": 17,
+      "ordinal": 25
+    },
+    {
+      "n": 22,
+      "values": [
+        2181,
+        5947167,
+        2441429,
+        3737301,
+        6033
+      ],
+      "transaction": 18,
+      "ordinal": 0
+    },
+    {
+      "n": 21,
+      "values": [
+        2129,
+        5944351,
+        2444245,
+        3738709,
+        6046
+      ],
+      "transaction": 18,
+      "ordinal": 5
+    },
+    {
+      "n": 20,
+      "values": [
+        2077,
+        5941536,
+        2447060,
+        3740116,
+        6060
+      ],
+      "transaction": 18,
+      "ordinal": 10
+    },
+    {
+      "n": 19,
+      "values": [
+        2024,
+        5938721,
+        2449875,
+        3741524,
+        6074
+      ],
+      "transaction": 18,
+      "ordinal": 15
+    },
+    {
+      "n": 18,
+      "values": [
+        1972,
+        5935906,
+        2452691,
+        3742932,
+        6088
+      ],
+      "transaction": 18,
+      "ordinal": 20
+    },
+    {
+      "n": 17,
+      "values": [
+        1919,
+        5933090,
+        2455506,
+        3744339,
+        6101
+      ],
+      "transaction": 18,
+      "ordinal": 25
+    }
+  ],
+  "fits": [
+    {
+      "gpr": "0x6c",
+      "slope_interval": [
+        52.357142857142854,
+        52.375
+      ],
+      "fit": {
+        "numerator": 576,
+        "denominator": 11,
+        "intercept_numerator": 11327,
+        "formula": "floor((11327 + n * 576) / 11)"
+      },
+      "matches": 13
+    },
+    {
+      "gpr": "0x6a",
+      "slope_interval": [
+        2815.3076923076924,
+        2815.315789473684
+      ],
+      "fit": {
+        "numerator": 45045,
+        "denominator": 16,
+        "intercept_numerator": 94163686,
+        "formula": "floor((94163686 + n * 45045) / 16)"
+      },
+      "matches": 13
+    },
+    {
+      "gpr": "0x69",
+      "slope_interval": [
+        -2815.3333333333335,
+        -2815.3
+      ],
+      "fit": {
+        "numerator": -36599,
+        "denominator": 13,
+        "intercept_numerator": 32543766,
+        "formula": "floor((32543766 + n * -36599) / 13)"
+      },
+      "matches": 13
+    },
+    {
+      "gpr": "0x03",
+      "slope_interval": [
+        -1407.6666666666667,
+        -1407.6315789473683
+      ],
+      "fit": {
+        "numerator": -15484,
+        "denominator": 11,
+        "intercept_numerator": 41450966,
+        "formula": "floor((41450966 + n * -15484) / 11)"
+      },
+      "matches": 13
+    },
+    {
+      "gpr": "0x96",
+      "slope_interval": [
+        -13.761904761904763,
+        -13.736842105263158
+      ],
+      "fit": {
+        "numerator": -55,
+        "denominator": 4,
+        "intercept_numerator": 25342,
+        "formula": "floor((25342 + n * -55) / 4)"
+      },
+      "matches": 13
+    }
+  ],
+  "summary": {
+    "groups": 13,
+    "registers": 5,
+    "matched_words": 65,
+    "total_words": 65
+  },
+  "interpretation": "Up and down switch records follow the same local affine coefficient lattice. Reverse starts 22 inferred ticks from baseline; no time interval or number of unobserved updates proven. This supports a rate-limited state ramp rather than simple immediate static parameter mapping in these captures. Slow knob edits and settled endpoints are not extrapolated.",
+  "local_probe": "At current captured WHEEL/PBEND transition and inertia39, recover actual timer/callback cadence, latent speed state, delta/step, target clipping and the five fixed-point formulas. Compare one group with these fitted slopes; then trace an independent inertia setting and fast/slow endpoint. Do not assume fitted denominators are original firmware constants."
+}
