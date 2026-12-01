@@ -19,3 +19,8 @@ This export consolidates existing OS 3.53 editor and transaction captures. It co
 - Complete DSP operand and register-consumer decode beyond the captured transaction points.
 
 See `source-index.json` for provenance and concrete local sources. `coefficient-calculations.json`, `parameter-mappings.json`, and `control-transactions.json` contain numeric evidence and explicit limits.
+
+
+## Targeted flange-rate sweep
+
+A current-source emulator capture selected ROM-35, variation 1, traversed the displayed FLANGERATE domain 0–99 in both directions, and restored the starting value 31. Per-value display and matched GPR 0x90 writes, where present, are in `coefficient-calculations.json` under `full_range_sweep`. The handler PC was 0xfff97792. Some display transitions had no separately matched write in the bounded event window, so the sweep does not claim a complete coefficient table or formula. This is variation-specific evidence. Raw captures remain private.

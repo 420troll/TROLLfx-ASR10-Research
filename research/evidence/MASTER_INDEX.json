@@ -3046,13 +3046,32 @@
         "research/evidence/rom35/control-transactions.json"
       ],
       "remaining_firmware_probes": [
-        "For each control: query min/default/max/interior in both directions and coupled peers; correlate ordered committed register groups and first DSP use.",
+        "Recover the exact coefficient formula or lookup table for FLANGERATE and verify every display value has a causally matched register write.",
+        "Compare FLANGERATE behavior across variations 2\u20134.",
+        "For each remaining control, query min/default/max/interior in both directions and coupled peers; correlate ordered committed register groups and first DSP use.",
         "Compare per-variation program identity, initialization, routing and internal modulation state.",
         "Probe isolated bus inputs and recover physical input/output serial pairs."
       ],
       "unmatched_mapping_evidence_ids": [],
-      "variation_scoped_full_domain_mappings": [],
-      "remaining_specific_firmware_probes": [],
+      "variation_scoped_full_domain_mappings": [
+        {
+          "control_id": "flange_rate",
+          "variation": 1,
+          "domain": [
+            0,
+            99
+          ],
+          "register": "0x90",
+          "formula_status": "unresolved; direct register observations exported in coefficient-calculations.json"
+        }
+      ],
+      "remaining_specific_firmware_probes": [
+        "Recover the exact coefficient formula or lookup table for FLANGERATE and verify every display value has a causally matched register write.",
+        "Compare FLANGERATE behavior across variations 2\u20134.",
+        "For each remaining control, query min/default/max/interior in both directions and coupled peers; correlate ordered committed register groups and first DSP use.",
+        "Compare per-variation program identity, initialization, routing and internal modulation state.",
+        "Probe isolated bus inputs and recover physical input/output serial pairs."
+      ],
       "transaction_observation_count": 44,
       "transaction_control_labels": [
         "BASS FC",
