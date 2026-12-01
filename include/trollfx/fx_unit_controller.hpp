@@ -1,0 +1,131 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Host-neutral selection pilot; use the original runtime and validated assets.
+// No file I/O, allocation, ownership destruction or locks in process().
+#pragma once
+#include "trollfx/fx_unit_registry.hpp"
+#include "trollfx/fx_unit_switch.hpp"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <memory>
+namespace trollfx::es5510::fx_unit {
+enum class StageResult {Queued,Busy,InvalidPackage,PrepareFailed};
+enum class InputPolicy {FactoryInput,LegacySplit};
+class Controller final {
+    struct Prepared {
+        const Definition* definition;
+        FactoryProgramController engine;
+        Prepared(const Definition& d,const std::uint8_t* ports,std::size_t count)
+            :definition(&d),engine(d.mappings,d.mapping_count,ports,count){}
+    };
+public:
+    // Control thread only. Caller validates provenance using FactoryPackageProvider.
+    // Stage at current host rate; the wrapper must coordinate sample-rate changes
+    // while processing is stopped. All package/checkpoint work happens here.
+    StageResult stage(const ValidatedEffectPackage& package,double host_rate,
+                      InputPolicy policy=InputPolicy::FactoryInput) {
+        if(!mailbox_.can_stage())return StageResult::Busy;
+        const auto& d=package.descriptor;
+        const auto* def=find(d.slot);
+        if(!def||!validate(*def)||d.factory_variation!=1||
+           !std::isfinite(host_rate)||host_rate<8000.0||host_rate>192000.0||
+           d.routing.input_port>3||d.routing.output_port>3||
+           d.routing.input_port==d.routing.output_port)
+            return StageResult::InvalidPackage;
+        std::array<std::uint8_t,4> ports{};
+        std::size_t count=0;
+        if(policy==InputPolicy::FactoryInput)ports[count++]=d.routing.input_port;
+        else {
+            // Explicit compatibility option, not proof of original bus topology.
+            for(std::uint8_t p=0;p<4;++p)
+                if(p!=d.routing.output_port&&!(d.routing.host_serial_mode&(1u<<(p+2))))
+                    ports[count++]=p;
+            if(!count||std::find(ports.begin(),ports.begin()+count,d.routing.input_port)==ports.begin()+count)
+                return StageResult::InvalidPackage;
+        }
+        try {
+            auto next=std::make_unique<Prepared>(*def,ports.data(),count);
+            if(!next->engine.prepare(package,host_rate))return StageResult::PrepareFailed;
+            for(std::size_t i=0;i<count;++i)
+                if(!next->engine.setInputBusLevel(i,100/int(count)))return StageResult::PrepareFailed;
+            return mailbox_.stage(std::move(next))?StageResult::Queued:StageResult::Busy;
+        } catch(...) {return StageResult::PrepareFailed;}
+    }
+    // Control thread: reclaim the old engine after the audio thread has switched.
+    bool collect_retired() noexcept {return mailbox_.collect();}
+    unsigned active_slot() const noexcept {return active_slot_.load(std::memory_order_acquire);}
+    // Audio thread only; a stale-slot edit is rejected, never reinterpreted.
+    bool set_parameter(EffectSlot slot,std::string_view id,int value) noexcept {
+        auto* a=mailbox_.active();
+        if(!a||a->definition->slot!=slot||!a->definition->find(id))return false;
+        return a->engine.setParameter(id,value);
+    }
+    // Recalls mapped display targets only, not hidden factory coefficient state.
+    bool recall_variation(EffectSlot slot,std::size_t variation) noexcept {
+        auto* a=mailbox_.active();
+        if(!a||a->definition->slot!=slot||variation>=a->definition->variation_count)return false;
+        for(std::size_t i=0;i<a->definition->mapping_count;++i){
+            int v=0;
+            if(!a->definition->default_value(variation,i,v))return false;
+        }
+        for(std::size_t i=0;i<a->definition->mapping_count;++i){
+            int v=0;a->definition->default_value(variation,i,v);
+            if(!a->engine.setParameter(a->definition->mappings[i].id,v))return false;
+        }
+        return true;
+    }
+    void set_mix(float percent) noexcept {
+        if(!std::isfinite(percent))return;
+        mix_=std::clamp(percent,0.f,100.f);
+        if(auto* a=mailbox_.active())a->engine.setMix(mix_);
+    }
+    // Audio thread only. Short fade-out/fade-in; old DSP memory is not reused.
+    // The fixed-latency host adapter and external bypass are later wrapper work.
+    void process(const float* const* in,float* const* out,std::size_t frames) noexcept {
+        if(!out||!out[0]||!out[1])return;
+        std::size_t pos=0;
+        while(pos<frames){
+            if(!remaining_&&fade_==Fade::Out)activate();
+            if(!remaining_&&fade_==Fade::In)fade_=Fade::Steady;
+            if(fade_==Fade::Steady&&mailbox_.ready()){
+                // Fade the currently audible path, including initial dry fallback.
+                fade_=Fade::Out;remaining_=kFadeFrames;
+            }
+            const auto n=fade_==Fade::Steady?frames-pos:std::min(frames-pos,remaining_);
+            const float* x[2]{in&&in[0]?in[0]+pos:nullptr,in&&in[1]?in[1]+pos:nullptr};
+            float* y[2]{out[0]+pos,out[1]+pos};
+            if(auto* a=mailbox_.active())a->engine.process(x,y,n);
+            else for(std::size_t i=0;i<n;++i){
+                const auto l=x[0]?x[0][i]:0.f,r=x[1]?x[1][i]:0.f;
+                y[0][i]=std::isfinite(l)?l:0.f;y[1][i]=std::isfinite(r)?r:0.f;
+            }
+            if(fade_!=Fade::Steady){
+                for(std::size_t i=0;i<n;++i){
+                    const auto left=remaining_-i-1;
+                    const float gain=fade_==Fade::Out?float(left)/kFadeFrames:
+                        float(kFadeFrames-left)/kFadeFrames;
+                    y[0][i]*=gain;y[1][i]*=gain;
+                }
+                remaining_-=n;
+            }
+            pos+=n;
+        }
+    }
+private:
+    enum class Fade {Steady,Out,In};
+    static constexpr std::size_t kFadeFrames=64;
+    void activate() noexcept {
+        if(mailbox_.activate()){
+            auto* a=mailbox_.active();
+            a->engine.setMix(mix_);
+            active_slot_.store(a->definition->slot,std::memory_order_release);
+        }
+        fade_=Fade::In;remaining_=kFadeFrames;
+    }
+    SwitchMailbox<Prepared> mailbox_;
+    std::atomic<unsigned> active_slot_{0};
+    Fade fade_=Fade::Steady;
+    std::size_t remaining_=0;
+    float mix_=35.f;
+};
+} // namespace trollfx::es5510::fx_unit
