@@ -1,6 +1,6 @@
 {
   "schema": "rom35-numerical-calculation-evidence-v1",
-  "formula_status": "No full-range coefficient formula recovered in available captures. The records below are exact one-step finite-difference commits and register consumers. Do not extrapolate these points linearly.",
+  "formula_status": "Recovered and numerically confirmed the shared selector-07 delay/echo offset formula for DLY TIME L at 0, 1, 2, 300, 586, 1113 and 1500 ms; other three destinations have exact 300/301 ms finite differences. Other controls remain finite-difference-only unless explicitly described below.",
   "ordered_register_group_note": "Groups contain only observed committed DSP writes in dispatch order; intermediate firmware RAM state is intentionally not exported as a memory dump.",
   "finite_difference_commits": [
     {
@@ -1522,5 +1522,76 @@
     "For each internal control, capture min/default/max and an interior point with baseline and reverse restoration.",
     "Repeat coupled FLANGERATE/WIDTH/CENTER controls with a second fixed peer value; repeat each L/R delay/echo time pair with other channel fixed.",
     "Decode handler instructions or capture enough arithmetic intermediates to establish constants, rounding, saturation, table lookups, and direction-specific behavior."
-  ]
+  ],
+  "targeted_numerical_recoveries": {
+    "method": "Mined the preserved partial sequential capture and direct analogue slider capture. The slider run jumped directly to low, middle and high display values; no slow sweep was repeated.",
+    "delay_echo_shared_selector_07": {
+      "handler": "0xFFF979CC",
+      "selector": "0x07",
+      "candidate_formula": "GPR24 = ((30 * milliseconds + 8 + 1) << 8) & 0xFFFFFF",
+      "observed_rom35_values": [
+        {
+          "control_id": "dly_time_l",
+          "display_ms": 0,
+          "gpr": "0x34",
+          "committed_hex": "0x000900",
+          "source": "partial sequential capture"
+        },
+        {
+          "control_id": "dly_time_l",
+          "display_ms": 1,
+          "gpr": "0x34",
+          "committed_hex": "0x002700",
+          "source": "partial sequential capture"
+        },
+        {
+          "control_id": "dly_time_l",
+          "display_ms": 2,
+          "gpr": "0x34",
+          "committed_hex": "0x004500",
+          "source": "partial sequential capture"
+        },
+        {
+          "control_id": "dly_time_l",
+          "display_ms": 300,
+          "gpr": "0x34",
+          "committed_hex": "0x233100",
+          "source": "partial sequential capture and previous one-step transaction"
+        },
+        {
+          "control_id": "dly_time_l",
+          "display_ms": 586,
+          "gpr": "0x34",
+          "committed_hex": "0x44B500",
+          "source": "partial sequential capture; last recorded point before user stopped sweep"
+        },
+        {
+          "control_id": "dly_time_l",
+          "display_ms": 1113,
+          "gpr": "0x34",
+          "committed_hex": "0x827700",
+          "source": "direct analog capture; LCD stabilized at 1113 ms"
+        },
+        {
+          "control_id": "dly_time_l",
+          "display_ms": 1500,
+          "gpr": "0x34",
+          "committed_hex": "0xAFD100",
+          "source": "direct analog capture; LCD stabilized at 1500 ms"
+        }
+      ],
+      "formula_check": "All listed observations equal ((30*ms+9)<<8) exactly. At 0, 1, 2, 300, 586, 1113 and 1500 ms the independent residual is 0.",
+      "range_implication": {
+        "display_range_ms": "0..1500 (LCD/parameter inventory range)",
+        "mapped_offset_range_hex": [
+          "0x000900",
+          "0xAFD100"
+        ],
+        "address_width": "24-bit masked result",
+        "ram_capacity_status": "Unresolved: this evidence confirms the programmed GPR offset, not the physical RAM capacity or combined four-channel allocation boundary."
+      },
+      "other_channel_confirmation": "Existing independent one-step observations show all four controls (DLY L/R and ECHO L/R) use selector 07 and their assigned GPRs 0x34/0x47/0x4A/0x4B; each observed 300 to 301 ms transition is 0x233100 to 0x234F00. The 0/1500 endpoints have only been directly checked on DLY TIME L.",
+      "status": "Numerical arithmetic strongly confirmed over widely separated values for DLY TIME L; shared handler identity and +1 ms slope observed on all four channels. Full endpoint and RAM-limit confirmation for each channel remains open."
+    }
+  }
 }

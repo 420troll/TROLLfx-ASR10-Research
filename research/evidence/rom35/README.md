@@ -18,3 +18,8 @@ Derived evidence for the Windows VST3 implementation review. The export uses exi
 - Exact DSP operand relationships beyond transaction-level observed GPR consumers.
 
 See `source-index.json` for local evidence provenance and `coefficient-calculations.json` for the specific required next probes. All paths there are local to the capture machine; the derived JSON is self-contained for the facts it claims, but unresolved items require additional local firmware captures.
+
+
+## Accelerated recovery update (mined delay evidence)
+
+The preserved partial delay sweep and direct analogue probe establish the ROM-35 DLY TIME L mapping to GPR 0x34 at 0, 1, 2, 300, 586, 1113 and 1500 ms. Every point matches `((30 * ms + 8 + 1) << 8) & 0xffffff`; the endpoints map to `0x000900` and `0xAFD100`. The partial sweep stopped at 586 ms and is not being repeated. Existing one-step transactions independently confirm the +1 ms delta and four destinations for DLY L/R and ECHO L/R. Physical RAM capacity and combined four-channel allocation limits remain unresolved; the evidence reports programmed offset addresses only. See `coefficient-calculations.json` for captured values and provenance.
