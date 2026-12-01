@@ -198,7 +198,7 @@ if(ASR10_ROM35_PC)
   if(NOT rom35_gen_result EQUAL 0)
     message(FATAL_ERROR "ROM-35 private identity generation failed")
   endif()
-  set(rom35_target TrollfxASR10Rom35V01)
+  set(rom35_target TrollfxASR10Rom35V02)
   smtg_add_vst3plugin(${rom35_target}
     source/rom35_effect_plugin.cpp
     "${rom35_generated}/FactoryProgramIdentity.cpp"
@@ -218,7 +218,7 @@ if(ASR10_ROM35_PC)
   endif()
   if(SMTG_MAC)
     smtg_target_set_bundle(${rom35_target}
-      BUNDLE_IDENTIFIER "audio.trollfx.asr10.rom35.v01.vst3"
+      BUNDLE_IDENTIFIER "audio.trollfx.asr10.rom35.v02.vst3"
       COMPANY_NAME "TROLLfx")
   endif()
   if(ROM35_RUNTIME_ASSET_ROOT STREQUAL "")
