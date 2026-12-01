@@ -68,9 +68,14 @@ inline bool pitch_candidate(int semi,int fine,Write* w,std::size_t cap,std::size
 template<unsigned A,unsigned B>
 inline bool voice_pan(int pan,int vol,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(pan,w,cap,n,2,-99,99)||vol<0||vol>99)return false;
-    const double angle=(pan+99)*shared_eq::kPi/396.0;
-    const double amp=8388096.0*vol/99.0;
-    w[0]={A,unsigned(std::lround(amp*std::cos(angle)))};w[1]={B,unsigned(std::lround(amp*std::sin(angle)))};n=2;return true;
+    // Complementary indices into the existing 128-word sine table.
+    // Research d4e6ba7: 84 direct words + 44 predicted, identical to
+    // rom10::kMixTableA; all eight full-volume pitch pairs reproduced.
+    // Display-to-raw pan index and intermediate volume remain provisional.
+    const unsigned i=unsigned((pan+99)*127+99)/198u;
+    const unsigned volume=unsigned(vol*32767+49)/99u;
+    w[0]={A,(unsigned(rom10::kMixTableA[127-i])*volume)>>7};
+    w[1]={B,(unsigned(rom10::kMixTableA[i])*volume)>>7};n=2;return true;
 }
 template<unsigned A,unsigned B>
 inline bool voice_vol(int vol,int pan,Write* w,std::size_t cap,std::size_t& n) noexcept {return voice_pan<A,B>(pan,vol,w,cap,n);}
