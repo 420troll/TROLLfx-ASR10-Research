@@ -1,0 +1,3577 @@
+{
+  "schema": "trollfx-all50-reverb-family-audit-v1",
+  "date": "2026-12-01",
+  "source_branch": "research/all-rom-firmware-evidence",
+  "source_transactions": 890,
+  "unique_filtered_rows": 138,
+  "method": "Deduplicate single-dispatch edits by ROM/control/display/ordered writes. Parse control-specific field for compound LCD strings. Infer raw q from first emitted coefficient where indicated; verify remaining ordered coefficients using exact modular arithmetic. Raw/display conversion for scaled controls is not inferred here.",
+  "families": {
+    "quadratic_decay": {
+      "count": 12,
+      "matched": 12,
+      "rows": [
+        {
+          "rom": 6,
+          "label": "REVERB DECAY TIME",
+          "sel": "0x03",
+          "lcd": "REVERB DECAY TIME =25",
+          "before": "REVERB DECAY TIME =24",
+          "w": [
+            [
+              "0x6e",
+              "0x200000"
+            ],
+            [
+              "0x6c",
+              "0x070020"
+            ],
+            [
+              "0x71",
+              "0x200000"
+            ],
+            [
+              "0x72",
+              "0xe00000"
+            ],
+            [
+              "0x73",
+              "0x77ffff"
+            ]
+          ],
+          "tid": 5,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_decay_inferred": 32,
+          "packed_lf_byte": 7,
+          "display": 25,
+          "predicted": [
+            "0x200000",
+            "0x070020",
+            "0x200000",
+            "0xe00000",
+            "0x77ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "REVERB DECAY TIME",
+          "sel": "0x03",
+          "lcd": "REVERB DECAY TIME =24",
+          "before": "REVERB DECAY TIME =25",
+          "w": [
+            [
+              "0x6e",
+              "0x1f0000"
+            ],
+            [
+              "0x6c",
+              "0x07001f"
+            ],
+            [
+              "0x71",
+              "0x1f0000"
+            ],
+            [
+              "0x72",
+              "0xe10000"
+            ],
+            [
+              "0x73",
+              "0x787dff"
+            ]
+          ],
+          "tid": 6,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_decay_inferred": 31,
+          "packed_lf_byte": 7,
+          "display": 24,
+          "predicted": [
+            "0x1f0000",
+            "0x07001f",
+            "0x1f0000",
+            "0xe10000",
+            "0x787dff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "LOW FREQ DECAY",
+          "sel": "0x05",
+          "lcd": "LOW FREQ DECAY=+6",
+          "before": "LOW FREQ DECAY=+5",
+          "w": [
+            [
+              "0x6e",
+              "0x1f0000"
+            ],
+            [
+              "0x6c",
+              "0x08001f"
+            ],
+            [
+              "0x71",
+              "0x1f0000"
+            ],
+            [
+              "0x72",
+              "0xe10000"
+            ],
+            [
+              "0x73",
+              "0x787dff"
+            ]
+          ],
+          "tid": 7,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_decay_inferred": 31,
+          "packed_lf_byte": 8,
+          "display": 6,
+          "predicted": [
+            "0x1f0000",
+            "0x08001f",
+            "0x1f0000",
+            "0xe10000",
+            "0x787dff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "LOW FREQ DECAY",
+          "sel": "0x05",
+          "lcd": "LOW FREQ DECAY=+5",
+          "before": "LOW FREQ DECAY=+6",
+          "w": [
+            [
+              "0x6e",
+              "0x1f0000"
+            ],
+            [
+              "0x6c",
+              "0x07001f"
+            ],
+            [
+              "0x71",
+              "0x1f0000"
+            ],
+            [
+              "0x72",
+              "0xe10000"
+            ],
+            [
+              "0x73",
+              "0x787dff"
+            ]
+          ],
+          "tid": 8,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_decay_inferred": 31,
+          "packed_lf_byte": 7,
+          "display": 5,
+          "predicted": [
+            "0x1f0000",
+            "0x07001f",
+            "0x1f0000",
+            "0xe10000",
+            "0x787dff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "REVERB DECAY TIME",
+          "sel": "0x03",
+          "lcd": "REVERB DECAY TIME =40",
+          "before": "REVERB DECAY TIME =39",
+          "w": [
+            [
+              "0x6e",
+              "0x330000"
+            ],
+            [
+              "0x6c",
+              "0x000033"
+            ],
+            [
+              "0x00",
+              "0x330000"
+            ],
+            [
+              "0x05",
+              "0xcd0000"
+            ],
+            [
+              "0x06",
+              "0x6badff"
+            ]
+          ],
+          "tid": 5,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_decay_inferred": 51,
+          "packed_lf_byte": 0,
+          "display": 40,
+          "predicted": [
+            "0x330000",
+            "0x000033",
+            "0x330000",
+            "0xcd0000",
+            "0x6badff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "REVERB DECAY TIME",
+          "sel": "0x03",
+          "lcd": "REVERB DECAY TIME =39",
+          "before": "REVERB DECAY TIME =40",
+          "w": [
+            [
+              "0x6e",
+              "0x320000"
+            ],
+            [
+              "0x6c",
+              "0x000032"
+            ],
+            [
+              "0x00",
+              "0x320000"
+            ],
+            [
+              "0x05",
+              "0xce0000"
+            ],
+            [
+              "0x06",
+              "0x6c77ff"
+            ]
+          ],
+          "tid": 6,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_decay_inferred": 50,
+          "packed_lf_byte": 0,
+          "display": 39,
+          "predicted": [
+            "0x320000",
+            "0x000032",
+            "0x320000",
+            "0xce0000",
+            "0x6c77ff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "LOW FREQ DECAY",
+          "sel": "0x05",
+          "lcd": "LOW FREQ DECAY=+1",
+          "before": "LOW FREQ DECAY=+0",
+          "w": [
+            [
+              "0x6e",
+              "0x320000"
+            ],
+            [
+              "0x6c",
+              "0x010032"
+            ],
+            [
+              "0x00",
+              "0x320000"
+            ],
+            [
+              "0x05",
+              "0xce0000"
+            ],
+            [
+              "0x06",
+              "0x6c77ff"
+            ]
+          ],
+          "tid": 7,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_decay_inferred": 50,
+          "packed_lf_byte": 1,
+          "display": 1,
+          "predicted": [
+            "0x320000",
+            "0x010032",
+            "0x320000",
+            "0xce0000",
+            "0x6c77ff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "LOW FREQ DECAY",
+          "sel": "0x05",
+          "lcd": "LOW FREQ DECAY=+0",
+          "before": "LOW FREQ DECAY=+1",
+          "w": [
+            [
+              "0x6e",
+              "0x320000"
+            ],
+            [
+              "0x6c",
+              "0x000032"
+            ],
+            [
+              "0x00",
+              "0x320000"
+            ],
+            [
+              "0x05",
+              "0xce0000"
+            ],
+            [
+              "0x06",
+              "0x6c77ff"
+            ]
+          ],
+          "tid": 8,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_decay_inferred": 50,
+          "packed_lf_byte": 0,
+          "display": 0,
+          "predicted": [
+            "0x320000",
+            "0x000032",
+            "0x320000",
+            "0xce0000",
+            "0x6c77ff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "REVERB DECAY TIME",
+          "sel": "0x03",
+          "lcd": "REVERB DECAY TIME =20",
+          "before": "REVERB DECAY TIME =19",
+          "w": [
+            [
+              "0x6e",
+              "0x1a0000"
+            ],
+            [
+              "0x6c",
+              "0x13001a"
+            ],
+            [
+              "0x00",
+              "0x1a0000"
+            ],
+            [
+              "0x05",
+              "0xe60000"
+            ],
+            [
+              "0x06",
+              "0x7ab7ff"
+            ]
+          ],
+          "tid": 5,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_decay_inferred": 26,
+          "packed_lf_byte": 19,
+          "display": 20,
+          "predicted": [
+            "0x1a0000",
+            "0x13001a",
+            "0x1a0000",
+            "0xe60000",
+            "0x7ab7ff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "REVERB DECAY TIME",
+          "sel": "0x03",
+          "lcd": "REVERB DECAY TIME =19",
+          "before": "REVERB DECAY TIME =20",
+          "w": [
+            [
+              "0x6e",
+              "0x190000"
+            ],
+            [
+              "0x6c",
+              "0x130019"
+            ],
+            [
+              "0x00",
+              "0x190000"
+            ],
+            [
+              "0x05",
+              "0xe70000"
+            ],
+            [
+              "0x06",
+              "0x7b1dff"
+            ]
+          ],
+          "tid": 6,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_decay_inferred": 25,
+          "packed_lf_byte": 19,
+          "display": 19,
+          "predicted": [
+            "0x190000",
+            "0x130019",
+            "0x190000",
+            "0xe70000",
+            "0x7b1dff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "LOW FREQ DECAY",
+          "sel": "0x05",
+          "lcd": "LOW FREQ DECAY=+16",
+          "before": "LOW FREQ DECAY=+15",
+          "w": [
+            [
+              "0x6e",
+              "0x190000"
+            ],
+            [
+              "0x6c",
+              "0x150019"
+            ],
+            [
+              "0x00",
+              "0x190000"
+            ],
+            [
+              "0x05",
+              "0xe70000"
+            ],
+            [
+              "0x06",
+              "0x7b1dff"
+            ]
+          ],
+          "tid": 7,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_decay_inferred": 25,
+          "packed_lf_byte": 21,
+          "display": 16,
+          "predicted": [
+            "0x190000",
+            "0x150019",
+            "0x190000",
+            "0xe70000",
+            "0x7b1dff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "LOW FREQ DECAY",
+          "sel": "0x05",
+          "lcd": "LOW FREQ DECAY=+15",
+          "before": "LOW FREQ DECAY=+16",
+          "w": [
+            [
+              "0x6e",
+              "0x190000"
+            ],
+            [
+              "0x6c",
+              "0x140019"
+            ],
+            [
+              "0x00",
+              "0x190000"
+            ],
+            [
+              "0x05",
+              "0xe70000"
+            ],
+            [
+              "0x06",
+              "0x7b1dff"
+            ]
+          ],
+          "tid": 8,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_decay_inferred": 25,
+          "packed_lf_byte": 20,
+          "display": 15,
+          "predicted": [
+            "0x190000",
+            "0x140019",
+            "0x190000",
+            "0xe70000",
+            "0x7b1dff"
+          ],
+          "match": true
+        }
+      ]
+    },
+    "quadratic_diffusion": {
+      "count": 6,
+      "matched": 6,
+      "rows": [
+        {
+          "rom": 6,
+          "label": "DIFFUSION",
+          "sel": "0x06",
+          "lcd": "DIFFUSION=51",
+          "before": "DIFFUSION=50",
+          "w": [
+            [
+              "0x5a",
+              "0x410000"
+            ],
+            [
+              "0x5b",
+              "0xbf0000"
+            ],
+            [
+              "0x5c",
+              "0x5efdff"
+            ]
+          ],
+          "tid": 9,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_inferred": 65,
+          "display": 51,
+          "predicted": [
+            "0x410000",
+            "0xbf0000",
+            "0x5efdff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "DIFFUSION",
+          "sel": "0x06",
+          "lcd": "DIFFUSION=50",
+          "before": "DIFFUSION=51",
+          "w": [
+            [
+              "0x5a",
+              "0x400000"
+            ],
+            [
+              "0x5b",
+              "0xc00000"
+            ],
+            [
+              "0x5c",
+              "0x5fffff"
+            ]
+          ],
+          "tid": 10,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_inferred": 64,
+          "display": 50,
+          "predicted": [
+            "0x400000",
+            "0xc00000",
+            "0x5fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "DIFFUSION",
+          "sel": "0x06",
+          "lcd": "DIFFUSION=51",
+          "before": "DIFFUSION=50",
+          "w": [
+            [
+              "0x07",
+              "0x410000"
+            ],
+            [
+              "0x08",
+              "0xbf0000"
+            ],
+            [
+              "0x0b",
+              "0x5efdff"
+            ]
+          ],
+          "tid": 9,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_inferred": 65,
+          "display": 51,
+          "predicted": [
+            "0x410000",
+            "0xbf0000",
+            "0x5efdff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "DIFFUSION",
+          "sel": "0x06",
+          "lcd": "DIFFUSION=50",
+          "before": "DIFFUSION=51",
+          "w": [
+            [
+              "0x07",
+              "0x400000"
+            ],
+            [
+              "0x08",
+              "0xc00000"
+            ],
+            [
+              "0x0b",
+              "0x5fffff"
+            ]
+          ],
+          "tid": 10,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_inferred": 64,
+          "display": 50,
+          "predicted": [
+            "0x400000",
+            "0xc00000",
+            "0x5fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "DIFFUSION",
+          "sel": "0x06",
+          "lcd": "DIFFUSION=51",
+          "before": "DIFFUSION=50",
+          "w": [
+            [
+              "0x07",
+              "0x410000"
+            ],
+            [
+              "0x08",
+              "0xbf0000"
+            ],
+            [
+              "0x09",
+              "0x5efdff"
+            ]
+          ],
+          "tid": 9,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_inferred": 65,
+          "display": 51,
+          "predicted": [
+            "0x410000",
+            "0xbf0000",
+            "0x5efdff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "DIFFUSION",
+          "sel": "0x06",
+          "lcd": "DIFFUSION=50",
+          "before": "DIFFUSION=51",
+          "w": [
+            [
+              "0x07",
+              "0x400000"
+            ],
+            [
+              "0x08",
+              "0xc00000"
+            ],
+            [
+              "0x09",
+              "0x5fffff"
+            ]
+          ],
+          "tid": 10,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_inferred": 64,
+          "display": 50,
+          "predicted": [
+            "0x400000",
+            "0xc00000",
+            "0x5fffff"
+          ],
+          "match": true
+        }
+      ]
+    },
+    "hf_complement": {
+      "count": 44,
+      "matched": 44,
+      "rows": [
+        {
+          "rom": 6,
+          "label": "HI FREQ DAMPING",
+          "sel": "0x0a",
+          "lcd": "HI FREQ DAMPING=2",
+          "before": "HI FREQ DAMPING=1",
+          "w": [
+            [
+              "0x01",
+              "0x030000"
+            ],
+            [
+              "0x02",
+              "0x7cffff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_inferred": 3,
+          "display": 2,
+          "predicted": [
+            "0x030000",
+            "0x7cffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "HI FREQ DAMPING",
+          "sel": "0x0a",
+          "lcd": "HI FREQ DAMPING=1",
+          "before": "HI FREQ DAMPING=2",
+          "w": [
+            [
+              "0x01",
+              "0x020000"
+            ],
+            [
+              "0x02",
+              "0x7dffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_inferred": 2,
+          "display": 1,
+          "predicted": [
+            "0x020000",
+            "0x7dffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "HI FREQ BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HI FREQ BANDWIDTH=87",
+          "before": "HI FREQ BANDWIDTH=86",
+          "w": [
+            [
+              "0x04",
+              "0x700000"
+            ],
+            [
+              "0x03",
+              "0x0fffff"
+            ]
+          ],
+          "tid": 13,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_inferred": 112,
+          "display": 87,
+          "predicted": [
+            "0x700000",
+            "0x0fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "HI FREQ BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HI FREQ BANDWIDTH=86",
+          "before": "HI FREQ BANDWIDTH=87",
+          "w": [
+            [
+              "0x04",
+              "0x6f0000"
+            ],
+            [
+              "0x03",
+              "0x10ffff"
+            ]
+          ],
+          "tid": 14,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "raw_inferred": 111,
+          "display": 86,
+          "predicted": [
+            "0x6f0000",
+            "0x10ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "HI FREQ DAMPING",
+          "sel": "0x0a",
+          "lcd": "HI FREQ DAMPING=9",
+          "before": "HI FREQ DAMPING=8",
+          "w": [
+            [
+              "0x01",
+              "0x0c0000"
+            ],
+            [
+              "0x02",
+              "0x73ffff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_inferred": 12,
+          "display": 9,
+          "predicted": [
+            "0x0c0000",
+            "0x73ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "HI FREQ DAMPING",
+          "sel": "0x0a",
+          "lcd": "HI FREQ DAMPING=8",
+          "before": "HI FREQ DAMPING=9",
+          "w": [
+            [
+              "0x01",
+              "0x0b0000"
+            ],
+            [
+              "0x02",
+              "0x74ffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_inferred": 11,
+          "display": 8,
+          "predicted": [
+            "0x0b0000",
+            "0x74ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "HI FREQ BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HI FREQ BANDWIDTH=87",
+          "before": "HI FREQ BANDWIDTH=86",
+          "w": [
+            [
+              "0x04",
+              "0x700000"
+            ],
+            [
+              "0x03",
+              "0x0fffff"
+            ]
+          ],
+          "tid": 13,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_inferred": 112,
+          "display": 87,
+          "predicted": [
+            "0x700000",
+            "0x0fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "HI FREQ BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HI FREQ BANDWIDTH=86",
+          "before": "HI FREQ BANDWIDTH=87",
+          "w": [
+            [
+              "0x04",
+              "0x6f0000"
+            ],
+            [
+              "0x03",
+              "0x10ffff"
+            ]
+          ],
+          "tid": 14,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "raw_inferred": 111,
+          "display": 86,
+          "predicted": [
+            "0x6f0000",
+            "0x10ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "HI FREQ DAMPING",
+          "sel": "0x0a",
+          "lcd": "HI FREQ DAMPING=1",
+          "before": "HI FREQ DAMPING=0",
+          "w": [
+            [
+              "0x01",
+              "0x010000"
+            ],
+            [
+              "0x02",
+              "0x7effff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_inferred": 1,
+          "display": 1,
+          "predicted": [
+            "0x010000",
+            "0x7effff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "HI FREQ DAMPING",
+          "sel": "0x0a",
+          "lcd": "HI FREQ DAMPING=0",
+          "before": "HI FREQ DAMPING=1",
+          "w": [
+            [
+              "0x01",
+              "0x000000"
+            ],
+            [
+              "0x02",
+              "0x7fffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_inferred": 0,
+          "display": 0,
+          "predicted": [
+            "0x000000",
+            "0x7fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "HI FREQ BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HI FREQ BANDWIDTH=87",
+          "before": "HI FREQ BANDWIDTH=86",
+          "w": [
+            [
+              "0x04",
+              "0x700000"
+            ],
+            [
+              "0x03",
+              "0x0fffff"
+            ]
+          ],
+          "tid": 13,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_inferred": 112,
+          "display": 87,
+          "predicted": [
+            "0x700000",
+            "0x0fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "HI FREQ BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HI FREQ BANDWIDTH=86",
+          "before": "HI FREQ BANDWIDTH=87",
+          "w": [
+            [
+              "0x04",
+              "0x6f0000"
+            ],
+            [
+              "0x03",
+              "0x10ffff"
+            ]
+          ],
+          "tid": 14,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "raw_inferred": 111,
+          "display": 86,
+          "predicted": [
+            "0x6f0000",
+            "0x10ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=74",
+          "before": "HF DAMPING=73",
+          "w": [
+            [
+              "0x6d",
+              "0x5f0000"
+            ],
+            [
+              "0x6c",
+              "0x20ffff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_inferred": 95,
+          "display": 74,
+          "predicted": [
+            "0x5f0000",
+            "0x20ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=73",
+          "before": "HF DAMPING=74",
+          "w": [
+            [
+              "0x6d",
+              "0x5e0000"
+            ],
+            [
+              "0x6c",
+              "0x21ffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_inferred": 94,
+          "display": 73,
+          "predicted": [
+            "0x5e0000",
+            "0x21ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=41",
+          "before": "HF DAMPING=40",
+          "w": [
+            [
+              "0x6d",
+              "0x350000"
+            ],
+            [
+              "0x6c",
+              "0x4affff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_inferred": 53,
+          "display": 41,
+          "predicted": [
+            "0x350000",
+            "0x4affff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=40",
+          "before": "HF DAMPING=41",
+          "w": [
+            [
+              "0x6d",
+              "0x340000"
+            ],
+            [
+              "0x6c",
+              "0x4bffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_inferred": 52,
+          "display": 40,
+          "predicted": [
+            "0x340000",
+            "0x4bffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=67",
+          "before": "HF BANDWIDTH=66",
+          "w": [
+            [
+              "0x73",
+              "0x560000"
+            ],
+            [
+              "0x74",
+              "0x29ffff"
+            ]
+          ],
+          "tid": 13,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_inferred": 86,
+          "display": 67,
+          "predicted": [
+            "0x560000",
+            "0x29ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=66",
+          "before": "HF BANDWIDTH=67",
+          "w": [
+            [
+              "0x73",
+              "0x550000"
+            ],
+            [
+              "0x74",
+              "0x2affff"
+            ]
+          ],
+          "tid": 14,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_inferred": 85,
+          "display": 66,
+          "predicted": [
+            "0x550000",
+            "0x2affff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=19",
+          "before": "HF DAMPING=18",
+          "w": [
+            [
+              "0x6d",
+              "0x180000"
+            ],
+            [
+              "0x6c",
+              "0x67ffff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_inferred": 24,
+          "display": 19,
+          "predicted": [
+            "0x180000",
+            "0x67ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=18",
+          "before": "HF DAMPING=19",
+          "w": [
+            [
+              "0x6d",
+              "0x170000"
+            ],
+            [
+              "0x6c",
+              "0x68ffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_inferred": 23,
+          "display": 18,
+          "predicted": [
+            "0x170000",
+            "0x68ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=1",
+          "before": "HF DAMPING=0",
+          "w": [
+            [
+              "0x6d",
+              "0x010000"
+            ],
+            [
+              "0x6c",
+              "0x7effff"
+            ]
+          ],
+          "tid": 9,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "raw_inferred": 1,
+          "display": 1,
+          "predicted": [
+            "0x010000",
+            "0x7effff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=0",
+          "before": "HF DAMPING=1",
+          "w": [
+            [
+              "0x6d",
+              "0x000000"
+            ],
+            [
+              "0x6c",
+              "0x7fffff"
+            ]
+          ],
+          "tid": 10,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "raw_inferred": 0,
+          "display": 0,
+          "predicted": [
+            "0x000000",
+            "0x7fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 18,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=49",
+          "before": "HF DAMPING=48",
+          "w": [
+            [
+              "0x6d",
+              "0x3f0000"
+            ],
+            [
+              "0x6c",
+              "0x40ffff"
+            ]
+          ],
+          "tid": 9,
+          "sha": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+          "raw_inferred": 63,
+          "display": 49,
+          "predicted": [
+            "0x3f0000",
+            "0x40ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 18,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=48",
+          "before": "HF DAMPING=49",
+          "w": [
+            [
+              "0x6d",
+              "0x3e0000"
+            ],
+            [
+              "0x6c",
+              "0x41ffff"
+            ]
+          ],
+          "tid": 10,
+          "sha": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+          "raw_inferred": 62,
+          "display": 48,
+          "predicted": [
+            "0x3e0000",
+            "0x41ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 18,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=63",
+          "before": "HF BANDWIDTH=62",
+          "w": [
+            [
+              "0x73",
+              "0x510000"
+            ],
+            [
+              "0x74",
+              "0x2effff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+          "raw_inferred": 81,
+          "display": 63,
+          "predicted": [
+            "0x510000",
+            "0x2effff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 18,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=62",
+          "before": "HF BANDWIDTH=63",
+          "w": [
+            [
+              "0x73",
+              "0x500000"
+            ],
+            [
+              "0x74",
+              "0x2fffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+          "raw_inferred": 80,
+          "display": 62,
+          "predicted": [
+            "0x500000",
+            "0x2fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 19,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=1",
+          "before": "HF DAMPING=0",
+          "w": [
+            [
+              "0x6d",
+              "0x010000"
+            ],
+            [
+              "0x6c",
+              "0x7effff"
+            ]
+          ],
+          "tid": 11,
+          "sha": "9098adbaba87fefacdfa8c50e382270a17464326",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-19/slot-19-variation-1-transactions.json",
+          "raw_inferred": 1,
+          "display": 1,
+          "predicted": [
+            "0x010000",
+            "0x7effff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 19,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=0",
+          "before": "HF DAMPING=1",
+          "w": [
+            [
+              "0x6d",
+              "0x000000"
+            ],
+            [
+              "0x6c",
+              "0x7fffff"
+            ]
+          ],
+          "tid": 12,
+          "sha": "9098adbaba87fefacdfa8c50e382270a17464326",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-19/slot-19-variation-1-transactions.json",
+          "raw_inferred": 0,
+          "display": 0,
+          "predicted": [
+            "0x000000",
+            "0x7fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 20,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=5",
+          "before": "HF DAMPING=4",
+          "w": [
+            [
+              "0x6d",
+              "0x070000"
+            ],
+            [
+              "0x6c",
+              "0x78ffff"
+            ]
+          ],
+          "tid": 15,
+          "sha": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-20/slot-20-variation-1-transactions.json",
+          "raw_inferred": 7,
+          "display": 5,
+          "predicted": [
+            "0x070000",
+            "0x78ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 20,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=4",
+          "before": "HF DAMPING=5",
+          "w": [
+            [
+              "0x6d",
+              "0x060000"
+            ],
+            [
+              "0x6c",
+              "0x79ffff"
+            ]
+          ],
+          "tid": 16,
+          "sha": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-20/slot-20-variation-1-transactions.json",
+          "raw_inferred": 6,
+          "display": 4,
+          "predicted": [
+            "0x060000",
+            "0x79ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 21,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=1",
+          "before": "HF DAMPING=0",
+          "w": [
+            [
+              "0x6d",
+              "0x010000"
+            ],
+            [
+              "0x6c",
+              "0x7effff"
+            ]
+          ],
+          "tid": 17,
+          "sha": "3113ce173325595dca7e273466ff738f81099962",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+          "raw_inferred": 1,
+          "display": 1,
+          "predicted": [
+            "0x010000",
+            "0x7effff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 21,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=0",
+          "before": "HF DAMPING=1",
+          "w": [
+            [
+              "0x6d",
+              "0x000000"
+            ],
+            [
+              "0x6c",
+              "0x7fffff"
+            ]
+          ],
+          "tid": 18,
+          "sha": "3113ce173325595dca7e273466ff738f81099962",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+          "raw_inferred": 0,
+          "display": 0,
+          "predicted": [
+            "0x000000",
+            "0x7fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=34",
+          "before": "HF DAMPING=33",
+          "w": [
+            [
+              "0x6d",
+              "0x2c0000"
+            ],
+            [
+              "0x6c",
+              "0x53ffff"
+            ]
+          ],
+          "tid": 23,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "raw_inferred": 44,
+          "display": 34,
+          "predicted": [
+            "0x2c0000",
+            "0x53ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=33",
+          "before": "HF DAMPING=34",
+          "w": [
+            [
+              "0x6d",
+              "0x2b0000"
+            ],
+            [
+              "0x6c",
+              "0x54ffff"
+            ]
+          ],
+          "tid": 24,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "raw_inferred": 43,
+          "display": 33,
+          "predicted": [
+            "0x2b0000",
+            "0x54ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=44",
+          "before": "HF BANDWIDTH=43",
+          "w": [
+            [
+              "0x73",
+              "0x380000"
+            ],
+            [
+              "0x74",
+              "0x47ffff"
+            ]
+          ],
+          "tid": 25,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "raw_inferred": 56,
+          "display": 44,
+          "predicted": [
+            "0x380000",
+            "0x47ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=43",
+          "before": "HF BANDWIDTH=44",
+          "w": [
+            [
+              "0x73",
+              "0x370000"
+            ],
+            [
+              "0x74",
+              "0x48ffff"
+            ]
+          ],
+          "tid": 26,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "raw_inferred": 55,
+          "display": 43,
+          "predicted": [
+            "0x370000",
+            "0x48ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=1",
+          "before": "HF DAMPING=0",
+          "w": [
+            [
+              "0x6d",
+              "0x010000"
+            ],
+            [
+              "0x6c",
+              "0x7effff"
+            ]
+          ],
+          "tid": 23,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "raw_inferred": 1,
+          "display": 1,
+          "predicted": [
+            "0x010000",
+            "0x7effff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=0",
+          "before": "HF DAMPING=1",
+          "w": [
+            [
+              "0x6d",
+              "0x000000"
+            ],
+            [
+              "0x6c",
+              "0x7fffff"
+            ]
+          ],
+          "tid": 24,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "raw_inferred": 0,
+          "display": 0,
+          "predicted": [
+            "0x000000",
+            "0x7fffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=49",
+          "before": "HF BANDWIDTH=48",
+          "w": [
+            [
+              "0x73",
+              "0x3f0000"
+            ],
+            [
+              "0x74",
+              "0x40ffff"
+            ]
+          ],
+          "tid": 25,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "raw_inferred": 63,
+          "display": 49,
+          "predicted": [
+            "0x3f0000",
+            "0x40ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=48",
+          "before": "HF BANDWIDTH=49",
+          "w": [
+            [
+              "0x73",
+              "0x3e0000"
+            ],
+            [
+              "0x74",
+              "0x41ffff"
+            ]
+          ],
+          "tid": 26,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "raw_inferred": 62,
+          "display": 48,
+          "predicted": [
+            "0x3e0000",
+            "0x41ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=49",
+          "before": "HF DAMPING=48",
+          "w": [
+            [
+              "0x6d",
+              "0x3f0000"
+            ],
+            [
+              "0x6c",
+              "0x40ffff"
+            ]
+          ],
+          "tid": 23,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "raw_inferred": 63,
+          "display": 49,
+          "predicted": [
+            "0x3f0000",
+            "0x40ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "HF DAMPING",
+          "sel": "0x0a",
+          "lcd": "HF DAMPING=48",
+          "before": "HF DAMPING=49",
+          "w": [
+            [
+              "0x6d",
+              "0x3e0000"
+            ],
+            [
+              "0x6c",
+              "0x41ffff"
+            ]
+          ],
+          "tid": 24,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "raw_inferred": 62,
+          "display": 48,
+          "predicted": [
+            "0x3e0000",
+            "0x41ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=84",
+          "before": "HF BANDWIDTH=83",
+          "w": [
+            [
+              "0x73",
+              "0x6c0000"
+            ],
+            [
+              "0x74",
+              "0x13ffff"
+            ]
+          ],
+          "tid": 25,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "raw_inferred": 108,
+          "display": 84,
+          "predicted": [
+            "0x6c0000",
+            "0x13ffff"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "HF BANDWIDTH",
+          "sel": "0x0a",
+          "lcd": "HF BANDWIDTH=83",
+          "before": "HF BANDWIDTH=84",
+          "w": [
+            [
+              "0x73",
+              "0x6b0000"
+            ],
+            [
+              "0x74",
+              "0x14ffff"
+            ]
+          ],
+          "tid": 26,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "raw_inferred": 107,
+          "display": 83,
+          "predicted": [
+            "0x6b0000",
+            "0x14ffff"
+          ],
+          "match": true
+        }
+      ]
+    },
+    "detune_amount_candidate": {
+      "count": 6,
+      "matched": 4,
+      "rows": [
+        {
+          "rom": 6,
+          "label": "REVERB DETUNE AMT",
+          "sel": "0x0c",
+          "lcd": "REVERB DETUNE AMT=13",
+          "before": "REVERB DETUNE AMT=12",
+          "w": [
+            [
+              "0x6d",
+              "0x000880"
+            ]
+          ],
+          "tid": 17,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "display": 13,
+          "predicted": [
+            "0x000880"
+          ],
+          "match": true
+        },
+        {
+          "rom": 6,
+          "label": "REVERB DETUNE AMT",
+          "sel": "0x0c",
+          "lcd": "REVERB DETUNE AMT=12",
+          "before": "REVERB DETUNE AMT=13",
+          "w": [
+            [
+              "0x6d",
+              "0x000800"
+            ]
+          ],
+          "tid": 18,
+          "sha": "df36106ca17c039cca48049a59a1031a89872127",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-06/slot-06-variation-1-transactions.json",
+          "display": 12,
+          "predicted": [
+            "0x000800"
+          ],
+          "match": true
+        },
+        {
+          "rom": 7,
+          "label": "REVERB DETUNE AMT",
+          "sel": "0x0c",
+          "lcd": "REVERB DETUNE AMT=10",
+          "before": "REVERB DETUNE AMT=9",
+          "w": [
+            [
+              "0x6d",
+              "0x000680"
+            ]
+          ],
+          "tid": 17,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "display": 10,
+          "predicted": [
+            "0x000700"
+          ],
+          "match": false
+        },
+        {
+          "rom": 7,
+          "label": "REVERB DETUNE AMT",
+          "sel": "0x0c",
+          "lcd": "REVERB DETUNE AMT=9",
+          "before": "REVERB DETUNE AMT=10",
+          "w": [
+            [
+              "0x6d",
+              "0x000600"
+            ]
+          ],
+          "tid": 18,
+          "sha": "7754b3d54f529a9f07c1e929e134de68b6d36f22",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+          "display": 9,
+          "predicted": [
+            "0x000680"
+          ],
+          "match": false
+        },
+        {
+          "rom": 8,
+          "label": "REVERB DETUNE AMT",
+          "sel": "0x0c",
+          "lcd": "REVERB DETUNE AMT=13",
+          "before": "REVERB DETUNE AMT=12",
+          "w": [
+            [
+              "0x6d",
+              "0x000880"
+            ]
+          ],
+          "tid": 17,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "display": 13,
+          "predicted": [
+            "0x000880"
+          ],
+          "match": true
+        },
+        {
+          "rom": 8,
+          "label": "REVERB DETUNE AMT",
+          "sel": "0x0c",
+          "lcd": "REVERB DETUNE AMT=12",
+          "before": "REVERB DETUNE AMT=13",
+          "w": [
+            [
+              "0x6d",
+              "0x000800"
+            ]
+          ],
+          "tid": 18,
+          "sha": "02ce8ffa450da411ce1003d68daa54f80666967e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+          "display": 12,
+          "predicted": [
+            "0x000800"
+          ],
+          "match": true
+        }
+      ]
+    },
+    "packed_decay": {
+      "count": 6,
+      "matched": 6,
+      "rows": [
+        {
+          "rom": 14,
+          "label": "DECAY TIME",
+          "sel": "0x03",
+          "lcd": "DECAY TIME=0.79",
+          "before": "DECAY TIME=0.78",
+          "w": [
+            [
+              "0x6e",
+              "0x210000"
+            ],
+            [
+              "0x5b",
+              "0xfa0021"
+            ],
+            [
+              "0x6f",
+              "0x210000"
+            ],
+            [
+              "0x70",
+              "0xdf0000"
+            ]
+          ],
+          "tid": 5,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_decay_inferred": 33,
+          "packed_lf_byte": 250,
+          "predicted": [
+            "0x210000",
+            "0xfa0021",
+            "0x210000",
+            "0xdf0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "DECAY TIME",
+          "sel": "0x03",
+          "lcd": "DECAY TIME=0.78",
+          "before": "DECAY TIME=0.79",
+          "w": [
+            [
+              "0x6e",
+              "0x200000"
+            ],
+            [
+              "0x5b",
+              "0xfa0020"
+            ],
+            [
+              "0x6f",
+              "0x200000"
+            ],
+            [
+              "0x70",
+              "0xe00000"
+            ]
+          ],
+          "tid": 6,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_decay_inferred": 32,
+          "packed_lf_byte": 250,
+          "predicted": [
+            "0x200000",
+            "0xfa0020",
+            "0x200000",
+            "0xe00000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "DECAY TIME",
+          "sel": "0x03",
+          "lcd": "DECAY TIME=1.02",
+          "before": "DECAY TIME=1.00",
+          "w": [
+            [
+              "0x6e",
+              "0x240000"
+            ],
+            [
+              "0x5b",
+              "0x0c0024"
+            ],
+            [
+              "0x6f",
+              "0x240000"
+            ],
+            [
+              "0x70",
+              "0xdc0000"
+            ]
+          ],
+          "tid": 5,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_decay_inferred": 36,
+          "packed_lf_byte": 12,
+          "predicted": [
+            "0x240000",
+            "0x0c0024",
+            "0x240000",
+            "0xdc0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "DECAY TIME",
+          "sel": "0x03",
+          "lcd": "DECAY TIME=1.00",
+          "before": "DECAY TIME=1.02",
+          "w": [
+            [
+              "0x6e",
+              "0x230000"
+            ],
+            [
+              "0x5b",
+              "0x0c0023"
+            ],
+            [
+              "0x6f",
+              "0x230000"
+            ],
+            [
+              "0x70",
+              "0xdd0000"
+            ]
+          ],
+          "tid": 6,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_decay_inferred": 35,
+          "packed_lf_byte": 12,
+          "predicted": [
+            "0x230000",
+            "0x0c0023",
+            "0x230000",
+            "0xdd0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DECAY TIME",
+          "sel": "0x03",
+          "lcd": "DECAY TIME=2.86",
+          "before": "DECAY TIME=2.81",
+          "w": [
+            [
+              "0x6e",
+              "0x390000"
+            ],
+            [
+              "0x5b",
+              "0x130039"
+            ],
+            [
+              "0x6f",
+              "0x390000"
+            ],
+            [
+              "0x70",
+              "0xc70000"
+            ]
+          ],
+          "tid": 5,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_decay_inferred": 57,
+          "packed_lf_byte": 19,
+          "predicted": [
+            "0x390000",
+            "0x130039",
+            "0x390000",
+            "0xc70000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DECAY TIME",
+          "sel": "0x03",
+          "lcd": "DECAY TIME=2.81",
+          "before": "DECAY TIME=2.86",
+          "w": [
+            [
+              "0x6e",
+              "0x380000"
+            ],
+            [
+              "0x5b",
+              "0x130038"
+            ],
+            [
+              "0x6f",
+              "0x380000"
+            ],
+            [
+              "0x70",
+              "0xc80000"
+            ]
+          ],
+          "tid": 6,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_decay_inferred": 56,
+          "packed_lf_byte": 19,
+          "predicted": [
+            "0x380000",
+            "0x130038",
+            "0x380000",
+            "0xc80000"
+          ],
+          "match": true
+        }
+      ]
+    },
+    "packed_lf_decay": {
+      "count": 6,
+      "matched": 6,
+      "rows": [
+        {
+          "rom": 14,
+          "label": "LF DECAY TIME",
+          "sel": "0x05",
+          "lcd": "LF DECAY TIME=-3",
+          "before": "LF DECAY TIME=-4",
+          "w": [
+            [
+              "0x6e",
+              "0x200000"
+            ],
+            [
+              "0x5b",
+              "0xfc0020"
+            ]
+          ],
+          "tid": 9,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_decay_inferred": 32,
+          "packed_lf_byte": 252,
+          "display": -3,
+          "predicted": [
+            "0x200000",
+            "0xfc0020"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "LF DECAY TIME",
+          "sel": "0x05",
+          "lcd": "LF DECAY TIME=-4",
+          "before": "LF DECAY TIME=-3",
+          "w": [
+            [
+              "0x6e",
+              "0x200000"
+            ],
+            [
+              "0x5b",
+              "0xfb0020"
+            ]
+          ],
+          "tid": 10,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_decay_inferred": 32,
+          "packed_lf_byte": 251,
+          "display": -4,
+          "predicted": [
+            "0x200000",
+            "0xfb0020"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "LF DECAY TIME",
+          "sel": "0x05",
+          "lcd": "LF DECAY TIME=+10",
+          "before": "LF DECAY TIME=+9",
+          "w": [
+            [
+              "0x6e",
+              "0x230000"
+            ],
+            [
+              "0x5b",
+              "0x0d0023"
+            ]
+          ],
+          "tid": 9,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_decay_inferred": 35,
+          "packed_lf_byte": 13,
+          "display": 10,
+          "predicted": [
+            "0x230000",
+            "0x0d0023"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "LF DECAY TIME",
+          "sel": "0x05",
+          "lcd": "LF DECAY TIME=+9",
+          "before": "LF DECAY TIME=+10",
+          "w": [
+            [
+              "0x6e",
+              "0x230000"
+            ],
+            [
+              "0x5b",
+              "0x0c0023"
+            ]
+          ],
+          "tid": 10,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_decay_inferred": 35,
+          "packed_lf_byte": 12,
+          "display": 9,
+          "predicted": [
+            "0x230000",
+            "0x0c0023"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "LF DECAY TIME",
+          "sel": "0x05",
+          "lcd": "LF DECAY TIME=+16",
+          "before": "LF DECAY TIME=+15",
+          "w": [
+            [
+              "0x6e",
+              "0x380000"
+            ],
+            [
+              "0x5b",
+              "0x150038"
+            ]
+          ],
+          "tid": 9,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_decay_inferred": 56,
+          "packed_lf_byte": 21,
+          "display": 16,
+          "predicted": [
+            "0x380000",
+            "0x150038"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "LF DECAY TIME",
+          "sel": "0x05",
+          "lcd": "LF DECAY TIME=+15",
+          "before": "LF DECAY TIME=+16",
+          "w": [
+            [
+              "0x6e",
+              "0x380000"
+            ],
+            [
+              "0x5b",
+              "0x140038"
+            ]
+          ],
+          "tid": 10,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_decay_inferred": 56,
+          "packed_lf_byte": 20,
+          "display": 15,
+          "predicted": [
+            "0x380000",
+            "0x140038"
+          ],
+          "match": true
+        }
+      ]
+    },
+    "direct_diffusion_signed_pair": {
+      "count": 32,
+      "matched": 32,
+      "rows": [
+        {
+          "rom": 14,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=71 DIFFUS2=76",
+          "before": "DIFFUS1=70 DIFFUS2=76",
+          "w": [
+            [
+              "0x75",
+              "0x470000"
+            ],
+            [
+              "0x76",
+              "0xb90000"
+            ]
+          ],
+          "tid": 13,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "display": 71,
+          "predicted": [
+            "0x470000",
+            "0xb90000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=70 DIFFUS2=76",
+          "before": "DIFFUS1=71 DIFFUS2=76",
+          "w": [
+            [
+              "0x75",
+              "0x460000"
+            ],
+            [
+              "0x76",
+              "0xba0000"
+            ]
+          ],
+          "tid": 14,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "display": 70,
+          "predicted": [
+            "0x460000",
+            "0xba0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=70 DIFFUS2=77",
+          "before": "DIFFUS1=70 DIFFUS2=76",
+          "w": [
+            [
+              "0x77",
+              "0x4d0000"
+            ],
+            [
+              "0x89",
+              "0xb30000"
+            ]
+          ],
+          "tid": 15,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "display": 77,
+          "predicted": [
+            "0x4d0000",
+            "0xb30000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=70 DIFFUS2=76",
+          "before": "DIFFUS1=70 DIFFUS2=77",
+          "w": [
+            [
+              "0x77",
+              "0x4c0000"
+            ],
+            [
+              "0x89",
+              "0xb40000"
+            ]
+          ],
+          "tid": 16,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "display": 76,
+          "predicted": [
+            "0x4c0000",
+            "0xb40000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=72 DIFFUS2=64",
+          "before": "DIFFUS1=71 DIFFUS2=64",
+          "w": [
+            [
+              "0x75",
+              "0x480000"
+            ],
+            [
+              "0x76",
+              "0xb80000"
+            ]
+          ],
+          "tid": 13,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "display": 72,
+          "predicted": [
+            "0x480000",
+            "0xb80000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=71 DIFFUS2=64",
+          "before": "DIFFUS1=72 DIFFUS2=64",
+          "w": [
+            [
+              "0x75",
+              "0x470000"
+            ],
+            [
+              "0x76",
+              "0xb90000"
+            ]
+          ],
+          "tid": 14,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "display": 71,
+          "predicted": [
+            "0x470000",
+            "0xb90000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=71 DIFFUS2=65",
+          "before": "DIFFUS1=71 DIFFUS2=64",
+          "w": [
+            [
+              "0x77",
+              "0x410000"
+            ],
+            [
+              "0x89",
+              "0xbf0000"
+            ]
+          ],
+          "tid": 15,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "display": 65,
+          "predicted": [
+            "0x410000",
+            "0xbf0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=71 DIFFUS2=64",
+          "before": "DIFFUS1=71 DIFFUS2=65",
+          "w": [
+            [
+              "0x77",
+              "0x400000"
+            ],
+            [
+              "0x89",
+              "0xc00000"
+            ]
+          ],
+          "tid": 16,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "display": 64,
+          "predicted": [
+            "0x400000",
+            "0xc00000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=80 DIFFUS2=87",
+          "before": "DIFFUS1=79 DIFFUS2=87",
+          "w": [
+            [
+              "0x75",
+              "0x500000"
+            ],
+            [
+              "0x76",
+              "0xb00000"
+            ]
+          ],
+          "tid": 11,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "display": 80,
+          "predicted": [
+            "0x500000",
+            "0xb00000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=79 DIFFUS2=87",
+          "before": "DIFFUS1=80 DIFFUS2=87",
+          "w": [
+            [
+              "0x75",
+              "0x4f0000"
+            ],
+            [
+              "0x76",
+              "0xb10000"
+            ]
+          ],
+          "tid": 12,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "display": 79,
+          "predicted": [
+            "0x4f0000",
+            "0xb10000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=79 DIFFUS2=88",
+          "before": "DIFFUS1=79 DIFFUS2=87",
+          "w": [
+            [
+              "0x77",
+              "0x580000"
+            ],
+            [
+              "0x89",
+              "0xa80000"
+            ]
+          ],
+          "tid": 13,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "display": 88,
+          "predicted": [
+            "0x580000",
+            "0xa80000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=79 DIFFUS2=87",
+          "before": "DIFFUS1=79 DIFFUS2=88",
+          "w": [
+            [
+              "0x77",
+              "0x570000"
+            ],
+            [
+              "0x89",
+              "0xa90000"
+            ]
+          ],
+          "tid": 14,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "display": 87,
+          "predicted": [
+            "0x570000",
+            "0xa90000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 20,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=87 DIFFUS2=75",
+          "before": "DIFFUS1=86 DIFFUS2=75",
+          "w": [
+            [
+              "0x75",
+              "0x570000"
+            ],
+            [
+              "0x76",
+              "0xa90000"
+            ]
+          ],
+          "tid": 17,
+          "sha": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-20/slot-20-variation-1-transactions.json",
+          "display": 87,
+          "predicted": [
+            "0x570000",
+            "0xa90000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 20,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=86 DIFFUS2=75",
+          "before": "DIFFUS1=87 DIFFUS2=75",
+          "w": [
+            [
+              "0x75",
+              "0x560000"
+            ],
+            [
+              "0x76",
+              "0xaa0000"
+            ]
+          ],
+          "tid": 18,
+          "sha": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-20/slot-20-variation-1-transactions.json",
+          "display": 86,
+          "predicted": [
+            "0x560000",
+            "0xaa0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 20,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=86 DIFFUS2=76",
+          "before": "DIFFUS1=86 DIFFUS2=75",
+          "w": [
+            [
+              "0x77",
+              "0x4c0000"
+            ],
+            [
+              "0x89",
+              "0xb40000"
+            ]
+          ],
+          "tid": 19,
+          "sha": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-20/slot-20-variation-1-transactions.json",
+          "display": 76,
+          "predicted": [
+            "0x4c0000",
+            "0xb40000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 20,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=86 DIFFUS2=75",
+          "before": "DIFFUS1=86 DIFFUS2=76",
+          "w": [
+            [
+              "0x77",
+              "0x4b0000"
+            ],
+            [
+              "0x89",
+              "0xb50000"
+            ]
+          ],
+          "tid": 20,
+          "sha": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-20/slot-20-variation-1-transactions.json",
+          "display": 75,
+          "predicted": [
+            "0x4b0000",
+            "0xb50000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 21,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=89 DIFFUS2=89",
+          "before": "DIFFUS1=88 DIFFUS2=89",
+          "w": [
+            [
+              "0x75",
+              "0x590000"
+            ],
+            [
+              "0x76",
+              "0xa70000"
+            ]
+          ],
+          "tid": 19,
+          "sha": "3113ce173325595dca7e273466ff738f81099962",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+          "display": 89,
+          "predicted": [
+            "0x590000",
+            "0xa70000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 21,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=88 DIFFUS2=89",
+          "before": "DIFFUS1=89 DIFFUS2=89",
+          "w": [
+            [
+              "0x75",
+              "0x580000"
+            ],
+            [
+              "0x76",
+              "0xa80000"
+            ]
+          ],
+          "tid": 20,
+          "sha": "3113ce173325595dca7e273466ff738f81099962",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+          "display": 88,
+          "predicted": [
+            "0x580000",
+            "0xa80000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 21,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=88 DIFFUS2=90",
+          "before": "DIFFUS1=88 DIFFUS2=89",
+          "w": [
+            [
+              "0x77",
+              "0x5a0000"
+            ],
+            [
+              "0x89",
+              "0xa60000"
+            ]
+          ],
+          "tid": 21,
+          "sha": "3113ce173325595dca7e273466ff738f81099962",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+          "display": 90,
+          "predicted": [
+            "0x5a0000",
+            "0xa60000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 21,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=88 DIFFUS2=89",
+          "before": "DIFFUS1=88 DIFFUS2=90",
+          "w": [
+            [
+              "0x77",
+              "0x590000"
+            ],
+            [
+              "0x89",
+              "0xa70000"
+            ]
+          ],
+          "tid": 22,
+          "sha": "3113ce173325595dca7e273466ff738f81099962",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+          "display": 89,
+          "predicted": [
+            "0x590000",
+            "0xa70000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=56 DIFFUS2=40",
+          "before": "DIFFUS1=55 DIFFUS2=40",
+          "w": [
+            [
+              "0x75",
+              "0x380000"
+            ],
+            [
+              "0x76",
+              "0xc80000"
+            ]
+          ],
+          "tid": 27,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "display": 56,
+          "predicted": [
+            "0x380000",
+            "0xc80000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=55 DIFFUS2=40",
+          "before": "DIFFUS1=56 DIFFUS2=40",
+          "w": [
+            [
+              "0x75",
+              "0x370000"
+            ],
+            [
+              "0x76",
+              "0xc90000"
+            ]
+          ],
+          "tid": 28,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "display": 55,
+          "predicted": [
+            "0x370000",
+            "0xc90000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=55 DIFFUS2=41",
+          "before": "DIFFUS1=55 DIFFUS2=40",
+          "w": [
+            [
+              "0x77",
+              "0x290000"
+            ],
+            [
+              "0x89",
+              "0xd70000"
+            ]
+          ],
+          "tid": 29,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "display": 41,
+          "predicted": [
+            "0x290000",
+            "0xd70000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 22,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=55 DIFFUS2=40",
+          "before": "DIFFUS1=55 DIFFUS2=41",
+          "w": [
+            [
+              "0x77",
+              "0x280000"
+            ],
+            [
+              "0x89",
+              "0xd80000"
+            ]
+          ],
+          "tid": 30,
+          "sha": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+          "display": 40,
+          "predicted": [
+            "0x280000",
+            "0xd80000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=90 DIFFUS2=81",
+          "before": "DIFFUS1=89 DIFFUS2=81",
+          "w": [
+            [
+              "0x75",
+              "0x5a0000"
+            ],
+            [
+              "0x76",
+              "0xa60000"
+            ]
+          ],
+          "tid": 27,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "display": 90,
+          "predicted": [
+            "0x5a0000",
+            "0xa60000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=89 DIFFUS2=81",
+          "before": "DIFFUS1=90 DIFFUS2=81",
+          "w": [
+            [
+              "0x75",
+              "0x590000"
+            ],
+            [
+              "0x76",
+              "0xa70000"
+            ]
+          ],
+          "tid": 28,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "display": 89,
+          "predicted": [
+            "0x590000",
+            "0xa70000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=89 DIFFUS2=82",
+          "before": "DIFFUS1=89 DIFFUS2=81",
+          "w": [
+            [
+              "0x77",
+              "0x520000"
+            ],
+            [
+              "0x89",
+              "0xae0000"
+            ]
+          ],
+          "tid": 29,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "display": 82,
+          "predicted": [
+            "0x520000",
+            "0xae0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 23,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=89 DIFFUS2=81",
+          "before": "DIFFUS1=89 DIFFUS2=82",
+          "w": [
+            [
+              "0x77",
+              "0x510000"
+            ],
+            [
+              "0x89",
+              "0xaf0000"
+            ]
+          ],
+          "tid": 30,
+          "sha": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+          "display": 81,
+          "predicted": [
+            "0x510000",
+            "0xaf0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=90 DIFFUS2=83",
+          "before": "DIFFUS1=89 DIFFUS2=83",
+          "w": [
+            [
+              "0x75",
+              "0x5a0000"
+            ],
+            [
+              "0x76",
+              "0xa60000"
+            ]
+          ],
+          "tid": 27,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "display": 90,
+          "predicted": [
+            "0x5a0000",
+            "0xa60000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "DIFFUS1",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=89 DIFFUS2=83",
+          "before": "DIFFUS1=90 DIFFUS2=83",
+          "w": [
+            [
+              "0x75",
+              "0x590000"
+            ],
+            [
+              "0x76",
+              "0xa70000"
+            ]
+          ],
+          "tid": 28,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "display": 89,
+          "predicted": [
+            "0x590000",
+            "0xa70000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=89 DIFFUS2=84",
+          "before": "DIFFUS1=89 DIFFUS2=83",
+          "w": [
+            [
+              "0x77",
+              "0x540000"
+            ],
+            [
+              "0x89",
+              "0xac0000"
+            ]
+          ],
+          "tid": 29,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "display": 84,
+          "predicted": [
+            "0x540000",
+            "0xac0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 24,
+          "label": "DIFFUS2",
+          "sel": "0x09",
+          "lcd": "DIFFUS1=89 DIFFUS2=83",
+          "before": "DIFFUS1=89 DIFFUS2=84",
+          "w": [
+            [
+              "0x77",
+              "0x530000"
+            ],
+            [
+              "0x89",
+              "0xad0000"
+            ]
+          ],
+          "tid": 30,
+          "sha": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+          "display": 83,
+          "predicted": [
+            "0x530000",
+            "0xad0000"
+          ],
+          "match": true
+        }
+      ]
+    },
+    "decay_definition_pair": {
+      "count": 10,
+      "matched": 10,
+      "rows": [
+        {
+          "rom": 14,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=27",
+          "before": "DECAY DEFINITION=26",
+          "w": [
+            [
+              "0x71",
+              "0x230000"
+            ],
+            [
+              "0x72",
+              "0xdd0000"
+            ]
+          ],
+          "tid": 17,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_inferred": 35,
+          "display": 27,
+          "predicted": [
+            "0x230000",
+            "0xdd0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 14,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=26",
+          "before": "DECAY DEFINITION=27",
+          "w": [
+            [
+              "0x71",
+              "0x220000"
+            ],
+            [
+              "0x72",
+              "0xde0000"
+            ]
+          ],
+          "tid": 18,
+          "sha": "9b623d15a8f619966f6bc306844a0374359bac1a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+          "raw_inferred": 34,
+          "display": 26,
+          "predicted": [
+            "0x220000",
+            "0xde0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=23",
+          "before": "DECAY DEFINITION=22",
+          "w": [
+            [
+              "0x71",
+              "0x1e0000"
+            ],
+            [
+              "0x72",
+              "0xe20000"
+            ]
+          ],
+          "tid": 15,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_inferred": 30,
+          "display": 23,
+          "predicted": [
+            "0x1e0000",
+            "0xe20000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 15,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=22",
+          "before": "DECAY DEFINITION=23",
+          "w": [
+            [
+              "0x71",
+              "0x1d0000"
+            ],
+            [
+              "0x72",
+              "0xe30000"
+            ]
+          ],
+          "tid": 16,
+          "sha": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+          "raw_inferred": 29,
+          "display": 22,
+          "predicted": [
+            "0x1d0000",
+            "0xe30000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=26",
+          "before": "DECAY DEFINITION=25",
+          "w": [
+            [
+              "0x71",
+              "0x210000"
+            ],
+            [
+              "0x72",
+              "0xdf0000"
+            ]
+          ],
+          "tid": 17,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_inferred": 33,
+          "display": 26,
+          "predicted": [
+            "0x210000",
+            "0xdf0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 16,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=25",
+          "before": "DECAY DEFINITION=26",
+          "w": [
+            [
+              "0x71",
+              "0x200000"
+            ],
+            [
+              "0x72",
+              "0xe00000"
+            ]
+          ],
+          "tid": 18,
+          "sha": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+          "raw_inferred": 32,
+          "display": 25,
+          "predicted": [
+            "0x200000",
+            "0xe00000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=52",
+          "before": "DECAY DEFINITION=51",
+          "w": [
+            [
+              "0x71",
+              "0x430000"
+            ],
+            [
+              "0x72",
+              "0xbd0000"
+            ]
+          ],
+          "tid": 15,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "raw_inferred": 67,
+          "display": 52,
+          "predicted": [
+            "0x430000",
+            "0xbd0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 17,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=51",
+          "before": "DECAY DEFINITION=52",
+          "w": [
+            [
+              "0x71",
+              "0x420000"
+            ],
+            [
+              "0x72",
+              "0xbe0000"
+            ]
+          ],
+          "tid": 16,
+          "sha": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-17/slot-17-variation-1-transactions.json",
+          "raw_inferred": 66,
+          "display": 51,
+          "predicted": [
+            "0x420000",
+            "0xbe0000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 18,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=47",
+          "before": "DECAY DEFINITION=46",
+          "w": [
+            [
+              "0x71",
+              "0x3c0000"
+            ],
+            [
+              "0x72",
+              "0xc40000"
+            ]
+          ],
+          "tid": 13,
+          "sha": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+          "raw_inferred": 60,
+          "display": 47,
+          "predicted": [
+            "0x3c0000",
+            "0xc40000"
+          ],
+          "match": true
+        },
+        {
+          "rom": 18,
+          "label": "DECAY DEFINITION",
+          "sel": "0x09",
+          "lcd": "DECAY DEFINITION=46",
+          "before": "DECAY DEFINITION=47",
+          "w": [
+            [
+              "0x71",
+              "0x3b0000"
+            ],
+            [
+              "0x72",
+              "0xc50000"
+            ]
+          ],
+          "tid": 14,
+          "sha": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+          "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+          "raw_inferred": 59,
+          "display": 46,
+          "predicted": [
+            "0x3b0000",
+            "0xc50000"
+          ],
+          "match": true
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Raw q is inferred from the first coefficient, so that coefficient is not an independent prediction except for direct diffusion and detune candidate. Packed LF byte is copied from the observed packed word, not independently derived.",
+    "Detune amount candidate is only supported at sampled displayed values; do not extrapolate endpoints.",
+    "No claims of full-domain mappings, all variations, original firmware operand identity or new emulator tests."
+  ]
+}
