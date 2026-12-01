@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// ROM07 PHASER+REVRB. Reuse shared selector-0B rate table and observed common
+// reverb handlers; use ROM07-specific register destinations for phaser and diffusion.
+// Full-range mappings other than rate are provisional listening estimates.
+#pragma once
+#include "trollfx/rom08_factory_mapped_handlers.hpp"
+namespace trollfx::es5510::rom07 {
+using Write=ParameterPoint::RegisterWrite;
+using rom08::domain;
+using rom08::floor_raw;
+using rom08::near_raw;
+using rom08::neg24;
+using rom08::mix;
+using rom08::rate;
+using rom08::complement;
+using rom08::detune;
+using rom08::early;
+inline bool decay(int v,int lf,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,5)||lf< -99||lf>99)return false;
+    const auto r=floor_raw(v),a=r<<16;
+    const auto l=unsigned(lf<0?-int(near_raw(unsigned(-lf))):int(near_raw(unsigned(lf))))&255u;
+    w[0]={0x6e,a}; w[1]={0x6c,(l<<16)|r}; w[2]={0x00,a};
+    w[3]={0x05,neg24(a)}; w[4]={0x06,0x7fffffu-r*r*512u};n=5;return true;
+}
+inline bool lf_decay(int v,int d,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    return decay(d,v,w,cap,n);
+}
+inline bool diffuse(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,3))return false;
+    const auto r=near_raw(v),a=r<<16;
+    w[0]={0x07,a}; w[1]={0x08,neg24(a)};
+    w[2]={0x0b,0x7fffffu-r*r*512u};n=3;return true;
+}
+template<unsigned Gpr>
+inline bool scalar(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,1))return false;
+    w[0]={Gpr,floor_raw(v)<<16};n=1;return true;
+}
+inline bool feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,1,-99))return false;
+    const auto magnitude=floor_raw(unsigned(v<0?-v:v));
+    const auto raw=v<0?-int(magnitude):int(magnitude);
+    w[0]={0x86,(unsigned(raw)&255u)<<16};n=1;return true;
+}
+// PHASE DEPTH destination not established. Do not reuse ROM08's GPR blindly.
+inline constexpr std::array<FactoryMappedParameter,14> kMappings{{
+    {"bus1_mix","B1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
+    {"bus2_mix","B2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
+    {"decay","Decay","",0,99,39,nullptr,0,nullptr,nullptr,&decay,"lf_decay"},
+    {"lf_decay","LF Decay","",-99,99,0,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
+    {"diffusion","Diffuse","",0,99,50,nullptr,0,&diffuse},
+    {"hf_damping","HF Damp","",0,99,8,nullptr,0,&complement<0x01,0x02>},
+    {"hf_bandwidth","HF BW","",0,99,86,nullptr,0,&complement<0x04,0x03>},
+    {"detune_rate","Det Rate","",0,99,36,nullptr,0,&rate<0x6a>},
+    {"detune_amt","Det Amt","",0,99,9,nullptr,0,&detune},
+    {"early_level","Early Lev","",0,99,19,nullptr,0,&early},
+    {"center","Center","",0,99,0,nullptr,0,&scalar<0x8c>},
+    {"phase_rate","P Rate","",0,99,20,nullptr,0,&rate<0x8e>},
+    {"width","Width","",0,99,75,nullptr,0,&scalar<0x8d>},
+    {"feedback","Feedback","",-99,99,50,nullptr,0,&feedback}
+}};
+inline constexpr std::array<const char*,4> kVariationNames{{"Medium","Bright","Deep","Fast"}};
+inline constexpr std::array<std::array<int,14>,4> kVariationDefaults{{
+    {{25,25,39,0,50,8,86,36,9,19,0,20,75,50}},
+    {{25,25,39,0,50,8,86,36,9,19,25,22,5,78}},
+    {{25,25,39,0,50,8,86,36,9,19,75,18,12,0}},
+    {{25,25,39,0,50,8,86,36,9,19,0,50,40,0}},
+}};
+inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
+    for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];
+    return 0;
+}
+static_assert(floor_raw(39)==50 && floor_raw(40)==51);
+static_assert(floor_raw(75)==96 && floor_raw(76)==97);
+static_assert(floor_raw(50)==64 && floor_raw(51)==65);
+}
