@@ -1094,7 +1094,7 @@
     "table": "T[i]=round(32767*sin(pi*i/254)), i=0..127 candidate",
     "pitch_at_full_volume": "floor(T[i]*32767/128), GPR word24; observed at displayed volume99 only",
     "unscaled_mix_pan": "T[i]<<8",
-    "index_policy": "Most pairs sum to 127; ROM44 output mix observations sum to 128, preserve exception. Display +0/+1 may alias same indices. Do not force a generic inverse or assume arbitrary volume law."
+    "index_policy": "All captured ordered pairs have complementary indices summing to 127, including ROM44. ROM44 displayed 51/52 maps to different indices than ROM12/47 observed 51; preserve raw-index aliases. Display +0/+1 may alias same indices; no universal inverse."
   },
   "observations": [
     {
@@ -2442,6 +2442,6 @@
       "dispatch": 32
     }
   ],
-  "local_probe": "Export remaining 44 table words at 0xfb5dae onward (first missing entry address = 0xfb5d06+84*2 = 0xfb5dae; prior dump ends 0xfb5dae inclusive with one partial byte). Verify selector09 pitch volume operand for intermediate volumes, multiply/shift rounding and raw pan indices; selector17 ROM44 exceptional index sum, selector08 tap pan. No repeated full-table extraction of known bytes.",
+  "local_probe": "Read remaining 44 table words starting at 0xFB5DAE (prior dump contains first byte only of that entry), through index127. Confirm selector09 pitch volume operand at intermediate volumes, arithmetic and raw pan indices; selector17 ROM44 display/raw mapping and selector08 tap pan. No repeat of recovered 84 words.",
   "policy": "Research only; preserve approved effects."
 }
