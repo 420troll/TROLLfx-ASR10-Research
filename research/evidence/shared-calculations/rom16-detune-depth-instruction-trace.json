@@ -1,0 +1,86 @@
+{
+  "schema": "asr10-rom16-detune-depth-instruction-evidence-v1",
+  "provenance": {
+    "firmware": "OS 3.53 emulator",
+    "variation": 1,
+    "local_trace": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-pilot.log",
+    "local_trace_sha256": "515ce6a82f1625538379873b6fa1b2f55b1471ddac2bc2d23ec1ce9831a82f7b",
+    "instruction_bytes_from": "private emulator RAM snapshot captured after targeted ROM16 DEPTH editor probe; raw snapshot not exported"
+  },
+  "display_transition": {
+    "control": "DEPTH",
+    "before": "DETUN RATE=25 DEPTH=15",
+    "after": "DETUN RATE=25 DEPTH=16",
+    "selector": "0x09",
+    "handler": "0xfff97a0a",
+    "dispatch": "group 22, dispatch 52"
+  },
+  "operation_descriptor_reads": {
+    "A2_sequence": [
+      {
+        "address": "0x02b792",
+        "size": 2,
+        "value": "0x0068",
+        "role": "destination GPR field (paired with exported handler semantics; instruction consumes as D1)"
+      },
+      {
+        "address": "0x02ba1a",
+        "size": 1,
+        "value": "0x15",
+        "role": "raw depth operand loaded from (A6)"
+      },
+      {
+        "address": "0x02b794",
+        "size": 2,
+        "value": "0x0040",
+        "role": "multiplication factor consumed by MULU.W (A2)+"
+      },
+      {
+        "address": "0x02b796",
+        "size": 2,
+        "value": "0x0000",
+        "role": "addend consumed by ADD.W (A2)+"
+      }
+    ]
+  },
+  "instruction_sequence": {
+    "address": "0x02bb58",
+    "bytes_hex": "321a74001416c4daee8ad45ae1824eb880304e75",
+    "disassembly": [
+      "0x02bb58 move.w (A2)+,D1",
+      "0x02bb5a moveq #0,D2",
+      "0x02bb5c move.b (A6),D2",
+      "0x02bb5e mulu.w (A2)+,D2",
+      "0x02bb60 lsr.l #7,D2",
+      "0x02bb62 add.w (A2)+,D2",
+      "0x02bb64 asl.l #8,D2",
+      "0x02bb66 jsr $8030.w"
+    ]
+  },
+  "arithmetic_trace": {
+    "raw_depth": 21,
+    "multiplier": 64,
+    "product": 1344,
+    "right_shift_bits": 7,
+    "shifted_integer": 10,
+    "addend": 0,
+    "left_shift_bits": 8,
+    "emitted_coefficient24": "0x000a00",
+    "destination_gpr": "0x68",
+    "dsp_consumer": "See captured DSP-use line"
+  },
+  "direct_trace_lines": [
+    "ESP_PARAM_DISPATCH group=22 dispatch=52 cycles=1039420482 frame=2054352 pc=0071c2 a3=02b77e a3p8=090045fa selector=09 table_target=fff97a0a a6=02ba1a sp=001df8 stack_return=00005a18 state=15:40:00:69:00:00:00:78 d=00000000:00000000:0000007f:00000002:00000006:00000002:00000000:00000001 a=fff825a9:0002b600:ffff8810:0002b77e:0000150c:ffff8a34:0002ba1a:00001df8",
+    "ESP_PARAM_HANDLER group=22 dispatch=52 cycles=1039420582 pc=fff97a0a target=f97a0a d=00000024:00000000:0000007f:00000002:00000006:00000002:00000000:00000001 a=fff97a0a:0002b600:0002b787:0002b77e:0000150c:ffff8a34:0002ba1a:00001df4",
+    "ESP_PARAM_MEM group=22 dispatch=52 event=18 cycles=1039420718 pc=02bb58 kind=read region=ram_fast addr=02b792 size=2 before=00000068 value=00000068",
+    "ESP_PARAM_MEM group=22 dispatch=52 event=19 cycles=1039420718 pc=02bb5c kind=read region=ram addr=02ba1a size=1 before=00000015 value=00000015",
+    "ESP_PARAM_MEM group=22 dispatch=52 event=20 cycles=1039420718 pc=02bb5e kind=read region=ram_fast addr=02b794 size=2 before=00000040 value=00000040",
+    "ESP_PARAM_MEM group=22 dispatch=52 event=21 cycles=1039420782 pc=02bb62 kind=read region=ram_fast addr=02b796 size=2 before=00000000 value=00000000",
+    "ESP_PARAM_MEM group=22 dispatch=52 event=22 cycles=1039420836 pc=02bb66 kind=read region=ram_fast addr=02bb68 size=2 before=00008030 value=00008030",
+    "ESP_PARAM_MEM group=22 dispatch=52 event=23 cycles=1039420836 pc=02bb66 kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bb6a",
+    "ESP_PARAM_HOST_REQUEST group=22 dispatch=52 event=16084 cycles=1039421284 frame=2054353 pc=fff97792 caller=fff97694 source=A0_GPR reg=68 before=000a00 requested=000a00",
+    "ESP_PARAM_REGISTER_COMMIT group=22 dispatch=52 event=16084 cycles=1039421284 dsp_frame=2054353 pc=fff97792 reg=68 old=000a00 new=000a00 changed=0",
+    "ESP_PARAM_DSP_USE group=22 dispatch=52 commit_event=16084 generation=2 cycles=1039421524 frame=2054354 dsp_pc=29 reg=68 role=mac_left commit_value=000a00 used_value=000a00 value_match=1"
+  ],
+  "observation_status": "direct instruction bytes/disassembly and memory operand reads; arithmetic intermediates reconstructed from those operands and instructions; display alignment is the panel event matched to the transaction."
+}
