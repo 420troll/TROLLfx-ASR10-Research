@@ -20,7 +20,7 @@ inline bool busmix(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     // Near raw index fits 25/26, 39/40 and 50/51; 83/84 use captured inverse indices.
     unsigned i=near_raw(v);
     if(v==50)i=64; if(v==51)i=65;
-    if(v==83)i=106; if(v==84)i=107;
+    if(v==83)i=107; if(v==84)i=108;
     w[0]={A,unsigned(rom10::kMixTableB[i])<<8};
     w[1]={B,unsigned(rom10::kMixTableB[127-i])<<8};n=2;return true;
 }
