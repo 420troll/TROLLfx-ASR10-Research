@@ -47,6 +47,24 @@ Research starting point reported by the other ChatGPT: commit 2176255 on chatgpt
 
 Secondary low-cost gaps: ROM07 phase depth, ROM34 left echo, ROM25 missing tap level/pan, ROM06 chorus mix conversion, EQ trim and physical serial/bus routing. Retrieve from existing captures if available; do not block production or reopen accepted effects solely for these.
 
+## Frontline signal-routing lessons — PC and Akai Force
+
+User direction: ordinary insert effects should accept one stereo host input and offer meaningful musical controls, not raw ES5510 serial-port selectors. Apply this design to both Windows VST3 and Force wrappers, subject to actual routing and hardware validation. Keep diagnostic port selection internal or in a separate research build. Do not retroactively change approved effects without a concrete reason.
+
+ROM25 user observations: with Input=Factory, B2 Mix audibly changes the effect, but B1 and B3 Mix are not clearly audible. Pan direction was reversed (negative must be left, positive right); ROM25 V0.2 source reverses the two exposed pan controls, pending build/listening confirmation. A level at zero did not silence the expected echo; exact control and signal path remain unresolved. The remaining Batch 01 effects generally worked in the user's listening tests. Preserve them. These are listening observations, not proof of original hardware topology.
+
+### Shared insert architecture
+
+- One stereo host input and one stereo output. Preserve each original ES5510 program. The current exclusive Factory/SER0/SER2/SER3 selector can leave original bus paths unfed. Factory means the validated package's default selected serial input; it does not establish complete original ASR-10 bus routing.
+- Candidate design: distribute the stereo input to the relevant original DSP input ports simultaneously, with appropriate gains/headroom, and retain independent original bus wet/dry controls where they have distinct audible functions. Do not assume every port must be fed or that each bus corresponds to one delay line. Distinguish host input send gain, original bus wet/dry coefficient, tap output level, regeneration, pan and final host wet/dry mix. Avoid duplicate dry paths, summed gain buildup and unintended feedback.
+- Existing FactoryProgramController::setInputBusLevel and process_stereo_insert_buses (include/trollfx/stereo_insert_adapter.hpp) already support simultaneous stereo input distribution; reuse rather than rewrite the runtime. Inspect each effect's actual port directions, DSP consumers and output routing before selecting ports. Keep single-input effects simple. Dynamics/keyed effects may require distinct main and key inputs, not indiscriminate fan-out.
+- Apply the same routing profile and coefficient mapping to PC and Force, with platform-specific host adapters only. On Force retain supported stereo insert behavior and available host routing; do not assume extra physical audio inputs are exposed by the plugin API. A PC pass does not automatically validate Force routing.
+- Test by ear using one isolated input or bus at a time when needed, with host Mix=100%, clear level settings and known source. Then test simultaneous feeds at conservative gain. User-facing controls should produce predictable audible results; negative pan is left, positive right. Level=0 must silence the selected contribution, not necessarily other taps, dry signal or feedback already in the network. Do not hide a wrong mapping with global output muting.
+
+### Targeted research requests for Codex 1
+
+Use existing private captures first. For ROM25, prioritize a compact signal-flow record: SER0/2/3 input L/R to original bus mix GPRs and their first actual DSP consumers, then to four delay/tap paths and stereo output; verify any dry bypass and feedback paths. Record original variation/init context and serial control direction, instruction index and actual operand roles, not just matching register number or generic trace tags. Distinguish bus-to-tap topology from host adapter policy. Recover all four level and pan destinations (currently T1 level and T1/T3 pan exposed), including output contribution at zero and negative/center/positive pan. Identify whether an observed zero-level write changes actual output gain or another state value; separate main delay and echo in ROM33/34/36. Use targeted isolated routing/impulse probes only if existing evidence cannot answer these questions. Publish numerical observations and routing edges with provenance; ChatGPT performs analysis and source changes. Reuse this evidence schema for other multi-bus effects, especially combination reverbs/delays and keyed dynamics. Do not launch new broad sweeps or reopen approved effects merely to achieve perfect numerical equivalence. Continue the other priority research families in parallel.
+
 ## Evidence and acceptance policy
 
 Maintain distinct statuses: inventory known, observed numerical anchors, provisional calculation, verified full-domain calculation, verified routing, source published, binary built/installed, user listening-approved. A listening pass is not proof of bit-exact firmware equivalence, complete parameter coverage, or Force approval. Inferred mappings may be used for listening previews when explicitly identified and safely bounded. Do not impose exact-point-only limits or unnecessary certification gates on practical releases. Never invent register destinations where evidence is insufficient; omit or clearly identify provisional reuse.
@@ -62,7 +80,8 @@ Preserve the hardware-first policy for Force releases, and use PC listening as a
 | 42 | EQ+CMPRESSOR V0.1 | User reports all exposed parameters and presets working in Ableton | 16aee6b / chatgpt/rom42-pc-v01 |
 | 08 | FLANGER+REV V0.1 | Source published; listening feedback not established here | de9ec23 / chatgpt/rom08-pc-v01 |
 | 10 | CHOR+REV+DDL V0.5.1 | Earlier PC variation recall tested; Force test still requested | 289e6c7 / chatgpt/rom10-v05 |
-| 33,34,36,06,25 | PC Batch 01 | Five source targets published; binary installation and listening tests not yet confirmed here | a70306b / chatgpt/pc-batch-01 |
+| 33,34,36,06 | PC Batch 01 | User reports other effects generally worked; preserve | a70306b / chatgpt/pc-batch-01 |
+| 25 | Multitap DDL | Listening issues: reversed pan, ambiguous level-zero and bus routing; V0.2 pan correction published, not yet confirmed | ac68792 / chatgpt/rom25-pc-v02 |
 
 Batch 01 uses shared C++ frontend, shared coefficient header, generated per-slot identity and one aggregate target: ASR10_PC_BATCH01=ON, TrollfxASR10PCBatch01. See docs/PC_BATCH01_HANDOFF.md. Previous approved HALL, ROOM and SMALL PLATE Force effects must remain preserved.
 
@@ -75,6 +94,7 @@ Batch 01 uses shared C++ frontend, shared coefficient header, generated per-slot
 - ROM35 numerical audit 674eef7, feedback audit 31553fa, dedicated branch handoff 5800491.
 - All-50 calculation-family audit: chatgpt/all50-calculation-family-audit, reported checkpoint 2176255.
 - Production batch: chatgpt/pc-batch-01, a70306b.
+- ROM25 pan correction and listening feedback: chatgpt/rom25-pc-v02, ac68792; docs/PC_BATCH01_LISTENING_FEEDBACK.md.
 
 These are pinned starting references, not claims that the commits remain the latest heads. Check current branch heads before resuming. Update this workflow note when the team changes process or establishes new standing decisions; maintain acceptance status separately from technical verification.
 
