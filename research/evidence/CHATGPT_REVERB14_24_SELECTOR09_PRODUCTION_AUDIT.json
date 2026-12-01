@@ -1,0 +1,3809 @@
+{
+  "schema": "trollfx-reverb14-24-selector09-production-audit-v1",
+  "date": "2026-12-01",
+  "snapshot_commit": "9126b95a81ab42b1dc281fb3872ba386fa24cf6e",
+  "snapshot_blob": "5f7c8282dabfff6f866fff84e5604cdbd95dc22e",
+  "source_transactions": 716,
+  "join": {
+    "matched": 164,
+    "unmatched": 0,
+    "distinct": 107,
+    "criteria": "ROM, batch, dispatch ordinal, bounded CPU cycles; one dispatch in edit window"
+  },
+  "summary": {
+    "diffusion": {
+      "total": 32,
+      "matched": 32,
+      "roms": [
+        14,
+        16,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "bindings": 16
+    },
+    "decay_definition": {
+      "total": 10,
+      "matched": 10,
+      "roms": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "bindings": 5
+    },
+    "envelope_timing": {
+      "total": 18,
+      "matched": 18,
+      "roms": [
+        19,
+        20,
+        21
+      ],
+      "bindings": 9
+    },
+    "density": {
+      "total": 12,
+      "matched": 12,
+      "roms": [
+        22,
+        23,
+        24
+      ],
+      "bindings": 6
+    }
+  },
+  "checks": {
+    "diffusion": [
+      {
+        "rom": 14,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=71 DIFFUS2=76",
+        "word": "0x090045fa",
+        "raw": "47",
+        "state_bytes": [
+          "47",
+          "4c",
+          "22",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "08"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x470000"
+          ],
+          [
+            "0x76",
+            "0xb90000"
+          ]
+        ],
+        "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+        "tid": 13,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 44,
+        "cycles": 917524412,
+        "record": "0x02b728",
+        "predicted": [
+          4653056,
+          12124160
+        ],
+        "match": true
+      },
+      {
+        "rom": 14,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=70 DIFFUS2=76",
+        "word": "0x090045fa",
+        "raw": "46",
+        "state_bytes": [
+          "46",
+          "4c",
+          "22",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "08"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x460000"
+          ],
+          [
+            "0x76",
+            "0xba0000"
+          ]
+        ],
+        "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+        "tid": 14,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 45,
+        "cycles": 921879778,
+        "record": "0x02b728",
+        "predicted": [
+          4587520,
+          12189696
+        ],
+        "match": true
+      },
+      {
+        "rom": 14,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=70 DIFFUS2=77",
+        "word": "0x090045fa",
+        "raw": "4d",
+        "state_bytes": [
+          "4d",
+          "22",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "08",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x4d0000"
+          ],
+          [
+            "0x89",
+            "0xb30000"
+          ]
+        ],
+        "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+        "tid": 15,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 46,
+        "cycles": 934774788,
+        "record": "0x02b73e",
+        "predicted": [
+          5046272,
+          11730944
+        ],
+        "match": true
+      },
+      {
+        "rom": 14,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=70 DIFFUS2=76",
+        "word": "0x090045fa",
+        "raw": "4c",
+        "state_bytes": [
+          "4c",
+          "22",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "08",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x4c0000"
+          ],
+          [
+            "0x89",
+            "0xb40000"
+          ]
+        ],
+        "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+        "tid": 16,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 47,
+        "cycles": 939131516,
+        "record": "0x02b73e",
+        "predicted": [
+          4980736,
+          11796480
+        ],
+        "match": true
+      },
+      {
+        "rom": 16,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=72 DIFFUS2=64",
+        "word": "0x090045fa",
+        "raw": "48",
+        "state_bytes": [
+          "48",
+          "40",
+          "20",
+          "19",
+          "14",
+          "40",
+          "00",
+          "69"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x480000"
+          ],
+          [
+            "0x76",
+            "0xb80000"
+          ]
+        ],
+        "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+        "tid": 13,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 44,
+        "cycles": 970415466,
+        "record": "0x02b728",
+        "predicted": [
+          4718592,
+          12058624
+        ],
+        "match": true
+      },
+      {
+        "rom": 16,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=71 DIFFUS2=64",
+        "word": "0x090045fa",
+        "raw": "47",
+        "state_bytes": [
+          "47",
+          "40",
+          "20",
+          "19",
+          "14",
+          "40",
+          "00",
+          "69"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x470000"
+          ],
+          [
+            "0x76",
+            "0xb90000"
+          ]
+        ],
+        "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+        "tid": 14,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 45,
+        "cycles": 974771324,
+        "record": "0x02b728",
+        "predicted": [
+          4653056,
+          12124160
+        ],
+        "match": true
+      },
+      {
+        "rom": 16,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=71 DIFFUS2=65",
+        "word": "0x090045fa",
+        "raw": "41",
+        "state_bytes": [
+          "41",
+          "20",
+          "19",
+          "14",
+          "40",
+          "00",
+          "69",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x410000"
+          ],
+          [
+            "0x89",
+            "0xbf0000"
+          ]
+        ],
+        "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+        "tid": 15,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 46,
+        "cycles": 987666326,
+        "record": "0x02b73e",
+        "predicted": [
+          4259840,
+          12517376
+        ],
+        "match": true
+      },
+      {
+        "rom": 16,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=71 DIFFUS2=64",
+        "word": "0x090045fa",
+        "raw": "40",
+        "state_bytes": [
+          "40",
+          "20",
+          "19",
+          "14",
+          "40",
+          "00",
+          "69",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x400000"
+          ],
+          [
+            "0x89",
+            "0xc00000"
+          ]
+        ],
+        "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+        "tid": 16,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 47,
+        "cycles": 992022662,
+        "record": "0x02b73e",
+        "predicted": [
+          4194304,
+          12582912
+        ],
+        "match": true
+      },
+      {
+        "rom": 17,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=80 DIFFUS2=87",
+        "word": "0x090045fa",
+        "raw": "50",
+        "state_bytes": [
+          "50",
+          "57",
+          "41",
+          "00",
+          "00",
+          "00",
+          "00",
+          "f9"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x500000"
+          ],
+          [
+            "0x76",
+            "0xb00000"
+          ]
+        ],
+        "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+        "tid": 11,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 34,
+        "cycles": 979520726,
+        "record": "0x02a4fa",
+        "predicted": [
+          5242880,
+          11534336
+        ],
+        "match": true
+      },
+      {
+        "rom": 17,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=79 DIFFUS2=87",
+        "word": "0x090045fa",
+        "raw": "4f",
+        "state_bytes": [
+          "4f",
+          "57",
+          "41",
+          "00",
+          "00",
+          "00",
+          "00",
+          "f9"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x4f0000"
+          ],
+          [
+            "0x76",
+            "0xb10000"
+          ]
+        ],
+        "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+        "tid": 12,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 35,
+        "cycles": 983878348,
+        "record": "0x02a4fa",
+        "predicted": [
+          5177344,
+          11599872
+        ],
+        "match": true
+      },
+      {
+        "rom": 17,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=79 DIFFUS2=88",
+        "word": "0x090045fa",
+        "raw": "58",
+        "state_bytes": [
+          "58",
+          "41",
+          "00",
+          "00",
+          "00",
+          "00",
+          "f9",
+          "0b"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x580000"
+          ],
+          [
+            "0x89",
+            "0xa80000"
+          ]
+        ],
+        "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+        "tid": 13,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 36,
+        "cycles": 996772444,
+        "record": "0x02a510",
+        "predicted": [
+          5767168,
+          11010048
+        ],
+        "match": true
+      },
+      {
+        "rom": 17,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=79 DIFFUS2=87",
+        "word": "0x090045fa",
+        "raw": "57",
+        "state_bytes": [
+          "57",
+          "41",
+          "00",
+          "00",
+          "00",
+          "00",
+          "f9",
+          "0b"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x570000"
+          ],
+          [
+            "0x89",
+            "0xa90000"
+          ]
+        ],
+        "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+        "tid": 14,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 37,
+        "cycles": 1001128778,
+        "record": "0x02a510",
+        "predicted": [
+          5701632,
+          11075584
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=87 DIFFUS2=75",
+        "word": "0x090045fa",
+        "raw": "57",
+        "state_bytes": [
+          "57",
+          "4b",
+          "45",
+          "0b",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x570000"
+          ],
+          [
+            "0x76",
+            "0xa90000"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 17,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 36,
+        "cycles": 1086008956,
+        "record": "0x02a540",
+        "predicted": [
+          5701632,
+          11075584
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=86 DIFFUS2=75",
+        "word": "0x090045fa",
+        "raw": "56",
+        "state_bytes": [
+          "56",
+          "4b",
+          "45",
+          "0b",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x560000"
+          ],
+          [
+            "0x76",
+            "0xaa0000"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 18,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 37,
+        "cycles": 1090365466,
+        "record": "0x02a540",
+        "predicted": [
+          5636096,
+          11141120
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=86 DIFFUS2=76",
+        "word": "0x090045fa",
+        "raw": "4c",
+        "state_bytes": [
+          "4c",
+          "45",
+          "0b",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x4c0000"
+          ],
+          [
+            "0x89",
+            "0xb40000"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 38,
+        "cycles": 1103261444,
+        "record": "0x02a556",
+        "predicted": [
+          4980736,
+          11796480
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=86 DIFFUS2=75",
+        "word": "0x090045fa",
+        "raw": "4b",
+        "state_bytes": [
+          "4b",
+          "45",
+          "0b",
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x4b0000"
+          ],
+          [
+            "0x89",
+            "0xb50000"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 39,
+        "cycles": 1107616660,
+        "record": "0x02a556",
+        "predicted": [
+          4915200,
+          11862016
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=89 DIFFUS2=89",
+        "word": "0x090045fa",
+        "raw": "59",
+        "state_bytes": [
+          "59",
+          "59",
+          "4a",
+          "00",
+          "16",
+          "00",
+          "0a",
+          "ed"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x590000"
+          ],
+          [
+            "0x76",
+            "0xa70000"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 46,
+        "cycles": 1129711208,
+        "record": "0x02b74a",
+        "predicted": [
+          5832704,
+          10944512
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=88 DIFFUS2=89",
+        "word": "0x090045fa",
+        "raw": "58",
+        "state_bytes": [
+          "58",
+          "59",
+          "4a",
+          "00",
+          "16",
+          "00",
+          "0a",
+          "ed"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x580000"
+          ],
+          [
+            "0x76",
+            "0xa80000"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 47,
+        "cycles": 1134067986,
+        "record": "0x02b74a",
+        "predicted": [
+          5767168,
+          11010048
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=88 DIFFUS2=90",
+        "word": "0x090045fa",
+        "raw": "5a",
+        "state_bytes": [
+          "5a",
+          "4a",
+          "00",
+          "16",
+          "00",
+          "0a",
+          "ed",
+          "1e"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x5a0000"
+          ],
+          [
+            "0x89",
+            "0xa60000"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 21,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 48,
+        "cycles": 1146963928,
+        "record": "0x02b760",
+        "predicted": [
+          5898240,
+          10878976
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=88 DIFFUS2=89",
+        "word": "0x090045fa",
+        "raw": "59",
+        "state_bytes": [
+          "59",
+          "4a",
+          "00",
+          "16",
+          "00",
+          "0a",
+          "ed",
+          "1e"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x590000"
+          ],
+          [
+            "0x89",
+            "0xa70000"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 22,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 1151320740,
+        "record": "0x02b760",
+        "predicted": [
+          5832704,
+          10944512
+        ],
+        "match": true
+      },
+      {
+        "rom": 22,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=56 DIFFUS2=40",
+        "word": "0x090045fa",
+        "raw": "38",
+        "state_bytes": [
+          "38",
+          "28",
+          "54",
+          "25",
+          "74",
+          "00",
+          "0a",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x380000"
+          ],
+          [
+            "0x76",
+            "0xc80000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 27,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 58,
+        "cycles": 1225559926,
+        "record": "0x02b75a",
+        "predicted": [
+          3670016,
+          13107200
+        ],
+        "match": true
+      },
+      {
+        "rom": 22,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=55 DIFFUS2=40",
+        "word": "0x090045fa",
+        "raw": "37",
+        "state_bytes": [
+          "37",
+          "28",
+          "54",
+          "25",
+          "74",
+          "00",
+          "0a",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x370000"
+          ],
+          [
+            "0x76",
+            "0xc90000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 28,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 59,
+        "cycles": 1229916280,
+        "record": "0x02b75a",
+        "predicted": [
+          3604480,
+          13172736
+        ],
+        "match": true
+      },
+      {
+        "rom": 22,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=55 DIFFUS2=41",
+        "word": "0x090045fa",
+        "raw": "29",
+        "state_bytes": [
+          "29",
+          "54",
+          "25",
+          "74",
+          "00",
+          "0a",
+          "00",
+          "ff"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x290000"
+          ],
+          [
+            "0x89",
+            "0xd70000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 29,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 60,
+        "cycles": 1242808842,
+        "record": "0x02b770",
+        "predicted": [
+          2686976,
+          14090240
+        ],
+        "match": true
+      },
+      {
+        "rom": 22,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=55 DIFFUS2=40",
+        "word": "0x090045fa",
+        "raw": "28",
+        "state_bytes": [
+          "28",
+          "54",
+          "25",
+          "74",
+          "00",
+          "0a",
+          "00",
+          "ff"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x280000"
+          ],
+          [
+            "0x89",
+            "0xd80000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 30,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 61,
+        "cycles": 1247166656,
+        "record": "0x02b770",
+        "predicted": [
+          2621440,
+          14155776
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=90 DIFFUS2=81",
+        "word": "0x090045fa",
+        "raw": "5a",
+        "state_bytes": [
+          "5a",
+          "51",
+          "4e",
+          "25",
+          "5c",
+          "00",
+          "0c",
+          "40"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x5a0000"
+          ],
+          [
+            "0x76",
+            "0xa60000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 27,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 58,
+        "cycles": 1251963590,
+        "record": "0x02b75a",
+        "predicted": [
+          5898240,
+          10878976
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=89 DIFFUS2=81",
+        "word": "0x090045fa",
+        "raw": "59",
+        "state_bytes": [
+          "59",
+          "51",
+          "4e",
+          "25",
+          "5c",
+          "00",
+          "0c",
+          "40"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x590000"
+          ],
+          [
+            "0x76",
+            "0xa70000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 28,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 59,
+        "cycles": 1256320824,
+        "record": "0x02b75a",
+        "predicted": [
+          5832704,
+          10944512
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=89 DIFFUS2=82",
+        "word": "0x090045fa",
+        "raw": "52",
+        "state_bytes": [
+          "52",
+          "4e",
+          "25",
+          "5c",
+          "00",
+          "0c",
+          "40",
+          "ff"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x520000"
+          ],
+          [
+            "0x89",
+            "0xae0000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 29,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 60,
+        "cycles": 1269213862,
+        "record": "0x02b770",
+        "predicted": [
+          5373952,
+          11403264
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=89 DIFFUS2=81",
+        "word": "0x090045fa",
+        "raw": "51",
+        "state_bytes": [
+          "51",
+          "4e",
+          "25",
+          "5c",
+          "00",
+          "0c",
+          "40",
+          "ff"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x510000"
+          ],
+          [
+            "0x89",
+            "0xaf0000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 30,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 61,
+        "cycles": 1273570142,
+        "record": "0x02b770",
+        "predicted": [
+          5308416,
+          11468800
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=90 DIFFUS2=83",
+        "word": "0x090045fa",
+        "raw": "5a",
+        "state_bytes": [
+          "5a",
+          "53",
+          "37",
+          "0b",
+          "67",
+          "00",
+          "24",
+          "4b"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x5a0000"
+          ],
+          [
+            "0x76",
+            "0xa60000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 27,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 58,
+        "cycles": 1278424774,
+        "record": "0x02b75a",
+        "predicted": [
+          5898240,
+          10878976
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DIFFUS1",
+        "lcd": "DIFFUS1=89 DIFFUS2=83",
+        "word": "0x090045fa",
+        "raw": "59",
+        "state_bytes": [
+          "59",
+          "53",
+          "37",
+          "0b",
+          "67",
+          "00",
+          "24",
+          "4b"
+        ],
+        "writes": [
+          [
+            "0x75",
+            "0x590000"
+          ],
+          [
+            "0x76",
+            "0xa70000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 28,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 59,
+        "cycles": 1282780436,
+        "record": "0x02b75a",
+        "predicted": [
+          5832704,
+          10944512
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=89 DIFFUS2=84",
+        "word": "0x090045fa",
+        "raw": "54",
+        "state_bytes": [
+          "54",
+          "37",
+          "0b",
+          "67",
+          "00",
+          "24",
+          "4b",
+          "ff"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x540000"
+          ],
+          [
+            "0x89",
+            "0xac0000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 29,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 60,
+        "cycles": 1295675296,
+        "record": "0x02b770",
+        "predicted": [
+          5505024,
+          11272192
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DIFFUS2",
+        "lcd": "DIFFUS1=89 DIFFUS2=83",
+        "word": "0x090045fa",
+        "raw": "53",
+        "state_bytes": [
+          "53",
+          "37",
+          "0b",
+          "67",
+          "00",
+          "24",
+          "4b",
+          "ff"
+        ],
+        "writes": [
+          [
+            "0x77",
+            "0x530000"
+          ],
+          [
+            "0x89",
+            "0xad0000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 30,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 61,
+        "cycles": 1300030984,
+        "record": "0x02b770",
+        "predicted": [
+          5439488,
+          11337728
+        ],
+        "match": true
+      }
+    ],
+    "decay_definition": [
+      {
+        "rom": 14,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=27",
+        "word": "0x090045fa",
+        "raw": "23",
+        "state_bytes": [
+          "23",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "08",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x230000"
+          ],
+          [
+            "0x72",
+            "0xdd0000"
+          ]
+        ],
+        "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+        "tid": 17,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 48,
+        "cycles": 951993856,
+        "record": "0x02b754",
+        "predicted": [
+          2293760,
+          14483456
+        ],
+        "match": true
+      },
+      {
+        "rom": 14,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=26",
+        "word": "0x090045fa",
+        "raw": "22",
+        "state_bytes": [
+          "22",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "08",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x220000"
+          ],
+          [
+            "0x72",
+            "0xde0000"
+          ]
+        ],
+        "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+        "tid": 18,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 956350472,
+        "record": "0x02b754",
+        "predicted": [
+          2228224,
+          14548992
+        ],
+        "match": true
+      },
+      {
+        "rom": 15,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=23",
+        "word": "0x090045fa",
+        "raw": "1e",
+        "state_bytes": [
+          "1e",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x1e0000"
+          ],
+          [
+            "0x72",
+            "0xe20000"
+          ]
+        ],
+        "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+        "tid": 15,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 47,
+        "cycles": 985757950,
+        "record": "0x02b754",
+        "predicted": [
+          1966080,
+          14811136
+        ],
+        "match": true
+      },
+      {
+        "rom": 15,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=22",
+        "word": "0x090045fa",
+        "raw": "1d",
+        "state_bytes": [
+          "1d",
+          "10",
+          "00",
+          "7f",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x1d0000"
+          ],
+          [
+            "0x72",
+            "0xe30000"
+          ]
+        ],
+        "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+        "tid": 16,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 48,
+        "cycles": 990114338,
+        "record": "0x02b754",
+        "predicted": [
+          1900544,
+          14876672
+        ],
+        "match": true
+      },
+      {
+        "rom": 16,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=26",
+        "word": "0x090045fa",
+        "raw": "21",
+        "state_bytes": [
+          "21",
+          "19",
+          "14",
+          "40",
+          "00",
+          "69",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x210000"
+          ],
+          [
+            "0x72",
+            "0xdf0000"
+          ]
+        ],
+        "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+        "tid": 17,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 48,
+        "cycles": 1004885746,
+        "record": "0x02b754",
+        "predicted": [
+          2162688,
+          14614528
+        ],
+        "match": true
+      },
+      {
+        "rom": 16,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=25",
+        "word": "0x090045fa",
+        "raw": "20",
+        "state_bytes": [
+          "20",
+          "19",
+          "14",
+          "40",
+          "00",
+          "69",
+          "00",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x200000"
+          ],
+          [
+            "0x72",
+            "0xe00000"
+          ]
+        ],
+        "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+        "tid": 18,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 1009241810,
+        "record": "0x02b754",
+        "predicted": [
+          2097152,
+          14680064
+        ],
+        "match": true
+      },
+      {
+        "rom": 17,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=52",
+        "word": "0x090045fa",
+        "raw": "43",
+        "state_bytes": [
+          "43",
+          "00",
+          "00",
+          "00",
+          "00",
+          "f9",
+          "0b",
+          "02"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x430000"
+          ],
+          [
+            "0x72",
+            "0xbd0000"
+          ]
+        ],
+        "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+        "tid": 15,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 38,
+        "cycles": 1013992670,
+        "record": "0x02a526",
+        "predicted": [
+          4390912,
+          12386304
+        ],
+        "match": true
+      },
+      {
+        "rom": 17,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=51",
+        "word": "0x090045fa",
+        "raw": "42",
+        "state_bytes": [
+          "42",
+          "00",
+          "00",
+          "00",
+          "00",
+          "f9",
+          "0b",
+          "02"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x420000"
+          ],
+          [
+            "0x72",
+            "0xbe0000"
+          ]
+        ],
+        "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+        "tid": 16,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 39,
+        "cycles": 1018349400,
+        "record": "0x02a526",
+        "predicted": [
+          4325376,
+          12451840
+        ],
+        "match": true
+      },
+      {
+        "rom": 18,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=47",
+        "word": "0x090045fa",
+        "raw": "3c",
+        "state_bytes": [
+          "3c",
+          "1b",
+          "00",
+          "00",
+          "00",
+          "fc",
+          "0b",
+          "02"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x3c0000"
+          ],
+          [
+            "0x72",
+            "0xc40000"
+          ]
+        ],
+        "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+        "tid": 13,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 37,
+        "cycles": 1047743102,
+        "record": "0x02a526",
+        "predicted": [
+          3932160,
+          12845056
+        ],
+        "match": true
+      },
+      {
+        "rom": 18,
+        "label": "DECAY DEFINITION",
+        "lcd": "DECAY DEFINITION=46",
+        "word": "0x090045fa",
+        "raw": "3b",
+        "state_bytes": [
+          "3b",
+          "1b",
+          "00",
+          "00",
+          "00",
+          "fc",
+          "0b",
+          "02"
+        ],
+        "writes": [
+          [
+            "0x71",
+            "0x3b0000"
+          ],
+          [
+            "0x72",
+            "0xc50000"
+          ]
+        ],
+        "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+        "tid": 14,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 38,
+        "cycles": 1052099466,
+        "record": "0x02a526",
+        "predicted": [
+          3866624,
+          12910592
+        ],
+        "match": true
+      }
+    ],
+    "envelope_timing": [
+      {
+        "rom": 19,
+        "label": "HOLD TIME",
+        "lcd": "HOLD TIME=533 MSEC",
+        "word": "0x0900123c",
+        "raw": "1b",
+        "state_bytes": [
+          "1b",
+          "1a",
+          "0a",
+          "d3",
+          "00",
+          "63",
+          "63",
+          "27"
+        ],
+        "writes": [
+          [
+            "0x91",
+            "0x00021e"
+          ]
+        ],
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "tid": 3,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 24,
+        "cycles": 962100008,
+        "record": "0x02b6d4",
+        "predicted": [
+          542
+        ],
+        "match": true
+      },
+      {
+        "rom": 19,
+        "label": "HOLD TIME",
+        "lcd": "HOLD TIME=500 MSEC",
+        "word": "0x0900123c",
+        "raw": "1a",
+        "state_bytes": [
+          "1a",
+          "1a",
+          "0a",
+          "d3",
+          "00",
+          "63",
+          "63",
+          "27"
+        ],
+        "writes": [
+          [
+            "0x91",
+            "0x000242"
+          ]
+        ],
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "tid": 4,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 25,
+        "cycles": 966457678,
+        "record": "0x02b6d4",
+        "predicted": [
+          578
+        ],
+        "match": true
+      },
+      {
+        "rom": 19,
+        "label": "ATTACK TIME",
+        "lcd": "ATTACK TIME=533 MSEC",
+        "word": "0x0900123c",
+        "raw": "1b",
+        "state_bytes": [
+          "1b",
+          "0a",
+          "d3",
+          "00",
+          "63",
+          "63",
+          "27",
+          "01"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x00021e"
+          ]
+        ],
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "tid": 5,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 26,
+        "cycles": 979319102,
+        "record": "0x02b6e8",
+        "predicted": [
+          542
+        ],
+        "match": true
+      },
+      {
+        "rom": 19,
+        "label": "ATTACK TIME",
+        "lcd": "ATTACK TIME=500 MSEC",
+        "word": "0x0900123c",
+        "raw": "1a",
+        "state_bytes": [
+          "1a",
+          "0a",
+          "d3",
+          "00",
+          "63",
+          "63",
+          "27",
+          "01"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x000242"
+          ]
+        ],
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "tid": 6,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 27,
+        "cycles": 983675624,
+        "record": "0x02b6e8",
+        "predicted": [
+          578
+        ],
+        "match": true
+      },
+      {
+        "rom": 19,
+        "label": "RELEASE TIME",
+        "lcd": "RELEASE TIME=125 MSEC",
+        "word": "0x0900123c",
+        "raw": "0b",
+        "state_bytes": [
+          "0b",
+          "d3",
+          "00",
+          "63",
+          "63",
+          "27",
+          "01",
+          "ae"
+        ],
+        "writes": [
+          [
+            "0x94",
+            "0x00090a"
+          ]
+        ],
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "tid": 7,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 28,
+        "cycles": 996555990,
+        "record": "0x02b6fc",
+        "predicted": [
+          2314
+        ],
+        "match": true
+      },
+      {
+        "rom": 19,
+        "label": "RELEASE TIME",
+        "lcd": "RELEASE TIME=100 MSEC",
+        "word": "0x0900123c",
+        "raw": "0a",
+        "state_bytes": [
+          "0a",
+          "d3",
+          "00",
+          "63",
+          "63",
+          "27",
+          "01",
+          "ae"
+        ],
+        "writes": [
+          [
+            "0x94",
+            "0x000b4c"
+          ]
+        ],
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "tid": 8,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 29,
+        "cycles": 1000911542,
+        "record": "0x02b6fc",
+        "predicted": [
+          2892
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "HOLD TIME",
+        "lcd": "HOLD TIME=800 MSEC",
+        "word": "0x0900123c",
+        "raw": "22",
+        "state_bytes": [
+          "22",
+          "20",
+          "00",
+          "fe",
+          "00",
+          "17",
+          "05",
+          "56"
+        ],
+        "writes": [
+          [
+            "0x91",
+            "0x000169"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 5,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 24,
+        "cycles": 982698738,
+        "record": "0x02a4d2",
+        "predicted": [
+          361
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "HOLD TIME",
+        "lcd": "HOLD TIME=750 MSEC",
+        "word": "0x0900123c",
+        "raw": "21",
+        "state_bytes": [
+          "21",
+          "20",
+          "00",
+          "fe",
+          "00",
+          "17",
+          "05",
+          "56"
+        ],
+        "writes": [
+          [
+            "0x91",
+            "0x000181"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 6,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 25,
+        "cycles": 987054832,
+        "record": "0x02a4d2",
+        "predicted": [
+          385
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "ATTACK TIME",
+        "lcd": "ATTACK TIME=750 MSEC",
+        "word": "0x0900123c",
+        "raw": "21",
+        "state_bytes": [
+          "21",
+          "00",
+          "fe",
+          "00",
+          "17",
+          "05",
+          "56",
+          "4b"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x000181"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 7,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 26,
+        "cycles": 999917316,
+        "record": "0x02a4e6",
+        "predicted": [
+          385
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "ATTACK TIME",
+        "lcd": "ATTACK TIME=700 MSEC",
+        "word": "0x0900123c",
+        "raw": "20",
+        "state_bytes": [
+          "20",
+          "00",
+          "fe",
+          "00",
+          "17",
+          "05",
+          "56",
+          "4b"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x00019d"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 8,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 27,
+        "cycles": 1004273608,
+        "record": "0x02a4e6",
+        "predicted": [
+          413
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "RELEASE TIME",
+        "lcd": "RELEASE TIME=  2 MSEC",
+        "word": "0x0900123c",
+        "raw": "01",
+        "state_bytes": [
+          "01",
+          "fe",
+          "00",
+          "17",
+          "05",
+          "56",
+          "4b",
+          "45"
+        ],
+        "writes": [
+          [
+            "0x94",
+            "0x0234f7"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 9,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 28,
+        "cycles": 1017150712,
+        "record": "0x02a4fa",
+        "predicted": [
+          144631
+        ],
+        "match": true
+      },
+      {
+        "rom": 20,
+        "label": "RELEASE TIME",
+        "lcd": "RELEASE TIME=  1 MSEC",
+        "word": "0x0900123c",
+        "raw": "00",
+        "state_bytes": [
+          "00",
+          "fe",
+          "00",
+          "17",
+          "05",
+          "56",
+          "4b",
+          "45"
+        ],
+        "writes": [
+          [
+            "0x94",
+            "0x0469ee"
+          ]
+        ],
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "tid": 10,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 29,
+        "cycles": 1021506444,
+        "record": "0x02a4fa",
+        "predicted": [
+          289262
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "ATTACK TIME",
+        "lcd": "ATTACK TIME=  2 MSEC",
+        "word": "0x0900123c",
+        "raw": "01",
+        "state_bytes": [
+          "01",
+          "0e",
+          "4c",
+          "05",
+          "e7",
+          "f9",
+          "00",
+          "58"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x0234f7"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 5,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 32,
+        "cycles": 1009161170,
+        "record": "0x02b6ce",
+        "predicted": [
+          144631
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "ATTACK TIME",
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "word": "0x0900123c",
+        "raw": "00",
+        "state_bytes": [
+          "00",
+          "0e",
+          "4c",
+          "05",
+          "e7",
+          "f9",
+          "00",
+          "58"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x0469ee"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 6,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 33,
+        "cycles": 1013517712,
+        "record": "0x02b6ce",
+        "predicted": [
+          289262
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "HOLD TIME",
+        "lcd": "HOLD TIME=225 MSEC",
+        "word": "0x0900123c",
+        "raw": "0f",
+        "state_bytes": [
+          "0f",
+          "4c",
+          "05",
+          "e7",
+          "f9",
+          "00",
+          "58",
+          "59"
+        ],
+        "writes": [
+          [
+            "0x91",
+            "0x000505"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 7,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 34,
+        "cycles": 1026364276,
+        "record": "0x02b6e2",
+        "predicted": [
+          1285
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "HOLD TIME",
+        "lcd": "HOLD TIME=200 MSEC",
+        "word": "0x0900123c",
+        "raw": "0e",
+        "state_bytes": [
+          "0e",
+          "4c",
+          "05",
+          "e7",
+          "f9",
+          "00",
+          "58",
+          "59"
+        ],
+        "writes": [
+          [
+            "0x91",
+            "0x0005a6"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 8,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 35,
+        "cycles": 1030721356,
+        "record": "0x02b6e2",
+        "predicted": [
+          1446
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "RELEASE TIME",
+        "lcd": "RELEASE TIME= 30 MSEC",
+        "word": "0x0900123c",
+        "raw": "06",
+        "state_bytes": [
+          "06",
+          "e7",
+          "f9",
+          "00",
+          "58",
+          "59",
+          "4a",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x94",
+            "0x0025aa"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 11,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 38,
+        "cycles": 1060850308,
+        "record": "0x02b702",
+        "predicted": [
+          9642
+        ],
+        "match": true
+      },
+      {
+        "rom": 21,
+        "label": "RELEASE TIME",
+        "lcd": "RELEASE TIME= 20 MSEC",
+        "word": "0x0900123c",
+        "raw": "05",
+        "state_bytes": [
+          "05",
+          "e7",
+          "f9",
+          "00",
+          "58",
+          "59",
+          "4a",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x94",
+            "0x00387f"
+          ]
+        ],
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "tid": 12,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 39,
+        "cycles": 1065206460,
+        "record": "0x02b702",
+        "predicted": [
+          14463
+        ],
+        "match": true
+      }
+    ],
+    "density": [
+      {
+        "rom": 22,
+        "label": "DENSTY1",
+        "lcd": "DENSTY1=85 DENSTY2=37",
+        "word": "0x090045fa",
+        "raw": "55",
+        "state_bytes": [
+          "55",
+          "25",
+          "74",
+          "00",
+          "0a",
+          "00",
+          "ff",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x90",
+            "0x550000"
+          ],
+          [
+            "0x91",
+            "0xab0000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 31,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 62,
+        "cycles": 1260059728,
+        "record": "0x02b786",
+        "predicted": [
+          5570560,
+          11206656
+        ],
+        "match": true
+      },
+      {
+        "rom": 22,
+        "label": "DENSTY1",
+        "lcd": "DENSTY1=84 DENSTY2=37",
+        "word": "0x090045fa",
+        "raw": "54",
+        "state_bytes": [
+          "54",
+          "25",
+          "74",
+          "00",
+          "0a",
+          "00",
+          "ff",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x90",
+            "0x540000"
+          ],
+          [
+            "0x91",
+            "0xac0000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 32,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 63,
+        "cycles": 1264417598,
+        "record": "0x02b786",
+        "predicted": [
+          5505024,
+          11272192
+        ],
+        "match": true
+      },
+      {
+        "rom": 22,
+        "label": "DENSTY2",
+        "lcd": "DENSTY1=84 DENSTY2=38",
+        "word": "0x090045fa",
+        "raw": "26",
+        "state_bytes": [
+          "26",
+          "74",
+          "00",
+          "0a",
+          "00",
+          "ff",
+          "00",
+          "0e"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x260000"
+          ],
+          [
+            "0x93",
+            "0xda0000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 33,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 64,
+        "cycles": 1277312696,
+        "record": "0x02b79c",
+        "predicted": [
+          2490368,
+          14286848
+        ],
+        "match": true
+      },
+      {
+        "rom": 22,
+        "label": "DENSTY2",
+        "lcd": "DENSTY1=84 DENSTY2=37",
+        "word": "0x090045fa",
+        "raw": "25",
+        "state_bytes": [
+          "25",
+          "74",
+          "00",
+          "0a",
+          "00",
+          "ff",
+          "00",
+          "0e"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x250000"
+          ],
+          [
+            "0x93",
+            "0xdb0000"
+          ]
+        ],
+        "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+        "tid": 34,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 65,
+        "cycles": 1281668384,
+        "record": "0x02b79c",
+        "predicted": [
+          2424832,
+          14352384
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DENSTY1",
+        "lcd": "DENSTY1=79 DENSTY2=37",
+        "word": "0x090045fa",
+        "raw": "4f",
+        "state_bytes": [
+          "4f",
+          "25",
+          "5c",
+          "00",
+          "0c",
+          "40",
+          "ff",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x90",
+            "0x4f0000"
+          ],
+          [
+            "0x91",
+            "0xb10000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 31,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 62,
+        "cycles": 1286465900,
+        "record": "0x02b786",
+        "predicted": [
+          5177344,
+          11599872
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DENSTY1",
+        "lcd": "DENSTY1=78 DENSTY2=37",
+        "word": "0x090045fa",
+        "raw": "4e",
+        "state_bytes": [
+          "4e",
+          "25",
+          "5c",
+          "00",
+          "0c",
+          "40",
+          "ff",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x90",
+            "0x4e0000"
+          ],
+          [
+            "0x91",
+            "0xb20000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 32,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 63,
+        "cycles": 1290821814,
+        "record": "0x02b786",
+        "predicted": [
+          5111808,
+          11665408
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DENSTY2",
+        "lcd": "DENSTY1=78 DENSTY2=38",
+        "word": "0x090045fa",
+        "raw": "26",
+        "state_bytes": [
+          "26",
+          "5c",
+          "00",
+          "0c",
+          "40",
+          "ff",
+          "00",
+          "55"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x260000"
+          ],
+          [
+            "0x93",
+            "0xda0000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 33,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 64,
+        "cycles": 1303715324,
+        "record": "0x02b79c",
+        "predicted": [
+          2490368,
+          14286848
+        ],
+        "match": true
+      },
+      {
+        "rom": 23,
+        "label": "DENSTY2",
+        "lcd": "DENSTY1=78 DENSTY2=37",
+        "word": "0x090045fa",
+        "raw": "25",
+        "state_bytes": [
+          "25",
+          "5c",
+          "00",
+          "0c",
+          "40",
+          "ff",
+          "00",
+          "55"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x250000"
+          ],
+          [
+            "0x93",
+            "0xdb0000"
+          ]
+        ],
+        "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+        "tid": 34,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 65,
+        "cycles": 1308073168,
+        "record": "0x02b79c",
+        "predicted": [
+          2424832,
+          14352384
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DENSTY1",
+        "lcd": "DENSTY1=56 DENSTY2=11",
+        "word": "0x090045fa",
+        "raw": "38",
+        "state_bytes": [
+          "38",
+          "0b",
+          "67",
+          "00",
+          "24",
+          "4b",
+          "ff",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x90",
+            "0x380000"
+          ],
+          [
+            "0x91",
+            "0xc80000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 31,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 62,
+        "cycles": 1312926300,
+        "record": "0x02b786",
+        "predicted": [
+          3670016,
+          13107200
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DENSTY1",
+        "lcd": "DENSTY1=55 DENSTY2=11",
+        "word": "0x090045fa",
+        "raw": "37",
+        "state_bytes": [
+          "37",
+          "0b",
+          "67",
+          "00",
+          "24",
+          "4b",
+          "ff",
+          "00"
+        ],
+        "writes": [
+          [
+            "0x90",
+            "0x370000"
+          ],
+          [
+            "0x91",
+            "0xc90000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 32,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 63,
+        "cycles": 1317282688,
+        "record": "0x02b786",
+        "predicted": [
+          3604480,
+          13172736
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DENSTY2",
+        "lcd": "DENSTY1=55 DENSTY2=12",
+        "word": "0x090045fa",
+        "raw": "0c",
+        "state_bytes": [
+          "0c",
+          "67",
+          "00",
+          "24",
+          "4b",
+          "ff",
+          "00",
+          "17"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x0c0000"
+          ],
+          [
+            "0x93",
+            "0xf40000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 33,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 64,
+        "cycles": 1330175812,
+        "record": "0x02b79c",
+        "predicted": [
+          786432,
+          15990784
+        ],
+        "match": true
+      },
+      {
+        "rom": 24,
+        "label": "DENSTY2",
+        "lcd": "DENSTY1=55 DENSTY2=11",
+        "word": "0x090045fa",
+        "raw": "0b",
+        "state_bytes": [
+          "0b",
+          "67",
+          "00",
+          "24",
+          "4b",
+          "ff",
+          "00",
+          "17"
+        ],
+        "writes": [
+          [
+            "0x92",
+            "0x0b0000"
+          ],
+          [
+            "0x93",
+            "0xf50000"
+          ]
+        ],
+        "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+        "tid": 34,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 65,
+        "cycles": 1334532892,
+        "record": "0x02b79c",
+        "predicted": [
+          720896,
+          16056320
+        ],
+        "match": true
+      }
+    ]
+  },
+  "remaining_joined_controls": [
+    {
+      "rom": 14,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=17 DEPTH=0",
+      "word": "0x0900123c",
+      "raw": "11",
+      "state_bytes": [
+        "11",
+        "00",
+        "7f",
+        "00",
+        "08",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x6a",
+          "0x00006b"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 50,
+      "cycles": 969243638,
+      "record": "0x02b76a"
+    },
+    {
+      "rom": 14,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "word": "0x0900123c",
+      "raw": "10",
+      "state_bytes": [
+        "10",
+        "00",
+        "7f",
+        "00",
+        "08",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x6a",
+          "0x000061"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 51,
+      "cycles": 973601544,
+      "record": "0x02b76a"
+    },
+    {
+      "rom": 14,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=1",
+      "word": "0x090045fa",
+      "raw": "01",
+      "state_bytes": [
+        "01",
+        "7f",
+        "00",
+        "08",
+        "00",
+        "00",
+        "00",
+        "0b"
+      ],
+      "writes": [
+        [
+          "0x68",
+          "0x000000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "tid": 21,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 52,
+      "cycles": 986512468,
+      "record": "0x02b77e"
+    },
+    {
+      "rom": 14,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "word": "0x090045fa",
+      "raw": "00",
+      "state_bytes": [
+        "00",
+        "7f",
+        "00",
+        "08",
+        "00",
+        "00",
+        "00",
+        "0b"
+      ],
+      "writes": [
+        [
+          "0x68",
+          "0x000000"
+        ]
+      ],
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "tid": 22,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 53,
+      "cycles": 990869948,
+      "record": "0x02b77e"
+    },
+    {
+      "rom": 15,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=17 DEPTH=0",
+      "word": "0x0900123c",
+      "raw": "11",
+      "state_bytes": [
+        "11",
+        "00",
+        "7f",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x6a",
+          "0x00006b"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "tid": 17,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 49,
+      "cycles": 1003009548,
+      "record": "0x02b76a"
+    },
+    {
+      "rom": 15,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "word": "0x0900123c",
+      "raw": "10",
+      "state_bytes": [
+        "10",
+        "00",
+        "7f",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x6a",
+          "0x000061"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "tid": 18,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 50,
+      "cycles": 1007366616,
+      "record": "0x02b76a"
+    },
+    {
+      "rom": 15,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=1",
+      "word": "0x090045fa",
+      "raw": "01",
+      "state_bytes": [
+        "01",
+        "7f",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x68",
+          "0x000000"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 51,
+      "cycles": 1020280718,
+      "record": "0x02b77e"
+    },
+    {
+      "rom": 15,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=16 DEPTH=0",
+      "word": "0x090045fa",
+      "raw": "00",
+      "state_bytes": [
+        "00",
+        "7f",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x68",
+          "0x000000"
+        ]
+      ],
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 52,
+      "cycles": 1024634122,
+      "record": "0x02b77e"
+    },
+    {
+      "rom": 16,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=26 DEPTH=15",
+      "word": "0x0900123c",
+      "raw": "1a",
+      "state_bytes": [
+        "1a",
+        "14",
+        "40",
+        "00",
+        "69",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x6a",
+          "0x0000e2"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 50,
+      "cycles": 1022152982,
+      "record": "0x02b76a"
+    },
+    {
+      "rom": 16,
+      "label": "DETUN RATE",
+      "lcd": "DETUN RATE=25 DEPTH=15",
+      "word": "0x0900123c",
+      "raw": "19",
+      "state_bytes": [
+        "19",
+        "14",
+        "40",
+        "00",
+        "69",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0x6a",
+          "0x0000d1"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 51,
+      "cycles": 1026508824,
+      "record": "0x02b76a"
+    },
+    {
+      "rom": 16,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=25 DEPTH=16",
+      "word": "0x090045fa",
+      "raw": "15",
+      "state_bytes": [
+        "15",
+        "40",
+        "00",
+        "69",
+        "00",
+        "00",
+        "00",
+        "78"
+      ],
+      "writes": [
+        [
+          "0x68",
+          "0x000a00"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "tid": 21,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 52,
+      "cycles": 1039420482,
+      "record": "0x02b77e"
+    },
+    {
+      "rom": 16,
+      "label": "DEPTH",
+      "lcd": "DETUN RATE=25 DEPTH=15",
+      "word": "0x090045fa",
+      "raw": "14",
+      "state_bytes": [
+        "14",
+        "40",
+        "00",
+        "69",
+        "00",
+        "00",
+        "00",
+        "78"
+      ],
+      "writes": [
+        [
+          "0x68",
+          "0x000a00"
+        ]
+      ],
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "tid": 22,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 53,
+      "cycles": 1043775462,
+      "record": "0x02b77e"
+    },
+    {
+      "rom": 17,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-4",
+      "word": "0x090045fa",
+      "raw": "fa",
+      "state_bytes": [
+        "fa",
+        "0b",
+        "02",
+        "00",
+        "00",
+        "7f",
+        "00",
+        "02"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x770000"
+        ],
+        [
+          "0xa4",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "tid": 25,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 48,
+      "cycles": 1100229456,
+      "record": "0x02a56c"
+    },
+    {
+      "rom": 17,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-5",
+      "word": "0x090045fa",
+      "raw": "f9",
+      "state_bytes": [
+        "f9",
+        "0b",
+        "02",
+        "00",
+        "00",
+        "7f",
+        "00",
+        "02"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x750000"
+        ],
+        [
+          "0xa4",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "bb93a43843a7f4ba2e6372f1a4bab9e9728fa1a6",
+      "tid": 26,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 49,
+      "cycles": 1104585978,
+      "record": "0x02a56c"
+    },
+    {
+      "rom": 18,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-2",
+      "word": "0x090045fa",
+      "raw": "fd",
+      "state_bytes": [
+        "fd",
+        "0b",
+        "02",
+        "00",
+        "00",
+        "7f",
+        "00",
+        "02"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7a0000"
+        ],
+        [
+          "0xa4",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "tid": 23,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 47,
+      "cycles": 1133981314,
+      "record": "0x02a56c"
+    },
+    {
+      "rom": 18,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=-3",
+      "word": "0x090045fa",
+      "raw": "fc",
+      "state_bytes": [
+        "fc",
+        "0b",
+        "02",
+        "00",
+        "00",
+        "7f",
+        "00",
+        "02"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7a0000"
+        ],
+        [
+          "0xa4",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "tid": 24,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 48,
+      "cycles": 1138334708,
+      "record": "0x02a56c"
+    },
+    {
+      "rom": 19,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=31",
+      "word": "0x090045fa",
+      "raw": "28",
+      "state_bytes": [
+        "28",
+        "1a",
+        "1a",
+        "0a",
+        "d3",
+        "00",
+        "63",
+        "63"
+      ],
+      "writes": [
+        [
+          "0x7a",
+          "0x450000"
+        ],
+        [
+          "0x7b",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "tid": 1,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 22,
+      "cycles": 944895704,
+      "record": "0x02b6be"
+    },
+    {
+      "rom": 19,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=30",
+      "word": "0x090045fa",
+      "raw": "27",
+      "state_bytes": [
+        "27",
+        "1a",
+        "1a",
+        "0a",
+        "d3",
+        "00",
+        "63",
+        "63"
+      ],
+      "writes": [
+        [
+          "0x7a",
+          "0x430000"
+        ],
+        [
+          "0x7b",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 23,
+      "cycles": 949252450,
+      "record": "0x02b6be"
+    },
+    {
+      "rom": 19,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-44",
+      "word": "0x0900123c",
+      "raw": "d4",
+      "state_bytes": [
+        "d4",
+        "00",
+        "63",
+        "63",
+        "27",
+        "01",
+        "ae",
+        "27"
+      ],
+      "writes": [
+        [
+          "0x93",
+          "0x00cb00"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "tid": 9,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 30,
+      "cycles": 1013790258,
+      "record": "0x02b710"
+    },
+    {
+      "rom": 19,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-45",
+      "word": "0x0900123c",
+      "raw": "d3",
+      "state_bytes": [
+        "d3",
+        "00",
+        "63",
+        "63",
+        "27",
+        "01",
+        "ae",
+        "27"
+      ],
+      "writes": [
+        [
+          "0x93",
+          "0x00b500"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "tid": 10,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 31,
+      "cycles": 1018147504,
+      "record": "0x02b710"
+    },
+    {
+      "rom": 20,
+      "label": "BUS1 MIX",
+      "lcd": "BUS1 MIX=48",
+      "word": "0x090045fa",
+      "raw": "3e",
+      "state_bytes": [
+        "3e",
+        "3e",
+        "21",
+        "20",
+        "00",
+        "fe",
+        "00",
+        "17"
+      ],
+      "writes": [
+        [
+          "0x7c",
+          "0x7a0000"
+        ],
+        [
+          "0x7d",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 21,
+      "cycles": 952665644,
+      "record": "0x02a4a6"
+    },
+    {
+      "rom": 20,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=49",
+      "word": "0x090045fa",
+      "raw": "3f",
+      "state_bytes": [
+        "3f",
+        "21",
+        "20",
+        "00",
+        "fe",
+        "00",
+        "17",
+        "05"
+      ],
+      "writes": [
+        [
+          "0x7a",
+          "0x7d0000"
+        ],
+        [
+          "0x7b",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "tid": 3,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 22,
+      "cycles": 965480750,
+      "record": "0x02a4bc"
+    },
+    {
+      "rom": 20,
+      "label": "BUS2 MIX",
+      "lcd": "BUS2 MIX=48",
+      "word": "0x090045fa",
+      "raw": "3e",
+      "state_bytes": [
+        "3e",
+        "21",
+        "20",
+        "00",
+        "fe",
+        "00",
+        "17",
+        "05"
+      ],
+      "writes": [
+        [
+          "0x7a",
+          "0x7a0000"
+        ],
+        [
+          "0x7b",
+          "0x7fff00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "tid": 4,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 23,
+      "cycles": 969834468,
+      "record": "0x02a4bc"
+    },
+    {
+      "rom": 20,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-1",
+      "word": "0x0900123c",
+      "raw": "ff",
+      "state_bytes": [
+        "ff",
+        "00",
+        "17",
+        "05",
+        "56",
+        "4b",
+        "45",
+        "0b"
+      ],
+      "writes": [
+        [
+          "0x93",
+          "0x721500"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "tid": 11,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 30,
+      "cycles": 1034366792,
+      "record": "0x02a50e"
+    },
+    {
+      "rom": 20,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-2",
+      "word": "0x0900123c",
+      "raw": "fe",
+      "state_bytes": [
+        "fe",
+        "00",
+        "17",
+        "05",
+        "56",
+        "4b",
+        "45",
+        "0b"
+      ],
+      "writes": [
+        [
+          "0x93",
+          "0x65ad00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "tid": 12,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 31,
+      "cycles": 1038723978,
+      "record": "0x02a50e"
+    },
+    {
+      "rom": 21,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-24",
+      "word": "0x0900123c",
+      "raw": "e8",
+      "state_bytes": [
+        "e8",
+        "f9",
+        "00",
+        "58",
+        "59",
+        "4a",
+        "00",
+        "16"
+      ],
+      "writes": [
+        [
+          "0x93",
+          "0x080500"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "tid": 13,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 40,
+      "cycles": 1078068740,
+      "record": "0x02b716"
+    },
+    {
+      "rom": 21,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-25",
+      "word": "0x0900123c",
+      "raw": "e7",
+      "state_bytes": [
+        "e7",
+        "f9",
+        "00",
+        "58",
+        "59",
+        "4a",
+        "00",
+        "16"
+      ],
+      "writes": [
+        [
+          "0x93",
+          "0x072100"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "tid": 14,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 41,
+      "cycles": 1082425656,
+      "record": "0x02b716"
+    },
+    {
+      "rom": 21,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+1",
+      "word": "0x090045fa",
+      "raw": "01",
+      "state_bytes": [
+        "01",
+        "0b",
+        "0d",
+        "00",
+        "00",
+        "7f",
+        "00",
+        "0d"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x7d0000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "tid": 37,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 64,
+      "cycles": 1284784574,
+      "record": "0x02b7d0"
+    },
+    {
+      "rom": 21,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+0",
+      "word": "0x090045fa",
+      "raw": "00",
+      "state_bytes": [
+        "00",
+        "0b",
+        "0d",
+        "00",
+        "00",
+        "7f",
+        "00",
+        "0d"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x7d0000"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "tid": 38,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 65,
+      "cycles": 1289140676,
+      "record": "0x02b7d0"
+    },
+    {
+      "rom": 22,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+4",
+      "word": "0x090045fa",
+      "raw": "05",
+      "state_bytes": [
+        "05",
+        "0b",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x770000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "tid": 45,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 76,
+      "cycles": 1380530640,
+      "record": "0x02b7fa"
+    },
+    {
+      "rom": 22,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+3",
+      "word": "0x090045fa",
+      "raw": "04",
+      "state_bytes": [
+        "04",
+        "0b",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x770000"
+        ]
+      ],
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "tid": 46,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 77,
+      "cycles": 1384887332,
+      "record": "0x02b7fa"
+    },
+    {
+      "rom": 23,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+6",
+      "word": "0x090045fa",
+      "raw": "08",
+      "state_bytes": [
+        "08",
+        "0b",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x720000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "tid": 43,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 75,
+      "cycles": 1414238796,
+      "record": "0x02b7fa"
+    },
+    {
+      "rom": 23,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+5",
+      "word": "0x090045fa",
+      "raw": "07",
+      "state_bytes": [
+        "07",
+        "0b",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x750000"
+        ]
+      ],
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "tid": 44,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 76,
+      "cycles": 1418595600,
+      "record": "0x02b7fa"
+    },
+    {
+      "rom": 24,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+7",
+      "word": "0x090045fa",
+      "raw": "09",
+      "state_bytes": [
+        "09",
+        "0b",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x720000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "tid": 45,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 76,
+      "cycles": 1433396108,
+      "record": "0x02b7fa"
+    },
+    {
+      "rom": 24,
+      "label": "L/R BALANCE",
+      "lcd": "L/R BALANCE=+6",
+      "word": "0x090045fa",
+      "raw": "08",
+      "state_bytes": [
+        "08",
+        "0b",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "writes": [
+        [
+          "0xa5",
+          "0x7fff00"
+        ],
+        [
+          "0xa4",
+          "0x720000"
+        ]
+      ],
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "tid": 46,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 77,
+      "cycles": 1437752728,
+      "record": "0x02b7fa"
+    }
+  ],
+  "conclusions": [
+    "Raw byte zero directly predicts both writes for diffusion, density and decay definition at every sampled point. Density ROM22-24 uses the same signed pair primitive as diffusion with different destinations.",
+    "All sampled reverb envelope attack/release/hold values agree with the existing reciprocal candidate; exact table identity and full legal display domains remain open.",
+    "Do not equate descriptor 0x090045fa with one arithmetic primitive: balance, mix and depth also use it.",
+    "Do not infer whole effect readiness from single-dispatch samples. Variation 1 only."
+  ]
+}
