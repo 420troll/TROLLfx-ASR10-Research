@@ -74,6 +74,9 @@ public:
                  std::shared_ptr<const es5510_capture::State> checkpoint,
                  double host_rate_hz) override;
     bool setParameter(std::string_view stable_id, std::int32_t value) noexcept override;
+    // Call only during host initialization/setup, before audio processing.
+    // Force a direct encoder to be applied even if its target equals the factory default.
+    bool refreshInitialParameter(std::string_view id) noexcept;
     bool setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept;
     bool setInputBusSolo(std::size_t bus, bool enabled) noexcept;
     void setMix(float wet_percent) noexcept override;
