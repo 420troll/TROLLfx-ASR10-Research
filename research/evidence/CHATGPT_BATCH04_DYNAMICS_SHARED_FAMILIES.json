@@ -1,0 +1,2062 @@
+{
+  "schema": "trollfx-batch04-dynamics-shared-family-audit-v1",
+  "source_ref": "0f0953e",
+  "ratio_capture_blob": "2ff59d7077a66ad37a38b00efb019ced9028e35f",
+  "level_header_commit": "9425978",
+  "level_header_blob": "00ff91875d3c427a1e4e5f895140618af8a5bb82",
+  "prior_timing_audit": "CHATGPT_DYNAMICS_TIME_FAMILY_AUDIT.json",
+  "scope": "All retrieved isolated selector09 ratio, timing and ROM43/44 coupled threshold edits in ROM28–30,42–49. Existing shared coefficient tables reused, not re-extracted.",
+  "families": {
+    "expansion_ratio": {
+      "equation": "GPR8B = compressor_ratio_capture[raw_index] >> 8",
+      "status": "Exact observed ROM30 and ROM45 ratio values; 35-choice domain candidate reuse from ROM42 observed compressor choices. ROM43/44 ratio controls not observed editing (possible distinct implementation); no claim same binding there.",
+      "candidate_table": [
+        {
+          "display": "1/1",
+          "raw_index": 0,
+          "compressor24": 8388607,
+          "expansion24_candidate": 32767
+        },
+        {
+          "display": "1.1/1",
+          "raw_index": 1,
+          "compressor24": 7625820,
+          "expansion24_candidate": 29788
+        },
+        {
+          "display": "1.2/1",
+          "raw_index": 2,
+          "compressor24": 6990249,
+          "expansion24_candidate": 27305
+        },
+        {
+          "display": "1.3/1",
+          "raw_index": 3,
+          "compressor24": 6452597,
+          "expansion24_candidate": 25205
+        },
+        {
+          "display": "1.4/1",
+          "raw_index": 4,
+          "compressor24": 5991789,
+          "expansion24_candidate": 23405
+        },
+        {
+          "display": "1.5/1",
+          "raw_index": 5,
+          "compressor24": 5592148,
+          "expansion24_candidate": 21844
+        },
+        {
+          "display": "1.6/1",
+          "raw_index": 6,
+          "compressor24": 5242879,
+          "expansion24_candidate": 20479
+        },
+        {
+          "display": "1.7/1",
+          "raw_index": 7,
+          "compressor24": 4934218,
+          "expansion24_candidate": 19274
+        },
+        {
+          "display": "1.8/1",
+          "raw_index": 8,
+          "compressor24": 4659995,
+          "expansion24_candidate": 18203
+        },
+        {
+          "display": "1.9/1",
+          "raw_index": 9,
+          "compressor24": 4414813,
+          "expansion24_candidate": 17245
+        },
+        {
+          "display": "2/1",
+          "raw_index": 10,
+          "compressor24": 4194303,
+          "expansion24_candidate": 16383
+        },
+        {
+          "display": "2.1/1",
+          "raw_index": 11,
+          "compressor24": 3994611,
+          "expansion24_candidate": 15603
+        },
+        {
+          "display": "2.2/1",
+          "raw_index": 12,
+          "compressor24": 3812910,
+          "expansion24_candidate": 14894
+        },
+        {
+          "display": "2.3/1",
+          "raw_index": 13,
+          "compressor24": 3647142,
+          "expansion24_candidate": 14246
+        },
+        {
+          "display": "2.4/1",
+          "raw_index": 14,
+          "compressor24": 3494996,
+          "expansion24_candidate": 13652
+        },
+        {
+          "display": "2.5/1",
+          "raw_index": 15,
+          "compressor24": 3355186,
+          "expansion24_candidate": 13106
+        },
+        {
+          "display": "2.6/1",
+          "raw_index": 16,
+          "compressor24": 3226170,
+          "expansion24_candidate": 12602
+        },
+        {
+          "display": "2.7/1",
+          "raw_index": 17,
+          "compressor24": 3106663,
+          "expansion24_candidate": 12135
+        },
+        {
+          "display": "2.8/1",
+          "raw_index": 18,
+          "compressor24": 2995894,
+          "expansion24_candidate": 11702
+        },
+        {
+          "display": "2.9/1",
+          "raw_index": 19,
+          "compressor24": 2892322,
+          "expansion24_candidate": 11298
+        },
+        {
+          "display": "3/1",
+          "raw_index": 20,
+          "compressor24": 2796202,
+          "expansion24_candidate": 10922
+        },
+        {
+          "display": "4/1",
+          "raw_index": 21,
+          "compressor24": 2097151,
+          "expansion24_candidate": 8191
+        },
+        {
+          "display": "5/1",
+          "raw_index": 22,
+          "compressor24": 1677721,
+          "expansion24_candidate": 6553
+        },
+        {
+          "display": "6/1",
+          "raw_index": 23,
+          "compressor24": 1398101,
+          "expansion24_candidate": 5461
+        },
+        {
+          "display": "7/1",
+          "raw_index": 24,
+          "compressor24": 1198409,
+          "expansion24_candidate": 4681
+        },
+        {
+          "display": "8/1",
+          "raw_index": 25,
+          "compressor24": 1048575,
+          "expansion24_candidate": 4095
+        },
+        {
+          "display": "9/1",
+          "raw_index": 26,
+          "compressor24": 931896,
+          "expansion24_candidate": 3640
+        },
+        {
+          "display": "10/1",
+          "raw_index": 27,
+          "compressor24": 838860,
+          "expansion24_candidate": 3276
+        },
+        {
+          "display": "15/1",
+          "raw_index": 28,
+          "compressor24": 559240,
+          "expansion24_candidate": 2184
+        },
+        {
+          "display": "20/1",
+          "raw_index": 29,
+          "compressor24": 419430,
+          "expansion24_candidate": 1638
+        },
+        {
+          "display": "25/1",
+          "raw_index": 30,
+          "compressor24": 335390,
+          "expansion24_candidate": 1310
+        },
+        {
+          "display": "30/1",
+          "raw_index": 31,
+          "compressor24": 279620,
+          "expansion24_candidate": 1092
+        },
+        {
+          "display": "35/1",
+          "raw_index": 32,
+          "compressor24": 239784,
+          "expansion24_candidate": 936
+        },
+        {
+          "display": "40/1",
+          "raw_index": 33,
+          "compressor24": 209715,
+          "expansion24_candidate": 819
+        },
+        {
+          "display": "INF/1",
+          "raw_index": 34,
+          "compressor24": 0,
+          "expansion24_candidate": 0
+        }
+      ]
+    },
+    "near_unity_timing": {
+      "equation": "8388608 - floor(281000000/time_us)",
+      "status": "Previous audit extended to guitar gate release and ROM42 comp/gate timing; no need for original table re-extraction."
+    },
+    "inverse_hold_trigger": {
+      "equation": "floor(289262000/time_us)",
+      "status": "ROM43/44 hold and trigger reuse reverse-reverb envelope coefficient family at captured anchors."
+    },
+    "coupled_expander_threshold": {
+      "equation": "First GPR89 = existing shared_level::threshold(db); second GPR8E = floor(128 * pow(10,-db/20))",
+      "status": "Candidate inverse threshold law exactly matches sampled lower threshold coefficients; no claim original arithmetic or endpoints, no runtime floating-point required if generated bounded LUT. Do NOT replace second GPR with a generic reciprocal of quantized GPR89; quantization differs."
+    }
+  },
+  "counts": {
+    "near_unity_timing": {
+      "captured": 46,
+      "matched": 46,
+      "distinct": 32,
+      "distinct_matched": 32,
+      "roms": [
+        28,
+        29,
+        30,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    "expansion_ratio": {
+      "captured": 4,
+      "matched": 4,
+      "distinct": 3,
+      "distinct_matched": 3,
+      "roms": [
+        30,
+        45
+      ]
+    },
+    "compressor_ratio": {
+      "captured": 8,
+      "matched": 8,
+      "distinct": 4,
+      "distinct_matched": 4,
+      "roms": [
+        42,
+        46
+      ]
+    },
+    "coupled_expander_threshold": {
+      "captured": 4,
+      "matched": 4,
+      "distinct": 4,
+      "distinct_matched": 4,
+      "roms": [
+        43,
+        44
+      ]
+    },
+    "inverse_hold_trigger": {
+      "captured": 8,
+      "matched": 8,
+      "distinct": 8,
+      "distinct_matched": 8,
+      "roms": [
+        43,
+        44
+      ]
+    }
+  },
+  "rows": [
+    {
+      "rom": 28,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 4000,
+      "panel": "GATE RELEASE=  4 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8318358,
+          "old": 8294942,
+          "predicted": 8318358,
+          "delta": 0,
+          "pc": "0x28",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 53
+    },
+    {
+      "rom": 28,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 3000,
+      "panel": "GATE RELEASE=  3 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8294942,
+          "old": 8318358,
+          "predicted": 8294942,
+          "delta": 0,
+          "pc": "0x28",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 54
+    },
+    {
+      "rom": 29,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 400000,
+      "panel": "GATE RELEASE=400 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8387906,
+          "old": 8387672,
+          "predicted": 8387906,
+          "delta": 0,
+          "pc": "0x28",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 52
+    },
+    {
+      "rom": 29,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 300000,
+      "panel": "GATE RELEASE=300 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8387672,
+          "old": 8387906,
+          "predicted": 8387672,
+          "delta": 0,
+          "pc": "0x28",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 53
+    },
+    {
+      "rom": 30,
+      "control": "EXPANSION RATIO",
+      "family": "expansion_ratio",
+      "display": "1.1/1",
+      "raw_index": 1,
+      "comp": 7625820,
+      "exp": 29788,
+      "panel": "EXPANSION RATIO=1.1/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 29788,
+          "old": 32767,
+          "predicted": 29788,
+          "delta": 0,
+          "pc": "0x13",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 44
+    },
+    {
+      "rom": 30,
+      "control": "EXPANSION RATIO",
+      "family": "expansion_ratio",
+      "display": "1/1",
+      "raw_index": 0,
+      "comp": 8388607,
+      "exp": 32767,
+      "panel": "EXPANSION RATIO=  1/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 32767,
+          "old": 29788,
+          "predicted": 32767,
+          "delta": 0,
+          "pc": "0x13",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 45
+    },
+    {
+      "rom": 30,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 9000,
+      "panel": "GATE RELEASE=  9 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8357386,
+          "old": 8353483,
+          "predicted": 8357386,
+          "delta": 0,
+          "pc": "0x1e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 52
+    },
+    {
+      "rom": 30,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 8000,
+      "panel": "GATE RELEASE=  8 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8353483,
+          "old": 8357386,
+          "predicted": 8353483,
+          "delta": 0,
+          "pc": "0x1e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 53
+    },
+    {
+      "rom": 42,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "5/1",
+      "raw_index": 22,
+      "comp": 1677721,
+      "exp": 6553,
+      "panel": "COMP RATIO=  5/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 1677721,
+          "old": 2097151,
+          "predicted": 1677721,
+          "delta": 0,
+          "pc": "0x40",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 24
+    },
+    {
+      "rom": 42,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "4/1",
+      "raw_index": 21,
+      "comp": 2097151,
+      "exp": 8191,
+      "panel": "COMP RATIO=  4/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 2097151,
+          "old": 1677721,
+          "predicted": 2097151,
+          "delta": 0,
+          "pc": "0x40",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 25
+    },
+    {
+      "rom": 42,
+      "control": "COMP ATTACK",
+      "family": "near_unity_timing",
+      "time_us": 11000,
+      "panel": "COMP ATTACK= 11 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8363063,
+          "old": 8360508,
+          "predicted": 8363063,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 28
+    },
+    {
+      "rom": 42,
+      "control": "COMP ATTACK",
+      "family": "near_unity_timing",
+      "time_us": 10000,
+      "panel": "COMP ATTACK= 10 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8360508,
+          "old": 8363063,
+          "predicted": 8360508,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 29
+    },
+    {
+      "rom": 42,
+      "control": "COMP RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 200000,
+      "panel": "COMP RELEASE=200 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8387203,
+          "old": 8385798,
+          "predicted": 8387203,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 30
+    },
+    {
+      "rom": 42,
+      "control": "COMP RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 100000,
+      "panel": "COMP RELEASE=100 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8385798,
+          "old": 8387203,
+          "predicted": 8385798,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 31
+    },
+    {
+      "rom": 42,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 12000,
+      "panel": "GATE RELEASE= 12 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8365192,
+          "old": 8363063,
+          "predicted": 8365192,
+          "delta": 0,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 36
+    },
+    {
+      "rom": 42,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 11000,
+      "panel": "GATE RELEASE= 11 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8363063,
+          "old": 8365192,
+          "predicted": 8363063,
+          "delta": 0,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 37
+    },
+    {
+      "rom": 42,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "5/1",
+      "raw_index": 22,
+      "comp": 1677721,
+      "exp": 6553,
+      "panel": "COMP RATIO=  5/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 1677721,
+          "old": 2097151,
+          "predicted": 1677721,
+          "delta": 0,
+          "pc": "0x40",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 24
+    },
+    {
+      "rom": 42,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "4/1",
+      "raw_index": 21,
+      "comp": 2097151,
+      "exp": 8191,
+      "panel": "COMP RATIO=  4/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 2097151,
+          "old": 1677721,
+          "predicted": 2097151,
+          "delta": 0,
+          "pc": "0x40",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 25
+    },
+    {
+      "rom": 42,
+      "control": "COMP ATTACK",
+      "family": "near_unity_timing",
+      "time_us": 11000,
+      "panel": "COMP ATTACK= 11 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8363063,
+          "old": 8360508,
+          "predicted": 8363063,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 28
+    },
+    {
+      "rom": 42,
+      "control": "COMP ATTACK",
+      "family": "near_unity_timing",
+      "time_us": 10000,
+      "panel": "COMP ATTACK= 10 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8360508,
+          "old": 8363063,
+          "predicted": 8360508,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 29
+    },
+    {
+      "rom": 42,
+      "control": "COMP RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 200000,
+      "panel": "COMP RELEASE=200 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8387203,
+          "old": 8385798,
+          "predicted": 8387203,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 30
+    },
+    {
+      "rom": 42,
+      "control": "COMP RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 100000,
+      "panel": "COMP RELEASE=100 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8385798,
+          "old": 8387203,
+          "predicted": 8385798,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 31
+    },
+    {
+      "rom": 42,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 12000,
+      "panel": "GATE RELEASE= 12 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8365192,
+          "old": 8363063,
+          "predicted": 8365192,
+          "delta": 0,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 36
+    },
+    {
+      "rom": 42,
+      "control": "GATE RELEASE",
+      "family": "near_unity_timing",
+      "time_us": 11000,
+      "panel": "GATE RELEASE= 11 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0xb0",
+          "actual": 8363063,
+          "old": 8365192,
+          "predicted": 8363063,
+          "delta": 0,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 37
+    },
+    {
+      "rom": 43,
+      "control": "THRESHOLD",
+      "family": "coupled_expander_threshold",
+      "db": -69,
+      "panel": "THRESHOLD=-69",
+      "ordered_writes": [
+        {
+          "gpr": "0x89",
+          "actual": 2899,
+          "old": 2584,
+          "predicted": 2899,
+          "delta": 0,
+          "pc": "0x3f",
+          "role": "alu_left",
+          "match": true
+        },
+        {
+          "gpr": "0x8e",
+          "actual": 360753,
+          "old": 404771,
+          "predicted": 360753,
+          "delta": 0,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 1,
+      "dispatch": 22
+    },
+    {
+      "rom": 43,
+      "control": "THRESHOLD",
+      "family": "coupled_expander_threshold",
+      "db": -70,
+      "panel": "THRESHOLD=-70",
+      "ordered_writes": [
+        {
+          "gpr": "0x89",
+          "actual": 2584,
+          "old": 2899,
+          "predicted": 2584,
+          "delta": 0,
+          "pc": "0x3f",
+          "role": "alu_left",
+          "match": true
+        },
+        {
+          "gpr": "0x8e",
+          "actual": 404771,
+          "old": 360753,
+          "predicted": 404771,
+          "delta": 0,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 23
+    },
+    {
+      "rom": 43,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 100,
+      "panel": "ATTACK TIME=100 USEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 5578608,
+          "old": 2768608,
+          "predicted": 5578608,
+          "delta": 0,
+          "pc": "0x1e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 24
+    },
+    {
+      "rom": 43,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 50,
+      "panel": "ATTACK TIME= 50 USEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 2768608,
+          "old": 5578608,
+          "predicted": 2768608,
+          "delta": 0,
+          "pc": "0x1e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 25
+    },
+    {
+      "rom": 43,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 80000,
+      "panel": "RELEASE TIME= 80 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8385096,
+          "old": 8384594,
+          "predicted": 8385096,
+          "delta": 0,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 26
+    },
+    {
+      "rom": 43,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 70000,
+      "panel": "RELEASE TIME= 70 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8384594,
+          "old": 8385096,
+          "predicted": 8384594,
+          "delta": 0,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 27
+    },
+    {
+      "rom": 43,
+      "control": "HOLD TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 2000,
+      "panel": "HOLD TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x91",
+          "actual": 144631,
+          "old": 289262,
+          "predicted": 144631,
+          "delta": 0,
+          "pc": "0x0e",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 28
+    },
+    {
+      "rom": 43,
+      "control": "HOLD TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 1000,
+      "panel": "HOLD TIME=  1 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x91",
+          "actual": 289262,
+          "old": 144631,
+          "predicted": 289262,
+          "delta": 0,
+          "pc": "0x0e",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 29
+    },
+    {
+      "rom": 43,
+      "control": "TRIGGER TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 2000,
+      "panel": "TRIGGER TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x94",
+          "actual": 144631,
+          "old": 289262,
+          "predicted": 144631,
+          "delta": 0,
+          "pc": "0x11",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 37
+    },
+    {
+      "rom": 43,
+      "control": "TRIGGER TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 1000,
+      "panel": "TRIGGER TIME=  1 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x94",
+          "actual": 289262,
+          "old": 144631,
+          "predicted": 289262,
+          "delta": 0,
+          "pc": "0x11",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 38
+    },
+    {
+      "rom": 44,
+      "control": "THRESHOLD",
+      "family": "coupled_expander_threshold",
+      "db": -63,
+      "panel": "THRESHOLD=-63",
+      "ordered_writes": [
+        {
+          "gpr": "0x89",
+          "actual": 5799,
+          "old": 5168,
+          "predicted": 5799,
+          "delta": 0,
+          "pc": "0x3f",
+          "role": "alu_left",
+          "match": true
+        },
+        {
+          "gpr": "0x8e",
+          "actual": 180804,
+          "old": 202866,
+          "predicted": 180804,
+          "delta": 0,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 1,
+      "dispatch": 23
+    },
+    {
+      "rom": 44,
+      "control": "THRESHOLD",
+      "family": "coupled_expander_threshold",
+      "db": -64,
+      "panel": "THRESHOLD=-64",
+      "ordered_writes": [
+        {
+          "gpr": "0x89",
+          "actual": 5168,
+          "old": 5799,
+          "predicted": 5168,
+          "delta": 0,
+          "pc": "0x3f",
+          "role": "alu_left",
+          "match": true
+        },
+        {
+          "gpr": "0x8e",
+          "actual": 202866,
+          "old": 180804,
+          "predicted": 202866,
+          "delta": 0,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 24
+    },
+    {
+      "rom": 44,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 6000,
+      "panel": "ATTACK TIME=  6 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8341775,
+          "old": 8332408,
+          "predicted": 8341775,
+          "delta": 0,
+          "pc": "0x1e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 25
+    },
+    {
+      "rom": 44,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 5000,
+      "panel": "ATTACK TIME=  5 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8332408,
+          "old": 8341775,
+          "predicted": 8332408,
+          "delta": 0,
+          "pc": "0x1e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 26
+    },
+    {
+      "rom": 44,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 50000,
+      "panel": "RELEASE TIME= 50 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8382988,
+          "old": 8381583,
+          "predicted": 8382988,
+          "delta": 0,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 27
+    },
+    {
+      "rom": 44,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 40000,
+      "panel": "RELEASE TIME= 40 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8381583,
+          "old": 8382988,
+          "predicted": 8381583,
+          "delta": 0,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 28
+    },
+    {
+      "rom": 44,
+      "control": "HOLD TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 2000,
+      "panel": "HOLD TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x91",
+          "actual": 144631,
+          "old": 289262,
+          "predicted": 144631,
+          "delta": 0,
+          "pc": "0x0e",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 29
+    },
+    {
+      "rom": 44,
+      "control": "HOLD TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 1000,
+      "panel": "HOLD TIME=  1 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x91",
+          "actual": 289262,
+          "old": 144631,
+          "predicted": 289262,
+          "delta": 0,
+          "pc": "0x0e",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 30
+    },
+    {
+      "rom": 44,
+      "control": "TRIGGER TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 2000,
+      "panel": "TRIGGER TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x94",
+          "actual": 144631,
+          "old": 289262,
+          "predicted": 144631,
+          "delta": 0,
+          "pc": "0x11",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 39
+    },
+    {
+      "rom": 44,
+      "control": "TRIGGER TIME",
+      "family": "inverse_hold_trigger",
+      "time_us": 1000,
+      "panel": "TRIGGER TIME=  1 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x94",
+          "actual": 289262,
+          "old": 144631,
+          "predicted": 289262,
+          "delta": 0,
+          "pc": "0x11",
+          "role": "alu_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 40
+    },
+    {
+      "rom": 45,
+      "control": "EXPANSION RATIO",
+      "family": "expansion_ratio",
+      "display": "7/1",
+      "raw_index": 24,
+      "comp": 1198409,
+      "exp": 4681,
+      "panel": "EXPANSION RATIO=  7/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 4681,
+          "old": 4095,
+          "predicted": 4681,
+          "delta": 0,
+          "pc": "0x40",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 21
+    },
+    {
+      "rom": 45,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 30000,
+      "panel": "ATTACK TIME= 30 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8379242,
+          "old": 8374558,
+          "predicted": 8379242,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 24
+    },
+    {
+      "rom": 45,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 20000,
+      "panel": "ATTACK TIME= 20 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8374558,
+          "old": 8379242,
+          "predicted": 8374558,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 25
+    },
+    {
+      "rom": 45,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 2000,
+      "panel": "RELEASE TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8248108,
+          "old": 8107608,
+          "predicted": 8248108,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 26
+    },
+    {
+      "rom": 45,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 1000,
+      "panel": "RELEASE TIME=  1 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8107608,
+          "old": 8248108,
+          "predicted": 8107608,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 27
+    },
+    {
+      "rom": 45,
+      "control": "EXPANSION RATIO",
+      "family": "expansion_ratio",
+      "display": "7/1",
+      "raw_index": 24,
+      "comp": 1198409,
+      "exp": 4681,
+      "panel": "EXPANSION RATIO=  7/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 4681,
+          "old": 4095,
+          "predicted": 4681,
+          "delta": 0,
+          "pc": "0x40",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 21
+    },
+    {
+      "rom": 45,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 30000,
+      "panel": "ATTACK TIME= 30 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8379242,
+          "old": 8374558,
+          "predicted": 8379242,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 24
+    },
+    {
+      "rom": 45,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 20000,
+      "panel": "ATTACK TIME= 20 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8374558,
+          "old": 8379242,
+          "predicted": 8374558,
+          "delta": 0,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 25
+    },
+    {
+      "rom": 45,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 2000,
+      "panel": "RELEASE TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8248108,
+          "old": 8107608,
+          "predicted": 8248108,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 26
+    },
+    {
+      "rom": 45,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 1000,
+      "panel": "RELEASE TIME=  1 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8107608,
+          "old": 8248108,
+          "predicted": 8107608,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 27
+    },
+    {
+      "rom": 46,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "15/1",
+      "raw_index": 28,
+      "comp": 559240,
+      "exp": 2184,
+      "panel": "COMP RATIO= 15/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 559240,
+          "old": 838860,
+          "predicted": 559240,
+          "delta": 0,
+          "pc": "0x3d",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 30
+    },
+    {
+      "rom": 46,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "10/1",
+      "raw_index": 27,
+      "comp": 838860,
+      "exp": 3276,
+      "panel": "COMP RATIO= 10/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 838860,
+          "old": 559240,
+          "predicted": 838860,
+          "delta": 0,
+          "pc": "0x3d",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 31
+    },
+    {
+      "rom": 46,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 3000,
+      "panel": "ATTACK TIME=  3 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8294942,
+          "old": 8248108,
+          "predicted": 8294942,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 34
+    },
+    {
+      "rom": 46,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 2000,
+      "panel": "ATTACK TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8248108,
+          "old": 8294942,
+          "predicted": 8248108,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 35
+    },
+    {
+      "rom": 46,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 8000,
+      "panel": "RELEASE TIME=  8 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8353483,
+          "old": 8348466,
+          "predicted": 8353483,
+          "delta": 0,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 36
+    },
+    {
+      "rom": 46,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 7000,
+      "panel": "RELEASE TIME=  7 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8348466,
+          "old": 8353483,
+          "predicted": 8348466,
+          "delta": 0,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 37
+    },
+    {
+      "rom": 46,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "15/1",
+      "raw_index": 28,
+      "comp": 559240,
+      "exp": 2184,
+      "panel": "COMP RATIO= 15/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 559240,
+          "old": 838860,
+          "predicted": 559240,
+          "delta": 0,
+          "pc": "0x3d",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 30
+    },
+    {
+      "rom": 46,
+      "control": "COMP RATIO",
+      "family": "compressor_ratio",
+      "display": "10/1",
+      "raw_index": 27,
+      "comp": 838860,
+      "exp": 3276,
+      "panel": "COMP RATIO= 10/1",
+      "ordered_writes": [
+        {
+          "gpr": "0x8b",
+          "actual": 838860,
+          "old": 559240,
+          "predicted": 838860,
+          "delta": 0,
+          "pc": "0x3d",
+          "role": "alu_operand",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 31
+    },
+    {
+      "rom": 46,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 3000,
+      "panel": "ATTACK TIME=  3 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8294942,
+          "old": 8248108,
+          "predicted": 8294942,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 34
+    },
+    {
+      "rom": 46,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 2000,
+      "panel": "ATTACK TIME=  2 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8248108,
+          "old": 8294942,
+          "predicted": 8248108,
+          "delta": 0,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 35
+    },
+    {
+      "rom": 46,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 8000,
+      "panel": "RELEASE TIME=  8 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8353483,
+          "old": 8348466,
+          "predicted": 8353483,
+          "delta": 0,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 36
+    },
+    {
+      "rom": 46,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 7000,
+      "panel": "RELEASE TIME=  7 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8348466,
+          "old": 8353483,
+          "predicted": 8348466,
+          "delta": 0,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 37
+    },
+    {
+      "rom": 47,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 90000,
+      "panel": "ATTACK TIME= 90 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8385486,
+          "old": 8385096,
+          "predicted": 8385486,
+          "delta": 0,
+          "pc": "0x2e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 36
+    },
+    {
+      "rom": 47,
+      "control": "ATTACK TIME",
+      "family": "near_unity_timing",
+      "time_us": 80000,
+      "panel": "ATTACK TIME= 80 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8c",
+          "actual": 8385096,
+          "old": 8385486,
+          "predicted": 8385096,
+          "delta": 0,
+          "pc": "0x2e",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 37
+    },
+    {
+      "rom": 47,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 100000,
+      "panel": "RELEASE TIME=100 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8385798,
+          "old": 8385486,
+          "predicted": 8385798,
+          "delta": 0,
+          "pc": "0x2b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 38
+    },
+    {
+      "rom": 47,
+      "control": "RELEASE TIME",
+      "family": "near_unity_timing",
+      "time_us": 90000,
+      "panel": "RELEASE TIME= 90 MSEC",
+      "ordered_writes": [
+        {
+          "gpr": "0x8d",
+          "actual": 8385486,
+          "old": 8385798,
+          "predicted": 8385486,
+          "delta": 0,
+          "pc": "0x2b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 39
+    }
+  ],
+  "exceptions": [],
+  "limitations": [
+    "Full ratio and timing display index legality for expansion/guitar remains unknown. Captured ROM43/44 expansion ratio editor did not yield isolated writes. Detector path topology not established by first operand consumers alone.",
+    "Threshold inverse coefficient tested only -70,-69,-64,-63, and endpoint 0 dB for first coefficient remains unconfirmed.",
+    "Production untouched."
+  ]
+}
