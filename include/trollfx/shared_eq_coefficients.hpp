@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Evidence e60cfd7; independently reproduced all 88 observations.
-// Mid interpolation candidate max 13 LSB error before anchor override.
+// Mid interpolation candidate max 1 LSB error before anchor override (0990e9e).
 // Bass node rounding inferred; full Q table recovered in 73884c5.
 #pragma once
 #include <array>
@@ -22,10 +22,12 @@ inline std::uint32_t mid(int f) noexcept {
     if(f<0)f=0;if(f>9999)f=9999;
     for(auto a:kMid)if(a.hz==f)return word(a.value);
     const int lo=f/256*256;
-    // Interpolate unrounded analytic nodes, matching the audited candidate.
-    const double a=-kScale*std::cos(2*kPi*lo/kRate);
-    const double b=-kScale*std::cos(2*kPi*(lo+256)/kRate);
-    int c=int(std::lround(a+(b-a)*(f-lo)/256.0));
+    // Candidate nodes from 0990e9e, not a direct firmware table dump.
+    // Preserve all directly observed anchors above; candidate max error 1 LSB.
+    constexpr std::array<int,41> nodes{{-8388608,-8376360,-8339651,-8278589,-8193352,-8084188,-7951417,-7795427,-7616672,-7415675,-7193023,-6949366,-6685415,-6401942,-6099774,-5779793,-5442934,-5090181,-4722563,-4341155,-3947069,-3541458,-3125504,-2700424,-2267458,-1827870,-1382945,-933981,-482289,-29190,423995,875942,1325331,1770849,2211197,2645087,3071253,3488450,3895461,4291096,4674200}};
+    const unsigned i=unsigned(lo/256);
+    const double a=nodes[i],b=nodes[i+1];
+    int c=int(std::floor(a+(b-a)*(f-lo)/256.0+0.5));
     if(c< -8388607)c=-8388607;if(c>8388607)c=8388607;
     return word(c);
 }
