@@ -28,3 +28,8 @@ The preserved partial delay sweep and direct analogue probe establish the ROM-35
 ## Variation and rate update
 
 The four 20-field internal display arrays have been imported from the all-ROM consolidated array already present in `include/trollfx/rom35_variation_defaults.hpp` at the synchronized `47c6fd9` baseline. `variations.json` and the inventory mark these as display defaults; they do not establish raw parameter state, recall initialization, modulation fields for variations 2–4, shared program/memory identity or routing. A separate saved rate probe confirms FLANGERATE 31→32 writes GPR 0x90 from `0x000145` to `0x00015D` identically twice. This is a finite difference only; the full rate curve remains unknown.
+
+
+## WIDTH / FLANGE CENTER observations
+
+Existing VAR1 traces show exact ordered register writes for WIDTH 4→5 and FLANGE CENTER 1→2 in the coefficient file. WIDTH touches GPR 0x8D, 0x6A and 0x6B; CENTER leaves 0x8D unchanged and touches 0x6A/0x6B. In both traces 0x6A and 0x6B move by +0x1000. The reverse transitions do not restore every pre-edit value, so the records do not establish a full-range formula; peer coupling or stateful update behavior remains unresolved.

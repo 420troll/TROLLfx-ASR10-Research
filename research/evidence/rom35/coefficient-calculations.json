@@ -1,6 +1,6 @@
 {
   "schema": "rom35-numerical-calculation-evidence-v1",
-  "formula_status": "Recovered and numerically confirmed the shared selector-07 delay/echo offset formula for DLY TIME L at 0, 1, 2, 300, 586, 1113 and 1500 ms; other three destinations have exact 300/301 ms finite differences. Other controls remain finite-difference-only unless explicitly described below.",
+  "formula_status": "Recovered and numerically confirmed the shared selector-07 delay/echo offset formula for DLY TIME L at 0, 1, 2, 300, 586, 1113 and 1500 ms; other three destinations have exact 300/301 ms finite differences. Other controls remain finite-difference-only unless explicitly described below. WIDTH/CENTER now have exact default-adjacent ordered writes but remain coupled and path-dependent/unresolved.",
   "ordered_register_group_note": "Groups contain only observed committed DSP writes in dispatch order; intermediate firmware RAM state is intentionally not exported as a memory dump.",
   "finite_difference_commits": [
     {
@@ -1611,6 +1611,101 @@
       ],
       "repeatability": "The same 31\u219232 transition and GPR 0x90 result were observed twice in the ROM-35 rate probe.",
       "status": "Exact finite difference confirmed. The full 0..99 formula and endpoints remain unresolved; do not extrapolate a linear law from this one step."
+    },
+    "width_and_flange_center": {
+      "shared_handler": "0xFFF97A0A",
+      "selector": "0x09",
+      "evidence_source": "Existing factory VAR1 parameter-handler transactions; WIDTH and FLANGE CENTER were independently stepped once while peer held at its recorded factory display setting.",
+      "width_4_to_5_ordered_register_writes": [
+        {
+          "gpr": "0x8D",
+          "old_hex": "0x002900",
+          "new_hex": "0x003900",
+          "delta_hex": "0x001000",
+          "dsp_consumer_pc": "0x1E",
+          "role": "alu_operand"
+        },
+        {
+          "gpr": "0x6A",
+          "old_hex": "0x003800",
+          "new_hex": "0x004800",
+          "delta_hex": "0x001000",
+          "dsp_consumer_pc": "0x27",
+          "role": "alu_right"
+        },
+        {
+          "gpr": "0x6B",
+          "old_hex": "0xE35500",
+          "new_hex": "0xE36500",
+          "delta_hex": "0x001000",
+          "dsp_consumer_pc": "0x2A",
+          "role": "alu_right"
+        }
+      ],
+      "width_5_to_4_observed_writes": [
+        {
+          "gpr": "0x8D",
+          "old_hex": "0x003900",
+          "new_hex": "0x003100"
+        },
+        {
+          "gpr": "0x6A",
+          "old_hex": "0x004800",
+          "new_hex": "0x004000"
+        },
+        {
+          "gpr": "0x6B",
+          "old_hex": "0xE36500",
+          "new_hex": "0xE35D00"
+        }
+      ],
+      "center_1_to_2_ordered_register_writes": [
+        {
+          "gpr": "0x8D",
+          "old_hex": "0x003100",
+          "new_hex": "0x003100",
+          "changed": false,
+          "dsp_consumer_pc": "0x1E",
+          "role": "alu_operand"
+        },
+        {
+          "gpr": "0x6A",
+          "old_hex": "0x004000",
+          "new_hex": "0x005000",
+          "delta_hex": "0x001000",
+          "dsp_consumer_pc": "0x27",
+          "role": "alu_right"
+        },
+        {
+          "gpr": "0x6B",
+          "old_hex": "0xE35D00",
+          "new_hex": "0xE36D00",
+          "delta_hex": "0x001000",
+          "dsp_consumer_pc": "0x2A",
+          "role": "alu_right"
+        }
+      ],
+      "center_2_to_1_observed_writes": [
+        {
+          "gpr": "0x8D",
+          "old_hex": "0x003100",
+          "new_hex": "0x003100",
+          "changed": false
+        },
+        {
+          "gpr": "0x6A",
+          "old_hex": "0x005000",
+          "new_hex": "0x004800"
+        },
+        {
+          "gpr": "0x6B",
+          "old_hex": "0xE36D00",
+          "new_hex": "0xE36500"
+        }
+      ],
+      "coupling_observation": "At the observed peer settings, WIDTH up updates all three destinations; CENTER up leaves 0x8D unchanged and updates 0x6A/0x6B. 0x6A and 0x6B move by equal displayed low-order coefficient increments in these samples.",
+      "state_consistency_caveat": "Reverse writes do not restore all pre-edit values: WIDTH down ends at 0x003100/0x004000/0xE35D00 versus its up pre-state 0x002900/0x003800/0xE35500. CENTER down ends 0x004800/0xE36500 versus up pre-state 0x004000/0xE35D00. These logs show control-associated ordered writes but background/peer-state coupling or path dependence is unresolved.",
+      "formula_status": "Incomplete; one neighboring value at the VAR1 peer state does not identify the calculation or full range. Do not interpolate as an independent linear map."
     }
   }
 }
