@@ -1,0 +1,1526 @@
+{
+  "schema": "rom35-numerical-calculation-evidence-v1",
+  "formula_status": "No full-range coefficient formula recovered in available captures. The records below are exact one-step finite-difference commits and register consumers. Do not extrapolate these points linearly.",
+  "ordered_register_group_note": "Groups contain only observed committed DSP writes in dispatch order; intermediate firmware RAM state is intentionally not exported as a memory dump.",
+  "finite_difference_commits": [
+    {
+      "control_id": "bass_fc",
+      "direction": "up",
+      "display_after": "BASS FC=501  GAIN=+0",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 87,
+          "old_hex": "732964",
+          "new_hex": "7322fe",
+          "event": 27636,
+          "dsp_frame": 3115550
+        },
+        {
+          "gpr": 88,
+          "old_hex": "8cd69c",
+          "new_hex": "8cdd02",
+          "event": 27637,
+          "dsp_frame": 3115555
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "30",
+          "dispatch": "58",
+          "commit_event": "27636",
+          "generation": "2",
+          "cycles": "1609014870",
+          "frame": "3115551",
+          "dsp_pc": "06",
+          "reg": "57",
+          "role": "mac_right",
+          "commit_value": "7322fe",
+          "used_value": "7322fe",
+          "value_match": "1"
+        },
+        {
+          "group": "30",
+          "dispatch": "58",
+          "commit_event": "27637",
+          "generation": "2",
+          "cycles": "1609017582",
+          "frame": "3115556",
+          "dsp_pc": "05",
+          "reg": "58",
+          "role": "mac_right",
+          "commit_value": "8cdd02",
+          "used_value": "8cdd02",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "bass_fc",
+      "direction": "down",
+      "display_after": "BASS FC=500  GAIN=+0",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 87,
+          "old_hex": "7322fe",
+          "new_hex": "732964",
+          "event": 27638,
+          "dsp_frame": 3123653
+        },
+        {
+          "gpr": 88,
+          "old_hex": "8cdd02",
+          "new_hex": "8cd69c",
+          "event": 27639,
+          "dsp_frame": 3123656
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "31",
+          "dispatch": "59",
+          "commit_event": "27638",
+          "generation": "3",
+          "cycles": "1613371062",
+          "frame": "3123654",
+          "dsp_pc": "06",
+          "reg": "57",
+          "role": "mac_right",
+          "commit_value": "732964",
+          "used_value": "732964",
+          "value_match": "1"
+        },
+        {
+          "group": "31",
+          "dispatch": "59",
+          "commit_event": "27639",
+          "generation": "3",
+          "cycles": "1613372652",
+          "frame": "3123657",
+          "dsp_pc": "05",
+          "reg": "58",
+          "role": "mac_right",
+          "commit_value": "8cd69c",
+          "used_value": "8cd69c",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "bus2_mix",
+      "direction": "up",
+      "display_after": "BUS2 MIX=91",
+      "handler_address": "f978c6",
+      "selector": "0e",
+      "register_write_group": [
+        {
+          "gpr": 122,
+          "old_hex": "7fff00",
+          "new_hex": "7fff00",
+          "event": 27598,
+          "dsp_frame": 2666844
+        },
+        {
+          "gpr": 123,
+          "old_hex": "120000",
+          "new_hex": "100000",
+          "event": 27599,
+          "dsp_frame": 2666848
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "2",
+          "dispatch": "30",
+          "commit_event": "27598",
+          "generation": "2",
+          "cycles": "1367790440",
+          "frame": "2666845",
+          "dsp_pc": "54",
+          "reg": "7a",
+          "role": "mac_right",
+          "commit_value": "7fff00",
+          "used_value": "7fff00",
+          "value_match": "1"
+        },
+        {
+          "group": "2",
+          "dispatch": "30",
+          "commit_event": "27599",
+          "generation": "2",
+          "cycles": "1367792622",
+          "frame": "2666849",
+          "dsp_pc": "50",
+          "reg": "7b",
+          "role": "mac_right",
+          "commit_value": "100000",
+          "used_value": "100000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "bus2_mix",
+      "direction": "down",
+      "display_after": "BUS2 MIX=90",
+      "handler_address": "f978c6",
+      "selector": "0e",
+      "register_write_group": [
+        {
+          "gpr": 122,
+          "old_hex": "7fff00",
+          "new_hex": "7fff00",
+          "event": 27600,
+          "dsp_frame": 2674944
+        },
+        {
+          "gpr": 123,
+          "old_hex": "100000",
+          "new_hex": "120000",
+          "event": 27601,
+          "dsp_frame": 2674946
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "3",
+          "dispatch": "31",
+          "commit_event": "27600",
+          "generation": "3",
+          "cycles": "1372145012",
+          "frame": "2674945",
+          "dsp_pc": "54",
+          "reg": "7a",
+          "role": "mac_right",
+          "commit_value": "7fff00",
+          "used_value": "7fff00",
+          "value_match": "1"
+        },
+        {
+          "group": "3",
+          "dispatch": "31",
+          "commit_event": "27601",
+          "generation": "3",
+          "cycles": "1372146090",
+          "frame": "2674947",
+          "dsp_pc": "50",
+          "reg": "7b",
+          "role": "mac_right",
+          "commit_value": "120000",
+          "used_value": "120000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "delay_feedback",
+      "direction": "up",
+      "display_after": "DELAY FEEDBACK=+1",
+      "handler_address": "f9787c",
+      "selector": "01",
+      "register_write_group": [
+        {
+          "gpr": 137,
+          "old_hex": "000000",
+          "new_hex": "010000",
+          "event": 27628,
+          "dsp_frame": 2987312
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "22",
+          "dispatch": "50",
+          "commit_event": "27628",
+          "generation": "2",
+          "cycles": "1540074100",
+          "frame": "2987313",
+          "dsp_pc": "39",
+          "reg": "89",
+          "role": "alu_operand",
+          "commit_value": "010000",
+          "used_value": "010000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "delay_feedback",
+      "direction": "down",
+      "display_after": "DELAY FEEDBACK=+0",
+      "handler_address": "f9787c",
+      "selector": "01",
+      "register_write_group": [
+        {
+          "gpr": 137,
+          "old_hex": "010000",
+          "new_hex": "000000",
+          "event": 27629,
+          "dsp_frame": 2995417
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "23",
+          "dispatch": "51",
+          "commit_event": "27629",
+          "generation": "3",
+          "cycles": "1544431366",
+          "frame": "2995418",
+          "dsp_pc": "39",
+          "reg": "89",
+          "role": "alu_operand",
+          "commit_value": "000000",
+          "used_value": "000000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "dly_time_l",
+      "direction": "up",
+      "display_after": "DLY TIME L=301  R=300",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 52,
+          "old_hex": "233100",
+          "new_hex": "234f00",
+          "event": 27624,
+          "dsp_frame": 2923197
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "18",
+          "dispatch": "46",
+          "commit_event": "27624",
+          "generation": "2",
+          "cycles": "1505605856",
+          "frame": "2923198",
+          "dsp_pc": "34",
+          "reg": "34",
+          "role": "ram_offset",
+          "commit_value": "234f00",
+          "used_value": "234f00",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "dly_time_l",
+      "direction": "down",
+      "display_after": "DLY TIME L=300  R=300",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 52,
+          "old_hex": "234f00",
+          "new_hex": "233100",
+          "event": 27625,
+          "dsp_frame": 2931301
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "19",
+          "dispatch": "47",
+          "commit_event": "27625",
+          "generation": "3",
+          "cycles": "1509962580",
+          "frame": "2931302",
+          "dsp_pc": "34",
+          "reg": "34",
+          "role": "ram_offset",
+          "commit_value": "233100",
+          "used_value": "233100",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "dly_time_r",
+      "direction": "up",
+      "display_after": "DLY TIME L=300  R=301",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 71,
+          "old_hex": "233100",
+          "new_hex": "234f00",
+          "event": 27626,
+          "dsp_frame": 2955317
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "20",
+          "dispatch": "48",
+          "commit_event": "27626",
+          "generation": "2",
+          "cycles": "1522873580",
+          "frame": "2955318",
+          "dsp_pc": "47",
+          "reg": "47",
+          "role": "ram_offset",
+          "commit_value": "234f00",
+          "used_value": "234f00",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "dly_time_r",
+      "direction": "down",
+      "display_after": "DLY TIME L=300  R=300",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 71,
+          "old_hex": "234f00",
+          "new_hex": "233100",
+          "event": 27627,
+          "dsp_frame": 2963420
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "21",
+          "dispatch": "49",
+          "commit_event": "27627",
+          "generation": "3",
+          "cycles": "1527229758",
+          "frame": "2963421",
+          "dsp_pc": "47",
+          "reg": "47",
+          "role": "ram_offset",
+          "commit_value": "233100",
+          "used_value": "233100",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "echo_level",
+      "direction": "up",
+      "display_after": "ECHO LEVEL=1",
+      "handler_address": "f97a86",
+      "selector": "10",
+      "register_write_group": [
+        {
+          "gpr": 138,
+          "old_hex": "000000",
+          "new_hex": "000b00",
+          "event": 27634,
+          "dsp_frame": 3083459
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "28",
+          "dispatch": "56",
+          "commit_event": "27634",
+          "generation": "2",
+          "cycles": "1591762746",
+          "frame": "3083460",
+          "dsp_pc": "4c",
+          "reg": "8a",
+          "role": "mac_right",
+          "commit_value": "000b00",
+          "used_value": "000b00",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "echo_level",
+      "direction": "down",
+      "display_after": "ECHO LEVEL=0",
+      "handler_address": "f97a86",
+      "selector": "10",
+      "register_write_group": [
+        {
+          "gpr": 138,
+          "old_hex": "000b00",
+          "new_hex": "000000",
+          "event": 27635,
+          "dsp_frame": 3091560
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "29",
+          "dispatch": "57",
+          "commit_event": "27635",
+          "generation": "3",
+          "cycles": "1596117870",
+          "frame": "3091561",
+          "dsp_pc": "4c",
+          "reg": "8a",
+          "role": "mac_right",
+          "commit_value": "000000",
+          "used_value": "000000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "echo_time_l",
+      "direction": "up",
+      "display_after": "ECHOTIME L=301  R=300",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 74,
+          "old_hex": "233100",
+          "new_hex": "234f00",
+          "event": 27630,
+          "dsp_frame": 3019402
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "24",
+          "dispatch": "52",
+          "commit_event": "27630",
+          "generation": "2",
+          "cycles": "1557325714",
+          "frame": "3019403",
+          "dsp_pc": "4a",
+          "reg": "4a",
+          "role": "ram_offset",
+          "commit_value": "234f00",
+          "used_value": "234f00",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "echo_time_l",
+      "direction": "down",
+      "display_after": "ECHOTIME L=300  R=300",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 74,
+          "old_hex": "234f00",
+          "new_hex": "233100",
+          "event": 27631,
+          "dsp_frame": 3027504
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "25",
+          "dispatch": "53",
+          "commit_event": "27631",
+          "generation": "3",
+          "cycles": "1561681322",
+          "frame": "3027505",
+          "dsp_pc": "4a",
+          "reg": "4a",
+          "role": "ram_offset",
+          "commit_value": "233100",
+          "used_value": "233100",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "echo_time_r",
+      "direction": "up",
+      "display_after": "ECHOTIME L=300  R=301",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 75,
+          "old_hex": "233100",
+          "new_hex": "234f00",
+          "event": 27632,
+          "dsp_frame": 3051517
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "26",
+          "dispatch": "54",
+          "commit_event": "27632",
+          "generation": "2",
+          "cycles": "1574590734",
+          "frame": "3051518",
+          "dsp_pc": "4b",
+          "reg": "4b",
+          "role": "ram_offset",
+          "commit_value": "234f00",
+          "used_value": "234f00",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "echo_time_r",
+      "direction": "down",
+      "display_after": "ECHOTIME L=300  R=300",
+      "handler_address": "f979cc",
+      "selector": "07",
+      "register_write_group": [
+        {
+          "gpr": 75,
+          "old_hex": "234f00",
+          "new_hex": "233100",
+          "event": 27633,
+          "dsp_frame": 3059624
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "27",
+          "dispatch": "55",
+          "commit_event": "27633",
+          "generation": "3",
+          "cycles": "1578949040",
+          "frame": "3059625",
+          "dsp_pc": "4b",
+          "reg": "4b",
+          "role": "ram_offset",
+          "commit_value": "233100",
+          "used_value": "233100",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "flange_center",
+      "direction": "up",
+      "display_after": "FLANGE CENTER=2",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 141,
+          "old_hex": "003100",
+          "new_hex": "003100",
+          "event": 27610,
+          "dsp_frame": 2763018
+        },
+        {
+          "gpr": 106,
+          "old_hex": "004000",
+          "new_hex": "005000",
+          "event": 27611,
+          "dsp_frame": 2763023
+        },
+        {
+          "gpr": 107,
+          "old_hex": "e35d00",
+          "new_hex": "e36d00",
+          "event": 27612,
+          "dsp_frame": 2763026
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "8",
+          "dispatch": "36",
+          "commit_event": "27610",
+          "generation": "5",
+          "cycles": "1419493620",
+          "frame": "2763019",
+          "dsp_pc": "1e",
+          "reg": "8d",
+          "role": "alu_operand",
+          "commit_value": "003100",
+          "used_value": "003100",
+          "value_match": "1"
+        },
+        {
+          "group": "8",
+          "dispatch": "36",
+          "commit_event": "27611",
+          "generation": "5",
+          "cycles": "1419496298",
+          "frame": "2763024",
+          "dsp_pc": "27",
+          "reg": "6a",
+          "role": "alu_right",
+          "commit_value": "005000",
+          "used_value": "005000",
+          "value_match": "1"
+        },
+        {
+          "group": "8",
+          "dispatch": "36",
+          "commit_event": "27612",
+          "generation": "5",
+          "cycles": "1419497914",
+          "frame": "2763027",
+          "dsp_pc": "2a",
+          "reg": "6b",
+          "role": "alu_right",
+          "commit_value": "e36d00",
+          "used_value": "e36d00",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "flange_center",
+      "direction": "down",
+      "display_after": "FLANGE CENTER=1",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 141,
+          "old_hex": "003100",
+          "new_hex": "003100",
+          "event": 27613,
+          "dsp_frame": 2771122
+        },
+        {
+          "gpr": 106,
+          "old_hex": "005000",
+          "new_hex": "004800",
+          "event": 27614,
+          "dsp_frame": 2771127
+        },
+        {
+          "gpr": 107,
+          "old_hex": "e36d00",
+          "new_hex": "e36500",
+          "event": 27615,
+          "dsp_frame": 2771130
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "9",
+          "dispatch": "37",
+          "commit_event": "27613",
+          "generation": "6",
+          "cycles": "1423850350",
+          "frame": "2771123",
+          "dsp_pc": "1e",
+          "reg": "8d",
+          "role": "alu_operand",
+          "commit_value": "003100",
+          "used_value": "003100",
+          "value_match": "1"
+        },
+        {
+          "group": "9",
+          "dispatch": "37",
+          "commit_event": "27614",
+          "generation": "6",
+          "cycles": "1423853028",
+          "frame": "2771128",
+          "dsp_pc": "27",
+          "reg": "6a",
+          "role": "alu_right",
+          "commit_value": "004800",
+          "used_value": "004800",
+          "value_match": "1"
+        },
+        {
+          "group": "9",
+          "dispatch": "37",
+          "commit_event": "27615",
+          "generation": "6",
+          "cycles": "1423854638",
+          "frame": "2771131",
+          "dsp_pc": "2a",
+          "reg": "6b",
+          "role": "alu_right",
+          "commit_value": "e36500",
+          "used_value": "e36500",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "flange_feedback",
+      "direction": "up",
+      "display_after": "FLANGE FEEDBACK=-34",
+      "handler_address": "f9787c",
+      "selector": "01",
+      "register_write_group": [
+        {
+          "gpr": 150,
+          "old_hex": "d30000",
+          "new_hex": "d40000",
+          "event": 27616,
+          "dsp_frame": 2795047
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "10",
+          "dispatch": "38",
+          "commit_event": "27616",
+          "generation": "2",
+          "cycles": "1436712408",
+          "frame": "2795048",
+          "dsp_pc": "45",
+          "reg": "96",
+          "role": "mac_right",
+          "commit_value": "d40000",
+          "used_value": "d40000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "flange_feedback",
+      "direction": "down",
+      "display_after": "FLANGE FEEDBACK=-35",
+      "handler_address": "f9787c",
+      "selector": "01",
+      "register_write_group": [
+        {
+          "gpr": 150,
+          "old_hex": "d40000",
+          "new_hex": "d30000",
+          "event": 27617,
+          "dsp_frame": 2803151
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "11",
+          "dispatch": "39",
+          "commit_event": "27617",
+          "generation": "3",
+          "cycles": "1441069110",
+          "frame": "2803152",
+          "dsp_pc": "45",
+          "reg": "96",
+          "role": "mac_right",
+          "commit_value": "d30000",
+          "used_value": "d30000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "flange_rate",
+      "direction": "up",
+      "display_after": "FLANGERATE=32 WIDTH=4",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 144,
+          "old_hex": "000145",
+          "new_hex": "00015d",
+          "event": 27602,
+          "dsp_frame": 2698927
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "4",
+          "dispatch": "32",
+          "commit_event": "27602",
+          "generation": "2",
+          "cycles": "1385038270",
+          "frame": "2698928",
+          "dsp_pc": "1e",
+          "reg": "90",
+          "role": "mac_right",
+          "commit_value": "00015d",
+          "used_value": "00015d",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "flange_rate",
+      "direction": "down",
+      "display_after": "FLANGERATE=31 WIDTH=4",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 144,
+          "old_hex": "00015d",
+          "new_hex": "000145",
+          "event": 27603,
+          "dsp_frame": 2707031
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "5",
+          "dispatch": "33",
+          "commit_event": "27603",
+          "generation": "3",
+          "cycles": "1389395016",
+          "frame": "2707032",
+          "dsp_pc": "1e",
+          "reg": "90",
+          "role": "mac_right",
+          "commit_value": "000145",
+          "used_value": "000145",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "gain",
+      "direction": "up",
+      "display_after": "BASS FC=500  GAIN=+1",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 86,
+          "old_hex": "008000",
+          "new_hex": "008f00",
+          "event": 27640,
+          "dsp_frame": 3147642
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "32",
+          "dispatch": "60",
+          "commit_event": "27640",
+          "generation": "2",
+          "cycles": "1626267542",
+          "frame": "3147643",
+          "dsp_pc": "07",
+          "reg": "56",
+          "role": "mac_right",
+          "commit_value": "008f00",
+          "used_value": "008f00",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "gain",
+      "direction": "down",
+      "display_after": "BASS FC=500  GAIN=+0",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 86,
+          "old_hex": "008f00",
+          "new_hex": "008000",
+          "event": 27641,
+          "dsp_frame": 3155744
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "33",
+          "dispatch": "61",
+          "commit_event": "27641",
+          "generation": "3",
+          "cycles": "1630623190",
+          "frame": "3155745",
+          "dsp_pc": "07",
+          "reg": "56",
+          "role": "mac_right",
+          "commit_value": "008000",
+          "used_value": "008000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "gain",
+      "direction": "up",
+      "display_after": "TREBLE FC=1  GAIN=+1",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 101,
+          "old_hex": "008000",
+          "new_hex": "008f00",
+          "event": 27646,
+          "dsp_frame": 3211819
+        },
+        {
+          "gpr": 102,
+          "old_hex": "ff8000",
+          "new_hex": "ff7100",
+          "event": 27647,
+          "dsp_frame": 3211821
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "36",
+          "dispatch": "64",
+          "commit_event": "27646",
+          "generation": "2",
+          "cycles": "1660769128",
+          "frame": "3211820",
+          "dsp_pc": "0e",
+          "reg": "65",
+          "role": "mac_right",
+          "commit_value": "008f00",
+          "used_value": "008f00",
+          "value_match": "1"
+        },
+        {
+          "group": "36",
+          "dispatch": "64",
+          "commit_event": "27647",
+          "generation": "2",
+          "cycles": "1660770230",
+          "frame": "3211822",
+          "dsp_pc": "0d",
+          "reg": "66",
+          "role": "mac_right",
+          "commit_value": "ff7100",
+          "used_value": "ff7100",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "gain",
+      "direction": "down",
+      "display_after": "TREBLE FC=1  GAIN=+0",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 101,
+          "old_hex": "008f00",
+          "new_hex": "008000",
+          "event": 27648,
+          "dsp_frame": 3219921
+        },
+        {
+          "gpr": 102,
+          "old_hex": "ff7100",
+          "new_hex": "ff8000",
+          "event": 27649,
+          "dsp_frame": 3219924
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "37",
+          "dispatch": "65",
+          "commit_event": "27648",
+          "generation": "3",
+          "cycles": "1665124754",
+          "frame": "3219922",
+          "dsp_pc": "0e",
+          "reg": "65",
+          "role": "mac_right",
+          "commit_value": "008000",
+          "used_value": "008000",
+          "value_match": "1"
+        },
+        {
+          "group": "37",
+          "dispatch": "65",
+          "commit_event": "27649",
+          "generation": "3",
+          "cycles": "1665126378",
+          "frame": "3219925",
+          "dsp_pc": "0d",
+          "reg": "66",
+          "role": "mac_right",
+          "commit_value": "ff8000",
+          "used_value": "ff8000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "lr_lfo",
+      "direction": "up",
+      "display_after": "L/R LFO=IN-PHASE",
+      "handler_address": "f9788a",
+      "selector": "16",
+      "register_write_group": [
+        {
+          "gpr": 145,
+          "old_hex": "000000",
+          "new_hex": "010101",
+          "event": 27620,
+          "dsp_frame": 2859078
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "14",
+          "dispatch": "42",
+          "commit_event": "27620",
+          "generation": "2",
+          "cycles": "1471135504",
+          "frame": "2859079",
+          "dsp_pc": "24",
+          "reg": "91",
+          "role": "alu_right",
+          "commit_value": "010101",
+          "used_value": "010101",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "lr_lfo",
+      "direction": "down",
+      "display_after": "L/R LFO=OUT-OF-PHASE",
+      "handler_address": "f9788a",
+      "selector": "16",
+      "register_write_group": [
+        {
+          "gpr": 145,
+          "old_hex": "010101",
+          "new_hex": "000000",
+          "event": 27621,
+          "dsp_frame": 2867182
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "15",
+          "dispatch": "43",
+          "commit_event": "27621",
+          "generation": "3",
+          "cycles": "1475492188",
+          "frame": "2867183",
+          "dsp_pc": "24",
+          "reg": "91",
+          "role": "alu_right",
+          "commit_value": "000000",
+          "used_value": "000000",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "notch_depth",
+      "direction": "up",
+      "display_after": "NOTCH DEPTH=-98",
+      "handler_address": "f9788a",
+      "selector": "16",
+      "register_write_group": [
+        {
+          "gpr": 153,
+          "old_hex": "808080",
+          "new_hex": "828282",
+          "event": 27618,
+          "dsp_frame": 2827047
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "12",
+          "dispatch": "40",
+          "commit_event": "27618",
+          "generation": "2",
+          "cycles": "1453915604",
+          "frame": "2827048",
+          "dsp_pc": "46",
+          "reg": "99",
+          "role": "alu_operand",
+          "commit_value": "828282",
+          "used_value": "828282",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "notch_depth",
+      "direction": "down",
+      "display_after": "NOTCH DEPTH=-99",
+      "handler_address": "f9788a",
+      "selector": "16",
+      "register_write_group": [
+        {
+          "gpr": 153,
+          "old_hex": "828282",
+          "new_hex": "818181",
+          "event": 27619,
+          "dsp_frame": 2835152
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "13",
+          "dispatch": "41",
+          "commit_event": "27619",
+          "generation": "3",
+          "cycles": "1458272910",
+          "frame": "2835153",
+          "dsp_pc": "46",
+          "reg": "99",
+          "role": "alu_operand",
+          "commit_value": "818181",
+          "used_value": "818181",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "sample_hold_rate",
+      "direction": "up",
+      "display_after": "SAMPLE/HOLD RATE=1",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 152,
+          "old_hex": "7fffff",
+          "new_hex": "000005",
+          "event": 27622,
+          "dsp_frame": 2891107
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "16",
+          "dispatch": "44",
+          "commit_event": "27622",
+          "generation": "2",
+          "cycles": "1488354266",
+          "frame": "2891108",
+          "dsp_pc": "21",
+          "reg": "98",
+          "role": "alu_right",
+          "commit_value": "000005",
+          "used_value": "000005",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "sample_hold_rate",
+      "direction": "down",
+      "display_after": "SAMPLE/HOLD RATE=0",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 152,
+          "old_hex": "000005",
+          "new_hex": "7fffff",
+          "event": 27623,
+          "dsp_frame": 2899211
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "17",
+          "dispatch": "45",
+          "commit_event": "27623",
+          "generation": "3",
+          "cycles": "1492711006",
+          "frame": "2899212",
+          "dsp_pc": "21",
+          "reg": "98",
+          "role": "alu_right",
+          "commit_value": "7fffff",
+          "used_value": "7fffff",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "treble_fc",
+      "direction": "up",
+      "display_after": "TREBLE FC=2  GAIN=+0",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 103,
+          "old_hex": "677995",
+          "new_hex": "52d1d1",
+          "event": 27642,
+          "dsp_frame": 3179729
+        },
+        {
+          "gpr": 104,
+          "old_hex": "98866b",
+          "new_hex": "ad2e2f",
+          "event": 27643,
+          "dsp_frame": 3179736
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "34",
+          "dispatch": "62",
+          "commit_event": "27642",
+          "generation": "2",
+          "cycles": "1643517598",
+          "frame": "3179730",
+          "dsp_pc": "0c",
+          "reg": "67",
+          "role": "mac_right",
+          "commit_value": "52d1d1",
+          "used_value": "52d1d1",
+          "value_match": "1"
+        },
+        {
+          "group": "34",
+          "dispatch": "62",
+          "commit_event": "27643",
+          "generation": "2",
+          "cycles": "1643521312",
+          "frame": "3179737",
+          "dsp_pc": "0b",
+          "reg": "68",
+          "role": "mac_right",
+          "commit_value": "ad2e2f",
+          "used_value": "ad2e2f",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "treble_fc",
+      "direction": "down",
+      "display_after": "TREBLE FC=1  GAIN=+0",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 103,
+          "old_hex": "52d1d1",
+          "new_hex": "677995",
+          "event": 27644,
+          "dsp_frame": 3187833
+        },
+        {
+          "gpr": 104,
+          "old_hex": "ad2e2f",
+          "new_hex": "98866b",
+          "event": 27645,
+          "dsp_frame": 3187838
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "35",
+          "dispatch": "63",
+          "commit_event": "27644",
+          "generation": "3",
+          "cycles": "1647874252",
+          "frame": "3187834",
+          "dsp_pc": "0c",
+          "reg": "67",
+          "role": "mac_right",
+          "commit_value": "677995",
+          "used_value": "677995",
+          "value_match": "1"
+        },
+        {
+          "group": "35",
+          "dispatch": "63",
+          "commit_event": "27645",
+          "generation": "3",
+          "cycles": "1647876932",
+          "frame": "3187839",
+          "dsp_pc": "0b",
+          "reg": "68",
+          "role": "mac_right",
+          "commit_value": "98866b",
+          "used_value": "98866b",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "width",
+      "direction": "up",
+      "display_after": "FLANGERATE=31 WIDTH=5",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 141,
+          "old_hex": "002900",
+          "new_hex": "003900",
+          "event": 27604,
+          "dsp_frame": 2731048
+        },
+        {
+          "gpr": 106,
+          "old_hex": "003800",
+          "new_hex": "004800",
+          "event": 27605,
+          "dsp_frame": 2731052
+        },
+        {
+          "gpr": 107,
+          "old_hex": "e35500",
+          "new_hex": "e36500",
+          "event": 27606,
+          "dsp_frame": 2731058
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "6",
+          "dispatch": "34",
+          "commit_event": "27604",
+          "generation": "3",
+          "cycles": "1402306548",
+          "frame": "2731049",
+          "dsp_pc": "1e",
+          "reg": "8d",
+          "role": "alu_operand",
+          "commit_value": "003900",
+          "used_value": "003900",
+          "value_match": "1"
+        },
+        {
+          "group": "6",
+          "dispatch": "34",
+          "commit_event": "27605",
+          "generation": "3",
+          "cycles": "1402308690",
+          "frame": "2731053",
+          "dsp_pc": "27",
+          "reg": "6a",
+          "role": "alu_right",
+          "commit_value": "004800",
+          "used_value": "004800",
+          "value_match": "1"
+        },
+        {
+          "group": "6",
+          "dispatch": "34",
+          "commit_event": "27606",
+          "generation": "3",
+          "cycles": "1402311912",
+          "frame": "2731059",
+          "dsp_pc": "2a",
+          "reg": "6b",
+          "role": "alu_right",
+          "commit_value": "e36500",
+          "used_value": "e36500",
+          "value_match": "1"
+        }
+      ]
+    },
+    {
+      "control_id": "width",
+      "direction": "down",
+      "display_after": "FLANGERATE=31 WIDTH=4",
+      "handler_address": "f97a0a",
+      "selector": "09",
+      "register_write_group": [
+        {
+          "gpr": 141,
+          "old_hex": "003900",
+          "new_hex": "003100",
+          "event": 27607,
+          "dsp_frame": 2739152
+        },
+        {
+          "gpr": 106,
+          "old_hex": "004800",
+          "new_hex": "004000",
+          "event": 27608,
+          "dsp_frame": 2739159
+        },
+        {
+          "gpr": 107,
+          "old_hex": "e36500",
+          "new_hex": "e35d00",
+          "event": 27609,
+          "dsp_frame": 2739162
+        }
+      ],
+      "dsp_consumers": [
+        {
+          "group": "7",
+          "dispatch": "35",
+          "commit_event": "27607",
+          "generation": "4",
+          "cycles": "1406663232",
+          "frame": "2739153",
+          "dsp_pc": "1e",
+          "reg": "8d",
+          "role": "alu_operand",
+          "commit_value": "003100",
+          "used_value": "003100",
+          "value_match": "1"
+        },
+        {
+          "group": "7",
+          "dispatch": "35",
+          "commit_event": "27608",
+          "generation": "4",
+          "cycles": "1406667004",
+          "frame": "2739160",
+          "dsp_pc": "27",
+          "reg": "6a",
+          "role": "alu_right",
+          "commit_value": "004000",
+          "used_value": "004000",
+          "value_match": "1"
+        },
+        {
+          "group": "7",
+          "dispatch": "35",
+          "commit_event": "27609",
+          "generation": "4",
+          "cycles": "1406668620",
+          "frame": "2739163",
+          "dsp_pc": "2a",
+          "reg": "6b",
+          "role": "alu_right",
+          "commit_value": "e35d00",
+          "used_value": "e35d00",
+          "value_match": "1"
+        }
+      ]
+    }
+  ],
+  "additional_rate_probe": {
+    "control_id": "flange_rate",
+    "source": "existing time-mod-control ROM35 RATE probe, independent from transaction correlation",
+    "display_before": "FLANGERATE=31 WIDTH=4 ",
+    "display_after_up": "FLANGERATE=32 WIDTH=4 ",
+    "display_after_down": "FLANGERATE=31 WIDTH=4 ",
+    "restored_exactly": true,
+    "baseline_changed_registers": [],
+    "up_changed_gprs": [
+      {
+        "gpr": "0x90",
+        "before": "0x000145",
+        "after": "0x00015d"
+      }
+    ],
+    "down_changed_gprs": [
+      {
+        "gpr": "0x90",
+        "before": "0x00015d",
+        "after": "0x000145"
+      }
+    ],
+    "up_total_host_writes": 589,
+    "down_total_host_writes": 1,
+    "interpretation": "Only GPR 0x90 has a baseline-differenced persistent edit (0x000145->0x00015d for display 31->32; reverse restores). This is one local finite difference, not a full-range formula."
+  },
+  "required_next_probes": [
+    "For each internal control, capture min/default/max and an interior point with baseline and reverse restoration.",
+    "Repeat coupled FLANGERATE/WIDTH/CENTER controls with a second fixed peer value; repeat each L/R delay/echo time pair with other channel fixed.",
+    "Decode handler instructions or capture enough arithmetic intermediates to establish constants, rounding, saturation, table lookups, and direction-specific behavior."
+  ]
+}

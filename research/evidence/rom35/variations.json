@@ -1,0 +1,53 @@
+{
+  "schema": "rom35-variation-recovery-v1",
+  "variation_names": [
+    "1  PAN A FLANGE",
+    "2  KEYS FLANGE",
+    "3  PSYCHO FLANGE",
+    "4  SAMPLE AND HOLD"
+  ],
+  "recovered_variations": {
+    "1": {
+      "name": "PAN A FLANGE",
+      "program_identity": "Factory slot 35 program, 89 active words, 29,761.895 Hz",
+      "parameter_defaults": {
+        "bus1_mix": "99",
+        "bus2_mix": "90",
+        "flange_rate": "31",
+        "width": "4",
+        "flange_center": "1",
+        "flange_feedback": "-35",
+        "notch_depth": "-99",
+        "lr_lfo_phase": "OUT-OF-PHASE",
+        "sample_hold_rate": "0",
+        "dly_time_l": "300",
+        "dly_time_r": "300",
+        "delay_feedback": "+0",
+        "echo_time_l": "300",
+        "echo_time_r": "300",
+        "echo_level": "0",
+        "bass_fc": "500",
+        "bass_gain": "+0",
+        "treble_fc": "1",
+        "treble_gain": "+0",
+        "eq_trim": "+0",
+        "mod_src1": "OFF",
+        "dst1": "BUS1 MIX",
+        "min1": "0",
+        "max1": "0",
+        "mod_src2": "OFF",
+        "dst2": "ECHO LEVEL",
+        "min2": "0",
+        "max2": "99"
+      },
+      "status": "Live LCD defaults observed for all editor fields in existing inventory capture."
+    }
+  },
+  "unrecovered_variations": {
+    "2": "KEYS FLANGE",
+    "3": "PSYCHO FLANGE",
+    "4": "SAMPLE AND HOLD"
+  },
+  "unresolved": "No local captures found for recalling variations 2-4. Their defaults, ordered initialization writes, program identity, memory configuration, and routing differences are not established.",
+  "edit_buffer_policy": "Manual/schema says each variation is individually editable; independent-buffer compatibility is supported by manual description, but firmware recall behavior was not captured."
+}

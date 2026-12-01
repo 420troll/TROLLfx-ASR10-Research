@@ -1,0 +1,1041 @@
+{
+  "schema": "rom35-firmware-parameter-mappings-derived-v1",
+  "evidence_scope": "Existing OS emulator live-editor capture; one increment and one decrement around observed variation-1 values. Correlation establishes dispatch path and committed DSP operand for these points, not complete formulas or endpoint coverage.",
+  "firmware_transactions": [
+    {
+      "control_id": "bass_fc",
+      "action_id": "effect_pilot_16",
+      "original_live_label": "BASS FC",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "BASS FC=501  GAIN=+0",
+          "dispatch_id": 58,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=30 dispatch=58 event=7 cycles=1609013474 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=30 dispatch=58 event=17 cycles=1609013576 pc=02b7b4 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7b8",
+            "ESP_PARAM_MEM group=30 dispatch=58 event=21 cycles=1609013610 pc=02bc4c kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bc50",
+            "ESP_PARAM_HOST_REQUEST group=30 dispatch=58 event=27636 cycles=1609014630 frame=3115550 pc=fff97792 caller=fff97694 source=A0_GPR reg=57 before=732964 requested=7322fe",
+            "ESP_PARAM_REGISTER_COMMIT group=30 dispatch=58 event=27636 cycles=1609014630 dsp_frame=3115550 pc=fff97792 reg=57 old=732964 new=7322fe changed=1",
+            "ESP_PARAM_DSP_USE group=30 dispatch=58 commit_event=27636 generation=2 cycles=1609014870 frame=3115551 dsp_pc=06 reg=57 role=mac_right commit_value=7322fe used_value=7322fe value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=30 dispatch=58 event=27637 cycles=1609017078 frame=3115555 pc=fff97792 caller=fff97694 source=A0_GPR reg=58 before=8cd69c requested=8cdd02",
+            "ESP_PARAM_REGISTER_COMMIT group=30 dispatch=58 event=27637 cycles=1609017078 dsp_frame=3115555 pc=fff97792 reg=58 old=8cd69c new=8cdd02 changed=1",
+            "ESP_PARAM_DSP_USE group=30 dispatch=58 commit_event=27637 generation=2 cycles=1609017582 frame=3115556 dsp_pc=05 reg=58 role=mac_right commit_value=8cdd02 used_value=8cdd02 value_match=1"
+          ],
+          "cycle_window": [
+            1608993872,
+            1610146260
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "BASS FC=500  GAIN=+0",
+          "dispatch_id": 59,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=31 dispatch=59 event=7 cycles=1613369702 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=31 dispatch=59 event=17 cycles=1613369804 pc=02b7b4 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7b8",
+            "ESP_PARAM_MEM group=31 dispatch=59 event=21 cycles=1613369838 pc=02bc4c kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bc50",
+            "ESP_PARAM_HOST_REQUEST group=31 dispatch=59 event=27638 cycles=1613370854 frame=3123653 pc=fff97792 caller=fff97694 source=A0_GPR reg=57 before=7322fe requested=732964",
+            "ESP_PARAM_REGISTER_COMMIT group=31 dispatch=59 event=27638 cycles=1613370854 dsp_frame=3123653 pc=fff97792 reg=57 old=7322fe new=732964 changed=1",
+            "ESP_PARAM_DSP_USE group=31 dispatch=59 commit_event=27638 generation=3 cycles=1613371062 frame=3123654 dsp_pc=06 reg=57 role=mac_right commit_value=732964 used_value=732964 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=31 dispatch=59 event=27639 cycles=1613372282 frame=3123656 pc=fff97792 caller=fff97694 source=A0_GPR reg=58 before=8cdd02 requested=8cd69c",
+            "ESP_PARAM_REGISTER_COMMIT group=31 dispatch=59 event=27639 cycles=1613372282 dsp_frame=3123656 pc=fff97792 reg=58 old=8cdd02 new=8cd69c changed=1",
+            "ESP_PARAM_DSP_USE group=31 dispatch=59 commit_event=27639 generation=3 cycles=1613372652 frame=3123657 dsp_pc=05 reg=58 role=mac_right commit_value=8cd69c used_value=8cd69c value_match=1"
+          ],
+          "cycle_window": [
+            1613350850,
+            1614503256
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "bus2_mix",
+      "action_id": "effect_pilot_2",
+      "original_live_label": "BUS2 MIX",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "BUS2 MIX=91",
+          "dispatch_id": 30,
+          "selector_hex": "0e",
+          "selector_table_target": "fff978c6",
+          "handler_target": "f978c6",
+          "events": [
+            "ESP_PARAM_MEM group=2 dispatch=30 event=11 cycles=1367789428 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=2 dispatch=30 event=17 cycles=1367789466 pc=f97900 kind=write region=ram addr=001df2 size=2 before=0000b600 value=000000ea",
+            "ESP_PARAM_HOST_REQUEST group=2 dispatch=30 event=27598 cycles=1367789996 frame=2666844 pc=fff97792 caller=fff97694 source=A0_GPR reg=7a before=7fff00 requested=7fff00",
+            "ESP_PARAM_REGISTER_COMMIT group=2 dispatch=30 event=27598 cycles=1367789996 dsp_frame=2666844 pc=fff97792 reg=7a old=7fff00 new=7fff00 changed=0",
+            "ESP_PARAM_DSP_USE group=2 dispatch=30 commit_event=27598 generation=2 cycles=1367790440 frame=2666845 dsp_pc=54 reg=7a role=mac_right commit_value=7fff00 used_value=7fff00 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=2 dispatch=30 event=27599 cycles=1367792414 frame=2666848 pc=fff97792 caller=fff97694 source=A0_GPR reg=7b before=120000 requested=100000",
+            "ESP_PARAM_REGISTER_COMMIT group=2 dispatch=30 event=27599 cycles=1367792414 dsp_frame=2666848 pc=fff97792 reg=7b old=120000 new=100000 changed=1",
+            "ESP_PARAM_DSP_USE group=2 dispatch=30 commit_event=27599 generation=2 cycles=1367792622 frame=2666849 dsp_pc=50 reg=7b role=mac_right commit_value=100000 used_value=100000 value_match=1"
+          ],
+          "cycle_window": [
+            1367768676,
+            1368921018
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "BUS2 MIX=90",
+          "dispatch_id": 31,
+          "selector_hex": "0e",
+          "selector_table_target": "fff978c6",
+          "handler_target": "f978c6",
+          "events": [
+            "ESP_PARAM_MEM group=3 dispatch=31 event=7 cycles=1372144082 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=3 dispatch=31 event=13 cycles=1372144120 pc=f97900 kind=write region=ram addr=001df2 size=2 before=00000014 value=000000e8",
+            "ESP_PARAM_HOST_REQUEST group=3 dispatch=31 event=27600 cycles=1372144650 frame=2674944 pc=fff97792 caller=fff97694 source=A0_GPR reg=7a before=7fff00 requested=7fff00",
+            "ESP_PARAM_REGISTER_COMMIT group=3 dispatch=31 event=27600 cycles=1372144650 dsp_frame=2674944 pc=fff97792 reg=7a old=7fff00 new=7fff00 changed=0",
+            "ESP_PARAM_DSP_USE group=3 dispatch=31 commit_event=27600 generation=3 cycles=1372145012 frame=2674945 dsp_pc=54 reg=7a role=mac_right commit_value=7fff00 used_value=7fff00 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=3 dispatch=31 event=27601 cycles=1372146048 frame=2674946 pc=fff97792 caller=fff97694 source=A0_GPR reg=7b before=100000 requested=120000",
+            "ESP_PARAM_REGISTER_COMMIT group=3 dispatch=31 event=27601 cycles=1372146048 dsp_frame=2674946 pc=fff97792 reg=7b old=100000 new=120000 changed=1",
+            "ESP_PARAM_DSP_USE group=3 dispatch=31 commit_event=27601 generation=3 cycles=1372146090 frame=2674947 dsp_pc=50 reg=7b role=mac_right commit_value=120000 used_value=120000 value_match=1"
+          ],
+          "cycle_window": [
+            1372124984,
+            1373277314
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "delay_feedback",
+      "action_id": "effect_pilot_12",
+      "original_live_label": "DELAY FEEDBACK",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "DELAY FEEDBACK=+1",
+          "dispatch_id": 50,
+          "selector_hex": "01",
+          "selector_table_target": "fff9787c",
+          "handler_target": "f9787c",
+          "events": [
+            "ESP_PARAM_MEM group=22 dispatch=50 event=7 cycles=1540073352 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=22 dispatch=50 event=11 cycles=1540073384 pc=f97884 kind=write region=ram addr=001df0 size=4 before=0002b600 value=fff97888",
+            "ESP_PARAM_HOST_REQUEST group=22 dispatch=50 event=27628 cycles=1540073840 frame=2987312 pc=fff97792 caller=fff97694 source=A0_GPR reg=89 before=000000 requested=010000",
+            "ESP_PARAM_REGISTER_COMMIT group=22 dispatch=50 event=27628 cycles=1540073840 dsp_frame=2987312 pc=fff97792 reg=89 old=000000 new=010000 changed=1",
+            "ESP_PARAM_DSP_USE group=22 dispatch=50 commit_event=27628 generation=2 cycles=1540074100 frame=2987313 dsp_pc=39 reg=89 role=alu_operand commit_value=010000 used_value=010000 value_match=1"
+          ],
+          "cycle_window": [
+            1540054914,
+            1541207274
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "DELAY FEEDBACK=+0",
+          "dispatch_id": 51,
+          "selector_hex": "01",
+          "selector_table_target": "fff9787c",
+          "handler_target": "f9787c",
+          "events": [
+            "ESP_PARAM_MEM group=23 dispatch=51 event=7 cycles=1544430670 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=23 dispatch=51 event=11 cycles=1544430702 pc=f97884 kind=write region=ram addr=001df0 size=4 before=00000014 value=fff97888",
+            "ESP_PARAM_HOST_REQUEST group=23 dispatch=51 event=27629 cycles=1544431158 frame=2995417 pc=fff97792 caller=fff97694 source=A0_GPR reg=89 before=010000 requested=000000",
+            "ESP_PARAM_REGISTER_COMMIT group=23 dispatch=51 event=27629 cycles=1544431158 dsp_frame=2995417 pc=fff97792 reg=89 old=010000 new=000000 changed=1",
+            "ESP_PARAM_DSP_USE group=23 dispatch=51 commit_event=27629 generation=3 cycles=1544431366 frame=2995418 dsp_pc=39 reg=89 role=alu_operand commit_value=000000 used_value=000000 value_match=1"
+          ],
+          "cycle_window": [
+            1544411188,
+            1545563554
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "dly_time_l",
+      "action_id": "effect_pilot_10",
+      "original_live_label": "DLY TIME L",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "DLY TIME L=301  R=300",
+          "dispatch_id": 46,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=18 dispatch=46 event=11 cycles=1505604828 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=18 dispatch=46 event=17 cycles=1505604940 pc=f979da kind=write region=ram addr=001df0 size=4 before=0002b600 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=18 dispatch=46 event=27624 cycles=1505605388 frame=2923197 pc=fff97792 caller=fff97694 source=A0_GPR reg=34 before=233100 requested=234f00",
+            "ESP_PARAM_REGISTER_COMMIT group=18 dispatch=46 event=27624 cycles=1505605388 dsp_frame=2923197 pc=fff97792 reg=34 old=233100 new=234f00 changed=1",
+            "ESP_PARAM_DSP_USE group=18 dispatch=46 commit_event=27624 generation=2 cycles=1505605856 frame=2923198 dsp_pc=34 reg=34 role=ram_offset commit_value=234f00 used_value=234f00 value_match=1"
+          ],
+          "cycle_window": [
+            1505585604,
+            1506738044
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "DLY TIME L=300  R=300",
+          "dispatch_id": 47,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=19 dispatch=47 event=11 cycles=1509961590 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=19 dispatch=47 event=17 cycles=1509961702 pc=f979da kind=write region=ram addr=001df0 size=4 before=00000014 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=19 dispatch=47 event=27625 cycles=1509962150 frame=2931301 pc=fff97792 caller=fff97694 source=A0_GPR reg=34 before=234f00 requested=233100",
+            "ESP_PARAM_REGISTER_COMMIT group=19 dispatch=47 event=27625 cycles=1509962150 dsp_frame=2931301 pc=fff97792 reg=34 old=234f00 new=233100 changed=1",
+            "ESP_PARAM_DSP_USE group=19 dispatch=47 commit_event=27625 generation=3 cycles=1509962580 frame=2931302 dsp_pc=34 reg=34 role=ram_offset commit_value=233100 used_value=233100 value_match=1"
+          ],
+          "cycle_window": [
+            1509942470,
+            1511094898
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "dly_time_r",
+      "action_id": "effect_pilot_11",
+      "original_live_label": "R",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "DLY TIME L=300  R=301",
+          "dispatch_id": 48,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=20 dispatch=48 event=7 cycles=1522872780 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=20 dispatch=48 event=13 cycles=1522872892 pc=f979da kind=write region=ram addr=001df0 size=4 before=0002b600 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=20 dispatch=48 event=27626 cycles=1522873340 frame=2955317 pc=fff97792 caller=fff97694 source=A0_GPR reg=47 before=233100 requested=234f00",
+            "ESP_PARAM_REGISTER_COMMIT group=20 dispatch=48 event=27626 cycles=1522873340 dsp_frame=2955317 pc=fff97792 reg=47 old=233100 new=234f00 changed=1",
+            "ESP_PARAM_DSP_USE group=20 dispatch=48 commit_event=27626 generation=2 cycles=1522873580 frame=2955318 dsp_pc=47 reg=47 role=ram_offset commit_value=234f00 used_value=234f00 value_match=1"
+          ],
+          "cycle_window": [
+            1522853220,
+            1524005540
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "DLY TIME L=300  R=300",
+          "dispatch_id": 49,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=21 dispatch=49 event=7 cycles=1527228958 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=21 dispatch=49 event=13 cycles=1527229070 pc=f979da kind=write region=ram addr=001df0 size=4 before=00000014 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=21 dispatch=49 event=27627 cycles=1527229518 frame=2963420 pc=fff97792 caller=fff97694 source=A0_GPR reg=47 before=234f00 requested=233100",
+            "ESP_PARAM_REGISTER_COMMIT group=21 dispatch=49 event=27627 cycles=1527229518 dsp_frame=2963420 pc=fff97792 reg=47 old=234f00 new=233100 changed=1",
+            "ESP_PARAM_DSP_USE group=21 dispatch=49 commit_event=27627 generation=3 cycles=1527229758 frame=2963421 dsp_pc=47 reg=47 role=ram_offset commit_value=233100 used_value=233100 value_match=1"
+          ],
+          "cycle_window": [
+            1527209880,
+            1528362238
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "echo_level",
+      "action_id": "effect_pilot_15",
+      "original_live_label": "ECHO LEVEL",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "ECHO LEVEL=1",
+          "dispatch_id": 56,
+          "selector_hex": "10",
+          "selector_table_target": "fff97a86",
+          "handler_target": "f97a86",
+          "events": [
+            "ESP_PARAM_MEM group=28 dispatch=56 event=7 cycles=1591762044 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=28 dispatch=56 event=14 cycles=1591762126 pc=f97a9a kind=write region=ram addr=001df0 size=4 before=00000014 value=fff97a9e",
+            "ESP_PARAM_HOST_REQUEST group=28 dispatch=56 event=27634 cycles=1591762582 frame=3083459 pc=fff97792 caller=fff97694 source=A0_GPR reg=8a before=000000 requested=000b00",
+            "ESP_PARAM_REGISTER_COMMIT group=28 dispatch=56 event=27634 cycles=1591762582 dsp_frame=3083459 pc=fff97792 reg=8a old=000000 new=000b00 changed=1",
+            "ESP_PARAM_DSP_USE group=28 dispatch=56 commit_event=27634 generation=2 cycles=1591762746 frame=3083460 dsp_pc=4c reg=8a role=mac_right commit_value=000b00 used_value=000b00 value_match=1"
+          ],
+          "cycle_window": [
+            1591741554,
+            1592894006
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "ECHO LEVEL=0",
+          "dispatch_id": 57,
+          "selector_hex": "10",
+          "selector_table_target": "fff97a86",
+          "handler_target": "f97a86",
+          "events": [
+            "ESP_PARAM_MEM group=29 dispatch=57 event=7 cycles=1596116894 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=29 dispatch=57 event=14 cycles=1596116976 pc=f97a9a kind=write region=ram addr=001df0 size=4 before=00000014 value=fff97a9e",
+            "ESP_PARAM_HOST_REQUEST group=29 dispatch=57 event=27635 cycles=1596117432 frame=3091560 pc=fff97792 caller=fff97694 source=A0_GPR reg=8a before=000b00 requested=000000",
+            "ESP_PARAM_REGISTER_COMMIT group=29 dispatch=57 event=27635 cycles=1596117432 dsp_frame=3091560 pc=fff97792 reg=8a old=000b00 new=000000 changed=1",
+            "ESP_PARAM_DSP_USE group=29 dispatch=57 commit_event=27635 generation=3 cycles=1596117870 frame=3091561 dsp_pc=4c reg=8a role=mac_right commit_value=000000 used_value=000000 value_match=1"
+          ],
+          "cycle_window": [
+            1596098628,
+            1597251016
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "echo_time_l",
+      "action_id": "effect_pilot_13",
+      "original_live_label": "ECHOTIME L",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "ECHOTIME L=301  R=300",
+          "dispatch_id": 52,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=24 dispatch=52 event=11 cycles=1557324612 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=24 dispatch=52 event=17 cycles=1557324724 pc=f979da kind=write region=ram addr=001df0 size=4 before=0002b600 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=24 dispatch=52 event=27630 cycles=1557325172 frame=3019402 pc=fff97792 caller=fff97694 source=A0_GPR reg=4a before=233100 requested=234f00",
+            "ESP_PARAM_REGISTER_COMMIT group=24 dispatch=52 event=27630 cycles=1557325172 dsp_frame=3019402 pc=fff97792 reg=4a old=233100 new=234f00 changed=1",
+            "ESP_PARAM_DSP_USE group=24 dispatch=52 commit_event=27630 generation=2 cycles=1557325714 frame=3019403 dsp_pc=4a reg=4a role=ram_offset commit_value=234f00 used_value=234f00 value_match=1"
+          ],
+          "cycle_window": [
+            1557305426,
+            1558457790
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "ECHOTIME L=300  R=300",
+          "dispatch_id": 53,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=25 dispatch=53 event=7 cycles=1561680630 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=25 dispatch=53 event=13 cycles=1561680742 pc=f979da kind=write region=ram addr=001df0 size=4 before=00000014 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=25 dispatch=53 event=27631 cycles=1561681190 frame=3027504 pc=fff97792 caller=fff97694 source=A0_GPR reg=4a before=234f00 requested=233100",
+            "ESP_PARAM_REGISTER_COMMIT group=25 dispatch=53 event=27631 cycles=1561681190 dsp_frame=3027504 pc=fff97792 reg=4a old=234f00 new=233100 changed=1",
+            "ESP_PARAM_DSP_USE group=25 dispatch=53 commit_event=27631 generation=3 cycles=1561681322 frame=3027505 dsp_pc=4a reg=4a role=ram_offset commit_value=233100 used_value=233100 value_match=1"
+          ],
+          "cycle_window": [
+            1561661726,
+            1562814074
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "echo_time_r",
+      "action_id": "effect_pilot_14",
+      "original_live_label": "R",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "ECHOTIME L=300  R=301",
+          "dispatch_id": 54,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=26 dispatch=54 event=7 cycles=1574590132 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=26 dispatch=54 event=17 cycles=1574590244 pc=f979da kind=write region=ram addr=001df0 size=4 before=0002b600 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=26 dispatch=54 event=27632 cycles=1574590692 frame=3051517 pc=fff97792 caller=fff97694 source=A0_GPR reg=4b before=233100 requested=234f00",
+            "ESP_PARAM_REGISTER_COMMIT group=26 dispatch=54 event=27632 cycles=1574590692 dsp_frame=3051517 pc=fff97792 reg=4b old=233100 new=234f00 changed=1",
+            "ESP_PARAM_DSP_USE group=26 dispatch=54 commit_event=27632 generation=2 cycles=1574590734 frame=3051518 dsp_pc=4b reg=4b role=ram_offset commit_value=234f00 used_value=234f00 value_match=1"
+          ],
+          "cycle_window": [
+            1574570712,
+            1575723174
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "ECHOTIME L=300  R=300",
+          "dispatch_id": 55,
+          "selector_hex": "07",
+          "selector_table_target": "fff979cc",
+          "handler_target": "f979cc",
+          "events": [
+            "ESP_PARAM_MEM group=27 dispatch=55 event=7 cycles=1578948394 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=27 dispatch=55 event=17 cycles=1578948506 pc=f979da kind=write region=ram addr=001df0 size=4 before=00000014 value=fff979de",
+            "ESP_PARAM_HOST_REQUEST group=27 dispatch=55 event=27633 cycles=1578948954 frame=3059624 pc=fff97792 caller=fff97694 source=A0_GPR reg=4b before=234f00 requested=233100",
+            "ESP_PARAM_REGISTER_COMMIT group=27 dispatch=55 event=27633 cycles=1578948954 dsp_frame=3059624 pc=fff97792 reg=4b old=234f00 new=233100 changed=1",
+            "ESP_PARAM_DSP_USE group=27 dispatch=55 commit_event=27633 generation=3 cycles=1578949040 frame=3059625 dsp_pc=4b reg=4b role=ram_offset commit_value=233100 used_value=233100 value_match=1"
+          ],
+          "cycle_window": [
+            1578928000,
+            1580080476
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "flange_center",
+      "action_id": "effect_pilot_5",
+      "original_live_label": "FLANGE CENTER",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "FLANGE CENTER=2",
+          "dispatch_id": 36,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=8 dispatch=36 event=7 cycles=1419492706 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=8 dispatch=36 event=17 cycles=1419492808 pc=02b718 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b71c",
+            "ESP_PARAM_MEM group=8 dispatch=36 event=20 cycles=1419492842 pc=02bb1e kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bb22",
+            "ESP_PARAM_HOST_REQUEST group=8 dispatch=36 event=27610 cycles=1419493456 frame=2763018 pc=fff97792 caller=fff97694 source=A0_GPR reg=8d before=003100 requested=003100",
+            "ESP_PARAM_REGISTER_COMMIT group=8 dispatch=36 event=27610 cycles=1419493456 dsp_frame=2763018 pc=fff97792 reg=8d old=003100 new=003100 changed=0",
+            "ESP_PARAM_DSP_USE group=8 dispatch=36 commit_event=27610 generation=5 cycles=1419493620 frame=2763019 dsp_pc=1e reg=8d role=alu_operand commit_value=003100 used_value=003100 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=8 dispatch=36 event=27611 cycles=1419495980 frame=2763023 pc=fff97792 caller=fff97694 source=A0_GPR reg=6a before=004000 requested=005000",
+            "ESP_PARAM_REGISTER_COMMIT group=8 dispatch=36 event=27611 cycles=1419495980 dsp_frame=2763023 pc=fff97792 reg=6a old=004000 new=005000 changed=1",
+            "ESP_PARAM_DSP_USE group=8 dispatch=36 commit_event=27611 generation=5 cycles=1419496298 frame=2763024 dsp_pc=27 reg=6a role=alu_right commit_value=005000 used_value=005000 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=8 dispatch=36 event=27612 cycles=1419497484 frame=2763026 pc=fff97792 caller=fff97694 source=A0_GPR reg=6b before=e35d00 requested=e36d00",
+            "ESP_PARAM_REGISTER_COMMIT group=8 dispatch=36 event=27612 cycles=1419497484 dsp_frame=2763026 pc=fff97792 reg=6b old=e35d00 new=e36d00 changed=1",
+            "ESP_PARAM_DSP_USE group=8 dispatch=36 commit_event=27612 generation=5 cycles=1419497914 frame=2763027 dsp_pc=2a reg=6b role=alu_right commit_value=e36d00 used_value=e36d00 value_match=1"
+          ],
+          "cycle_window": [
+            1419473254,
+            1420625628
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "FLANGE CENTER=1",
+          "dispatch_id": 37,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=9 dispatch=37 event=7 cycles=1423849392 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=9 dispatch=37 event=17 cycles=1423849494 pc=02b718 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b71c",
+            "ESP_PARAM_MEM group=9 dispatch=37 event=20 cycles=1423849528 pc=02bb1e kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bb22",
+            "ESP_PARAM_HOST_REQUEST group=9 dispatch=37 event=27613 cycles=1423850142 frame=2771122 pc=fff97792 caller=fff97694 source=A0_GPR reg=8d before=003100 requested=003100",
+            "ESP_PARAM_REGISTER_COMMIT group=9 dispatch=37 event=27613 cycles=1423850142 dsp_frame=2771122 pc=fff97792 reg=8d old=003100 new=003100 changed=0",
+            "ESP_PARAM_DSP_USE group=9 dispatch=37 commit_event=27613 generation=6 cycles=1423850350 frame=2771123 dsp_pc=1e reg=8d role=alu_operand commit_value=003100 used_value=003100 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=9 dispatch=37 event=27614 cycles=1423852666 frame=2771127 pc=fff97792 caller=fff97694 source=A0_GPR reg=6a before=005000 requested=004800",
+            "ESP_PARAM_REGISTER_COMMIT group=9 dispatch=37 event=27614 cycles=1423852666 dsp_frame=2771127 pc=fff97792 reg=6a old=005000 new=004800 changed=1",
+            "ESP_PARAM_DSP_USE group=9 dispatch=37 commit_event=27614 generation=6 cycles=1423853028 frame=2771128 dsp_pc=27 reg=6a role=alu_right commit_value=004800 used_value=004800 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=9 dispatch=37 event=27615 cycles=1423854170 frame=2771130 pc=fff97792 caller=fff97694 source=A0_GPR reg=6b before=e36d00 requested=e36500",
+            "ESP_PARAM_REGISTER_COMMIT group=9 dispatch=37 event=27615 cycles=1423854170 dsp_frame=2771130 pc=fff97792 reg=6b old=e36d00 new=e36500 changed=1",
+            "ESP_PARAM_DSP_USE group=9 dispatch=37 commit_event=27615 generation=6 cycles=1423854638 frame=2771131 dsp_pc=2a reg=6b role=alu_right commit_value=e36500 used_value=e36500 value_match=1"
+          ],
+          "cycle_window": [
+            1423829840,
+            1424982250
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "flange_feedback",
+      "action_id": "effect_pilot_6",
+      "original_live_label": "FLANGE FEEDBACK",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "FLANGE FEEDBACK=-34",
+          "dispatch_id": 38,
+          "selector_hex": "01",
+          "selector_table_target": "fff9787c",
+          "handler_target": "f9787c",
+          "events": [
+            "ESP_PARAM_MEM group=10 dispatch=38 event=7 cycles=1436711788 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=10 dispatch=38 event=11 cycles=1436711820 pc=f97884 kind=write region=ram addr=001df0 size=4 before=0002b600 value=fff97888",
+            "ESP_PARAM_HOST_REQUEST group=10 dispatch=38 event=27616 cycles=1436712276 frame=2795047 pc=fff97792 caller=fff97694 source=A0_GPR reg=96 before=d30000 requested=d40000",
+            "ESP_PARAM_REGISTER_COMMIT group=10 dispatch=38 event=27616 cycles=1436712276 dsp_frame=2795047 pc=fff97792 reg=96 old=d30000 new=d40000 changed=1",
+            "ESP_PARAM_DSP_USE group=10 dispatch=38 commit_event=27616 generation=2 cycles=1436712408 frame=2795048 dsp_pc=45 reg=96 role=mac_right commit_value=d40000 used_value=d40000 value_match=1"
+          ],
+          "cycle_window": [
+            1436692114,
+            1437844452
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "FLANGE FEEDBACK=-35",
+          "dispatch_id": 39,
+          "selector_hex": "01",
+          "selector_table_target": "fff9787c",
+          "handler_target": "f9787c",
+          "events": [
+            "ESP_PARAM_MEM group=11 dispatch=39 event=7 cycles=1441068458 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=11 dispatch=39 event=11 cycles=1441068490 pc=f97884 kind=write region=ram addr=001df0 size=4 before=00000014 value=fff97888",
+            "ESP_PARAM_HOST_REQUEST group=11 dispatch=39 event=27617 cycles=1441068946 frame=2803151 pc=fff97792 caller=fff97694 source=A0_GPR reg=96 before=d40000 requested=d30000",
+            "ESP_PARAM_REGISTER_COMMIT group=11 dispatch=39 event=27617 cycles=1441068946 dsp_frame=2803151 pc=fff97792 reg=96 old=d40000 new=d30000 changed=1",
+            "ESP_PARAM_DSP_USE group=11 dispatch=39 commit_event=27617 generation=3 cycles=1441069110 frame=2803152 dsp_pc=45 reg=96 role=mac_right commit_value=d30000 used_value=d30000 value_match=1"
+          ],
+          "cycle_window": [
+            1441049010,
+            1442201354
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "flange_rate",
+      "action_id": "effect_pilot_3",
+      "original_live_label": "FLANGERATE",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "FLANGERATE=32 WIDTH=4",
+          "dispatch_id": 32,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=4 dispatch=32 event=7 cycles=1385035980 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=4 dispatch=32 event=17 cycles=1385036082 pc=02b6de kind=write region=ram addr=001df4 size=4 before=000071de value=0002b6e2",
+            "ESP_PARAM_HOST_REQUEST group=4 dispatch=32 event=27602 cycles=1385037952 frame=2698927 pc=fff97792 caller=fff97694 source=A0_GPR reg=90 before=000145 requested=00015d",
+            "ESP_PARAM_REGISTER_COMMIT group=4 dispatch=32 event=27602 cycles=1385037952 dsp_frame=2698927 pc=fff97792 reg=90 old=000145 new=00015d changed=1",
+            "ESP_PARAM_DSP_USE group=4 dispatch=32 commit_event=27602 generation=2 cycles=1385038270 frame=2698928 dsp_pc=1e reg=90 role=mac_right commit_value=00015d used_value=00015d value_match=1"
+          ],
+          "cycle_window": [
+            1385017870,
+            1386170290
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "FLANGERATE=31 WIDTH=4",
+          "dispatch_id": 33,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=5 dispatch=33 event=7 cycles=1389394258 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=5 dispatch=33 event=17 cycles=1389394360 pc=02b6de kind=write region=ram addr=001df4 size=4 before=000071de value=0002b6e2",
+            "ESP_PARAM_MEM group=5 dispatch=33 event=27 cycles=1389394436 pc=02bb14 kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bb18",
+            "ESP_PARAM_HOST_REQUEST group=5 dispatch=33 event=27603 cycles=1389394884 frame=2707031 pc=fff97792 caller=fff97694 source=A0_GPR reg=90 before=00015d requested=000145",
+            "ESP_PARAM_REGISTER_COMMIT group=5 dispatch=33 event=27603 cycles=1389394884 dsp_frame=2707031 pc=fff97792 reg=90 old=00015d new=000145 changed=1",
+            "ESP_PARAM_DSP_USE group=5 dispatch=33 commit_event=27603 generation=3 cycles=1389395016 frame=2707032 dsp_pc=1e reg=90 role=mac_right commit_value=000145 used_value=000145 value_match=1"
+          ],
+          "cycle_window": [
+            1389374974,
+            1390527326
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "bass_gain",
+      "action_id": "effect_pilot_17",
+      "original_live_label": "GAIN",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "BASS FC=500  GAIN=+1",
+          "dispatch_id": 60,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=32 dispatch=60 event=7 cycles=1626266428 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=32 dispatch=60 event=21 cycles=1626266530 pc=02b7d8 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7dc",
+            "ESP_PARAM_MEM group=32 dispatch=60 event=27 cycles=1626266650 pc=02bb8c kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bb90",
+            "ESP_PARAM_HOST_REQUEST group=32 dispatch=60 event=27640 cycles=1626267098 frame=3147642 pc=fff97792 caller=fff97694 source=A0_GPR reg=56 before=008000 requested=008f00",
+            "ESP_PARAM_REGISTER_COMMIT group=32 dispatch=60 event=27640 cycles=1626267098 dsp_frame=3147642 pc=fff97792 reg=56 old=008000 new=008f00 changed=1",
+            "ESP_PARAM_DSP_USE group=32 dispatch=60 commit_event=27640 generation=2 cycles=1626267542 frame=3147643 dsp_pc=07 reg=56 role=mac_right commit_value=008f00 used_value=008f00 value_match=1"
+          ],
+          "cycle_window": [
+            1626245882,
+            1627398470
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "BASS FC=500  GAIN=+0",
+          "dispatch_id": 61,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=33 dispatch=61 event=7 cycles=1630622280 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=33 dispatch=61 event=17 cycles=1630622382 pc=02b7d8 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7dc",
+            "ESP_PARAM_MEM group=33 dispatch=61 event=23 cycles=1630622502 pc=02bb8c kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bb90",
+            "ESP_PARAM_HOST_REQUEST group=33 dispatch=61 event=27641 cycles=1630622950 frame=3155744 pc=fff97792 caller=fff97694 source=A0_GPR reg=56 before=008f00 requested=008000",
+            "ESP_PARAM_REGISTER_COMMIT group=33 dispatch=61 event=27641 cycles=1630622950 dsp_frame=3155744 pc=fff97792 reg=56 old=008f00 new=008000 changed=1",
+            "ESP_PARAM_DSP_USE group=33 dispatch=61 commit_event=27641 generation=3 cycles=1630623190 frame=3155745 dsp_pc=07 reg=56 role=mac_right commit_value=008000 used_value=008000 value_match=1"
+          ],
+          "cycle_window": [
+            1630603328,
+            1631755664
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "treble_gain",
+      "action_id": "effect_pilot_19",
+      "original_live_label": "GAIN",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "TREBLE FC=1  GAIN=+1",
+          "dispatch_id": 64,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=36 dispatch=64 event=7 cycles=1660767916 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=36 dispatch=64 event=17 cycles=1660768018 pc=02b81c kind=write region=ram addr=001df4 size=4 before=000071de value=0002b820",
+            "ESP_PARAM_MEM group=36 dispatch=64 event=27 cycles=1660768138 pc=02bb8c kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bb90",
+            "ESP_PARAM_HOST_REQUEST group=36 dispatch=64 event=27646 cycles=1660768586 frame=3211819 pc=fff97792 caller=fff97694 source=A0_GPR reg=65 before=008000 requested=008f00",
+            "ESP_PARAM_REGISTER_COMMIT group=36 dispatch=64 event=27646 cycles=1660768586 dsp_frame=3211819 pc=fff97792 reg=65 old=008000 new=008f00 changed=1",
+            "ESP_PARAM_DSP_USE group=36 dispatch=64 commit_event=27646 generation=2 cycles=1660769128 frame=3211820 dsp_pc=0e reg=65 role=mac_right commit_value=008f00 used_value=008f00 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=36 dispatch=64 event=27647 cycles=1660769970 frame=3211821 pc=fff97792 caller=fff97694 source=A0_GPR reg=66 before=ff8000 requested=ff7100",
+            "ESP_PARAM_REGISTER_COMMIT group=36 dispatch=64 event=27647 cycles=1660769970 dsp_frame=3211821 pc=fff97792 reg=66 old=ff8000 new=ff7100 changed=1",
+            "ESP_PARAM_DSP_USE group=36 dispatch=64 commit_event=27647 generation=2 cycles=1660770230 frame=3211822 dsp_pc=0d reg=66 role=mac_right commit_value=ff7100 used_value=ff7100 value_match=1"
+          ],
+          "cycle_window": [
+            1660748596,
+            1661900914
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "TREBLE FC=1  GAIN=+0",
+          "dispatch_id": 65,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=37 dispatch=65 event=7 cycles=1665123844 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=37 dispatch=65 event=17 cycles=1665123946 pc=02b81c kind=write region=ram addr=001df4 size=4 before=000071de value=0002b820",
+            "ESP_PARAM_MEM group=37 dispatch=65 event=23 cycles=1665124066 pc=02bb8c kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bb90",
+            "ESP_PARAM_HOST_REQUEST group=37 dispatch=65 event=27648 cycles=1665124514 frame=3219921 pc=fff97792 caller=fff97694 source=A0_GPR reg=65 before=008f00 requested=008000",
+            "ESP_PARAM_REGISTER_COMMIT group=37 dispatch=65 event=27648 cycles=1665124514 dsp_frame=3219921 pc=fff97792 reg=65 old=008f00 new=008000 changed=1",
+            "ESP_PARAM_DSP_USE group=37 dispatch=65 commit_event=27648 generation=3 cycles=1665124754 frame=3219922 dsp_pc=0e reg=65 role=mac_right commit_value=008000 used_value=008000 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=37 dispatch=65 event=27649 cycles=1665125898 frame=3219924 pc=fff97792 caller=fff97694 source=A0_GPR reg=66 before=ff7100 requested=ff8000",
+            "ESP_PARAM_REGISTER_COMMIT group=37 dispatch=65 event=27649 cycles=1665125898 dsp_frame=3219924 pc=fff97792 reg=66 old=ff7100 new=ff8000 changed=1",
+            "ESP_PARAM_DSP_USE group=37 dispatch=65 commit_event=27649 generation=3 cycles=1665126378 frame=3219925 dsp_pc=0d reg=66 role=mac_right commit_value=ff8000 used_value=ff8000 value_match=1"
+          ],
+          "cycle_window": [
+            1665104802,
+            1666257216
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "lr_lfo_phase",
+      "action_id": "effect_pilot_8",
+      "original_live_label": "L/R LFO",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "L/R LFO=IN-PHASE",
+          "dispatch_id": 42,
+          "selector_hex": "16",
+          "selector_table_target": "fff9788a",
+          "handler_target": "f9788a",
+          "events": [
+            "ESP_PARAM_MEM group=14 dispatch=42 event=7 cycles=1471134874 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=14 dispatch=42 event=17 cycles=1471134954 pc=f97896 kind=write region=ram addr=001df0 size=4 before=00000014 value=fff9789a",
+            "ESP_PARAM_HOST_REQUEST group=14 dispatch=42 event=27620 cycles=1471135418 frame=2859078 pc=fff97792 caller=fff97694 source=A0_GPR reg=91 before=000000 requested=010101",
+            "ESP_PARAM_REGISTER_COMMIT group=14 dispatch=42 event=27620 cycles=1471135418 dsp_frame=2859078 pc=fff97792 reg=91 old=000000 new=010101 changed=1",
+            "ESP_PARAM_DSP_USE group=14 dispatch=42 commit_event=27620 generation=2 cycles=1471135504 frame=2859079 dsp_pc=24 reg=91 role=alu_right commit_value=010101 used_value=010101 value_match=1"
+          ],
+          "cycle_window": [
+            1471115092,
+            1472267446
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "L/R LFO=OUT-OF-PHASE",
+          "dispatch_id": 43,
+          "selector_hex": "16",
+          "selector_table_target": "fff9788a",
+          "handler_target": "f9788a",
+          "events": [
+            "ESP_PARAM_MEM group=15 dispatch=43 event=11 cycles=1475491140 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=15 dispatch=43 event=17 cycles=1475491220 pc=f97896 kind=write region=ram addr=001df0 size=4 before=00000014 value=fff9789a",
+            "ESP_PARAM_HOST_REQUEST group=15 dispatch=43 event=27621 cycles=1475491684 frame=2867182 pc=fff97792 caller=fff97694 source=A0_GPR reg=91 before=010101 requested=000000",
+            "ESP_PARAM_REGISTER_COMMIT group=15 dispatch=43 event=27621 cycles=1475491684 dsp_frame=2867182 pc=fff97792 reg=91 old=010101 new=000000 changed=1",
+            "ESP_PARAM_DSP_USE group=15 dispatch=43 commit_event=27621 generation=3 cycles=1475492188 frame=2867183 dsp_pc=24 reg=91 role=alu_right commit_value=000000 used_value=000000 value_match=1"
+          ],
+          "cycle_window": [
+            1475471900,
+            1476624256
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "mod_dst1",
+      "action_id": "effect_pilot_22",
+      "original_live_label": "DST1",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "DST1=BUS2 MIX",
+          "dispatch_id": 68,
+          "selector_hex": "1c",
+          "selector_table_target": "fffb792c",
+          "handler_target": "fb792c",
+          "events": [
+            "ESP_PARAM_MEM group=40 dispatch=68 event=11 cycles=1726906372 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=40 dispatch=68 event=12 cycles=1726906372 pc=fb792c kind=write region=ram addr=001df2 size=2 before=00000014 value=0000b865",
+            "ESP_PARAM_MEM group=40 dispatch=68 event=13 cycles=1726906372 pc=fb792c kind=write region=ram addr=001df0 size=2 before=00000000 value=00000002"
+          ],
+          "cycle_window": [
+            1726883680,
+            1728036096
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "DST1=BUS1 MIX",
+          "dispatch_id": 69,
+          "selector_hex": "1c",
+          "selector_table_target": "fffb792c",
+          "handler_target": "fb792c",
+          "events": [
+            "ESP_PARAM_MEM group=41 dispatch=69 event=11 cycles=1731259296 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=41 dispatch=69 event=12 cycles=1731259296 pc=fb792c kind=write region=ram addr=001df2 size=2 before=00000014 value=0000b865",
+            "ESP_PARAM_MEM group=41 dispatch=69 event=13 cycles=1731259296 pc=fb792c kind=write region=ram addr=001df0 size=2 before=00000000 value=00000002"
+          ],
+          "cycle_window": [
+            1731240216,
+            1732392622
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "mod_dst2",
+      "action_id": "effect_pilot_26",
+      "original_live_label": "DST2",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "DST2=BASS FC",
+          "dispatch_id": 74,
+          "selector_hex": "1d",
+          "selector_table_target": "fffb799c",
+          "handler_target": "fb799c",
+          "events": [
+            "ESP_PARAM_MEM group=46 dispatch=74 event=7 cycles=1810146252 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=46 dispatch=74 event=8 cycles=1810146252 pc=fb799c kind=write region=ram addr=001df2 size=2 before=00000002 value=0000b88d",
+            "ESP_PARAM_MEM group=46 dispatch=74 event=9 cycles=1810146252 pc=fb799c kind=write region=ram addr=001df0 size=2 before=00000000 value=00000002"
+          ],
+          "cycle_window": [
+            1810126302,
+            1811278620
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "DST2=ECHO LEVEL",
+          "dispatch_id": 75,
+          "selector_hex": "1d",
+          "selector_table_target": "fffb799c",
+          "handler_target": "fb799c",
+          "events": [
+            "ESP_PARAM_MEM group=47 dispatch=75 event=11 cycles=1814502402 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=47 dispatch=75 event=12 cycles=1814502402 pc=fb799c kind=write region=ram addr=001df2 size=2 before=00000014 value=0000b88d",
+            "ESP_PARAM_MEM group=47 dispatch=75 event=13 cycles=1814502402 pc=fb799c kind=write region=ram addr=001df0 size=2 before=00000000 value=00000002"
+          ],
+          "cycle_window": [
+            1814483108,
+            1815635476
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "mod_min1",
+      "action_id": "effect_pilot_23",
+      "original_live_label": "MIN1",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "MIN1=1",
+          "dispatch_id": 70,
+          "selector_hex": "00",
+          "selector_table_target": "fff97a84",
+          "handler_target": null,
+          "events": [],
+          "cycle_window": [
+            1744022334,
+            1745174706
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "MIN1=0",
+          "dispatch_id": 71,
+          "selector_hex": "00",
+          "selector_table_target": "fff97a84",
+          "handler_target": null,
+          "events": [],
+          "cycle_window": [
+            1748379120,
+            1749515492
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "mod_min2",
+      "action_id": "effect_pilot_27",
+      "original_live_label": "MIN2",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "MIN2=1",
+          "dispatch_id": 76,
+          "selector_hex": "00",
+          "selector_table_target": "fff97a84",
+          "handler_target": null,
+          "events": [],
+          "cycle_window": [
+            1827265390,
+            1828401796
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "MIN2=0",
+          "dispatch_id": 77,
+          "selector_hex": "00",
+          "selector_table_target": "fff97a84",
+          "handler_target": null,
+          "events": [],
+          "cycle_window": [
+            1831606248,
+            1832758632
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "notch_depth",
+      "action_id": "effect_pilot_7",
+      "original_live_label": "NOTCH DEPTH",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "NOTCH DEPTH=-98",
+          "dispatch_id": 40,
+          "selector_hex": "16",
+          "selector_table_target": "fff9788a",
+          "handler_target": "f9788a",
+          "events": [
+            "ESP_PARAM_MEM group=12 dispatch=40 event=7 cycles=1453914974 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=12 dispatch=40 event=13 cycles=1453915054 pc=f97896 kind=write region=ram addr=001df0 size=4 before=00000014 value=fff9789a",
+            "ESP_PARAM_HOST_REQUEST group=12 dispatch=40 event=27618 cycles=1453915518 frame=2827047 pc=fff97792 caller=fff97694 source=A0_GPR reg=99 before=808080 requested=828282",
+            "ESP_PARAM_REGISTER_COMMIT group=12 dispatch=40 event=27618 cycles=1453915518 dsp_frame=2827047 pc=fff97792 reg=99 old=808080 new=828282 changed=1",
+            "ESP_PARAM_DSP_USE group=12 dispatch=40 commit_event=27618 generation=2 cycles=1453915604 frame=2827048 dsp_pc=46 reg=99 role=alu_operand commit_value=828282 used_value=828282 value_match=1"
+          ],
+          "cycle_window": [
+            1453895490,
+            1455047856
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "NOTCH DEPTH=-99",
+          "dispatch_id": 41,
+          "selector_hex": "16",
+          "selector_table_target": "fff9788a",
+          "handler_target": "f9788a",
+          "events": [
+            "ESP_PARAM_MEM group=13 dispatch=41 event=7 cycles=1458271928 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=13 dispatch=41 event=13 cycles=1458272008 pc=f97896 kind=write region=ram addr=001df0 size=4 before=00000014 value=fff9789a",
+            "ESP_PARAM_HOST_REQUEST group=13 dispatch=41 event=27619 cycles=1458272472 frame=2835152 pc=fff97792 caller=fff97694 source=A0_GPR reg=99 before=828282 requested=818181",
+            "ESP_PARAM_REGISTER_COMMIT group=13 dispatch=41 event=27619 cycles=1458272472 dsp_frame=2835152 pc=fff97792 reg=99 old=828282 new=818181 changed=1",
+            "ESP_PARAM_DSP_USE group=13 dispatch=41 commit_event=27619 generation=3 cycles=1458272910 frame=2835153 dsp_pc=46 reg=99 role=alu_operand commit_value=818181 used_value=818181 value_match=1"
+          ],
+          "cycle_window": [
+            1458252144,
+            1459404536
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "sample_hold_rate",
+      "action_id": "effect_pilot_9",
+      "original_live_label": "SAMPLE/HOLD RATE",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "SAMPLE/HOLD RATE=1",
+          "dispatch_id": 44,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=16 dispatch=44 event=7 cycles=1488353302 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=16 dispatch=44 event=17 cycles=1488353404 pc=02b750 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b754",
+            "ESP_PARAM_MEM group=16 dispatch=44 event=23 cycles=1488353470 pc=02bafe kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bb02",
+            "ESP_PARAM_HOST_REQUEST group=16 dispatch=44 event=27622 cycles=1488353948 frame=2891107 pc=fff97792 caller=fff97694 source=A0_GPR reg=98 before=7fffff requested=000005",
+            "ESP_PARAM_REGISTER_COMMIT group=16 dispatch=44 event=27622 cycles=1488353948 dsp_frame=2891107 pc=fff97792 reg=98 old=7fffff new=000005 changed=1",
+            "ESP_PARAM_DSP_USE group=16 dispatch=44 commit_event=27622 generation=2 cycles=1488354266 frame=2891108 dsp_pc=21 reg=98 role=alu_right commit_value=000005 used_value=000005 value_match=1"
+          ],
+          "cycle_window": [
+            1488333960,
+            1489486320
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "SAMPLE/HOLD RATE=0",
+          "dispatch_id": 45,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=17 dispatch=45 event=7 cycles=1492710168 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=17 dispatch=45 event=17 cycles=1492710270 pc=02b750 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b754",
+            "ESP_PARAM_MEM group=17 dispatch=45 event=23 cycles=1492710380 pc=02bafe kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bb02",
+            "ESP_PARAM_HOST_REQUEST group=17 dispatch=45 event=27623 cycles=1492710842 frame=2899211 pc=fff97792 caller=fff97694 source=A0_GPR reg=98 before=000005 requested=7fffff",
+            "ESP_PARAM_REGISTER_COMMIT group=17 dispatch=45 event=27623 cycles=1492710842 dsp_frame=2899211 pc=fff97792 reg=98 old=000005 new=7fffff changed=1",
+            "ESP_PARAM_DSP_USE group=17 dispatch=45 commit_event=27623 generation=3 cycles=1492711006 frame=2899212 dsp_pc=21 reg=98 role=alu_right commit_value=7fffff used_value=7fffff value_match=1"
+          ],
+          "cycle_window": [
+            1492691050,
+            1493843552
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "treble_fc",
+      "action_id": "effect_pilot_18",
+      "original_live_label": "TREBLE FC",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "TREBLE FC=2  GAIN=+0",
+          "dispatch_id": 62,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=34 dispatch=62 event=7 cycles=1643516598 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=34 dispatch=62 event=17 cycles=1643516700 pc=02b7f6 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7fa",
+            "ESP_PARAM_MEM group=34 dispatch=62 event=20 cycles=1643516734 pc=02bc5c kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bc5e",
+            "ESP_PARAM_HOST_REQUEST group=34 dispatch=62 event=27642 cycles=1643517338 frame=3179729 pc=fff97792 caller=fff97694 source=A0_GPR reg=67 before=677995 requested=52d1d1",
+            "ESP_PARAM_REGISTER_COMMIT group=34 dispatch=62 event=27642 cycles=1643517338 dsp_frame=3179729 pc=fff97792 reg=67 old=677995 new=52d1d1 changed=1",
+            "ESP_PARAM_DSP_USE group=34 dispatch=62 commit_event=27642 generation=2 cycles=1643517598 frame=3179730 dsp_pc=0c reg=67 role=mac_right commit_value=52d1d1 used_value=52d1d1 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=34 dispatch=62 event=27643 cycles=1643521104 frame=3179736 pc=fff97792 caller=fff97694 source=A0_GPR reg=68 before=98866b requested=ad2e2f",
+            "ESP_PARAM_REGISTER_COMMIT group=34 dispatch=62 event=27643 cycles=1643521104 dsp_frame=3179736 pc=fff97792 reg=68 old=98866b new=ad2e2f changed=1",
+            "ESP_PARAM_DSP_USE group=34 dispatch=62 commit_event=27643 generation=2 cycles=1643521312 frame=3179737 dsp_pc=0b reg=68 role=mac_right commit_value=ad2e2f used_value=ad2e2f value_match=1"
+          ],
+          "cycle_window": [
+            1643497088,
+            1644649380
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "TREBLE FC=1  GAIN=+0",
+          "dispatch_id": 63,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=35 dispatch=63 event=7 cycles=1647873304 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=35 dispatch=63 event=17 cycles=1647873406 pc=02b7f6 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b7fa",
+            "ESP_PARAM_MEM group=35 dispatch=63 event=20 cycles=1647873440 pc=02bc5c kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bc5e",
+            "ESP_PARAM_HOST_REQUEST group=35 dispatch=63 event=27644 cycles=1647874044 frame=3187833 pc=fff97792 caller=fff97694 source=A0_GPR reg=67 before=52d1d1 requested=677995",
+            "ESP_PARAM_REGISTER_COMMIT group=35 dispatch=63 event=27644 cycles=1647874044 dsp_frame=3187833 pc=fff97792 reg=67 old=52d1d1 new=677995 changed=1",
+            "ESP_PARAM_DSP_USE group=35 dispatch=63 commit_event=27644 generation=3 cycles=1647874252 frame=3187834 dsp_pc=0c reg=67 role=mac_right commit_value=677995 used_value=677995 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=35 dispatch=63 event=27645 cycles=1647876464 frame=3187838 pc=fff97792 caller=fff97694 source=A0_GPR reg=68 before=ad2e2f requested=98866b",
+            "ESP_PARAM_REGISTER_COMMIT group=35 dispatch=63 event=27645 cycles=1647876464 dsp_frame=3187838 pc=fff97792 reg=68 old=ad2e2f new=98866b changed=1",
+            "ESP_PARAM_DSP_USE group=35 dispatch=63 commit_event=27645 generation=3 cycles=1647876932 frame=3187839 dsp_pc=0b reg=68 role=mac_right commit_value=98866b used_value=98866b value_match=1"
+          ],
+          "cycle_window": [
+            1647853364,
+            1649005826
+          ]
+        }
+      ]
+    },
+    {
+      "control_id": "width",
+      "action_id": "effect_pilot_4",
+      "original_live_label": "WIDTH",
+      "observations": [
+        {
+          "direction": "up",
+          "display_after": "FLANGERATE=31 WIDTH=5",
+          "dispatch_id": 34,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=6 dispatch=34 event=7 cycles=1402305356 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=6 dispatch=34 event=21 cycles=1402305458 pc=02b6f2 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b6f6",
+            "ESP_PARAM_MEM group=6 dispatch=34 event=24 cycles=1402305492 pc=02bb2c kind=write region=ram addr=001df0 size=4 before=0002b600 value=0002bb30",
+            "ESP_PARAM_HOST_REQUEST group=6 dispatch=34 event=27604 cycles=1402306080 frame=2731048 pc=fff97792 caller=fff97694 source=A0_GPR reg=8d before=002900 requested=003900",
+            "ESP_PARAM_REGISTER_COMMIT group=6 dispatch=34 event=27604 cycles=1402306080 dsp_frame=2731048 pc=fff97792 reg=8d old=002900 new=003900 changed=1",
+            "ESP_PARAM_DSP_USE group=6 dispatch=34 commit_event=27604 generation=3 cycles=1402306548 frame=2731049 dsp_pc=1e reg=8d role=alu_operand commit_value=003900 used_value=003900 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=6 dispatch=34 event=27605 cycles=1402308604 frame=2731052 pc=fff97792 caller=fff97694 source=A0_GPR reg=6a before=003800 requested=004800",
+            "ESP_PARAM_REGISTER_COMMIT group=6 dispatch=34 event=27605 cycles=1402308604 dsp_frame=2731052 pc=fff97792 reg=6a old=003800 new=004800 changed=1",
+            "ESP_PARAM_DSP_USE group=6 dispatch=34 commit_event=27605 generation=3 cycles=1402308690 frame=2731053 dsp_pc=27 reg=6a role=alu_right commit_value=004800 used_value=004800 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=6 dispatch=34 event=27606 cycles=1402311408 frame=2731058 pc=fff97792 caller=fff97694 source=A0_GPR reg=6b before=e35500 requested=e36500",
+            "ESP_PARAM_REGISTER_COMMIT group=6 dispatch=34 event=27606 cycles=1402311408 dsp_frame=2731058 pc=fff97792 reg=6b old=e35500 new=e36500 changed=1",
+            "ESP_PARAM_DSP_USE group=6 dispatch=34 commit_event=27606 generation=3 cycles=1402311912 frame=2731059 dsp_pc=2a reg=6b role=alu_right commit_value=e36500 used_value=e36500 value_match=1"
+          ],
+          "cycle_window": [
+            1402285526,
+            1403437932
+          ]
+        },
+        {
+          "direction": "down",
+          "display_after": "FLANGERATE=31 WIDTH=4",
+          "dispatch_id": 35,
+          "selector_hex": "09",
+          "selector_table_target": "fff97a0a",
+          "handler_target": "f97a0a",
+          "events": [
+            "ESP_PARAM_MEM group=7 dispatch=35 event=7 cycles=1406661994 pc=0071dc kind=write region=ram addr=001df4 size=4 before=0002b600 value=000071de",
+            "ESP_PARAM_MEM group=7 dispatch=35 event=17 cycles=1406662096 pc=02b6f2 kind=write region=ram addr=001df4 size=4 before=000071de value=0002b6f6",
+            "ESP_PARAM_MEM group=7 dispatch=35 event=20 cycles=1406662130 pc=02bb2c kind=write region=ram addr=001df0 size=4 before=00000014 value=0002bb30",
+            "ESP_PARAM_HOST_REQUEST group=7 dispatch=35 event=27607 cycles=1406662718 frame=2739152 pc=fff97792 caller=fff97694 source=A0_GPR reg=8d before=003900 requested=003100",
+            "ESP_PARAM_REGISTER_COMMIT group=7 dispatch=35 event=27607 cycles=1406662718 dsp_frame=2739152 pc=fff97792 reg=8d old=003900 new=003100 changed=1",
+            "ESP_PARAM_DSP_USE group=7 dispatch=35 commit_event=27607 generation=4 cycles=1406663232 frame=2739153 dsp_pc=1e reg=8d role=alu_operand commit_value=003100 used_value=003100 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=7 dispatch=35 event=27608 cycles=1406666574 frame=2739159 pc=fff97792 caller=fff97694 source=A0_GPR reg=6a before=004800 requested=004000",
+            "ESP_PARAM_REGISTER_COMMIT group=7 dispatch=35 event=27608 cycles=1406666574 dsp_frame=2739159 pc=fff97792 reg=6a old=004800 new=004000 changed=1",
+            "ESP_PARAM_DSP_USE group=7 dispatch=35 commit_event=27608 generation=4 cycles=1406667004 frame=2739160 dsp_pc=27 reg=6a role=alu_right commit_value=004000 used_value=004000 value_match=1",
+            "ESP_PARAM_HOST_REQUEST group=7 dispatch=35 event=27609 cycles=1406668078 frame=2739162 pc=fff97792 caller=fff97694 source=A0_GPR reg=6b before=e36500 requested=e35d00",
+            "ESP_PARAM_REGISTER_COMMIT group=7 dispatch=35 event=27609 cycles=1406668078 dsp_frame=2739162 pc=fff97792 reg=6b old=e36500 new=e35d00 changed=1",
+            "ESP_PARAM_DSP_USE group=7 dispatch=35 commit_event=27609 generation=4 cycles=1406668620 frame=2739163 dsp_pc=2a reg=6b role=alu_right commit_value=e35d00 used_value=e35d00 value_match=1"
+          ],
+          "cycle_window": [
+            1406642324,
+            1407794700
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "fully_recovered_full_range_mappings": 0,
+    "partially_observed_controls": 22,
+    "unprobed_controls": [
+      "bus1_mix",
+      "eq_trim",
+      "mod_max1",
+      "mod_max2",
+      "mod_src1",
+      "mod_src2"
+    ],
+    "unprobed_count": 6,
+    "note": "All 22 observed controls remain partial: none has a fully recovered display-to-raw formula across the legal domain."
+  }
+}
