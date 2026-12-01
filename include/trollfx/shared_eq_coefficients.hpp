@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Evidence e60cfd7; independently reproduced all 88 observations.
 // Mid interpolation original nodes and integer truncation: 34/34 observations.
-// Bass node rounding inferred; full Q table recovered in 73884c5.
+// Bass and treble tables recovered from original memory in 408a2b3; full Q table in 73884c5.
 #pragma once
 #include <array>
 #include <cmath>
@@ -30,11 +30,14 @@ inline std::uint32_t mid(int f) noexcept {
 }
 inline std::uint32_t bass(int f) noexcept {
     if(f<0)f=0;if(f>1000)f=1000;
-    for(auto a:kBass)if(a.hz==f)return word(a.value);
-    if(f<256)return word(int(std::ceil(8388508.0+(7947066.0-8388508.0)*f/256.0)));
-    const int lo=f/256*256;
-    const double a=bass_node(lo),b=bass_node(lo+256);
-    return word(int(std::lround(a+(b-a)*(f-lo)/256.0)));
+    constexpr std::array<int,5> nodes{{8388508,7947066,7527572,7127946,6746265}};
+    const unsigned i=unsigned(f/256);
+    return word(nodes[i]+int((std::int64_t(nodes[i+1])-nodes[i])*(f&255)/256));
+}
+inline std::uint32_t treble(int khz) noexcept {
+    if(khz<1)khz=1;if(khz>15)khz=15;
+    constexpr std::array<int,15> nodes{{6781333,5427665,4247687,3187874,2210102,1285436,390314,-496025,-1393540,-2323215,-3309098,-4380986,-5578445,-6957435,-8378074}};
+    return word(nodes[unsigned(khz-1)]);
 }
 // Direct original Q table, display 1..18, raw index display-1.
 inline constexpr bool q_observed(int q,std::uint32_t& out) noexcept {
