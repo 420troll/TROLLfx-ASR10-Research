@@ -129,7 +129,7 @@ public:
                 nullptr, 0.0, 1.0, 0.0, 1, ParameterInfo::kCanAutomate));
         }
 
-        auto* variation = new StringListParameter(STR16("Var"), kVariation);
+        auto* variation = new StringListParameter(STR16("Var"), kVariation, nullptr, ParameterInfo::kCanAutomate | ParameterInfo::kIsList);
         for (const auto* title : trollfx::es5510::rom10::kVariationNames) {
             String128 name;
             UString(name, 128).fromAscii(title);
@@ -172,6 +172,7 @@ public:
 
     tresult PLUGIN_API process(ProcessData& data) SMTG_OVERRIDE {
         applyParameterChanges(data.inputParameterChanges);
+        publishVariationValues(data.outputParameterChanges);
         if (data.numSamples <= 0 || data.numOutputs < 1 || !data.outputs[0].channelBuffers32)
             return kResultOk;
         if (data.outputs[0].numChannels < 2) return kResultOk;
@@ -263,7 +264,26 @@ public:
     REFCOUNT_METHODS(SingleComponentEffect)
 
 private:
+    // A preset recall changes multiple parameters without a host input edit.
+    // Return the final normalized values through the host-owned output queues.
+    // Never call UI-thread restartComponent/performEdit from process().
+    void publishVariationValues(IParameterChanges* changes) noexcept {
+        if (!variation_publish_pending_ || !changes) return;
+        bool complete=true;
+        for (std::size_t i=0;i<std::size(kMappings);++i) {
+            const auto id=mapped_id(i);
+            const auto* p=parameters.getParameter(id);
+            if (!p) { complete=false; continue; }
+            int32 queueIndex=0, pointIndex=0;
+            auto* queue=changes->addParameterData(id,queueIndex);
+            if (!queue || queue->addPoint(0,p->toNormalized(variations_.current()[i]),pointIndex)!=kResultOk)
+                complete=false;
+        }
+        variation_publish_pending_=!complete;
+    }
+
     void recallVariation() noexcept {
+        variation_publish_pending_=true;
         for (std::size_t i=0;i<std::size(kMappings);++i) {
             const auto id=mapped_id(i);
             const auto value=variations_.current()[i];
@@ -325,6 +345,7 @@ private:
     }
 
     trollfx::es5510::rom10::Rom10VariationBuffers variations_{trollfx::es5510::rom10::kVariationDefaults};
+    bool variation_publish_pending_=false;
     double sampleRate_ = 48000.0;
     uint32 latencySamples_ = 2;
     std::atomic<bool> bypass_{false};
@@ -336,6 +357,6 @@ private:
 BEGIN_FACTORY_DEF("TROLLfx", "https://trollfx.audio", "support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kPluginUID), PClassInfo::kManyInstances,
         kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL V0.5", 0,
-        Steinberg::Vst::PlugType::kFx, "0.5.0", kVstVersionString,
+        Steinberg::Vst::PlugType::kFx, "0.5.1", kVstVersionString,
         Rom10Effect::createInstance)
 END_FACTORY
