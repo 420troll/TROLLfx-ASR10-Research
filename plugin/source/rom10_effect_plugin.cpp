@@ -30,29 +30,29 @@ constexpr ParamID kInputSoloBase = kInputSendBase + 3;
 constexpr std::array<std::uint8_t, 3> kInputBusSerialPorts{{0, 2, 3}};
 
 const FactoryMappedParameter kMappings[] = {
-    {"hi_freq_damping", "HI FREQ DAMPING", "", 0, 99, 1, nullptr, 0,
+    {"hi_freq_damping", "R HF Damp", "", 0, 99, 1, nullptr, 0,
         &trollfx::es5510::rom10::encode_hi_freq_damping},
-    {"reverb_detune_rate", "REVERB DETUNE RATE", "", 0, 99, 36, nullptr, 0,
+    {"reverb_detune_rate", "R Det Rate", "", 0, 99, 36, nullptr, 0,
         &trollfx::es5510::rom10::encode_reverb_detune_rate},
-    {"reverb_detune_amount", "REVERB DETUNE AMT", "", 0, 99, 12, nullptr, 0,
+    {"reverb_detune_amount", "R Det Amt", "", 0, 99, 12, nullptr, 0,
         &trollfx::es5510::rom10::encode_reverb_detune_amount},
-    {"chorus_rate", "CHORUS RATE", "", 0, 99, 10, nullptr, 0,
+    {"chorus_rate", "C Rate", "", 0, 99, 10, nullptr, 0,
         &trollfx::es5510::rom10::encode_chorus_rate},
-    {"chorus_amount", "CHORUS AMT", "", 0, 99, 28, nullptr, 0,
+    {"chorus_amount", "C Amt", "", 0, 99, 28, nullptr, 0,
         &trollfx::es5510::rom10::encode_chorus_amount},
-    {"bus1_rev_after_chor", "BUS1 REV AFTER CHOR", "", 0, 99, 25, nullptr, 0,
+    {"bus1_rev_after_chor", "B1 R Mix", "", 0, 99, 25, nullptr, 0,
         &trollfx::es5510::rom10::encode_bus1_reverb_after_chorus},
-    {"bus2_reverb_mix", "BUS2 REVERB MIX", "", 0, 99, 25, nullptr, 0,
+    {"bus2_reverb_mix", "B2 R Mix", "", 0, 99, 25, nullptr, 0,
         &trollfx::es5510::rom10::encode_bus2_reverb_mix},
-    {"bus3_ddl_mix", "BUS3 DDL MIX", "", 0, 99, 25, nullptr, 0,
+    {"bus3_ddl_mix", "B3 D Mix", "", 0, 99, 25, nullptr, 0,
         &trollfx::es5510::rom10::encode_bus3_ddl_mix},
-    {"chorus_mix", "CHORUS MIX", "", 0, 99, 50, nullptr, 0,
+    {"chorus_mix", "C Mix", "", 0, 99, 50, nullptr, 0,
         &trollfx::es5510::rom10::encode_chorus_mix},
-    {"ddl_time_l_ms", "DDL TIME L", "ms", 0, 1500, 100, nullptr, 0,
+    {"ddl_time_l_ms", "D Time L", "ms", 0, 1500, 100, nullptr, 0,
         &trollfx::es5510::rom10::encode_ddl_time_l},
-    {"ddl_time_r_ms", "DDL TIME R", "ms", 0, 1500, 200, nullptr, 0,
+    {"ddl_time_r_ms", "D Time R", "ms", 0, 1500, 200, nullptr, 0,
         &trollfx::es5510::rom10::encode_ddl_time_r},
-    {"chorus_feedback", "CHORUS FEEDBACK", "", -99, 99, 0, nullptr, 0,
+    {"chorus_feedback", "C FB", "", -99, 99, 0, nullptr, 0,
         nullptr, &trollfx::es5510::rom10::encode_chorus_feedback_transition},
 };
 
@@ -61,7 +61,7 @@ const FactoryEffectIdentity kIdentity{
     89, 88, 29761.895, 1, {72, 2, 1, true}
 };
 
-const FUID kPluginUID(0x8D21B962, 0x7C054F62, 0xA91E2710, 0x10C4D734);
+const FUID kPluginUID(0x8D21B963, 0x7C054F62, 0xA91E2710, 0x10C4D735);
 
 class Rom10Effect final : public SingleComponentEffect {
 public:
@@ -95,8 +95,8 @@ public:
             parameters.addParameter(parameter);
         }
         static constexpr const char* kSendNames[] = {
-            "BUS1 Input Level", "BUS2 Input Level", "BUS3 Input Level"};
-        static constexpr const char* kSoloNames[] = {"BUS1 Solo", "BUS2 Solo", "BUS3 Solo"};
+            "B1 In", "B2 In", "B3 In"};
+        static constexpr const char* kSoloNames[] = {"B1 Solo", "B2 Solo", "B3 Solo"};
         for (int32 bus = 0; bus < 3; ++bus) {
             String128 name;
             UString(name, 128).fromAscii(kSendNames[bus]);
@@ -124,7 +124,9 @@ public:
         if (!provider_ || !provider_->package() ||
             !controller_.prepare(*provider_->package(), setup.sampleRate)) return kResultFalse;
         latencySamples_ = static_cast<uint32>(std::ceil(setup.sampleRate / kIdentity.factory_rate_hz) + 1.0);
-        controller_.setMix(static_cast<float>(parameters.getParameter(kHostMix)->toPlain(0.35)));
+        // Reapply the saved/current host values after preparation, not factory Mix.
+        for (int32 id = 0; id < kParameterCount; ++id)
+            applyParameter(static_cast<ParamID>(id), getParamNormalized(static_cast<ParamID>(id)));
         return SingleComponentEffect::setupProcessing(setup);
     }
 
@@ -233,8 +235,14 @@ private:
             if (!queue || queue->getPointCount() <= 0) continue;
             int32 offset = 0;
             ParamValue value = 0.0;
-            if (queue->getPoint(queue->getPointCount() - 1, offset, value) == kResultOk)
-                applyParameter(queue->getParameterId(), value);
+            if (queue->getPoint(queue->getPointCount() - 1, offset, value) == kResultOk &&
+                std::isfinite(value)) {
+                const auto id = queue->getParameterId();
+                if (id >= static_cast<ParamID>(kParameterCount)) continue;
+                value = std::clamp(value, 0.0, 1.0);
+                setParamNormalized(id, value);
+                applyParameter(id, value);
+            }
         }
     }
 
@@ -248,7 +256,7 @@ private:
 
 BEGIN_FACTORY_DEF("TROLLfx", "https://trollfx.audio", "support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kPluginUID), PClassInfo::kManyInstances,
-        kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL V0.3", 0,
-        Steinberg::Vst::PlugType::kFx, "0.3.0", kVstVersionString,
+        kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL V0.4", 0,
+        Steinberg::Vst::PlugType::kFx, "0.4.0", kVstVersionString,
         Rom10Effect::createInstance)
 END_FACTORY
