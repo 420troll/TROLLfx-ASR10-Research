@@ -9,6 +9,7 @@
 #include "trollfx/factory_program_controller.hpp"
 #include "trollfx/rom10_factory_mapped_handlers.hpp"
 #include "trollfx/rom10_decay_feedback_preview.hpp"
+#include "trollfx/rom10_variation_modulation.hpp"
 #include "FactoryPackageProvider.h"
 
 #include <algorithm>
@@ -24,8 +25,10 @@ using namespace Steinberg::Vst;
 using trollfx::es5510::FactoryMappedParameter;
 
 enum : ParamID { kHostMix = 0, kBypass = 1, kMappedBase = 2 };
-constexpr int32 kParameterCount = 23;
-constexpr int32 kStateMagic = 0x52313031; // R101
+constexpr int32 kParameterCount = 24;
+constexpr ParamID kVariation = 23;
+constexpr int32 kStateMagic = 0x52313035; // R105
+constexpr int32 kLegacyMagic = 0x52313031; // V0.4
 constexpr ParamID kInputSendBase = kMappedBase + 12;
 constexpr ParamID kInputSoloBase = kInputSendBase + 3;
 constexpr ParamID kNewMappedBase = 20;
@@ -75,7 +78,7 @@ const FactoryEffectIdentity kIdentity{
     89, 88, 29761.895, 1, {72, 2, 1, true}
 };
 
-const FUID kPluginUID(0x8D21B963, 0x7C054F62, 0xA91E2710, 0x10C4D735);
+const FUID kPluginUID(0x8D21B964, 0x7C054F62, 0xA91E2710, 0x10C4D736);
 
 class Rom10Effect final : public SingleComponentEffect {
 public:
@@ -126,6 +129,13 @@ public:
                 nullptr, 0.0, 1.0, 0.0, 1, ParameterInfo::kCanAutomate));
         }
 
+        auto* variation = new StringListParameter(STR16("Var"), kVariation);
+        for (const auto* title : trollfx::es5510::rom10::kVariationNames) {
+            String128 name;
+            UString(name, 128).fromAscii(title);
+            variation->appendString(name);
+        }
+        parameters.addParameter(variation);
         provider_ = std::make_unique<FactoryPackageProvider>(kIdentity);
         if (!provider_->package() || !controller_.prepare(*provider_->package(), sampleRate_))
             return kResultFalse;
@@ -139,8 +149,11 @@ public:
             !controller_.prepare(*provider_->package(), setup.sampleRate)) return kResultFalse;
         latencySamples_ = static_cast<uint32>(std::ceil(setup.sampleRate / kIdentity.factory_rate_hz) + 1.0);
         // Reapply the saved/current host values after preparation, not factory Mix.
-        for (int32 id = 0; id < kParameterCount; ++id)
-            applyParameter(static_cast<ParamID>(id), getParamNormalized(static_cast<ParamID>(id)));
+        for (int32 id = 0; id < static_cast<int32>(kVariation); ++id)
+            if (id==kHostMix || id==kBypass ||
+                (id>=static_cast<int32>(kInputSendBase) && id<static_cast<int32>(kNewMappedBase)))
+                applyParameter(static_cast<ParamID>(id), getParamNormalized(static_cast<ParamID>(id)));
+        recallVariation();
         return SingleComponentEffect::setupProcessing(setup);
     }
 
@@ -190,23 +203,54 @@ public:
     tresult PLUGIN_API getState(IBStream* state) SMTG_OVERRIDE {
         IBStreamer stream(state, kLittleEndian);
         if (!stream.writeInt32(kStateMagic) || !stream.writeInt32(kParameterCount)) return kResultFalse;
-        for (int32 id = 0; id < kParameterCount; ++id)
+        for (int32 id = 0; id < static_cast<int32>(kVariation); ++id)
             if (!stream.writeDouble(getParamNormalized(static_cast<ParamID>(id)))) return kResultFalse;
+        if (!stream.writeDouble(static_cast<double>(variations_.active()) / 3.0)) return kResultFalse;
+        for (std::size_t v=0; v<4; ++v)
+            for (const int value : variations_.row(v))
+                if (!stream.writeInt32(value)) return kResultFalse;
         return kResultOk;
     }
 
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE {
         IBStreamer stream(state, kLittleEndian);
         int32 magic = 0, count = 0;
-        if (!stream.readInt32(magic) || magic != kStateMagic || !stream.readInt32(count) ||
-            count != kParameterCount) return kResultFalse;
-        for (int32 id = 0; id < kParameterCount; ++id) {
-            double normalized = 0.0;
-            if (!stream.readDouble(normalized)) return kResultFalse;
-            normalized = std::clamp(normalized, 0.0, 1.0);
-            setParamNormalized(static_cast<ParamID>(id), normalized);
-            applyParameter(static_cast<ParamID>(id), normalized);
+        if (!stream.readInt32(magic) || !stream.readInt32(count)) return kResultFalse;
+        const bool legacy = magic == kLegacyMagic && count == 23;
+        if (!legacy && (magic != kStateMagic || count != kParameterCount)) return kResultFalse;
+        std::array<double,kParameterCount> values{};
+        for (int32 id=0; id<count; ++id) {
+            if (!stream.readDouble(values[id]) || !std::isfinite(values[id])) return kResultFalse;
+            values[id]=std::clamp(values[id],0.0,1.0);
         }
+        auto rows=trollfx::es5510::rom10::kVariationDefaults;
+        const auto active=legacy ? std::size_t{0} :
+            static_cast<std::size_t>(std::llround(values[kVariation]*3.0));
+        if (!legacy) {
+            for (auto& row:rows) for (std::size_t i=0;i<row.size();++i) {
+                int32 value=0;
+                if (!stream.readInt32(value) || value<kMappings[i].minimum ||
+                    value>kMappings[i].maximum) return kResultFalse;
+                row[i]=value;
+            }
+        } else {
+            for (std::size_t i=0;i<std::size(kMappings);++i) {
+                const auto* p=parameters.getParameter(mapped_id(i));
+                if (!p) return kResultFalse;
+                rows[0][i]=static_cast<int>(std::llround(p->toPlain(values[mapped_id(i)])));
+            }
+        }
+        if (!variations_.restore(rows,active)) return kResultFalse;
+        for (int32 id=0;id<static_cast<int32>(kVariation);++id) {
+            // Restore host controls separately; effect edit buffers are authoritative.
+            if (id==kHostMix || id==kBypass ||
+                (id>=static_cast<int32>(kInputSendBase) && id<static_cast<int32>(kNewMappedBase))) {
+                setParamNormalized(static_cast<ParamID>(id),values[id]);
+                applyParameter(static_cast<ParamID>(id),values[id]);
+            }
+        }
+        setParamNormalized(kVariation,static_cast<double>(active)/3.0);
+        recallVariation();
         return kResultOk;
     }
 
@@ -219,8 +263,21 @@ public:
     REFCOUNT_METHODS(SingleComponentEffect)
 
 private:
+    void recallVariation() noexcept {
+        for (std::size_t i=0;i<std::size(kMappings);++i) {
+            const auto id=mapped_id(i);
+            const auto value=variations_.current()[i];
+            const auto* p=parameters.getParameter(id);
+            if (p) setParamNormalized(id,p->toNormalized(value));
+            controller_.setParameter(kMappings[i].id,value);
+        }
+    }
+
     void applyParameter(ParamID id, ParamValue normalized) noexcept {
-        if (id == kHostMix) {
+        if (id == kVariation) {
+            const auto next=static_cast<std::size_t>(std::llround(normalized*3.0));
+            if (next!=variations_.active() && variations_.select(next)) recallVariation();
+        } else if (id == kHostMix) {
             const auto* parameter = parameters.getParameter(kHostMix);
             if (parameter) controller_.setMix(static_cast<float>(parameter->toPlain(normalized)));
         } else if (id == kBypass) {
@@ -241,12 +298,15 @@ private:
             const auto* parameter = parameters.getParameter(id);
             if (!parameter) return;
             const auto value = static_cast<std::int32_t>(std::llround(parameter->toPlain(normalized)));
+            variations_.edit(index,value);
             controller_.setParameter(kMappings[index].id, value);
         }
     }
 
     void applyParameterChanges(IParameterChanges* changes) noexcept {
         if (!changes) return;
+        // Recall variation first, then apply explicit same-block host edits.
+        for (int pass=0;pass<2;++pass)
         for (int32 i = 0; i < changes->getParameterCount(); ++i) {
             auto* queue = changes->getParameterData(i);
             if (!queue || queue->getPointCount() <= 0) continue;
@@ -255,7 +315,8 @@ private:
             if (queue->getPoint(queue->getPointCount() - 1, offset, value) == kResultOk &&
                 std::isfinite(value)) {
                 const auto id = queue->getParameterId();
-                if (id >= static_cast<ParamID>(kParameterCount)) continue;
+                if (id >= static_cast<ParamID>(kParameterCount) ||
+                    ((id==kVariation)!=(pass==0))) continue;
                 value = std::clamp(value, 0.0, 1.0);
                 setParamNormalized(id, value);
                 applyParameter(id, value);
@@ -263,6 +324,7 @@ private:
         }
     }
 
+    trollfx::es5510::rom10::Rom10VariationBuffers variations_{trollfx::es5510::rom10::kVariationDefaults};
     double sampleRate_ = 48000.0;
     uint32 latencySamples_ = 2;
     std::atomic<bool> bypass_{false};
@@ -273,7 +335,7 @@ private:
 
 BEGIN_FACTORY_DEF("TROLLfx", "https://trollfx.audio", "support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kPluginUID), PClassInfo::kManyInstances,
-        kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL V0.4", 0,
-        Steinberg::Vst::PlugType::kFx, "0.4.0", kVstVersionString,
+        kVstAudioEffectClass, "TROLLfx ASR-10 CHOR+REV+DDL V0.5", 0,
+        Steinberg::Vst::PlugType::kFx, "0.5.0", kVstVersionString,
         Rom10Effect::createInstance)
 END_FACTORY
