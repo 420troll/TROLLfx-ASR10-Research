@@ -1,0 +1,3991 @@
+{
+  "schema": "trollfx-batch04-eq-filter-family-audit-v1",
+  "source_ref": "0f0953e",
+  "scope": "All isolated selector09 EQ frequency and Q complementary pair observations across listed ROMs; previous treble family not repeated. Lowpass guitar and one-pole filter observations also audited.",
+  "sample_rate_candidate": 29761.904761904763,
+  "scale": 8388608,
+  "counts": {
+    "q": {
+      "captured": 34,
+      "distinct": 30,
+      "exact": 34,
+      "max_error": 0,
+      "all_dsp": true,
+      "roms": [
+        28,
+        29,
+        30,
+        46,
+        47,
+        49
+      ]
+    },
+    "mid": {
+      "captured": 34,
+      "distinct": 30,
+      "exact": 4,
+      "max_error": 13,
+      "all_dsp": true,
+      "roms": [
+        28,
+        29,
+        30,
+        46,
+        47,
+        49
+      ]
+    },
+    "bass": {
+      "captured": 20,
+      "distinct": 15,
+      "exact": 20,
+      "max_error": 0,
+      "all_dsp": true,
+      "roms": [
+        33,
+        34,
+        35,
+        36,
+        42,
+        45,
+        47,
+        49
+      ]
+    }
+  },
+  "families": {
+    "q": {
+      "observed_table": {
+        "1": 262144,
+        "2": 1048576,
+        "3": 4194304,
+        "4": 7340032,
+        "5": 7471104,
+        "6": 7602176,
+        "7": 7733248
+      },
+      "domain_catalog": [
+        1,
+        18
+      ],
+      "status": "Exact coefficient map only Q=1..7 observed; all second writes modular negation. Do not extend linear region blindly to Q=18."
+    },
+    "mid": {
+      "equation": "C(f)=linear_interpolate(-2^23*cos(2*pi*node_hz/(10000000/336)), grid=256 Hz, at f); round to nearest signed integer; second=-first mod 2^24",
+      "status": "Near-exact candidate, not exact original table. All observed values reproduced within 13 LSB. Prefer original anchor override; actual table node rounding/approximation pending local evidence.",
+      "max_error": 13
+    },
+    "bass": {
+      "equation": "Linear interpolation on 256 Hz nodes of 2^23*(1-tan(pi*f/Fs))/(1+tan(pi*f/Fs)). First segment endpoints fitted from measured points; for higher segments use calculated nodes, not recovered original table.",
+      "first_segment_best_fit": {
+        "a": 8388508,
+        "b": 7947066,
+        "mode": "ceil",
+        "n": 14
+      },
+      "other_equally_good_fits": [
+        {
+          "a": 8388508,
+          "b": 7947066,
+          "mode": "ceil",
+          "n": 14
+        },
+        {
+          "a": 8388508,
+          "b": 7947067,
+          "mode": "round",
+          "n": 14
+        },
+        {
+          "a": 8388509,
+          "b": 7947067,
+          "mode": "floor",
+          "n": 14
+        }
+      ],
+      "status": "Candidate grid established by observed residual improvement. Fitted node/rounding nonunique; do not claim exact original interpolation.",
+      "max_error": 0
+    },
+    "guitar_lowpass": {
+      "status": "Eight-write family at five distinct display values; two cascaded biquads inferred from coefficients. Each section is half-normalized conventional lowpass: b0=(1-cos)/(4*(1+alpha)), b1=2*b0; feedback a1=cos/(1+alpha), a2=-(1-alpha)/(2*(1+alpha)); DSP ordering and scaling verified numerically, not full topology. Inferred frequency and Q vary by section and display; cannot use fixed Butterworth Q or identical corner frequencies. Preserve exact anchors.",
+      "observations": [
+        {
+          "rom": 28,
+          "control": "LOW PASS FC",
+          "display": 4.5,
+          "panel": "LOW PASS FC=4.5",
+          "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+          "transaction": 39,
+          "dispatch": 69,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 618735,
+              "old": 535720,
+              "pc": "0x43",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa2",
+              "value": 1237470,
+              "old": 1071440,
+              "pc": "0x42",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa1",
+              "value": 598013,
+              "old": 486016,
+              "pc": "0x48",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa3",
+              "value": 1196026,
+              "old": 972033,
+              "pc": "0x49",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa4",
+              "value": 15055296,
+              "old": 14880241,
+              "pc": "0x45",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa5",
+              "value": 15480530,
+              "old": 15183279,
+              "pc": "0x4b",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb6",
+              "value": 3441282,
+              "old": 3948396,
+              "pc": "0x46",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb7",
+              "value": 3098937,
+              "old": 3844173,
+              "pc": "0x4c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "sections": [
+            {
+              "b0": "0xa0",
+              "b1": "0xa2",
+              "a1": "0xb6",
+              "a2": "0xa4",
+              "effective_hz": 4500.0006571532185,
+              "q": 0.9732326045693658,
+              "alpha": 0.41789898421696003,
+              "b0_reconstruction_error_lsb": 0.4999999998835847,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999991919002547
+            },
+            {
+              "b0": "0xa1",
+              "b1": "0xa3",
+              "a1": "0xb7",
+              "a2": "0xa5",
+              "effective_hz": 4600.000846124217,
+              "q": 0.7821841459877736,
+              "alpha": 0.5277041116447125,
+              "b0_reconstruction_error_lsb": 0.25,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999995819490621
+            }
+          ]
+        },
+        {
+          "rom": 28,
+          "control": "LOW PASS FC",
+          "display": 4,
+          "panel": "LOW PASS FC=4.0",
+          "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+          "transaction": 40,
+          "dispatch": 70,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 535720,
+              "old": 618735,
+              "pc": "0x43",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa2",
+              "value": 1071440,
+              "old": 1237470,
+              "pc": "0x42",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa1",
+              "value": 486016,
+              "old": 598013,
+              "pc": "0x48",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa3",
+              "value": 972033,
+              "old": 1196026,
+              "pc": "0x49",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa4",
+              "value": 14880241,
+              "old": 15055296,
+              "pc": "0x45",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa5",
+              "value": 15183279,
+              "old": 15480530,
+              "pc": "0x4b",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb6",
+              "value": 3948396,
+              "old": 3441282,
+              "pc": "0x46",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb7",
+              "value": 3844173,
+              "old": 3098937,
+              "pc": "0x4c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "sections": [
+            {
+              "b0": "0xa0",
+              "b1": "0xa2",
+              "a1": "0xb6",
+              "a2": "0xa4",
+              "effective_hz": 4100.001297657564,
+              "q": 1.0094989378547974,
+              "alpha": 0.37715051305316993,
+              "b0_reconstruction_error_lsb": 0.7499999998835847,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999986000168931
+            },
+            {
+              "b0": "0xa1",
+              "b1": "0xa3",
+              "a1": "0xb7",
+              "a2": "0xa5",
+              "effective_hz": 4000.0005499574054,
+              "q": 0.8320676824575812,
+              "alpha": 0.44924995348327756,
+              "b0_reconstruction_error_lsb": 0.9999999998835847,
+              "b1_minus_twice_b0": 1,
+              "dc_gain": 0.9999979424588029
+            }
+          ]
+        },
+        {
+          "rom": 29,
+          "control": "LOW PASS FC",
+          "display": 6,
+          "panel": "LOW PASS FC=6.0",
+          "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+          "transaction": 37,
+          "dispatch": 68,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 947807,
+              "old": 744307,
+              "pc": "0x43",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa2",
+              "value": 1895614,
+              "old": 1488614,
+              "pc": "0x42",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa1",
+              "value": 847155,
+              "old": 672054,
+              "pc": "0x48",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa3",
+              "value": 1694311,
+              "old": 1344109,
+              "pc": "0x49",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa4",
+              "value": 15711530,
+              "old": 15308720,
+              "pc": "0x45",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa5",
+              "value": 16134498,
+              "old": 15672165,
+              "pc": "0x4b",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb6",
+              "value": 1468759,
+              "old": 2685571,
+              "pc": "0x46",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb7",
+              "value": 1448399,
+              "old": 2611137,
+              "pc": "0x4c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "sections": [
+            {
+              "b0": "0xa0",
+              "b1": "0xa2",
+              "a1": "0xb6",
+              "a2": "0xa4",
+              "effective_hz": 6100.000816126217,
+              "q": 0.8071881029722102,
+              "alpha": 0.5947954273677326,
+              "b0_reconstruction_error_lsb": 0.7499999998835847,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999992087002876
+            },
+            {
+              "b0": "0xa1",
+              "b1": "0xa3",
+              "a1": "0xb7",
+              "a2": "0xa5",
+              "effective_hz": 6000.001207226622,
+              "q": 0.6497203688598936,
+              "alpha": 0.7342505367972277,
+              "b0_reconstruction_error_lsb": 0.7499999998835847,
+              "b1_minus_twice_b0": 1,
+              "dc_gain": 0.9999991146846374
+            }
+          ]
+        },
+        {
+          "rom": 29,
+          "control": "LOW PASS FC",
+          "display": 5,
+          "panel": "LOW PASS FC=5.0",
+          "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+          "transaction": 38,
+          "dispatch": 69,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 744307,
+              "old": 947807,
+              "pc": "0x43",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa2",
+              "value": 1488614,
+              "old": 1895614,
+              "pc": "0x42",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa1",
+              "value": 672054,
+              "old": 847155,
+              "pc": "0x48",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa3",
+              "value": 1344109,
+              "old": 1694311,
+              "pc": "0x49",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa4",
+              "value": 15308720,
+              "old": 15711530,
+              "pc": "0x45",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa5",
+              "value": 15672165,
+              "old": 16134498,
+              "pc": "0x4b",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb6",
+              "value": 2685571,
+              "old": 1468759,
+              "pc": "0x46",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb7",
+              "value": 2611137,
+              "old": 1448399,
+              "pc": "0x4c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "sections": [
+            {
+              "b0": "0xa0",
+              "b1": "0xa2",
+              "a1": "0xb6",
+              "a2": "0xa4",
+              "effective_hz": 5100.00065558622,
+              "q": 0.9144958378887271,
+              "alpha": 0.4813533940806668,
+              "b0_reconstruction_error_lsb": 0.25000000023283064,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999996641172043
+            },
+            {
+              "b0": "0xa1",
+              "b1": "0xa3",
+              "a1": "0xb7",
+              "a2": "0xa5",
+              "effective_hz": 5000.000103817822,
+              "q": 0.7463637145381627,
+              "alpha": 0.5829488683056712,
+              "b0_reconstruction_error_lsb": 0.5000000001164153,
+              "b1_minus_twice_b0": 1,
+              "dc_gain": 0.9999992560127192
+            }
+          ]
+        },
+        {
+          "rom": 30,
+          "control": "LOW PASS FC",
+          "display": 8,
+          "panel": "LOW PASS FC=8.0",
+          "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+          "transaction": 37,
+          "dispatch": 68,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 1281290,
+              "old": 947807,
+              "pc": "0x30",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa2",
+              "value": 2562580,
+              "old": 1895614,
+              "pc": "0x31",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa1",
+              "value": 1102840,
+              "old": 847155,
+              "pc": "0x36",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa3",
+              "value": 2205680,
+              "old": 1694311,
+              "pc": "0x37",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa4",
+              "value": 16470971,
+              "old": 15711530,
+              "pc": "0x33",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa5",
+              "value": 248012,
+              "old": 16134498,
+              "pc": "0x39",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb6",
+              "value": 16152603,
+              "old": 1468759,
+              "pc": "0x34",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb7",
+              "value": 16312147,
+              "old": 1448399,
+              "pc": "0x3a",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "sections": [
+            {
+              "b0": "0xa0",
+              "b1": "0xa2",
+              "a1": "0xb6",
+              "a2": "0xa4",
+              "effective_hz": 8100.000075024675,
+              "q": 0.5731644622664309,
+              "alpha": 0.863907714369958,
+              "b0_reconstruction_error_lsb": 0.5,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999996097684327
+            },
+            {
+              "b0": "0xa1",
+              "b1": "0xa3",
+              "a1": "0xb7",
+              "a2": "0xa5",
+              "effective_hz": 8000.0011614720215,
+              "q": 0.44107534009853855,
+              "alpha": 1.1256936891644105,
+              "b0_reconstruction_error_lsb": 0.25,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999997733125899
+            }
+          ]
+        },
+        {
+          "rom": 30,
+          "control": "LOW PASS FC",
+          "display": 6,
+          "panel": "LOW PASS FC=6.0",
+          "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+          "transaction": 38,
+          "dispatch": 69,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 947807,
+              "old": 1281290,
+              "pc": "0x30",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa2",
+              "value": 1895614,
+              "old": 2562580,
+              "pc": "0x31",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa1",
+              "value": 847155,
+              "old": 1102840,
+              "pc": "0x36",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa3",
+              "value": 1694311,
+              "old": 2205680,
+              "pc": "0x37",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa4",
+              "value": 15711530,
+              "old": 16470971,
+              "pc": "0x33",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xa5",
+              "value": 16134498,
+              "old": 248012,
+              "pc": "0x39",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb6",
+              "value": 1468759,
+              "old": 16152603,
+              "pc": "0x34",
+              "role": "mac_right",
+              "match": true
+            },
+            {
+              "reg": "0xb7",
+              "value": 1448399,
+              "old": 16312147,
+              "pc": "0x3a",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "sections": [
+            {
+              "b0": "0xa0",
+              "b1": "0xa2",
+              "a1": "0xb6",
+              "a2": "0xa4",
+              "effective_hz": 6100.000816126217,
+              "q": 0.8071881029722102,
+              "alpha": 0.5947954273677326,
+              "b0_reconstruction_error_lsb": 0.7499999998835847,
+              "b1_minus_twice_b0": 0,
+              "dc_gain": 0.9999992087002876
+            },
+            {
+              "b0": "0xa1",
+              "b1": "0xa3",
+              "a1": "0xb7",
+              "a2": "0xa5",
+              "effective_hz": 6000.001207226622,
+              "q": 0.6497203688598936,
+              "alpha": 0.7342505367972277,
+              "b0_reconstruction_error_lsb": 0.7499999998835847,
+              "b1_minus_twice_b0": 1,
+              "dc_gain": 0.9999991146846374
+            }
+          ]
+        }
+      ]
+    },
+    "one_pole": {
+      "status": "Inverse bilinear effective frequency estimates; displayed control frequency does not always equal inferred cutoff. Table/selection mapping unresolved. No full-domain claim.",
+      "observations": [
+        {
+          "rom": 28,
+          "control": "PRE-EQ HIGH",
+          "display": 175,
+          "panel": "PRE-EQ HIGH= 175",
+          "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+          "transaction": 11,
+          "dispatch": 41,
+          "writes": [
+            {
+              "reg": "0x9c",
+              "value": 8069671,
+              "old": 8121198,
+              "pc": "0x03",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 183.5595483012851
+        },
+        {
+          "rom": 28,
+          "control": "PRE-EQ HIGH",
+          "display": 150,
+          "panel": "PRE-EQ HIGH= 150",
+          "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+          "transaction": 12,
+          "dispatch": 42,
+          "writes": [
+            {
+              "reg": "0x9c",
+              "value": 8121198,
+              "old": 8069671,
+              "pc": "0x03",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 153.42938702093997
+        },
+        {
+          "rom": 28,
+          "control": "HIGH PASS FC",
+          "display": 31,
+          "panel": "HIGH PASS FC=  31",
+          "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+          "transaction": 25,
+          "dispatch": 55,
+          "writes": [
+            {
+              "reg": "0x9d",
+              "value": 8333095,
+              "old": 8341965,
+              "pc": "0x2c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 31.450202548932
+        },
+        {
+          "rom": 28,
+          "control": "HIGH PASS FC",
+          "display": 26,
+          "panel": "HIGH PASS FC=  26",
+          "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+          "transaction": 26,
+          "dispatch": 56,
+          "writes": [
+            {
+              "reg": "0x9d",
+              "value": 8341965,
+              "old": 8333095,
+              "pc": "0x2c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 26.411032843114388
+        },
+        {
+          "rom": 29,
+          "control": "PRE-EQ HIGH",
+          "display": 700,
+          "panel": "PRE-EQ HIGH= 700",
+          "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+          "transaction": 9,
+          "dispatch": 40,
+          "writes": [
+            {
+              "reg": "0x9c",
+              "value": 7040743,
+              "old": 7268203,
+              "pc": "0x03",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 825.4836623737514
+        },
+        {
+          "rom": 29,
+          "control": "PRE-EQ HIGH",
+          "display": 600,
+          "panel": "PRE-EQ HIGH= 600",
+          "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+          "transaction": 10,
+          "dispatch": 41,
+          "writes": [
+            {
+              "reg": "0x9c",
+              "value": 7268203,
+              "old": 7040743,
+              "pc": "0x03",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 676.7728029348195
+        },
+        {
+          "rom": 29,
+          "control": "HIGH PASS FC",
+          "display": 5,
+          "panel": "HIGH PASS FC=   5",
+          "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+          "transaction": 23,
+          "dispatch": 54,
+          "writes": [
+            {
+              "reg": "0x9d",
+              "value": 8379086,
+              "old": 8380429,
+              "pc": "0x2c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 5.379793930260542
+        },
+        {
+          "rom": 29,
+          "control": "HIGH PASS FC",
+          "display": 4,
+          "panel": "HIGH PASS FC=   4",
+          "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+          "transaction": 24,
+          "dispatch": 55,
+          "writes": [
+            {
+              "reg": "0x9d",
+              "value": 8380429,
+              "old": 8379086,
+              "pc": "0x2c",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 4.620648163593809
+        },
+        {
+          "rom": 30,
+          "control": "HIGH PASS FC",
+          "display": 88,
+          "panel": "HIGH PASS FC=  88",
+          "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+          "transaction": 23,
+          "dispatch": 54,
+          "writes": [
+            {
+              "reg": "0x9d",
+              "value": 8230603,
+              "old": 8255962,
+              "pc": "0x2e",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 90.06544385538666
+        },
+        {
+          "rom": 30,
+          "control": "HIGH PASS FC",
+          "display": 74,
+          "panel": "HIGH PASS FC=  74",
+          "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+          "transaction": 24,
+          "dispatch": 55,
+          "writes": [
+            {
+              "reg": "0x9d",
+              "value": 8255962,
+              "old": 8230603,
+              "pc": "0x2e",
+              "role": "mac_right",
+              "match": true
+            }
+          ],
+          "type": "guitar_one_minus",
+          "effective_hz": 75.49587697587265
+        },
+        {
+          "rom": 43,
+          "control": "HIGH PASS FC",
+          "display": 1000,
+          "panel": "HIGH PASS FC=1000",
+          "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+          "transaction": 11,
+          "dispatch": 32,
+          "writes": [
+            {
+              "reg": "0x67",
+              "value": 1607274,
+              "old": 1371094,
+              "pc": "0x01",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 999.9991227466551
+        },
+        {
+          "rom": 43,
+          "control": "HIGH PASS FC",
+          "display": 850,
+          "panel": "HIGH PASS FC= 850",
+          "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+          "transaction": 12,
+          "dispatch": 33,
+          "writes": [
+            {
+              "reg": "0x67",
+              "value": 1371094,
+              "old": 1607274,
+              "pc": "0x01",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 840.8955743099237
+        },
+        {
+          "rom": 44,
+          "control": "HIGH PASS FC",
+          "display": 5,
+          "panel": "HIGH PASS FC=   5",
+          "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+          "transaction": 11,
+          "dispatch": 33,
+          "writes": [
+            {
+              "reg": "0x67",
+              "value": 9777,
+              "old": 8222,
+              "pc": "0x01",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 5.523949261254919
+        },
+        {
+          "rom": 44,
+          "control": "HIGH PASS FC",
+          "display": 4,
+          "panel": "HIGH PASS FC=   4",
+          "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+          "transaction": 12,
+          "dispatch": 34,
+          "writes": [
+            {
+              "reg": "0x67",
+              "value": 8222,
+              "old": 9777,
+              "pc": "0x01",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 4.6449525110500085
+        },
+        {
+          "rom": 44,
+          "control": "LOW PASS FC",
+          "display": 1700,
+          "panel": "LOW PASS FC=1700",
+          "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+          "transaction": 13,
+          "dispatch": 35,
+          "writes": [
+            {
+              "reg": "0x57",
+              "value": 2485402,
+              "old": 2151562,
+              "pc": "0x09",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 1631.1669460766473
+        },
+        {
+          "rom": 44,
+          "control": "LOW PASS FC",
+          "display": 1400,
+          "panel": "LOW PASS FC=1400",
+          "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+          "transaction": 14,
+          "dispatch": 36,
+          "writes": [
+            {
+              "reg": "0x57",
+              "value": 2151562,
+              "old": 2485402,
+              "pc": "0x09",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 1383.7115345650152
+        },
+        {
+          "rom": 47,
+          "control": "HIGH PASS FC",
+          "display": 5,
+          "panel": "HIGH PASS FC=   5",
+          "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+          "transaction": 33,
+          "dispatch": 63,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 9777,
+              "old": 8222,
+              "match": false
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 5.523949261254919
+        },
+        {
+          "rom": 47,
+          "control": "HIGH PASS FC",
+          "display": 4,
+          "panel": "HIGH PASS FC=   4",
+          "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+          "transaction": 34,
+          "dispatch": 64,
+          "writes": [
+            {
+              "reg": "0xa0",
+              "value": 8222,
+              "old": 9777,
+              "match": false
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 4.6449525110500085
+        },
+        {
+          "rom": 48,
+          "control": "HIGH PASS FC",
+          "display": 250,
+          "panel": "HIGH PASS FC= 250",
+          "source_blob": "efbee1d951ea57fa2709a2209b9495d6f22ef6d8",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-48/slot-48-variation-1-transactions.json",
+          "transaction": 5,
+          "dispatch": 20,
+          "writes": [
+            {
+              "reg": "0x67",
+              "value": 431454,
+              "old": 364274,
+              "pc": "0x29",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 249.9996198272285
+        },
+        {
+          "rom": 48,
+          "control": "HIGH PASS FC",
+          "display": 210,
+          "panel": "HIGH PASS FC= 210",
+          "source_blob": "efbee1d951ea57fa2709a2209b9495d6f22ef6d8",
+          "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-48/slot-48-variation-1-transactions.json",
+          "transaction": 6,
+          "dispatch": 21,
+          "writes": [
+            {
+              "reg": "0x67",
+              "value": 364274,
+              "old": 431454,
+              "pc": "0x29",
+              "role": "alu_operand",
+              "match": true
+            }
+          ],
+          "type": "detector_one_pole",
+          "effective_hz": 210.2235161051646
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "rom": 28,
+      "control": "PRE-EQ FC",
+      "display": 228,
+      "panel": "PRE-EQ FC=228  G=+0",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 43,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8399516,
+          "old": 8399468,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8377700,
+          "old": 8377748,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8377700,
+      "predicted": -8377699,
+      "residual": 1
+    },
+    {
+      "rom": 28,
+      "control": "PRE-EQ FC",
+      "display": 227,
+      "panel": "PRE-EQ FC=227  G=+0",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 44,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8399468,
+          "old": 8399516,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8377748,
+          "old": 8377700,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8377748,
+      "predicted": -8377747,
+      "residual": 1
+    },
+    {
+      "rom": 28,
+      "control": "PRE-EQ Q",
+      "display": 3,
+      "panel": "PRE-EQ Q=3",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 47,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 4194304,
+          "old": 1048576,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 12582912,
+          "old": 15728640,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 4194304,
+      "predicted": 4194304,
+      "residual": 0
+    },
+    {
+      "rom": 28,
+      "control": "PRE-EQ Q",
+      "display": 2,
+      "panel": "PRE-EQ Q=2",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 48,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 1048576,
+          "old": 4194304,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 15728640,
+          "old": 12582912,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 28,
+      "control": "EQ1 FC",
+      "display": 510,
+      "panel": "EQ1 FC=510  GAIN=-3",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 27,
+      "dispatch": 57,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8437278,
+          "old": 8437134,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8339938,
+          "old": 8340082,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8339938,
+      "predicted": -8339938,
+      "residual": 0
+    },
+    {
+      "rom": 28,
+      "control": "EQ1 FC",
+      "display": 509,
+      "panel": "EQ1 FC=509  GAIN=-3",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 28,
+      "dispatch": 58,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8437134,
+          "old": 8437278,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8340082,
+          "old": 8339938,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8340082,
+      "predicted": -8340081,
+      "residual": 1
+    },
+    {
+      "rom": 28,
+      "control": "EQ1 Q",
+      "display": 5,
+      "panel": "EQ1 Q=5",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 61,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 7471104,
+          "old": 7340032,
+          "pc": "0x35",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 9306112,
+          "old": 9437184,
+          "pc": "0x34",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 7471104,
+      "predicted": 7471104,
+      "residual": 0
+    },
+    {
+      "rom": 28,
+      "control": "EQ1 Q",
+      "display": 4,
+      "panel": "EQ1 Q=4",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 62,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 7340032,
+          "old": 7471104,
+          "pc": "0x35",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 9437184,
+          "old": 9306112,
+          "pc": "0x34",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 7340032,
+      "predicted": 7340032,
+      "residual": 0
+    },
+    {
+      "rom": 28,
+      "control": "EQ2 FC",
+      "display": 6001,
+      "panel": "EQ2 FC=6001 GAIN=+4",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 63,
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 14267906,
+          "old": 14266215,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 2509310,
+          "old": 2511001,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -2509310,
+      "predicted": -2509301,
+      "residual": 9
+    },
+    {
+      "rom": 28,
+      "control": "EQ2 FC",
+      "display": 6000,
+      "panel": "EQ2 FC=6000 GAIN=+4",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 64,
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 14266215,
+          "old": 14267906,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 2511001,
+          "old": 2509310,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -2511001,
+      "predicted": -2510993,
+      "residual": 8
+    },
+    {
+      "rom": 28,
+      "control": "EQ2 Q",
+      "display": 3,
+      "panel": "EQ2 Q=3",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 37,
+      "dispatch": 67,
+      "writes": [
+        {
+          "reg": "0xaa",
+          "value": 4194304,
+          "old": 1048576,
+          "pc": "0x3e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xab",
+          "value": 12582912,
+          "old": 15728640,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 4194304,
+      "predicted": 4194304,
+      "residual": 0
+    },
+    {
+      "rom": 28,
+      "control": "EQ2 Q",
+      "display": 2,
+      "panel": "EQ2 Q=2",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 38,
+      "dispatch": 68,
+      "writes": [
+        {
+          "reg": "0xaa",
+          "value": 1048576,
+          "old": 4194304,
+          "pc": "0x3e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xab",
+          "value": 15728640,
+          "old": 12582912,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ FC",
+      "display": 9059,
+      "panel": "PRE-EQ FC=9059 G=-1",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 42,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 2809893,
+          "old": 2808229,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 13967323,
+          "old": 13968987,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": 2809893,
+      "predicted": 2809906,
+      "residual": 13
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ FC",
+      "display": 9058,
+      "panel": "PRE-EQ FC=9058 G=-1",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 43,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 2808229,
+          "old": 2809893,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 13968987,
+          "old": 13967323,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": 2808229,
+      "predicted": 2808241,
+      "residual": 12
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ Q",
+      "display": 7,
+      "panel": "PRE-EQ Q=7",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 46,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 7733248,
+          "old": 7602176,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 9043968,
+          "old": 9175040,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 7733248,
+      "predicted": 7733248,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ Q",
+      "display": 6,
+      "panel": "PRE-EQ Q=6",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 47,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 7602176,
+          "old": 7733248,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 9175040,
+          "old": 9043968,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 7602176,
+      "predicted": 7602176,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "EQ1 FC",
+      "display": 965,
+      "panel": "EQ1 FC=965  GAIN=+11",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 56,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8564220,
+          "old": 8563887,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8212996,
+          "old": 8213329,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8212996,
+      "predicted": -8212996,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "EQ1 FC",
+      "display": 964,
+      "panel": "EQ1 FC=964  GAIN=+11",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 57,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8563887,
+          "old": 8564220,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8213329,
+          "old": 8212996,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8213329,
+      "predicted": -8213329,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "EQ1 Q",
+      "display": 2,
+      "panel": "EQ1 Q=2",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 60,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x35",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x34",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "EQ1 Q",
+      "display": 1,
+      "panel": "EQ1 Q=1",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 61,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x35",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x34",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "EQ2 FC",
+      "display": 5295,
+      "panel": "EQ2 FC=5295 GAIN=+6",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 62,
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 13107420,
+          "old": 13105836,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 3669796,
+          "old": 3671380,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -3669796,
+      "predicted": -3669789,
+      "residual": 7
+    },
+    {
+      "rom": 29,
+      "control": "EQ2 FC",
+      "display": 5294,
+      "panel": "EQ2 FC=5294 GAIN=+6",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 63,
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 13105836,
+          "old": 13107420,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 3671380,
+          "old": 3669796,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -3671380,
+      "predicted": -3671373,
+      "residual": 7
+    },
+    {
+      "rom": 29,
+      "control": "EQ2 Q",
+      "display": 2,
+      "panel": "EQ2 Q=2",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 66,
+      "writes": [
+        {
+          "reg": "0xaa",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x3e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xab",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 29,
+      "control": "EQ2 Q",
+      "display": 1,
+      "panel": "EQ2 Q=1",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 67,
+      "writes": [
+        {
+          "reg": "0xaa",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x3e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xab",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 30,
+      "control": "PRE-EQ FC",
+      "display": 7090,
+      "panel": "PRE-EQ FC=7090 G=-25",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 38,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 16157303,
+          "old": 16155538,
+          "pc": "0x22",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 619913,
+          "old": 621678,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -619913,
+      "predicted": -619903,
+      "residual": 10
+    },
+    {
+      "rom": 30,
+      "control": "PRE-EQ FC",
+      "display": 7089,
+      "panel": "PRE-EQ FC=7089 G=-25",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 39,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 16155538,
+          "old": 16157303,
+          "pc": "0x22",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 621678,
+          "old": 619913,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -621678,
+      "predicted": -621668,
+      "residual": 10
+    },
+    {
+      "rom": 30,
+      "control": "PRE-EQ Q",
+      "display": 2,
+      "panel": "PRE-EQ Q=2",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 42,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x26",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 30,
+      "control": "PRE-EQ Q",
+      "display": 1,
+      "panel": "PRE-EQ Q=1",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 43,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x26",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 30,
+      "control": "EQ1 FC",
+      "display": 1112,
+      "panel": "EQ1 FC=1112 GAIN=+1",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 56,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8621389,
+          "old": 8620963,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8155827,
+          "old": 8156253,
+          "pc": "0x3c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8155827,
+      "predicted": -8155826,
+      "residual": 1
+    },
+    {
+      "rom": 30,
+      "control": "EQ1 FC",
+      "display": 1111,
+      "panel": "EQ1 FC=1111 GAIN=+1",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 57,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8620963,
+          "old": 8621389,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8156253,
+          "old": 8155827,
+          "pc": "0x3c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8156253,
+      "predicted": -8156253,
+      "residual": 0
+    },
+    {
+      "rom": 30,
+      "control": "EQ1 Q",
+      "display": 6,
+      "panel": "EQ1 Q=6",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 60,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 7602176,
+          "old": 7471104,
+          "pc": "0x41",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 9175040,
+          "old": 9306112,
+          "pc": "0x40",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 7602176,
+      "predicted": 7602176,
+      "residual": 0
+    },
+    {
+      "rom": 30,
+      "control": "EQ1 Q",
+      "display": 5,
+      "panel": "EQ1 Q=5",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 61,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 7471104,
+          "old": 7602176,
+          "pc": "0x41",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 9306112,
+          "old": 9175040,
+          "pc": "0x40",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 7471104,
+      "predicted": 7471104,
+      "residual": 0
+    },
+    {
+      "rom": 30,
+      "control": "EQ2 FC",
+      "display": 2401,
+      "panel": "EQ2 FC=2401 GAIN=+12",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 62,
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 9445905,
+          "old": 9445035,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 7331311,
+          "old": 7332181,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -7331311,
+      "predicted": -7331309,
+      "residual": 2
+    },
+    {
+      "rom": 30,
+      "control": "EQ2 FC",
+      "display": 2400,
+      "panel": "EQ2 FC=2400 GAIN=+12",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 63,
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 9445035,
+          "old": 9445905,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 7332181,
+          "old": 7331311,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -7332181,
+      "predicted": -7332179,
+      "residual": 2
+    },
+    {
+      "rom": 30,
+      "control": "EQ2 Q",
+      "display": 3,
+      "panel": "EQ2 Q=3",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 66,
+      "writes": [
+        {
+          "reg": "0xaa",
+          "value": 4194304,
+          "old": 1048576,
+          "pc": "0x4a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xab",
+          "value": 12582912,
+          "old": 15728640,
+          "pc": "0x49",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 4194304,
+      "predicted": 4194304,
+      "residual": 0
+    },
+    {
+      "rom": 30,
+      "control": "EQ2 Q",
+      "display": 2,
+      "panel": "EQ2 Q=2",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 67,
+      "writes": [
+        {
+          "reg": "0xaa",
+          "value": 1048576,
+          "old": 4194304,
+          "pc": "0x4a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xab",
+          "value": 15728640,
+          "old": 12582912,
+          "pc": "0x49",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 33,
+      "control": "BASS FC",
+      "display": 121,
+      "panel": "BASS FC=121  GAIN=+3",
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 48,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8179858,
+          "old": 8181583,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8597358,
+          "old": 8595633,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8179858,
+      "predicted": 8179858,
+      "residual": 0
+    },
+    {
+      "rom": 33,
+      "control": "BASS FC",
+      "display": 120,
+      "panel": "BASS FC=120  GAIN=+3",
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 49,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8181583,
+          "old": 8179858,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8595633,
+          "old": 8597358,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8181583,
+      "predicted": 8181583,
+      "residual": 0
+    },
+    {
+      "rom": 34,
+      "control": "BASS FC",
+      "display": 201,
+      "panel": "BASS FC=201  GAIN=+0",
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction": 19,
+      "dispatch": 47,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8041908,
+          "old": 8043632,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8735308,
+          "old": 8733584,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8041908,
+      "predicted": 8041908,
+      "residual": 0
+    },
+    {
+      "rom": 34,
+      "control": "BASS FC",
+      "display": 200,
+      "panel": "BASS FC=200  GAIN=+0",
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction": 20,
+      "dispatch": 48,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8043632,
+          "old": 8041908,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8733584,
+          "old": 8735308,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8043632,
+      "predicted": 8043632,
+      "residual": 0
+    },
+    {
+      "rom": 35,
+      "control": "BASS FC",
+      "display": 501,
+      "panel": "BASS FC=501  GAIN=+0",
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 58,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7545598,
+          "old": 7547236,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9231618,
+          "old": 9229980,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 7545598,
+      "predicted": 7545598,
+      "residual": 0
+    },
+    {
+      "rom": 35,
+      "control": "BASS FC",
+      "display": 500,
+      "panel": "BASS FC=500  GAIN=+0",
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 59,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7547236,
+          "old": 7545598,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9229980,
+          "old": 9231618,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 7547236,
+      "predicted": 7547236,
+      "residual": 0
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "display": 194,
+      "panel": "BASS FC=194  GAIN=+0",
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 50,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8053978,
+          "old": 8055703,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8723238,
+          "old": 8721513,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8053978,
+      "predicted": 8053978,
+      "residual": 0
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "display": 193,
+      "panel": "BASS FC=193  GAIN=+0",
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 51,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8055703,
+          "old": 8053978,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8721513,
+          "old": 8723238,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8055703,
+      "predicted": 8055703,
+      "residual": 0
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "display": 194,
+      "panel": "BASS FC=194  GAIN=+0",
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 50,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8053978,
+          "old": 8055703,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8723238,
+          "old": 8721513,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8053978,
+      "predicted": 8053978,
+      "residual": 0
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "display": 193,
+      "panel": "BASS FC=193  GAIN=+0",
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 51,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8055703,
+          "old": 8053978,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8721513,
+          "old": 8723238,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8055703,
+      "predicted": 8055703,
+      "residual": 0
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "display": 201,
+      "panel": "BASS FC=201  GAIN=+0",
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 38,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8041908,
+          "old": 8043632,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8735308,
+          "old": 8733584,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8041908,
+      "predicted": 8041908,
+      "residual": 0
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "display": 200,
+      "panel": "BASS FC=200  GAIN=+0",
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 39,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8043632,
+          "old": 8041908,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8733584,
+          "old": 8735308,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8043632,
+      "predicted": 8043632,
+      "residual": 0
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "display": 201,
+      "panel": "BASS FC=201  GAIN=+0",
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 38,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8041908,
+          "old": 8043632,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8735308,
+          "old": 8733584,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8041908,
+      "predicted": 8041908,
+      "residual": 0
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "display": 200,
+      "panel": "BASS FC=200  GAIN=+0",
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 39,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8043632,
+          "old": 8041908,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8733584,
+          "old": 8735308,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8043632,
+      "predicted": 8043632,
+      "residual": 0
+    },
+    {
+      "rom": 45,
+      "control": "BASS FC",
+      "display": 501,
+      "panel": "BASS FC=501  GAIN=+0",
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 31,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7545598,
+          "old": 7547236,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9231618,
+          "old": 9229980,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 7545598,
+      "predicted": 7545598,
+      "residual": 0
+    },
+    {
+      "rom": 45,
+      "control": "BASS FC",
+      "display": 500,
+      "panel": "BASS FC=500  GAIN=+0",
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 32,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7547236,
+          "old": 7545598,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9229980,
+          "old": 9231618,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 7547236,
+      "predicted": 7547236,
+      "residual": 0
+    },
+    {
+      "rom": 46,
+      "control": "MID1 FC",
+      "display": 3708,
+      "panel": "MID1 FC=3708 GAIN=-48",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 46,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 10832433,
+          "old": 10831183,
+          "pc": "0x18",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 5944783,
+          "old": 5946033,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -5944783,
+      "predicted": -5944779,
+      "residual": 4
+    },
+    {
+      "rom": 46,
+      "control": "MID1 FC",
+      "display": 3707,
+      "panel": "MID1 FC=3707 GAIN=-48",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 47,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 10831183,
+          "old": 10832433,
+          "pc": "0x18",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 5946033,
+          "old": 5944783,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -5946033,
+      "predicted": -5946029,
+      "residual": 4
+    },
+    {
+      "rom": 46,
+      "control": "MID1 Q",
+      "display": 2,
+      "panel": "MID1 Q=2",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 50,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x1c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 46,
+      "control": "MID1 Q",
+      "display": 1,
+      "panel": "MID1 Q=1",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 51,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x1c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 46,
+      "control": "MID2 FC",
+      "display": 5192,
+      "panel": "MID2 FC=5192 GAIN=+0",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 52,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 12944225,
+          "old": 12942640,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 3832991,
+          "old": 3834576,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -3832991,
+      "predicted": -3832984,
+      "residual": 7
+    },
+    {
+      "rom": 46,
+      "control": "MID2 FC",
+      "display": 5191,
+      "panel": "MID2 FC=5191 GAIN=+0",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 53,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 12942640,
+          "old": 12944225,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 3834576,
+          "old": 3832991,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -3834576,
+      "predicted": -3834569,
+      "residual": 7
+    },
+    {
+      "rom": 46,
+      "control": "MID2 Q",
+      "display": 2,
+      "panel": "MID2 Q=2",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 27,
+      "dispatch": 56,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x24",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 46,
+      "control": "MID2 Q",
+      "display": 1,
+      "panel": "MID2 Q=1",
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 28,
+      "dispatch": 57,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x25",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x24",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 47,
+      "control": "BASS FC",
+      "display": 501,
+      "panel": "BASS FC=501  GAIN=+0",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 43,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7545598,
+          "old": 7547236,
+          "pc": "0x0d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9231618,
+          "old": 9229980,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 7545598,
+      "predicted": 7545598,
+      "residual": 0
+    },
+    {
+      "rom": 47,
+      "control": "BASS FC",
+      "display": 500,
+      "panel": "BASS FC=500  GAIN=+0",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 44,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7547236,
+          "old": 7545598,
+          "pc": "0x0d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9229980,
+          "old": 9231618,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 7547236,
+      "predicted": 7547236,
+      "residual": 0
+    },
+    {
+      "rom": 47,
+      "control": "MID1 FC",
+      "display": 1001,
+      "panel": "MID1 FC=1001 GAIN=+0",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 47,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8576206,
+          "old": 8575873,
+          "pc": "0x13",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8201010,
+          "old": 8201343,
+          "pc": "0x12",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8201010,
+      "predicted": -8201009,
+      "residual": 1
+    },
+    {
+      "rom": 47,
+      "control": "MID1 FC",
+      "display": 1000,
+      "panel": "MID1 FC=1000 GAIN=+0",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 48,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8575873,
+          "old": 8576206,
+          "pc": "0x13",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8201343,
+          "old": 8201010,
+          "pc": "0x12",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8201343,
+      "predicted": -8201342,
+      "residual": 1
+    },
+    {
+      "rom": 47,
+      "control": "MID1 Q",
+      "display": 2,
+      "panel": "MID1 Q=2",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 51,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 47,
+      "control": "MID1 Q",
+      "display": 1,
+      "panel": "MID1 Q=1",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 52,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 47,
+      "control": "MID2 FC",
+      "display": 2001,
+      "panel": "MID2 FC=2001 GAIN=+0",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 53,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 9127725,
+          "old": 9127027,
+          "pc": "0x1c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 7649491,
+          "old": 7650189,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -7649491,
+      "predicted": -7649489,
+      "residual": 2
+    },
+    {
+      "rom": 47,
+      "control": "MID2 FC",
+      "display": 2000,
+      "panel": "MID2 FC=2000 GAIN=+0",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 54,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 9127027,
+          "old": 9127725,
+          "pc": "0x1c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 7650189,
+          "old": 7649491,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -7650189,
+      "predicted": -7650187,
+      "residual": 2
+    },
+    {
+      "rom": 47,
+      "control": "MID2 Q",
+      "display": 2,
+      "panel": "MID2 Q=2",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 27,
+      "dispatch": 57,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x1f",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 47,
+      "control": "MID2 Q",
+      "display": 1,
+      "panel": "MID2 Q=1",
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 28,
+      "dispatch": 58,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x1f",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "BASS FC",
+      "display": 100,
+      "panel": "BASS FC=100  GAIN=+3",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 21,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8216070,
+          "old": 8214346,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8561146,
+          "old": 8562870,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8216070,
+      "predicted": 8216070,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "display": 701,
+      "panel": "MID1 FC=701  GAIN=-3",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 24,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482645,
+          "old": 8482407,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294571,
+          "old": 8294809,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8294571,
+      "predicted": -8294570,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "display": 700,
+      "panel": "MID1 FC=700  GAIN=-3",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 25,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482407,
+          "old": 8482645,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294809,
+          "old": 8294571,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8294809,
+      "predicted": -8294808,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID1 Q",
+      "display": 2,
+      "panel": "MID1 Q=2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 28,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x0e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x0f",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID1 Q",
+      "display": 1,
+      "panel": "MID1 Q=1",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 29,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x0e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x0f",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "display": 1001,
+      "panel": "MID2 FC=1001 GAIN=-2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 30,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8576206,
+          "old": 8575873,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201010,
+          "old": 8201343,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8201010,
+      "predicted": -8201009,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "display": 1000,
+      "panel": "MID2 FC=1000 GAIN=-2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 31,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8575873,
+          "old": 8576206,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201343,
+          "old": 8201010,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8201343,
+      "predicted": -8201342,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID2 Q",
+      "display": 2,
+      "panel": "MID2 Q=2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 34,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x1a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID2 Q",
+      "display": 1,
+      "panel": "MID2 Q=1",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 35,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x1a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "BASS FC",
+      "display": 100,
+      "panel": "BASS FC=100  GAIN=+3",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 21,
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8216070,
+          "old": 8214346,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8561146,
+          "old": 8562870,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "bass",
+      "actual_signed": 8216070,
+      "predicted": 8216070,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "display": 701,
+      "panel": "MID1 FC=701  GAIN=-3",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 24,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482645,
+          "old": 8482407,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294571,
+          "old": 8294809,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8294571,
+      "predicted": -8294570,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "display": 700,
+      "panel": "MID1 FC=700  GAIN=-3",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 25,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482407,
+          "old": 8482645,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294809,
+          "old": 8294571,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8294809,
+      "predicted": -8294808,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID1 Q",
+      "display": 2,
+      "panel": "MID1 Q=2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 28,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x0e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x0f",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID1 Q",
+      "display": 1,
+      "panel": "MID1 Q=1",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 29,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x0e",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5e",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x0f",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "display": 1001,
+      "panel": "MID2 FC=1001 GAIN=-2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 30,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8576206,
+          "old": 8575873,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201010,
+          "old": 8201343,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8201010,
+      "predicted": -8201009,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "display": 1000,
+      "panel": "MID2 FC=1000 GAIN=-2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 31,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8575873,
+          "old": 8576206,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201343,
+          "old": 8201010,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "mid",
+      "actual_signed": -8201343,
+      "predicted": -8201342,
+      "residual": 1
+    },
+    {
+      "rom": 49,
+      "control": "MID2 Q",
+      "display": 2,
+      "panel": "MID2 Q=2",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 34,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 1048576,
+          "old": 262144,
+          "pc": "0x1a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 15728640,
+          "old": 16515072,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 1048576,
+      "predicted": 1048576,
+      "residual": 0
+    },
+    {
+      "rom": 49,
+      "control": "MID2 Q",
+      "display": 1,
+      "panel": "MID2 Q=1",
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 35,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 262144,
+          "old": 1048576,
+          "pc": "0x1a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x64",
+          "value": 16515072,
+          "old": 15728640,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "family": "q",
+      "actual_signed": 262144,
+      "predicted": 262144,
+      "residual": 0
+    }
+  ],
+  "limitations": [
+    "Raw index/lookup addresses and full legal Q, frequency and filter domains still need local firmware evidence. Mid interpolation is a candidate, not exact original arithmetic.",
+    "The routing records for all ten Batch04 ROMs explicitly have null physical input/output serial pairs; detector topology cannot be established from register consumers alone.",
+    "No changes to production or approved effects."
+  ]
+}
