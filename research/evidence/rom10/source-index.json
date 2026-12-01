@@ -1,0 +1,58 @@
+{
+  "schema": "asr10-evidence-source-index-v1",
+  "effect": "ROM-10",
+  "indexed_local_sources": [
+    {
+      "path": "research/asr10-parameter-runtime-correction/docs/ASR10_ROM10_PARAMETER_RECOVERY_V1.md",
+      "use": "primary consolidated ROM-10 inventory, handlers, calculations, limits, routing and existing research pointers"
+    },
+    {
+      "path": "research/asr10-parameter-runtime-correction/docs/ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json",
+      "use": "HALL-only low frequency decay comparative arithmetic and host-write sweep summary"
+    },
+    {
+      "path": "research/asr10-parameter-runtime-correction/docs/ASR10_HALL_LFD_DIRECTION_MAP_V1.json",
+      "use": "HALL-only directional quantization summary; detailed point list intentionally not copied"
+    },
+    {
+      "path": "research/TROLLfx-ASR10-Research/include/trollfx/rom10_delay_time.hpp",
+      "use": "DDL time arithmetic and ordered destinations"
+    },
+    {
+      "path": "research/TROLLfx-ASR10-Research/include/trollfx/rom10_ddl_feedback.hpp",
+      "use": "DDL feedback coefficient arithmetic and indirect operation indices"
+    },
+    {
+      "path": "research/TROLLfx-ASR10-Research/plugin/rom10-routing.txt",
+      "use": "three-bus routing topology summary"
+    },
+    {
+      "path": "research/asr10-parameter-runtime-correction/docs/ASR10_FACTORY_PARAMETER_CATALOG_V1.json",
+      "use": "manual-derived inventory baseline; not independently exhaustive or authoritative for current live editor"
+    },
+    {
+      "path": "research/asr10-parameter-runtime-correction/docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+      "use": "cross-effect handler calculation evidence; not a ROM-10 operand-use substitute"
+    }
+  ],
+  "private_sources_located_but_not_exported": [
+    {
+      "kind": "ROM-10 transaction traces, validated package/checkpoint, firmware event logs and emulator captures",
+      "handling": "content not copied; raw captures, firmware, ROM/EFE and private state are excluded"
+    },
+    {
+      "kind": "local private-results paths cited by recovery report",
+      "handling": "source locations partly not present in current mounted tree; claims kept bounded to the checked-in summaries"
+    }
+  ],
+  "specific_search_result": {
+    "rom10_register_operand_use_report": "not found",
+    "rom10_initialized_gpr_register_summary": "not found",
+    "rom10_ddl_feedback_gpr_06_causal_trace": "not found"
+  },
+  "evidence_classes": {
+    "recovered_fact": "directly summarized by existing firmware trace/recovery artifact or exact implementation formula",
+    "provisional_mapping": "limited captured anchors/interpolation; not used to imply confirmed formula",
+    "unresolved": "available evidence does not establish mapping or runtime behavior"
+  }
+}

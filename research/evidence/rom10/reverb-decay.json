@@ -1,0 +1,45 @@
+{
+  "effect": "ROM-10 CHOR+REV+DDL",
+  "firmware": "ASR-10 OS 3.53",
+  "variation": 1,
+  "status": "partial evidence; do not infer interpolation beyond listed points",
+  "confirmed_vs_hypotheses": {
+    "confirmed": "dispatch and ordered event destinations stated below are supported by local trace summaries and reports",
+    "hypothesis": "no missing arithmetic has been inferred from similarly named effects"
+  },
+  "source_note": "Source files are indexed by source-index.json. Raw logs and copyrighted machine memory are excluded.",
+  "parameter": "REVERB DECAY TIME",
+  "displayed_range": [
+    0,
+    99
+  ],
+  "default": 24,
+  "handler": "0xFFF9792C",
+  "selector": "0x03",
+  "operation_arguments": "No public/sanitized ROM-10 operation-stream words for this selector were found in indexed evidence.",
+  "ordered_destinations": [
+    "0x6E",
+    "0x6C",
+    "0x71",
+    "0x72",
+    "0x73"
+  ],
+  "before_after_values": "No value-bearing ROM-10 register delta table is available in the sanitized reports located. A reversible adjacent edit was recorded, but exact values were not in retained public summary.",
+  "conversion": "Internal raw state and display-to-raw conversion unresolved. Do not borrow ROM-01/02/17 mappings.",
+  "arithmetic": "Complete coefficient calculations unresolved.",
+  "dependencies": [
+    "LOW FREQ DECAY updates the shared five-register family and uses DECAY raw as an input in the HALL comparison; ROM-10 coupling math is not recovered."
+  ],
+  "direction_sensitive": null,
+  "dsp_operand_use": {
+    "registers": [
+      "0x6E",
+      "0x6C",
+      "0x71",
+      "0x72",
+      "0x73"
+    ],
+    "finding": "No sanitized ROM-10 decoded operand-use report was found; no consumer assignment is claimed."
+  },
+  "instruction_consumption": "Not quantified for ROM-10."
+}

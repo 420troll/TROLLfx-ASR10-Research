@@ -1,0 +1,23 @@
+{
+  "schema": "asr10-routing-evidence-v1",
+  "effect": "ROM-10 CHOR+REV+DDL",
+  "package_route": {
+    "host_serial": "0x48",
+    "configured_input_port": 2,
+    "configured_output_port": 1
+  },
+  "observed_emulator_bus_map": {
+    "BUS1": "SER0",
+    "BUS2": "SER2",
+    "BUS3": "SER3",
+    "main_stereo_output": "SER1"
+  },
+  "evidence_basis": "emulator OTTO-to-ESP route state plus isolated serial-lane impulse traces, summarized in local ROM-10 recovery report",
+  "plugin_topology": {
+    "host_input": "one stereo input independently sent to all three bus serial pairs",
+    "bus_sends": "independent host controls; solo restricts input to selected buses",
+    "host_output": "SER1 stereo",
+    "host_mix_bypass": "separate host controls"
+  },
+  "caveat": "BUS labels are not serial-port indices. Keep original bus mixes separate from host wet/dry."
+}

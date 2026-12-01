@@ -1,0 +1,60 @@
+{
+  "effect": "ROM-10 CHOR+REV+DDL",
+  "firmware": "ASR-10 OS 3.53",
+  "variation": 1,
+  "status": "partial evidence; do not infer interpolation beyond listed points",
+  "confirmed_vs_hypotheses": {
+    "confirmed": "dispatch and ordered event destinations stated below are supported by local trace summaries and reports",
+    "hypothesis": "no missing arithmetic has been inferred from similarly named effects"
+  },
+  "source_note": "Source files are indexed by source-index.json. Raw logs and copyrighted machine memory are excluded.",
+  "parameter": "DDL FEEDBACK",
+  "displayed_range": [
+    0,
+    99
+  ],
+  "default": 25,
+  "handler": "0xFFF97A0A",
+  "selector": "0x09",
+  "operation_stream_arguments": {
+    "A2_bytes": [
+      "0x60",
+      "0x00"
+    ],
+    "meaning": "ordered OS table-update operation indices, not direct DSP GPR addresses"
+  },
+  "formula": {
+    "first": "raw << 16",
+    "second": "0x007FFFFF - first",
+    "valid_raw": [
+      0,
+      99
+    ],
+    "examples": {
+      "0": [
+        "0x000000",
+        "0x7FFFFF"
+      ],
+      "25": [
+        "0x190000",
+        "0x66FFFF"
+      ],
+      "99": [
+        "0x630000",
+        "0x1CFFFF"
+      ]
+    }
+  },
+  "ordered_dsp_register_destinations": "Unresolved; there is no causal direct DSP GPR write in the clean edit trace.",
+  "before_after_register_values": "The CPU/OS coefficient pair can be calculated exactly as above. Destination GPR before/after values not established.",
+  "gpr_0x06_activity": {
+    "finding": "Global emulator logs contain GPR 0x06 writes, but no ROM-10 feedback-correlated attribution is present in sanitized research summaries. Other contexts show unrelated writes. Do not assign GPR 0x06 to DDL feedback.",
+    "specific_event_or_value": "No admissible ROM-10-specific value/event sequence indexed."
+  },
+  "dependencies": [
+    "Independent raw value; downstream operation helper/state row update exists. DSP dependency unresolved."
+  ],
+  "direction_sensitive": false,
+  "instruction_consumption": "Not quantified; decoded consumer evidence absent.",
+  "implementation_boundary": "Coefficient arithmetic is suitable as a derived mapping. Audio DSP destination and runtime application are unresolved; this alone does not make a complete control implementation."
+}

@@ -1,0 +1,52 @@
+{
+  "effect": "ROM-10 CHOR+REV+DDL",
+  "firmware": "ASR-10 OS 3.53",
+  "variation": 1,
+  "status": "partial evidence; do not infer interpolation beyond listed points",
+  "confirmed_vs_hypotheses": {
+    "confirmed": "dispatch and ordered event destinations stated below are supported by local trace summaries and reports",
+    "hypothesis": "no missing arithmetic has been inferred from similarly named effects"
+  },
+  "source_note": "Source files are indexed by source-index.json. Raw logs and copyrighted machine memory are excluded.",
+  "parameter": "DDL FB MOD source + amount",
+  "displayed_range": {
+    "source": [
+      "WHEEL",
+      "PBEND",
+      "PRESS",
+      "PEDAL",
+      "XCTRL",
+      "KBD",
+      "VEL",
+      "KEYDN",
+      "SUSTN",
+      "FSW-L",
+      "PATCH",
+      "OFF"
+    ],
+    "amount": [
+      -99,
+      99
+    ]
+  },
+  "default": {
+    "source": "WHEEL",
+    "amount": 0
+  },
+  "handler": "0xFFF97A84",
+  "selector": "0x00",
+  "findings": [
+    "source WHEEL↔PBEND and amount 0↔1 UI transactions captured",
+    "captured handler path did not emit direct DSP GPR writes",
+    "OS state changes indirectly"
+  ],
+  "unresolved": [
+    "source enumeration encoding",
+    "signed amount conversion",
+    "modulator-to-DSP destination",
+    "update cadence",
+    "DSP instruction consumption",
+    "audible response"
+  ],
+  "direction_sensitive": "Not determined"
+}

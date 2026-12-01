@@ -1,0 +1,62 @@
+{
+  "effect": "ROM-10 CHOR+REV+DDL",
+  "firmware": "ASR-10 OS 3.53",
+  "variation": 1,
+  "status": "partial evidence; do not infer interpolation beyond listed points",
+  "confirmed_vs_hypotheses": {
+    "confirmed": "dispatch and ordered event destinations stated below are supported by local trace summaries and reports",
+    "hypothesis": "no missing arithmetic has been inferred from similarly named effects"
+  },
+  "source_note": "Source files are indexed by source-index.json. Raw logs and copyrighted machine memory are excluded.",
+  "parameter": "LOW FREQ DECAY",
+  "displayed_range": [
+    -99,
+    99
+  ],
+  "default": 5,
+  "handler": "0xFFF97922",
+  "selector": "0x05",
+  "ordered_destinations": [
+    "0x6E",
+    "0x5B",
+    "0x03",
+    "0x04",
+    "0x05"
+  ],
+  "operation_arguments": "Not available in sanitized ROM-10 report.",
+  "before_after_values": "One adjacent edit and ordered five-register writes are reported; exact ROM-10 values were not retained in the sanitized summary.",
+  "conversion": "Internal raw range/quantizer unresolved. Related HALL evidence demonstrates directional quantization can occur, but cannot be applied as ROM-10 conversion.",
+  "arithmetic": "ROM-10 formula unresolved.",
+  "dependencies": [
+    "Shared five-register update with reverb decay; exact ROM-10 dependency equation unresolved."
+  ],
+  "direction_sensitive": "Unresolved for ROM-10. HALL V1 sweep found direction-dependent labels in a different program.",
+  "instruction_consumption": "Not quantified for ROM-10.",
+  "hall_comparison": {
+    "context": "ROM-01 HALL V1 only; not a ROM-10 mapping",
+    "displayed_lfd_range": [
+      -99,
+      99
+    ],
+    "decay_display_50_raw": "0x40",
+    "lfd_plus6_raw": "0x08",
+    "lfd_plus7_raw": "0x09",
+    "ordered_writes_plus6": [
+      "0x6E=0x400000",
+      "0x5B=0x080040",
+      "0x03=0x400000",
+      "0x04=0xC00000",
+      "0x05=0x5FFFFF"
+    ],
+    "ordered_writes_plus7": [
+      "0x6E=0x400000",
+      "0x5B=0x090040",
+      "0x03=0x400000",
+      "0x04=0xC00000",
+      "0x05=0x5FFFFF"
+    ],
+    "other_point_decay99": "At DECAY display 99/raw 0x7F, LFD +6/+7 both clamp packed 0x5B high byte to zero; remaining ordered group 0x03=0x4C0000, 0x04=0xB40000, 0x05=0x52DFFF.",
+    "positive_pack_rule": "For tested positive LFD states, GPR 0x5B = (min(lfd_raw, 0x7F - decay_raw) << 16) | decay_raw. Negative signed conversion unresolved.",
+    "coverage": "Full display sweep -99..+99 recorded host writes; 396 transitions; 29 direction-dependent labels. This is host-write evidence, not DSP consumption/audio proof."
+  }
+}
