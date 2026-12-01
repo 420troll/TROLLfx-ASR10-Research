@@ -39,8 +39,12 @@ inline bool feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     w[0]={R,neg24(near_raw(v)*0x010101u)};n=1;return true;
 }
 inline unsigned hall_raw(int v) noexcept {
-    for(unsigned r=0;r<128;++r)if(os353::hall_decay_display_for_raw(std::uint8_t(r))==v)return r;
-    return 127;
+    unsigned best=127,distance=128u*128u;
+    for(unsigned r=0;r<128;++r)if(os353::hall_decay_display_for_raw(std::uint8_t(r))==v){
+        const auto a=r*99u,b=unsigned(v)*127u;
+        const auto d=a>b?a-b:b-a;if(d<distance){best=r;distance=d;}
+    }
+    return best;
 }
 inline bool hall_decay(int v,int lf,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,5)||lf< -99||lf>99)return false;
@@ -153,7 +157,7 @@ inline constexpr std::array<FactoryMappedParameter,7> kMappings{{
     {"det_amt","Det Amt","",0,99,9,nullptr,0,nullptr,&hall_amt},
     {"predelay","PreDelay","ms",0,500,30,nullptr,0,&encode_predelay}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"VAR=1 FAVORITE REVERB","SHORT REVERB","MEDIUM REVERB","LONG REVERB"}};
+inline constexpr std::array<const char*,4> kVariationNames{{"FAVORITE REVERB","SHORT REVERB","MEDIUM REVERB","LONG REVERB"}};
 inline constexpr std::array<std::array<int,7>,4> kVariationDefaults{{
     {{40,6,78,31,26,9,30}},
     {{0,-5,84,15,20,4,0}},
@@ -334,7 +338,7 @@ inline constexpr std::array<FactoryMappedParameter,4> kMappings{{
     {"delay_l","Delay L","ms",0,2000,350,nullptr,0,&encode_delay_l},
     {"delay_r","Delay R","ms",0,2000,700,nullptr,0,&encode_delay_r}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"VAR=1 STEREO BOUNCE","VAR=2 INFINITE LOOP","VAR=3 SLAP","VAR=4 TWIN PEAKS"}};
+inline constexpr std::array<const char*,4> kVariationNames{{"STEREO BOUNCE","INFINITE LOOP","SLAP","TWIN PEAKS"}};
 inline constexpr std::array<std::array<int,4>,4> kVariationDefaults{{
     {{25,19,350,700}},
     {{42,99,1999,2000}},
@@ -372,7 +376,7 @@ inline constexpr std::array<FactoryMappedParameter,4> kMappings{{
     {"delay_l","Delay L","ms",0,1300,350,nullptr,0,&encode_delay_l},
     {"delay_r","Delay R","ms",0,1300,700,nullptr,0,&encode_delay_r}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"VAR=1 STEREO BOUNCE","VAR=2 INFINITE LOOP","VAR=3 SLAP","VAR=4 TWIN PEAKS"}};
+inline constexpr std::array<const char*,4> kVariationNames{{"STEREO BOUNCE","INFINITE LOOP","SLAP","TWIN PEAKS"}};
 inline constexpr std::array<std::array<int,4>,4> kVariationDefaults{{
     {{25,19,350,700}},
     {{42,99,1299,1300}},
@@ -452,7 +456,7 @@ inline constexpr std::array<FactoryMappedParameter,11> kMappings{{
     {"flange","Flange Rate","",0,99,17,nullptr,0,&encode_flange},
     {"feedback","System FB","",-99,99,-1,nullptr,0,&encode_feedback}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"VAR=1 SCREAMING LEAD","VAR=2 TUBE AMP IN ROOM","VAR=3 NUTHER VARIATION","VAR=4 WHEEL FEEDBACK"}};
+inline constexpr std::array<const char*,4> kVariationNames{{"SCREAMING LEAD","TUBE AMP IN ROOM","NUTHER VARIATION","WHEEL FEEDBACK"}};
 inline constexpr std::array<std::array<int,11>,4> kVariationDefaults{{
     {{50,25,54,30,86,75,33,82,1,17,-1}},
     {{25,25,54,30,86,47,47,70,1,17,0}},
@@ -539,7 +543,8 @@ inline bool encode_chor_rate(int v,Write* w,std::size_t cap,std::size_t& n) noex
 inline bool encode_chor_amt(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==26){if(!domain(v,w,cap,n,1,0,99))return false;w[0]={0x8d,0x010800u};n=1;return true;}
     if(v==25){if(!domain(v,w,cap,n,1,0,99))return false;w[0]={0x8d,0x010000u};n=1;return true;}
-    return scalar<0x8d,0,99,2048,false>(v,w,cap,n);
+    if(!domain(v,w,cap,n,1))return false;
+    w[0]={0x8d,unsigned(v+7)*2048u};n=1;return true;
 }
 inline bool encode_chor_mix(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==51){if(!domain(v,w,cap,n,2,0,99))return false;w[0]={0x81,0x5c2c00u};w[1]={0x80,0x58d000u};n=2;return true;}
@@ -565,7 +570,7 @@ inline constexpr std::array<FactoryMappedParameter,17> kMappings{{
     {"chor_amt","Chor Amt","",0,99,25,nullptr,0,&encode_chor_amt},
     {"chor_mix","Chor Mix","",0,99,50,nullptr,0,&encode_chor_mix}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"VAR=1 SERIAL DIST+CHOR","VAR=2 PARALLEL EFFECTS","VAR=3 TRACKING FILTER","VAR=4 WAH-WAH ON PEDAL"}};
+inline constexpr std::array<const char*,4> kVariationNames{{"SERIAL DIST+CHOR","PARALLEL EFFECTS","TRACKING FILTER","WAH-WAH ON PEDAL"}};
 inline constexpr std::array<std::array<int,17>,4> kVariationDefaults{{
     {{37,0,80,29,18,4,58,6,5,1,86,30,12,19,2,25,50}},
     {{0,25,80,29,14,8,99,6,5,1,86,36,12,19,16,19,50}},
@@ -633,7 +638,7 @@ inline constexpr std::array<FactoryMappedParameter,9> kMappings{{
     {"wah_range","Wah Range","",-99,99,50,nullptr,0,&encode_wah_range},
     {"feedback","System FB","",-99,99,0,nullptr,0,&encode_feedback}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"VAR=1 SUMPN FOR NUTHIN","VAR=2 JERRYS PATCH","VAR=3 DOWN TIME","VAR=4 MUTRON LIVES"}};
+inline constexpr std::array<const char*,4> kVariationNames{{"SUMPN FOR NUTHIN","JERRYS PATCH","DOWN TIME","MUTRON LIVES"}};
 inline constexpr std::array<std::array<int,9>,4> kVariationDefaults{{
     {{50,31,5,84,87,31,0,50,0}},
     {{25,25,28,0,39,99,0,99,0}},
