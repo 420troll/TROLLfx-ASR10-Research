@@ -22,15 +22,17 @@ def main():
     if row["input_port"] not in ports:
         raise ValueError("Configured input is not an input serial port")
     write_target(make_target(row),args.output)
+    version = "0.2" if slot == 25 else "0.1"
+    uid4 = "0xB0010002u" if slot == 25 else "0xB0010001u"
     # Distinct class ID and state signature for each effect.
     h=(f'#pragma once\n#include "trollfx/pc_batch01_handlers.hpp"\n'
        f'namespace generated_factory_mapping {{\n'
        f'using namespace trollfx::es5510::batch01::rom{slot:02d};\n'
        f'inline constexpr std::array<std::uint8_t,{len(ports)}> kInputPorts{{{{'+','.join(map(str,ports))+'}};\n'
-       f'inline constexpr char kPluginName[]="{title} V0.1";\n'
+       f'inline constexpr char kPluginName[]="{title} V{version}";\n'
        f'inline constexpr std::uint32_t kStateMagic=0x52420000u|{slot}u;\n'
        f'inline constexpr std::uint32_t kUidPart3=0xA91E2700u|{slot}u;\n'
-       f'inline constexpr std::uint32_t kUidPart4=0xB0010001u;\n'
+       f'inline constexpr std::uint32_t kUidPart4={uid4};\n'
        '}\n')
     (args.output/"FactoryMappedParameters.hpp").write_text(h,encoding="utf-8")
 if __name__=="__main__":
