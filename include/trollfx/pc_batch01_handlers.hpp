@@ -34,7 +34,9 @@ inline bool panmix(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
 template<unsigned A,unsigned B>
 inline bool pan(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,2,-99,99))return false;
-    const auto i=unsigned((v+99)*127+99)/198u;
+    // User listening feedback: reverse the display-to-pan direction for ROM25.
+    // This helper is used only by ROM25 T1/T3 Pan, not bus or chorus mix.
+    const auto i=unsigned((99-v)*127+99)/198u;
     w[0]={A,unsigned(rom10::kMixTableA[i])<<8};
     w[1]={B,unsigned(rom10::kMixTableA[127-i])<<8};n=2;return true;
 }
