@@ -1,0 +1,5400 @@
+{
+  "schema": "trollfx-guitar-lowpass-8write-bounded-preview-v1",
+  "source_commit": "e60cfd7",
+  "source_blob": "d8465b324cc1bba10d9f7a286fb4e2c826082a05",
+  "classification": "Provisional full-range coefficient generator, not original firmware table. Exact original anchors override all calculated entries. No source table found in previously exported memory regions. Original legal discrete step list and endpoint behavior not recovered.",
+  "roms": [
+    28,
+    29,
+    30
+  ],
+  "domain_catalog_hz": [
+    2000,
+    15000
+  ],
+  "preview_grid_hz": 100,
+  "grid_policy": "100 Hz host preview steps are a deliberate provisional UI choice, not original selectable settings; all factory LCD defaults and observed anchors are included. 15000 Hz label maps to bounded effective frequency <=0.499*Fs, not an asserted firmware bypass.",
+  "ordered_registers": [
+    "0xa0",
+    "0xa2",
+    "0xa1",
+    "0xa3",
+    "0xa4",
+    "0xa5",
+    "0xb6",
+    "0xb7"
+  ],
+  "sample_rate_candidate": 29761.904761904763,
+  "scale": 8388608,
+  "formula": {
+    "interpolation": "For each section linearly interpolate inferred Q and (effective_hz-display_hz) offset between observed frequencies; outside measured 4..8 kHz hold nearest Q and offset, evaluate at requested frequency, clamp effective frequency to 0.499*Fs. Override entire 8-write group at exact anchors.",
+    "coefficients": "omega=2*pi*f/Fs; alpha=sin(omega)/(2*Q); b0=(1-cos(omega))/(4*(1+alpha)); b1=2*b0; a1=cos(omega)/(1+alpha); a2=-(1-alpha)/(2*(1+alpha)); truncate toward zero after multiplying by 2^23, mask to 24 bits. Quantize b1 independently.",
+    "stability": "Inferred denominator 1-2*a1*z^-1-2*a2*z^-2. All quantized preview values checked against both Jury inequalities and calculated pole radius. This is numerical candidate stability, not hardware/audio validation."
+  },
+  "summary": {
+    "observations": 6,
+    "distinct_anchors": 5,
+    "all_duplicate_groups_agree": true,
+    "original_words_matched": 48,
+    "original_words_total": 48,
+    "integer_hz_values_checked": 13001,
+    "sections_checked": 26002,
+    "unstable_sections": 0,
+    "maximum_pole_radius": 0.9962537470894413,
+    "minimum_jury_margin": 0.00003910064697265625,
+    "max_dc_gain_error": 0.000005021054957143889,
+    "variation_defaults": 12
+  },
+  "anchors": [
+    {
+      "hz": 4000,
+      "ordered_words": [
+        535720,
+        1071440,
+        486016,
+        972033,
+        14880241,
+        15183279,
+        3948396,
+        3844173
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 4100.001297657564,
+          "q": 1.0094989378547974,
+          "alpha": 0.37715051305316993,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999986000168931
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 4000.0005499574054,
+          "q": 0.8320676824575812,
+          "alpha": 0.44924995348327756,
+          "b0_reconstruction_error_lsb": 0.9999999998835847,
+          "b1_minus_twice_b0": 1,
+          "dc_gain": 0.9999979424588029
+        }
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "transaction": 40
+    },
+    {
+      "hz": 4500,
+      "ordered_words": [
+        618735,
+        1237470,
+        598013,
+        1196026,
+        15055296,
+        15480530,
+        3441282,
+        3098937
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 4500.0006571532185,
+          "q": 0.9732326045693658,
+          "alpha": 0.41789898421696003,
+          "b0_reconstruction_error_lsb": 0.4999999998835847,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999991919002547
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 4600.000846124217,
+          "q": 0.7821841459877736,
+          "alpha": 0.5277041116447125,
+          "b0_reconstruction_error_lsb": 0.25,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999995819490621
+        }
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "transaction": 39
+    },
+    {
+      "hz": 5000,
+      "ordered_words": [
+        744307,
+        1488614,
+        672054,
+        1344109,
+        15308720,
+        15672165,
+        2685571,
+        2611137
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 5100.00065558622,
+          "q": 0.9144958378887271,
+          "alpha": 0.4813533940806668,
+          "b0_reconstruction_error_lsb": 0.25000000023283064,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999996641172043
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 5000.000103817822,
+          "q": 0.7463637145381627,
+          "alpha": 0.5829488683056712,
+          "b0_reconstruction_error_lsb": 0.5000000001164153,
+          "b1_minus_twice_b0": 1,
+          "dc_gain": 0.9999992560127192
+        }
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "transaction": 38
+    },
+    {
+      "hz": 6000,
+      "ordered_words": [
+        947807,
+        1895614,
+        847155,
+        1694311,
+        15711530,
+        16134498,
+        1468759,
+        1448399
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 6100.000816126217,
+          "q": 0.8071881029722102,
+          "alpha": 0.5947954273677326,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999992087002876
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 6000.001207226622,
+          "q": 0.6497203688598936,
+          "alpha": 0.7342505367972277,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 1,
+          "dc_gain": 0.9999991146846374
+        }
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "transaction": 38
+    },
+    {
+      "hz": 8000,
+      "ordered_words": [
+        1281290,
+        2562580,
+        1102840,
+        2205680,
+        16470971,
+        248012,
+        16152603,
+        16312147
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 8100.000075024675,
+          "q": 0.5731644622664309,
+          "alpha": 0.863907714369958,
+          "b0_reconstruction_error_lsb": 0.5,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999996097684327
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 8000.0011614720215,
+          "q": 0.44107534009853855,
+          "alpha": 1.1256936891644105,
+          "b0_reconstruction_error_lsb": 0.25,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999997733125899
+        }
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "transaction": 37
+    }
+  ],
+  "observations": [
+    {
+      "rom": 28,
+      "control": "LOW PASS FC",
+      "display": 4.5,
+      "panel": "LOW PASS FC=4.5",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 39,
+      "dispatch": 69,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 618735,
+          "old": 535720,
+          "pc": "0x43",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa2",
+          "value": 1237470,
+          "old": 1071440,
+          "pc": "0x42",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa1",
+          "value": 598013,
+          "old": 486016,
+          "pc": "0x48",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa3",
+          "value": 1196026,
+          "old": 972033,
+          "pc": "0x49",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa4",
+          "value": 15055296,
+          "old": 14880241,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa5",
+          "value": 15480530,
+          "old": 15183279,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb6",
+          "value": 3441282,
+          "old": 3948396,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb7",
+          "value": 3098937,
+          "old": 3844173,
+          "pc": "0x4c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 4500.0006571532185,
+          "q": 0.9732326045693658,
+          "alpha": 0.41789898421696003,
+          "b0_reconstruction_error_lsb": 0.4999999998835847,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999991919002547
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 4600.000846124217,
+          "q": 0.7821841459877736,
+          "alpha": 0.5277041116447125,
+          "b0_reconstruction_error_lsb": 0.25,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999995819490621
+        }
+      ]
+    },
+    {
+      "rom": 28,
+      "control": "LOW PASS FC",
+      "display": 4,
+      "panel": "LOW PASS FC=4.0",
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 40,
+      "dispatch": 70,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 535720,
+          "old": 618735,
+          "pc": "0x43",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa2",
+          "value": 1071440,
+          "old": 1237470,
+          "pc": "0x42",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa1",
+          "value": 486016,
+          "old": 598013,
+          "pc": "0x48",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa3",
+          "value": 972033,
+          "old": 1196026,
+          "pc": "0x49",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa4",
+          "value": 14880241,
+          "old": 15055296,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa5",
+          "value": 15183279,
+          "old": 15480530,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb6",
+          "value": 3948396,
+          "old": 3441282,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb7",
+          "value": 3844173,
+          "old": 3098937,
+          "pc": "0x4c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 4100.001297657564,
+          "q": 1.0094989378547974,
+          "alpha": 0.37715051305316993,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999986000168931
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 4000.0005499574054,
+          "q": 0.8320676824575812,
+          "alpha": 0.44924995348327756,
+          "b0_reconstruction_error_lsb": 0.9999999998835847,
+          "b1_minus_twice_b0": 1,
+          "dc_gain": 0.9999979424588029
+        }
+      ]
+    },
+    {
+      "rom": 29,
+      "control": "LOW PASS FC",
+      "display": 6,
+      "panel": "LOW PASS FC=6.0",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 37,
+      "dispatch": 68,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 947807,
+          "old": 744307,
+          "pc": "0x43",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa2",
+          "value": 1895614,
+          "old": 1488614,
+          "pc": "0x42",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa1",
+          "value": 847155,
+          "old": 672054,
+          "pc": "0x48",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa3",
+          "value": 1694311,
+          "old": 1344109,
+          "pc": "0x49",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa4",
+          "value": 15711530,
+          "old": 15308720,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa5",
+          "value": 16134498,
+          "old": 15672165,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb6",
+          "value": 1468759,
+          "old": 2685571,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb7",
+          "value": 1448399,
+          "old": 2611137,
+          "pc": "0x4c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 6100.000816126217,
+          "q": 0.8071881029722102,
+          "alpha": 0.5947954273677326,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999992087002876
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 6000.001207226622,
+          "q": 0.6497203688598936,
+          "alpha": 0.7342505367972277,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 1,
+          "dc_gain": 0.9999991146846374
+        }
+      ]
+    },
+    {
+      "rom": 29,
+      "control": "LOW PASS FC",
+      "display": 5,
+      "panel": "LOW PASS FC=5.0",
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 38,
+      "dispatch": 69,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 744307,
+          "old": 947807,
+          "pc": "0x43",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa2",
+          "value": 1488614,
+          "old": 1895614,
+          "pc": "0x42",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa1",
+          "value": 672054,
+          "old": 847155,
+          "pc": "0x48",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa3",
+          "value": 1344109,
+          "old": 1694311,
+          "pc": "0x49",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa4",
+          "value": 15308720,
+          "old": 15711530,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa5",
+          "value": 15672165,
+          "old": 16134498,
+          "pc": "0x4b",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb6",
+          "value": 2685571,
+          "old": 1468759,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb7",
+          "value": 2611137,
+          "old": 1448399,
+          "pc": "0x4c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 5100.00065558622,
+          "q": 0.9144958378887271,
+          "alpha": 0.4813533940806668,
+          "b0_reconstruction_error_lsb": 0.25000000023283064,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999996641172043
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 5000.000103817822,
+          "q": 0.7463637145381627,
+          "alpha": 0.5829488683056712,
+          "b0_reconstruction_error_lsb": 0.5000000001164153,
+          "b1_minus_twice_b0": 1,
+          "dc_gain": 0.9999992560127192
+        }
+      ]
+    },
+    {
+      "rom": 30,
+      "control": "LOW PASS FC",
+      "display": 8,
+      "panel": "LOW PASS FC=8.0",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 37,
+      "dispatch": 68,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 1281290,
+          "old": 947807,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa2",
+          "value": 2562580,
+          "old": 1895614,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa1",
+          "value": 1102840,
+          "old": 847155,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa3",
+          "value": 2205680,
+          "old": 1694311,
+          "pc": "0x37",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa4",
+          "value": 16470971,
+          "old": 15711530,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa5",
+          "value": 248012,
+          "old": 16134498,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb6",
+          "value": 16152603,
+          "old": 1468759,
+          "pc": "0x34",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb7",
+          "value": 16312147,
+          "old": 1448399,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 8100.000075024675,
+          "q": 0.5731644622664309,
+          "alpha": 0.863907714369958,
+          "b0_reconstruction_error_lsb": 0.5,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999996097684327
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 8000.0011614720215,
+          "q": 0.44107534009853855,
+          "alpha": 1.1256936891644105,
+          "b0_reconstruction_error_lsb": 0.25,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999997733125899
+        }
+      ]
+    },
+    {
+      "rom": 30,
+      "control": "LOW PASS FC",
+      "display": 6,
+      "panel": "LOW PASS FC=6.0",
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 38,
+      "dispatch": 69,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 947807,
+          "old": 1281290,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa2",
+          "value": 1895614,
+          "old": 2562580,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa1",
+          "value": 847155,
+          "old": 1102840,
+          "pc": "0x36",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa3",
+          "value": 1694311,
+          "old": 2205680,
+          "pc": "0x37",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa4",
+          "value": 15711530,
+          "old": 16470971,
+          "pc": "0x33",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa5",
+          "value": 16134498,
+          "old": 248012,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb6",
+          "value": 1468759,
+          "old": 16152603,
+          "pc": "0x34",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xb7",
+          "value": 1448399,
+          "old": 16312147,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "sections": [
+        {
+          "b0": "0xa0",
+          "b1": "0xa2",
+          "a1": "0xb6",
+          "a2": "0xa4",
+          "effective_hz": 6100.000816126217,
+          "q": 0.8071881029722102,
+          "alpha": 0.5947954273677326,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 0,
+          "dc_gain": 0.9999992087002876
+        },
+        {
+          "b0": "0xa1",
+          "b1": "0xa3",
+          "a1": "0xb7",
+          "a2": "0xa5",
+          "effective_hz": 6000.001207226622,
+          "q": 0.6497203688598936,
+          "alpha": 0.7342505367972277,
+          "b0_reconstruction_error_lsb": 0.7499999998835847,
+          "b1_minus_twice_b0": 1,
+          "dc_gain": 0.9999991146846374
+        }
+      ]
+    }
+  ],
+  "variation_defaults": [
+    {
+      "rom": 28,
+      "variation": 1,
+      "lcd": "LOW PASS FC=4.0",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 2,
+      "lcd": "LOW PASS FC=3.5",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 3,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 28,
+      "variation": 4,
+      "lcd": "LOW PASS FC=6.0",
+      "source_blob": "1d5191ddfea52c37fe412f8396eb83ae2374f275"
+    },
+    {
+      "rom": 29,
+      "variation": 1,
+      "lcd": "LOW PASS FC=5.0",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 2,
+      "lcd": "LOW PASS FC=3.5",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 3,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 29,
+      "variation": 4,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "88e5f42f577301cb44be30ae5b787df8947ee4c9"
+    },
+    {
+      "rom": 30,
+      "variation": 1,
+      "lcd": "LOW PASS FC=6.0",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 2,
+      "lcd": "LOW PASS FC=4.5",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 3,
+      "lcd": "LOW PASS FC=3.5",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    },
+    {
+      "rom": 30,
+      "variation": 4,
+      "lcd": "LOW PASS FC=6.0",
+      "source_blob": "5945eebf72233b0f0b5b2eb15203d4feecd7dafb"
+    }
+  ],
+  "preview_table": [
+    {
+      "hz": 2000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x028d32",
+        "0x051a64",
+        "0x024149",
+        "0x048292",
+        "0xd66e01",
+        "0xd94ac1",
+        "0x5f5d36",
+        "0x5db01a"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.8059378973555722,
+          "jury": [
+            0.15947175025939941,
+            3.1396000385284424,
+            0.3504641056060791
+          ],
+          "dc_gain": 0.999998504947875
+        },
+        {
+          "max_pole_radius": 0.7776968455971346,
+          "jury": [
+            0.14093899726867676,
+            3.06868577003479,
+            0.3951876163482666
+          ],
+          "dc_gain": 0.9999983083562128
+        }
+      ]
+    },
+    {
+      "hz": 2100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x02c63b",
+        "0x058c77",
+        "0x0275aa",
+        "0x04eb55",
+        "0xd73ddd",
+        "0xda3b7f",
+        "0x5da933",
+        "0x5bedd5"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7980282983471003,
+          "jury": [
+            0.17339706420898438,
+            3.1003012657165527,
+            0.36315083503723145
+          ],
+          "dc_gain": 0.9999958750412495
+        },
+        {
+          "max_pole_radius": 0.7681918032768276,
+          "jury": [
+            0.15372753143310547,
+            3.0265097618103027,
+            0.4098813533782959
+          ],
+          "dc_gain": 0.9999953472502249
+        }
+      ]
+    },
+    {
+      "hz": 2200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x03011d",
+        "0x06023a",
+        "0x02abc2",
+        "0x055784",
+        "0xd8086a",
+        "0xdb258a",
+        "0x5bf321",
+        "0x5a2b6d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7902445484662424,
+          "jury": [
+            0.18777203559875488,
+            3.0612008571624756,
+            0.37551355361938477
+          ],
+          "dc_gain": 0.9999987302764315
+        },
+        {
+          "max_pole_radius": 0.7588371349998851,
+          "jury": [
+            0.16693329811096191,
+            2.984734296798706,
+            0.424166202545166
+          ],
+          "dc_gain": 0.9999985717733861
+        }
+      ]
+    },
+    {
+      "hz": 2300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x033dc8",
+        "0x067b90",
+        "0x02e381",
+        "0x05c702",
+        "0xd8cdbc",
+        "0xdc0903",
+        "0x5a3b22",
+        "0x5868f7"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7825873563225251,
+          "jury": [
+            0.20258378982543945,
+            3.0223021507263184,
+            0.3875570297241211
+          ],
+          "dc_gain": 0.9999976462225403
+        },
+        {
+          "max_pole_radius": 0.7496332225415391,
+          "jury": [
+            0.1805434226989746,
+            2.943356513977051,
+            0.4380500316619873
+          ],
+          "dc_gain": 0.9999973588782628
+        }
+      ]
+    },
+    {
+      "hz": 2400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x037c30",
+        "0x06f861",
+        "0x031cda",
+        "0x0639b5",
+        "0xd98de7",
+        "0xdce60f",
+        "0x588156",
+        "0x56a685"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7750573967629607,
+          "jury": [
+            0.2178199291229248,
+            2.9836080074310303,
+            0.39928603172302246
+          ],
+          "dc_gain": 0.9999978108653321
+        },
+        {
+          "max_pole_radius": 0.7405797308756252,
+          "jury": [
+            0.19454479217529297,
+            2.902371883392334,
+            0.4515416622161865
+          ],
+          "dc_gain": 0.9999963234393
+        }
+      ]
+    },
+    {
+      "hz": 2500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x03bc49",
+        "0x077893",
+        "0x0357c2",
+        "0x06af84",
+        "0xda48fe",
+        "0xddbccf",
+        "0x56c5dc",
+        "0x54e428"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7676554633628997,
+          "jury": [
+            0.23346853256225586,
+            2.9451212882995605,
+            0.4107050895690918
+          ],
+          "dc_gain": 0.9999989787978
+        },
+        {
+          "max_pole_radius": 0.7316768671887379,
+          "jury": [
+            0.20892548561096191,
+            2.86177659034729,
+            0.464648962020874
+          ],
+          "dc_gain": 0.9999988588343907
+        }
+      ]
+    },
+    {
+      "hz": 2600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x03fe06",
+        "0x07fc0d",
+        "0x03942b",
+        "0x072856",
+        "0xdaff15",
+        "0xde8d65",
+        "0x5508d0",
+        "0x5321ef"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7603821594212274,
+          "jury": [
+            0.24951815605163574,
+            2.906843900680542,
+            0.42181897163391113
+          ],
+          "dc_gain": 0.9999980889680905
+        },
+        {
+          "max_pole_radius": 0.7229245899070391,
+          "jury": [
+            0.22367382049560547,
+            2.821566104888916,
+            0.47738003730773926
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 2700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x04415c",
+        "0x0882b9",
+        "0x03d209",
+        "0x07a413",
+        "0xdbb040",
+        "0xdf57f0",
+        "0x534a4d",
+        "0x515fe8"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7532380458466882,
+          "jury": [
+            0.2659575939178467,
+            2.8687775135040283,
+            0.4326324462890625
+          ],
+          "dc_gain": 0.9999982070932769
+        },
+        {
+          "max_pole_radius": 0.7143232608191236,
+          "jury": [
+            0.23877906799316406,
+            2.781736373901367,
+            0.4897422790527344
+          ],
+          "dc_gain": 0.999997004529152
+        }
+      ]
+    },
+    {
+      "hz": 2800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x048640",
+        "0x090c81",
+        "0x041154",
+        "0x0822a8",
+        "0xdc5c8f",
+        "0xe01c8f",
+        "0x518a6e",
+        "0x4f9e21"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7462242771232979,
+          "jury": [
+            0.2827765941619873,
+            2.8309247493743896,
+            0.4431493282318115
+          ],
+          "dc_gain": 0.9999983137318715
+        },
+        {
+          "max_pole_radius": 0.7058731626632284,
+          "jury": [
+            0.2542304992675781,
+            2.742283344268799,
+            0.5017430782318115
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 2900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x04cca7",
+        "0x09994f",
+        "0x0451fe",
+        "0x08a3fd",
+        "0xdd0417",
+        "0xe0db62",
+        "0x4fc94a",
+        "0x4ddca3"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.739341176824124,
+          "jury": [
+            0.29996466636657715,
+            2.793286085128784,
+            0.45337462425231934
+          ],
+          "dc_gain": 0.9999984103555796
+        },
+        {
+          "max_pole_radius": 0.6975743227502701,
+          "jury": [
+            0.2700183391571045,
+            2.7032015323638916,
+            0.513390064239502
+          ],
+          "dc_gain": 0.999998234056399
+        }
+      ]
+    },
+    {
+      "hz": 3000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x051488",
+        "0x0a2910",
+        "0x049400",
+        "0x092800",
+        "0xdda6e7",
+        "0xe19484",
+        "0x4e06f8",
+        "0x4c1b7a"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7325899872170841,
+          "jury": [
+            0.31751275062561035,
+            2.7558634281158447,
+            0.46331191062927246
+          ],
+          "dc_gain": 0.9999992491054969
+        },
+        {
+          "max_pole_radius": 0.689427534714533,
+          "jury": [
+            0.2861332893371582,
+            2.664487361907959,
+            0.5246896743774414
+          ],
+          "dc_gain": 0.9999983335138694
+        }
+      ]
+    },
+    {
+      "hz": 3100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x055dd7",
+        "0x0abbae",
+        "0x04d74f",
+        "0x09ae9f",
+        "0xde4513",
+        "0xe24812",
+        "0x4c438f",
+        "0x4a5ab0"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7259711042911743,
+          "jury": [
+            0.33541059494018555,
+            2.7186574935913086,
+            0.47296595573425293
+          ],
+          "dc_gain": 0.999998578347955
+        },
+        {
+          "max_pole_radius": 0.6814331788338283,
+          "jury": [
+            0.3025660514831543,
+            2.626136302947998,
+            0.5356488227844238
+          ],
+          "dc_gain": 0.9999992120114668
+        }
+      ]
+    },
+    {
+      "hz": 3200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x05a88c",
+        "0x0b5119",
+        "0x051be3",
+        "0x0a37c6",
+        "0xdedeaa",
+        "0xe2f628",
+        "0x4a7f23",
+        "0x489a4b"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7194856941969401,
+          "jury": [
+            0.3536498546600342,
+            2.6816694736480713,
+            0.48234033584594727
+          ],
+          "dc_gain": 0.9999986516687285
+        },
+        {
+          "max_pole_radius": 0.6735917271013176,
+          "jury": [
+            0.3193085193634033,
+            2.5881431102752686,
+            0.5462741851806641
+          ],
+          "dc_gain": 0.999999253328475
+        }
+      ]
+    },
+    {
+      "hz": 3300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x05f49f",
+        "0x0be93e",
+        "0x0561b2",
+        "0x0ac365",
+        "0xdf73be",
+        "0xe39ee1",
+        "0x48b9c6",
+        "0x46da55"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7131343895095935,
+          "jury": [
+            0.3722219467163086,
+            2.644899368286133,
+            0.4914393424987793
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.6659037476484136,
+          "jury": [
+            0.3363518714904785,
+            2.550503730773926,
+            0.5565721988677979
+          ],
+          "dc_gain": 0.9999992911632153
+        }
+      ]
+    },
+    {
+      "hz": 3400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x064205",
+        "0x0c840b",
+        "0x05a8b6",
+        "0x0b516c",
+        "0xe0045d",
+        "0xe44255",
+        "0x46f38c",
+        "0x451ad2"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.706918443985686,
+          "jury": [
+            0.39111876487731934,
+            2.6083486080169678,
+            0.5002663135528564
+          ],
+          "dc_gain": 0.9999987808379422
+        },
+        {
+          "max_pole_radius": 0.6583702712822598,
+          "jury": [
+            0.35368943214416504,
+            2.5132133960723877,
+            0.5665485858917236
+          ],
+          "dc_gain": 0.9999993259098027
+        }
+      ]
+    },
+    {
+      "hz": 3500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0690b8",
+        "0x0d2171",
+        "0x05f0e6",
+        "0x0be1cc",
+        "0xe09099",
+        "0xe4e09e",
+        "0x452c84",
+        "0x435bca"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7008383975335523,
+          "jury": [
+            0.41033244132995605,
+            2.572016477584839,
+            0.5088255405426025
+          ],
+          "dc_gain": 0.9999988379247894
+        },
+        {
+          "max_pole_radius": 0.6509919007672077,
+          "jury": [
+            0.37131309509277344,
+            2.4762678146362305,
+            0.576209545135498
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 3600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x06e0af",
+        "0x0dc15f",
+        "0x063a3b",
+        "0x0c7476",
+        "0xe11881",
+        "0xe579d4",
+        "0x4364c0",
+        "0x419d3f"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6948952440859671,
+          "jury": [
+            0.4298551082611084,
+            2.5359036922454834,
+            0.5171205997467041
+          ],
+          "dc_gain": 0.9999988907025902
+        },
+        {
+          "max_pole_radius": 0.6437695250281582,
+          "jury": [
+            0.38921666145324707,
+            2.439661741256714,
+            0.5855607986450195
+          ],
+          "dc_gain": 0.9999993874399461
+        }
+      ]
+    },
+    {
+      "hz": 3700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0731e4",
+        "0x0e63c8",
+        "0x0684ae",
+        "0x0d095d",
+        "0xe19c22",
+        "0xe60e0e",
+        "0x419c4e",
+        "0x3fdf37"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6890902766643211,
+          "jury": [
+            0.4496803283691406,
+            2.5000104904174805,
+            0.5251545906066895
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.6367041463288837,
+          "jury": [
+            0.407393217086792,
+            2.403391122817993,
+            0.5946078300476074
+          ],
+          "dc_gain": 0.9999988295407528
+        }
+      ]
+    },
+    {
+      "hz": 3800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x07844e",
+        "0x0f089c",
+        "0x06d03a",
+        "0x0da074",
+        "0xe21b8c",
+        "0xe69d62",
+        "0x3fd33b",
+        "0x3e21b5"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6834242256316173,
+          "jury": [
+            0.4698011875152588,
+            2.4643361568450928,
+            0.5329313278198242
+          ],
+          "dc_gain": 0.9999994925117572
+        },
+        {
+          "max_pole_radius": 0.6297968842793668,
+          "jury": [
+            0.42583680152893066,
+            2.3674514293670654,
+            0.603355884552002
+          ],
+          "dc_gain": 0.9999994401174858
+        }
+      ]
+    },
+    {
+      "hz": 3900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x07d7e7",
+        "0x0fafce",
+        "0x071cd7",
+        "0x0e39ae",
+        "0xe296cd",
+        "0xe727e6",
+        "0x3e0997",
+        "0x3c64bc"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.677898112369244,
+          "jury": [
+            0.49021053314208984,
+            2.4288811683654785,
+            0.5404541492462158
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.6230487883248443,
+          "jury": [
+            0.44454145431518555,
+            2.3318381309509277,
+            0.6118102073669434
+          ],
+          "dc_gain": 0.9999989273505236
+        }
+      ]
+    },
+    {
+      "hz": 4000,
+      "status": "observed",
+      "ordered_words": [
+        "0x082ca8",
+        "0x105950",
+        "0x076a80",
+        "0x0ed501",
+        "0xe30df1",
+        "0xe7adaf",
+        "0x3c3f6c",
+        "0x3aa84d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6725132594166352,
+          "jury": [
+            0.5109031200408936,
+            2.3936450481414795,
+            0.5477259159088135
+          ],
+          "dc_gain": 0.9999986000168931
+        },
+        {
+          "max_pole_radius": 0.6164610244917412,
+          "jury": [
+            0.4635019302368164,
+            2.296546459197998,
+            0.6199758052825928
+          ],
+          "dc_gain": 0.9999984568441022
+        }
+      ]
+    },
+    {
+      "hz": 4100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x086cf6",
+        "0x10d9ec",
+        "0x07c178",
+        "0x0f82f0",
+        "0xe399b3",
+        "0xe89d88",
+        "0x3ab273",
+        "0x385c98"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.666141084281769,
+          "jury": [
+            0.5266022682189941,
+            2.3608856201171875,
+            0.5562560558319092
+          ],
+          "dc_gain": 0.9999990945022705
+        },
+        {
+          "max_pole_radius": 0.604470888911941,
+          "jury": [
+            0.48473358154296875,
+            2.2460365295410156,
+            0.6346149444580078
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 4200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x08ad91",
+        "0x115b22",
+        "0x0818c9",
+        "0x103193",
+        "0xe423f5",
+        "0xe98988",
+        "0x3925c6",
+        "0x361351"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6597767478316966,
+          "jury": [
+            0.542374849319458,
+            2.3282358646392822,
+            0.5646946430206299
+          ],
+          "dc_gain": 0.9999995604173397
+        },
+        {
+          "max_pole_radius": 0.5924362908085494,
+          "jury": [
+            0.506051778793335,
+            2.1959097385406494,
+            0.6490192413330078
+          ],
+          "dc_gain": 0.9999990577304968
+        }
+      ]
+    },
+    {
+      "hz": 4300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x08ee72",
+        "0x11dce5",
+        "0x08705e",
+        "0x10e0bd",
+        "0xe4acb7",
+        "0xea71ba",
+        "0x37997d",
+        "0x33cccb"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.653420479113583,
+          "jury": [
+            0.5582151412963867,
+            2.295701503753662,
+            0.5730416774749756
+          ],
+          "dc_gain": 0.9999987186737077
+        },
+        {
+          "max_pole_radius": 0.5803522046895636,
+          "jury": [
+            0.5274341106414795,
+            2.1461832523345947,
+            0.6631913185119629
+          ],
+          "dc_gain": 0.9999990959303758
+        }
+      ]
+    },
+    {
+      "hz": 4400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x092f94",
+        "0x125f28",
+        "0x08c821",
+        "0x119043",
+        "0xe533fb",
+        "0xeb5625",
+        "0x360db3",
+        "0x318954"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6470721474209005,
+          "jury": [
+            0.5741162300109863,
+            2.2632884979248047,
+            0.5812976360321045
+          ],
+          "dc_gain": 0.9999991694414244
+        },
+        {
+          "max_pole_radius": 0.5682140046453213,
+          "jury": [
+            0.5488603115081787,
+            2.0968739986419678,
+            0.6771328449249268
+          ],
+          "dc_gain": 0.9999991312231032
+        }
+      ]
+    },
+    {
+      "hz": 4500,
+      "status": "observed",
+      "ordered_words": [
+        "0x0970ef",
+        "0x12e1de",
+        "0x091ffd",
+        "0x123ffa",
+        "0xe5b9c0",
+        "0xec36d2",
+        "0x348282",
+        "0x2f4939"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6407321747240126,
+          "jury": [
+            0.5900721549987793,
+            2.2310032844543457,
+            0.5894622802734375
+          ],
+          "dc_gain": 0.9999991919002547
+        },
+        {
+          "max_pole_radius": 0.5560162170844378,
+          "jury": [
+            0.5703098773956299,
+            2.0479981899261475,
+            0.6908459663391113
+          ],
+          "dc_gain": 0.9999995819490621
+        }
+      ]
+    },
+    {
+      "hz": 4600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x09d2a8",
+        "0x13a550",
+        "0x095a05",
+        "0x12b40a",
+        "0xe685d4",
+        "0xeccf7b",
+        "0x322f8b",
+        "0x2dc871"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6309372230895721,
+          "jury": [
+            0.6139299869537354,
+            2.1822335720062256,
+            0.6019182205200195
+          ],
+          "dc_gain": 0.9999996116518428
+        },
+        {
+          "max_pole_radius": 0.5475731888716069,
+          "jury": [
+            0.584477424621582,
+            2.015195369720459,
+            0.7001636028289795
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 4700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0a34a6",
+        "0x14694d",
+        "0x0993fb",
+        "0x1327f6",
+        "0xe74ed9",
+        "0xed66a8",
+        "0x2fde8c",
+        "0x2c496b"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6211380852764021,
+          "jury": [
+            0.6378543376922607,
+            2.133770704269409,
+            0.614187479019165
+          ],
+          "dc_gain": 0.9999992524356581
+        },
+        {
+          "max_pole_radius": 0.5390819601333464,
+          "jury": [
+            0.5986282825469971,
+            1.9825904369354248,
+            0.7093906402587891
+          ],
+          "dc_gain": 0.9999996017251672
+        }
+      ]
+    },
+    {
+      "hz": 4800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0a96d5",
+        "0x152dab",
+        "0x09cdd9",
+        "0x139bb3",
+        "0xe814d2",
+        "0xedfc5c",
+        "0x2d8fd7",
+        "0x2acc3d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6113339749869858,
+          "jury": [
+            0.6618249416351318,
+            2.0856335163116455,
+            0.6262707710266113
+          ],
+          "dc_gain": 0.999999279511653
+        },
+        {
+          "max_pole_radius": 0.5305395424619381,
+          "jury": [
+            0.6127564907073975,
+            1.9501879215240479,
+            0.7185277938842773
+          ],
+          "dc_gain": 0.9999992218162265
+        }
+      ]
+    },
+    {
+      "hz": 4900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0af920",
+        "0x15f241",
+        "0x0a079a",
+        "0x140f34",
+        "0xe8d7c4",
+        "0xee909a",
+        "0x2b43ba",
+        "0x2950fe"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6015236581920499,
+          "jury": [
+            0.6858220100402832,
+            2.037839412689209,
+            0.6381692886352539
+          ],
+          "dc_gain": 0.9999996523608522
+        },
+        {
+          "max_pole_radius": 0.5219427373178195,
+          "jury": [
+            0.6268558502197266,
+            1.9179925918579102,
+            0.7275757789611816
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 5000,
+      "status": "observed",
+      "ordered_words": [
+        "0x0b5b73",
+        "0x16b6e6",
+        "0x0a4136",
+        "0x14826d",
+        "0xe997b0",
+        "0xef2365",
+        "0x28fa83",
+        "0x27d7c1"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5917066247189803,
+          "jury": [
+            0.7098267078399658,
+            1.9904067516326904,
+            0.6498832702636719
+          ],
+          "dc_gain": 0.9999996641172043
+        },
+        {
+          "max_pole_radius": 0.5132881152479187,
+          "jury": [
+            0.6409211158752441,
+            1.8860082626342773,
+            0.7365353107452393
+          ],
+          "dc_gain": 0.9999996280063596
+        }
+      ]
+    },
+    {
+      "hz": 5100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0bac53",
+        "0x1758a7",
+        "0x0a8805",
+        "0x15100b",
+        "0xea3ce0",
+        "0xefe043",
+        "0x2711d0",
+        "0x25ffa6"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5831247592610703,
+          "jury": [
+            0.7295722961425781,
+            1.9504966735839844,
+            0.6599655151367188
+          ],
+          "dc_gain": 0.9999990196232216
+        },
+        {
+          "max_pole_radius": 0.5019334128698748,
+          "jury": [
+            0.6582086086273193,
+            1.845665693283081,
+            0.7480628490447998
+          ],
+          "dc_gain": 0.9999992755531424
+        }
+      ]
+    },
+    {
+      "hz": 5200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0bfd04",
+        "0x17fa09",
+        "0x0ace6c",
+        "0x159cd8",
+        "0xeae047",
+        "0xf09b32",
+        "0x252ba6",
+        "0x242b1d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5745095275805997,
+          "jury": [
+            0.7492721080780029,
+            1.9108502864837646,
+            0.6699388027191162
+          ],
+          "dc_gain": 0.9999993635994814
+        },
+        {
+          "max_pole_radius": 0.49043616287167785,
+          "jury": [
+            0.675396203994751,
+            1.8056590557098389,
+            0.7594723701477051
+          ],
+          "dc_gain": 0.9999996469944935
+        }
+      ]
+    },
+    {
+      "hz": 5300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0c4d79",
+        "0x189af3",
+        "0x0b145d",
+        "0x1628bb",
+        "0xeb81e8",
+        "0xf1543b",
+        "0x234830",
+        "0x225a4d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5658587736647709,
+          "jury": [
+            0.7689151763916016,
+            1.8714771270751953,
+            0.6798038482666016
+          ],
+          "dc_gain": 0.9999990697859019
+        },
+        {
+          "max_pole_radius": 0.47878385538657525,
+          "jury": [
+            0.6924724578857422,
+            1.7659955024719238,
+            0.770766019821167
+          ],
+          "dc_gain": 0.999998967098649
+        }
+      ]
+    },
+    {
+      "hz": 5400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0c9da7",
+        "0x193b4f",
+        "0x0b59ce",
+        "0x16b39c",
+        "0xec21c7",
+        "0xf20b66",
+        "0x21679b",
+        "0x208d61"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5571699871192891,
+          "jury": [
+            0.788489818572998,
+            1.8323869705200195,
+            0.6895616054534912
+          ],
+          "dc_gain": 0.999999697626306
+        },
+        {
+          "max_pole_radius": 0.4669628406909715,
+          "jury": [
+            0.7094252109527588,
+            1.7266833782196045,
+            0.7819457054138184
+          ],
+          "dc_gain": 0.9999996639271125
+        }
+      ]
+    },
+    {
+      "hz": 5500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0ced81",
+        "0x19db03",
+        "0x0b9eb0",
+        "0x173d61",
+        "0xecbfea",
+        "0xf2c0be",
+        "0x1f8a0f",
+        "0x1ec480"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5484400561672536,
+          "jury": [
+            0.8079850673675537,
+            1.7935879230499268,
+            0.6992135047912598
+          ],
+          "dc_gain": 0.9999994098440955
+        },
+        {
+          "max_pole_radius": 0.4549570864048286,
+          "jury": [
+            0.7262425422668457,
+            1.6877293586730957,
+            0.7930140495300293
+          ],
+          "dc_gain": 0.9999996717094287
+        }
+      ]
+    },
+    {
+      "hz": 5600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0d3cfd",
+        "0x1a79fb",
+        "0x0be2f9",
+        "0x17c5f3",
+        "0xed5c53",
+        "0xf3744a",
+        "0x1dafb5",
+        "0x1cffcf"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5396665423045369,
+          "jury": [
+            0.8273906707763672,
+            1.755089282989502,
+            0.7087600231170654
+          ],
+          "dc_gain": 0.9999991355283996
+        },
+        {
+          "max_pole_radius": 0.4427496797290163,
+          "jury": [
+            0.7429139614105225,
+            1.6491405963897705,
+            0.8039727210998535
+          ],
+          "dc_gain": 0.9999993581529182
+        }
+      ]
+    },
+    {
+      "hz": 5700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0d8c0f",
+        "0x1b181f",
+        "0x0c269d",
+        "0x184d3a",
+        "0xedf709",
+        "0xf42617",
+        "0x1bd8b7",
+        "0x1b3f75"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5308457126501429,
+          "jury": [
+            0.8466949462890625,
+            1.7168993949890137,
+            0.7182028293609619
+          ],
+          "dc_gain": 0.9999991552379751
+        },
+        {
+          "max_pole_radius": 0.43031985828588093,
+          "jury": [
+            0.7594270706176758,
+            1.6109232902526855,
+            0.8148248195648193
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 5800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0ddaad",
+        "0x1bb55a",
+        "0x0c698f",
+        "0x18d31f",
+        "0xee9011",
+        "0xf4d62d",
+        "0x1a0539",
+        "0x198394"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5219740265416999,
+          "jury": [
+            0.8658881187438965,
+            1.679025650024414,
+            0.7275431156158447
+          ],
+          "dc_gain": 0.9999994493085794
+        },
+        {
+          "max_pole_radius": 0.417645480912269,
+          "jury": [
+            0.7757718563079834,
+            1.5730836391448975,
+            0.8255722522735596
+          ],
+          "dc_gain": 0.9999993853384158
+        }
+      ]
+    },
+    {
+      "hz": 5900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0e28cb",
+        "0x1c5197",
+        "0x0cabc5",
+        "0x19578b",
+        "0xef276f",
+        "0xf58498",
+        "0x183562",
+        "0x17cc51"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5130479163235825,
+          "jury": [
+            0.8849599361419678,
+            1.6414763927459717,
+            0.7367818355560303
+          ],
+          "dc_gain": 0.9999994611765587
+        },
+        {
+          "max_pole_radius": 0.4047000367568263,
+          "jury": [
+            0.7919366359710693,
+            1.5356276035308838,
+            0.8362178802490234
+          ],
+          "dc_gain": 0.9999993978847088
+        }
+      ]
+    },
+    {
+      "hz": 6000,
+      "status": "observed",
+      "ordered_words": [
+        "0x0e765f",
+        "0x1cecbe",
+        "0x0ced33",
+        "0x19da67",
+        "0xefbd2a",
+        "0xf63162",
+        "0x166957",
+        "0x1619cf"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5040628352580934,
+          "jury": [
+            0.9038999080657959,
+            1.6042587757110596,
+            0.7459206581115723
+          ],
+          "dc_gain": 0.9999992087002876
+        },
+        {
+          "max_pole_radius": 0.39145358897703064,
+          "jury": [
+            0.807910680770874,
+            1.498561143875122,
+            0.846764087677002
+          ],
+          "dc_gain": 0.9999994097897582
+        }
+      ]
+    },
+    {
+      "hz": 6100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0ec1a2",
+        "0x1d8344",
+        "0x0d2c12",
+        "0x1a5824",
+        "0xf05aac",
+        "0xf6e63b",
+        "0x149ecb",
+        "0x14697c"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.4944348571266942,
+          "jury": [
+            0.9222738742828369,
+            1.5666577816009521,
+            0.7555341720581055
+          ],
+          "dc_gain": 0.9999997414883087
+        },
+        {
+          "max_pole_radius": 0.3770912984495041,
+          "jury": [
+            0.8232595920562744,
+            1.4611361026763916,
+            0.857802152633667
+          ],
+          "dc_gain": 0.9999997103968403
+        }
+      ]
+    },
+    {
+      "hz": 6200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0f0c1c",
+        "0x1e1838",
+        "0x0d69e7",
+        "0x1ad3cf",
+        "0xf0f6f2",
+        "0xf799e9",
+        "0x12d89c",
+        "0x12be78"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.48469336107105637,
+          "jury": [
+            0.9404568672180176,
+            1.5293984413146973,
+            0.7650723457336426
+          ],
+          "dc_gain": 0.9999994929728573
+        },
+        {
+          "max_pole_radius": 0.362258291229917,
+          "jury": [
+            0.8383557796478271,
+            1.4241063594818115,
+            0.8687689304351807
+          ],
+          "dc_gain": 0.9999994312233902
+        }
+      ]
+    },
+    {
+      "hz": 6300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0f55c2",
+        "0x1eab84",
+        "0x0da6a7",
+        "0x1b4d4e",
+        "0xf19206",
+        "0xf84c7c",
+        "0x1116f2",
+        "0x1118e8"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.4748288498775379,
+          "jury": [
+            0.9584369659423828,
+            1.492487907409668,
+            0.7745375633239746
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.34688869139998124,
+          "jury": [
+            0.8531866073608398,
+            1.387476921081543,
+            0.8796682357788086
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 6400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0f9e87",
+        "0x1f3d0e",
+        "0x0de242",
+        "0x1bc485",
+        "0xf22bf0",
+        "0xf8fe03",
+        "0x0f59f3",
+        "0x0f78f1"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.46483144022566464,
+          "jury": [
+            0.976203203201294,
+            1.4559333324432373,
+            0.7839317321777344
+          ],
+          "dc_gain": 0.9999997557695177
+        },
+        {
+          "max_pole_radius": 0.3309023346196921,
+          "jury": [
+            0.8677396774291992,
+            1.3512530326843262,
+            0.8905036449432373
+          ],
+          "dc_gain": 0.9999991757254441
+        }
+      ]
+    },
+    {
+      "hz": 6500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x0fe65f",
+        "0x1fccbe",
+        "0x0e1cae",
+        "0x1c395c",
+        "0xf2c4bc",
+        "0xf9ae90",
+        "0x0da1c6",
+        "0x0ddeb8"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.4546892198877481,
+          "jury": [
+            0.9937434196472168,
+            1.419741153717041,
+            0.7932577133178711
+          ],
+          "dc_gain": 0.9999995201606886
+        },
+        {
+          "max_pole_radius": 0.3141982662859701,
+          "jury": [
+            0.8820018768310547,
+            1.315439224243164,
+            0.9012794494628906
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 6600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x102d3f",
+        "0x205a7f",
+        "0x0e55da",
+        "0x1cabb5",
+        "0xf35c73",
+        "0xfa5e32",
+        "0x0bee8f",
+        "0x0c4a62"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.4443898597947565,
+          "jury": [
+            1.0110468864440918,
+            1.3839178085327148,
+            0.8025176525115967
+          ],
+          "dc_gain": 0.9999997641864267
+        },
+        {
+          "max_pole_radius": 0.2966492447041538,
+          "jury": [
+            0.895960807800293,
+            1.2800407409667969,
+            0.9119992256164551
+          ],
+          "dc_gain": 0.9999992016885882
+        }
+      ]
+    },
+    {
+      "hz": 6700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x10731b",
+        "0x20e636",
+        "0x0e8dbb",
+        "0x1d1b77",
+        "0xf3f320",
+        "0xfb0cfe",
+        "0x0a4073",
+        "0x0abc13"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.43391914873247844,
+          "jury": [
+            1.028102159500122,
+            1.3484694957733154,
+            0.8117141723632812
+          ],
+          "dc_gain": 0.9999997680983579
+        },
+        {
+          "max_pole_radius": 0.27808635314575975,
+          "jury": [
+            0.9096028804779053,
+            1.2450611591339111,
+            0.9226679801940918
+          ],
+          "dc_gain": 0.9999994757743533
+        }
+      ]
+    },
+    {
+      "hz": 6800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x10b7e6",
+        "0x216fcd",
+        "0x0ec442",
+        "0x1d8885",
+        "0xf488d0",
+        "0xfbbb06",
+        "0x089796",
+        "0x0933ef"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.42326070888466233,
+          "jury": [
+            1.0448975563049316,
+            1.313401699066162,
+            0.8208503723144531
+          ],
+          "dc_gain": 0.9999997718258813
+        },
+        {
+          "max_pole_radius": 0.25828278159756485,
+          "jury": [
+            0.9229152202606201,
+            1.2105047702789307,
+            0.9332900047302246
+          ],
+          "dc_gain": 0.9999994833359037
+        }
+      ]
+    },
+    {
+      "hz": 6900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x10fb95",
+        "0x21f72b",
+        "0x0ef962",
+        "0x1df2c4",
+        "0xf51d8d",
+        "0xfc685e",
+        "0x06f41c",
+        "0x07b21a"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.41239709437518673,
+          "jury": [
+            1.0614221096038818,
+            1.2787206172943115,
+            0.8299286365509033
+          ],
+          "dc_gain": 0.9999995507563354
+        },
+        {
+          "max_pole_radius": 0.23691756457376573,
+          "jury": [
+            0.9358844757080078,
+            1.176375389099121,
+            0.9438700675964355
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 7000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x113e1c",
+        "0x227c39",
+        "0x0f2d0b",
+        "0x1e5a16",
+        "0xf5b165",
+        "0xfd151b",
+        "0x055628",
+        "0x0636b8"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.4013074844396261,
+          "jury": [
+            1.0776641368865967,
+            1.2444312572479248,
+            0.8389523029327393
+          ],
+          "dc_gain": 0.9999995575271164
+        },
+        {
+          "max_pole_radius": 0.21351071265188137,
+          "jury": [
+            0.9484970569610596,
+            1.142676591873169,
+            0.9544131755828857
+          ],
+          "dc_gain": 0.9999997486354044
+        }
+      ]
+    },
+    {
+      "hz": 7100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x117f6f",
+        "0x22fede",
+        "0x0f5f2f",
+        "0x1ebe5f",
+        "0xf64465",
+        "0xfdc153",
+        "0x03bddd",
+        "0x04c1ee"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3899686257873968,
+          "jury": [
+            1.0936121940612793,
+            1.2105388641357422,
+            0.8479244709014893
+          ],
+          "dc_gain": 0.9999995639796623
+        },
+        {
+          "max_pole_radius": 0.18728434558628912,
+          "jury": [
+            0.9607388973236084,
+            1.1094119548797607,
+            0.9649245738983154
+          ],
+          "dc_gain": 0.9999995036766394
+        }
+      ]
+    },
+    {
+      "hz": 7200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x11bf81",
+        "0x237f03",
+        "0x0f8fc1",
+        "0x1f1f82",
+        "0xf6d69c",
+        "0xfe6d1e",
+        "0x022b5e",
+        "0x0353de"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3783533841056006,
+          "jury": [
+            1.1092543601989746,
+            1.1770482063293457,
+            0.8568487167358398
+          ],
+          "dc_gain": 0.9999997850641046
+        },
+        {
+          "max_pole_radius": 0.1568120384772067,
+          "jury": [
+            0.9725961685180664,
+            1.0765838623046875,
+            0.975409984588623
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 7300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x11fe46",
+        "0x23fc8d",
+        "0x0fbeaf",
+        "0x1f7d5e",
+        "0xf76819",
+        "0xff1894",
+        "0x009ecc",
+        "0x01ecae"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3664305981840524,
+          "jury": [
+            1.1245791912078857,
+            1.1439635753631592,
+            0.8657286167144775
+          ],
+          "dc_gain": 0.999999575986145
+        },
+        {
+          "max_pole_radius": 0.11884809758802607,
+          "jury": [
+            0.9840540885925293,
+            1.0441956520080566,
+            0.985875129699707
+          ],
+          "dc_gain": 0.9999995154360276
+        }
+      ]
+    },
+    {
+      "hz": 7400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x123bb2",
+        "0x247765",
+        "0x0febeb",
+        "0x1fd7d6",
+        "0xf7f8ea",
+        "0xffc3d0",
+        "0xff184b",
+        "0x008c83"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3541644975184416,
+          "jury": [
+            1.1395747661590576,
+            1.1112902164459229,
+            0.8745675086975098
+          ],
+          "dc_gain": 0.99999958156571
+        },
+        {
+          "max_pole_radius": 0.060609846285870704,
+          "jury": [
+            0.9950973987579346,
+            1.0122497081756592,
+            0.9963264465332031
+          ],
+          "dc_gain": 0.999999760406791
+        }
+      ]
+    },
+    {
+      "hz": 7500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1277b8",
+        "0x24ef71",
+        "0x101764",
+        "0x202ec9",
+        "0xf88922",
+        "0x006eeb",
+        "0xfd97fc",
+        "0xff3382"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.34151146007427124,
+          "jury": [
+            1.154228687286377,
+            1.0790314674377441,
+            0.8833699226379395
+          ],
+          "dc_gain": 0.9999997934390458
+        },
+        {
+          "max_pole_radius": 0.08875630615158958,
+          "jury": [
+            1.005711317062378,
+            0.9807488918304443,
+            1.0067698955535889
+          ],
+          "dc_gain": 0.9999995258707443
+        }
+      ]
+    },
+    {
+      "hz": 7600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x12b24b",
+        "0x256497",
+        "0x10410a",
+        "0x208215",
+        "0xf918d1",
+        "0x011a04",
+        "0xfc1e02",
+        "0xfde1d2"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.32842095969497404,
+          "jury": [
+            1.1685287952423096,
+            1.047191858291626,
+            0.8921396732330322
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.1487830640835429,
+          "jury": [
+            1.0158791542053223,
+            0.9496951103210449,
+            1.0172128677368164
+          ],
+          "dc_gain": 0.9999997653081293
+        }
+      ]
+    },
+    {
+      "hz": 7700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x12eb5e",
+        "0x25d6bc",
+        "0x1068cb",
+        "0x20d197",
+        "0xf9a80a",
+        "0x01c539",
+        "0xfaaa7e",
+        "0xfc9799"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3148312398162053,
+          "jury": [
+            1.1824626922607422,
+            1.0157747268676758,
+            0.900881290435791
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.195061524244964,
+          "jury": [
+            1.0255846977233887,
+            0.9190902709960938,
+            1.0276625156402588
+          ],
+          "dc_gain": 0.9999997675291181
+        }
+      ]
+    },
+    {
+      "hz": 7800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1322e2",
+        "0x2645c5",
+        "0x108e95",
+        "0x211d2b",
+        "0xfa36e1",
+        "0x0270aa",
+        "0xf93d95",
+        "0xfb5500"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.30066668818178405,
+          "jury": [
+            1.196016788482666,
+            0.9847841262817383,
+            0.9095995426177979
+          ],
+          "dc_gain": 0.9999998006561602
+        },
+        {
+          "max_pole_radius": 0.23510490881226412,
+          "jury": [
+            1.0348105430603027,
+            0.8889365196228027,
+            1.0381264686584473
+          ],
+          "dc_gain": 0.9999997696017104
+        }
+      ]
+    },
+    {
+      "hz": 7900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1358cb",
+        "0x26b197",
+        "0x10b255",
+        "0x2164ab",
+        "0xfac56a",
+        "0x031c79",
+        "0xf7d768",
+        "0xfa1a30"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.2858335212135995,
+          "jury": [
+            1.2091784477233887,
+            0.9542231559753418,
+            0.9182991981506348
+          ],
+          "dc_gain": 0.999999802825977
+        },
+        {
+          "max_pole_radius": 0.271321940305153,
+          "jury": [
+            1.0435388088226318,
+            0.8592355251312256,
+            1.0486128330230713
+          ],
+          "dc_gain": 0.9999995430575709
+        }
+      ]
+    },
+    {
+      "hz": 8000,
+      "status": "observed",
+      "ordered_words": [
+        "0x138d0a",
+        "0x271a14",
+        "0x10d3f8",
+        "0x21a7f0",
+        "0xfb53bb",
+        "0x03c8cc",
+        "0xf6781b",
+        "0xf8e753"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.27021194969312146,
+          "jury": [
+            1.2219338417053223,
+            0.9240951538085938,
+            0.926985502243042
+          ],
+          "dc_gain": 0.9999996097684327
+        },
+        {
+          "max_pole_radius": 0.30484848938045706,
+          "jury": [
+            1.0517504215240479,
+            0.8299882411956787,
+            1.0591306686401367
+          ],
+          "dc_gain": 0.9999997733125899
+        }
+      ]
+    },
+    {
+      "hz": 8100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x13f050",
+        "0x27e0a0",
+        "0x112b01",
+        "0x225602",
+        "0xfb39c6",
+        "0x03b27e",
+        "0xf504fb",
+        "0xf7a17d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.2731277891666974,
+          "jury": [
+            1.2461698055267334,
+            0.9030277729034424,
+            0.9254012107849121
+          ],
+          "dc_gain": 1.000000191321101
+        },
+        {
+          "max_pole_radius": 0.3144714044277721,
+          "jury": [
+            1.0729992389678955,
+            0.8114621639251709,
+            1.0577692985534668
+          ],
+          "dc_gain": 0.9999997778017258
+        }
+      ]
+    },
+    {
+      "hz": 8200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1454a3",
+        "0x28a947",
+        "0x11831c",
+        "0x230638",
+        "0xfb1c18",
+        "0x03987a",
+        "0xf3915a",
+        "0xf65b15"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.2764241190256407,
+          "jury": [
+            1.2706637382507324,
+            0.8821568489074707,
+            0.9235897064208984
+          ],
+          "dc_gain": 0.9999998123668977
+        },
+        {
+          "max_pole_radius": 0.32405880569130935,
+          "jury": [
+            1.0945093631744385,
+            0.7931277751922607,
+            1.0561814308166504
+          ],
+          "dc_gain": 0.999999782168534
+        }
+      ]
+    },
+    {
+      "hz": 8300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x14ba0b",
+        "0x297416",
+        "0x11dc51",
+        "0x23b8a2",
+        "0xfafaac",
+        "0x037ab8",
+        "0xf21d28",
+        "0xf51404"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.28008963376371954,
+          "jury": [
+            1.2954206466674805,
+            0.8614797592163086,
+            0.9215497970581055
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.33361239202632054,
+          "jury": [
+            1.116288185119629,
+            0.7749814987182617,
+            1.0543651580810547
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 8400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x15208c",
+        "0x2a4119",
+        "0x1236a7",
+        "0x246d4e",
+        "0xfad57b",
+        "0x035930",
+        "0xf0a854",
+        "0xf3cc33"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.2841129814589972,
+          "jury": [
+            1.320446252822876,
+            0.840994119644165,
+            0.9192798137664795
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.34313426653465556,
+          "jury": [
+            1.138343095779419,
+            0.7570197582244873,
+            1.0523185729980469
+          ],
+          "dc_gain": 0.9999997905564851
+        }
+      ]
+    },
+    {
+      "hz": 8500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x15882e",
+        "0x2b105c",
+        "0x129226",
+        "0x25244c",
+        "0xfaac7d",
+        "0x0333dc",
+        "0xef32cc",
+        "0xf2838c"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.2884824965272803,
+          "jury": [
+            1.3457467555999756,
+            0.820697546005249,
+            0.9167778491973877
+          ],
+          "dc_gain": 1.0000001771645208
+        },
+        {
+          "max_pole_radius": 0.3526277352614154,
+          "jury": [
+            1.1606807708740234,
+            0.7392387390136719,
+            1.0500402450561523
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 8600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x15f0f6",
+        "0x2be1ec",
+        "0x12eed6",
+        "0x25ddac",
+        "0xfa7fa9",
+        "0x030ab0",
+        "0xedbc7f",
+        "0xf139f7"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.29318636123868697,
+          "jury": [
+            1.371328353881836,
+            0.8005881309509277,
+            0.9140417575836182
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.36209395887623974,
+          "jury": [
+            1.18330979347229,
+            0.7216355800628662,
+            1.0475273132324219
+          ],
+          "dc_gain": 0.9999997985155025
+        }
+      ]
+    },
+    {
+      "hz": 8700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x165aeb",
+        "0x2cb5d7",
+        "0x134cc0",
+        "0x269980",
+        "0xfa4ef7",
+        "0x02dda2",
+        "0xec455b",
+        "0xefef5d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.2982119521807634,
+          "jury": [
+            1.3971972465515137,
+            0.7806634902954102,
+            0.9110696315765381
+          ],
+          "dc_gain": 0.9999998293593981
+        },
+        {
+          "max_pole_radius": 0.3715353108241224,
+          "jury": [
+            1.206238031387329,
+            0.704207181930542,
+            1.0447773933410645
+          ],
+          "dc_gain": 0.9999998023453308
+        }
+      ]
+    },
+    {
+      "hz": 8800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x16c615",
+        "0x2d8c2a",
+        "0x13abec",
+        "0x2757d9",
+        "0xfa1a5c",
+        "0x02aca8",
+        "0xeacd50",
+        "0xeea3a6"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.30354760982129747,
+          "jury": [
+            1.4233598709106445,
+            0.7609224319458008,
+            0.9078588485717773
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.38095476982504206,
+          "jury": [
+            1.22947359085083,
+            0.6869502067565918,
+            1.041788101196289
+          ],
+          "dc_gain": 0.9999998060807642
+        }
+      ]
+    },
+    {
+      "hz": 8900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x17327a",
+        "0x2e64f4",
+        "0x140c64",
+        "0x2818c9",
+        "0xf9e1cd",
+        "0x0277b3",
+        "0xe9544a",
+        "0xed56b9"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3091815227904704,
+          "jury": [
+            1.4498236179351807,
+            0.7413628101348877,
+            0.9044067859649658
+          ],
+          "dc_gain": 0.99999983555339
+        },
+        {
+          "max_pole_radius": 0.39035351780073635,
+          "jury": [
+            1.253026008605957,
+            0.6698622703552246,
+            1.0385558605194092
+          ],
+          "dc_gain": 0.9999994291772618
+        }
+      ]
+    },
+    {
+      "hz": 9000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x17a022",
+        "0x2f4044",
+        "0x146e32",
+        "0x28dc65",
+        "0xf9a53e",
+        "0x023eb7",
+        "0xe7da39",
+        "0xec087f"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3151022330400813,
+          "jury": [
+            1.476595163345337,
+            0.7219836711883545,
+            0.9007105827331543
+          ],
+          "dc_gain": 0.9999998385349045
+        },
+        {
+          "max_pole_radius": 0.3997342631962957,
+          "jury": [
+            1.2769036293029785,
+            0.6529407501220703,
+            1.0350778102874756
+          ],
+          "dc_gain": 0.9999998132838113
+        }
+      ]
+    },
+    {
+      "hz": 9100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x180f15",
+        "0x301e2a",
+        "0x14d15f",
+        "0x29a2be",
+        "0xf964a2",
+        "0x0201a5",
+        "0xe65f0a",
+        "0xeab8dd"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3212987092491745,
+          "jury": [
+            1.5036821365356445,
+            0.7027835845947266,
+            0.8967671394348145
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.40909948278168173,
+          "jury": [
+            1.3011164665222168,
+            0.6361827850341797,
+            1.0313503742218018
+          ],
+          "dc_gain": 0.9999996335169291
+        }
+      ]
+    },
+    {
+      "hz": 9200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x187f5a",
+        "0x30feb5",
+        "0x1535f6",
+        "0x2a6bec",
+        "0xf91feb",
+        "0x01c06c",
+        "0xe4e2ab",
+        "0xe967bc"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.32776040302355186,
+          "jury": [
+            1.5310921669006348,
+            0.6837615966796875,
+            0.8925731182098389
+          ],
+          "dc_gain": 0.9999998442820202
+        },
+        {
+          "max_pole_radius": 0.41845035713878787,
+          "jury": [
+            1.325674057006836,
+            0.6195869445800781,
+            1.027369499206543
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 9300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x18f0fb",
+        "0x31e1f6",
+        "0x159c01",
+        "0x2b3802",
+        "0xf8d70b",
+        "0x017afb",
+        "0xe3650a",
+        "0xe81500"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3344769331387142,
+          "jury": [
+            1.5588328838348389,
+            0.6649167537689209,
+            0.8881251811981201
+          ],
+          "dc_gain": 1.0000001529468499
+        },
+        {
+          "max_pole_radius": 0.42778955009151665,
+          "jury": [
+            1.3505871295928955,
+            0.6031506061553955,
+            1.0231311321258545
+          ],
+          "dc_gain": 0.9999998234704197
+        }
+      ]
+    },
+    {
+      "hz": 9400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1963ff",
+        "0x32c7fe",
+        "0x16038b",
+        "0x2c0717",
+        "0xf889f2",
+        "0x013140",
+        "0xe1e613",
+        "0xe6c091"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3414388470833502,
+          "jury": [
+            1.5869128704071045,
+            0.6462481021881104,
+            0.8834195137023926
+          ],
+          "dc_gain": 1.0000001502404974
+        },
+        {
+          "max_pole_radius": 0.4371189067119683,
+          "jury": [
+            1.3758656978607178,
+            0.5868723392486572,
+            1.0186309814453125
+          ],
+          "dc_gain": 0.9999996534275409
+        }
+      ]
+    },
+    {
+      "hz": 9500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x19d86f",
+        "0x33b0de",
+        "0x166ca1",
+        "0x2cd943",
+        "0xf8388f",
+        "0x00e327",
+        "0xe065b4",
+        "0xe56a52"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.34863725760909214,
+          "jury": [
+            1.6153404712677002,
+            0.6277554035186768,
+            0.8784520626068115
+          ],
+          "dc_gain": 0.9999998524035129
+        },
+        {
+          "max_pole_radius": 0.446440853245048,
+          "jury": [
+            1.4015214443206787,
+            0.5707499980926514,
+            1.013864278793335
+          ],
+          "dc_gain": 0.9999996597717715
+        }
+      ]
+    },
+    {
+      "hz": 9600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1a4e55",
+        "0x349caa",
+        "0x16d74f",
+        "0x2dae9e",
+        "0xf7e2d1",
+        "0x00909c",
+        "0xdee3db",
+        "0xe41228"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3560635128800307,
+          "jury": [
+            1.6441240310668945,
+            0.609438419342041,
+            0.8732187747955322
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.4557579349517101,
+          "jury": [
+            1.427565574645996,
+            0.5547819137573242,
+            1.0088262557983398
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 9700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1ac5ba",
+        "0x358b74",
+        "0x1743a0",
+        "0x2e8740",
+        "0xf788a4",
+        "0x003986",
+        "0xdd6073",
+        "0xe2b7f8"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.36371021171122947,
+          "jury": [
+            1.6732733249664307,
+            0.591296911239624,
+            0.8677148818969727
+          ],
+          "dc_gain": 0.9999998575136676
+        },
+        {
+          "max_pole_radius": 0.4650707247798086,
+          "jury": [
+            1.4540104866027832,
+            0.5389676094055176,
+            1.0035109519958496
+          ],
+          "dc_gain": 0.9999996720538382
+        }
+      ]
+    },
+    {
+      "hz": 9800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1b3ea8",
+        "0x367d50",
+        "0x17b1a2",
+        "0x2f6345",
+        "0xf729f5",
+        "0xffddd1",
+        "0xdbdb6a",
+        "0xe15ba5"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3715698400595373,
+          "jury": [
+            1.7027971744537354,
+            0.5733311176300049,
+            0.8619358539581299
+          ],
+          "dc_gain": 0.9999998599841586
+        },
+        {
+          "max_pole_radius": 0.4743833286879454,
+          "jury": [
+            1.480867862701416,
+            0.5233049392700195,
+            0.9979135990142822
+          ],
+          "dc_gain": 0.9999998390007744
+        }
+      ]
+    },
+    {
+      "hz": 9900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1bb929",
+        "0x377252",
+        "0x182164",
+        "0x3042c8",
+        "0xf6c6b0",
+        "0xff7d5f",
+        "0xda54ac",
+        "0xdffd11"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.3796354532872004,
+          "jury": [
+            1.7327051162719727,
+            0.5555410385131836,
+            0.8558769226074219
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.4836956378247296,
+          "jury": [
+            1.5081520080566406,
+            0.5077939033508301,
+            0.9920270442962646
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 10000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1c3548",
+        "0x386a90",
+        "0x1892f2",
+        "0x3125e4",
+        "0xf65ebc",
+        "0xff1818",
+        "0xd8cc24",
+        "0xde9c1f"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.38790188530043124,
+          "jury": [
+            1.7630081176757812,
+            0.5379276275634766,
+            0.8495321273803711
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.4930109419756571,
+          "jury": [
+            1.5358755588531494,
+            0.4924333095550537,
+            0.9858455657958984
+          ],
+          "dc_gain": 0.9999998447669944
+        }
+      ]
+    },
+    {
+      "hz": 10100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1cb30f",
+        "0x39661f",
+        "0x19065c",
+        "0x320cb9",
+        "0xf5f204",
+        "0xfeaddf",
+        "0xd741be",
+        "0xdd38ae"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.39636288740645687,
+          "jury": [
+            1.7937159538269043,
+            0.5204911231994629,
+            0.8428964614868164
+          ],
+          "dc_gain": 0.9999998670811961
+        },
+        {
+          "max_pole_radius": 0.5023316301626972,
+          "jury": [
+            1.5640532970428467,
+            0.477222204208374,
+            0.9793622493743896
+          ],
+          "dc_gain": 0.9999996951272958
+        }
+      ]
+    },
+    {
+      "hz": 10200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1d328a",
+        "0x3a6515",
+        "0x197bb2",
+        "0x32f765",
+        "0xf5806f",
+        "0xfe3e96",
+        "0xd5b567",
+        "0xdbd2a1"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.405013623891493,
+          "jury": [
+            1.8248391151428223,
+            0.5032329559326172,
+            0.8359639644622803
+          ],
+          "dc_gain": 0.999999869348165
+        },
+        {
+          "max_pole_radius": 0.5116592184591892,
+          "jury": [
+            1.5926992893218994,
+            0.4621608257293701,
+            0.9725699424743652
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 10300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1db3c5",
+        "0x3b678b",
+        "0x19f303",
+        "0x33e607",
+        "0xf509e3",
+        "0xfdca1c",
+        "0xd42708",
+        "0xda69d6"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.413849685968582,
+          "jury": [
+            1.8563892841339111,
+            0.48615384101867676,
+            0.828728437423706
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.5209956385360472,
+          "jury": [
+            1.6218295097351074,
+            0.4472489356994629,
+            0.9654607772827148
+          ],
+          "dc_gain": 0.9999998529940554
+        }
+      ]
+    },
+    {
+      "hz": 10400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1e36cb",
+        "0x3c6d97",
+        "0x1a6c61",
+        "0x34d8c3",
+        "0xf48e44",
+        "0xfd504f",
+        "0xd2968d",
+        "0xd8fe2b"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.4228673495898224,
+          "jury": [
+            1.8883779048919678,
+            0.4692556858062744,
+            0.8211832046508789
+          ],
+          "dc_gain": 0.999999747488489
+        },
+        {
+          "max_pole_radius": 0.5303430390152222,
+          "jury": [
+            1.6514601707458496,
+            0.43248653411865234,
+            0.958026647567749
+          ],
+          "dc_gain": 0.9999998556316505
+        }
+      ]
+    },
+    {
+      "hz": 10500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1ebbaa",
+        "0x3d7754",
+        "0x1ae7dd",
+        "0x35cfbb",
+        "0xf40d76",
+        "0xfcd10d",
+        "0xd103e1",
+        "0xd78f7e"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.43206296945748085,
+          "jury": [
+            1.9208166599273682,
+            0.45254015922546387,
+            0.813321590423584
+          ],
+          "dc_gain": 0.9999998758764519
+        },
+        {
+          "max_pole_radius": 0.5397043353973133,
+          "jury": [
+            1.6816074848175049,
+            0.4178736209869385,
+            0.9502594470977783
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 10600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1f426e",
+        "0x3e84dc",
+        "0x1b6589",
+        "0x36cb13",
+        "0xf3875b",
+        "0xfc4c2e",
+        "0xcf6eed",
+        "0xd61dac"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.44143352593063406,
+          "jury": [
+            1.9537181854248047,
+            0.43600893020629883,
+            0.8051364421844482
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.5490803239312068,
+          "jury": [
+            1.7122893333435059,
+            0.4034113883972168,
+            0.9421496391296387
+          ],
+          "dc_gain": 0.9999998607603432
+        }
+      ]
+    },
+    {
+      "hz": 10700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x1fcb24",
+        "0x3f9648",
+        "0x1be579",
+        "0x37caf2",
+        "0xf2fbd3",
+        "0xfbc18c",
+        "0xcdd79c",
+        "0xd4a88f"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.45097657307343536,
+          "jury": [
+            1.9870951175689697,
+            0.4196646213531494,
+            0.7966201305389404
+          ],
+          "dc_gain": 0.9999998800165242
+        },
+        {
+          "max_pole_radius": 0.5584745674071505,
+          "jury": [
+            1.7435238361358643,
+            0.3890998363494873,
+            0.9336881637573242
+          ],
+          "dc_gain": 0.9999998632547636
+        }
+      ]
+    },
+    {
+      "hz": 10800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2055db",
+        "0x40abb6",
+        "0x1c67c0",
+        "0x38cf81",
+        "0xf26abe",
+        "0xfb30fb",
+        "0xcc3dd7",
+        "0xd33002"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.46068967202170996,
+          "jury": [
+            2.020960569381714,
+            0.40350937843322754,
+            0.7877650260925293
+          ],
+          "dc_gain": 1.0000001179729
+        },
+        {
+          "max_pole_radius": 0.5678879881864825,
+          "jury": [
+            1.7753303050994873,
+            0.3749406337738037,
+            0.9248645305633545
+          ],
+          "dc_gain": 0.9999997314093289
+        }
+      ]
+    },
+    {
+      "hz": 10900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x20e2a0",
+        "0x41c541",
+        "0x1cec74",
+        "0x39d8e9",
+        "0xf1d3f7",
+        "0xfa9a50",
+        "0xcaa187",
+        "0xd1b3de"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.47057166578770115,
+          "jury": [
+            2.055328845977783,
+            0.3875465393066406,
+            0.7785623073577881
+          ],
+          "dc_gain": 0.9999998839997893
+        },
+        {
+          "max_pole_radius": 0.5773235550071657,
+          "jury": [
+            1.8077282905578613,
+            0.3609347343444824,
+            0.9156684875488281
+          ],
+          "dc_gain": 0.9999998681114964
+        }
+      ]
+    },
+    {
+      "hz": 11000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x217184",
+        "0x42e308",
+        "0x1d73aa",
+        "0x3ae755",
+        "0xf1375c",
+        "0xf9fd5b",
+        "0xc90295",
+        "0xd033fa"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.48062056957330973,
+          "jury": [
+            2.0902135372161865,
+            0.3717787265777588,
+            0.7690038681030273
+          ],
+          "dc_gain": 1.0000001140642212
+        },
+        {
+          "max_pole_radius": 0.5867830996959291,
+          "jury": [
+            1.8407390117645264,
+            0.34708380699157715,
+            0.9060885906219482
+          ],
+          "dc_gain": 0.9999997409534132
+        }
+      ]
+    },
+    {
+      "hz": 11100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x220294",
+        "0x440529",
+        "0x1dfd7a",
+        "0x3bfaf5",
+        "0xf094c5",
+        "0xf959ea",
+        "0xc760e9",
+        "0xceb02c"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.4908358467093831,
+          "jury": [
+            2.1256299018859863,
+            0.35620975494384766,
+            0.759080171585083
+          ],
+          "dc_gain": 0.9999998878362697
+        },
+        {
+          "max_pole_radius": 0.5962686830482798,
+          "jury": [
+            1.8743844032287598,
+            0.3333897590637207,
+            0.8961129188537598
+          ],
+          "dc_gain": 0.9999998728016629
+        }
+      ]
+    },
+    {
+      "hz": 11200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2295e2",
+        "0x452bc5",
+        "0x1e89fb",
+        "0x3d13f7",
+        "0xefec0a",
+        "0xf8afca",
+        "0xc5bc6b",
+        "0xcd2849"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5012168382438972,
+          "jury": [
+            2.161593198776245,
+            0.34084343910217285,
+            0.748781681060791
+          ],
+          "dc_gain": 0.9999997794047657
+        },
+        {
+          "max_pole_radius": 0.6057832208943166,
+          "jury": [
+            1.908686876296997,
+            0.3198544979095459,
+            0.8857293128967285
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 11300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x232b7e",
+        "0x4656fd",
+        "0x1f1946",
+        "0x3e328d",
+        "0xef3d02",
+        "0xf7fec2",
+        "0xc41503",
+        "0xcb9c24"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5117630102221065,
+          "jury": [
+            2.1981189250946045,
+            0.3256838321685791,
+            0.7380986213684082
+          ],
+          "dc_gain": 0.999999783070355
+        },
+        {
+          "max_pole_radius": 0.6153280436045949,
+          "jury": [
+            1.9436707496643066,
+            0.30648088455200195,
+            0.8749241828918457
+          ],
+          "dc_gain": 0.9999998773359227
+        }
+      ]
+    },
+    {
+      "hz": 11400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x23c37a",
+        "0x4786f4",
+        "0x1fab77",
+        "0x3f56ee",
+        "0xee8781",
+        "0xf74698",
+        "0xc26a98",
+        "0xca0b8d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5224743992862674,
+          "jury": [
+            2.2352235317230225,
+            0.31073546409606934,
+            0.7270205020904541
+          ],
+          "dc_gain": 1.0000001066643116
+        },
+        {
+          "max_pole_radius": 0.624906167563603,
+          "jury": [
+            1.9793612957000732,
+            0.2932713031768799,
+            0.8636837005615234
+          ],
+          "dc_gain": 1.000000120452279
+        }
+      ]
+    },
+    {
+      "hz": 11500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x245de6",
+        "0x48bbcc",
+        "0x2040a7",
+        "0x40814e",
+        "0xedcb58",
+        "0xf6870e",
+        "0xc0bd10",
+        "0xc87655"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5333515561487461,
+          "jury": [
+            2.2729244232177734,
+            0.2960033416748047,
+            0.7155361175537109
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.6345192209869901,
+          "jury": [
+            2.015784502029419,
+            0.2802293300628662,
+            0.8519930839538574
+          ],
+          "dc_gain": 0.999999881724173
+        }
+      ]
+    },
+    {
+      "hz": 11600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x24fad6",
+        "0x49f5ac",
+        "0x20d8f5",
+        "0x41b1ea",
+        "0xed0857",
+        "0xf5bfe4",
+        "0xbf0c51",
+        "0xc6dc49"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5443950553904932,
+          "jury": [
+            2.311239242553711,
+            0.2814927101135254,
+            0.7036340236663818
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.6441704872745041,
+          "jury": [
+            2.0529677867889404,
+            0.26735806465148926,
+            0.8398370742797852
+          ],
+          "dc_gain": 1.0000001161336192
+        }
+      ]
+    },
+    {
+      "hz": 11700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x259a5c",
+        "0x4b34b9",
+        "0x21747e",
+        "0x42e8fc",
+        "0xec3e4c",
+        "0xf4f0d4",
+        "0xbd5842",
+        "0xc53d34"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5556057059646601,
+          "jury": [
+            2.3501858711242676,
+            0.267209529876709,
+            0.6913022994995117
+          ],
+          "dc_gain": 0.9999998985533093
+        },
+        {
+          "max_pole_radius": 0.6538619211650569,
+          "jury": [
+            2.090940475463867,
+            0.25466156005859375,
+            0.8271989822387695
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 11800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x263c8e",
+        "0x4c791c",
+        "0x221362",
+        "0x4426c5",
+        "0xeb6d01",
+        "0xf41995",
+        "0xbba0c7",
+        "0xc398e1"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5669849464934417,
+          "jury": [
+            2.3897838592529297,
+            0.2531599998474121,
+            0.6785280704498291
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.6635951739426128,
+          "jury": [
+            2.129732608795166,
+            0.24214458465576172,
+            0.8140614032745361
+          ],
+          "dc_gain": 0.9999998880523413
+        }
+      ]
+    },
+    {
+      "hz": 11900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x26e17f",
+        "0x4dc2fe",
+        "0x22b5c4",
+        "0x456b88",
+        "0xea943f",
+        "0xf339db",
+        "0xb9e5c6",
+        "0xc1ef15"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5785341619165774,
+          "jury": [
+            2.4300525188446045,
+            0.2393510341644287,
+            0.6652982234954834
+          ],
+          "dc_gain": 1.0000000981125212
+        },
+        {
+          "max_pole_radius": 0.6733741486632765,
+          "jury": [
+            2.1693763732910156,
+            0.2298111915588379,
+            0.8004062175750732
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 12000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x278944",
+        "0x4f1289",
+        "0x235bc5",
+        "0x46b78b",
+        "0xe9b3cb",
+        "0xf25153",
+        "0xb82722",
+        "0xc03f96"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.5902552905817045,
+          "jury": [
+            2.471012830734253,
+            0.22578978538513184,
+            0.6515986919403076
+          ],
+          "dc_gain": 0.9999998070276478
+        },
+        {
+          "max_pole_radius": 0.6831997636417152,
+          "jury": [
+            2.2099053859710693,
+            0.2176673412322998,
+            0.7862136363983154
+          ],
+          "dc_gain": 0.9999997842273424
+        }
+      ]
+    },
+    {
+      "hz": 12100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2833f6",
+        "0x5067ec",
+        "0x24058c",
+        "0x480b19",
+        "0xe8cb6a",
+        "0xf15fa9",
+        "0xb664be",
+        "0xbe8a25"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6021499737705427,
+          "jury": [
+            2.512685775756836,
+            0.21248340606689453,
+            0.6374154090881348
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.693076345623753,
+          "jury": [
+            2.251354694366455,
+            0.2057180404663086,
+            0.7714636325836182
+          ],
+          "dc_gain": 0.999999894099948
+        }
+      ]
+    },
+    {
+      "hz": 12200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x28e1a9",
+        "0x51c353",
+        "0x24b33f",
+        "0x49667e",
+        "0xe7dada",
+        "0xf06481",
+        "0xb49e80",
+        "0xbcce83"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6142209380078604,
+          "jury": [
+            2.555093288421631,
+            0.19944143295288086,
+            0.6227326393127441
+          ],
+          "dc_gain": 0.9999999066888946
+        },
+        {
+          "max_pole_radius": 0.7030051267409735,
+          "jury": [
+            2.2937612533569336,
+            0.1939702033996582,
+            0.7561342716217041
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 12300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x299277",
+        "0x5324ef",
+        "0x256507",
+        "0x4aca0e",
+        "0xe6e1da",
+        "0xef5f7a",
+        "0xb2d447",
+        "0xbb0c6b"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6264703621030334,
+          "jury": [
+            2.5982587337493896,
+            0.18667149543762207,
+            0.6075348854064941
+          ],
+          "dc_gain": 0.9999998164781851
+        },
+        {
+          "max_pole_radius": 0.7129889448180341,
+          "jury": [
+            2.3371646404266357,
+            0.18243050575256348,
+            0.7402024269104004
+          ],
+          "dc_gain": 1.0000001020118887
+        }
+      ]
+    },
+    {
+      "hz": 12400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2a4679",
+        "0x548cf3",
+        "0x261b0e",
+        "0x4c361d",
+        "0xe5e022",
+        "0xee502f",
+        "0xb105f8",
+        "0xb94396"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6389014155316222,
+          "jury": [
+            2.6422057151794434,
+            0.17418432235717773,
+            0.5918049812316895
+          ],
+          "dc_gain": 0.999999909765323
+        },
+        {
+          "max_pole_radius": 0.723031347580426,
+          "jury": [
+            2.381605863571167,
+            0.17110610008239746,
+            0.7236440181732178
+          ],
+          "dc_gain": 0.9999997997833455
+        }
+      ]
+    },
+    {
+      "hz": 12500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2afdc8",
+        "0x55fb91",
+        "0x26d584",
+        "0x4dab09",
+        "0xe4d56a",
+        "0xed3633",
+        "0xaf3373",
+        "0xb773bb"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6515168757210862,
+          "jury": [
+            2.6869590282440186,
+            0.16198945045471191,
+            0.5755257606506348
+          ],
+          "dc_gain": 0.9999998225364982
+        },
+        {
+          "max_pole_radius": 0.7331339377344233,
+          "jury": [
+            2.427128314971924,
+            0.1600055694580078,
+            0.7064330577850342
+          ],
+          "dc_gain": 0.9999999017692729
+        }
+      ]
+    },
+    {
+      "hz": 12600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2bb880",
+        "0x577101",
+        "0x279498",
+        "0x4f2930",
+        "0xe3c165",
+        "0xec1114",
+        "0xad5c9a",
+        "0xb59c8b"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6643200543166379,
+          "jury": [
+            2.732544183731079,
+            0.15009808540344238,
+            0.5586788654327393
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.7433006509623368,
+          "jury": [
+            2.473778009414673,
+            0.14913725852966309,
+            0.688542366027832
+          ],
+          "dc_gain": 0.9999999036216758
+        }
+      ]
+    },
+    {
+      "hz": 12700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2c76bd",
+        "0x58ed7a",
+        "0x28587c",
+        "0x50b0f8",
+        "0xe2a3c1",
+        "0xeae059",
+        "0xab814c",
+        "0xb3bdb6"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6773147383199951,
+          "jury": [
+            2.7789885997772217,
+            0.13852190971374512,
+            0.5412447452545166
+          ],
+          "dc_gain": 1.0000000857932916
+        },
+        {
+          "max_pole_radius": 0.7535340031608336,
+          "jury": [
+            2.5216028690338135,
+            0.13851094245910645,
+            0.66994309425354
+          ],
+          "dc_gain": 0.9999999054495924
+        }
+      ]
+    },
+    {
+      "hz": 12800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2d389b",
+        "0x5a7136",
+        "0x292166",
+        "0x5242cd",
+        "0xe17c2a",
+        "0xe9a380",
+        "0xa9a16a",
+        "0xb1d6e6"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.6905046176852677,
+          "jury": [
+            2.826319694519043,
+            0.1272735595703125,
+            0.5232033729553223
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.7638364174580498,
+          "jury": [
+            2.5706543922424316,
+            0.12813711166381836,
+            0.650604248046875
+          ],
+          "dc_gain": 0.9999999072537405
+        }
+      ]
+    },
+    {
+      "hz": 12900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2dfe39",
+        "0x5bfc73",
+        "0x29ef90",
+        "0x53df20",
+        "0xe04a48",
+        "0xe85a00",
+        "0xa7bcd2",
+        "0xafe7c0"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7038936228577474,
+          "jury": [
+            2.8745665550231934,
+            0.11636590957641602,
+            0.5045337677001953
+          ],
+          "dc_gain": 0.9999999170592941
+        },
+        {
+          "max_pole_radius": 0.7742115159531384,
+          "jury": [
+            2.6209869384765625,
+            0.1180267333984375,
+            0.6304931640625
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 13000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2ec7b8",
+        "0x5d8f70",
+        "0x2ac334",
+        "0x558669",
+        "0xdf0dbc",
+        "0xe70347",
+        "0xa5d363",
+        "0xadefe7"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7174863903070767,
+          "jury": [
+            2.923759698867798,
+            0.10581374168395996,
+            0.4852132797241211
+          ],
+          "dc_gain": 0.9999999184547966
+        },
+        {
+          "max_pole_radius": 0.7846610068574302,
+          "jury": [
+            2.6726574897766113,
+            0.10819244384765625,
+            0.6095750331878662
+          ],
+          "dc_gain": 0.9999999107934406
+        }
+      ]
+    },
+    {
+      "hz": 13100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x2f9537",
+        "0x5f2a6e",
+        "0x2b9c93",
+        "0x573926",
+        "0xddc627",
+        "0xe59ebd",
+        "0xa3e4fc",
+        "0xabeef6"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7312870440107052,
+          "jury": [
+            2.9739296436309814,
+            0.09563183784484863,
+            0.46521925926208496
+          ],
+          "dc_gain": 0.9999999198304574
+        },
+        {
+          "max_pole_radius": 0.7951912204103859,
+          "jury": [
+            2.725726366043091,
+            0.09864640235900879,
+            0.5878136157989502
+          ],
+          "dc_gain": 0.9999999125302591
+        }
+      ]
+    },
+    {
+      "hz": 13200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3066d9",
+        "0x60cdb3",
+        "0x2c7bf0",
+        "0x58f7e0",
+        "0xdc7321",
+        "0xe42bba",
+        "0xa1f17a",
+        "0xa9e486"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7453006703459616,
+          "jury": [
+            3.0251095294952393,
+            0.08583664894104004,
+            0.44452691078186035
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.8058012150436231,
+          "jury": [
+            2.7802581787109375,
+            0.08940410614013672,
+            0.5651688575744629
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 13300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x313cc2",
+        "0x627985",
+        "0x2d6192",
+        "0x5ac324",
+        "0xdb143e",
+        "0xe2a992",
+        "0x9ff8b9",
+        "0xa7d026"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7595324317783249,
+          "jury": [
+            3.077333688735962,
+            0.07644534111022949,
+            0.4231104850769043
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.8164987962485909,
+          "jury": [
+            2.8363208770751953,
+            0.08047962188720703,
+            0.5415997505187988
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 13400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x321717",
+        "0x642e2e",
+        "0x2e4dc5",
+        "0x5c9b8b",
+        "0xd9a90e",
+        "0xe11788",
+        "0x9dfa96",
+        "0xa5b163"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7739875455933658,
+          "jury": [
+            3.1306371688842773,
+            0.06747627258300781,
+            0.4009432792663574
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.8272839768595868,
+          "jury": [
+            2.893986940383911,
+            0.07189059257507324,
+            0.5170612335205078
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 13500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x32f5fe",
+        "0x65ebfd",
+        "0x2f40da",
+        "0x5e81b5",
+        "0xd8311a",
+        "0xdf74d5",
+        "0x9bf6ed",
+        "0xa387c0"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.7886717178019593,
+          "jury": [
+            3.1850569248199463,
+            0.05894923210144043,
+            0.37799692153930664
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.8381614349994829,
+          "jury": [
+            2.953333616256714,
+            0.06365466117858887,
+            0.49150586128234863
+          ],
+          "dc_gain": 0.9999998385427384
+        }
+      ]
+    },
+    {
+      "hz": 13600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x33d9a0",
+        "0x67b341",
+        "0x303b27",
+        "0x60764f",
+        "0xd6abe6",
+        "0xddc0a6",
+        "0x99ed98",
+        "0xa152bc"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.80359078641312,
+          "jury": [
+            3.240631580352783,
+            0.05088472366333008,
+            0.35424184799194336
+          ],
+          "dc_gain": 0.9999999264283603
+        },
+        {
+          "max_pole_radius": 0.8491348319201162,
+          "jury": [
+            3.014441967010498,
+            0.055791378021240234,
+            0.46488332748413086
+          ],
+          "dc_gain": 0.9999999209078888
+        }
+      ]
+    },
+    {
+      "hz": 13700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x34c227",
+        "0x69844f",
+        "0x313d07",
+        "0x627a0e",
+        "0xd518ef",
+        "0xdbfa18",
+        "0x97de74",
+        "0x9f11cc"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.8187509842495426,
+          "jury": [
+            3.297400712966919,
+            0.04330563545227051,
+            0.3296468257904053
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.8602083388791449,
+          "jury": [
+            3.077399253845215,
+            0.04832172393798828,
+            0.43713951110839844
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 13800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x35afbf",
+        "0x6b5f7e",
+        "0x3246db",
+        "0x648db6",
+        "0xd377ab",
+        "0xda2038",
+        "0x95c959",
+        "0x9cc45d"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.8341588858420341,
+          "jury": [
+            3.3554067611694336,
+            0.03623533248901367,
+            0.30417895317077637
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.8713856039427882,
+          "jury": [
+            3.142298460006714,
+            0.04126858711242676,
+            0.4082164764404297
+          ],
+          "dc_gain": 1.0000000758739445
+        }
+      ]
+    },
+    {
+      "hz": 13900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x36a295",
+        "0x6d452a",
+        "0x33590a",
+        "0x66b215",
+        "0xd1c78b",
+        "0xd83203",
+        "0x93ae22",
+        "0x9a69d3"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.8498210774767562,
+          "jury": [
+            3.4146926403045654,
+            0.029699087142944336,
+            0.2778041362762451
+          ],
+          "dc_gain": 1.0000000698213878
+        },
+        {
+          "max_pole_radius": 0.8826716464138141,
+          "jury": [
+            3.2092385292053223,
+            0.034656524658203125,
+            0.3780524730682373
+          ],
+          "dc_gain": 0.9999999257086761
+        }
+      ]
+    },
+    {
+      "hz": 14000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x379ad9",
+        "0x6f35b2",
+        "0x347405",
+        "0x68e80a",
+        "0xd007f5",
+        "0xd62e62",
+        "0x918ca7",
+        "0x98018a"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.8657449632278378,
+          "jury": [
+            3.47530460357666,
+            0.023724079132080078,
+            0.2504856586456299
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.8940674338636081,
+          "jury": [
+            3.278325080871582,
+            0.028512954711914062,
+            0.34658098220825195
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 14100,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3898bc",
+        "0x713179",
+        "0x359840",
+        "0x6b3081",
+        "0xce384b",
+        "0xd4142d",
+        "0x8f64c3",
+        "0x958ad2"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.8819377244775095,
+          "jury": [
+            3.5372891426086426,
+            0.018339157104492188,
+            0.22218585014343262
+          ],
+          "dc_gain": 0.9999999325985043
+        },
+        {
+          "max_pole_radius": 0.9055796727934611,
+          "jury": [
+            3.349670648574829,
+            0.022866487503051758,
+            0.31373143196105957
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 14200,
+      "status": "provisional",
+      "ordered_words": [
+        "0x399c74",
+        "0x7338e8",
+        "0x36c63c",
+        "0x6d8c78",
+        "0xcc57e4",
+        "0xd1e223",
+        "0x8d364d",
+        "0x9304ee"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.8984072472827759,
+          "jury": [
+            3.600696325302124,
+            0.013574838638305664,
+            0.19286441802978516
+          ],
+          "dc_gain": 1.0000000662145756
+        },
+        {
+          "max_pole_radius": 0.9172131388738862,
+          "jury": [
+            3.4233968257904053,
+            0.017748594284057617,
+            0.27942728996276855
+          ],
+          "dc_gain": 1.000000069643863
+        }
+      ]
+    },
+    {
+      "hz": 14300,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3aa634",
+        "0x754c69",
+        "0x37fe7f",
+        "0x6ffcfe",
+        "0xca6610",
+        "0xcf96ed",
+        "0x8b011e",
+        "0x906f18"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9151615154524552,
+          "jury": [
+            3.6655774116516113,
+            0.009463787078857422,
+            0.16247940063476562
+          ],
+          "dc_gain": 0.999999934957429
+        },
+        {
+          "max_pole_radius": 0.9289701839378197,
+          "jury": [
+            3.4996325969696045,
+            0.013193845748901367,
+            0.24358677864074707
+          ],
+          "dc_gain": 1.0000000681267454
+        }
+      ]
+    },
+    {
+      "hz": 14400,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3bb637",
+        "0x776c6f",
+        "0x39419b",
+        "0x728336",
+        "0xc86213",
+        "0xcd311a",
+        "0x88c50e",
+        "0x8dc87a"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9322092172546338,
+          "jury": [
+            3.7319867610931396,
+            0.006041288375854492,
+            0.13098597526550293
+          ],
+          "dc_gain": 0.9999998722296759
+        },
+        {
+          "max_pole_radius": 0.9408571173755369,
+          "jury": [
+            3.578516960144043,
+            0.00923919677734375,
+            0.20612192153930664
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 14500,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3cccb7",
+        "0x79996f",
+        "0x3a902d",
+        "0x75205a",
+        "0xc64b2c",
+        "0xcaaf1c",
+        "0x8681f6",
+        "0x8b1030"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9495587779931106,
+          "jury": [
+            3.7999796867370605,
+            0.0033440589904785156,
+            0.09833812713623047
+          ],
+          "dc_gain": 0.9999999372579332
+        },
+        {
+          "max_pole_radius": 0.9528778624348898,
+          "jury": [
+            3.6601991653442383,
+            0.005925178527832031,
+            0.16693782806396484
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 14600,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3de9f2",
+        "0x7bd3e5",
+        "0x3beadc",
+        "0x77d5b9",
+        "0xc4208a",
+        "0xc80f48",
+        "0x8437ad",
+        "0x884546"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9672197130104845,
+          "jury": [
+            3.8696157932281494,
+            0.0014121532440185547,
+            0.06448602676391602
+          ],
+          "dc_gain": 1
+        },
+        {
+          "max_pole_radius": 0.9650432321457266,
+          "jury": [
+            3.7448391914367676,
+            0.003295421600341797,
+            0.1259326934814453
+          ],
+          "dc_gain": 0.9999999363340942
+        }
+      ]
+    },
+    {
+      "hz": 14700,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3f0e28",
+        "0x7e1c50",
+        "0x3d525e",
+        "0x7aa4bd",
+        "0xc1e155",
+        "0xc54fce",
+        "0x81e60c",
+        "0x8566b8"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9852014130443207,
+          "jury": [
+            3.940955877304077,
+            0.00028777122497558594,
+            0.029378175735473633
+          ],
+          "dc_gain": 1.0000000604976524
+        },
+        {
+          "max_pole_radius": 0.9773486831383298,
+          "jury": [
+            3.8326096534729004,
+            0.0013985633850097656,
+            0.08299589157104492
+          ],
+          "dc_gain": 0.9999999377921049
+        }
+      ]
+    },
+    {
+      "hz": 14800,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3fa686",
+        "0x7f4d0d",
+        "0x3ec776",
+        "0x7d8eed",
+        "0xc0b2a1",
+        "0xc26eba",
+        "0x80b345",
+        "0x82736c"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9945337383901386,
+          "jury": [
+            3.9781556129455566,
+            0.00003910064697265625,
+            0.010902643203735352
+          ],
+          "dc_gain": 0.9999999400680611
+        },
+        {
+          "max_pole_radius": 0.9897993153113617,
+          "jury": [
+            3.923696994781494,
+            0.0002865791320800781,
+            0.03800821304321289
+          ],
+          "dc_gain": 0.9999999392362409
+        }
+      ]
+    },
+    {
+      "hz": 14900,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3fa686",
+        "0x7f4d0d",
+        "0x3f8bf8",
+        "0x7f17f0",
+        "0xc0b2a1",
+        "0xc0e7be",
+        "0x80b345",
+        "0x80e862"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9945337383901386,
+          "jury": [
+            3.9781556129455566,
+            0.00003910064697265625,
+            0.010902643203735352
+          ],
+          "dc_gain": 0.9999999400680611
+        },
+        {
+          "max_pole_radius": 0.9962537470894413,
+          "jury": [
+            3.9716720581054688,
+            0.00003910064697265625,
+            0.014144420623779297
+          ],
+          "dc_gain": 1
+        }
+      ]
+    },
+    {
+      "hz": 15000,
+      "status": "provisional",
+      "ordered_words": [
+        "0x3fa686",
+        "0x7f4d0d",
+        "0x3f8bf8",
+        "0x7f17f0",
+        "0xc0b2a1",
+        "0xc0e7be",
+        "0x80b345",
+        "0x80e862"
+      ],
+      "stability": [
+        {
+          "max_pole_radius": 0.9945337383901386,
+          "jury": [
+            3.9781556129455566,
+            0.00003910064697265625,
+            0.010902643203735352
+          ],
+          "dc_gain": 0.9999999400680611
+        },
+        {
+          "max_pole_radius": 0.9962537470894413,
+          "jury": [
+            3.9716720581054688,
+            0.00003910064697265625,
+            0.014144420623779297
+          ],
+          "dc_gain": 1
+        }
+      ]
+    }
+  ],
+  "local_request": "Trace ROM28 LOW PASS FC 4.0→4.5 or ROM29 5→6: recover exact raw index, table base(s), entry stride, order, signedness, scaling, complete legal display list and all eight words per setting, including 2 and 15 kHz. No generic sweep required if operation stream identifies complete table."
+}
