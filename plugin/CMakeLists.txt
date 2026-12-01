@@ -666,3 +666,51 @@ if(ASR10_PC_BATCH06)
   endforeach()
   add_custom_target(TrollfxASR10PCBatch06 DEPENDS ${batch06_targets})
 endif()
+
+# ---------------------------------------------------------------- Targeted V0.2 revision candidates
+option(ASR10_PC_REVISION01 "Build four isolated post-batch revision candidates" OFF)
+set(REVISION01_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated assets with provider-index.tsv")
+set(REVISION01_RUNTIME_ASSET_ROOT "" CACHE STRING "Asset directory as seen by Windows")
+if(ASR10_PC_REVISION01)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(NOT EXISTS "${REVISION01_FACTORY_ASSET_ROOT}/provider-index.tsv")
+    message(FATAL_ERROR "Set REVISION01_FACTORY_ASSET_ROOT to the validated asset root")
+  endif()
+  if(REVISION01_RUNTIME_ASSET_ROOT STREQUAL "")
+    set(REVISION01_RUNTIME_ASSET_ROOT "${REVISION01_FACTORY_ASSET_ROOT}")
+  endif()
+  foreach(slot IN ITEMS 23 39 40 41)
+    set(gen_dir "${PROJECT_BINARY_DIR}/revision01-rom${slot}-generated")
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_pc_revision01_identity.py"
+      --slot "${slot}" --provider-index "${REVISION01_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${gen_dir}"
+      RESULT_VARIABLE gen_result)
+    if(NOT gen_result EQUAL 0)
+      message(FATAL_ERROR "ROM${slot} identity generation failed")
+    endif()
+    set(target TrollfxASR10Rom${slot}V02)
+    smtg_add_vst3plugin(${target}
+      source/pc_batch01_effect.cpp
+      "${gen_dir}/FactoryProgramIdentity.cpp"
+      ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+      ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+      ${EMU}/src/factory_program_controller.cpp
+      ${EMU}/src/es5510_factory_runtime.cpp)
+    target_include_directories(${target} PRIVATE
+      source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${gen_dir}")
+    target_link_libraries(${target} PRIVATE sdk asr10core_pic)
+    if(UNIX AND NOT APPLE)
+      target_link_libraries(${target} PRIVATE ${CMAKE_DL_LIBS})
+    endif()
+    if(MINGW)
+      target_link_libraries(${target} PRIVATE ole32 oleaut32 uuid shell32 version)
+      target_link_options(${target} PRIVATE -static)
+    endif()
+    if(SMTG_MAC)
+      smtg_target_set_bundle(${target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.revision01.rom${slot}" COMPANY_NAME "TROLLfx")
+    endif()
+    file(WRITE "${gen_dir}/factory-assets-path.txt" "${REVISION01_RUNTIME_ASSET_ROOT}\n")
+    smtg_target_add_plugin_resources(${target} RESOURCES "${gen_dir}/factory-assets-path.txt")
+    list(APPEND revision01_targets ${target})
+  endforeach()
+  add_custom_target(TrollfxASR10PCRevision01 DEPENDS ${revision01_targets})
+endif()
