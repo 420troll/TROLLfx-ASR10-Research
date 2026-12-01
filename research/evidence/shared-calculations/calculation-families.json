@@ -502,6 +502,103 @@
         "Periodic GPR 0x86 activity occurs outside this selector handler; its producer and function remain unknown."
       ],
       "classification": "same handler and lookup table verified at two adjacent points; full-domain equivalence unverified"
+    },
+    {
+      "family_id": "selector-09-detune-flanger-rate-word-table",
+      "firmware": "ASR-10 OS 3.53",
+      "selector": "0x09",
+      "handler_pc": "0xfff97a0a",
+      "lookup_base_24bit": "0xfb5f08",
+      "address_expression": "base + 2*raw_unsigned_byte",
+      "conversion": "16-bit word zero-extended to 24 bits at sampled points",
+      "observations": [
+        {
+          "rom": 14,
+          "raw": 17,
+          "address": "0xfb5f2a",
+          "value": 107,
+          "preview_word": 107,
+          "exact_match": true,
+          "destination": "0x6a",
+          "source_transaction": 19,
+          "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a"
+        },
+        {
+          "rom": 14,
+          "raw": 16,
+          "address": "0xfb5f28",
+          "value": 97,
+          "preview_word": 97,
+          "exact_match": true,
+          "destination": "0x6a",
+          "source_transaction": 20,
+          "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a"
+        },
+        {
+          "rom": 15,
+          "raw": 17,
+          "address": "0xfb5f2a",
+          "value": 107,
+          "preview_word": 107,
+          "exact_match": true,
+          "destination": "0x6a",
+          "source_transaction": 17,
+          "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e"
+        },
+        {
+          "rom": 15,
+          "raw": 16,
+          "address": "0xfb5f28",
+          "value": 97,
+          "preview_word": 97,
+          "exact_match": true,
+          "destination": "0x6a",
+          "source_transaction": 18,
+          "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e"
+        },
+        {
+          "rom": 16,
+          "raw": 26,
+          "address": "0xfb5f3c",
+          "value": 226,
+          "preview_word": 226,
+          "exact_match": true,
+          "destination": "0x6a",
+          "source_transaction": 19,
+          "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a"
+        },
+        {
+          "rom": 16,
+          "raw": 25,
+          "address": "0xfb5f3a",
+          "value": 209,
+          "preview_word": 209,
+          "exact_match": true,
+          "destination": "0x6a",
+          "source_transaction": 20,
+          "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a"
+        },
+        {
+          "rom": 35,
+          "raw": 32,
+          "address": "0xfb5f48",
+          "value": 349,
+          "preview_word": 349,
+          "exact_match": true,
+          "destination": "0x90",
+          "source_transaction": "group 4 dispatch 32",
+          "source_blob": "a984ff250208d3747e3cbcfbc2e8da7722df069f"
+        }
+      ],
+      "source_links": [
+        "CHATGPT_REVERB14_24_LOOKUP_ADDRESS_AUDIT.json",
+        "rom35/selector09-flangerate-dispatch.json",
+        "ROM35 approved source e0e6bef, include/trollfx/rom35_factory_mapped_handlers.hpp (kPreviewRate)"
+      ],
+      "status": "Cross-family table identity supported by exact observed addresses and values for ROM14/15/16 detune and ROM35 flanger rate. All seven captured points match existing ROM35 preview array, which is NOT a recovered full firmware table.",
+      "limitations": [
+        "Five distinct indices, variation 1 only. Full table extraction and rate range still open. No evidence to reuse this table for depth or selector-0B rate. Use existing preview values provisionally for new effects only; preserve accepted ROM35."
+      ]
     }
   ],
   "rom_references": {
