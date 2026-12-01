@@ -10,7 +10,7 @@
 namespace trollfx::es5510 {
 namespace {
 constexpr std::size_t kMaximumMappedWrites = EffectRegistry::kMaxFirmwareEvents;
-constexpr std::size_t kMaximumEncodedWrites = 2;
+constexpr std::size_t kMaximumEncodedWrites = 5;
 }
 
 struct FactoryProgramController::Impl {
@@ -56,6 +56,12 @@ struct FactoryProgramController::Impl {
         }
     }
 
+    std::size_t find_mapping(std::string_view id) const noexcept {
+        for (std::size_t i = 0; i < mapping_count; ++i)
+            if (mappings[i].id == id) return i;
+        return mapping_count;
+    }
+
     bool valid_mappings() const noexcept {
         if (input_bus_count > input_bus_ports.size()) return false;
         for (std::size_t i = 0; i < input_bus_count; ++i) {
@@ -66,7 +72,13 @@ struct FactoryProgramController::Impl {
         if (mapping_count && (!mappings || !parameters)) return false;
         for (std::size_t i = 0; i < mapping_count; ++i) {
             const auto& m = mappings[i];
-            const bool has_encoder = m.encoder || m.transition_encoder;
+            const unsigned encoder_count = unsigned(m.encoder != nullptr) +
+                unsigned(m.transition_encoder != nullptr) + unsigned(m.coupled_encoder != nullptr);
+            const bool has_encoder = encoder_count != 0;
+            if (encoder_count > 1) return false;
+            const auto peer = m.coupled_encoder ? find_mapping(m.coupled_peer_id) : mapping_count;
+            if (m.coupled_encoder && (peer >= mapping_count || peer == i ||
+                !mappings[peer].coupled_encoder || mappings[peer].coupled_peer_id != m.id)) return false;
             if (m.id.empty() || m.label.empty() || m.minimum > m.maximum ||
                 m.default_value < m.minimum || m.default_value > m.maximum ||
                 (has_encoder ? (m.points || m.point_count != 0 ||
@@ -75,7 +87,10 @@ struct FactoryProgramController::Impl {
             if (has_encoder) {
                 std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
                 std::size_t count = 0;
-                const bool ok = m.transition_encoder
+                const bool ok = m.coupled_encoder
+                    ? m.coupled_encoder(m.default_value, mappings[peer].default_value,
+                                        encoded.data(), encoded.size(), count)
+                    : m.transition_encoder
                     ? m.transition_encoder(m.default_value, m.default_value,
                                            encoded.data(), encoded.size(), count)
                     : m.encoder(m.default_value, encoded.data(), encoded.size(), count);
@@ -125,8 +140,14 @@ struct FactoryProgramController::Impl {
             const ParameterPoint::RegisterWrite* writes = nullptr;
             std::size_t write_count = 0;
             std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
-            if (mapping.encoder || mapping.transition_encoder) {
-                const bool ok = mapping.transition_encoder
+            if (mapping.encoder || mapping.transition_encoder || mapping.coupled_encoder) {
+                const auto peer = mapping.coupled_encoder
+                    ? find_mapping(mapping.coupled_peer_id) : mapping_count;
+                if (mapping.coupled_encoder && peer >= mapping_count) continue;
+                const bool ok = mapping.coupled_encoder
+                    ? mapping.coupled_encoder(target, parameters[peer].applied,
+                                               encoded.data(), encoded.size(), write_count)
+                    : mapping.transition_encoder
                     ? mapping.transition_encoder(target, parameters[i].applied,
                                                  encoded.data(), encoded.size(), write_count)
                     : mapping.encoder(target, encoded.data(), encoded.size(), write_count);
