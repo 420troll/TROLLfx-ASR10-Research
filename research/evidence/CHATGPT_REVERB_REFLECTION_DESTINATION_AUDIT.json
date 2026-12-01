@@ -1,0 +1,3915 @@
+{
+  "schema": "trollfx-reverb-reflection-destination-audit-v1",
+  "date": "2026-12-01",
+  "source_branch": "research/all-rom-firmware-evidence",
+  "scope": "New audit of reflection levels and sends, compound position balance and early-reflection level fields. No timing offset recalculation; no new emulator experiments. ROM17 omitted to avoid reopening approved Small Plate.",
+  "method": "Split compound LCD field by actual changed position, isolate selector01/19 commits and check same-value DSP consumers. For selector01 infer byte from first word >>16, sign extend. For selector19 undo modular negation, then infer sign-extended repeated byte. This is reverse inference from emitted words, not direct observation of raw RAM.",
+  "candidate": {
+    "display": "sign(q)*floor((100*abs(q)+32)/128), using existing raw-display candidate in CHATGPT_REVERB_RAW_DISPLAY_AUDIT.json; check reflection and position controls independently here.",
+    "selector01": "first = (q & 255)<<16; where second is observed, second = (-first)&0xffffff",
+    "selector19": "first = (-(q & 255)*0x010101)&0xffffff; do not sign-extend before repeating the byte: negative inputs are asymmetric in 24-bit words."
+  },
+  "summary": {
+    "captured_rows": 104,
+    "unique_rows": 78,
+    "bindings": 39,
+    "roms": [
+      14,
+      15,
+      16,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24
+    ],
+    "display_matches": 78,
+    "word_shapes_match": 78,
+    "dsp_use_matches": 78,
+    "exceptions": []
+  },
+  "bindings": [
+    {
+      "rom": 14,
+      "control": "REFL1 LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8d"
+      ],
+      "first_use": [
+        [
+          "0x8d",
+          "0x2f",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 14,
+      "control": "REFL1 SEND",
+      "selector": "0x19",
+      "destinations": [
+        "0x8b"
+      ],
+      "first_use": [
+        [
+          "0x8b",
+          "0x1a",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 14,
+      "control": "REFL2 LEVEL",
+      "selector": "0x01",
+      "destinations": [
+        "0x8e"
+      ],
+      "first_use": [
+        [
+          "0x8e",
+          "0x30",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 14,
+      "control": "REFL2 SEND",
+      "selector": "0x19",
+      "destinations": [
+        "0x8c"
+      ],
+      "first_use": [
+        [
+          "0x8c",
+          "0x1b",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 14,
+      "control": "POSITN BAL 2",
+      "selector": "0x01",
+      "destinations": [
+        "0xa1",
+        "0xa2"
+      ],
+      "first_use": [
+        [
+          "0xa1",
+          "0x32",
+          "mac_right"
+        ],
+        [
+          "0xa2",
+          "0x31",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 20,
+          "raw_inferred": 26,
+          "words": [
+            "0x1a0000",
+            "0xe60000"
+          ]
+        },
+        {
+          "display": 19,
+          "raw_inferred": 25,
+          "words": [
+            "0x190000",
+            "0xe70000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 14,
+      "control": "POSITN BAL 3",
+      "selector": "0x01",
+      "destinations": [
+        "0xa3"
+      ],
+      "first_use": [
+        [
+          "0xa3",
+          "0x2e",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 15,
+      "control": "REFL1 LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8d"
+      ],
+      "first_use": [
+        [
+          "0x8d",
+          "0x2f",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 15,
+      "control": "REFL1 SEND",
+      "selector": "0x19",
+      "destinations": [
+        "0x8b"
+      ],
+      "first_use": [
+        [
+          "0x8b",
+          "0x15",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 15,
+      "control": "REFL2 LEVEL",
+      "selector": "0x01",
+      "destinations": [
+        "0x8e"
+      ],
+      "first_use": [
+        [
+          "0x8e",
+          "0x30",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 15,
+      "control": "REFL2 SEND",
+      "selector": "0x19",
+      "destinations": [
+        "0x8c"
+      ],
+      "first_use": [
+        [
+          "0x8c",
+          "0x16",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 15,
+      "control": "POSITN BAL 2",
+      "selector": "0x01",
+      "destinations": [
+        "0xa1",
+        "0xa2"
+      ],
+      "first_use": [
+        [
+          "0xa1",
+          "0x32",
+          "mac_right"
+        ],
+        [
+          "0xa2",
+          "0x31",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 31,
+          "raw_inferred": 40,
+          "words": [
+            "0x280000",
+            "0xd80000"
+          ]
+        },
+        {
+          "display": 30,
+          "raw_inferred": 39,
+          "words": [
+            "0x270000",
+            "0xd90000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 15,
+      "control": "POSITN BAL 3",
+      "selector": "0x01",
+      "destinations": [
+        "0xa3"
+      ],
+      "first_use": [
+        [
+          "0xa3",
+          "0x2e",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 8,
+          "raw_inferred": 10,
+          "words": [
+            "0x0a0000"
+          ]
+        },
+        {
+          "display": 7,
+          "raw_inferred": 9,
+          "words": [
+            "0x090000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "PRIMARY SEND LEV",
+      "selector": "0x01",
+      "destinations": [
+        "0x8a"
+      ],
+      "first_use": [
+        [
+          "0x8a",
+          "0x11",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 51,
+          "raw_inferred": 65,
+          "words": [
+            "0x410000"
+          ]
+        },
+        {
+          "display": 50,
+          "raw_inferred": 64,
+          "words": [
+            "0x400000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "REFL1 LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8d"
+      ],
+      "first_use": [
+        [
+          "0x8d",
+          "0x2d",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "REFL1 SEND",
+      "selector": "0x19",
+      "destinations": [
+        "0x8b"
+      ],
+      "first_use": [
+        [
+          "0x8b",
+          "0x14",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "REFL2 LEVEL",
+      "selector": "0x01",
+      "destinations": [
+        "0x8e"
+      ],
+      "first_use": [
+        [
+          "0x8e",
+          "0x2e",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "REFL2 SEND",
+      "selector": "0x19",
+      "destinations": [
+        "0x8c"
+      ],
+      "first_use": [
+        [
+          "0x8c",
+          "0x15",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "POSITN BAL 1",
+      "selector": "0x01",
+      "destinations": [
+        "0xa0"
+      ],
+      "first_use": [
+        [
+          "0xa0",
+          "0x2f",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 95,
+          "raw_inferred": 122,
+          "words": [
+            "0x7a0000"
+          ]
+        },
+        {
+          "display": 94,
+          "raw_inferred": 121,
+          "words": [
+            "0x790000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "POSITN BAL 2",
+      "selector": "0x01",
+      "destinations": [
+        "0xa1",
+        "0xa2"
+      ],
+      "first_use": [
+        [
+          "0xa1",
+          "0x30",
+          "mac_right"
+        ],
+        [
+          "0xa2",
+          "0x31",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": -16,
+          "raw_inferred": -21,
+          "words": [
+            "0xeb0000",
+            "0x150000"
+          ]
+        },
+        {
+          "display": -17,
+          "raw_inferred": -22,
+          "words": [
+            "0xea0000",
+            "0x160000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 16,
+      "control": "POSITN BAL 3",
+      "selector": "0x01",
+      "destinations": [
+        "0xa3"
+      ],
+      "first_use": [
+        [
+          "0xa3",
+          "0x2c",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 13,
+          "raw_inferred": 17,
+          "words": [
+            "0x110000"
+          ]
+        },
+        {
+          "display": 12,
+          "raw_inferred": 16,
+          "words": [
+            "0x100000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 18,
+      "control": "ER LEV 1",
+      "selector": "0x01",
+      "destinations": [
+        "0xa0"
+      ],
+      "first_use": [
+        [
+          "0xa0",
+          "0x34",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 22,
+          "raw_inferred": 28,
+          "words": [
+            "0x1c0000"
+          ]
+        },
+        {
+          "display": 21,
+          "raw_inferred": 27,
+          "words": [
+            "0x1b0000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 18,
+      "control": "ER LEV 2",
+      "selector": "0x01",
+      "destinations": [
+        "0xa1"
+      ],
+      "first_use": [
+        [
+          "0xa1",
+          "0x37",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 18,
+      "control": "ER LEV 3",
+      "selector": "0x01",
+      "destinations": [
+        "0xa2"
+      ],
+      "first_use": [
+        [
+          "0xa2",
+          "0x35",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 18,
+      "control": "ER LEV 4",
+      "selector": "0x01",
+      "destinations": [
+        "0xa3"
+      ],
+      "first_use": [
+        [
+          "0xa3",
+          "0x36",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 19,
+      "control": "SLAPBACK LEVEL",
+      "selector": "0x01",
+      "destinations": [
+        "0x69"
+      ],
+      "first_use": [
+        [
+          "0x69",
+          "0x24",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 31,
+          "raw_inferred": 40,
+          "words": [
+            "0x280000"
+          ]
+        },
+        {
+          "display": 30,
+          "raw_inferred": 39,
+          "words": [
+            "0x270000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 21,
+      "control": "SLAPBACK LEVEL",
+      "selector": "0x01",
+      "destinations": [
+        "0x69"
+      ],
+      "first_use": [
+        [
+          "0x69",
+          "0x39",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0x010000"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 21,
+      "control": "ER LEV 1",
+      "selector": "0x01",
+      "destinations": [
+        "0xa0"
+      ],
+      "first_use": [
+        [
+          "0xa0",
+          "0x37",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 9,
+          "raw_inferred": 12,
+          "words": [
+            "0x0c0000"
+          ]
+        },
+        {
+          "display": 8,
+          "raw_inferred": 11,
+          "words": [
+            "0x0b0000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 21,
+      "control": "ER LEV 2",
+      "selector": "0x01",
+      "destinations": [
+        "0xa1"
+      ],
+      "first_use": [
+        [
+          "0xa1",
+          "0x36",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": -14,
+          "raw_inferred": -18,
+          "words": [
+            "0xee0000"
+          ]
+        },
+        {
+          "display": -15,
+          "raw_inferred": -19,
+          "words": [
+            "0xed0000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 21,
+      "control": "ER LEV 3",
+      "selector": "0x01",
+      "destinations": [
+        "0xa2"
+      ],
+      "first_use": [
+        [
+          "0xa2",
+          "0x34",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 24,
+          "raw_inferred": 31,
+          "words": [
+            "0x1f0000"
+          ]
+        },
+        {
+          "display": 23,
+          "raw_inferred": 30,
+          "words": [
+            "0x1e0000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 21,
+      "control": "ER LEV 4",
+      "selector": "0x01",
+      "destinations": [
+        "0xa3"
+      ],
+      "first_use": [
+        [
+          "0xa3",
+          "0x35",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": -19,
+          "raw_inferred": -25,
+          "words": [
+            "0xe70000"
+          ]
+        },
+        {
+          "display": -20,
+          "raw_inferred": -26,
+          "words": [
+            "0xe60000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 22,
+      "control": "PRIMARY SEND LEV",
+      "selector": "0x01",
+      "destinations": [
+        "0x8a"
+      ],
+      "first_use": [
+        [
+          "0x8a",
+          "0x07",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 91,
+          "raw_inferred": 117,
+          "words": [
+            "0x750000"
+          ]
+        },
+        {
+          "display": 90,
+          "raw_inferred": 116,
+          "words": [
+            "0x740000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 22,
+      "control": "REFL1 SEND LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8b"
+      ],
+      "first_use": [
+        [
+          "0x8b",
+          "0x08",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 22,
+      "control": "REFL2 SEND LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8c"
+      ],
+      "first_use": [
+        [
+          "0x8c",
+          "0x09",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 1,
+          "raw_inferred": 1,
+          "words": [
+            "0xfefeff"
+          ]
+        },
+        {
+          "display": 0,
+          "raw_inferred": 0,
+          "words": [
+            "0x000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 23,
+      "control": "PRIMARY SEND LEV",
+      "selector": "0x01",
+      "destinations": [
+        "0x8a"
+      ],
+      "first_use": [
+        [
+          "0x8a",
+          "0x07",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 73,
+          "raw_inferred": 94,
+          "words": [
+            "0x5e0000"
+          ]
+        },
+        {
+          "display": 72,
+          "raw_inferred": 93,
+          "words": [
+            "0x5d0000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 23,
+      "control": "REFL1 SEND LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8b"
+      ],
+      "first_use": [
+        [
+          "0x8b",
+          "0x08",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 51,
+          "raw_inferred": 65,
+          "words": [
+            "0xbebebf"
+          ]
+        },
+        {
+          "display": 50,
+          "raw_inferred": 64,
+          "words": [
+            "0xbfbfc0"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 23,
+      "control": "REFL2 SEND LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8c"
+      ],
+      "first_use": [
+        [
+          "0x8c",
+          "0x09",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 38,
+          "raw_inferred": 49,
+          "words": [
+            "0xcececf"
+          ]
+        },
+        {
+          "display": 37,
+          "raw_inferred": 48,
+          "words": [
+            "0xcfcfd0"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 24,
+      "control": "PRIMARY SEND LEV",
+      "selector": "0x01",
+      "destinations": [
+        "0x8a"
+      ],
+      "first_use": [
+        [
+          "0x8a",
+          "0x07",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 81,
+          "raw_inferred": 104,
+          "words": [
+            "0x680000"
+          ]
+        },
+        {
+          "display": 80,
+          "raw_inferred": 103,
+          "words": [
+            "0x670000"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 24,
+      "control": "REFL1 SEND LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8b"
+      ],
+      "first_use": [
+        [
+          "0x8b",
+          "0x08",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": 59,
+          "raw_inferred": 76,
+          "words": [
+            "0xb3b3b4"
+          ]
+        },
+        {
+          "display": 58,
+          "raw_inferred": 75,
+          "words": [
+            "0xb4b4b5"
+          ]
+        }
+      ]
+    },
+    {
+      "rom": 24,
+      "control": "REFL2 SEND LEVEL",
+      "selector": "0x19",
+      "destinations": [
+        "0x8c"
+      ],
+      "first_use": [
+        [
+          "0x8c",
+          "0x09",
+          "mac_right"
+        ]
+      ],
+      "anchors": [
+        {
+          "display": -39,
+          "raw_inferred": -50,
+          "words": [
+            "0x313132"
+          ]
+        },
+        {
+          "display": -40,
+          "raw_inferred": -51,
+          "words": [
+            "0x323233"
+          ]
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL1 LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8d",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8d",
+          "pc": "0x2f",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 57
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL1 LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8d",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8d",
+          "pc": "0x2f",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 58
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL1 SEND",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x1a",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 27,
+      "dispatch": 59
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL1 SEND",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x1a",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 28,
+      "dispatch": 60
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL2 LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8e",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8e",
+          "pc": "0x30",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 63
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL2 LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8e",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8e",
+          "pc": "0x30",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 64
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL2 SEND",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x1b",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 65
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "REFL2 SEND",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x1b",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 66
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "POSITN BAL 2",
+      "display_before": 19,
+      "display_after": 20,
+      "direction": "up",
+      "raw_inferred_signed": 26,
+      "raw_byte": 26,
+      "candidate_display": 20,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0x1a0000"
+        ],
+        [
+          "0xa2",
+          "0xe60000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x32",
+          "role": "mac_right",
+          "value_match": true
+        },
+        {
+          "gpr": "0xa2",
+          "pc": "0x31",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 68
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "POSITN BAL 2",
+      "display_before": 20,
+      "display_after": 19,
+      "direction": "down",
+      "raw_inferred_signed": 25,
+      "raw_byte": 25,
+      "candidate_display": 19,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0x190000"
+        ],
+        [
+          "0xa2",
+          "0xe70000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x32",
+          "role": "mac_right",
+          "value_match": true
+        },
+        {
+          "gpr": "0xa2",
+          "pc": "0x31",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 69
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "POSITN BAL 3",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x2e",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 37,
+      "dispatch": 70
+    },
+    {
+      "rom": 14,
+      "variation": 1,
+      "control": "POSITN BAL 3",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x2e",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9b623d15a8f619966f6bc306844a0374359bac1a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-14/slot-14-variation-1-transactions.json",
+      "transaction": 38,
+      "dispatch": 71
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL1 LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8d",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8d",
+          "pc": "0x2f",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 56
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL1 LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8d",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8d",
+          "pc": "0x2f",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 57
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL1 SEND",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x15",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 58
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL1 SEND",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x15",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 59
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL2 LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8e",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8e",
+          "pc": "0x30",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 62
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL2 LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8e",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8e",
+          "pc": "0x30",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 63
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL2 SEND",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x16",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 64
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "REFL2 SEND",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x16",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 65
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "POSITN BAL 2",
+      "display_before": 30,
+      "display_after": 31,
+      "direction": "up",
+      "raw_inferred_signed": 40,
+      "raw_byte": 40,
+      "candidate_display": 31,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0x280000"
+        ],
+        [
+          "0xa2",
+          "0xd80000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x32",
+          "role": "mac_right",
+          "value_match": true
+        },
+        {
+          "gpr": "0xa2",
+          "pc": "0x31",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 67
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "POSITN BAL 2",
+      "display_before": 31,
+      "display_after": 30,
+      "direction": "down",
+      "raw_inferred_signed": 39,
+      "raw_byte": 39,
+      "candidate_display": 30,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0x270000"
+        ],
+        [
+          "0xa2",
+          "0xd90000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x32",
+          "role": "mac_right",
+          "value_match": true
+        },
+        {
+          "gpr": "0xa2",
+          "pc": "0x31",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 68
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "POSITN BAL 3",
+      "display_before": 7,
+      "display_after": 8,
+      "direction": "up",
+      "raw_inferred_signed": 10,
+      "raw_byte": 10,
+      "candidate_display": 8,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x0a0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x2e",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 69
+    },
+    {
+      "rom": 15,
+      "variation": 1,
+      "control": "POSITN BAL 3",
+      "display_before": 8,
+      "display_after": 7,
+      "direction": "down",
+      "raw_inferred_signed": 9,
+      "raw_byte": 9,
+      "candidate_display": 7,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x090000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x2e",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "06a26a48be0936b0bf2d6b951b79aa7be5b0369e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-15/slot-15-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 70
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 50,
+      "display_after": 51,
+      "direction": "up",
+      "raw_inferred_signed": 65,
+      "raw_byte": 65,
+      "candidate_display": 51,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x410000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x11",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 54
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 51,
+      "display_after": 50,
+      "direction": "down",
+      "raw_inferred_signed": 64,
+      "raw_byte": 64,
+      "candidate_display": 50,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x400000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x11",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 55
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL1 LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8d",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8d",
+          "pc": "0x2d",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 27,
+      "dispatch": 58
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL1 LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8d",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8d",
+          "pc": "0x2d",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 28,
+      "dispatch": 59
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL1 SEND",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x14",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 60
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL1 SEND",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x14",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 61
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL2 LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8e",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8e",
+          "pc": "0x2e",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 63
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL2 LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8e",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8e",
+          "pc": "0x2e",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 64
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL2 SEND",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x15",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 65
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "REFL2 SEND",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x15",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 66
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "POSITN BAL 1",
+      "display_before": 94,
+      "display_after": 95,
+      "direction": "up",
+      "raw_inferred_signed": 122,
+      "raw_byte": 122,
+      "candidate_display": 95,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa0",
+          "0x7a0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa0",
+          "pc": "0x2f",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 67
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "POSITN BAL 1",
+      "display_before": 95,
+      "display_after": 94,
+      "direction": "down",
+      "raw_inferred_signed": 121,
+      "raw_byte": 121,
+      "candidate_display": 94,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa0",
+          "0x790000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa0",
+          "pc": "0x2f",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 68
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "POSITN BAL 2",
+      "display_before": -17,
+      "display_after": -16,
+      "direction": "up",
+      "raw_inferred_signed": -21,
+      "raw_byte": 235,
+      "candidate_display": -16,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0xeb0000"
+        ],
+        [
+          "0xa2",
+          "0x150000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x30",
+          "role": "mac_right",
+          "value_match": true
+        },
+        {
+          "gpr": "0xa2",
+          "pc": "0x31",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 37,
+      "dispatch": 69
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "POSITN BAL 2",
+      "display_before": -16,
+      "display_after": -17,
+      "direction": "down",
+      "raw_inferred_signed": -22,
+      "raw_byte": 234,
+      "candidate_display": -17,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0xea0000"
+        ],
+        [
+          "0xa2",
+          "0x160000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x30",
+          "role": "mac_right",
+          "value_match": true
+        },
+        {
+          "gpr": "0xa2",
+          "pc": "0x31",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 38,
+      "dispatch": 70
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "POSITN BAL 3",
+      "display_before": 12,
+      "display_after": 13,
+      "direction": "up",
+      "raw_inferred_signed": 17,
+      "raw_byte": 17,
+      "candidate_display": 13,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x110000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x2c",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 39,
+      "dispatch": 71
+    },
+    {
+      "rom": 16,
+      "variation": 1,
+      "control": "POSITN BAL 3",
+      "display_before": 13,
+      "display_after": 12,
+      "direction": "down",
+      "raw_inferred_signed": 16,
+      "raw_byte": 16,
+      "candidate_display": 12,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x100000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x2c",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b80f01d845d9c0da13d5f558cc8441b08409e76a",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-16/slot-16-variation-1-transactions.json",
+      "transaction": 40,
+      "dispatch": 72
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 1",
+      "display_before": 21,
+      "display_after": 22,
+      "direction": "up",
+      "raw_inferred_signed": 28,
+      "raw_byte": 28,
+      "candidate_display": 22,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa0",
+          "0x1c0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa0",
+          "pc": "0x34",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 39
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 1",
+      "display_before": 22,
+      "display_after": 21,
+      "direction": "down",
+      "raw_inferred_signed": 27,
+      "raw_byte": 27,
+      "candidate_display": 21,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa0",
+          "0x1b0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa0",
+          "pc": "0x34",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 40
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 2",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x37",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 41
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 2",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x37",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 42
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 3",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa2",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa2",
+          "pc": "0x35",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 19,
+      "dispatch": 43
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 3",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa2",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa2",
+          "pc": "0x35",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 20,
+      "dispatch": 44
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 4",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x36",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 45
+    },
+    {
+      "rom": 18,
+      "variation": 1,
+      "control": "ER LEV 4",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x36",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "47bcc2ac1e5eca78f72373f0ce50b33ae2b8718e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-18/slot-18-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 46
+    },
+    {
+      "rom": 19,
+      "variation": 1,
+      "control": "SLAPBACK LEVEL",
+      "display_before": 30,
+      "display_after": 31,
+      "direction": "up",
+      "raw_inferred_signed": 40,
+      "raw_byte": 40,
+      "candidate_display": 31,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x69",
+          "0x280000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x69",
+          "pc": "0x24",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-19/slot-19-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 40
+    },
+    {
+      "rom": 19,
+      "variation": 1,
+      "control": "SLAPBACK LEVEL",
+      "display_before": 31,
+      "display_after": 30,
+      "direction": "down",
+      "raw_inferred_signed": 39,
+      "raw_byte": 39,
+      "candidate_display": 30,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x69",
+          "0x270000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x69",
+          "pc": "0x24",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-19/slot-19-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 41
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "SLAPBACK LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x69",
+          "0x010000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x69",
+          "pc": "0x39",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 27,
+      "dispatch": 54
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "SLAPBACK LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x69",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x69",
+          "pc": "0x39",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 28,
+      "dispatch": 55
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 1",
+      "display_before": 8,
+      "display_after": 9,
+      "direction": "up",
+      "raw_inferred_signed": 12,
+      "raw_byte": 12,
+      "candidate_display": 9,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa0",
+          "0x0c0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa0",
+          "pc": "0x37",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 56
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 1",
+      "display_before": 9,
+      "display_after": 8,
+      "direction": "down",
+      "raw_inferred_signed": 11,
+      "raw_byte": 11,
+      "candidate_display": 8,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa0",
+          "0x0b0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa0",
+          "pc": "0x37",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 57
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 2",
+      "display_before": -15,
+      "display_after": -14,
+      "direction": "up",
+      "raw_inferred_signed": -18,
+      "raw_byte": 238,
+      "candidate_display": -14,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0xee0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x36",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 58
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 2",
+      "display_before": -14,
+      "display_after": -15,
+      "direction": "down",
+      "raw_inferred_signed": -19,
+      "raw_byte": 237,
+      "candidate_display": -15,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa1",
+          "0xed0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa1",
+          "pc": "0x36",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 59
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 3",
+      "display_before": 23,
+      "display_after": 24,
+      "direction": "up",
+      "raw_inferred_signed": 31,
+      "raw_byte": 31,
+      "candidate_display": 24,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa2",
+          "0x1f0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa2",
+          "pc": "0x34",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 60
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 3",
+      "display_before": 24,
+      "display_after": 23,
+      "direction": "down",
+      "raw_inferred_signed": 30,
+      "raw_byte": 30,
+      "candidate_display": 23,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa2",
+          "0x1e0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa2",
+          "pc": "0x34",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 61
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 4",
+      "display_before": -20,
+      "display_after": -19,
+      "direction": "up",
+      "raw_inferred_signed": -25,
+      "raw_byte": 231,
+      "candidate_display": -19,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0xe70000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x35",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 62
+    },
+    {
+      "rom": 21,
+      "variation": 1,
+      "control": "ER LEV 4",
+      "display_before": -19,
+      "display_after": -20,
+      "direction": "down",
+      "raw_inferred_signed": -26,
+      "raw_byte": 230,
+      "candidate_display": -20,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0xa3",
+          "0xe60000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0xa3",
+          "pc": "0x35",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 63
+    },
+    {
+      "rom": 22,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 90,
+      "display_after": 91,
+      "direction": "up",
+      "raw_inferred_signed": 117,
+      "raw_byte": 117,
+      "candidate_display": 91,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x750000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x07",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 66
+    },
+    {
+      "rom": 22,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 91,
+      "display_after": 90,
+      "direction": "down",
+      "raw_inferred_signed": 116,
+      "raw_byte": 116,
+      "candidate_display": 90,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x740000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x07",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 67
+    },
+    {
+      "rom": 22,
+      "variation": 1,
+      "control": "REFL1 SEND LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x08",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+      "transaction": 39,
+      "dispatch": 70
+    },
+    {
+      "rom": 22,
+      "variation": 1,
+      "control": "REFL1 SEND LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x08",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+      "transaction": 40,
+      "dispatch": 71
+    },
+    {
+      "rom": 22,
+      "variation": 1,
+      "control": "REFL2 SEND LEVEL",
+      "display_before": 0,
+      "display_after": 1,
+      "direction": "up",
+      "raw_inferred_signed": 1,
+      "raw_byte": 1,
+      "candidate_display": 1,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0xfefeff"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x09",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+      "transaction": 43,
+      "dispatch": 74
+    },
+    {
+      "rom": 22,
+      "variation": 1,
+      "control": "REFL2 SEND LEVEL",
+      "display_before": 1,
+      "display_after": 0,
+      "direction": "down",
+      "raw_inferred_signed": 0,
+      "raw_byte": 0,
+      "candidate_display": 0,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0x000000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x09",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "61b5af3ab949ad9b912d0615961601ae8a39477e",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-22/slot-22-variation-1-transactions.json",
+      "transaction": 44,
+      "dispatch": 75
+    },
+    {
+      "rom": 23,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 72,
+      "display_after": 73,
+      "direction": "up",
+      "raw_inferred_signed": 94,
+      "raw_byte": 94,
+      "candidate_display": 73,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x5e0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x07",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 66
+    },
+    {
+      "rom": 23,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 73,
+      "display_after": 72,
+      "direction": "down",
+      "raw_inferred_signed": 93,
+      "raw_byte": 93,
+      "candidate_display": 72,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x5d0000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x07",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 67
+    },
+    {
+      "rom": 23,
+      "variation": 1,
+      "control": "REFL1 SEND LEVEL",
+      "display_before": 50,
+      "display_after": 51,
+      "direction": "up",
+      "raw_inferred_signed": 65,
+      "raw_byte": 65,
+      "candidate_display": 51,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xbebebf"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x08",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+      "transaction": 39,
+      "dispatch": 70
+    },
+    {
+      "rom": 23,
+      "variation": 1,
+      "control": "REFL1 SEND LEVEL",
+      "display_before": 51,
+      "display_after": 50,
+      "direction": "down",
+      "raw_inferred_signed": 64,
+      "raw_byte": 64,
+      "candidate_display": 50,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xbfbfc0"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x08",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+      "transaction": 40,
+      "dispatch": 71
+    },
+    {
+      "rom": 23,
+      "variation": 1,
+      "control": "REFL2 SEND LEVEL",
+      "display_before": 37,
+      "display_after": 38,
+      "direction": "up",
+      "raw_inferred_signed": 49,
+      "raw_byte": 49,
+      "candidate_display": 38,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0xcececf"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x09",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+      "transaction": 41,
+      "dispatch": 73
+    },
+    {
+      "rom": 23,
+      "variation": 1,
+      "control": "REFL2 SEND LEVEL",
+      "display_before": 38,
+      "display_after": 37,
+      "direction": "down",
+      "raw_inferred_signed": 48,
+      "raw_byte": 48,
+      "candidate_display": 37,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0xcfcfd0"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x09",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-23/slot-23-variation-1-transactions.json",
+      "transaction": 42,
+      "dispatch": 74
+    },
+    {
+      "rom": 24,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 80,
+      "display_after": 81,
+      "direction": "up",
+      "raw_inferred_signed": 104,
+      "raw_byte": 104,
+      "candidate_display": 81,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x680000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x07",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+      "transaction": 35,
+      "dispatch": 66
+    },
+    {
+      "rom": 24,
+      "variation": 1,
+      "control": "PRIMARY SEND LEV",
+      "display_before": 81,
+      "display_after": 80,
+      "direction": "down",
+      "raw_inferred_signed": 103,
+      "raw_byte": 103,
+      "candidate_display": 80,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x01",
+      "ordered_writes": [
+        [
+          "0x8a",
+          "0x670000"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8a",
+          "pc": "0x07",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+      "transaction": 36,
+      "dispatch": 67
+    },
+    {
+      "rom": 24,
+      "variation": 1,
+      "control": "REFL1 SEND LEVEL",
+      "display_before": 58,
+      "display_after": 59,
+      "direction": "up",
+      "raw_inferred_signed": 76,
+      "raw_byte": 76,
+      "candidate_display": 59,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xb3b3b4"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x08",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+      "transaction": 39,
+      "dispatch": 70
+    },
+    {
+      "rom": 24,
+      "variation": 1,
+      "control": "REFL1 SEND LEVEL",
+      "display_before": 59,
+      "display_after": 58,
+      "direction": "down",
+      "raw_inferred_signed": 75,
+      "raw_byte": 75,
+      "candidate_display": 58,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8b",
+          "0xb4b4b5"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8b",
+          "pc": "0x08",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+      "transaction": 40,
+      "dispatch": 71
+    },
+    {
+      "rom": 24,
+      "variation": 1,
+      "control": "REFL2 SEND LEVEL",
+      "display_before": -40,
+      "display_after": -39,
+      "direction": "up",
+      "raw_inferred_signed": -50,
+      "raw_byte": 206,
+      "candidate_display": -39,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0x313132"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x09",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+      "transaction": 43,
+      "dispatch": 74
+    },
+    {
+      "rom": 24,
+      "variation": 1,
+      "control": "REFL2 SEND LEVEL",
+      "display_before": -39,
+      "display_after": -40,
+      "direction": "down",
+      "raw_inferred_signed": -51,
+      "raw_byte": 205,
+      "candidate_display": -40,
+      "display_matches": true,
+      "shape_matches": true,
+      "selector": "0x19",
+      "ordered_writes": [
+        [
+          "0x8c",
+          "0x323233"
+        ]
+      ],
+      "dsp_consumers": [
+        {
+          "gpr": "0x8c",
+          "pc": "0x09",
+          "role": "mac_right",
+          "value_match": true
+        }
+      ],
+      "dsp_use_matches": true,
+      "source_blob": "1bea76b369f200555dd8b067529f0a4d7823c1fc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-24/slot-24-variation-1-transactions.json",
+      "transaction": 44,
+      "dispatch": 75
+    }
+  ],
+  "production_notes": [
+    "ROM14/15/16 have reflection level1 GPR8D selector19, level2 GPR8E selector01, separate send1 GPR8B and send2 GPR8C selector19. These are distinct contributions; do not map SEND to LEVEL.",
+    "ROM16 primary send GPR8A; same primary-send primitive observed ROM22/23/24. Position balance field1 GPR A0 observed in ROM16, not ROM14/15; field2 A1/A2 complementary and field3 A3 observed all three. ROM14/15 field1 remains provisional reuse, not direct evidence.",
+    "ROM18 four ER fields use A0/A1/A2/A3; ROM21 shares destinations but first use PCs differ. ROM19/21 slapback level GPR69.",
+    "ROM22–24 reflection send1/2 GPR8B/8C selector19; negative raw examples in ROM24 distinguish repeated-byte modular negation from plain signed magnitude.",
+    "For preview use exact anchors and bounded display-to-raw inverse nearest consistent with existing raw state; duplicate display codes and direction remain open. Do not infer audible polarity solely from coefficient signs or claim full-domain equivalence."
+  ],
+  "missing": [
+    "Raw RAM values and operation streams at nonzero send/level interior and endpoints; no new private captures accessible here.",
+    "ROM14/15 position field1 destination not observed; ROM16 reflection2 time destination remains unknown.",
+    "Actual delay memory boundaries, routing and original preset variation dependencies require local evidence."
+  ]
+}
