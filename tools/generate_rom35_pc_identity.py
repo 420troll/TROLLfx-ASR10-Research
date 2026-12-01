@@ -18,10 +18,16 @@ def main():
     if (row["name"] != "EQ+FLNGR+DDL" or row["active_words"] != 89
             or abs(row["rate_hz"] - 29761.895) > 0.01):
         raise ValueError("ROM-35 validated identity differs from reviewed catalog")
-    # No mappings are verified yet. Do not apply other ROMs' register addresses.
     target = make_target(row)
     write_target(target, args.output)
-    print("ROM-35 original program identity generated; Mix/Bypass only.")
+    # Only the Windows candidate uses the independently reviewed ROM-35 handlers.
+    # Preserve the package-derived identity; no other slot's GPR destinations.
+    (args.output / "FactoryMappedParameters.hpp").write_text(
+        '#pragma once\n#include "trollfx/rom35_factory_mapped_handlers.hpp"\n'
+        'namespace generated_factory_mapping {\n'
+        'using trollfx::es5510::rom35::kMappings;\n}\n',
+        encoding="utf-8")
+    print("ROM-35 identity generated; seven experimental mapped controls.")
 
 if __name__ == "__main__":
     main()
