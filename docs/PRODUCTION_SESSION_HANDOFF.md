@@ -36,4 +36,10 @@ Reuse already recovered EQ frequency/Q, nonlinear gain, gain/threshold and envel
 
 ## Next active session
 
-Check actual Batch05 and final Batch06 build/install reports; resolve exact compiler/package failures first. Collect listening feedback by ROM. Integrate new verified filter/rotor/pitch evidence into separate revisions as appropriate. Source branch head advances only through explicit active work. 
+Check actual Batch05 and final Batch06 build/install reports; resolve exact compiler/package failures first. Collect listening feedback by ROM. Integrate new verified filter/rotor/pitch evidence into separate revisions as appropriate. Source branch head advances only through explicit active work.
+
+## Installation / scan diagnostic update — 2026-12-01
+
+Build Codex report, user supplied: all 20 Batch05/06 VST3 bundles installed at `C:\Users\Gamer\AppData\Local\Programs\Common\VST3`; each passed separate timeout-protected Pluginval cold/warm load. No hangs, crashes, asset failures, initialization failures, or relevant class-ID collisions identified. All 20 temporarily isolated then restored; previous plugins preserved. Ableton logs record completed full-root scans with new bundles present, including discovery of all seven Batch05 plugins. Original hang not reproduced. A fresh host-triggered Ableton scan after restoration remains unverified. ROM26/37 folder labels differ from generated names but both enumerate with distinct class IDs. No rebuild or DSP changes warranted by this diagnostic. Evidence: chatgpt/pc-batch-05 commit c2c3d0ef312859dd52d23ea375f0c5e3f4160075, docs/PC_BATCH05_06_SCAN_DIAGNOSTICS.md.
+
+Status supersedes earlier pending Batch05/06 installation notes: installed and independent loading passed per Build Codex, actual installed hashes not supplied in user report, listening/functional approval remains separate. Next: fresh Ableton rescan; if successful, proceed with per-ROM listening. If it hangs again, capture Live log and scanner process state before modifying binaries. Preserve current installation. Targeted V0.2 work remains separate at chatgpt/post-batch06-revisions (913848f), not yet built/listening-approved.
