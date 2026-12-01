@@ -39,3 +39,15 @@ Use user reports to narrow refinement; no need to retest every parameter before 
 
 ## Current checkpoint
 Design and catalog published only. No unified runtime or compiled collection yet. No changes to existing V0.1/V0.2 effect code or installed plugins in this design pass. Next implement actual registry adapters and minimal four-algorithm switching pilot with separate build target. No autonomous background work implied.
+
+## Implementation checkpoint — 2026-12-01
+
+User reports existing installation is working; exact ROMs and versions individually verified not specified. No need to suspend development pending more research. Latest checked research heads unchanged: numerical 4e09191, local evidence 496c0dc.
+
+- eafb53a: include/trollfx/fx_unit_registry.hpp references all 50 native mapping sets, including the five standalone effects and eight staged V0.2 revisions; 665 definitions, no duplicate DSP engine. Counts checked against existing headers; integrated C++ build still pending.
+- b7e153e: include/trollfx/fx_unit_switch.hpp is a single-producer/single-consumer ownership mailbox. One active engine and at most one staged/retired engine; prepare and deletion on control thread; swap on audio thread.
+- 00ae464: include/trollfx/fx_unit_controller.hpp implements real validated package preparation via FactoryProgramController, bounded 64-frame fade-out and fade-in, active-slot parameter rejection, mapped variation recall, and stereo processing. It does not implement a host plugin wrapper, worker creation, dynamic editor, full hidden factory variation recall, fixed host latency, or live sample-rate changes. Caller must provide validated variation-1 package and coordinate control/audio ownership. Default routing is validated factory input; explicit legacy split option is not original routing proof. Global Mix initially 35%; wrapper chooses appropriate per-effect defaults.
+- tests/test_fx_unit_switch.cpp (92993a0): reproduced the exact mailbox and test in the native container, compiled with g++ C++17 -O2 -DNDEBUG -pthread, passed 100,000 ordered handoffs, verified all object destruction on the control thread. Tested mailbox SHA-256 b450eabe6cb9b1ffaadda87c7ead32be55d12429a4a199df2118071056e621c9. This is an isolated ownership test, not an actual audio/DSP run or ARM verification.
+- c296577: tests/test_fx_unit_registry.cpp checks actual C++ definitions, count, mapping IDs, peer relationships and variation bounds; not compiled here.
+
+Next active implementation milestone: a minimal Windows VST3 selection pilot (01/04/28/37) with actual validated local package identities, control-thread worker, stable per-slot host automation IDs, constant latency strategy, state restoration, and simple editor. Build Codex compiles real SDK/asset integration; user listens. Do not equate host-neutral source with a compiled or playable unified plugin. No waiting on original filter/rotary evidence for architecture development. Individual existing plugins unchanged.
