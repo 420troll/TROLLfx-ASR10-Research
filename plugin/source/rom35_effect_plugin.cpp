@@ -24,13 +24,15 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using generated_factory_mapping::kMappings;
 constexpr ParamID kMix=0, kBypass=1, kMappedBase=2;
-constexpr int32 kCount=static_cast<int32>(kMappings.size()+kMappedBase);
+constexpr ParamID kInputRoute=kMappedBase+static_cast<ParamID>(kMappings.size());
+constexpr int32 kCount=static_cast<int32>(kInputRoute+1);
+constexpr std::array<std::uint8_t,3> kInputPorts{{0,2,3}};
 constexpr int32 kStateMagic=0x52333531; // R351
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2735,0x35C1A701);
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2735,0x35C1A702);
 
 class Rom35Effect final : public SingleComponentEffect {
 public:
-    Rom35Effect():controller_(kMappings.data(),kMappings.size()) {}
+    Rom35Effect():controller_(kMappings.data(),kMappings.size(),kInputPorts.data(),kInputPorts.size()) {}
     static FUnknown* createInstance(void*) {
         return static_cast<IAudioProcessor*>(new Rom35Effect);
     }
@@ -58,6 +60,13 @@ public:
                 m.maximum-m.minimum,ParameterInfo::kCanAutomate);
             p->setPrecision(0); parameters.addParameter(p);
         }
+        auto* route=new StringListParameter(STR16("Input serial"),kInputRoute,nullptr,
+            ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+        route->appendString(STR16("Factory route"));
+        route->appendString(STR16("SER0"));
+        route->appendString(STR16("SER2"));
+        route->appendString(STR16("SER3"));
+        parameters.addParameter(route);
         provider_.reset(new FactoryPackageProvider(make_factory_provider()));
         if(!provider_->package() || !controller_.prepare(*provider_->package(),48000.0)) return kResultFalse;
         applyAll();
@@ -119,7 +128,7 @@ public:
     }
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE {
         IBStreamer s(state,kLittleEndian); int32 magic=0,count=0;
-        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||(count!=kCount&&count!=2&&count!=9)) return kResultFalse;
+        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||(count!=kCount&&count!=2&&count!=9&&count!=10)) return kResultFalse;
         std::array<double,kCount> values{};
         values[kMix]=0.35;
         values[kBypass]=0.0;
@@ -145,7 +154,15 @@ private:
     void apply(ParamID id,ParamValue v) noexcept {
         if(id==kMix) controller_.setMix(static_cast<float>(v*100.0));
         else if(id==kBypass) bypass_=v>=0.5;
-        else if(id>=kMappedBase && id<static_cast<ParamID>(kCount)) {
+        else if(id==kInputRoute) {
+            const auto selected=static_cast<std::size_t>(std::llround(v*3.0));
+            const auto port=selected==0 && provider_ && provider_->package()
+                ? provider_->package()->descriptor.routing.input_port
+                : selected>0 ? kInputPorts[selected-1] : kInputPorts[0];
+            for(std::size_t i=0;i<kInputPorts.size();++i)
+                controller_.setInputBusLevel(i,kInputPorts[i]==port?100:0);
+        }
+        else if(id>=kMappedBase && id<kInputRoute) {
             const auto& m=kMappings[id-kMappedBase];
             controller_.setParameter(m.id,static_cast<int32>(std::llround(
                 m.minimum+v*(m.maximum-m.minimum))));
@@ -162,7 +179,7 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.1 Preview",0,
-        Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,
+        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.2 Preview",0,
+        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,
         Rom35Effect::createInstance)
 END_FACTORY
