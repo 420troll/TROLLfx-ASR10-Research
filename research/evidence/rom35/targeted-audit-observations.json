@@ -1,0 +1,748 @@
+{
+  "schema": "asr10-rom35-targeted-audit-existing-observations-v1",
+  "scope": "Derived from previously exported sanitized transaction evidence; no new simulation. Records expose selector/handler, requested and committed register values, and first DSP uses where captured. Raw 68k parameter operands, operation descriptors, lookup-table addresses and arithmetic intermediates are not present in source capture and remain unresolved.",
+  "source": "control-transactions.json",
+  "observation_count": 14,
+  "transactions": [
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 1,
+      "control_label": "BUS2 MIX",
+      "direction": "up",
+      "panel_before": "BUS2 MIX=90           ",
+      "panel_after": "BUS2 MIX=91           ",
+      "dispatches": [
+        {
+          "dispatch": 30,
+          "pc": "0x0071c2",
+          "selector": "0x0e",
+          "table_target": "0xfff978c6"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 30,
+          "handler_pc": "0xf978c6"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x7a",
+          "before": "0x7fff00",
+          "requested": "0x7fff00"
+        },
+        {
+          "register": "0x7b",
+          "before": "0x120000",
+          "requested": "0x100000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x7a",
+          "old": "0x7fff00",
+          "new": "0x7fff00",
+          "changed": false
+        },
+        {
+          "register": "0x7b",
+          "old": "0x120000",
+          "new": "0x100000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x54",
+          "register": "0x7a",
+          "role": "mac_right",
+          "commit_value": "0x7fff00",
+          "used_value": "0x7fff00",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x50",
+          "register": "0x7b",
+          "role": "mac_right",
+          "commit_value": "0x100000",
+          "used_value": "0x100000",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 2,
+      "control_label": "BUS2 MIX",
+      "direction": "down",
+      "panel_before": "BUS2 MIX=91           ",
+      "panel_after": "BUS2 MIX=90           ",
+      "dispatches": [
+        {
+          "dispatch": 31,
+          "pc": "0x0071c2",
+          "selector": "0x0e",
+          "table_target": "0xfff978c6"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 31,
+          "handler_pc": "0xf978c6"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x7a",
+          "before": "0x7fff00",
+          "requested": "0x7fff00"
+        },
+        {
+          "register": "0x7b",
+          "before": "0x100000",
+          "requested": "0x120000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x7a",
+          "old": "0x7fff00",
+          "new": "0x7fff00",
+          "changed": false
+        },
+        {
+          "register": "0x7b",
+          "old": "0x100000",
+          "new": "0x120000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x54",
+          "register": "0x7a",
+          "role": "mac_right",
+          "commit_value": "0x7fff00",
+          "used_value": "0x7fff00",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x50",
+          "register": "0x7b",
+          "role": "mac_right",
+          "commit_value": "0x120000",
+          "used_value": "0x120000",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 3,
+      "control_label": "FLANGERATE",
+      "direction": "up",
+      "panel_before": "FLANGERATE=31 WIDTH=4 ",
+      "panel_after": "FLANGERATE=32 WIDTH=4 ",
+      "dispatches": [
+        {
+          "dispatch": 32,
+          "pc": "0x0071c2",
+          "selector": "0x09",
+          "table_target": "0xfff97a0a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 32,
+          "handler_pc": "0xf97a0a"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x90",
+          "before": "0x000145",
+          "requested": "0x00015d"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x90",
+          "old": "0x000145",
+          "new": "0x00015d",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x1e",
+          "register": "0x90",
+          "role": "mac_right",
+          "commit_value": "0x00015d",
+          "used_value": "0x00015d",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 4,
+      "control_label": "FLANGERATE",
+      "direction": "down",
+      "panel_before": "FLANGERATE=32 WIDTH=4 ",
+      "panel_after": "FLANGERATE=31 WIDTH=4 ",
+      "dispatches": [
+        {
+          "dispatch": 33,
+          "pc": "0x0071c2",
+          "selector": "0x09",
+          "table_target": "0xfff97a0a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 33,
+          "handler_pc": "0xf97a0a"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x90",
+          "before": "0x00015d",
+          "requested": "0x000145"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x90",
+          "old": "0x00015d",
+          "new": "0x000145",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x1e",
+          "register": "0x90",
+          "role": "mac_right",
+          "commit_value": "0x000145",
+          "used_value": "0x000145",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 9,
+      "control_label": "FLANGE FEEDBACK",
+      "direction": "up",
+      "panel_before": "FLANGE FEEDBACK=-35   ",
+      "panel_after": "FLANGE FEEDBACK=-34   ",
+      "dispatches": [
+        {
+          "dispatch": 38,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 38,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x96",
+          "before": "0xd30000",
+          "requested": "0xd40000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x96",
+          "old": "0xd30000",
+          "new": "0xd40000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x45",
+          "register": "0x96",
+          "role": "mac_right",
+          "commit_value": "0xd40000",
+          "used_value": "0xd40000",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 10,
+      "control_label": "FLANGE FEEDBACK",
+      "direction": "down",
+      "panel_before": "FLANGE FEEDBACK=-34   ",
+      "panel_after": "FLANGE FEEDBACK=-35   ",
+      "dispatches": [
+        {
+          "dispatch": 39,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 39,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x96",
+          "before": "0xd40000",
+          "requested": "0xd30000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x96",
+          "old": "0xd40000",
+          "new": "0xd30000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x45",
+          "register": "0x96",
+          "role": "mac_right",
+          "commit_value": "0xd30000",
+          "used_value": "0xd30000",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 17,
+      "control_label": "DLY TIME L",
+      "direction": "up",
+      "panel_before": "DLY TIME L=300  R=300 ",
+      "panel_after": "DLY TIME L=301  R=300 ",
+      "dispatches": [
+        {
+          "dispatch": 46,
+          "pc": "0x0071c2",
+          "selector": "0x07",
+          "table_target": "0xfff979cc"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 46,
+          "handler_pc": "0xf979cc"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x34",
+          "before": "0x233100",
+          "requested": "0x234f00"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x34",
+          "old": "0x233100",
+          "new": "0x234f00",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x34",
+          "register": "0x34",
+          "role": "ram_offset",
+          "commit_value": "0x234f00",
+          "used_value": "0x234f00",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 18,
+      "control_label": "DLY TIME L",
+      "direction": "down",
+      "panel_before": "DLY TIME L=301  R=300 ",
+      "panel_after": "DLY TIME L=300  R=300 ",
+      "dispatches": [
+        {
+          "dispatch": 47,
+          "pc": "0x0071c2",
+          "selector": "0x07",
+          "table_target": "0xfff979cc"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 47,
+          "handler_pc": "0xf979cc"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x34",
+          "before": "0x234f00",
+          "requested": "0x233100"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x34",
+          "old": "0x234f00",
+          "new": "0x233100",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x34",
+          "register": "0x34",
+          "role": "ram_offset",
+          "commit_value": "0x233100",
+          "used_value": "0x233100",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 21,
+      "control_label": "DELAY FEEDBACK",
+      "direction": "up",
+      "panel_before": "DELAY FEEDBACK=+0     ",
+      "panel_after": "DELAY FEEDBACK=+1     ",
+      "dispatches": [
+        {
+          "dispatch": 50,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 50,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x89",
+          "before": "0x000000",
+          "requested": "0x010000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x89",
+          "old": "0x000000",
+          "new": "0x010000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x39",
+          "register": "0x89",
+          "role": "alu_operand",
+          "commit_value": "0x010000",
+          "used_value": "0x010000",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 22,
+      "control_label": "DELAY FEEDBACK",
+      "direction": "down",
+      "panel_before": "DELAY FEEDBACK=+1     ",
+      "panel_after": "DELAY FEEDBACK=+0     ",
+      "dispatches": [
+        {
+          "dispatch": 51,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 51,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x89",
+          "before": "0x010000",
+          "requested": "0x000000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x89",
+          "old": "0x010000",
+          "new": "0x000000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x39",
+          "register": "0x89",
+          "role": "alu_operand",
+          "commit_value": "0x000000",
+          "used_value": "0x000000",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 23,
+      "control_label": "ECHOTIME L",
+      "direction": "up",
+      "panel_before": "ECHOTIME L=300  R=300 ",
+      "panel_after": "ECHOTIME L=301  R=300 ",
+      "dispatches": [
+        {
+          "dispatch": 52,
+          "pc": "0x0071c2",
+          "selector": "0x07",
+          "table_target": "0xfff979cc"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 52,
+          "handler_pc": "0xf979cc"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x4a",
+          "before": "0x233100",
+          "requested": "0x234f00"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x4a",
+          "old": "0x233100",
+          "new": "0x234f00",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x4a",
+          "register": "0x4a",
+          "role": "ram_offset",
+          "commit_value": "0x234f00",
+          "used_value": "0x234f00",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 24,
+      "control_label": "ECHOTIME L",
+      "direction": "down",
+      "panel_before": "ECHOTIME L=301  R=300 ",
+      "panel_after": "ECHOTIME L=300  R=300 ",
+      "dispatches": [
+        {
+          "dispatch": 53,
+          "pc": "0x0071c2",
+          "selector": "0x07",
+          "table_target": "0xfff979cc"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 53,
+          "handler_pc": "0xf979cc"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x4a",
+          "before": "0x234f00",
+          "requested": "0x233100"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x4a",
+          "old": "0x234f00",
+          "new": "0x233100",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x4a",
+          "register": "0x4a",
+          "role": "ram_offset",
+          "commit_value": "0x233100",
+          "used_value": "0x233100",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 29,
+      "control_label": "BASS FC",
+      "direction": "up",
+      "panel_before": "BASS FC=500  GAIN=+0  ",
+      "panel_after": "BASS FC=501  GAIN=+0  ",
+      "dispatches": [
+        {
+          "dispatch": 58,
+          "pc": "0x0071c2",
+          "selector": "0x09",
+          "table_target": "0xfff97a0a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 58,
+          "handler_pc": "0xf97a0a"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x57",
+          "before": "0x732964",
+          "requested": "0x7322fe"
+        },
+        {
+          "register": "0x58",
+          "before": "0x8cd69c",
+          "requested": "0x8cdd02"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x732964",
+          "new": "0x7322fe",
+          "changed": true
+        },
+        {
+          "register": "0x58",
+          "old": "0x8cd69c",
+          "new": "0x8cdd02",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x06",
+          "register": "0x57",
+          "role": "mac_right",
+          "commit_value": "0x7322fe",
+          "used_value": "0x7322fe",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x05",
+          "register": "0x58",
+          "role": "mac_right",
+          "commit_value": "0x8cdd02",
+          "used_value": "0x8cdd02",
+          "value_match": true
+        }
+      ]
+    },
+    {
+      "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction_id": 30,
+      "control_label": "BASS FC",
+      "direction": "down",
+      "panel_before": "BASS FC=501  GAIN=+0  ",
+      "panel_after": "BASS FC=500  GAIN=+0  ",
+      "dispatches": [
+        {
+          "dispatch": 59,
+          "pc": "0x0071c2",
+          "selector": "0x09",
+          "table_target": "0xfff97a0a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 59,
+          "handler_pc": "0xf97a0a"
+        }
+      ],
+      "register_requests": [
+        {
+          "register": "0x57",
+          "before": "0x7322fe",
+          "requested": "0x732964"
+        },
+        {
+          "register": "0x58",
+          "before": "0x8cdd02",
+          "requested": "0x8cd69c"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x7322fe",
+          "new": "0x732964",
+          "changed": true
+        },
+        {
+          "register": "0x58",
+          "old": "0x8cdd02",
+          "new": "0x8cd69c",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x06",
+          "register": "0x57",
+          "role": "mac_right",
+          "commit_value": "0x732964",
+          "used_value": "0x732964",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x05",
+          "register": "0x58",
+          "role": "mac_right",
+          "commit_value": "0x8cd69c",
+          "used_value": "0x8cd69c",
+          "value_match": true
+        }
+      ]
+    }
+  ],
+  "unresolved_requests": [
+    "selector 0x09 FLANGERATE table address/raw index/helper inputs",
+    "selector 0x07 delay/echo operation descriptor and addend",
+    "selector 0x01 signed raw operands at requested endpoints",
+    "selector 0x09 bass-frequency descriptor/table address/raw inputs"
+  ]
+}
