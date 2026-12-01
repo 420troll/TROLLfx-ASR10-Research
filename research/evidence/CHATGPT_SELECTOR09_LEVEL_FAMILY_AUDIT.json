@@ -1,0 +1,3532 @@
+{
+  "schema": "trollfx-selector09-level-family-audit-v1",
+  "date": "2026-12-01",
+  "snapshot_commit": "9126b95a81ab42b1dc281fb3872ba386fa24cf6e",
+  "snapshot_blob": "5f7c8282dabfff6f866fff84e5604cdbd95dc22e",
+  "scope": "Selected existing single-dispatch transactions in 12 slots; no new emulator runs.",
+  "method": "Sign-extend first captured state byte; compare to labeled display gain or threshold. Align threshold scale with gain by adding 48 dB to threshold display. Group normalized levels modulo 48 dB and normalize coefficient by 256^octave (48 dB group). This tests numerical relationships, not original arithmetic.",
+  "level_summary": {
+    "points": 85,
+    "raw_matches": 85,
+    "gain_pairs": 26,
+    "gain_pairs_matched": 26,
+    "consistent_repeated_residue_groups": 17,
+    "conflicting_groups": 0
+  },
+  "level_points": [
+    {
+      "rom": 19,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-44",
+      "word": "0x0900123c",
+      "raw": "d4",
+      "writes": [
+        [
+          "0x93",
+          "0x00cb00"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "tid": 9,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 30,
+      "cycles": 1013790258,
+      "record": "0x02b710",
+      "d": -44,
+      "kind": "threshold",
+      "norm": 4,
+      "value": 51968,
+      "raw_signed": -44,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 19,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-45",
+      "word": "0x0900123c",
+      "raw": "d3",
+      "writes": [
+        [
+          "0x93",
+          "0x00b500"
+        ]
+      ],
+      "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+      "tid": 10,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 31,
+      "cycles": 1018147504,
+      "record": "0x02b710",
+      "d": -45,
+      "kind": "threshold",
+      "norm": 3,
+      "value": 46336,
+      "raw_signed": -45,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 20,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-1",
+      "word": "0x0900123c",
+      "raw": "ff",
+      "writes": [
+        [
+          "0x93",
+          "0x721500"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "tid": 11,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 30,
+      "cycles": 1034366792,
+      "record": "0x02a50e",
+      "d": -1,
+      "kind": "threshold",
+      "norm": 47,
+      "value": 7476480,
+      "raw_signed": -1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 20,
+      "label": "TRIGGER THRESHOLD",
+      "lcd": "TRIGGER THRESHOLD=-2",
+      "word": "0x0900123c",
+      "raw": "fe",
+      "writes": [
+        [
+          "0x93",
+          "0x65ad00"
+        ]
+      ],
+      "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+      "tid": 12,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 31,
+      "cycles": 1038723978,
+      "record": "0x02a50e",
+      "d": -2,
+      "kind": "threshold",
+      "norm": 46,
+      "value": 6663424,
+      "raw_signed": -2,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 21,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-24",
+      "word": "0x0900123c",
+      "raw": "e8",
+      "writes": [
+        [
+          "0x93",
+          "0x080500"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "tid": 13,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 40,
+      "cycles": 1078068740,
+      "record": "0x02b716",
+      "d": -24,
+      "kind": "threshold",
+      "norm": 24,
+      "value": 525568,
+      "raw_signed": -24,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 21,
+      "label": "TRIGGER THRESH",
+      "lcd": "TRIGGER THRESH=-25",
+      "word": "0x0900123c",
+      "raw": "e7",
+      "writes": [
+        [
+          "0x93",
+          "0x072100"
+        ]
+      ],
+      "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+      "tid": 14,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 41,
+      "cycles": 1082425656,
+      "record": "0x02b716",
+      "d": -25,
+      "kind": "threshold",
+      "norm": 23,
+      "value": 467200,
+      "raw_signed": -25,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 28,
+      "label": "PREAMP GAIN",
+      "lcd": "PREAMP GAIN=+13",
+      "word": "0x0900123c",
+      "raw": "0d",
+      "writes": [
+        [
+          "0x70",
+          "0x023f00"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 3,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 33,
+      "cycles": 1199977974,
+      "record": "0x02b6d2",
+      "d": 13,
+      "kind": "gain",
+      "norm": 13,
+      "value": 147200,
+      "raw_signed": 13,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 28,
+      "label": "PREAMP GAIN",
+      "lcd": "PREAMP GAIN=+12",
+      "word": "0x0900123c",
+      "raw": "0c",
+      "writes": [
+        [
+          "0x70",
+          "0x020100"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 4,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 34,
+      "cycles": 1204333734,
+      "record": "0x02b6d2",
+      "d": 12,
+      "kind": "gain",
+      "norm": 12,
+      "value": 131328,
+      "raw_signed": 12,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 28,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-71 ON=-67",
+      "word": "0x0900123c",
+      "raw": "b9",
+      "writes": [
+        [
+          "0x8e",
+          "0x0008ff"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 49,
+      "cycles": 1337650518,
+      "record": "0x02b780",
+      "d": -71,
+      "kind": "threshold",
+      "norm": -23,
+      "value": 2303,
+      "raw_signed": -71,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 28,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-72 ON=-67",
+      "word": "0x0900123c",
+      "raw": "b8",
+      "writes": [
+        [
+          "0x8e",
+          "0x000805"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 50,
+      "cycles": 1342008618,
+      "record": "0x02b780",
+      "d": -72,
+      "kind": "threshold",
+      "norm": -24,
+      "value": 2053,
+      "raw_signed": -72,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 28,
+      "label": "GAIN",
+      "lcd": "EQ1 FC=509  GAIN=-2",
+      "word": "0x0900123c",
+      "raw": "fe",
+      "writes": [
+        [
+          "0x5f",
+          "0x0065ad"
+        ],
+        [
+          "0x60",
+          "0xff9a53"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 29,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 59,
+      "cycles": 1423854792,
+      "record": "0x02b7f2",
+      "d": -2,
+      "kind": "gain",
+      "norm": -2,
+      "value": 26029,
+      "raw_signed": -2,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 28,
+      "label": "GAIN",
+      "lcd": "EQ1 FC=509  GAIN=-3",
+      "word": "0x0900123c",
+      "raw": "fd",
+      "writes": [
+        [
+          "0x5f",
+          "0x005a9e"
+        ],
+        [
+          "0x60",
+          "0xffa562"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 30,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 60,
+      "cycles": 1428212506,
+      "record": "0x02b7f2",
+      "d": -3,
+      "kind": "gain",
+      "norm": -3,
+      "value": 23198,
+      "raw_signed": -3,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 28,
+      "label": "GAIN",
+      "lcd": "EQ2 FC=6000 GAIN=+5",
+      "word": "0x0900123c",
+      "raw": "05",
+      "writes": [
+        [
+          "0xa6",
+          "0x00e400"
+        ],
+        [
+          "0xa7",
+          "0xff1c00"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 35,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 65,
+      "cycles": 1475544594,
+      "record": "0x02b846",
+      "d": 5,
+      "kind": "gain",
+      "norm": 5,
+      "value": 58368,
+      "raw_signed": 5,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 28,
+      "label": "GAIN",
+      "lcd": "EQ2 FC=6000 GAIN=+4",
+      "word": "0x0900123c",
+      "raw": "04",
+      "writes": [
+        [
+          "0xa6",
+          "0x00cb00"
+        ],
+        [
+          "0xa7",
+          "0xff3500"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 36,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 66,
+      "cycles": 1479901176,
+      "record": "0x02b846",
+      "d": 4,
+      "kind": "gain",
+      "norm": 4,
+      "value": 51968,
+      "raw_signed": 4,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 29,
+      "label": "PREAMP GAIN",
+      "lcd": "PREAMP GAIN=+6",
+      "word": "0x0900123c",
+      "raw": "06",
+      "writes": [
+        [
+          "0x70",
+          "0x010000"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 3,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 33,
+      "cycles": 1226392350,
+      "record": "0x02b6d2",
+      "d": 6,
+      "kind": "gain",
+      "norm": 6,
+      "value": 65536,
+      "raw_signed": 6,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 29,
+      "label": "PREAMP GAIN",
+      "lcd": "PREAMP GAIN=+5",
+      "word": "0x0900123c",
+      "raw": "05",
+      "writes": [
+        [
+          "0x70",
+          "0x00e400"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 4,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 34,
+      "cycles": 1230748536,
+      "record": "0x02b6d2",
+      "d": 5,
+      "kind": "gain",
+      "norm": 5,
+      "value": 58368,
+      "raw_signed": 5,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 29,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-52 ON=-56",
+      "word": "0x0900123c",
+      "raw": "cc",
+      "writes": [
+        [
+          "0x8e",
+          "0x0050c3"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 17,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 48,
+      "cycles": 1371401014,
+      "record": "0x02b780",
+      "d": -52,
+      "kind": "threshold",
+      "norm": -4,
+      "value": 20675,
+      "raw_signed": -52,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 29,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-53 ON=-56",
+      "word": "0x0900123c",
+      "raw": "cb",
+      "writes": [
+        [
+          "0x8e",
+          "0x0047fb"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 18,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 49,
+      "cycles": 1375758908,
+      "record": "0x02b780",
+      "d": -53,
+      "kind": "threshold",
+      "norm": -5,
+      "value": 18427,
+      "raw_signed": -53,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 29,
+      "label": "GAIN",
+      "lcd": "EQ1 FC=964  GAIN=+12",
+      "word": "0x0900123c",
+      "raw": "0c",
+      "writes": [
+        [
+          "0x5f",
+          "0x020100"
+        ],
+        [
+          "0x60",
+          "0xfdff00"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 27,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 58,
+      "cycles": 1457640656,
+      "record": "0x02b7f2",
+      "d": 12,
+      "kind": "gain",
+      "norm": 12,
+      "value": 131328,
+      "raw_signed": 12,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 29,
+      "label": "GAIN",
+      "lcd": "EQ1 FC=964  GAIN=+11",
+      "word": "0x0900123c",
+      "raw": "0b",
+      "writes": [
+        [
+          "0x5f",
+          "0x01c800"
+        ],
+        [
+          "0x60",
+          "0xfe3800"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 28,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 59,
+      "cycles": 1461996534,
+      "record": "0x02b7f2",
+      "d": 11,
+      "kind": "gain",
+      "norm": 11,
+      "value": 116736,
+      "raw_signed": 11,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 29,
+      "label": "GAIN",
+      "lcd": "EQ2 FC=5294 GAIN=+7",
+      "word": "0x0900123c",
+      "raw": "07",
+      "writes": [
+        [
+          "0xa6",
+          "0x011f00"
+        ],
+        [
+          "0xa7",
+          "0xfee100"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 33,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 64,
+      "cycles": 1509324892,
+      "record": "0x02b846",
+      "d": 7,
+      "kind": "gain",
+      "norm": 7,
+      "value": 73472,
+      "raw_signed": 7,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 29,
+      "label": "GAIN",
+      "lcd": "EQ2 FC=5294 GAIN=+6",
+      "word": "0x0900123c",
+      "raw": "06",
+      "writes": [
+        [
+          "0xa6",
+          "0x010000"
+        ],
+        [
+          "0xa7",
+          "0xff0000"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 34,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 65,
+      "cycles": 1513681660,
+      "record": "0x02b846",
+      "d": 6,
+      "kind": "gain",
+      "norm": 6,
+      "value": 65536,
+      "raw_signed": 6,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 30,
+      "label": "PREAMP GAIN",
+      "lcd": "PREAMP GAIN=+6",
+      "word": "0x0900123c",
+      "raw": "06",
+      "writes": [
+        [
+          "0x70",
+          "0x010000"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 3,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 33,
+      "cycles": 1252821194,
+      "record": "0x02b6d2",
+      "d": 6,
+      "kind": "gain",
+      "norm": 6,
+      "value": 65536,
+      "raw_signed": 6,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 30,
+      "label": "PREAMP GAIN",
+      "lcd": "PREAMP GAIN=+5",
+      "word": "0x0900123c",
+      "raw": "05",
+      "writes": [
+        [
+          "0x70",
+          "0x00e400"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 4,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 34,
+      "cycles": 1257179056,
+      "record": "0x02b6d2",
+      "d": 5,
+      "kind": "gain",
+      "norm": 5,
+      "value": 58368,
+      "raw_signed": 5,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 30,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-2",
+      "word": "0x0900123c",
+      "raw": "fe",
+      "writes": [
+        [
+          "0x89",
+          "0x65ad00"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 15,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 46,
+      "cycles": 1380609188,
+      "record": "0x02b76e",
+      "d": -2,
+      "kind": "threshold",
+      "norm": 46,
+      "value": 6663424,
+      "raw_signed": -2,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 30,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-3",
+      "word": "0x0900123c",
+      "raw": "fd",
+      "writes": [
+        [
+          "0x89",
+          "0x5a9e00"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 16,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 47,
+      "cycles": 1384965562,
+      "record": "0x02b76e",
+      "d": -3,
+      "kind": "threshold",
+      "norm": 45,
+      "value": 5938688,
+      "raw_signed": -3,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 30,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-69 ON=-60",
+      "word": "0x0900123c",
+      "raw": "bb",
+      "writes": [
+        [
+          "0x8e",
+          "0x000b53"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 17,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 48,
+      "cycles": 1397860618,
+      "record": "0x02b782",
+      "d": -69,
+      "kind": "threshold",
+      "norm": -21,
+      "value": 2899,
+      "raw_signed": -69,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 30,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-70 ON=-60",
+      "word": "0x0900123c",
+      "raw": "ba",
+      "writes": [
+        [
+          "0x8e",
+          "0x000a18"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 18,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 49,
+      "cycles": 1402216140,
+      "record": "0x02b782",
+      "d": -70,
+      "kind": "threshold",
+      "norm": -22,
+      "value": 2584,
+      "raw_signed": -70,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 30,
+      "label": "GAIN",
+      "lcd": "EQ1 FC=1111 GAIN=+2",
+      "word": "0x0900123c",
+      "raw": "02",
+      "writes": [
+        [
+          "0x5f",
+          "0x00a100"
+        ],
+        [
+          "0x60",
+          "0xff5f00"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 27,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 58,
+      "cycles": 1484084428,
+      "record": "0x02b7f4",
+      "d": 2,
+      "kind": "gain",
+      "norm": 2,
+      "value": 41216,
+      "raw_signed": 2,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 30,
+      "label": "GAIN",
+      "lcd": "EQ1 FC=1111 GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x5f",
+          "0x008f00"
+        ],
+        [
+          "0x60",
+          "0xff7100"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 28,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 59,
+      "cycles": 1488441302,
+      "record": "0x02b7f4",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 30,
+      "label": "GAIN",
+      "lcd": "EQ2 FC=2400 GAIN=+13",
+      "word": "0x0900123c",
+      "raw": "0d",
+      "writes": [
+        [
+          "0xa6",
+          "0x023f00"
+        ],
+        [
+          "0xa7",
+          "0xfdc100"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 33,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 64,
+      "cycles": 1535772040,
+      "record": "0x02b848",
+      "d": 13,
+      "kind": "gain",
+      "norm": 13,
+      "value": 147200,
+      "raw_signed": 13,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 30,
+      "label": "GAIN",
+      "lcd": "EQ2 FC=2400 GAIN=+12",
+      "word": "0x0900123c",
+      "raw": "0c",
+      "writes": [
+        [
+          "0xa6",
+          "0x020100"
+        ],
+        [
+          "0xa7",
+          "0xfdff00"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 34,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 65,
+      "cycles": 1540129002,
+      "record": "0x02b848",
+      "d": 12,
+      "kind": "gain",
+      "norm": 12,
+      "value": 131328,
+      "raw_signed": 12,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 42,
+      "label": "COMP GAIN",
+      "lcd": "COMP GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x8a",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 23,
+      "cycles": 1534282244,
+      "record": "0x02b6aa",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 42,
+      "label": "COMP THRESHOLD",
+      "lcd": "COMP THRESHOLD=-17",
+      "word": "0x0900123c",
+      "raw": "ef",
+      "writes": [
+        [
+          "0x89",
+          "0x11fe00"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 5,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 26,
+      "cycles": 1564332420,
+      "record": "0x02b6d2",
+      "d": -17,
+      "kind": "threshold",
+      "norm": 31,
+      "value": 1179136,
+      "raw_signed": -17,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 42,
+      "label": "COMP THRESHOLD",
+      "lcd": "COMP THRESHOLD=-18",
+      "word": "0x0900123c",
+      "raw": "ee",
+      "writes": [
+        [
+          "0x89",
+          "0x100a00"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 6,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 27,
+      "cycles": 1568688084,
+      "record": "0x02b6d2",
+      "d": -18,
+      "kind": "threshold",
+      "norm": 30,
+      "value": 1051136,
+      "raw_signed": -18,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 42,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-74 ON=-50",
+      "word": "0x0900123c",
+      "raw": "b6",
+      "writes": [
+        [
+          "0x8e",
+          "0x00065a"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 11,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 32,
+      "cycles": 1616036956,
+      "record": "0x02b70e",
+      "d": -74,
+      "kind": "threshold",
+      "norm": -26,
+      "value": 1626,
+      "raw_signed": -74,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 42,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-75 ON=-50",
+      "word": "0x0900123c",
+      "raw": "b5",
+      "writes": [
+        [
+          "0x8e",
+          "0x0005a9"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 12,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 33,
+      "cycles": 1620393724,
+      "record": "0x02b70e",
+      "d": -75,
+      "kind": "threshold",
+      "norm": -27,
+      "value": 1449,
+      "raw_signed": -75,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 42,
+      "label": "GAIN",
+      "lcd": "BASS FC=200  GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x56",
+          "0x008f00"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 40,
+      "cycles": 1685021498,
+      "record": "0x02b76e",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 42,
+      "label": "GAIN",
+      "lcd": "BASS FC=200  GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x56",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 41,
+      "cycles": 1689379110,
+      "record": "0x02b76e",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 42,
+      "label": "GAIN",
+      "lcd": "TREBLE FC=5  GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x65",
+          "0x008f00"
+        ],
+        [
+          "0x66",
+          "0xff7100"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 23,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 44,
+      "cycles": 1719522650,
+      "record": "0x02b7b2",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 42,
+      "label": "GAIN",
+      "lcd": "TREBLE FC=5  GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x65",
+          "0x008000"
+        ],
+        [
+          "0x66",
+          "0xff8000"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 24,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 45,
+      "cycles": 1723879728,
+      "record": "0x02b7b2",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 43,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-69",
+      "word": "0x0900123c",
+      "raw": "bb",
+      "writes": [
+        [
+          "0x89",
+          "0x000b53"
+        ],
+        [
+          "0x8e",
+          "0x058131"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 1,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 22,
+      "cycles": 1593708840,
+      "record": "0x02a4bc",
+      "d": -69,
+      "kind": "threshold",
+      "norm": -21,
+      "value": 2899,
+      "raw_signed": -69,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 43,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-70",
+      "word": "0x0900123c",
+      "raw": "ba",
+      "writes": [
+        [
+          "0x89",
+          "0x000a18"
+        ],
+        [
+          "0x8e",
+          "0x062d23"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 23,
+      "cycles": 1598065212,
+      "record": "0x02a4bc",
+      "d": -70,
+      "kind": "threshold",
+      "norm": -22,
+      "value": 2584,
+      "raw_signed": -70,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 43,
+      "label": "EQ GAIN",
+      "lcd": "EQ GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0xa0",
+          "0x008f00"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 9,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 30,
+      "cycles": 1662550052,
+      "record": "0x02a514",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 43,
+      "label": "EQ GAIN",
+      "lcd": "EQ GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0xa0",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 10,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 31,
+      "cycles": 1666907716,
+      "record": "0x02a514",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 43,
+      "label": "MASK THRESHOLD",
+      "lcd": "MASK THRESHOLD=-95",
+      "word": "0x0900123c",
+      "raw": "a1",
+      "writes": [
+        [
+          "0x8f",
+          "0x00008f"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 17,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 39,
+      "cycles": 1755901288,
+      "record": "0x02a584",
+      "d": -95,
+      "kind": "threshold",
+      "norm": -47,
+      "value": 143,
+      "raw_signed": -95,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 43,
+      "label": "MASK THRESHOLD",
+      "lcd": "MASK THRESHOLD=-96",
+      "word": "0x0900123c",
+      "raw": "a0",
+      "writes": [
+        [
+          "0x8f",
+          "0x000080"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 18,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 40,
+      "cycles": 1760257966,
+      "record": "0x02a584",
+      "d": -96,
+      "kind": "threshold",
+      "norm": -48,
+      "value": 128,
+      "raw_signed": -96,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 43,
+      "label": "OUTPUT GAIN",
+      "lcd": "OUTPUT GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x8a",
+          "0x008f00"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 41,
+      "cycles": 1773088444,
+      "record": "0x02a598",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 43,
+      "label": "OUTPUT GAIN",
+      "lcd": "OUTPUT GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x8a",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 42,
+      "cycles": 1777445486,
+      "record": "0x02a598",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-63",
+      "word": "0x0900123c",
+      "raw": "c1",
+      "writes": [
+        [
+          "0x89",
+          "0x0016a7"
+        ],
+        [
+          "0x8e",
+          "0x02c244"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 1,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 23,
+      "cycles": 1632166342,
+      "record": "0x02a4be",
+      "d": -63,
+      "kind": "threshold",
+      "norm": -15,
+      "value": 5799,
+      "raw_signed": -63,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-64",
+      "word": "0x0900123c",
+      "raw": "c0",
+      "writes": [
+        [
+          "0x89",
+          "0x001430"
+        ],
+        [
+          "0x8e",
+          "0x031872"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 24,
+      "cycles": 1636536974,
+      "record": "0x02a4be",
+      "d": -64,
+      "kind": "threshold",
+      "norm": -16,
+      "value": 5168,
+      "raw_signed": -64,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "EQ GAIN",
+      "lcd": "EQ GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0xa0",
+          "0x008f00"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 9,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 31,
+      "cycles": 1701025784,
+      "record": "0x02a516",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "EQ GAIN",
+      "lcd": "EQ GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0xa0",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 10,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 32,
+      "cycles": 1705382184,
+      "record": "0x02a516",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "MASK THRESHOLD",
+      "lcd": "MASK THRESHOLD=-95",
+      "word": "0x0900123c",
+      "raw": "a1",
+      "writes": [
+        [
+          "0x8f",
+          "0x00008f"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 41,
+      "cycles": 1787112296,
+      "record": "0x02a586",
+      "d": -95,
+      "kind": "threshold",
+      "norm": -47,
+      "value": 143,
+      "raw_signed": -95,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "MASK THRESHOLD",
+      "lcd": "MASK THRESHOLD=-96",
+      "word": "0x0900123c",
+      "raw": "a0",
+      "writes": [
+        [
+          "0x8f",
+          "0x000080"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 42,
+      "cycles": 1791478656,
+      "record": "0x02a586",
+      "d": -96,
+      "kind": "threshold",
+      "norm": -48,
+      "value": 128,
+      "raw_signed": -96,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "OUTPUT GAIN",
+      "lcd": "OUTPUT GAIN=+2",
+      "word": "0x0900123c",
+      "raw": "02",
+      "writes": [
+        [
+          "0x8a",
+          "0x00a100"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 23,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 45,
+      "cycles": 1821498886,
+      "record": "0x02a5a6",
+      "d": 2,
+      "kind": "gain",
+      "norm": 2,
+      "value": 41216,
+      "raw_signed": 2,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 44,
+      "label": "OUTPUT GAIN",
+      "lcd": "OUTPUT GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x8a",
+          "0x008f00"
+        ]
+      ],
+      "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+      "tid": 24,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 46,
+      "cycles": 1825854498,
+      "record": "0x02a5a6",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 45,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-37",
+      "word": "0x0900123c",
+      "raw": "db",
+      "writes": [
+        [
+          "0x89",
+          "0x01c800"
+        ]
+      ],
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "tid": 3,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 22,
+      "cycles": 1667292042,
+      "record": "0x02a4ba",
+      "d": -37,
+      "kind": "threshold",
+      "norm": 11,
+      "value": 116736,
+      "raw_signed": -37,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 45,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-38",
+      "word": "0x0900123c",
+      "raw": "da",
+      "writes": [
+        [
+          "0x89",
+          "0x019600"
+        ]
+      ],
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "tid": 4,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 23,
+      "cycles": 1671649236,
+      "record": "0x02a4ba",
+      "d": -38,
+      "kind": "threshold",
+      "norm": 10,
+      "value": 103936,
+      "raw_signed": -38,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 45,
+      "label": "GAIN",
+      "lcd": "BASS FC=500  GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x56",
+          "0x008f00"
+        ]
+      ],
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "tid": 13,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 33,
+      "cycles": 1778054546,
+      "record": "0x02a542",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 45,
+      "label": "GAIN",
+      "lcd": "BASS FC=500  GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x56",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "tid": 14,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 34,
+      "cycles": 1782410468,
+      "record": "0x02a542",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 45,
+      "label": "GAIN",
+      "lcd": "TREBLE FC=1  GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x65",
+          "0x008f00"
+        ],
+        [
+          "0x66",
+          "0xff7100"
+        ]
+      ],
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "tid": 17,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 37,
+      "cycles": 1812556732,
+      "record": "0x02a586",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 45,
+      "label": "GAIN",
+      "lcd": "TREBLE FC=1  GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x65",
+          "0x008000"
+        ],
+        [
+          "0x66",
+          "0xff8000"
+        ]
+      ],
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "tid": 18,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 38,
+      "cycles": 1816914286,
+      "record": "0x02a586",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 46,
+      "label": "OUTPUT GAIN",
+      "lcd": "OUTPUT GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x8a",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 29,
+      "cycles": 1707367948,
+      "record": "0x02b6b6",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 46,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-35",
+      "word": "0x0900123c",
+      "raw": "dd",
+      "writes": [
+        [
+          "0x89",
+          "0x023f00"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 5,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 32,
+      "cycles": 1737418934,
+      "record": "0x02b6de",
+      "d": -35,
+      "kind": "threshold",
+      "norm": 13,
+      "value": 147200,
+      "raw_signed": -35,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 46,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-36",
+      "word": "0x0900123c",
+      "raw": "dc",
+      "writes": [
+        [
+          "0x89",
+          "0x020100"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 6,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 33,
+      "cycles": 1741775916,
+      "record": "0x02b6de",
+      "d": -36,
+      "kind": "threshold",
+      "norm": 12,
+      "value": 131328,
+      "raw_signed": -36,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 46,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-64 ON=-60",
+      "word": "0x0900123c",
+      "raw": "c0",
+      "writes": [
+        [
+          "0x8e",
+          "0x001430"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 11,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 38,
+      "cycles": 1789109038,
+      "record": "0x02b71a",
+      "d": -64,
+      "kind": "threshold",
+      "norm": -16,
+      "value": 5168,
+      "raw_signed": -64,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 46,
+      "label": "GATE OFF",
+      "lcd": "GATE OFF=-65 ON=-60",
+      "word": "0x0900123c",
+      "raw": "bf",
+      "writes": [
+        [
+          "0x8e",
+          "0x0011fe"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 12,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 39,
+      "cycles": 1793464164,
+      "record": "0x02b71a",
+      "d": -65,
+      "kind": "threshold",
+      "norm": -17,
+      "value": 4606,
+      "raw_signed": -65,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 46,
+      "label": "GAIN",
+      "lcd": "BASS FC=1000 GAIN=-47",
+      "word": "0x0900123c",
+      "raw": "d1",
+      "writes": [
+        [
+          "0x56",
+          "0x00008f"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 15,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 44,
+      "cycles": 1872675000,
+      "record": "0x02b780",
+      "d": -47,
+      "kind": "gain",
+      "norm": -47,
+      "value": 143,
+      "raw_signed": -47,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 46,
+      "label": "GAIN",
+      "lcd": "BASS FC=1000 GAIN=-48",
+      "word": "0x0900123c",
+      "raw": "d0",
+      "writes": [
+        [
+          "0x56",
+          "0x000080"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 16,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 45,
+      "cycles": 1877031828,
+      "record": "0x02b780",
+      "d": -48,
+      "kind": "gain",
+      "norm": -48,
+      "value": 128,
+      "raw_signed": -48,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 46,
+      "label": "GAIN",
+      "lcd": "MID1 FC=3707 GAIN=-47",
+      "word": "0x0900123c",
+      "raw": "d1",
+      "writes": [
+        [
+          "0x59",
+          "0x00008f"
+        ],
+        [
+          "0x5a",
+          "0xffff71"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 48,
+      "cycles": 1907208476,
+      "record": "0x02b7c2",
+      "d": -47,
+      "kind": "gain",
+      "norm": -47,
+      "value": 143,
+      "raw_signed": -47,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 46,
+      "label": "GAIN",
+      "lcd": "MID1 FC=3707 GAIN=-48",
+      "word": "0x0900123c",
+      "raw": "d0",
+      "writes": [
+        [
+          "0x59",
+          "0x000080"
+        ],
+        [
+          "0x5a",
+          "0xffff80"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 49,
+      "cycles": 1911565944,
+      "record": "0x02b7c2",
+      "d": -48,
+      "kind": "gain",
+      "norm": -48,
+      "value": 128,
+      "raw_signed": -48,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 46,
+      "label": "GAIN",
+      "lcd": "MID2 FC=5191 GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x5f",
+          "0x008f00"
+        ],
+        [
+          "0x60",
+          "0xff7100"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 25,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 54,
+      "cycles": 1958913226,
+      "record": "0x02b830",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 46,
+      "label": "GAIN",
+      "lcd": "MID2 FC=5191 GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x5f",
+          "0x008000"
+        ],
+        [
+          "0x60",
+          "0xff8000"
+        ]
+      ],
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "tid": 26,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 55,
+      "cycles": 1963270018,
+      "record": "0x02b830",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 47,
+      "label": "OUTPUT GAIN",
+      "lcd": "OUTPUT GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x8a",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 30,
+      "cycles": 1760178988,
+      "record": "0x02b6b8",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 47,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-49",
+      "word": "0x0900123c",
+      "raw": "cf",
+      "writes": [
+        [
+          "0x89",
+          "0x007215"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 5,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 34,
+      "cycles": 1814721224,
+      "record": "0x02b6ec",
+      "d": -49,
+      "kind": "threshold",
+      "norm": -1,
+      "value": 29205,
+      "raw_signed": -49,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 47,
+      "label": "THRESHOLD",
+      "lcd": "THRESHOLD=-50",
+      "word": "0x0900123c",
+      "raw": "ce",
+      "writes": [
+        [
+          "0x89",
+          "0x0065ad"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 6,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 35,
+      "cycles": 1819075844,
+      "record": "0x02b6ec",
+      "d": -50,
+      "kind": "threshold",
+      "norm": -2,
+      "value": 26029,
+      "raw_signed": -50,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "BASS FC=500  GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x56",
+          "0x008f00"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 15,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 45,
+      "cycles": 1925484052,
+      "record": "0x02b774",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "BASS FC=500  GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x56",
+          "0x008000"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 16,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 46,
+      "cycles": 1929839400,
+      "record": "0x02b774",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": null
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "MID1 FC=1000 GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x59",
+          "0x008f00"
+        ],
+        [
+          "0x5a",
+          "0xff7100"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 19,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 49,
+      "cycles": 1960018566,
+      "record": "0x02b7b6",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "MID1 FC=1000 GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x59",
+          "0x008000"
+        ],
+        [
+          "0x5a",
+          "0xff8000"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 20,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 50,
+      "cycles": 1964375782,
+      "record": "0x02b7b6",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "MID2 FC=2000 GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x5f",
+          "0x008f00"
+        ],
+        [
+          "0x60",
+          "0xff7100"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 25,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 55,
+      "cycles": 2011708244,
+      "record": "0x02b824",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "MID2 FC=2000 GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x5f",
+          "0x008000"
+        ],
+        [
+          "0x60",
+          "0xff8000"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 26,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 56,
+      "cycles": 2016065084,
+      "record": "0x02b824",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "TREBLE FC=1  GAIN=+1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x65",
+          "0x008f00"
+        ],
+        [
+          "0x66",
+          "0xff7100"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 31,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 61,
+      "cycles": 2063367156,
+      "record": "0x02b894",
+      "d": 1,
+      "kind": "gain",
+      "norm": 1,
+      "value": 36608,
+      "raw_signed": 1,
+      "raw_match": true,
+      "negative_pair_match": true
+    },
+    {
+      "rom": 47,
+      "label": "GAIN",
+      "lcd": "TREBLE FC=1  GAIN=+0",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x65",
+          "0x008000"
+        ],
+        [
+          "0x66",
+          "0xff8000"
+        ]
+      ],
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "tid": 32,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 62,
+      "cycles": 2067723356,
+      "record": "0x02b894",
+      "d": 0,
+      "kind": "gain",
+      "norm": 0,
+      "value": 32768,
+      "raw_signed": 0,
+      "raw_match": true,
+      "negative_pair_match": true
+    }
+  ],
+  "normalized_residue_groups": [
+    {
+      "residue": 0,
+      "n": 19,
+      "distinctNormalized": [
+        32768
+      ],
+      "points": [
+        {
+          "rom": 42,
+          "label": "COMP GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 42,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 42,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 43,
+          "label": "EQ GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 43,
+          "label": "MASK THRESHOLD",
+          "d": -96,
+          "norm": -48,
+          "value": 128,
+          "normalized": 32768
+        },
+        {
+          "rom": 43,
+          "label": "OUTPUT GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 44,
+          "label": "EQ GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 44,
+          "label": "MASK THRESHOLD",
+          "d": -96,
+          "norm": -48,
+          "value": 128,
+          "normalized": 32768
+        },
+        {
+          "rom": 45,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 45,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 46,
+          "label": "OUTPUT GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 46,
+          "label": "GAIN",
+          "d": -48,
+          "norm": -48,
+          "value": 128,
+          "normalized": 32768
+        },
+        {
+          "rom": 46,
+          "label": "GAIN",
+          "d": -48,
+          "norm": -48,
+          "value": 128,
+          "normalized": 32768
+        },
+        {
+          "rom": 46,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 47,
+          "label": "OUTPUT GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 0,
+          "norm": 0,
+          "value": 32768,
+          "normalized": 32768
+        }
+      ]
+    },
+    {
+      "residue": 1,
+      "n": 18,
+      "distinctNormalized": [
+        36608
+      ],
+      "points": [
+        {
+          "rom": 30,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 42,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 42,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 43,
+          "label": "EQ GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 43,
+          "label": "MASK THRESHOLD",
+          "d": -95,
+          "norm": -47,
+          "value": 143,
+          "normalized": 36608
+        },
+        {
+          "rom": 43,
+          "label": "OUTPUT GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 44,
+          "label": "EQ GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 44,
+          "label": "MASK THRESHOLD",
+          "d": -95,
+          "norm": -47,
+          "value": 143,
+          "normalized": 36608
+        },
+        {
+          "rom": 44,
+          "label": "OUTPUT GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 45,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 45,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 46,
+          "label": "GAIN",
+          "d": -47,
+          "norm": -47,
+          "value": 143,
+          "normalized": 36608
+        },
+        {
+          "rom": 46,
+          "label": "GAIN",
+          "d": -47,
+          "norm": -47,
+          "value": 143,
+          "normalized": 36608
+        },
+        {
+          "rom": 46,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        },
+        {
+          "rom": 47,
+          "label": "GAIN",
+          "d": 1,
+          "norm": 1,
+          "value": 36608,
+          "normalized": 36608
+        }
+      ]
+    },
+    {
+      "residue": 2,
+      "n": 2,
+      "distinctNormalized": [
+        41216
+      ],
+      "points": [
+        {
+          "rom": 30,
+          "label": "GAIN",
+          "d": 2,
+          "norm": 2,
+          "value": 41216,
+          "normalized": 41216
+        },
+        {
+          "rom": 44,
+          "label": "OUTPUT GAIN",
+          "d": 2,
+          "norm": 2,
+          "value": 41216,
+          "normalized": 41216
+        }
+      ]
+    },
+    {
+      "residue": 3,
+      "n": 1,
+      "distinctNormalized": [
+        46336
+      ],
+      "points": [
+        {
+          "rom": 19,
+          "label": "TRIGGER THRESHOLD",
+          "d": -45,
+          "norm": 3,
+          "value": 46336,
+          "normalized": 46336
+        }
+      ]
+    },
+    {
+      "residue": 4,
+      "n": 2,
+      "distinctNormalized": [
+        51968
+      ],
+      "points": [
+        {
+          "rom": 19,
+          "label": "TRIGGER THRESHOLD",
+          "d": -44,
+          "norm": 4,
+          "value": 51968,
+          "normalized": 51968
+        },
+        {
+          "rom": 28,
+          "label": "GAIN",
+          "d": 4,
+          "norm": 4,
+          "value": 51968,
+          "normalized": 51968
+        }
+      ]
+    },
+    {
+      "residue": 5,
+      "n": 3,
+      "distinctNormalized": [
+        58368
+      ],
+      "points": [
+        {
+          "rom": 28,
+          "label": "GAIN",
+          "d": 5,
+          "norm": 5,
+          "value": 58368,
+          "normalized": 58368
+        },
+        {
+          "rom": 29,
+          "label": "PREAMP GAIN",
+          "d": 5,
+          "norm": 5,
+          "value": 58368,
+          "normalized": 58368
+        },
+        {
+          "rom": 30,
+          "label": "PREAMP GAIN",
+          "d": 5,
+          "norm": 5,
+          "value": 58368,
+          "normalized": 58368
+        }
+      ]
+    },
+    {
+      "residue": 6,
+      "n": 3,
+      "distinctNormalized": [
+        65536
+      ],
+      "points": [
+        {
+          "rom": 29,
+          "label": "PREAMP GAIN",
+          "d": 6,
+          "norm": 6,
+          "value": 65536,
+          "normalized": 65536
+        },
+        {
+          "rom": 29,
+          "label": "GAIN",
+          "d": 6,
+          "norm": 6,
+          "value": 65536,
+          "normalized": 65536
+        },
+        {
+          "rom": 30,
+          "label": "PREAMP GAIN",
+          "d": 6,
+          "norm": 6,
+          "value": 65536,
+          "normalized": 65536
+        }
+      ]
+    },
+    {
+      "residue": 7,
+      "n": 1,
+      "distinctNormalized": [
+        73472
+      ],
+      "points": [
+        {
+          "rom": 29,
+          "label": "GAIN",
+          "d": 7,
+          "norm": 7,
+          "value": 73472,
+          "normalized": 73472
+        }
+      ]
+    },
+    {
+      "residue": 10,
+      "n": 1,
+      "distinctNormalized": [
+        103936
+      ],
+      "points": [
+        {
+          "rom": 45,
+          "label": "THRESHOLD",
+          "d": -38,
+          "norm": 10,
+          "value": 103936,
+          "normalized": 103936
+        }
+      ]
+    },
+    {
+      "residue": 11,
+      "n": 2,
+      "distinctNormalized": [
+        116736
+      ],
+      "points": [
+        {
+          "rom": 29,
+          "label": "GAIN",
+          "d": 11,
+          "norm": 11,
+          "value": 116736,
+          "normalized": 116736
+        },
+        {
+          "rom": 45,
+          "label": "THRESHOLD",
+          "d": -37,
+          "norm": 11,
+          "value": 116736,
+          "normalized": 116736
+        }
+      ]
+    },
+    {
+      "residue": 12,
+      "n": 4,
+      "distinctNormalized": [
+        131328
+      ],
+      "points": [
+        {
+          "rom": 28,
+          "label": "PREAMP GAIN",
+          "d": 12,
+          "norm": 12,
+          "value": 131328,
+          "normalized": 131328
+        },
+        {
+          "rom": 29,
+          "label": "GAIN",
+          "d": 12,
+          "norm": 12,
+          "value": 131328,
+          "normalized": 131328
+        },
+        {
+          "rom": 30,
+          "label": "GAIN",
+          "d": 12,
+          "norm": 12,
+          "value": 131328,
+          "normalized": 131328
+        },
+        {
+          "rom": 46,
+          "label": "THRESHOLD",
+          "d": -36,
+          "norm": 12,
+          "value": 131328,
+          "normalized": 131328
+        }
+      ]
+    },
+    {
+      "residue": 13,
+      "n": 3,
+      "distinctNormalized": [
+        147200
+      ],
+      "points": [
+        {
+          "rom": 28,
+          "label": "PREAMP GAIN",
+          "d": 13,
+          "norm": 13,
+          "value": 147200,
+          "normalized": 147200
+        },
+        {
+          "rom": 30,
+          "label": "GAIN",
+          "d": 13,
+          "norm": 13,
+          "value": 147200,
+          "normalized": 147200
+        },
+        {
+          "rom": 46,
+          "label": "THRESHOLD",
+          "d": -35,
+          "norm": 13,
+          "value": 147200,
+          "normalized": 147200
+        }
+      ]
+    },
+    {
+      "residue": 21,
+      "n": 1,
+      "distinctNormalized": [
+        370944
+      ],
+      "points": [
+        {
+          "rom": 42,
+          "label": "GATE OFF",
+          "d": -75,
+          "norm": -27,
+          "value": 1449,
+          "normalized": 370944
+        }
+      ]
+    },
+    {
+      "residue": 22,
+      "n": 1,
+      "distinctNormalized": [
+        416256
+      ],
+      "points": [
+        {
+          "rom": 42,
+          "label": "GATE OFF",
+          "d": -74,
+          "norm": -26,
+          "value": 1626,
+          "normalized": 416256
+        }
+      ]
+    },
+    {
+      "residue": 23,
+      "n": 1,
+      "distinctNormalized": [
+        467200
+      ],
+      "points": [
+        {
+          "rom": 21,
+          "label": "TRIGGER THRESH",
+          "d": -25,
+          "norm": 23,
+          "value": 467200,
+          "normalized": 467200
+        }
+      ]
+    },
+    {
+      "residue": 24,
+      "n": 2,
+      "distinctNormalized": [
+        525568
+      ],
+      "points": [
+        {
+          "rom": 21,
+          "label": "TRIGGER THRESH",
+          "d": -24,
+          "norm": 24,
+          "value": 525568,
+          "normalized": 525568
+        },
+        {
+          "rom": 28,
+          "label": "GATE OFF",
+          "d": -72,
+          "norm": -24,
+          "value": 2053,
+          "normalized": 525568
+        }
+      ]
+    },
+    {
+      "residue": 25,
+      "n": 1,
+      "distinctNormalized": [
+        589568
+      ],
+      "points": [
+        {
+          "rom": 28,
+          "label": "GATE OFF",
+          "d": -71,
+          "norm": -23,
+          "value": 2303,
+          "normalized": 589568
+        }
+      ]
+    },
+    {
+      "residue": 26,
+      "n": 2,
+      "distinctNormalized": [
+        661504
+      ],
+      "points": [
+        {
+          "rom": 30,
+          "label": "GATE OFF",
+          "d": -70,
+          "norm": -22,
+          "value": 2584,
+          "normalized": 661504
+        },
+        {
+          "rom": 43,
+          "label": "THRESHOLD",
+          "d": -70,
+          "norm": -22,
+          "value": 2584,
+          "normalized": 661504
+        }
+      ]
+    },
+    {
+      "residue": 27,
+      "n": 2,
+      "distinctNormalized": [
+        742144
+      ],
+      "points": [
+        {
+          "rom": 30,
+          "label": "GATE OFF",
+          "d": -69,
+          "norm": -21,
+          "value": 2899,
+          "normalized": 742144
+        },
+        {
+          "rom": 43,
+          "label": "THRESHOLD",
+          "d": -69,
+          "norm": -21,
+          "value": 2899,
+          "normalized": 742144
+        }
+      ]
+    },
+    {
+      "residue": 30,
+      "n": 1,
+      "distinctNormalized": [
+        1051136
+      ],
+      "points": [
+        {
+          "rom": 42,
+          "label": "COMP THRESHOLD",
+          "d": -18,
+          "norm": 30,
+          "value": 1051136,
+          "normalized": 1051136
+        }
+      ]
+    },
+    {
+      "residue": 31,
+      "n": 2,
+      "distinctNormalized": [
+        1179136
+      ],
+      "points": [
+        {
+          "rom": 42,
+          "label": "COMP THRESHOLD",
+          "d": -17,
+          "norm": 31,
+          "value": 1179136,
+          "normalized": 1179136
+        },
+        {
+          "rom": 46,
+          "label": "GATE OFF",
+          "d": -65,
+          "norm": -17,
+          "value": 4606,
+          "normalized": 1179136
+        }
+      ]
+    },
+    {
+      "residue": 32,
+      "n": 2,
+      "distinctNormalized": [
+        1323008
+      ],
+      "points": [
+        {
+          "rom": 44,
+          "label": "THRESHOLD",
+          "d": -64,
+          "norm": -16,
+          "value": 5168,
+          "normalized": 1323008
+        },
+        {
+          "rom": 46,
+          "label": "GATE OFF",
+          "d": -64,
+          "norm": -16,
+          "value": 5168,
+          "normalized": 1323008
+        }
+      ]
+    },
+    {
+      "residue": 33,
+      "n": 1,
+      "distinctNormalized": [
+        1484544
+      ],
+      "points": [
+        {
+          "rom": 44,
+          "label": "THRESHOLD",
+          "d": -63,
+          "norm": -15,
+          "value": 5799,
+          "normalized": 1484544
+        }
+      ]
+    },
+    {
+      "residue": 43,
+      "n": 1,
+      "distinctNormalized": [
+        4717312
+      ],
+      "points": [
+        {
+          "rom": 29,
+          "label": "GATE OFF",
+          "d": -53,
+          "norm": -5,
+          "value": 18427,
+          "normalized": 4717312
+        }
+      ]
+    },
+    {
+      "residue": 44,
+      "n": 1,
+      "distinctNormalized": [
+        5292800
+      ],
+      "points": [
+        {
+          "rom": 29,
+          "label": "GATE OFF",
+          "d": -52,
+          "norm": -4,
+          "value": 20675,
+          "normalized": 5292800
+        }
+      ]
+    },
+    {
+      "residue": 45,
+      "n": 2,
+      "distinctNormalized": [
+        5938688
+      ],
+      "points": [
+        {
+          "rom": 28,
+          "label": "GAIN",
+          "d": -3,
+          "norm": -3,
+          "value": 23198,
+          "normalized": 5938688
+        },
+        {
+          "rom": 30,
+          "label": "THRESHOLD",
+          "d": -3,
+          "norm": 45,
+          "value": 5938688,
+          "normalized": 5938688
+        }
+      ]
+    },
+    {
+      "residue": 46,
+      "n": 4,
+      "distinctNormalized": [
+        6663424
+      ],
+      "points": [
+        {
+          "rom": 20,
+          "label": "TRIGGER THRESHOLD",
+          "d": -2,
+          "norm": 46,
+          "value": 6663424,
+          "normalized": 6663424
+        },
+        {
+          "rom": 28,
+          "label": "GAIN",
+          "d": -2,
+          "norm": -2,
+          "value": 26029,
+          "normalized": 6663424
+        },
+        {
+          "rom": 30,
+          "label": "THRESHOLD",
+          "d": -2,
+          "norm": 46,
+          "value": 6663424,
+          "normalized": 6663424
+        },
+        {
+          "rom": 47,
+          "label": "THRESHOLD",
+          "d": -50,
+          "norm": -2,
+          "value": 26029,
+          "normalized": 6663424
+        }
+      ]
+    },
+    {
+      "residue": 47,
+      "n": 2,
+      "distinctNormalized": [
+        7476480
+      ],
+      "points": [
+        {
+          "rom": 20,
+          "label": "TRIGGER THRESHOLD",
+          "d": -1,
+          "norm": 47,
+          "value": 7476480,
+          "normalized": 7476480
+        },
+        {
+          "rom": 47,
+          "label": "THRESHOLD",
+          "d": -49,
+          "norm": -1,
+          "value": 29205,
+          "normalized": 7476480
+        }
+      ]
+    }
+  ],
+  "additional_checks": [
+    {
+      "rom": 28,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE=  4 MSEC",
+      "word": "0x0900123c",
+      "raw": "03",
+      "writes": [
+        [
+          "0xb0",
+          "0x7eed96"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 23,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 53,
+      "cycles": 1372137252,
+      "record": "0x02b7a8",
+      "family": "gate_release",
+      "prediction": 8318358,
+      "match": true
+    },
+    {
+      "rom": 28,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE=  3 MSEC",
+      "word": "0x0900123c",
+      "raw": "02",
+      "writes": [
+        [
+          "0xb0",
+          "0x7e921e"
+        ]
+      ],
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "tid": 24,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 54,
+      "cycles": 1376494478,
+      "record": "0x02b7a8",
+      "family": "gate_release",
+      "prediction": 8294942,
+      "match": true
+    },
+    {
+      "rom": 29,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE=400 MSEC",
+      "word": "0x0900123c",
+      "raw": "1a",
+      "writes": [
+        [
+          "0xb0",
+          "0x7ffd42"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 21,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 52,
+      "cycles": 1405886812,
+      "record": "0x02b7a8",
+      "family": "gate_release",
+      "prediction": 8387906,
+      "match": true
+    },
+    {
+      "rom": 29,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE=300 MSEC",
+      "word": "0x0900123c",
+      "raw": "19",
+      "writes": [
+        [
+          "0xb0",
+          "0x7ffc58"
+        ]
+      ],
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "tid": 22,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 53,
+      "cycles": 1410242688,
+      "record": "0x02b7a8",
+      "family": "gate_release",
+      "prediction": 8387672,
+      "match": true
+    },
+    {
+      "rom": 30,
+      "label": "EXPANSION RATIO",
+      "lcd": "EXPANSION RATIO=1.1/1",
+      "word": "0x0900123c",
+      "raw": "01",
+      "writes": [
+        [
+          "0x8b",
+          "0x00745c"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 13,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 44,
+      "cycles": 1363440584,
+      "record": "0x02b75a",
+      "family": "expansion_ratio",
+      "prediction": 29788,
+      "match": true
+    },
+    {
+      "rom": 30,
+      "label": "EXPANSION RATIO",
+      "lcd": "EXPANSION RATIO=  1/1",
+      "word": "0x0900123c",
+      "raw": "00",
+      "writes": [
+        [
+          "0x8b",
+          "0x007fff"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 14,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 45,
+      "cycles": 1367794890,
+      "record": "0x02b75a",
+      "family": "expansion_ratio",
+      "prediction": 32767,
+      "match": true
+    },
+    {
+      "rom": 30,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE=  9 MSEC",
+      "word": "0x0900123c",
+      "raw": "08",
+      "writes": [
+        [
+          "0xb0",
+          "0x7f860a"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 21,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 52,
+      "cycles": 1432347590,
+      "record": "0x02b7aa",
+      "family": "gate_release",
+      "prediction": 8357386,
+      "match": true
+    },
+    {
+      "rom": 30,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE=  8 MSEC",
+      "word": "0x0900123c",
+      "raw": "07",
+      "writes": [
+        [
+          "0xb0",
+          "0x7f76cb"
+        ]
+      ],
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "tid": 22,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 53,
+      "cycles": 1436703856,
+      "record": "0x02b7aa",
+      "family": "gate_release",
+      "prediction": 8353483,
+      "match": true
+    },
+    {
+      "rom": 42,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE= 12 MSEC",
+      "word": "0x0900123c",
+      "raw": "0b",
+      "writes": [
+        [
+          "0xb0",
+          "0x7fa488"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 15,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 36,
+      "cycles": 1650520318,
+      "record": "0x02b736",
+      "family": "gate_release",
+      "prediction": 8365192,
+      "match": true
+    },
+    {
+      "rom": 42,
+      "label": "GATE RELEASE",
+      "lcd": "GATE RELEASE= 11 MSEC",
+      "word": "0x0900123c",
+      "raw": "0a",
+      "writes": [
+        [
+          "0xb0",
+          "0x7f9c37"
+        ]
+      ],
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "tid": 16,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 37,
+      "cycles": 1654876146,
+      "record": "0x02b736",
+      "family": "gate_release",
+      "prediction": 8363063,
+      "match": true
+    },
+    {
+      "rom": 45,
+      "label": "EXPANSION RATIO",
+      "lcd": "EXPANSION RATIO=  7/1",
+      "word": "0x0900123c",
+      "raw": "18",
+      "writes": [
+        [
+          "0x8b",
+          "0x001249"
+        ]
+      ],
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "tid": 2,
+      "batch": "batch-b-scaled-v1",
+      "dispatch": 21,
+      "cycles": 1654461834,
+      "record": "0x02a4a6",
+      "family": "expansion_ratio",
+      "prediction": 4681,
+      "match": true
+    }
+  ],
+  "limitations": [
+    "Normalization by 48 dB may have rounding or quantization differences at some points; retain conflicts rather than treating scaling as universal.",
+    "Threshold secondary writes not assumed to be signed pairs.",
+    "Expansion ratio uses 16-bit coefficient on sampled controls, unlike compressor ratio 24-bit expansion.",
+    "No full-domain table identity established."
+  ]
+}
