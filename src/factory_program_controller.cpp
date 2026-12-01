@@ -248,6 +248,14 @@ bool FactoryProgramController::setParameter(std::string_view id, std::int32_t va
     return false;
 }
 
+bool FactoryProgramController::refreshInitialParameter(std::string_view id) noexcept {
+    auto& s = *impl_;
+    const auto index=s.find_mapping(id);
+    if(index>=s.mapping_count || !s.parameters || !s.mappings[index].encoder) return false;
+    s.parameters[index].applied=s.mappings[index].minimum-1;
+    return true;
+}
+
 bool FactoryProgramController::setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept {
     if (bus >= impl_->input_bus_count || percent < 0 || percent > 100) return false;
     impl_->input_bus_levels[bus].store(percent, std::memory_order_release);
