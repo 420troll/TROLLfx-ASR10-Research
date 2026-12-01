@@ -45,6 +45,11 @@ public:
             ParameterInfo::kCanAutomate|ParameterInfo::kIsBypass,kBypass);
         for(std::size_t i=0;i<kMappings.size();++i) {
             const auto& m=kMappings[i];
+            if(m.id=="lr_lfo_phase") {
+                auto* p=new StringListParameter(STR16("L/R LFO"),kMappedBase+static_cast<ParamID>(i),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+                p->appendString(STR16("Out of phase")); p->appendString(STR16("In phase"));
+                parameters.addParameter(p); continue;
+            }
             String128 label{},units{};
             UString(label,128).fromAscii(m.label.data());
             UString(units,128).fromAscii(m.units.data());
@@ -114,9 +119,11 @@ public:
     }
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE {
         IBStreamer s(state,kLittleEndian); int32 magic=0,count=0;
-        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||count!=kCount) return kResultFalse;
+        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||(count!=kCount&&count!=2)) return kResultFalse;
         std::array<double,kCount> values{};
-        for(auto& v:values) {
+        for(int32 i=0;i<kCount;++i) values[i]=getParamNormalized(i);
+        for(int32 i=0;i<count;++i) {
+            auto& v=values[i];
             if(!s.readDouble(v)||!std::isfinite(v)) return kResultFalse;
             v=std::clamp(v,0.0,1.0);
         }
@@ -150,7 +157,7 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.1 Program",0,
+        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.1 Preview",0,
         Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,
         Rom35Effect::createInstance)
 END_FACTORY
