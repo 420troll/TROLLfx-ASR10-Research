@@ -393,7 +393,11 @@ if(ASR10_PC_BATCH01)
     if(NOT gen_result EQUAL 0)
       message(FATAL_ERROR "ROM${slot} identity generation failed")
     endif()
-    set(target TrollfxASR10Rom${slot}V01)
+    if(slot STREQUAL "25")
+      set(target TrollfxASR10Rom25V02)
+    else()
+      set(target TrollfxASR10Rom${slot}V01)
+    endif()
     smtg_add_vst3plugin(${target}
       source/pc_batch01_effect.cpp
       "${gen_dir}/FactoryProgramIdentity.cpp"
