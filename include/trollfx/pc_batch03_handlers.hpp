@@ -631,6 +631,11 @@ inline bool encode_refl1_send(int v,Write* w,std::size_t cap,std::size_t& n) noe
     default:break;}
     return batch01::regen<0x8b,-99>(v,w,cap,n);
 }
+// Initialization-derived binding (bc9114e); isolated reversible edit pending.
+// 0..85 ms candidate domain keeps both address words within 16-bit bounds.
+inline bool encode_refl2_time(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    return batch02::time_pair<0x07,0x1a,58440,61966,85>(v,w,cap,n);
+}
 inline bool encode_refl2_send(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     switch(v){
     case 38: if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x8c,0xcececfu};n=1;return true;
@@ -645,7 +650,7 @@ inline bool encode_balance(int v,Write* w,std::size_t cap,std::size_t& n) noexce
     default:break;}
     return batch02::plate_balance(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,22> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,23> kMappings{{
     {"bus1","B1 Mix","",0,99,50,nullptr,0,&encode_bus1},
     {"bus2","B2 Mix","",0,99,50,nullptr,0,&encode_bus2},
     {"env1","Env 1","",0,99,80,nullptr,0,&encode_env1},
@@ -666,15 +671,16 @@ inline constexpr std::array<FactoryMappedParameter,22> kMappings{{
     {"primary","Main Send","",-99,99,72,nullptr,0,&encode_primary},
     {"refl1_time","R1 Time","ms",0,85,12,nullptr,0,&encode_refl1_time},
     {"refl1_send","R1 Send","",-99,99,50,nullptr,0,&encode_refl1_send},
+    {"refl2_time","R2 Time","ms",0,85,85,nullptr,0,&encode_refl2_time},
     {"refl2_send","R2 Send","",-99,99,37,nullptr,0,&encode_refl2_send},
     {"balance","Balance","",-99,99,5,nullptr,0,&encode_balance}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"HUGE NON LIN","BOOM ROOM","ECHOES","NOT FOR DRUMS"}};
-inline constexpr std::array<std::array<int,22>,4> kVariationDefaults{{
-    {{50,50,80,84,61,61,60,0,0,0,30,0,48,89,81,78,37,72,12,50,37,5}},
-    {{50,39,99,71,39,67,0,0,0,0,0,99,1,81,94,0,0,99,10,99,99,20}},
-    {{50,25,3,15,27,39,51,63,75,87,99,0,99,99,99,99,99,99,85,30,0,0}},
-    {{50,35,69,65,87,99,70,99,99,99,99,67,51,99,99,0,0,99,0,0,0,5}}
+inline constexpr std::array<std::array<int,23>,4> kVariationDefaults{{
+    {{50,50,80,84,61,61,60,0,0,0,30,0,48,89,81,78,37,72,12,50,85,37,5}},
+    {{50,39,99,71,39,67,0,0,0,0,0,99,1,81,94,0,0,99,10,99,11,99,20}},
+    {{50,25,3,15,27,39,51,63,75,87,99,0,99,99,99,99,99,99,85,30,58,0,0}},
+    {{50,35,69,65,87,99,70,99,99,99,99,67,51,99,99,0,0,99,0,0,45,0,5}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
