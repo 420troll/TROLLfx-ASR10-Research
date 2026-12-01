@@ -179,3 +179,48 @@ if(ASR10_VST_TESTHOST)
   add_executable(minihost test/minihost.cpp ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/hosting/module_linux.cpp)
   target_link_libraries(minihost PRIVATE sdk_hosting ${CMAKE_DL_LIBS})
 endif()
+
+
+# ---------------------------------------------------------------- ROM-35 program-only Windows listening candidate
+# Opt-in target; leaves ROM-10 and all approved effects untouched.
+option(ASR10_ROM35_PC "Build ROM-35 original-program listening candidate" OFF)
+set(ROM35_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated factory assets containing provider-index.tsv")
+if(ASR10_ROM35_PC)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(NOT EXISTS "${ROM35_FACTORY_ASSET_ROOT}/provider-index.tsv")
+    message(FATAL_ERROR "Set ROM35_FACTORY_ASSET_ROOT to the local validated assets directory")
+  endif()
+  set(rom35_generated "${PROJECT_BINARY_DIR}/rom35-generated")
+  execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_rom35_pc_identity.py"
+    --provider-index "${ROM35_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${rom35_generated}"
+    RESULT_VARIABLE rom35_gen_result)
+  if(NOT rom35_gen_result EQUAL 0)
+    message(FATAL_ERROR "ROM-35 private identity generation failed")
+  endif()
+  set(rom35_target TrollfxASR10Rom35V01)
+  smtg_add_vst3plugin(${rom35_target}
+    source/rom35_effect_plugin.cpp
+    "${rom35_generated}/FactoryProgramIdentity.cpp"
+    ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+    ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+    ${EMU}/src/factory_program_controller.cpp
+    ${EMU}/src/es5510_factory_runtime.cpp)
+  target_include_directories(${rom35_target} PRIVATE
+    source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${rom35_generated}")
+  target_link_libraries(${rom35_target} PRIVATE sdk asr10core_pic)
+  if(UNIX AND NOT APPLE)
+    target_link_libraries(${rom35_target} PRIVATE ${CMAKE_DL_LIBS})
+  endif()
+  if(MINGW)
+    target_link_libraries(${rom35_target} PRIVATE ole32 oleaut32 uuid shell32 version)
+    target_link_options(${rom35_target} PRIVATE -static)
+  endif()
+  if(SMTG_MAC)
+    smtg_target_set_bundle(${rom35_target}
+      BUNDLE_IDENTIFIER "audio.trollfx.asr10.rom35.v01.vst3"
+      COMPANY_NAME "TROLLfx")
+  endif()
+  file(WRITE "${rom35_generated}/factory-assets-path.txt" "${ROM35_FACTORY_ASSET_ROOT}\n")
+  smtg_target_add_plugin_resources(${rom35_target}
+    RESOURCES "${rom35_generated}/factory-assets-path.txt")
+endif()
