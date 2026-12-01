@@ -1,0 +1,11 @@
+# Targeted PC revision 01 — four V0.2 listening candidates
+
+Source pin c604a7ef74cec5cf90c59e76886e8b34efa09a7b. Separate branch chatgpt/post-batch06-revisions. Original Batch03/05/06 release branches and binaries unchanged. Latest numerical research d4e6ba7; local evidence baseline 496c0dc.
+
+ROM39/40/41: 9220bf9 replaces floating-point voice pan preview with complementary indices in existing rom10::kMixTableA and fixed-point multiply/shift. Independently compared all 128 existing words to the research table: identical. Research has 84 directly recovered words and 44 predicted continuation words, not 128 direct reads. Eight of eight captured full-volume pitch pan pairs reproduced without anchor overrides. Checked bounds and zero-volume behavior for all 19,900 display pan/volume pairs. Intermediate volume linear candidate, display-to-raw index aliases, physical stereo routing and pitch tuning remain provisional. Existing captured anchor cases preserved. No claim of full original-firmware equivalence.
+
+ROM23: cc92be2 adds R2 Time 0–85 ms with 30-word/ms address offsets 58440/61966, GPR07/1A. At 85 ms produces EE3E00/FC0400 matching original initialization. All 86 candidate settings fit address word bounds. Four recalled values 85/11/58/45 ms; mapping/default consistency passed. Binding inferred from initialization; isolated edit and physical DRAM domain still require confirmation. This is a listening candidate, not a recovered full-range exact control.
+
+Build identities 8bcad13 and CMake c604a7e. Enable ASR10_PC_REVISION01=ON, configure REVISION01_FACTORY_ASSET_ROOT and REVISION01_RUNTIME_ASSET_ROOT with existing validated assets, build Release aggregate TrollfxASR10PCRevision01. Four distinct V0.2 VST3 targets ROM23/39/40/41; preserve V0.1 installations. Separate build directory; do not enable earlier batches. Build/install only if requested, report exact errors and paths. No native build or audio validation performed in this session. Do not interrupt final Batch06 installation/listening.
+
+Other findings: latest research ROM09 fits 65/65 words in a single observed ramp, not original cadence or full inertia law. Do not implement a guessed rotor controller. Continue local extraction for rotor cadence, filter tables, VCF resonance, routing, sample rate and hidden variation state.
