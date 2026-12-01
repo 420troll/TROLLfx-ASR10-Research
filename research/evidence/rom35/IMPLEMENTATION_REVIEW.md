@@ -46,3 +46,26 @@ Compile candidate only after a quick local safety/identity check for the
 provisional delay and feedback domains. Do not spend time on exhaustive
 desktop validation; leave listening acceptance to user. Export new evidence
 progressively. No Force or approved ROM-10 changes.
+
+## Second implementation checkpoint
+
+The consolidated branch `research/all-rom-firmware-evidence` contains all
+four variation display arrays (source blob ecfeabf2d0a9e606f435fc13565ed90065301b04).
+`rom35_variation_defaults.hpp` imports all 20 internal controls per variation
+(80 values), preserves stable IDs, and aliases the proven fixed-size ROM-10
+edit-buffer template. The VST variation selector is intentionally not yet
+enabled: the remaining mappings and variation initialization/routing need
+confirmation. No need to re-capture the displayed defaults.
+
+BUS2 MIX is now the eighth candidate control. The captured firmware offsets
+E8/EA correspond to raw indices 116/117 at displayed 90/91. Both ordered
+writes to 7A/7B match existing ROM-10 table B. The provisional ROM-35 index
+ceil(127*v/99) reproduces both anchors; ROM-10's floor conversion does not.
+An arithmetic check over all 100 inputs found bounded, monotonic coefficients,
+not firmware equivalence. Probe 0/1/25/50/75/98/99 and the actual raw conversion
+and table address. Do not infer BUS1 register destinations.
+
+Eight controls are in the Windows candidate, seven provisional and one
+two-state captured mapping. No compile or audio test performed here.
+Earlier two- and nine-parameter preview chunks are accepted by the expanded
+wrapper; appended controls default to their factory setting.
