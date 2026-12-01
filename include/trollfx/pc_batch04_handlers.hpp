@@ -38,11 +38,7 @@ inline bool mask_switch(int v,Write* w,std::size_t cap,std::size_t& n) noexcept 
 }
 inline bool treble_freq(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,2,1,15))return false;
-    // Original anchors plus bounded interpolation (15 kHz endpoint provisional).
-    constexpr int x[]={1,2,5,6,10,11,12,13,15};
-    constexpr int y[]={0x677995,0x52d1d1,0x21b936,0x139d3c,0xdc8cf1-0x1000000,0xcd81d6-0x1000000,0xbd26c6-0x1000000,0xaae133-0x1000000,-0x7fffff};
-    unsigned i=0;while(i+1<8&&v>x[i+1])++i;
-    const auto c=shared_eq::word(y[i]+(y[i+1]-y[i])*(v-x[i])/(x[i+1]-x[i]));
+    const auto c=shared_eq::treble(v);
     w[0]={0x67,c};w[1]={0x68,shared_eq::negate(c)};n=2;return true;
 }
 
