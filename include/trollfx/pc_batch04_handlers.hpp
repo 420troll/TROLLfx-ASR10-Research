@@ -4,6 +4,7 @@
 #pragma once
 #include "trollfx/pc_batch04_dynamics_handlers.hpp"
 #include "trollfx/pc_batch01_handlers.hpp"
+#include "trollfx/pc_filter_revision.hpp"
 namespace trollfx::es5510::batch04 {
 inline constexpr std::array<const char*,35> kRatioLabels{{"1/1","1.1/1","1.2/1","1.3/1","1.4/1","1.5/1","1.6/1","1.7/1","1.8/1","1.9/1","2/1","2.1/1","2.2/1","2.3/1","2.4/1","2.5/1","2.6/1","2.7/1","2.8/1","2.9/1","3/1","4/1","5/1","6/1","7/1","8/1","9/1","10/1","15/1","20/1","25/1","30/1","35/1","40/1","INF/1"}};
 template<bool Expansion>
@@ -176,7 +177,7 @@ inline bool encode_EQ2_q(int v,Write* w,std::size_t cap,std::size_t& n) noexcept
     default:break;}
     return eq_q<0xaa,0xab>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,19> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,20> kMappings{{
     {"bus2","B2 Mix","",0,99,70,nullptr,0,&encode_bus2},
     {"preamp","Preamp","dB",-48,48,12,nullptr,0,&encode_preamp},
     {"out_level","Out Level","",0,99,42,nullptr,0,&encode_out_level},
@@ -195,14 +196,15 @@ inline constexpr std::array<FactoryMappedParameter,19> kMappings{{
     {"EQ1_q","EQ1 Q","",1,18,4,nullptr,0,&encode_EQ1_q},
     {"EQ2_fc","EQ2 FC","Hz",0,9999,6000,nullptr,0,&encode_EQ2_fc},
     {"EQ2_gain","EQ2 Gain","dB",-48,24,4,nullptr,0,&encode_EQ2_gain},
-    {"EQ2_q","EQ2 Q","",1,18,2,nullptr,0,&encode_EQ2_q}
+    {"EQ2_q","EQ2 Q","",1,18,2,nullptr,0,&encode_EQ2_q},
+    {"lowpass","Low Pass","Hz",2000,15000,4000,nullptr,0,&filter_revision::guitar_lowpass}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"POWER CHORDS","WOODSTOCK LEAD","MED CRUNCH","PUNCHY 12-INCH"}};
-inline constexpr std::array<std::array<int,19>,4> kVariationDefaults{{
-    {{70,12,42,10,-11,150,227,0,2,-72,-67,3,26,509,-3,4,6000,4,2}},
-    {{76,46,25,38,-10,100,3007,1,3,-63,-54,2,88,670,7,2,4271,6,1}},
-    {{69,-9,48,18,-3,125,5000,4,2,-74,-63,5,22,740,-2,1,3428,1,2}},
-    {{80,-5,68,0,-24,4,188,1,2,-73,-63,3,15,916,1,4,6223,1,2}}
+inline constexpr std::array<std::array<int,20>,4> kVariationDefaults{{
+    {{70,12,42,10,-11,150,227,0,2,-72,-67,3,26,509,-3,4,6000,4,2,4000}},
+    {{76,46,25,38,-10,100,3007,1,3,-63,-54,2,88,670,7,2,4271,6,1,3500}},
+    {{69,-9,48,18,-3,125,5000,4,2,-74,-63,5,22,740,-2,1,3428,1,2,4500}},
+    {{80,-5,68,0,-24,4,188,1,2,-73,-63,3,15,916,1,4,6223,1,2,6000}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
@@ -339,7 +341,7 @@ inline bool encode_EQ2_q(int v,Write* w,std::size_t cap,std::size_t& n) noexcept
     default:break;}
     return eq_q<0xaa,0xab>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,19> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,20> kMappings{{
     {"bus2","B2 Mix","",0,99,80,nullptr,0,&encode_bus2},
     {"preamp","Preamp","dB",-48,48,5,nullptr,0,&encode_preamp},
     {"out_level","Out Level","",0,99,40,nullptr,0,&encode_out_level},
@@ -358,14 +360,15 @@ inline constexpr std::array<FactoryMappedParameter,19> kMappings{{
     {"EQ1_q","EQ1 Q","",1,18,1,nullptr,0,&encode_EQ1_q},
     {"EQ2_fc","EQ2 FC","Hz",0,9999,5294,nullptr,0,&encode_EQ2_fc},
     {"EQ2_gain","EQ2 Gain","dB",-48,24,6,nullptr,0,&encode_EQ2_gain},
-    {"EQ2_q","EQ2 Q","",1,18,1,nullptr,0,&encode_EQ2_q}
+    {"EQ2_q","EQ2 Q","",1,18,1,nullptr,0,&encode_EQ2_q},
+    {"lowpass","Low Pass","Hz",2000,15000,5000,nullptr,0,&filter_revision::guitar_lowpass}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"COUNTRIFIED","TEXAS DIRT","OL BLUESY","SINGING SOLO"}};
-inline constexpr std::array<std::array<int,19>,4> kVariationDefaults{{
-    {{80,5,40,6,0,600,9058,-1,6,-53,-56,300,4,964,11,1,5294,6,1}},
-    {{70,-8,82,8,-10,88,2661,8,6,-96,-96,70,88,100,8,7,3733,8,4}},
-    {{85,12,44,10,0,100,400,6,4,-72,-60,1,13,110,-2,5,2500,7,3}},
-    {{90,48,36,31,-2,125,898,24,4,-72,-55,2,13,9999,11,5,2500,5,3}}
+inline constexpr std::array<std::array<int,20>,4> kVariationDefaults{{
+    {{80,5,40,6,0,600,9058,-1,6,-53,-56,300,4,964,11,1,5294,6,1,5000}},
+    {{70,-8,82,8,-10,88,2661,8,6,-96,-96,70,88,100,8,7,3733,8,4,3500}},
+    {{85,12,44,10,0,100,400,6,4,-72,-60,1,13,110,-2,5,2500,7,3,4500}},
+    {{90,48,36,31,-2,125,898,24,4,-72,-55,2,13,9999,11,5,2500,5,3,4500}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
@@ -502,7 +505,7 @@ inline bool encode_EQ2_q(int v,Write* w,std::size_t cap,std::size_t& n) noexcept
     default:break;}
     return eq_q<0xaa,0xab>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,19> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,20> kMappings{{
     {"bus2","B2 Mix","",0,99,55,nullptr,0,&encode_bus2},
     {"preamp","Preamp","dB",-48,48,5,nullptr,0,&encode_preamp},
     {"out_level","Out Level","",0,99,81,nullptr,0,&encode_out_level},
@@ -521,14 +524,15 @@ inline constexpr std::array<FactoryMappedParameter,19> kMappings{{
     {"EQ1_q","EQ1 Q","",1,18,5,nullptr,0,&encode_EQ1_q},
     {"EQ2_fc","EQ2 FC","Hz",0,9999,2400,nullptr,0,&encode_EQ2_fc},
     {"EQ2_gain","EQ2 Gain","dB",-48,24,12,nullptr,0,&encode_EQ2_gain},
-    {"EQ2_q","EQ2 Q","",1,18,2,nullptr,0,&encode_EQ2_q}
+    {"EQ2_q","EQ2 Q","",1,18,2,nullptr,0,&encode_EQ2_q},
+    {"lowpass","Low Pass","Hz",2000,15000,6000,nullptr,0,&filter_revision::guitar_lowpass}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"CLEAN AMP","LEAD SUSTAIN","VINTAGE TUBES","PRACTICE AMP"}};
-inline constexpr std::array<std::array<int,19>,4> kVariationDefaults{{
-    {{55,5,81,0,7089,-25,1,0,-3,-70,-60,8,74,1111,1,5,2400,12,2}},
-    {{60,39,37,0,601,1,1,1,-2,-79,-56,5,37,120,1,5,1822,5,2}},
-    {{88,23,24,0,2598,-4,1,1,-2,-76,-63,12,4,191,-2,5,1800,20,1}},
-    {{88,33,42,-17,2265,-7,2,1,-1,-69,-60,2,1000,307,-5,10,1822,17,1}}
+inline constexpr std::array<std::array<int,20>,4> kVariationDefaults{{
+    {{55,5,81,0,7089,-25,1,0,-3,-70,-60,8,74,1111,1,5,2400,12,2,6000}},
+    {{60,39,37,0,601,1,1,1,-2,-79,-56,5,37,120,1,5,1822,5,2,4500}},
+    {{88,23,24,0,2598,-4,1,1,-2,-76,-63,12,4,191,-2,5,1800,20,1,3500}},
+    {{88,33,42,-17,2265,-7,2,1,-1,-69,-60,2,1000,307,-5,10,1822,17,1,6000}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
@@ -1081,7 +1085,7 @@ inline bool encode_treble_gain(int v,Write* w,std::size_t cap,std::size_t& n) no
     default:break;}
     return db_gain<0x65,0x66,-48,24>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,16> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,17> kMappings{{
     {"out_gain","Out Gain","dB",-48,48,0,nullptr,0,&encode_out_gain},
     {"out_mix","Out Mix","",0,99,50,nullptr,0,&encode_out_mix},
     {"threshold","Threshold","dB",-96,0,-50,nullptr,0,&encode_threshold},
@@ -1097,14 +1101,15 @@ inline constexpr std::array<FactoryMappedParameter,16> kMappings{{
     {"Mid2_gain","Mid2 Gain","dB",-48,24,0,nullptr,0,&encode_Mid2_gain},
     {"Mid2_q","Mid2 Q","",1,18,1,nullptr,0,&encode_Mid2_q},
     {"treble_fc","Treble FC","kHz",1,15,1,nullptr,0,&encode_treble_fc},
-    {"treble_gain","Treble Gain","dB",-48,24,0,nullptr,0,&encode_treble_gain}
+    {"treble_gain","Treble Gain","dB",-48,24,0,nullptr,0,&encode_treble_gain},
+    {"highpass","High Pass","Hz",4,8000,4,nullptr,0,&filter_revision::detector_highpass<0xa0>}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"HEAVY","LIGHT","SLOW","FAST"}};
-inline constexpr std::array<std::array<int,16>,4> kVariationDefaults{{
-    {{0,50,-50,80000,90,-96,500,0,1000,0,1,2000,0,1,1,0}},
-    {{0,50,-50,80000,90,-96,500,0,1000,0,1,2000,0,1,1,0}},
-    {{0,50,-50,9000,1900,-96,500,0,1000,0,1,2000,0,1,1,0}},
-    {{0,50,-44,3000,40,-96,1000,-48,1000,0,1,2000,0,1,1,0}}
+inline constexpr std::array<std::array<int,17>,4> kVariationDefaults{{
+    {{0,50,-50,80000,90,-96,500,0,1000,0,1,2000,0,1,1,0,4}},
+    {{0,50,-50,80000,90,-96,500,0,1000,0,1,2000,0,1,1,0,4}},
+    {{0,50,-50,9000,1900,-96,500,0,1000,0,1,2000,0,1,1,0,4}},
+    {{0,50,-44,3000,40,-96,1000,-48,1000,0,1,2000,0,1,1,0,4}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
