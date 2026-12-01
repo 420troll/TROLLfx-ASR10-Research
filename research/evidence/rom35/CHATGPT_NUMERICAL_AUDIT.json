@@ -1,0 +1,329 @@
+{
+  "schema": "chatgpt-independent-numeric-review-v1",
+  "source_commit": "1321f9ac0c33571bf9c396ccc584cb6a9f4dbc76",
+  "scope": "Offline review only; no new firmware probe, no production changes; predictions are provisional unless full-domain evidence exists.",
+  "sources": [
+    "research/evidence/rom35/coefficient-calculations.json",
+    "research/evidence/rom35/parameter-mappings.json",
+    "research/evidence/shared-calculations/calculation-families.json",
+    "docs/ASR10_ROM07_08_RATE_TABLE_V1.json"
+  ],
+  "rate_comparison": {
+    "equal_count": 0,
+    "domain_count": 100,
+    "rom35_selector": "0x09",
+    "rom07_08_selector": "0x0B",
+    "decreases": [
+      {
+        "from": 0,
+        "to": 1
+      },
+      {
+        "from": 30,
+        "to": 31
+      },
+      {
+        "from": 98,
+        "to": 99
+      }
+    ],
+    "prior_reversible_anchors": [
+      {
+        "display": 31,
+        "prior": "0x000145",
+        "sweep": "0x00012f"
+      },
+      {
+        "display": 32,
+        "prior": "0x00015d",
+        "sweep": "0x000176"
+      }
+    ],
+    "interpretation": "The current same-label sweep is not safe as an exact lookup; possible capture alignment errors. Different handler/coefficients exclude blind direct reuse; common underlying math not excluded."
+  },
+  "delay_time": {
+    "candidate": "((30*t_ms+9)*256)",
+    "checks": [
+      {
+        "control": "dly_time_l",
+        "display": "DLY TIME L=301  R=300",
+        "gpr": "0x34",
+        "actual": "0x234f00",
+        "predicted": "0x234f00",
+        "match": true
+      },
+      {
+        "control": "dly_time_l",
+        "display": "DLY TIME L=300  R=300",
+        "gpr": "0x34",
+        "actual": "0x233100",
+        "predicted": "0x233100",
+        "match": true
+      },
+      {
+        "control": "dly_time_r",
+        "display": "DLY TIME L=300  R=301",
+        "gpr": "0x47",
+        "actual": "0x234f00",
+        "predicted": "0x234f00",
+        "match": true
+      },
+      {
+        "control": "dly_time_r",
+        "display": "DLY TIME L=300  R=300",
+        "gpr": "0x47",
+        "actual": "0x233100",
+        "predicted": "0x233100",
+        "match": true
+      },
+      {
+        "control": "echo_time_l",
+        "display": "ECHOTIME L=301  R=300",
+        "gpr": "0x4a",
+        "actual": "0x234f00",
+        "predicted": "0x234f00",
+        "match": true
+      },
+      {
+        "control": "echo_time_l",
+        "display": "ECHOTIME L=300  R=300",
+        "gpr": "0x4a",
+        "actual": "0x233100",
+        "predicted": "0x233100",
+        "match": true
+      },
+      {
+        "control": "echo_time_r",
+        "display": "ECHOTIME L=300  R=301",
+        "gpr": "0x4b",
+        "actual": "0x234f00",
+        "predicted": "0x234f00",
+        "match": true
+      },
+      {
+        "control": "echo_time_r",
+        "display": "ECHOTIME L=300  R=300",
+        "gpr": "0x4b",
+        "actual": "0x233100",
+        "predicted": "0x233100",
+        "match": true
+      }
+    ],
+    "scope": "Four destinations, two captured values each; not full-domain or all variations. Verify isolated endpoints and raw handler operands/addend."
+  },
+  "signed_feedback": {
+    "candidate": "(display_signed*65536)&0xffffff",
+    "checks": [
+      {
+        "control": "delay_feedback",
+        "display": "DELAY FEEDBACK=+1",
+        "gpr": "0x89",
+        "actual": "0x010000",
+        "predicted": "0x010000",
+        "match": true
+      },
+      {
+        "control": "delay_feedback",
+        "display": "DELAY FEEDBACK=+0",
+        "gpr": "0x89",
+        "actual": "0x000000",
+        "predicted": "0x000000",
+        "match": true
+      },
+      {
+        "control": "flange_feedback",
+        "display": "FLANGE FEEDBACK=-34",
+        "gpr": "0x96",
+        "actual": "0xd40000",
+        "predicted": "0xde0000",
+        "match": false
+      },
+      {
+        "control": "flange_feedback",
+        "display": "FLANGE FEEDBACK=-35",
+        "gpr": "0x96",
+        "actual": "0xd30000",
+        "predicted": "0xdd0000",
+        "match": false
+      }
+    ],
+    "scope": "Only captured signed points; ROM10 selector-01 direction effects caution against equating displayed and raw values across entire range."
+  },
+  "bus2_mix": {
+    "candidate": "0x7fff00, (99-display)*0x20000 in observed high-mix region only",
+    "checks": [
+      {
+        "control": "bus2_mix",
+        "display": "BUS2 MIX=91",
+        "gpr": "0x7a",
+        "actual": "0x7fff00",
+        "predicted": "0x7fff00",
+        "match": true
+      },
+      {
+        "control": "bus2_mix",
+        "display": "BUS2 MIX=91",
+        "gpr": "0x7b",
+        "actual": "0x100000",
+        "predicted": "0x100000",
+        "match": true
+      },
+      {
+        "control": "bus2_mix",
+        "display": "BUS2 MIX=90",
+        "gpr": "0x7a",
+        "actual": "0x7fff00",
+        "predicted": "0x7fff00",
+        "match": true
+      },
+      {
+        "control": "bus2_mix",
+        "display": "BUS2 MIX=90",
+        "gpr": "0x7b",
+        "actual": "0x120000",
+        "predicted": "0x120000",
+        "match": true
+      }
+    ],
+    "scope": "Two high-end observations only; not valid as a full-domain formula. Reuse ROM10 selector 0x0e table if same operation data and raw input are confirmed."
+  },
+  "bass_pair": {
+    "candidate": "GPR58 = (-GPR57)&0xffffff",
+    "checks": [
+      {
+        "rom": 49,
+        "step": 0,
+        "positive": "0x7d5e06",
+        "negative": "0x82a1fa",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 49,
+        "step": 1,
+        "positive": "0x7d574a",
+        "negative": "0x82a8b6",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 49,
+        "step": 2,
+        "positive": "0x7d5e06",
+        "negative": "0x82a1fa",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 42,
+        "step": 0,
+        "positive": "0x7abc70",
+        "negative": "0x854390",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 42,
+        "step": 1,
+        "positive": "0x7ab5b4",
+        "negative": "0x854a4c",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 42,
+        "step": 2,
+        "positive": "0x7abc70",
+        "negative": "0x854390",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 33,
+        "step": 0,
+        "positive": "0x7cd74f",
+        "negative": "0x8328b1",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 33,
+        "step": 1,
+        "positive": "0x7cd092",
+        "negative": "0x832f6e",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 33,
+        "step": 2,
+        "positive": "0x7cd74f",
+        "negative": "0x8328b1",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 34,
+        "step": 0,
+        "positive": "0x7abc70",
+        "negative": "0x854390",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 34,
+        "step": 1,
+        "positive": "0x7ab5b4",
+        "negative": "0x854a4c",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 34,
+        "step": 2,
+        "positive": "0x7abc70",
+        "negative": "0x854390",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 35,
+        "step": 0,
+        "positive": "0x732964",
+        "negative": "0x8cd69c",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 35,
+        "step": 1,
+        "positive": "0x7322fe",
+        "negative": "0x8cdd02",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 35,
+        "step": 2,
+        "positive": "0x732964",
+        "negative": "0x8cd69c",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 36,
+        "step": 0,
+        "positive": "0x7aeb97",
+        "negative": "0x851469",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 36,
+        "step": 1,
+        "positive": "0x7ae4da",
+        "negative": "0x851b26",
+        "sum_mod24": 0
+      },
+      {
+        "rom": 36,
+        "step": 2,
+        "positive": "0x7aeb97",
+        "negative": "0x851469",
+        "sum_mod24": 0
+      }
+    ],
+    "scope": "All captured points across six ROMs, not a complete frequency curve."
+  },
+  "local_requests": [
+    "Reprocess existing ROM35 rate sweep by actual panel edit transaction, matching display-before/after and handler dispatch to requested/committed GPR90; retain direction and unmatched rows, no new full sweep.",
+    "Extract selector09 ROM35 rate operation descriptor, raw index, helper address, table address and numerical output for rate 0,1,30,31,32,98,99; only run targeted captures for missing values.",
+    "For selector07 delay/echo test existing capture or isolated minimum/default/maximum raw input, operation-stream addend, emitted words and register destinations.",
+    "Export ROM35 selector01 raw signed operands at negative endpoint, -1, 0, +1, positive endpoint and direction restore; no audio needed.",
+    "Export selector09 bass frequency descriptor/table address and raw index inputs at shared anchor frequencies; retain direction and both ordered writes."
+  ]
+}
