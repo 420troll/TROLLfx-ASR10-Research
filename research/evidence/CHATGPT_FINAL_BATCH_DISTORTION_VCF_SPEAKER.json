@@ -1,0 +1,4170 @@
+{
+  "schema": "trollfx-final-batch-distortion-vcf-speaker-audit-v1",
+  "source_ref": "496c0dc",
+  "sources": {
+    "gain": "db1498b",
+    "eq": "408a2b3",
+    "q": "73884c5"
+  },
+  "summary": {
+    "nonlinear_gain": {
+      "rows": 20,
+      "matched": 20,
+      "unresolved": 0,
+      "distinct": 20
+    },
+    "scalar": {
+      "rows": 18,
+      "matched": 18,
+      "unresolved": 0,
+      "distinct": 18
+    },
+    "feedback": {
+      "rows": 4,
+      "matched": 2,
+      "unresolved": 0,
+      "distinct": 4
+    },
+    "vcf_q_low_candidate": {
+      "rows": 2,
+      "matched": 2,
+      "unresolved": 0,
+      "distinct": 2
+    },
+    "vcf_q_upper_candidate": {
+      "rows": 2,
+      "matched": 2,
+      "unresolved": 0,
+      "distinct": 2
+    },
+    "envelope_time": {
+      "rows": 4,
+      "matched": 4,
+      "unresolved": 0,
+      "distinct": 4
+    },
+    "pre_eq_hp": {
+      "rows": 2,
+      "matched": 0,
+      "unresolved": 2,
+      "distinct": 2
+    },
+    "signed_db_gain": {
+      "rows": 12,
+      "matched": 12,
+      "unresolved": 0,
+      "distinct": 12
+    },
+    "mid_eq": {
+      "rows": 6,
+      "matched": 6,
+      "unresolved": 0,
+      "distinct": 6
+    },
+    "eq_q": {
+      "rows": 6,
+      "matched": 6,
+      "unresolved": 0,
+      "distinct": 6
+    }
+  },
+  "background_summary": {
+    "12": {
+      "transactions": 10,
+      "periodic_writes": 60,
+      "distinct_values": 13,
+      "changed_writes": 12
+    },
+    "13": {
+      "transactions": 23,
+      "periodic_writes": 138,
+      "distinct_values": 2,
+      "changed_writes": 0
+    }
+  },
+  "families": {
+    "nonlinear_gain": "Reuse original 128 word nonlinear table. Raw inversion exact; display aliases (e.g. threshold 86 raw111) require retaining state; no re-extraction.",
+    "scalar": "Signed/unsigned byte shifted16. Raw inferred from emitted coefficient; display bias and full domain not proven.",
+    "feedback": "ROM11/13 SYSTEM FEEDBACK signed displayed value<<13, matches observed -1/0/+1 only.",
+    "vcf_q_low_candidate": "ROM12 Q4/5=floor(32767/Q)<<8. NOT shared parametric EQ Q; no full domain or extrapolation.",
+    "vcf_q_upper_candidate": "ROM27 post VCF Q21/22=floor(8388607/(Q-18)). Two anchors only, unknown lower/upper regime and continuity. Do not apply to full 1..25 domain.",
+    "envelope_time": "Reuse near-unity dynamics timing law at captured points.",
+    "pre_eq_hp": "ROM27 0Hz 0x7fff9c (same as first bass table node), 1Hz 0x7ff104; table association not established.",
+    "periodic": "ROM12 GPR85 cutoff target write followed by intermediate coefficients; ROM13 GPR91 wah range static target plus repeated updates. Preserve ordering and changed values; actual firmware modulation algorithm not established."
+  },
+  "observations": [
+    {
+      "rom": 11,
+      "control": "COMPRESSOR THRESHLD",
+      "display": 87,
+      "panel": "COMPRESSOR THRESHLD=87",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 112,
+      "display_candidate": 87,
+      "writes": [
+        {
+          "reg": "0x89",
+          "value": 5447424,
+          "old": 5142784,
+          "changed": true,
+          "dsp": "0x1c"
+        }
+      ],
+      "predicted": [
+        5447424
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 22
+    },
+    {
+      "rom": 11,
+      "control": "COMPRESSOR THRESHLD",
+      "display": 86,
+      "panel": "COMPRESSOR THRESHLD=86",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 111,
+      "display_candidate": 86,
+      "writes": [
+        {
+          "reg": "0x89",
+          "value": 5292800,
+          "old": 5447424,
+          "changed": true,
+          "dsp": "0x1c"
+        }
+      ],
+      "predicted": [
+        5292800
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 23
+    },
+    {
+      "rom": 11,
+      "control": "DIST GAIN IN",
+      "display": 76,
+      "panel": "DIST GAIN IN=76 OUT=33",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 97,
+      "display_candidate": 76,
+      "writes": [
+        {
+          "reg": "0x8f",
+          "value": 3537408,
+          "old": 3437056,
+          "changed": true,
+          "dsp": "0x2e"
+        }
+      ],
+      "predicted": [
+        3537408
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 24
+    },
+    {
+      "rom": 11,
+      "control": "DIST GAIN IN",
+      "display": 75,
+      "panel": "DIST GAIN IN=75 OUT=33",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 96,
+      "display_candidate": 75,
+      "writes": [
+        {
+          "reg": "0x8f",
+          "value": 3437056,
+          "old": 3537408,
+          "changed": true,
+          "dsp": "0x2e"
+        }
+      ],
+      "predicted": [
+        3437056
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 25
+    },
+    {
+      "rom": 11,
+      "control": "OUT",
+      "display": 34,
+      "panel": "DIST GAIN IN=75 OUT=34",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 44,
+      "display_candidate": 34,
+      "writes": [
+        {
+          "reg": "0x99",
+          "value": 432640,
+          "old": 385536,
+          "changed": true,
+          "dsp": "0x33"
+        }
+      ],
+      "predicted": [
+        432640
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 26
+    },
+    {
+      "rom": 11,
+      "control": "OUT",
+      "display": 33,
+      "panel": "DIST GAIN IN=75 OUT=33",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 43,
+      "display_candidate": 33,
+      "writes": [
+        {
+          "reg": "0x99",
+          "value": 408576,
+          "old": 432640,
+          "changed": true,
+          "dsp": "0x33"
+        }
+      ],
+      "predicted": [
+        408576
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 27
+    },
+    {
+      "rom": 11,
+      "control": "DIST LPF",
+      "display": 83,
+      "panel": "DIST LPF=83 HPF=1",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 106,
+      "display_candidate": 83,
+      "writes": [
+        {
+          "reg": "0x92",
+          "value": 6946816,
+          "old": 6881280,
+          "changed": true,
+          "dsp": "0x3e"
+        }
+      ],
+      "predicted": [
+        6946816
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 28
+    },
+    {
+      "rom": 11,
+      "control": "DIST LPF",
+      "display": 82,
+      "panel": "DIST LPF=82 HPF=1",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 105,
+      "display_candidate": 82,
+      "writes": [
+        {
+          "reg": "0x92",
+          "value": 6881280,
+          "old": 6946816,
+          "changed": true,
+          "dsp": "0x3e"
+        }
+      ],
+      "predicted": [
+        6881280
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 29
+    },
+    {
+      "rom": 11,
+      "control": "HPF",
+      "display": 2,
+      "panel": "DIST LPF=82 HPF=2",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 3,
+      "display_candidate": 2,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 196608,
+          "old": 65536,
+          "changed": true,
+          "dsp": "0x40"
+        }
+      ],
+      "predicted": [
+        196608
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 30
+    },
+    {
+      "rom": 11,
+      "control": "HPF",
+      "display": 1,
+      "panel": "DIST LPF=82 HPF=1",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 2,
+      "display_candidate": 1,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 131072,
+          "old": 196608,
+          "changed": true,
+          "dsp": "0x40"
+        }
+      ],
+      "predicted": [
+        131072
+      ],
+      "match": true,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 31
+    },
+    {
+      "rom": 11,
+      "control": "SYSTEM FEEDBACK",
+      "display": 0,
+      "panel": "SYSTEM FEEDBACK=+0",
+      "selector": "0x0c",
+      "family": "feedback",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x86",
+          "value": 0,
+          "old": 16760832,
+          "changed": true,
+          "dsp": "0x27"
+        },
+        {
+          "reg": "0x86",
+          "value": 16769024,
+          "old": 0,
+          "changed": true,
+          "dsp": "0x27"
+        },
+        {
+          "reg": "0x86",
+          "value": 0,
+          "old": 16769024,
+          "changed": true,
+          "dsp": "0x27"
+        }
+      ],
+      "predicted": [
+        0
+      ],
+      "match": false,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 34
+    },
+    {
+      "rom": 11,
+      "control": "SYSTEM FEEDBACK",
+      "display": -1,
+      "panel": "SYSTEM FEEDBACK=-1",
+      "selector": "0x0c",
+      "family": "feedback",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x86",
+          "value": 16769024,
+          "old": 0,
+          "changed": true,
+          "dsp": "0x27"
+        },
+        {
+          "reg": "0x86",
+          "value": 16769024,
+          "old": 16769024,
+          "changed": false,
+          "dsp": "0x27"
+        }
+      ],
+      "predicted": [
+        16769024
+      ],
+      "match": false,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 35
+    },
+    {
+      "rom": 12,
+      "control": "DIST GAIN IN",
+      "display": 81,
+      "panel": "DIST GAIN IN=81 OUT=29",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 104,
+      "display_candidate": 81,
+      "writes": [
+        {
+          "reg": "0x05",
+          "value": 4326912,
+          "old": 4204288,
+          "changed": true,
+          "dsp": "0x05"
+        }
+      ],
+      "predicted": [
+        4326912
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 26
+    },
+    {
+      "rom": 12,
+      "control": "DIST GAIN IN",
+      "display": 80,
+      "panel": "DIST GAIN IN=80 OUT=29",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 103,
+      "display_candidate": 80,
+      "writes": [
+        {
+          "reg": "0x05",
+          "value": 4204288,
+          "old": 4326912,
+          "changed": true,
+          "dsp": "0x05"
+        }
+      ],
+      "predicted": [
+        4204288
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 27
+    },
+    {
+      "rom": 12,
+      "control": "OUT",
+      "display": 30,
+      "panel": "DIST GAIN IN=80 OUT=30",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 39,
+      "display_candidate": 30,
+      "writes": [
+        {
+          "reg": "0x06",
+          "value": 324608,
+          "old": 306432,
+          "changed": true,
+          "dsp": "0x06"
+        }
+      ],
+      "predicted": [
+        324608
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 28
+    },
+    {
+      "rom": 12,
+      "control": "OUT",
+      "display": 29,
+      "panel": "DIST GAIN IN=80 OUT=29",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 38,
+      "display_candidate": 29,
+      "writes": [
+        {
+          "reg": "0x06",
+          "value": 306432,
+          "old": 324608,
+          "changed": true,
+          "dsp": "0x06"
+        }
+      ],
+      "predicted": [
+        306432
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 29
+    },
+    {
+      "rom": 12,
+      "control": "DIST FILTER FC",
+      "display": 19,
+      "panel": "DIST FILTER FC=19 Q=4",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 24,
+      "display_candidate": 19,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1572864,
+          "old": 1507325,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ],
+      "predicted": [
+        1572864
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 30
+    },
+    {
+      "rom": 12,
+      "control": "DIST FILTER FC",
+      "display": 18,
+      "panel": "DIST FILTER FC=18 Q=4",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 23,
+      "display_candidate": 18,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507328,
+          "old": 1572774,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ],
+      "predicted": [
+        1507328
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 31
+    },
+    {
+      "rom": 12,
+      "control": "Q",
+      "display": 5,
+      "panel": "DIST FILTER FC=18 Q=5",
+      "selector": "0x09",
+      "family": "vcf_q_low_candidate",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x00",
+          "value": 1677568,
+          "old": 2096896,
+          "changed": true,
+          "dsp": "0x00"
+        }
+      ],
+      "predicted": [
+        1677568
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 32
+    },
+    {
+      "rom": 12,
+      "control": "Q",
+      "display": 4,
+      "panel": "DIST FILTER FC=18 Q=4",
+      "selector": "0x09",
+      "family": "vcf_q_low_candidate",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x00",
+          "value": 2096896,
+          "old": 1677568,
+          "changed": true,
+          "dsp": "0x00"
+        }
+      ],
+      "predicted": [
+        2096896
+      ],
+      "match": true,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-12/slot-12-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 33
+    },
+    {
+      "rom": 13,
+      "control": "COMPRESSOR THRESHLD",
+      "display": 85,
+      "panel": "COMPRESSOR THRESHLD=85",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 109,
+      "display_candidate": 85,
+      "writes": [
+        {
+          "reg": "0x89",
+          "value": 4996864,
+          "old": 4855040,
+          "changed": true,
+          "dsp": "0x1f"
+        }
+      ],
+      "predicted": [
+        4996864
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 21
+    },
+    {
+      "rom": 13,
+      "control": "COMPRESSOR THRESHLD",
+      "display": 84,
+      "panel": "COMPRESSOR THRESHLD=84",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 108,
+      "display_candidate": 84,
+      "writes": [
+        {
+          "reg": "0x89",
+          "value": 4855040,
+          "old": 4996864,
+          "changed": true,
+          "dsp": "0x1f"
+        }
+      ],
+      "predicted": [
+        4855040
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 22
+    },
+    {
+      "rom": 13,
+      "control": "DIST GAIN IN",
+      "display": 88,
+      "panel": "DIST GAIN IN=88 OUT=31",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 113,
+      "display_candidate": 88,
+      "writes": [
+        {
+          "reg": "0x8f",
+          "value": 5606400,
+          "old": 5447424,
+          "changed": true,
+          "dsp": "0x31"
+        }
+      ],
+      "predicted": [
+        5606400
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 23
+    },
+    {
+      "rom": 13,
+      "control": "DIST GAIN IN",
+      "display": 87,
+      "panel": "DIST GAIN IN=87 OUT=31",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 112,
+      "display_candidate": 87,
+      "writes": [
+        {
+          "reg": "0x8f",
+          "value": 5447424,
+          "old": 5606400,
+          "changed": true,
+          "dsp": "0x31"
+        }
+      ],
+      "predicted": [
+        5447424
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 24
+    },
+    {
+      "rom": 13,
+      "control": "OUT",
+      "display": 32,
+      "panel": "DIST GAIN IN=87 OUT=32",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 41,
+      "display_candidate": 32,
+      "writes": [
+        {
+          "reg": "0x99",
+          "value": 364032,
+          "old": 343808,
+          "changed": true,
+          "dsp": "0x36"
+        }
+      ],
+      "predicted": [
+        364032
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 25
+    },
+    {
+      "rom": 13,
+      "control": "OUT",
+      "display": 31,
+      "panel": "DIST GAIN IN=87 OUT=31",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 40,
+      "display_candidate": 31,
+      "writes": [
+        {
+          "reg": "0x99",
+          "value": 343808,
+          "old": 364032,
+          "changed": true,
+          "dsp": "0x36"
+        }
+      ],
+      "predicted": [
+        343808
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 26
+    },
+    {
+      "rom": 13,
+      "control": "WAH CENTER",
+      "display": 1,
+      "panel": "WAH CENTER=1",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 1,
+      "display_candidate": 1,
+      "writes": [
+        {
+          "reg": "0x90",
+          "value": 65536,
+          "old": 0,
+          "changed": true,
+          "dsp": "0x36"
+        }
+      ],
+      "predicted": [
+        65536
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 27
+    },
+    {
+      "rom": 13,
+      "control": "WAH CENTER",
+      "display": 0,
+      "panel": "WAH CENTER=0",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 0,
+      "display_candidate": 0,
+      "writes": [
+        {
+          "reg": "0x90",
+          "value": 0,
+          "old": 65536,
+          "changed": true,
+          "dsp": "0x36"
+        }
+      ],
+      "predicted": [
+        0
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 28
+    },
+    {
+      "rom": 13,
+      "control": "WAH RANGE",
+      "display": 51,
+      "panel": "WAH RANGE=+51",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 65,
+      "display_candidate": 51,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4194304,
+          "changed": true,
+          "dsp": "0x37"
+        }
+      ],
+      "predicted": [
+        4259840
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 29
+    },
+    {
+      "rom": 13,
+      "control": "WAH RANGE",
+      "display": 50,
+      "panel": "WAH RANGE=+50",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 64,
+      "display_candidate": 50,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4259840,
+          "changed": true,
+          "dsp": "0x37"
+        }
+      ],
+      "predicted": [
+        4194304
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 30
+    },
+    {
+      "rom": 13,
+      "control": "SYSTEM FEEDBACK",
+      "display": 1,
+      "panel": "SYSTEM FEEDBACK=+1",
+      "selector": "0x0c",
+      "family": "feedback",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x86",
+          "value": 8192,
+          "old": 0,
+          "changed": true,
+          "dsp": "0x2a"
+        }
+      ],
+      "predicted": [
+        8192
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 19,
+      "dispatch": 31
+    },
+    {
+      "rom": 13,
+      "control": "SYSTEM FEEDBACK",
+      "display": 0,
+      "panel": "SYSTEM FEEDBACK=+0",
+      "selector": "0x0c",
+      "family": "feedback",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x86",
+          "value": 0,
+          "old": 8192,
+          "changed": true,
+          "dsp": "0x2a"
+        }
+      ],
+      "predicted": [
+        0
+      ],
+      "match": true,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-13/slot-13-variation-1-transactions.json",
+      "transaction": 20,
+      "dispatch": 32
+    },
+    {
+      "rom": 27,
+      "control": "DIST LEVEL IN",
+      "display": 1,
+      "panel": "DIST LEVEL IN=1",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 1,
+      "display_candidate": 1,
+      "writes": [
+        {
+          "reg": "0xa2",
+          "value": 2816,
+          "old": 0,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ],
+      "predicted": [
+        2816
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 29
+    },
+    {
+      "rom": 27,
+      "control": "DIST LEVEL IN",
+      "display": 0,
+      "panel": "DIST LEVEL IN=0",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 0,
+      "display_candidate": 0,
+      "writes": [
+        {
+          "reg": "0xa2",
+          "value": 0,
+          "old": 2816,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ],
+      "predicted": [
+        0
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 30
+    },
+    {
+      "rom": 27,
+      "control": "DIST LEVEL OUT",
+      "display": 91,
+      "panel": "DIST LEVEL OUT=91",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 117,
+      "display_candidate": 91,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 6290432,
+          "old": 6112000,
+          "changed": true,
+          "dsp": "0x1b"
+        }
+      ],
+      "predicted": [
+        6290432
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 31
+    },
+    {
+      "rom": 27,
+      "control": "DIST LEVEL OUT",
+      "display": 90,
+      "panel": "DIST LEVEL OUT=90",
+      "selector": "0x10",
+      "family": "nonlinear_gain",
+      "inferred_raw": 116,
+      "display_candidate": 90,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 6112000,
+          "old": 6290432,
+          "changed": true,
+          "dsp": "0x1b"
+        }
+      ],
+      "predicted": [
+        6112000
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 32
+    },
+    {
+      "rom": 27,
+      "control": "PRE-DIST VCF FC",
+      "display": 2,
+      "panel": "PRE-DIST VCF FC=2",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 2,
+      "display_candidate": 1,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 131072,
+          "old": 65536,
+          "changed": true,
+          "dsp": "0x36"
+        }
+      ],
+      "predicted": [
+        131072
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 33
+    },
+    {
+      "rom": 27,
+      "control": "PRE-DIST VCF FC",
+      "display": 1,
+      "panel": "PRE-DIST VCF FC=1",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 1,
+      "display_candidate": 1,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 65536,
+          "old": 131072,
+          "changed": true,
+          "dsp": "0x36"
+        }
+      ],
+      "predicted": [
+        65536
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 34
+    },
+    {
+      "rom": 27,
+      "control": "PRE-DIST ENV FOL",
+      "display": 27,
+      "panel": "PRE-DIST ENV FOL=+27",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 35,
+      "display_candidate": 27,
+      "writes": [
+        {
+          "reg": "0xa4",
+          "value": 2293760,
+          "old": 2228224,
+          "changed": true,
+          "dsp": "0x37"
+        }
+      ],
+      "predicted": [
+        2293760
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 36
+    },
+    {
+      "rom": 27,
+      "control": "PRE-DIST ENV FOL",
+      "display": 26,
+      "panel": "PRE-DIST ENV FOL=+26",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 34,
+      "display_candidate": 26,
+      "writes": [
+        {
+          "reg": "0xa4",
+          "value": 2228224,
+          "old": 2293760,
+          "changed": true,
+          "dsp": "0x37"
+        }
+      ],
+      "predicted": [
+        2228224
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 37
+    },
+    {
+      "rom": 27,
+      "control": "POST-DIST VCF FC",
+      "display": 2,
+      "panel": "POST-DIST VCF FC=2",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 2,
+      "display_candidate": 1,
+      "writes": [
+        {
+          "reg": "0xb0",
+          "value": 131072,
+          "old": 65536,
+          "changed": true,
+          "dsp": "0x3d"
+        }
+      ],
+      "predicted": [
+        131072
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 38
+    },
+    {
+      "rom": 27,
+      "control": "POST-DIST VCF FC",
+      "display": 1,
+      "panel": "POST-DIST VCF FC=1",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 1,
+      "display_candidate": 1,
+      "writes": [
+        {
+          "reg": "0xb0",
+          "value": 65536,
+          "old": 131072,
+          "changed": true,
+          "dsp": "0x3d"
+        }
+      ],
+      "predicted": [
+        65536
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 39
+    },
+    {
+      "rom": 27,
+      "control": "POST-DIST VCF Q",
+      "display": 22,
+      "panel": "POST-DIST VCF Q=22",
+      "selector": "0x09",
+      "family": "vcf_q_upper_candidate",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0xb1",
+          "value": 2097151,
+          "old": 2796202,
+          "changed": true,
+          "dsp": "0x25"
+        }
+      ],
+      "predicted": [
+        2097151
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 40
+    },
+    {
+      "rom": 27,
+      "control": "POST-DIST VCF Q",
+      "display": 21,
+      "panel": "POST-DIST VCF Q=21",
+      "selector": "0x09",
+      "family": "vcf_q_upper_candidate",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0xb1",
+          "value": 2796202,
+          "old": 2097151,
+          "changed": true,
+          "dsp": "0x25"
+        }
+      ],
+      "predicted": [
+        2796202
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 41
+    },
+    {
+      "rom": 27,
+      "control": "POST-DIST ENV FOL",
+      "display": 79,
+      "panel": "POST-DIST ENV FOL=+79",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 101,
+      "display_candidate": 79,
+      "writes": [
+        {
+          "reg": "0xb4",
+          "value": 6619136,
+          "old": 6553600,
+          "changed": true,
+          "dsp": "0x3e"
+        }
+      ],
+      "predicted": [
+        6619136
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 42
+    },
+    {
+      "rom": 27,
+      "control": "POST-DIST ENV FOL",
+      "display": 78,
+      "panel": "POST-DIST ENV FOL=+78",
+      "selector": "0x01",
+      "family": "scalar",
+      "inferred_raw": 100,
+      "display_candidate": 78,
+      "writes": [
+        {
+          "reg": "0xb4",
+          "value": 6553600,
+          "old": 6619136,
+          "changed": true,
+          "dsp": "0x3e"
+        }
+      ],
+      "predicted": [
+        6553600
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 43
+    },
+    {
+      "rom": 27,
+      "control": "ATTACK",
+      "display": 20,
+      "panel": "ATTACK= 20 MSEC",
+      "selector": "0x09",
+      "family": "envelope_time",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x8c",
+          "value": 8374558,
+          "old": 8369875,
+          "changed": true,
+          "dsp": "0x30"
+        }
+      ],
+      "predicted": [
+        8374558
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 19,
+      "dispatch": 44
+    },
+    {
+      "rom": 27,
+      "control": "ATTACK",
+      "display": 15,
+      "panel": "ATTACK= 15 MSEC",
+      "selector": "0x09",
+      "family": "envelope_time",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x8c",
+          "value": 8369875,
+          "old": 8374558,
+          "changed": true,
+          "dsp": "0x30"
+        }
+      ],
+      "predicted": [
+        8369875
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 20,
+      "dispatch": 45
+    },
+    {
+      "rom": 27,
+      "control": "RELEASE",
+      "display": 100,
+      "panel": "RELEASE=100 MSEC",
+      "selector": "0x09",
+      "family": "envelope_time",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x8d",
+          "value": 8385798,
+          "old": 8385486,
+          "changed": true,
+          "dsp": "0x2e"
+        }
+      ],
+      "predicted": [
+        8385798
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 46
+    },
+    {
+      "rom": 27,
+      "control": "RELEASE",
+      "display": 90,
+      "panel": "RELEASE= 90 MSEC",
+      "selector": "0x09",
+      "family": "envelope_time",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x8d",
+          "value": 8385486,
+          "old": 8385798,
+          "changed": true,
+          "dsp": "0x2e"
+        }
+      ],
+      "predicted": [
+        8385486
+      ],
+      "match": true,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 47
+    },
+    {
+      "rom": 27,
+      "control": "PRE-EQ HP FC",
+      "display": 1,
+      "panel": "PRE-EQ HP FC=1",
+      "selector": "0x09",
+      "family": "pre_eq_hp",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x9c",
+          "value": 8384772,
+          "old": 8388508,
+          "changed": true,
+          "dsp": "0x07"
+        }
+      ],
+      "predicted": null,
+      "match": null,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 49
+    },
+    {
+      "rom": 27,
+      "control": "PRE-EQ HP FC",
+      "display": 0,
+      "panel": "PRE-EQ HP FC=0",
+      "selector": "0x09",
+      "family": "pre_eq_hp",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x9c",
+          "value": 8388508,
+          "old": 8384772,
+          "changed": true,
+          "dsp": "0x07"
+        }
+      ],
+      "predicted": null,
+      "match": null,
+      "source_blob": "8b26856ccc91d837b50bdd32ef448878c3d27b46",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-27/slot-27-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 50
+    },
+    {
+      "rom": 31,
+      "control": "OUTPUT GAIN",
+      "display": 17,
+      "panel": "OUTPUT GAIN=+17",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x90",
+          "value": 233472,
+          "old": 208128,
+          "changed": true,
+          "dsp": "0x4b"
+        }
+      ],
+      "predicted": [
+        233472
+      ],
+      "match": true,
+      "source_blob": "19c7dfde3d03eb52c61201b56037dcb213644adb",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-31/slot-31-variation-1-transactions.json",
+      "transaction": 1,
+      "dispatch": 14
+    },
+    {
+      "rom": 31,
+      "control": "OUTPUT GAIN",
+      "display": 16,
+      "panel": "OUTPUT GAIN=+16",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x90",
+          "value": 208128,
+          "old": 233472,
+          "changed": true,
+          "dsp": "0x4b"
+        }
+      ],
+      "predicted": [
+        208128
+      ],
+      "match": true,
+      "source_blob": "19c7dfde3d03eb52c61201b56037dcb213644adb",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-31/slot-31-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 15
+    },
+    {
+      "rom": 32,
+      "control": "MID1 FC",
+      "display": 101,
+      "panel": "MID1 FC=101  GAIN=+2",
+      "selector": "0x09",
+      "family": "mid_eq",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8393440,
+          "old": 8393392,
+          "changed": true,
+          "dsp": "0x10"
+        },
+        {
+          "reg": "0x5c",
+          "value": 8383776,
+          "old": 8383824,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ],
+      "predicted": [
+        8393440,
+        8383776
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 25
+    },
+    {
+      "rom": 32,
+      "control": "MID1 FC",
+      "display": 100,
+      "panel": "MID1 FC=100  GAIN=+2",
+      "selector": "0x09",
+      "family": "mid_eq",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8393392,
+          "old": 8393440,
+          "changed": true,
+          "dsp": "0x10"
+        },
+        {
+          "reg": "0x5c",
+          "value": 8383824,
+          "old": 8383776,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ],
+      "predicted": [
+        8393392,
+        8383824
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 26
+    },
+    {
+      "rom": 32,
+      "control": "GAIN",
+      "display": 3,
+      "panel": "MID1 FC=100  GAIN=+3",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x59",
+          "value": 46336,
+          "old": 41216,
+          "changed": true,
+          "dsp": "0x16"
+        },
+        {
+          "reg": "0x5a",
+          "value": 16730880,
+          "old": 16736000,
+          "changed": true,
+          "dsp": "0x17"
+        }
+      ],
+      "predicted": [
+        46336,
+        16730880
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 27
+    },
+    {
+      "rom": 32,
+      "control": "GAIN",
+      "display": 2,
+      "panel": "MID1 FC=100  GAIN=+2",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x59",
+          "value": 41216,
+          "old": 46336,
+          "changed": true,
+          "dsp": "0x16"
+        },
+        {
+          "reg": "0x5a",
+          "value": 16736000,
+          "old": 16730880,
+          "changed": true,
+          "dsp": "0x17"
+        }
+      ],
+      "predicted": [
+        41216,
+        16736000
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 28
+    },
+    {
+      "rom": 32,
+      "control": "MID1 Q",
+      "display": 9,
+      "panel": "MID1 Q=9",
+      "selector": "0x09",
+      "family": "eq_q",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 7995392,
+          "old": 7864320,
+          "changed": true,
+          "dsp": "0x14"
+        },
+        {
+          "reg": "0x5e",
+          "value": 8781824,
+          "old": 8912896,
+          "changed": true,
+          "dsp": "0x13"
+        }
+      ],
+      "predicted": [
+        7995392,
+        8781824
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 29
+    },
+    {
+      "rom": 32,
+      "control": "MID1 Q",
+      "display": 8,
+      "panel": "MID1 Q=8",
+      "selector": "0x09",
+      "family": "eq_q",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x5d",
+          "value": 7864320,
+          "old": 7995392,
+          "changed": true,
+          "dsp": "0x14"
+        },
+        {
+          "reg": "0x5e",
+          "value": 8912896,
+          "old": 8781824,
+          "changed": true,
+          "dsp": "0x13"
+        }
+      ],
+      "predicted": [
+        7864320,
+        8912896
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 30
+    },
+    {
+      "rom": 32,
+      "control": "MID2 FC",
+      "display": 771,
+      "panel": "MID2 FC=771  GAIN=-32",
+      "selector": "0x09",
+      "family": "mid_eq",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8499625,
+          "old": 8499292,
+          "changed": true,
+          "dsp": "0x19"
+        },
+        {
+          "reg": "0x62",
+          "value": 8277591,
+          "old": 8277924,
+          "changed": true,
+          "dsp": "0x18"
+        }
+      ],
+      "predicted": [
+        8499625,
+        8277591
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 31
+    },
+    {
+      "rom": 32,
+      "control": "MID2 FC",
+      "display": 770,
+      "panel": "MID2 FC=770  GAIN=-32",
+      "selector": "0x09",
+      "family": "mid_eq",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8499292,
+          "old": 8499625,
+          "changed": true,
+          "dsp": "0x19"
+        },
+        {
+          "reg": "0x62",
+          "value": 8277924,
+          "old": 8277591,
+          "changed": true,
+          "dsp": "0x18"
+        }
+      ],
+      "predicted": [
+        8499292,
+        8277924
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 32
+    },
+    {
+      "rom": 32,
+      "control": "GAIN",
+      "display": -31,
+      "panel": "MID2 FC=770  GAIN=-31",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x5f",
+          "value": 912,
+          "old": 813,
+          "changed": true,
+          "dsp": "0x1f"
+        },
+        {
+          "reg": "0x60",
+          "value": 16776304,
+          "old": 16776403,
+          "changed": true,
+          "dsp": "0x20"
+        }
+      ],
+      "predicted": [
+        912,
+        16776304
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 33
+    },
+    {
+      "rom": 32,
+      "control": "GAIN",
+      "display": -32,
+      "panel": "MID2 FC=770  GAIN=-32",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x5f",
+          "value": 813,
+          "old": 912,
+          "changed": true,
+          "dsp": "0x1f"
+        },
+        {
+          "reg": "0x60",
+          "value": 16776403,
+          "old": 16776304,
+          "changed": true,
+          "dsp": "0x20"
+        }
+      ],
+      "predicted": [
+        813,
+        16776403
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 34
+    },
+    {
+      "rom": 32,
+      "control": "MID2 Q",
+      "display": 11,
+      "panel": "MID2 Q=11",
+      "selector": "0x09",
+      "family": "eq_q",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 8257536,
+          "old": 8126464,
+          "changed": true,
+          "dsp": "0x1d"
+        },
+        {
+          "reg": "0x64",
+          "value": 8519680,
+          "old": 8650752,
+          "changed": true,
+          "dsp": "0x1c"
+        }
+      ],
+      "predicted": [
+        8257536,
+        8519680
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 35
+    },
+    {
+      "rom": 32,
+      "control": "MID2 Q",
+      "display": 10,
+      "panel": "MID2 Q=10",
+      "selector": "0x09",
+      "family": "eq_q",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x63",
+          "value": 8126464,
+          "old": 8257536,
+          "changed": true,
+          "dsp": "0x1d"
+        },
+        {
+          "reg": "0x64",
+          "value": 8650752,
+          "old": 8519680,
+          "changed": true,
+          "dsp": "0x1c"
+        }
+      ],
+      "predicted": [
+        8126464,
+        8650752
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 36
+    },
+    {
+      "rom": 32,
+      "control": "MID3 FC",
+      "display": 6333,
+      "panel": "MID3 FC=6333 GAIN=+5",
+      "selector": "0x09",
+      "family": "mid_eq",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x67",
+          "value": 14834297,
+          "old": 14832580,
+          "changed": true,
+          "dsp": "0x22"
+        },
+        {
+          "reg": "0x68",
+          "value": 1942919,
+          "old": 1944636,
+          "changed": true,
+          "dsp": "0x21"
+        }
+      ],
+      "predicted": [
+        14834297,
+        1942919
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 37
+    },
+    {
+      "rom": 32,
+      "control": "MID3 FC",
+      "display": 6332,
+      "panel": "MID3 FC=6332 GAIN=+5",
+      "selector": "0x09",
+      "family": "mid_eq",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x67",
+          "value": 14832580,
+          "old": 14834297,
+          "changed": true,
+          "dsp": "0x22"
+        },
+        {
+          "reg": "0x68",
+          "value": 1944636,
+          "old": 1942919,
+          "changed": true,
+          "dsp": "0x21"
+        }
+      ],
+      "predicted": [
+        14832580,
+        1944636
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 38
+    },
+    {
+      "rom": 32,
+      "control": "GAIN",
+      "display": 6,
+      "panel": "MID3 FC=6332 GAIN=+6",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x65",
+          "value": 65536,
+          "old": 58368,
+          "changed": true,
+          "dsp": "0x28"
+        },
+        {
+          "reg": "0x66",
+          "value": 16711680,
+          "old": 16718848,
+          "changed": true,
+          "dsp": "0x29"
+        }
+      ],
+      "predicted": [
+        65536,
+        16711680
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 39
+    },
+    {
+      "rom": 32,
+      "control": "GAIN",
+      "display": 5,
+      "panel": "MID3 FC=6332 GAIN=+5",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x65",
+          "value": 58368,
+          "old": 65536,
+          "changed": true,
+          "dsp": "0x28"
+        },
+        {
+          "reg": "0x66",
+          "value": 16718848,
+          "old": 16711680,
+          "changed": true,
+          "dsp": "0x29"
+        }
+      ],
+      "predicted": [
+        58368,
+        16718848
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 40
+    },
+    {
+      "rom": 32,
+      "control": "MID3 Q",
+      "display": 10,
+      "panel": "MID3 Q=10",
+      "selector": "0x09",
+      "family": "eq_q",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x72",
+          "value": 8126464,
+          "old": 7995392,
+          "changed": true,
+          "dsp": "0x26"
+        },
+        {
+          "reg": "0x73",
+          "value": 8650752,
+          "old": 8781824,
+          "changed": true,
+          "dsp": "0x25"
+        }
+      ],
+      "predicted": [
+        8126464,
+        8650752
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 19,
+      "dispatch": 41
+    },
+    {
+      "rom": 32,
+      "control": "MID3 Q",
+      "display": 9,
+      "panel": "MID3 Q=9",
+      "selector": "0x09",
+      "family": "eq_q",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x72",
+          "value": 7995392,
+          "old": 8126464,
+          "changed": true,
+          "dsp": "0x26"
+        },
+        {
+          "reg": "0x73",
+          "value": 8781824,
+          "old": 8650752,
+          "changed": true,
+          "dsp": "0x25"
+        }
+      ],
+      "predicted": [
+        7995392,
+        8781824
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 20,
+      "dispatch": 42
+    },
+    {
+      "rom": 32,
+      "control": "OUTPUT GAIN",
+      "display": 2,
+      "panel": "OUTPUT GAIN=+2",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x90",
+          "value": 41216,
+          "old": 36608,
+          "changed": true,
+          "dsp": "0x47"
+        }
+      ],
+      "predicted": [
+        41216
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 44
+    },
+    {
+      "rom": 32,
+      "control": "OUTPUT GAIN",
+      "display": 1,
+      "panel": "OUTPUT GAIN=+1",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x90",
+          "value": 36608,
+          "old": 41216,
+          "changed": true,
+          "dsp": "0x47"
+        }
+      ],
+      "predicted": [
+        36608
+      ],
+      "match": true,
+      "source_blob": "eefc4df77b6ff26d42ae3aea65701d6f27ae0adc",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-32/slot-32-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 45
+    },
+    {
+      "rom": 50,
+      "control": "FILTER GAIN",
+      "display": 1,
+      "panel": "FILTER GAIN=+1",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 36608,
+          "old": 32768,
+          "changed": true,
+          "dsp": "0x4a"
+        }
+      ],
+      "predicted": [
+        36608
+      ],
+      "match": true,
+      "source_blob": "d30fc5d678e8b3611204f8cca45034b5b1ffc4ec",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-50/slot-50-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 17
+    },
+    {
+      "rom": 50,
+      "control": "FILTER GAIN",
+      "display": 0,
+      "panel": "FILTER GAIN=+0",
+      "selector": "0x09",
+      "family": "signed_db_gain",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0xa0",
+          "value": 32768,
+          "old": 36608,
+          "changed": true,
+          "dsp": "0x4a"
+        }
+      ],
+      "predicted": [
+        32768
+      ],
+      "match": true,
+      "source_blob": "d30fc5d678e8b3611204f8cca45034b5b1ffc4ec",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-50/slot-50-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 18
+    }
+  ],
+  "periodic_observations": [
+    {
+      "rom": 12,
+      "label": "CHOR INTO REV MIX",
+      "after": "CHOR INTO REV MIX=38",
+      "transaction": 1,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "CHOR INTO REV MIX",
+      "after": "CHOR INTO REV MIX=37",
+      "transaction": 2,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "BUS3 REVERB MIX",
+      "after": "BUS3 REVERB MIX=1",
+      "transaction": 3,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "BUS3 REVERB MIX",
+      "after": "BUS3 REVERB MIX=0",
+      "transaction": 4,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "DIST GAIN IN",
+      "after": "DIST GAIN IN=81 OUT=29",
+      "transaction": 5,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "DIST GAIN IN",
+      "after": "DIST GAIN IN=80 OUT=29",
+      "transaction": 6,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "OUT",
+      "after": "DIST GAIN IN=80 OUT=30",
+      "transaction": 7,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "OUT",
+      "after": "DIST GAIN IN=80 OUT=29",
+      "transaction": 8,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1507325,
+          "old": 1507325,
+          "changed": false,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "DIST FILTER FC",
+      "after": "DIST FILTER FC=19 Q=4",
+      "transaction": 9,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": true,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1572864,
+          "old": 1507325,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1523709,
+          "old": 1572864,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1535997,
+          "old": 1523709,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1545213,
+          "old": 1535997,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1552125,
+          "old": 1545213,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1557309,
+          "old": 1552125,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1561197,
+          "old": 1557309,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 12,
+      "label": "DIST FILTER FC",
+      "after": "DIST FILTER FC=18 Q=4",
+      "transaction": 10,
+      "source_blob": "fc03cd5dd9ca5f60e95c5dd6440db8710f5f47b7",
+      "background_register": "0x85",
+      "first_is_static_target": true,
+      "writes": [
+        {
+          "reg": "0x85",
+          "value": 1507328,
+          "old": 1572774,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1556412,
+          "old": 1507328,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1544141,
+          "old": 1556412,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1534937,
+          "old": 1544141,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1528034,
+          "old": 1534937,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1522857,
+          "old": 1528034,
+          "changed": true,
+          "dsp": "0x0f"
+        },
+        {
+          "reg": "0x85",
+          "value": 1518974,
+          "old": 1522857,
+          "changed": true,
+          "dsp": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "BUS1 REV AFTER DIST",
+      "after": "BUS1 REV AFTER DIST=50",
+      "transaction": 2,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "BUS2 REVERB MIX",
+      "after": "BUS2 REVERB MIX=32",
+      "transaction": 3,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "BUS2 REVERB MIX",
+      "after": "BUS2 REVERB MIX=31",
+      "transaction": 4,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "REVERB DECAY TIME",
+      "after": "REVERB DECAY TIME=51",
+      "transaction": 5,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "REVERB DECAY TIME",
+      "after": "REVERB DECAY TIME=50",
+      "transaction": 6,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "REVERB DAMPING",
+      "after": "REVERB DAMPING=6",
+      "transaction": 7,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "REVERB DAMPING",
+      "after": "REVERB DAMPING=5",
+      "transaction": 8,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "COMPRESSOR THRESHLD",
+      "after": "COMPRESSOR THRESHLD=85",
+      "transaction": 9,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "COMPRESSOR THRESHLD",
+      "after": "COMPRESSOR THRESHLD=84",
+      "transaction": 10,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "DIST GAIN IN",
+      "after": "DIST GAIN IN=88 OUT=31",
+      "transaction": 11,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "DIST GAIN IN",
+      "after": "DIST GAIN IN=87 OUT=31",
+      "transaction": 12,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "OUT",
+      "after": "DIST GAIN IN=87 OUT=32",
+      "transaction": 13,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "OUT",
+      "after": "DIST GAIN IN=87 OUT=31",
+      "transaction": 14,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "WAH CENTER",
+      "after": "WAH CENTER=1",
+      "transaction": 15,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "WAH CENTER",
+      "after": "WAH CENTER=0",
+      "transaction": 16,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "WAH RANGE",
+      "after": "WAH RANGE=+51",
+      "transaction": 17,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": true,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4194304,
+          "changed": true,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4259840,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4259840,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4259840,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4259840,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4259840,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4259840,
+          "old": 4259840,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "WAH RANGE",
+      "after": "WAH RANGE=+50",
+      "transaction": 18,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": true,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4259840,
+          "changed": true,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "SYSTEM FEEDBACK",
+      "after": "SYSTEM FEEDBACK=+1",
+      "transaction": 19,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "SYSTEM FEEDBACK",
+      "after": "SYSTEM FEEDBACK=+0",
+      "transaction": 20,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "RANGE MOD",
+      "after": "RANGE MOD=VEL   +50",
+      "transaction": 21,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "RANGE MOD",
+      "after": "RANGE MOD=KBD   +50",
+      "transaction": 22,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "RANGE MOD",
+      "after": "RANGE MOD=KBD   +51",
+      "transaction": 23,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    },
+    {
+      "rom": 13,
+      "label": "RANGE MOD",
+      "after": "RANGE MOD=KBD   +50",
+      "transaction": 24,
+      "source_blob": "db2cd0b1d95b6c1e308ef3cb5e5ba2b66216d78d",
+      "background_register": "0x91",
+      "first_is_static_target": false,
+      "writes": [
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        },
+        {
+          "reg": "0x91",
+          "value": 4194304,
+          "old": 4194304,
+          "changed": false,
+          "dsp": "0x37"
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "rom": 11,
+      "control": "SYSTEM FEEDBACK",
+      "display": 0,
+      "panel": "SYSTEM FEEDBACK=+0",
+      "selector": "0x0c",
+      "family": "feedback",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x86",
+          "value": 0,
+          "old": 16760832,
+          "changed": true,
+          "dsp": "0x27"
+        },
+        {
+          "reg": "0x86",
+          "value": 16769024,
+          "old": 0,
+          "changed": true,
+          "dsp": "0x27"
+        },
+        {
+          "reg": "0x86",
+          "value": 0,
+          "old": 16769024,
+          "changed": true,
+          "dsp": "0x27"
+        }
+      ],
+      "predicted": [
+        0
+      ],
+      "match": false,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 34
+    },
+    {
+      "rom": 11,
+      "control": "SYSTEM FEEDBACK",
+      "display": -1,
+      "panel": "SYSTEM FEEDBACK=-1",
+      "selector": "0x0c",
+      "family": "feedback",
+      "inferred_raw": null,
+      "display_candidate": null,
+      "writes": [
+        {
+          "reg": "0x86",
+          "value": 16769024,
+          "old": 0,
+          "changed": true,
+          "dsp": "0x27"
+        },
+        {
+          "reg": "0x86",
+          "value": 16769024,
+          "old": 16769024,
+          "changed": false,
+          "dsp": "0x27"
+        }
+      ],
+      "predicted": [
+        16769024
+      ],
+      "match": false,
+      "source_blob": "7eb408433351a07f52fd8c23061d41d0324b6547",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-11/slot-11-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 35
+    }
+  ],
+  "limitations": [
+    "No original VCF resonance full table or bypass binding yet. ROM31 gain only; cabinet hidden variation coefficients and bus routing unresolved. ROM32 input trim and ROM50 low-pass destination unobserved. No production changes."
+  ],
+  "local_request": "Trace one existing ROM12 Q4→5 and ROM27 post-Q21→22 edit: identify table bases, width/stride, raw legal 1..25, separate filter families. Capture ROM12 GPR85 and ROM13 GPR91 periodic caller, cadence, target and modulation raw operands. Isolate ROM27 bypass, ROM32 trim, ROM50 low-pass. Export ROM31 all four initialized coefficient deltas and input routing."
+}
