@@ -23,7 +23,9 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using generated_factory_mapping::kMappings;
 constexpr ParamID kMix=0, kBypass=1, kMappedBase=2;
-#if defined(TROLLFX_PC_BATCH04)
+#if defined(TROLLFX_PC_BATCH06)
+constexpr double kDefaultMix=generated_factory_mapping::kFinalMixDefault;
+#elif defined(TROLLFX_PC_BATCH04)
 constexpr double kDefaultMix=100.0;
 #else
 constexpr double kDefaultMix=35.0;
@@ -182,7 +184,8 @@ public:
     REFCOUNT_METHODS(SingleComponentEffect)
 private:
     void recallVariation(ParamValue v) noexcept {
-        const auto next=static_cast<std::size_t>(std::llround(v*3.0));
+        const auto count=generated_factory_mapping::kVariationNames.size();
+        const auto next=static_cast<std::size_t>(std::llround(std::clamp(v,0.0,1.0)*double(count-1)));
         for(std::size_t i=0;i<kMappings.size();++i) {
             const auto& m=kMappings[i];
             const auto value=generated_factory_mapping::variationDefault(next,m.id);
