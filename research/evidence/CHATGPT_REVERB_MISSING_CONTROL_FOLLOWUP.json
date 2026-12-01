@@ -1,0 +1,186 @@
+{
+  "schema": "trollfx-reverb-missing-controls-targeted-followup-v1",
+  "source_ref": "496c0dc",
+  "rom23": {
+    "classification": "Initialization inference, not isolated edit. First variation REFL2 TIME=85 ms, two writes in expected order between reflection send levels, offsets match independently recovered REFL1. Candidate same delay law, distinct destination.",
+    "source_blob": "b18f32abd9c53b84d5a8054a0212bbb234091830",
+    "variation_source_blob": "7faf78b3c742b32b479a57dcabf59c2bfdf4c72c",
+    "transaction": 1,
+    "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-23/slot-23-variation-1-transactions.json",
+    "default_ms": 85,
+    "ordered_bindings": [
+      {
+        "gpr": "0x07",
+        "word24": "0xee3e00",
+        "offset": 58440,
+        "first_consumer": {
+          "dsp_pc": "0x07",
+          "register": "0x07",
+          "role": "ram_offset",
+          "commit_value": "0xee3e00",
+          "used_value": "0xee3e00",
+          "value_match": true
+        }
+      },
+      {
+        "gpr": "0x1a",
+        "word24": "0xfc0400",
+        "offset": 61966,
+        "first_consumer": {
+          "dsp_pc": "0x1a",
+          "register": "0x1a",
+          "role": "ram_offset",
+          "commit_value": "0xfc0400",
+          "used_value": "0xfc0400",
+          "value_match": true
+        }
+      }
+    ],
+    "equation": "((30*ms+offset)&65535)<<8",
+    "defaults": [
+      {
+        "variation": 1,
+        "lcd": "REFL2 TIME=85"
+      },
+      {
+        "variation": 2,
+        "lcd": "REFL2 TIME=11"
+      },
+      {
+        "variation": 3,
+        "lcd": "REFL2 TIME=58"
+      },
+      {
+        "variation": 4,
+        "lcd": "REFL2 TIME=45"
+      }
+    ],
+    "local_request": "Isolate REFL2 TIME 85→previous legal setting and restore, confirm both writes and domain."
+  },
+  "rom21": {
+    "classification": "Selector00 edits change display but emit no host GPR write; likely firmware-side state, not proof of no effect. Trace handler and retrigger mechanism, do not invent destination.",
+    "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+    "observations": [
+      {
+        "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-21/slot-21-variation-1-transactions.json",
+        "transaction_id": 15,
+        "action_id": "effect_pilot_8",
+        "control_label": "RETRIGGER THRESH",
+        "iteration": 1,
+        "direction": "up",
+        "panel_before": "RETRIGGER THRESH=-7   ",
+        "panel_after": "RETRIGGER THRESH=-6   ",
+        "begin_cycles": 1095269436,
+        "stable_display_cycles": 1095621832,
+        "boundary_basis": "existing panel begin/stable-display cycle markers",
+        "dispatches": [
+          {
+            "dispatch": 42,
+            "pc": "0x0071c2",
+            "selector": "0x00",
+            "table_target": "0xfff97a84"
+          }
+        ],
+        "handlers": [],
+        "register_requests": [],
+        "register_commits": [],
+        "dsp_uses": []
+      },
+      {
+        "source_capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-21/slot-21-variation-1-transactions.json",
+        "transaction_id": 16,
+        "action_id": "effect_pilot_8",
+        "control_label": "RETRIGGER THRESH",
+        "iteration": 1,
+        "direction": "down",
+        "panel_before": "RETRIGGER THRESH=-6   ",
+        "panel_after": "RETRIGGER THRESH=-7   ",
+        "begin_cycles": 1099626222,
+        "stable_display_cycles": 1099978596,
+        "boundary_basis": "existing panel begin/stable-display cycle markers",
+        "dispatches": [
+          {
+            "dispatch": 43,
+            "pc": "0x0071c2",
+            "selector": "0x00",
+            "table_target": "0xfff97a84"
+          }
+        ],
+        "handlers": [],
+        "register_requests": [],
+        "register_commits": [],
+        "dsp_uses": []
+      },
+      {
+        "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+        "transaction_id": 15,
+        "action_id": "effect_pilot_8",
+        "control_label": "RETRIGGER THRESH",
+        "iteration": 1,
+        "direction": "up",
+        "panel_before": "RETRIGGER THRESH=-7   ",
+        "panel_after": "RETRIGGER THRESH=-6   ",
+        "begin_cycles": 1095269436,
+        "stable_display_cycles": 1095621832,
+        "boundary_basis": "existing panel begin/stable-display cycle markers",
+        "dispatches": [
+          {
+            "dispatch": 42,
+            "pc": "0x0071c2",
+            "selector": "0x00",
+            "table_target": "0xfff97a84"
+          }
+        ],
+        "handlers": [],
+        "register_requests": [],
+        "register_commits": [],
+        "dsp_uses": []
+      },
+      {
+        "source_capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-21/slot-21-variation-1-transactions.json",
+        "transaction_id": 16,
+        "action_id": "effect_pilot_8",
+        "control_label": "RETRIGGER THRESH",
+        "iteration": 1,
+        "direction": "down",
+        "panel_before": "RETRIGGER THRESH=-6   ",
+        "panel_after": "RETRIGGER THRESH=-7   ",
+        "begin_cycles": 1099626222,
+        "stable_display_cycles": 1099978596,
+        "boundary_basis": "existing panel begin/stable-display cycle markers",
+        "dispatches": [
+          {
+            "dispatch": 43,
+            "pc": "0x0071c2",
+            "selector": "0x00",
+            "table_target": "0xfff97a84"
+          }
+        ],
+        "handlers": [],
+        "register_requests": [],
+        "register_commits": [],
+        "dsp_uses": []
+      }
+    ]
+  },
+  "rom19": {
+    "classification": "No BUS1 MIX or DIFFUS1/2 isolated edits in retrieved source. Existing BUS2 and other controls not sufficient to establish destinations.",
+    "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+    "observed_labels": [
+      "BUS2 MIX",
+      "HOLD TIME",
+      "ATTACK TIME",
+      "RELEASE TIME",
+      "TRIGGER THRESHOLD",
+      "HF DAMPING",
+      "DECAY DEFINITION",
+      "SLAPBACK TIME",
+      "SLAPBACK LEVEL",
+      "DST1",
+      "MIN1",
+      "MIN2"
+    ],
+    "local_request": "Capture BUS1 and DIFFUS1/2 each once in a non-saturated variation; record raw operands and DSP consumers."
+  },
+  "policy": "Research only; no production modification."
+}
