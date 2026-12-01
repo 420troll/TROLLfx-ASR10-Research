@@ -18,20 +18,20 @@
   "selector": "0x05",
   "ordered_destinations": [
     "0x6E",
-    "0x5B",
-    "0x03",
-    "0x04",
-    "0x05"
+    "0x6C",
+    "0x71",
+    "0x72",
+    "0x73"
   ],
-  "operation_arguments": "Not available in sanitized ROM-10 report.",
-  "before_after_values": "One adjacent edit and ordered five-register writes are reported; exact ROM-10 values were not retained in the sanitized summary.",
+  "operation_arguments": "The transaction confirms selector 0x05 and ordered destination behavior; no separate immediate operation-stream numeric argument is claimed.",
+  "before_after_values": "ROM-10 V1 values are recorded in rom10_transaction_5_to_6. The previous generic HALL-order ambiguity is corrected: ROM-10 does not write GPR 0x5B, 0x03, 0x04, or 0x05 for this edit.",
   "conversion": "Internal raw range/quantizer unresolved. Related HALL evidence demonstrates directional quantization can occur, but cannot be applied as ROM-10 conversion.",
   "arithmetic": "ROM-10 formula unresolved.",
   "dependencies": [
     "Shared five-register update with reverb decay; exact ROM-10 dependency equation unresolved."
   ],
   "direction_sensitive": "Unresolved for ROM-10. HALL V1 sweep found direction-dependent labels in a different program.",
-  "instruction_consumption": "Not quantified for ROM-10.",
+  "instruction_consumption": "Decoded consumers are listed in dsp-register-usage.json: GPR 0x6C participates as a MAC operand at PC 0x3F.",
   "hall_comparison": {
     "context": "ROM-01 HALL V1 only; not a ROM-10 mapping",
     "displayed_lfd_range": [
@@ -58,5 +58,80 @@
     "other_point_decay99": "At DECAY display 99/raw 0x7F, LFD +6/+7 both clamp packed 0x5B high byte to zero; remaining ordered group 0x03=0x4C0000, 0x04=0xB40000, 0x05=0x52DFFF.",
     "positive_pack_rule": "For tested positive LFD states, GPR 0x5B = (min(lfd_raw, 0x7F - decay_raw) << 16) | decay_raw. Negative signed conversion unresolved.",
     "coverage": "Full display sweep -99..+99 recorded host writes; 396 transitions; 29 direction-dependent labels. This is host-write evidence, not DSP consumption/audio proof."
-  }
+  },
+  "rom10_transaction_5_to_6": {
+    "direction": "increasing",
+    "handler": "0xFFF97922",
+    "selector": "0x05",
+    "ordered_before_after": [
+      {
+        "gpr": "0x6E",
+        "before": "0x1F0000",
+        "after": "0x1F0000"
+      },
+      {
+        "gpr": "0x6C",
+        "before": "0x07001F",
+        "after": "0x08001F"
+      },
+      {
+        "gpr": "0x71",
+        "before": "0x1F0000",
+        "after": "0x1F0000"
+      },
+      {
+        "gpr": "0x72",
+        "before": "0xE10000",
+        "after": "0xE10000"
+      },
+      {
+        "gpr": "0x73",
+        "before": "0x787DFF",
+        "after": "0x787DFF"
+      }
+    ],
+    "transaction_id": 7,
+    "cycle_window": "handler dispatch cycle 735733586; host requests cycles 735734200–735742722",
+    "exact_numeric_mapping_at_anchor": {
+      "display_lfd": "+5 -> +6",
+      "lfd_raw": "0x07 -> 0x08",
+      "packed_GPR_0x6C": "0x07001F -> 0x08001F",
+      "decay_raw_low_byte": "0x1F unchanged"
+    },
+    "unchanged_registers_reemitted": true
+  },
+  "rom10_transaction_6_to_5": {
+    "handler": "0xFFF97922",
+    "selector": "0x05",
+    "ordered_before_after": [
+      {
+        "gpr": "0x6E",
+        "before": "0x1F0000",
+        "after": "0x1F0000"
+      },
+      {
+        "gpr": "0x6C",
+        "before": "0x08001F",
+        "after": "0x07001F"
+      },
+      {
+        "gpr": "0x71",
+        "before": "0x1F0000",
+        "after": "0x1F0000"
+      },
+      {
+        "gpr": "0x72",
+        "before": "0xE10000",
+        "after": "0xE10000"
+      },
+      {
+        "gpr": "0x73",
+        "before": "0x787DFF",
+        "after": "0x787DFF"
+      }
+    ],
+    "transaction_id": 8,
+    "direction": "decreasing"
+  },
+  "rom10_conversion_anchor": "At the observed point, display +5 maps to raw 0x07 and +6 maps to raw 0x08. Only this adjacent pair is asserted; no full-range equation is inferred."
 }

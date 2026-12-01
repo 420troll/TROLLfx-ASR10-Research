@@ -1,22 +1,106 @@
 {
-  "schema": "asr10-initialization-summary-v1",
-  "effect": "ROM-10",
-  "program_length_words": 89,
-  "program_rate_hz": 29761.895,
-  "program_identity_sha256": "20e6fe0f4df56c54b9dfdea4d5b0bd02d1d67558525e89078dcafa15372afd29",
-  "checkpoint_or_factory_state_payload": "Not included. Local validated package exists; private memory dump excluded.",
-  "initialized_gpr_summary": "No sanitized per-register ROM-10 initialization summary was found in indexed public reports.",
-  "registers_of_interest": {
-    "0x6E": "no initialized value established here",
-    "0x6C": "no initialized value established here",
-    "0x71": "no initialized value established here",
-    "0x72": "no initialized value established here",
-    "0x73": "no initialized value established here",
-    "0x06": "no ROM-10 feedback-specific initialization/activity attribution established"
+  "schema": "asr10-initialization-summary-v2",
+  "effect": "ROM-10 CHOR+REV+DDL",
+  "firmware": "ASR-10 OS 3.53",
+  "provenance": {
+    "package_status": "validated",
+    "program_words": 89,
+    "active_program_sha256": "20e6fe0f4df56c54b9dfdea4d5b0bd02d1d67558525e89078dcafa15372afd29",
+    "run_boundary_frame": 1347083,
+    "run_checkpoint_gpr_sha256": "68923837747d6c16f69deaf58dd5c6d7418fb55645cde7bb4097bbbde9623c9b",
+    "schedule_event_count": 231,
+    "schedule_window_frames": 32768,
+    "note": "Only selected derived register values are exported; checkpoint and full schedule remain private."
   },
-  "limitations": [
-    "A running snapshot is not a cold-load initialization recipe.",
-    "No values are fabricated from other ROM programs.",
-    "Program identity and instruction count do not prove full GPR initialization provenance."
-  ]
+  "run_boundary_gpr_values_24bit": {
+    "0x06": "0x400000",
+    "0x6E": "0x200000",
+    "0x6C": "0x073333",
+    "0x71": "0x333333",
+    "0x72": "0xCCCCCC",
+    "0x73": "0x6B851E"
+  },
+  "first_post_run_schedule_writes": {
+    "0x6E": {
+      "relative_frame": 343,
+      "value": "0x1F0000"
+    },
+    "0x6C": {
+      "relative_frame": 346,
+      "value": "0x07001F"
+    },
+    "0x71": {
+      "relative_frame": 349,
+      "value": "0x1F0000"
+    },
+    "0x72": {
+      "relative_frame": 352,
+      "value": "0xE10000"
+    },
+    "0x73": {
+      "relative_frame": 354,
+      "value": "0x787DFF"
+    },
+    "0x06": {
+      "relative_frame": 423,
+      "value": "0xFC0000"
+    }
+  },
+  "gpr_0x06_schedule_summary": {
+    "write_count": 92,
+    "first_values": [
+      "0xFC0000",
+      "0xF88000",
+      "0xF57000",
+      "0xF2C200",
+      "0xF069C0",
+      "0xEE5C88"
+    ],
+    "last_values": [
+      "0xE00014",
+      "0xE00012",
+      "0xE00010",
+      "0xE0000E",
+      "0xE0000D"
+    ],
+    "relative_frames_first": [
+      423,
+      468,
+      820,
+      1178,
+      1534,
+      1892
+    ],
+    "relative_frames_last": [
+      31192,
+      31550,
+      31907,
+      32264,
+      32622
+    ],
+    "interpretation": "firmware host writes during the validated 32768-frame schedule; the DSP operand analysis below shows GPR 0x06 is consumed in the delay path. This sequence is time-varying and is not a static control coefficient."
+  },
+  "other_selected_registers_in_schedule": {
+    "0x6E": [
+      "0x1F0000",
+      "0x1F0000"
+    ],
+    "0x6C": [
+      "0x07001F",
+      "0x07001F"
+    ],
+    "0x71": [
+      "0x1F0000",
+      "0x1F0000"
+    ],
+    "0x72": [
+      "0xE10000",
+      "0xE10000"
+    ],
+    "0x73": [
+      "0x787DFF",
+      "0x787DFF"
+    ]
+  },
+  "private_payload_excluded": true
 }

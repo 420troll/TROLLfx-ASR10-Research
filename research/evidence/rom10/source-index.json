@@ -46,13 +46,32 @@
     }
   ],
   "specific_search_result": {
-    "rom10_register_operand_use_report": "not found",
-    "rom10_initialized_gpr_register_summary": "not found",
-    "rom10_ddl_feedback_gpr_06_causal_trace": "not found"
+    "rom10_register_operand_use_report": "now decoded from the validated 89-word active program; see dsp-register-usage.json",
+    "rom10_initialized_gpr_register_summary": "requested six register values extracted from validated RUN checkpoint; see initialization-summary.json",
+    "rom10_ddl_feedback_gpr_06_causal_trace": "selector-09 edit followed by GPR 0x06 writes and decoded PC 0x14 MAC use; full value-to-parameter law remains unproven"
   },
   "evidence_classes": {
     "recovered_fact": "directly summarized by existing firmware trace/recovery artifact or exact implementation formula",
     "provisional_mapping": "limited captured anchors/interpolation; not used to imply confirmed formula",
     "unresolved": "available evidence does not establish mapping or runtime behavior"
-  }
+  },
+  "numeric_evidence_added": [
+    {
+      "artifact": "validated ROM-10 package manifest and firmware schedule",
+      "validated_program_sha256": "20e6fe0f4df56c54b9dfdea4d5b0bd02d1d67558525e89078dcafa15372afd29",
+      "schedule_sha256": "55be6faa001d469fee66e75d88571835bac24da243134e16fc81d8a3a1a77e7d",
+      "checkpoint_sha256": "209da30abdf7085b98803a3a3a66b148cb63e4515320a54f8418e15df9d89db5",
+      "scope": "selected GPR values and selected schedule rows only"
+    },
+    {
+      "artifact": "ROM-10 Variation 1 original OS transaction trace",
+      "summary": "34 reversible UI transactions; DECAY 24\u219425, LFD +5\u2194+6, DDL FEEDBACK 25\u219426 included",
+      "scope": "selector/handler, before-after host GPR requests, selected memory/CPU context only; complete trace excluded"
+    },
+    {
+      "artifact": "ES5510 active-program decoder semantics",
+      "source": "Ensoniq-ASR-10-Emulator-upstream/src/es5510.cpp: ES5510::decode, multiplier writeback and delay RAM address path",
+      "scope": "derived operand roles and equations; instruction words excluded"
+    }
+  ]
 }

@@ -5,18 +5,18 @@ Sanitized research package for the OS 3.53 CHOR+REV+DDL effect. It is intended t
 ## Start here
 
 - `parameter-inventory.json` contains the 16 live editor fields and V1 defaults. The first 15 rows are numeric controls; DDL feedback modulation is a source/amount compound control.
-- `reverb-decay.json` and `low-frequency-decay.json` describe the currently unresolved ROM-10 transformations and compare the recovered HALL behavior without treating HALL math as portable.
-- `ddl-feedback.json` contains the recovered coefficient pair and the critical unresolved final DSP destinations.
+- `reverb-decay.json` and `low-frequency-decay.json` include exact ROM-10 24→25 and +5→+6 before/after writes. HALL remains a separately labeled comparison.
+- `ddl-feedback.json` contains the recovered coefficient pair, observed GPR 0x06 updates after the 25→26 edit, and its decoded delay-loop consumer.
 - `modulation.json` records the indirect state path and open routing questions.
-- `dsp-register-usage.json` and `initialization-summary.json` explicitly record that the requested sanitized ROM-10 operand-use and initialized-value tables were not found.
+- `dsp-register-usage.json` and `initialization-summary.json` contain selected numeric values and decoded relationships derived from the validated ROM-10 program and trace.
 - `routing.json` describes original bus-to-serial routing and the host topology.
 - `source-index.json` points to existing local evidence by source path and marks private artifacts excluded.
 
 ## Confidence rules
 
-**Recovered:** ROM-10 selector/handler paths, inventory/defaults, 89-word program identity, DDL time formula, DDL feedback coefficient arithmetic and operation-stream indices, and summarized bus routing. **Provisional/partial:** adjacent register anchors and mix interpolation between captured points. **Unresolved:** ROM-10 reverb/LF decay conversions and formulas, operand consumers for 6E/6C/71/72/73, initialized GPR values, DDL feedback destination including any relationship to GPR 06, and modulation runtime.
+**Recovered:** ROM-10 selector/handler paths, inventory/defaults, 89-word program identity, DDL time formula, DDL feedback coefficient arithmetic and operation-stream indices, and summarized bus routing. **Provisional/partial:** adjacent register anchors and mix interpolation between captured points. **Recovered numeric anchors:** DECAY 24→25 and LF DECAY +5→+6 ordered register changes, initial values for GPR 06/6E/6C/71/72/73, decoded consumers and fixed-point MAC relationships, and the GPR 06 delay feedback multiply at PC 0x14. The full range transforms for decay/LF decay and full 0..99 raw-feedback-to-time-varying-GPR06 law remain open.
 
-Do not promote a destination or formula based on parameter names or another effect's behavior. Host write ordering is distinct from DSP commit, operand consumption, or audible validation. HALL data below is comparison evidence only.
+GPR 0x06 host updates are correlated with the 25→26 transaction and its multiply consumer is decoded. The full display-to-time-varying-coefficient recurrence is not solved. Host write requests remain distinct from DSP commit and first operand consumption. HALL data below is comparison evidence only.
 
 ## Rebuilding indexes for the factory set
 

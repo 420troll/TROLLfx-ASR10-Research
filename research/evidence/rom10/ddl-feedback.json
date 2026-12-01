@@ -17,11 +17,12 @@
   "handler": "0xFFF97A0A",
   "selector": "0x09",
   "operation_stream_arguments": {
-    "A2_bytes": [
+    "selector": "0x09",
+    "operation_indices": [
       "0x60",
       "0x00"
     ],
-    "meaning": "ordered OS table-update operation indices, not direct DSP GPR addresses"
+    "meaning": "OS table-update selectors; not DSP GPR addresses"
   },
   "formula": {
     "first": "raw << 16",
@@ -45,16 +46,67 @@
       ]
     }
   },
-  "ordered_dsp_register_destinations": "Unresolved; there is no causal direct DSP GPR write in the clean edit trace.",
-  "before_after_register_values": "The CPU/OS coefficient pair can be calculated exactly as above. Destination GPR before/after values not established.",
+  "ordered_dsp_register_destinations": "GPR 0x06 is the time-varying coefficient host-updated after the selector-09 operation-stream state update and consumed by DSP PC 0x14. This is indirect; operation indices 0x60/0x00 are not GPR destinations.",
+  "before_after_register_values": "The bounded transaction shows GPR 0x06 host requests beginning 0xE00007 -> 0xDFE007; later values continue changing as listed. These are the observed register values, not a stable raw display mapping.",
   "gpr_0x06_activity": {
-    "finding": "Global emulator logs contain GPR 0x06 writes, but no ROM-10 feedback-correlated attribution is present in sanitized research summaries. Other contexts show unrelated writes. Do not assign GPR 0x06 to DDL feedback.",
-    "specific_event_or_value": "No admissible ROM-10-specific value/event sequence indexed."
+    "confirmed": "ROM-10 host transaction changed DDL FEEDBACK 25->26; after selector 0x09, GPR 0x06 requests began 0xE00007->0xDFE007 and continued changing. The active program consumes GPR 0x06 at PC 0x14 in the delay regeneration multiply.",
+    "direction_caveat": "The reverse 26->25 panel transaction does not contain a corresponding direct GPR-06 write in its bounded transaction record. Do not claim a symmetric immediate update from this sample."
   },
   "dependencies": [
-    "Independent raw value; downstream operation helper/state row update exists. DSP dependency unresolved."
+    "OS state row selected by operation indices 0x60 and 0x00; indirect GPR 0x06 update follows the 25->26 transaction.",
+    "GPR 0x06 is consumed by the delay regeneration MAC at PC 0x14."
   ],
-  "direction_sensitive": false,
-  "instruction_consumption": "Not quantified; decoded consumer evidence absent.",
-  "implementation_boundary": "Coefficient arithmetic is suitable as a derived mapping. Audio DSP destination and runtime application are unresolved; this alone does not make a complete control implementation."
+  "direction_sensitive": "Not established for the full display domain. The evidence package contains one increasing adjacent transition with time-varying GPR 0x06 writes; the reverse transaction has no bounded direct GPR-06 write record.",
+  "instruction_consumption": "Decoded and numerically identified at PC 0x14; see dsp-register-usage.json.",
+  "implementation_boundary": "The raw-to-two-coefficient formula and a causally correlated time-varying GPR 0x06 sequence are available. A complete display-domain feedback curve and the per-update state recurrence are not derived from this single 25->26 transition.",
+  "coefficient_examples": {
+    "raw_25": [
+      "0x190000",
+      "0x66FFFF"
+    ],
+    "raw_26": [
+      "0x1A0000",
+      "0x65FFFF"
+    ],
+    "formula": "first = raw << 16; second = 0x007FFFFF - first"
+  },
+  "transaction_25_to_26": {
+    "handler": "0xFFF97A0A",
+    "ordered_gpr_0x06_host_values": [
+      "0xE00007",
+      "0xDFE007",
+      "0xDFC407",
+      "0xDFAB87",
+      "0xDF9617",
+      "0xDF8355",
+      "0xDF72EB",
+      "0xDF648E"
+    ],
+    "first_change_cycles": {
+      "handler_dispatch": 925189644,
+      "host_write_0": "925190598",
+      "delta_cycles": 954
+    },
+    "observed_context": "The GPR 0x06 sequence is temporally subsequent to the 25->26 selector-09 dispatch. Values continue evolving during the capture; these are not asserted as a single static endpoint."
+  },
+  "dsp_consumer": {
+    "pc": "0x14",
+    "multiply": "signed24(GPR 0x98) * signed24(GPR 0x06), shifted left one; accumulate flag set",
+    "destination": "DOL",
+    "ram_command": "write delay at delay offset GPR 0x14",
+    "interpretation": "GPR 0x06 is consumed as a coefficient in the delay regeneration/write path. The exact raw-feedback-to-time-varying-GPR06 closed-form map is not established by this one step."
+  },
+  "gpr_0x06_before_after_values": "The adjacent transaction supplies observed host values above; DSP operand consumption is decoded from the validated active program.",
+  "gpr_0x06_fixed_point_anchor": {
+    "format": "signed 24-bit Q1.23",
+    "before_25_to_26": "0xE00007",
+    "before_decimal": -2097145,
+    "before_value": -0.249999165535,
+    "first_after": "0xDFE007",
+    "first_after_decimal": -2105337,
+    "first_after_value": -0.250975728035,
+    "delta_twos_complement": "-0x2000",
+    "delta_value": "-0.0009765625",
+    "scope": "first host update only; later scheduled values continue to evolve"
+  }
 }

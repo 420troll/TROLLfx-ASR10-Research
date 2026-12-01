@@ -28,7 +28,9 @@
   "conversion": "Internal raw state and display-to-raw conversion unresolved. Do not borrow ROM-01/02/17 mappings.",
   "arithmetic": "Complete coefficient calculations unresolved.",
   "dependencies": [
-    "LOW FREQ DECAY updates the shared five-register family and uses DECAY raw as an input in the HALL comparison; ROM-10 coupling math is not recovered."
+    "GPR 0x6C packs LFD raw in its high byte and decay raw in its low byte at the observed point.",
+    "GPR 0x72 is the observed 8-bit complement (0x100 - decay_raw), left shifted 16, for raw 0x1F/0x20.",
+    "GPR 0x73 is a coupled coefficient/table output."
   ],
   "direction_sensitive": null,
   "dsp_operand_use": {
@@ -39,7 +41,63 @@
       "0x72",
       "0x73"
     ],
-    "finding": "No sanitized ROM-10 decoded operand-use report was found; no consumer assignment is claimed."
+    "finding": "Decoded from the validated active 89-word ROM-10 program. GPR 0x6E and 0x6C feed MAC operands at PCs 0x3E/0x3F; 0x71 is multiplier D at PCs 0x31/0x55; 0x72 and 0x73 are multiplier D at PCs 0x30/0x54 and 0x2F/0x53. Exact destinations and accumulation flags are in dsp-register-usage.json."
   },
-  "instruction_consumption": "Not quantified for ROM-10."
+  "instruction_consumption": "Not quantified for ROM-10.",
+  "raw_range_anchors": {
+    "display_24": {
+      "decay_raw": "0x1F",
+      "GPR_0x6E": "0x1F0000",
+      "GPR_0x71": "0x1F0000"
+    },
+    "display_25": {
+      "decay_raw": "0x20",
+      "GPR_0x6E": "0x200000",
+      "GPR_0x71": "0x200000"
+    },
+    "inference_scope": "two adjacent points only; do not extrapolate full display mapping without sweep evidence"
+  },
+  "transaction_24_to_25": {
+    "direction": "increasing",
+    "handler": "0xFFF9792C",
+    "selector": "0x03",
+    "ordered_before_after": [
+      {
+        "gpr": "0x6E",
+        "before": "0x1F0000",
+        "after": "0x200000"
+      },
+      {
+        "gpr": "0x6C",
+        "before": "0x07001F",
+        "after": "0x070020"
+      },
+      {
+        "gpr": "0x71",
+        "before": "0x1F0000",
+        "after": "0x200000"
+      },
+      {
+        "gpr": "0x72",
+        "before": "0xE10000",
+        "after": "0xE00000"
+      },
+      {
+        "gpr": "0x73",
+        "before": "0x787DFF",
+        "after": "0x77FFFF"
+      }
+    ],
+    "transaction_id": 5,
+    "cycle_window": "handler dispatch cycle 718532190; host requests cycles 718532778\u2013718539536",
+    "raw_components": {
+      "decay_raw": "0x1F -> 0x20",
+      "lfd_raw": "0x07 unchanged",
+      "GPR_0x6C": "(lfd_raw << 16) | decay_raw",
+      "GPR_0x72": "(0x100 - decay_raw) << 16 at these two points"
+    },
+    "coefficient_table_anchor": "GPR 0x73 changes 0x787DFF -> 0x77FFFF; table/function beyond these two points is not recovered"
+  },
+  "before_after_register_values": "Now recovered for the adjacent Variation 1 transaction; exact values are listed in transaction_24_to_25.",
+  "operation_stream_arguments": "No ROM-10 operation-record numeric argument was exposed by the transaction record beyond selector 0x03."
 }

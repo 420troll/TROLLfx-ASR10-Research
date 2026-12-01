@@ -1,48 +1,155 @@
 {
-  "schema": "asr10-dsp-register-use-v1",
-  "effect": "ROM-10",
+  "schema": "asr10-dsp-register-use-v2",
+  "effect": "ROM-10 CHOR+REV+DDL",
+  "decode_basis": {
+    "program": "validated 89-word active program in local run checkpoint",
+    "instruction_format": "ES5510 48-bit instruction; A/B fields select ALU operands; C/D select MAC operands; operation-select determines register/DIL sources and register/DOL destinations",
+    "fixed_point": "SIGREG=0xFFFFFF sets mulshift=1; signed 24-bit multiply accumulator computes product=(sext24(C)*sext24(D))<<1, optionally adds MACHL when acc bit=1; 24-bit result is product bits 47..24; destination may be GPR or DOL as decoded",
+    "ram_address": "At instruction PC, delay/table address offset is GPR[PC]. The RAM command is separately decoded."
+  },
   "registers": {
+    "0x06": {
+      "initial_run_value": "0x400000",
+      "schedule": "92 host writes; first 0xFC0000 at relative frame 423; last 0xE0000D at frame 32622",
+      "consumers": [
+        {
+          "pc": "0x14",
+          "mac": "GPR 0x98 * GPR 0x06",
+          "accumulate": true,
+          "mac_destination": "DOL",
+          "ram": "write delay",
+          "delay_offset_register": "GPR 0x14",
+          "relationship": "feedback product is placed on DOL while this program step writes the delay line; direct multiplier coefficient use is confirmed"
+        }
+      ],
+      "parameter_edit_activity": {
+        "DDL_FEEDBACK_25_to_26": "following selector 0x09, GPR 0x06 host writes begin 0xE00007 -> 0xDFE007 -> 0xDFC407 -> 0xDFAB87 -> 0xDF9617 -> 0xDF8355 -> 0xDF72EB -> 0xDF648E",
+        "attribution": "ordered timing supports response to the 25->26 edit, but subsequent sequence is time-varying; do not treat every value as a static direct mapping"
+      }
+    },
     "0x6E": {
-      "parameter_update_role": "REVERB DECAY ordered update; also HALL comparison decay raw emission",
-      "before_after_values": "Not available in sanitized ROM-10 register-delta summary.",
-      "operand_use": "No sanitized decoded ROM-10 operand-use table located; consumer instruction/address is unknown.",
-      "status": "address is observed in ordered update list; semantic DSP role unconfirmed"
+      "run_value": "0x200000",
+      "consumers": [
+        {
+          "pc": "0x3E",
+          "mac": "GPR 0x6E * GPR 0x5E",
+          "accumulate": true,
+          "mac_destination": "DOL",
+          "ram": "dump delay"
+        }
+      ]
     },
     "0x6C": {
-      "parameter_update_role": "REVERB DECAY ordered update",
-      "before_after_values": "Not available in sanitized ROM-10 register-delta summary.",
-      "operand_use": "No sanitized decoded ROM-10 operand-use table located; consumer instruction/address is unknown.",
-      "status": "address is observed in ordered update list; semantic DSP role unconfirmed"
+      "run_value": "0x073333",
+      "consumers": [
+        {
+          "pc": "0x3F",
+          "mac": "GPR 0x6C * GPR 0x5F",
+          "accumulate": true,
+          "mac_destination": "DOL",
+          "ram": "dump delay"
+        }
+      ]
     },
     "0x71": {
-      "parameter_update_role": "REVERB DECAY ordered update",
-      "before_after_values": "Not available in sanitized ROM-10 register-delta summary.",
-      "operand_use": "No sanitized decoded ROM-10 operand-use table located; consumer instruction/address is unknown.",
-      "status": "address is observed in ordered update list; semantic DSP role unconfirmed"
+      "run_value": "0x333333",
+      "consumers": [
+        {
+          "pc": "0x31",
+          "mac": "GPR 0x80 * GPR 0x71",
+          "accumulate": true,
+          "mac_destination": "GPR 0x80",
+          "ram": "write delay"
+        },
+        {
+          "pc": "0x55",
+          "mac": "GPR 0x7E * GPR 0x71",
+          "accumulate": true,
+          "mac_destination": "GPR 0x7E",
+          "ram": "write delay"
+        }
+      ]
     },
     "0x72": {
-      "parameter_update_role": "REVERB DECAY ordered update",
-      "before_after_values": "Not available in sanitized ROM-10 register-delta summary.",
-      "operand_use": "No sanitized decoded ROM-10 operand-use table located; consumer instruction/address is unknown.",
-      "status": "address is observed in ordered update list; semantic DSP role unconfirmed"
+      "run_value": "0xCCCCCC",
+      "consumers": [
+        {
+          "pc": "0x30",
+          "mac": "DIL * GPR 0x72",
+          "accumulate": true,
+          "mac_destination": "DOL",
+          "ram": "read delay"
+        },
+        {
+          "pc": "0x54",
+          "mac": "DIL * GPR 0x72",
+          "accumulate": true,
+          "mac_destination": "DOL",
+          "ram": "read delay"
+        }
+      ]
     },
     "0x73": {
-      "parameter_update_role": "REVERB DECAY ordered update",
-      "before_after_values": "Not available in sanitized ROM-10 register-delta summary.",
-      "operand_use": "No sanitized decoded ROM-10 operand-use table located; consumer instruction/address is unknown.",
-      "status": "address is observed in ordered update list; semantic DSP role unconfirmed"
-    },
-    "0x06": {
-      "parameter_update_role": "No ROM-10 DDL feedback causal link established",
-      "before_after_values": "Not available in sanitized ROM-10 register-delta summary.",
-      "operand_use": "No sanitized decoded ROM-10 operand-use table located; consumer instruction/address is unknown.",
-      "status": "address is observed in ordered update list; semantic DSP role unconfirmed"
+      "run_value": "0x6B851E",
+      "consumers": [
+        {
+          "pc": "0x2F",
+          "mac": "DIL * GPR 0x73",
+          "accumulate": false,
+          "mac_destination": "discard",
+          "ram": "write delay"
+        },
+        {
+          "pc": "0x53",
+          "mac": "DIL * GPR 0x73",
+          "accumulate": false,
+          "mac_destination": "discard",
+          "ram": "read delay"
+        }
+      ]
     }
   },
-  "decoded_operand_use_analysis": {
-    "sanitized_rom10_report_found": false,
-    "scope": "Do not substitute other effect programs or expose proprietary instruction/memory dumps.",
-    "required_next_evidence": "ROM-10 initialized GPR state plus decoded A/B/C/D operand references, tied to active 89-word program and state provenance."
+  "delay_feedback_regeneration_path": {
+    "left_loop": [
+      {
+        "pc": "0x14",
+        "relation": "MAC(GPR 0x98,GPR 0x06,accumulate=1) -> DOL; delay write command uses GPR 0x14 as address offset"
+      },
+      {
+        "pc": "0x15",
+        "relation": "MAC(GPR 0x98,GPR 0x00,accumulate=0) -> GPR 0x98; delay read command uses GPR 0x15 as address offset"
+      }
+    ],
+    "parallel_loop": [
+      {
+        "pc": "0x17",
+        "relation": "MAC(GPR 0x99,GPR 0x00,accumulate=0) -> GPR 0x99; delay write command uses GPR 0x17 as address offset"
+      },
+      {
+        "pc": "0x18",
+        "relation": "MAC(GPR 0xF0,GPR 0x05,accumulate=1) -> DOL; dump delay command uses GPR 0x18 as address offset"
+      }
+    ],
+    "control_evidence": "GPR 0x06 changes after DDL FEEDBACK 25->26 and is consumed at PC 0x14. This connects the control-side evolving coefficient to the DSP delay-write feedback multiply. DDL selector 0x09 operation indices 0x60/0x00 are OS update selectors, not DSP GPR addresses.",
+    "caveat": "The signed MAC equations and operand destinations are decoded facts. Full signal interpretation of GPRs 0x98/0x99 and complete feedback-value-to-GPR06 transfer function over 0..99 are not inferred from this one adjacent transition."
   },
-  "instruction_consumption": "Not established for listed registers."
+  "sanitization": "No instruction words, program image, complete GPR dump, or private capture payload is included; only selected decoded relationships and requested register values.",
+  "derived_fixed_point_anchors": {
+    "format": "signed 24-bit Q1.23",
+    "GPR_0x06": {
+      "0x400000": 0.5,
+      "0xE00007": -0.249999165535,
+      "0xDFE007": -0.250975728035,
+      "0xDFC407": -0.251830220222,
+      "0xDFAB87": -0.252577900887,
+      "0xDF9617": -0.253232121468,
+      "0xDF8355": -0.253804564476,
+      "0xDF72EB": -0.254305481911,
+      "0xDF648E": -0.254743814468
+    },
+    "one_step_delta_0xE00007_to_0xDFE007": {
+      "raw24_delta": "-0x2000",
+      "normalized_delta": -0.0009765625
+    }
+  }
 }
