@@ -1,0 +1,3798 @@
+{
+  "schema": "trollfx-shared-level-threshold-and-timing-family-v1",
+  "sources": [
+    {
+      "ref": "chatgpt/all50-calculation-family-audit",
+      "path": "research/evidence/CHATGPT_SELECTOR09_LEVEL_FAMILY_AUDIT.json",
+      "blob": "63de42a09857154b89e423e4c9d7bbd9ef8742f7"
+    },
+    {
+      "ref": "7e584ef",
+      "path": "research/evidence/shared-calculations/direct-table-memory-reads.json",
+      "blob": "746acd53a626931e35cee435d6d103ce33324331"
+    },
+    {
+      "ref": "chatgpt/all50-calculation-family-audit",
+      "path": "research/evidence/CHATGPT_DIRECT_TABLE_INTERPRETATION.json",
+      "blob": "f000273d6456990d6774a88667dff816f9ae8049"
+    },
+    {
+      "ref": "fc7e393",
+      "path": "include/trollfx/pc_batch03_shared_handlers.hpp",
+      "blob": "e182a8524cb802666aa667432754506cffe50131"
+    },
+    {
+      "ref": "0f0953e",
+      "path": "research/evidence/shared-calculations/rom16-detune-depth-instruction-trace.json",
+      "blob": "1dacdbb4679da4738cd83981511d6f0fb37b85e3"
+    }
+  ],
+  "threshold_gain": {
+    "family_id": "selector09-48db-block-level",
+    "observed_table_base": "0xfb57ea",
+    "original_dump_base": "0xfb564a",
+    "entry_width_bytes": 2,
+    "entry_count": 48,
+    "source_log_sha256": "23fb44ff443a82e99d4a2dfe030b53ce11d2828b803ebd19247e8cef51659b57",
+    "words": [
+      128,
+      143,
+      161,
+      181,
+      203,
+      228,
+      256,
+      287,
+      323,
+      362,
+      406,
+      456,
+      513,
+      575,
+      646,
+      724,
+      813,
+      912,
+      1026,
+      1151,
+      1292,
+      1449,
+      1626,
+      1825,
+      2053,
+      2303,
+      2584,
+      2899,
+      3253,
+      3650,
+      4106,
+      4606,
+      5168,
+      5799,
+      6507,
+      7301,
+      8212,
+      9213,
+      10337,
+      11599,
+      13014,
+      14602,
+      16424,
+      18427,
+      20675,
+      23198,
+      26029,
+      29205
+    ],
+    "formula": "Threshold n = signed_db + 96; gain n = signed_db + 48; k=floor(n/48), j=n-48*k; coefficient = word[j] * 256^k. For observed nonnegative k, exact unsigned shift by 8*k. Raw input is signed int8 dB; effective address above inferred for normalized lower threshold/gain, observed for upper threshold. Use bounds/role-specific saturation.",
+    "threshold_preview_domain": {
+      "min": -96,
+      "max": -1,
+      "zero_db": "NOT recovered. Formula predicts 0x800000, which is not a positive signed 24-bit coefficient; actual firmware saturation/special case needs inspection. Do not emit 0x800000."
+    },
+    "gain_domain": "Only observed points validated; do not generalize outside observed range without saturation and legal domain evidence.",
+    "summary": {
+      "total": 85,
+      "matched": 85,
+      "threshold": 34,
+      "gain": 51,
+      "roms": [
+        19,
+        20,
+        21,
+        28,
+        29,
+        30,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "raw_signed_matches": 85,
+      "threshold_observed_db_min": -96,
+      "threshold_observed_db_max": -1
+    },
+    "points": [
+      {
+        "rom": 19,
+        "label": "TRIGGER THRESHOLD",
+        "display_db": -44,
+        "kind": "threshold",
+        "raw_byte": "d4",
+        "raw_signed": -44,
+        "normalized_n": 52,
+        "shift_bytes": 1,
+        "table_index": 4,
+        "physical_index": 212,
+        "effective_address": "0xfb57f2",
+        "observed": 51968,
+        "predicted": 51968,
+        "match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "transaction": 9,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 30,
+        "cycles": 1013790258,
+        "register_writes": [
+          [
+            "0x93",
+            "0x00cb00"
+          ]
+        ]
+      },
+      {
+        "rom": 19,
+        "label": "TRIGGER THRESHOLD",
+        "display_db": -45,
+        "kind": "threshold",
+        "raw_byte": "d3",
+        "raw_signed": -45,
+        "normalized_n": 51,
+        "shift_bytes": 1,
+        "table_index": 3,
+        "physical_index": 211,
+        "effective_address": "0xfb57f0",
+        "observed": 46336,
+        "predicted": 46336,
+        "match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "transaction": 10,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 31,
+        "cycles": 1018147504,
+        "register_writes": [
+          [
+            "0x93",
+            "0x00b500"
+          ]
+        ]
+      },
+      {
+        "rom": 20,
+        "label": "TRIGGER THRESHOLD",
+        "display_db": -1,
+        "kind": "threshold",
+        "raw_byte": "ff",
+        "raw_signed": -1,
+        "normalized_n": 95,
+        "shift_bytes": 1,
+        "table_index": 47,
+        "physical_index": 255,
+        "effective_address": "0xfb5848",
+        "observed": 7476480,
+        "predicted": 7476480,
+        "match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "transaction": 11,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 30,
+        "cycles": 1034366792,
+        "register_writes": [
+          [
+            "0x93",
+            "0x721500"
+          ]
+        ]
+      },
+      {
+        "rom": 20,
+        "label": "TRIGGER THRESHOLD",
+        "display_db": -2,
+        "kind": "threshold",
+        "raw_byte": "fe",
+        "raw_signed": -2,
+        "normalized_n": 94,
+        "shift_bytes": 1,
+        "table_index": 46,
+        "physical_index": 254,
+        "effective_address": "0xfb5846",
+        "observed": 6663424,
+        "predicted": 6663424,
+        "match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "transaction": 12,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 31,
+        "cycles": 1038723978,
+        "register_writes": [
+          [
+            "0x93",
+            "0x65ad00"
+          ]
+        ]
+      },
+      {
+        "rom": 21,
+        "label": "TRIGGER THRESH",
+        "display_db": -24,
+        "kind": "threshold",
+        "raw_byte": "e8",
+        "raw_signed": -24,
+        "normalized_n": 72,
+        "shift_bytes": 1,
+        "table_index": 24,
+        "physical_index": 232,
+        "effective_address": "0xfb581a",
+        "observed": 525568,
+        "predicted": 525568,
+        "match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "transaction": 13,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 40,
+        "cycles": 1078068740,
+        "register_writes": [
+          [
+            "0x93",
+            "0x080500"
+          ]
+        ]
+      },
+      {
+        "rom": 21,
+        "label": "TRIGGER THRESH",
+        "display_db": -25,
+        "kind": "threshold",
+        "raw_byte": "e7",
+        "raw_signed": -25,
+        "normalized_n": 71,
+        "shift_bytes": 1,
+        "table_index": 23,
+        "physical_index": 231,
+        "effective_address": "0xfb5818",
+        "observed": 467200,
+        "predicted": 467200,
+        "match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "transaction": 14,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 41,
+        "cycles": 1082425656,
+        "register_writes": [
+          [
+            "0x93",
+            "0x072100"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "PREAMP GAIN",
+        "display_db": 13,
+        "kind": "gain",
+        "raw_byte": "0d",
+        "raw_signed": 13,
+        "normalized_n": 61,
+        "shift_bytes": 1,
+        "table_index": 13,
+        "physical_index": 221,
+        "effective_address": "0xfb5804",
+        "observed": 147200,
+        "predicted": 147200,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 3,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 33,
+        "cycles": 1199977974,
+        "register_writes": [
+          [
+            "0x70",
+            "0x023f00"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "PREAMP GAIN",
+        "display_db": 12,
+        "kind": "gain",
+        "raw_byte": "0c",
+        "raw_signed": 12,
+        "normalized_n": 60,
+        "shift_bytes": 1,
+        "table_index": 12,
+        "physical_index": 220,
+        "effective_address": "0xfb5802",
+        "observed": 131328,
+        "predicted": 131328,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 4,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 34,
+        "cycles": 1204333734,
+        "register_writes": [
+          [
+            "0x70",
+            "0x020100"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "GATE OFF",
+        "display_db": -71,
+        "kind": "threshold",
+        "raw_byte": "b9",
+        "raw_signed": -71,
+        "normalized_n": 25,
+        "shift_bytes": 0,
+        "table_index": 25,
+        "physical_index": 233,
+        "effective_address": "0xfb581c",
+        "observed": 2303,
+        "predicted": 2303,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 1337650518,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x0008ff"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "GATE OFF",
+        "display_db": -72,
+        "kind": "threshold",
+        "raw_byte": "b8",
+        "raw_signed": -72,
+        "normalized_n": 24,
+        "shift_bytes": 0,
+        "table_index": 24,
+        "physical_index": 232,
+        "effective_address": "0xfb581a",
+        "observed": 2053,
+        "predicted": 2053,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 50,
+        "cycles": 1342008618,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x000805"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "GAIN",
+        "display_db": -2,
+        "kind": "gain",
+        "raw_byte": "fe",
+        "raw_signed": -2,
+        "normalized_n": 46,
+        "shift_bytes": 0,
+        "table_index": 46,
+        "physical_index": 254,
+        "effective_address": "0xfb5846",
+        "observed": 26029,
+        "predicted": 26029,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 29,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 59,
+        "cycles": 1423854792,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x0065ad"
+          ],
+          [
+            "0x60",
+            "0xff9a53"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "GAIN",
+        "display_db": -3,
+        "kind": "gain",
+        "raw_byte": "fd",
+        "raw_signed": -3,
+        "normalized_n": 45,
+        "shift_bytes": 0,
+        "table_index": 45,
+        "physical_index": 253,
+        "effective_address": "0xfb5844",
+        "observed": 23198,
+        "predicted": 23198,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 30,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 60,
+        "cycles": 1428212506,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x005a9e"
+          ],
+          [
+            "0x60",
+            "0xffa562"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "GAIN",
+        "display_db": 5,
+        "kind": "gain",
+        "raw_byte": "05",
+        "raw_signed": 5,
+        "normalized_n": 53,
+        "shift_bytes": 1,
+        "table_index": 5,
+        "physical_index": 213,
+        "effective_address": "0xfb57f4",
+        "observed": 58368,
+        "predicted": 58368,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 35,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 65,
+        "cycles": 1475544594,
+        "register_writes": [
+          [
+            "0xa6",
+            "0x00e400"
+          ],
+          [
+            "0xa7",
+            "0xff1c00"
+          ]
+        ]
+      },
+      {
+        "rom": 28,
+        "label": "GAIN",
+        "display_db": 4,
+        "kind": "gain",
+        "raw_byte": "04",
+        "raw_signed": 4,
+        "normalized_n": 52,
+        "shift_bytes": 1,
+        "table_index": 4,
+        "physical_index": 212,
+        "effective_address": "0xfb57f2",
+        "observed": 51968,
+        "predicted": 51968,
+        "match": true,
+        "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+        "transaction": 36,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 66,
+        "cycles": 1479901176,
+        "register_writes": [
+          [
+            "0xa6",
+            "0x00cb00"
+          ],
+          [
+            "0xa7",
+            "0xff3500"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "PREAMP GAIN",
+        "display_db": 6,
+        "kind": "gain",
+        "raw_byte": "06",
+        "raw_signed": 6,
+        "normalized_n": 54,
+        "shift_bytes": 1,
+        "table_index": 6,
+        "physical_index": 214,
+        "effective_address": "0xfb57f6",
+        "observed": 65536,
+        "predicted": 65536,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 3,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 33,
+        "cycles": 1226392350,
+        "register_writes": [
+          [
+            "0x70",
+            "0x010000"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "PREAMP GAIN",
+        "display_db": 5,
+        "kind": "gain",
+        "raw_byte": "05",
+        "raw_signed": 5,
+        "normalized_n": 53,
+        "shift_bytes": 1,
+        "table_index": 5,
+        "physical_index": 213,
+        "effective_address": "0xfb57f4",
+        "observed": 58368,
+        "predicted": 58368,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 4,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 34,
+        "cycles": 1230748536,
+        "register_writes": [
+          [
+            "0x70",
+            "0x00e400"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "GATE OFF",
+        "display_db": -52,
+        "kind": "threshold",
+        "raw_byte": "cc",
+        "raw_signed": -52,
+        "normalized_n": 44,
+        "shift_bytes": 0,
+        "table_index": 44,
+        "physical_index": 252,
+        "effective_address": "0xfb5842",
+        "observed": 20675,
+        "predicted": 20675,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 17,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 48,
+        "cycles": 1371401014,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x0050c3"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "GATE OFF",
+        "display_db": -53,
+        "kind": "threshold",
+        "raw_byte": "cb",
+        "raw_signed": -53,
+        "normalized_n": 43,
+        "shift_bytes": 0,
+        "table_index": 43,
+        "physical_index": 251,
+        "effective_address": "0xfb5840",
+        "observed": 18427,
+        "predicted": 18427,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 18,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 1375758908,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x0047fb"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "GAIN",
+        "display_db": 12,
+        "kind": "gain",
+        "raw_byte": "0c",
+        "raw_signed": 12,
+        "normalized_n": 60,
+        "shift_bytes": 1,
+        "table_index": 12,
+        "physical_index": 220,
+        "effective_address": "0xfb5802",
+        "observed": 131328,
+        "predicted": 131328,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 27,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 58,
+        "cycles": 1457640656,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x020100"
+          ],
+          [
+            "0x60",
+            "0xfdff00"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "GAIN",
+        "display_db": 11,
+        "kind": "gain",
+        "raw_byte": "0b",
+        "raw_signed": 11,
+        "normalized_n": 59,
+        "shift_bytes": 1,
+        "table_index": 11,
+        "physical_index": 219,
+        "effective_address": "0xfb5800",
+        "observed": 116736,
+        "predicted": 116736,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 28,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 59,
+        "cycles": 1461996534,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x01c800"
+          ],
+          [
+            "0x60",
+            "0xfe3800"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "GAIN",
+        "display_db": 7,
+        "kind": "gain",
+        "raw_byte": "07",
+        "raw_signed": 7,
+        "normalized_n": 55,
+        "shift_bytes": 1,
+        "table_index": 7,
+        "physical_index": 215,
+        "effective_address": "0xfb57f8",
+        "observed": 73472,
+        "predicted": 73472,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 33,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 64,
+        "cycles": 1509324892,
+        "register_writes": [
+          [
+            "0xa6",
+            "0x011f00"
+          ],
+          [
+            "0xa7",
+            "0xfee100"
+          ]
+        ]
+      },
+      {
+        "rom": 29,
+        "label": "GAIN",
+        "display_db": 6,
+        "kind": "gain",
+        "raw_byte": "06",
+        "raw_signed": 6,
+        "normalized_n": 54,
+        "shift_bytes": 1,
+        "table_index": 6,
+        "physical_index": 214,
+        "effective_address": "0xfb57f6",
+        "observed": 65536,
+        "predicted": 65536,
+        "match": true,
+        "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+        "transaction": 34,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 65,
+        "cycles": 1513681660,
+        "register_writes": [
+          [
+            "0xa6",
+            "0x010000"
+          ],
+          [
+            "0xa7",
+            "0xff0000"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "PREAMP GAIN",
+        "display_db": 6,
+        "kind": "gain",
+        "raw_byte": "06",
+        "raw_signed": 6,
+        "normalized_n": 54,
+        "shift_bytes": 1,
+        "table_index": 6,
+        "physical_index": 214,
+        "effective_address": "0xfb57f6",
+        "observed": 65536,
+        "predicted": 65536,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 3,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 33,
+        "cycles": 1252821194,
+        "register_writes": [
+          [
+            "0x70",
+            "0x010000"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "PREAMP GAIN",
+        "display_db": 5,
+        "kind": "gain",
+        "raw_byte": "05",
+        "raw_signed": 5,
+        "normalized_n": 53,
+        "shift_bytes": 1,
+        "table_index": 5,
+        "physical_index": 213,
+        "effective_address": "0xfb57f4",
+        "observed": 58368,
+        "predicted": 58368,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 4,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 34,
+        "cycles": 1257179056,
+        "register_writes": [
+          [
+            "0x70",
+            "0x00e400"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "THRESHOLD",
+        "display_db": -2,
+        "kind": "threshold",
+        "raw_byte": "fe",
+        "raw_signed": -2,
+        "normalized_n": 94,
+        "shift_bytes": 1,
+        "table_index": 46,
+        "physical_index": 254,
+        "effective_address": "0xfb5846",
+        "observed": 6663424,
+        "predicted": 6663424,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 15,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 46,
+        "cycles": 1380609188,
+        "register_writes": [
+          [
+            "0x89",
+            "0x65ad00"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "THRESHOLD",
+        "display_db": -3,
+        "kind": "threshold",
+        "raw_byte": "fd",
+        "raw_signed": -3,
+        "normalized_n": 93,
+        "shift_bytes": 1,
+        "table_index": 45,
+        "physical_index": 253,
+        "effective_address": "0xfb5844",
+        "observed": 5938688,
+        "predicted": 5938688,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 16,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 47,
+        "cycles": 1384965562,
+        "register_writes": [
+          [
+            "0x89",
+            "0x5a9e00"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "GATE OFF",
+        "display_db": -69,
+        "kind": "threshold",
+        "raw_byte": "bb",
+        "raw_signed": -69,
+        "normalized_n": 27,
+        "shift_bytes": 0,
+        "table_index": 27,
+        "physical_index": 235,
+        "effective_address": "0xfb5820",
+        "observed": 2899,
+        "predicted": 2899,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 17,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 48,
+        "cycles": 1397860618,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x000b53"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "GATE OFF",
+        "display_db": -70,
+        "kind": "threshold",
+        "raw_byte": "ba",
+        "raw_signed": -70,
+        "normalized_n": 26,
+        "shift_bytes": 0,
+        "table_index": 26,
+        "physical_index": 234,
+        "effective_address": "0xfb581e",
+        "observed": 2584,
+        "predicted": 2584,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 18,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 1402216140,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x000a18"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "GAIN",
+        "display_db": 2,
+        "kind": "gain",
+        "raw_byte": "02",
+        "raw_signed": 2,
+        "normalized_n": 50,
+        "shift_bytes": 1,
+        "table_index": 2,
+        "physical_index": 210,
+        "effective_address": "0xfb57ee",
+        "observed": 41216,
+        "predicted": 41216,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 27,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 58,
+        "cycles": 1484084428,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x00a100"
+          ],
+          [
+            "0x60",
+            "0xff5f00"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 28,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 59,
+        "cycles": 1488441302,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x008f00"
+          ],
+          [
+            "0x60",
+            "0xff7100"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "GAIN",
+        "display_db": 13,
+        "kind": "gain",
+        "raw_byte": "0d",
+        "raw_signed": 13,
+        "normalized_n": 61,
+        "shift_bytes": 1,
+        "table_index": 13,
+        "physical_index": 221,
+        "effective_address": "0xfb5804",
+        "observed": 147200,
+        "predicted": 147200,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 33,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 64,
+        "cycles": 1535772040,
+        "register_writes": [
+          [
+            "0xa6",
+            "0x023f00"
+          ],
+          [
+            "0xa7",
+            "0xfdc100"
+          ]
+        ]
+      },
+      {
+        "rom": 30,
+        "label": "GAIN",
+        "display_db": 12,
+        "kind": "gain",
+        "raw_byte": "0c",
+        "raw_signed": 12,
+        "normalized_n": 60,
+        "shift_bytes": 1,
+        "table_index": 12,
+        "physical_index": 220,
+        "effective_address": "0xfb5802",
+        "observed": 131328,
+        "predicted": 131328,
+        "match": true,
+        "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+        "transaction": 34,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 65,
+        "cycles": 1540129002,
+        "register_writes": [
+          [
+            "0xa6",
+            "0x020100"
+          ],
+          [
+            "0xa7",
+            "0xfdff00"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "COMP GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 2,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 23,
+        "cycles": 1534282244,
+        "register_writes": [
+          [
+            "0x8a",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "COMP THRESHOLD",
+        "display_db": -17,
+        "kind": "threshold",
+        "raw_byte": "ef",
+        "raw_signed": -17,
+        "normalized_n": 79,
+        "shift_bytes": 1,
+        "table_index": 31,
+        "physical_index": 239,
+        "effective_address": "0xfb5828",
+        "observed": 1179136,
+        "predicted": 1179136,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 5,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 26,
+        "cycles": 1564332420,
+        "register_writes": [
+          [
+            "0x89",
+            "0x11fe00"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "COMP THRESHOLD",
+        "display_db": -18,
+        "kind": "threshold",
+        "raw_byte": "ee",
+        "raw_signed": -18,
+        "normalized_n": 78,
+        "shift_bytes": 1,
+        "table_index": 30,
+        "physical_index": 238,
+        "effective_address": "0xfb5826",
+        "observed": 1051136,
+        "predicted": 1051136,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 6,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 27,
+        "cycles": 1568688084,
+        "register_writes": [
+          [
+            "0x89",
+            "0x100a00"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "GATE OFF",
+        "display_db": -74,
+        "kind": "threshold",
+        "raw_byte": "b6",
+        "raw_signed": -74,
+        "normalized_n": 22,
+        "shift_bytes": 0,
+        "table_index": 22,
+        "physical_index": 230,
+        "effective_address": "0xfb5816",
+        "observed": 1626,
+        "predicted": 1626,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 11,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 32,
+        "cycles": 1616036956,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x00065a"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "GATE OFF",
+        "display_db": -75,
+        "kind": "threshold",
+        "raw_byte": "b5",
+        "raw_signed": -75,
+        "normalized_n": 21,
+        "shift_bytes": 0,
+        "table_index": 21,
+        "physical_index": 229,
+        "effective_address": "0xfb5814",
+        "observed": 1449,
+        "predicted": 1449,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 12,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 33,
+        "cycles": 1620393724,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x0005a9"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 40,
+        "cycles": 1685021498,
+        "register_writes": [
+          [
+            "0x56",
+            "0x008f00"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 41,
+        "cycles": 1689379110,
+        "register_writes": [
+          [
+            "0x56",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 23,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 44,
+        "cycles": 1719522650,
+        "register_writes": [
+          [
+            "0x65",
+            "0x008f00"
+          ],
+          [
+            "0x66",
+            "0xff7100"
+          ]
+        ]
+      },
+      {
+        "rom": 42,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+        "transaction": 24,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 45,
+        "cycles": 1723879728,
+        "register_writes": [
+          [
+            "0x65",
+            "0x008000"
+          ],
+          [
+            "0x66",
+            "0xff8000"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "THRESHOLD",
+        "display_db": -69,
+        "kind": "threshold",
+        "raw_byte": "bb",
+        "raw_signed": -69,
+        "normalized_n": 27,
+        "shift_bytes": 0,
+        "table_index": 27,
+        "physical_index": 235,
+        "effective_address": "0xfb5820",
+        "observed": 2899,
+        "predicted": 2899,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 1,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 22,
+        "cycles": 1593708840,
+        "register_writes": [
+          [
+            "0x89",
+            "0x000b53"
+          ],
+          [
+            "0x8e",
+            "0x058131"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "THRESHOLD",
+        "display_db": -70,
+        "kind": "threshold",
+        "raw_byte": "ba",
+        "raw_signed": -70,
+        "normalized_n": 26,
+        "shift_bytes": 0,
+        "table_index": 26,
+        "physical_index": 234,
+        "effective_address": "0xfb581e",
+        "observed": 2584,
+        "predicted": 2584,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 2,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 23,
+        "cycles": 1598065212,
+        "register_writes": [
+          [
+            "0x89",
+            "0x000a18"
+          ],
+          [
+            "0x8e",
+            "0x062d23"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "EQ GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 9,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 30,
+        "cycles": 1662550052,
+        "register_writes": [
+          [
+            "0xa0",
+            "0x008f00"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "EQ GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 10,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 31,
+        "cycles": 1666907716,
+        "register_writes": [
+          [
+            "0xa0",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "MASK THRESHOLD",
+        "display_db": -95,
+        "kind": "threshold",
+        "raw_byte": "a1",
+        "raw_signed": -95,
+        "normalized_n": 1,
+        "shift_bytes": 0,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 143,
+        "predicted": 143,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 17,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 39,
+        "cycles": 1755901288,
+        "register_writes": [
+          [
+            "0x8f",
+            "0x00008f"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "MASK THRESHOLD",
+        "display_db": -96,
+        "kind": "threshold",
+        "raw_byte": "a0",
+        "raw_signed": -96,
+        "normalized_n": 0,
+        "shift_bytes": 0,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 128,
+        "predicted": 128,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 18,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 40,
+        "cycles": 1760257966,
+        "register_writes": [
+          [
+            "0x8f",
+            "0x000080"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "OUTPUT GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 41,
+        "cycles": 1773088444,
+        "register_writes": [
+          [
+            "0x8a",
+            "0x008f00"
+          ]
+        ]
+      },
+      {
+        "rom": 43,
+        "label": "OUTPUT GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "b7a9678124925613927b3cd1d6468ab36ab8579f",
+        "transaction": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 42,
+        "cycles": 1777445486,
+        "register_writes": [
+          [
+            "0x8a",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "THRESHOLD",
+        "display_db": -63,
+        "kind": "threshold",
+        "raw_byte": "c1",
+        "raw_signed": -63,
+        "normalized_n": 33,
+        "shift_bytes": 0,
+        "table_index": 33,
+        "physical_index": 241,
+        "effective_address": "0xfb582c",
+        "observed": 5799,
+        "predicted": 5799,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 1,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 23,
+        "cycles": 1632166342,
+        "register_writes": [
+          [
+            "0x89",
+            "0x0016a7"
+          ],
+          [
+            "0x8e",
+            "0x02c244"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "THRESHOLD",
+        "display_db": -64,
+        "kind": "threshold",
+        "raw_byte": "c0",
+        "raw_signed": -64,
+        "normalized_n": 32,
+        "shift_bytes": 0,
+        "table_index": 32,
+        "physical_index": 240,
+        "effective_address": "0xfb582a",
+        "observed": 5168,
+        "predicted": 5168,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 2,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 24,
+        "cycles": 1636536974,
+        "register_writes": [
+          [
+            "0x89",
+            "0x001430"
+          ],
+          [
+            "0x8e",
+            "0x031872"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "EQ GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 9,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 31,
+        "cycles": 1701025784,
+        "register_writes": [
+          [
+            "0xa0",
+            "0x008f00"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "EQ GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 10,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 32,
+        "cycles": 1705382184,
+        "register_writes": [
+          [
+            "0xa0",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "MASK THRESHOLD",
+        "display_db": -95,
+        "kind": "threshold",
+        "raw_byte": "a1",
+        "raw_signed": -95,
+        "normalized_n": 1,
+        "shift_bytes": 0,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 143,
+        "predicted": 143,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 41,
+        "cycles": 1787112296,
+        "register_writes": [
+          [
+            "0x8f",
+            "0x00008f"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "MASK THRESHOLD",
+        "display_db": -96,
+        "kind": "threshold",
+        "raw_byte": "a0",
+        "raw_signed": -96,
+        "normalized_n": 0,
+        "shift_bytes": 0,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 128,
+        "predicted": 128,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 42,
+        "cycles": 1791478656,
+        "register_writes": [
+          [
+            "0x8f",
+            "0x000080"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "OUTPUT GAIN",
+        "display_db": 2,
+        "kind": "gain",
+        "raw_byte": "02",
+        "raw_signed": 2,
+        "normalized_n": 50,
+        "shift_bytes": 1,
+        "table_index": 2,
+        "physical_index": 210,
+        "effective_address": "0xfb57ee",
+        "observed": 41216,
+        "predicted": 41216,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 23,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 45,
+        "cycles": 1821498886,
+        "register_writes": [
+          [
+            "0x8a",
+            "0x00a100"
+          ]
+        ]
+      },
+      {
+        "rom": 44,
+        "label": "OUTPUT GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "85db8853e60bae8b294061a87650212257d7c8ed",
+        "transaction": 24,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 46,
+        "cycles": 1825854498,
+        "register_writes": [
+          [
+            "0x8a",
+            "0x008f00"
+          ]
+        ]
+      },
+      {
+        "rom": 45,
+        "label": "THRESHOLD",
+        "display_db": -37,
+        "kind": "threshold",
+        "raw_byte": "db",
+        "raw_signed": -37,
+        "normalized_n": 59,
+        "shift_bytes": 1,
+        "table_index": 11,
+        "physical_index": 219,
+        "effective_address": "0xfb5800",
+        "observed": 116736,
+        "predicted": 116736,
+        "match": true,
+        "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+        "transaction": 3,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 22,
+        "cycles": 1667292042,
+        "register_writes": [
+          [
+            "0x89",
+            "0x01c800"
+          ]
+        ]
+      },
+      {
+        "rom": 45,
+        "label": "THRESHOLD",
+        "display_db": -38,
+        "kind": "threshold",
+        "raw_byte": "da",
+        "raw_signed": -38,
+        "normalized_n": 58,
+        "shift_bytes": 1,
+        "table_index": 10,
+        "physical_index": 218,
+        "effective_address": "0xfb57fe",
+        "observed": 103936,
+        "predicted": 103936,
+        "match": true,
+        "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+        "transaction": 4,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 23,
+        "cycles": 1671649236,
+        "register_writes": [
+          [
+            "0x89",
+            "0x019600"
+          ]
+        ]
+      },
+      {
+        "rom": 45,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+        "transaction": 13,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 33,
+        "cycles": 1778054546,
+        "register_writes": [
+          [
+            "0x56",
+            "0x008f00"
+          ]
+        ]
+      },
+      {
+        "rom": 45,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+        "transaction": 14,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 34,
+        "cycles": 1782410468,
+        "register_writes": [
+          [
+            "0x56",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 45,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+        "transaction": 17,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 37,
+        "cycles": 1812556732,
+        "register_writes": [
+          [
+            "0x65",
+            "0x008f00"
+          ],
+          [
+            "0x66",
+            "0xff7100"
+          ]
+        ]
+      },
+      {
+        "rom": 45,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+        "transaction": 18,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 38,
+        "cycles": 1816914286,
+        "register_writes": [
+          [
+            "0x65",
+            "0x008000"
+          ],
+          [
+            "0x66",
+            "0xff8000"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "OUTPUT GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 2,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 29,
+        "cycles": 1707367948,
+        "register_writes": [
+          [
+            "0x8a",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "THRESHOLD",
+        "display_db": -35,
+        "kind": "threshold",
+        "raw_byte": "dd",
+        "raw_signed": -35,
+        "normalized_n": 61,
+        "shift_bytes": 1,
+        "table_index": 13,
+        "physical_index": 221,
+        "effective_address": "0xfb5804",
+        "observed": 147200,
+        "predicted": 147200,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 5,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 32,
+        "cycles": 1737418934,
+        "register_writes": [
+          [
+            "0x89",
+            "0x023f00"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "THRESHOLD",
+        "display_db": -36,
+        "kind": "threshold",
+        "raw_byte": "dc",
+        "raw_signed": -36,
+        "normalized_n": 60,
+        "shift_bytes": 1,
+        "table_index": 12,
+        "physical_index": 220,
+        "effective_address": "0xfb5802",
+        "observed": 131328,
+        "predicted": 131328,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 6,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 33,
+        "cycles": 1741775916,
+        "register_writes": [
+          [
+            "0x89",
+            "0x020100"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GATE OFF",
+        "display_db": -64,
+        "kind": "threshold",
+        "raw_byte": "c0",
+        "raw_signed": -64,
+        "normalized_n": 32,
+        "shift_bytes": 0,
+        "table_index": 32,
+        "physical_index": 240,
+        "effective_address": "0xfb582a",
+        "observed": 5168,
+        "predicted": 5168,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 11,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 38,
+        "cycles": 1789109038,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x001430"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GATE OFF",
+        "display_db": -65,
+        "kind": "threshold",
+        "raw_byte": "bf",
+        "raw_signed": -65,
+        "normalized_n": 31,
+        "shift_bytes": 0,
+        "table_index": 31,
+        "physical_index": 239,
+        "effective_address": "0xfb5828",
+        "observed": 4606,
+        "predicted": 4606,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 12,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 39,
+        "cycles": 1793464164,
+        "register_writes": [
+          [
+            "0x8e",
+            "0x0011fe"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GAIN",
+        "display_db": -47,
+        "kind": "gain",
+        "raw_byte": "d1",
+        "raw_signed": -47,
+        "normalized_n": 1,
+        "shift_bytes": 0,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 143,
+        "predicted": 143,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 15,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 44,
+        "cycles": 1872675000,
+        "register_writes": [
+          [
+            "0x56",
+            "0x00008f"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GAIN",
+        "display_db": -48,
+        "kind": "gain",
+        "raw_byte": "d0",
+        "raw_signed": -48,
+        "normalized_n": 0,
+        "shift_bytes": 0,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 128,
+        "predicted": 128,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 16,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 45,
+        "cycles": 1877031828,
+        "register_writes": [
+          [
+            "0x56",
+            "0x000080"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GAIN",
+        "display_db": -47,
+        "kind": "gain",
+        "raw_byte": "d1",
+        "raw_signed": -47,
+        "normalized_n": 1,
+        "shift_bytes": 0,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 143,
+        "predicted": 143,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 48,
+        "cycles": 1907208476,
+        "register_writes": [
+          [
+            "0x59",
+            "0x00008f"
+          ],
+          [
+            "0x5a",
+            "0xffff71"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GAIN",
+        "display_db": -48,
+        "kind": "gain",
+        "raw_byte": "d0",
+        "raw_signed": -48,
+        "normalized_n": 0,
+        "shift_bytes": 0,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 128,
+        "predicted": 128,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 1911565944,
+        "register_writes": [
+          [
+            "0x59",
+            "0x000080"
+          ],
+          [
+            "0x5a",
+            "0xffff80"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 25,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 54,
+        "cycles": 1958913226,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x008f00"
+          ],
+          [
+            "0x60",
+            "0xff7100"
+          ]
+        ]
+      },
+      {
+        "rom": 46,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+        "transaction": 26,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 55,
+        "cycles": 1963270018,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x008000"
+          ],
+          [
+            "0x60",
+            "0xff8000"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "OUTPUT GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 2,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 30,
+        "cycles": 1760178988,
+        "register_writes": [
+          [
+            "0x8a",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "THRESHOLD",
+        "display_db": -49,
+        "kind": "threshold",
+        "raw_byte": "cf",
+        "raw_signed": -49,
+        "normalized_n": 47,
+        "shift_bytes": 0,
+        "table_index": 47,
+        "physical_index": 255,
+        "effective_address": "0xfb5848",
+        "observed": 29205,
+        "predicted": 29205,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 5,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 34,
+        "cycles": 1814721224,
+        "register_writes": [
+          [
+            "0x89",
+            "0x007215"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "THRESHOLD",
+        "display_db": -50,
+        "kind": "threshold",
+        "raw_byte": "ce",
+        "raw_signed": -50,
+        "normalized_n": 46,
+        "shift_bytes": 0,
+        "table_index": 46,
+        "physical_index": 254,
+        "effective_address": "0xfb5846",
+        "observed": 26029,
+        "predicted": 26029,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 6,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 35,
+        "cycles": 1819075844,
+        "register_writes": [
+          [
+            "0x89",
+            "0x0065ad"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 15,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 45,
+        "cycles": 1925484052,
+        "register_writes": [
+          [
+            "0x56",
+            "0x008f00"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 16,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 46,
+        "cycles": 1929839400,
+        "register_writes": [
+          [
+            "0x56",
+            "0x008000"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 19,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 49,
+        "cycles": 1960018566,
+        "register_writes": [
+          [
+            "0x59",
+            "0x008f00"
+          ],
+          [
+            "0x5a",
+            "0xff7100"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 20,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 50,
+        "cycles": 1964375782,
+        "register_writes": [
+          [
+            "0x59",
+            "0x008000"
+          ],
+          [
+            "0x5a",
+            "0xff8000"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 25,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 55,
+        "cycles": 2011708244,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x008f00"
+          ],
+          [
+            "0x60",
+            "0xff7100"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 26,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 56,
+        "cycles": 2016065084,
+        "register_writes": [
+          [
+            "0x5f",
+            "0x008000"
+          ],
+          [
+            "0x60",
+            "0xff8000"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 1,
+        "kind": "gain",
+        "raw_byte": "01",
+        "raw_signed": 1,
+        "normalized_n": 49,
+        "shift_bytes": 1,
+        "table_index": 1,
+        "physical_index": 209,
+        "effective_address": "0xfb57ec",
+        "observed": 36608,
+        "predicted": 36608,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 31,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 61,
+        "cycles": 2063367156,
+        "register_writes": [
+          [
+            "0x65",
+            "0x008f00"
+          ],
+          [
+            "0x66",
+            "0xff7100"
+          ]
+        ]
+      },
+      {
+        "rom": 47,
+        "label": "GAIN",
+        "display_db": 0,
+        "kind": "gain",
+        "raw_byte": "00",
+        "raw_signed": 0,
+        "normalized_n": 48,
+        "shift_bytes": 1,
+        "table_index": 0,
+        "physical_index": 208,
+        "effective_address": "0xfb57ea",
+        "observed": 32768,
+        "predicted": 32768,
+        "match": true,
+        "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+        "transaction": 32,
+        "batch": "batch-b-scaled-v1",
+        "dispatch": 62,
+        "cycles": 2067723356,
+        "register_writes": [
+          [
+            "0x65",
+            "0x008000"
+          ],
+          [
+            "0x66",
+            "0xff8000"
+          ]
+        ]
+      }
+    ]
+  },
+  "envelope_timing": {
+    "family_id": "selector09-reverse-envelope-time",
+    "status": "Prior independent audit confirmed source table interpretation; cross-check production shared handler matches exactly. Full candidate time sequence 63 entries, not proven exact LCD display table or selection behavior; do not duplicate extraction.",
+    "base": "0xfb5aaf",
+    "words": [
+      {
+        "raw_index": 0,
+        "display_ms_candidate": 1,
+        "direct_word": 289262,
+        "source_word": 289262,
+        "calculated": 289262,
+        "match": true
+      },
+      {
+        "raw_index": 1,
+        "display_ms_candidate": 2,
+        "direct_word": 144631,
+        "source_word": 144631,
+        "calculated": 144631,
+        "match": true
+      },
+      {
+        "raw_index": 2,
+        "display_ms_candidate": 4,
+        "direct_word": 72315,
+        "source_word": 72315,
+        "calculated": 72315,
+        "match": true
+      },
+      {
+        "raw_index": 3,
+        "display_ms_candidate": 8,
+        "direct_word": 36157,
+        "source_word": 36157,
+        "calculated": 36157,
+        "match": true
+      },
+      {
+        "raw_index": 4,
+        "display_ms_candidate": 10,
+        "direct_word": 28926,
+        "source_word": 28926,
+        "calculated": 28926,
+        "match": true
+      },
+      {
+        "raw_index": 5,
+        "display_ms_candidate": 20,
+        "direct_word": 14463,
+        "source_word": 14463,
+        "calculated": 14463,
+        "match": true
+      },
+      {
+        "raw_index": 6,
+        "display_ms_candidate": 30,
+        "direct_word": 9642,
+        "source_word": 9642,
+        "calculated": 9642,
+        "match": true
+      },
+      {
+        "raw_index": 7,
+        "display_ms_candidate": 40,
+        "direct_word": 7231,
+        "source_word": 7231,
+        "calculated": 7231,
+        "match": true
+      },
+      {
+        "raw_index": 8,
+        "display_ms_candidate": 50,
+        "direct_word": 5785,
+        "source_word": 5785,
+        "calculated": 5785,
+        "match": true
+      },
+      {
+        "raw_index": 9,
+        "display_ms_candidate": 75,
+        "direct_word": 3856,
+        "source_word": 3856,
+        "calculated": 3856,
+        "match": true
+      },
+      {
+        "raw_index": 10,
+        "display_ms_candidate": 100,
+        "direct_word": 2892,
+        "source_word": 2892,
+        "calculated": 2892,
+        "match": true
+      },
+      {
+        "raw_index": 11,
+        "display_ms_candidate": 125,
+        "direct_word": 2314,
+        "source_word": 2314,
+        "calculated": 2314,
+        "match": true
+      },
+      {
+        "raw_index": 12,
+        "display_ms_candidate": 150,
+        "direct_word": 1928,
+        "source_word": 1928,
+        "calculated": 1928,
+        "match": true
+      },
+      {
+        "raw_index": 13,
+        "display_ms_candidate": 175,
+        "direct_word": 1652,
+        "source_word": 1652,
+        "calculated": 1652,
+        "match": true
+      },
+      {
+        "raw_index": 14,
+        "display_ms_candidate": 200,
+        "direct_word": 1446,
+        "source_word": 1446,
+        "calculated": 1446,
+        "match": true
+      },
+      {
+        "raw_index": 15,
+        "display_ms_candidate": 225,
+        "direct_word": 1285,
+        "source_word": 1285,
+        "calculated": 1285,
+        "match": true
+      },
+      {
+        "raw_index": 16,
+        "display_ms_candidate": 250,
+        "direct_word": 1157,
+        "source_word": 1157,
+        "calculated": 1157,
+        "match": true
+      },
+      {
+        "raw_index": 17,
+        "display_ms_candidate": 275,
+        "direct_word": 1051,
+        "source_word": 1051,
+        "calculated": 1051,
+        "match": true
+      },
+      {
+        "raw_index": 18,
+        "display_ms_candidate": 300,
+        "direct_word": 964,
+        "source_word": 964,
+        "calculated": 964,
+        "match": true
+      },
+      {
+        "raw_index": 19,
+        "display_ms_candidate": 325,
+        "direct_word": 890,
+        "source_word": 890,
+        "calculated": 890,
+        "match": true
+      },
+      {
+        "raw_index": 20,
+        "display_ms_candidate": 350,
+        "direct_word": 826,
+        "source_word": 826,
+        "calculated": 826,
+        "match": true
+      },
+      {
+        "raw_index": 21,
+        "display_ms_candidate": 375,
+        "direct_word": 771,
+        "source_word": 771,
+        "calculated": 771,
+        "match": true
+      },
+      {
+        "raw_index": 22,
+        "display_ms_candidate": 400,
+        "direct_word": 723,
+        "source_word": 723,
+        "calculated": 723,
+        "match": true
+      },
+      {
+        "raw_index": 23,
+        "display_ms_candidate": 425,
+        "direct_word": 680,
+        "source_word": 680,
+        "calculated": 680,
+        "match": true
+      },
+      {
+        "raw_index": 24,
+        "display_ms_candidate": 450,
+        "direct_word": 642,
+        "source_word": 642,
+        "calculated": 642,
+        "match": true
+      },
+      {
+        "raw_index": 25,
+        "display_ms_candidate": 475,
+        "direct_word": 608,
+        "source_word": 608,
+        "calculated": 608,
+        "match": true
+      },
+      {
+        "raw_index": 26,
+        "display_ms_candidate": 500,
+        "direct_word": 578,
+        "source_word": 578,
+        "calculated": 578,
+        "match": true
+      },
+      {
+        "raw_index": 27,
+        "display_ms_candidate": 533,
+        "direct_word": 542,
+        "source_word": 542,
+        "calculated": 542,
+        "match": true
+      },
+      {
+        "raw_index": 28,
+        "display_ms_candidate": 566,
+        "direct_word": 511,
+        "source_word": 511,
+        "calculated": 511,
+        "match": true
+      },
+      {
+        "raw_index": 29,
+        "display_ms_candidate": 600,
+        "direct_word": 482,
+        "source_word": 482,
+        "calculated": 482,
+        "match": true
+      },
+      {
+        "raw_index": 30,
+        "display_ms_candidate": 633,
+        "direct_word": 456,
+        "source_word": 456,
+        "calculated": 456,
+        "match": true
+      },
+      {
+        "raw_index": 31,
+        "display_ms_candidate": 666,
+        "direct_word": 434,
+        "source_word": 434,
+        "calculated": 434,
+        "match": true
+      },
+      {
+        "raw_index": 32,
+        "display_ms_candidate": 700,
+        "direct_word": 413,
+        "source_word": 413,
+        "calculated": 413,
+        "match": true
+      },
+      {
+        "raw_index": 33,
+        "display_ms_candidate": 750,
+        "direct_word": 385,
+        "source_word": 385,
+        "calculated": 385,
+        "match": true
+      },
+      {
+        "raw_index": 34,
+        "display_ms_candidate": 800,
+        "direct_word": 361,
+        "source_word": 361,
+        "calculated": 361,
+        "match": true
+      },
+      {
+        "raw_index": 35,
+        "display_ms_candidate": 850,
+        "direct_word": 340,
+        "source_word": 340,
+        "calculated": 340,
+        "match": true
+      },
+      {
+        "raw_index": 36,
+        "display_ms_candidate": 900,
+        "direct_word": 321,
+        "source_word": 321,
+        "calculated": 321,
+        "match": true
+      },
+      {
+        "raw_index": 37,
+        "display_ms_candidate": 950,
+        "direct_word": 304,
+        "source_word": 304,
+        "calculated": 304,
+        "match": true
+      },
+      {
+        "raw_index": 38,
+        "display_ms_candidate": 1000,
+        "direct_word": 289,
+        "source_word": 289,
+        "calculated": 289,
+        "match": true
+      },
+      {
+        "raw_index": 39,
+        "display_ms_candidate": 1050,
+        "direct_word": 275,
+        "source_word": 275,
+        "calculated": 275,
+        "match": true
+      },
+      {
+        "raw_index": 40,
+        "display_ms_candidate": 1100,
+        "direct_word": 262,
+        "source_word": 262,
+        "calculated": 262,
+        "match": true
+      },
+      {
+        "raw_index": 41,
+        "display_ms_candidate": 1150,
+        "direct_word": 251,
+        "source_word": 251,
+        "calculated": 251,
+        "match": true
+      },
+      {
+        "raw_index": 42,
+        "display_ms_candidate": 1200,
+        "direct_word": 241,
+        "source_word": 241,
+        "calculated": 241,
+        "match": true
+      },
+      {
+        "raw_index": 43,
+        "display_ms_candidate": 1250,
+        "direct_word": 231,
+        "source_word": 231,
+        "calculated": 231,
+        "match": true
+      },
+      {
+        "raw_index": 44,
+        "display_ms_candidate": 1300,
+        "direct_word": 222,
+        "source_word": 222,
+        "calculated": 222,
+        "match": true
+      },
+      {
+        "raw_index": 45,
+        "display_ms_candidate": 1400,
+        "direct_word": 206,
+        "source_word": 206,
+        "calculated": 206,
+        "match": true
+      },
+      {
+        "raw_index": 46,
+        "display_ms_candidate": 1500,
+        "direct_word": 192,
+        "source_word": 192,
+        "calculated": 192,
+        "match": true
+      },
+      {
+        "raw_index": 47,
+        "display_ms_candidate": 1600,
+        "direct_word": 180,
+        "source_word": 180,
+        "calculated": 180,
+        "match": true
+      },
+      {
+        "raw_index": 48,
+        "display_ms_candidate": 1700,
+        "direct_word": 170,
+        "source_word": 170,
+        "calculated": 170,
+        "match": true
+      },
+      {
+        "raw_index": 49,
+        "display_ms_candidate": 1800,
+        "direct_word": 160,
+        "source_word": 160,
+        "calculated": 160,
+        "match": true
+      },
+      {
+        "raw_index": 50,
+        "display_ms_candidate": 1900,
+        "direct_word": 152,
+        "source_word": 152,
+        "calculated": 152,
+        "match": true
+      },
+      {
+        "raw_index": 51,
+        "display_ms_candidate": 2000,
+        "direct_word": 144,
+        "source_word": 144,
+        "calculated": 144,
+        "match": true
+      },
+      {
+        "raw_index": 52,
+        "display_ms_candidate": 2500,
+        "direct_word": 115,
+        "source_word": 115,
+        "calculated": 115,
+        "match": true
+      },
+      {
+        "raw_index": 53,
+        "display_ms_candidate": 3000,
+        "direct_word": 96,
+        "source_word": 96,
+        "calculated": 96,
+        "match": true
+      },
+      {
+        "raw_index": 54,
+        "display_ms_candidate": 3500,
+        "direct_word": 82,
+        "source_word": 82,
+        "calculated": 82,
+        "match": true
+      },
+      {
+        "raw_index": 55,
+        "display_ms_candidate": 4000,
+        "direct_word": 72,
+        "source_word": 72,
+        "calculated": 72,
+        "match": true
+      },
+      {
+        "raw_index": 56,
+        "display_ms_candidate": 4500,
+        "direct_word": 64,
+        "source_word": 64,
+        "calculated": 64,
+        "match": true
+      },
+      {
+        "raw_index": 57,
+        "display_ms_candidate": 5000,
+        "direct_word": 57,
+        "source_word": 57,
+        "calculated": 57,
+        "match": true
+      },
+      {
+        "raw_index": 58,
+        "display_ms_candidate": 6000,
+        "direct_word": 48,
+        "source_word": 48,
+        "calculated": 48,
+        "match": true
+      },
+      {
+        "raw_index": 59,
+        "display_ms_candidate": 7000,
+        "direct_word": 41,
+        "source_word": 41,
+        "calculated": 41,
+        "match": true
+      },
+      {
+        "raw_index": 60,
+        "display_ms_candidate": 8000,
+        "direct_word": 36,
+        "source_word": 36,
+        "calculated": 36,
+        "match": true
+      },
+      {
+        "raw_index": 61,
+        "display_ms_candidate": 9000,
+        "direct_word": 32,
+        "source_word": 32,
+        "calculated": 32,
+        "match": true
+      },
+      {
+        "raw_index": 62,
+        "display_ms_candidate": 10000,
+        "direct_word": 28,
+        "source_word": 28,
+        "calculated": 28,
+        "match": true
+      }
+    ],
+    "anchors": [
+      {
+        "rom": 19,
+        "display": "HOLD TIME=533 MSEC",
+        "raw": 27,
+        "register": "91",
+        "observed": 542,
+        "predicted": 542,
+        "display_match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+        "transaction": 3,
+        "dispatch": 24,
+        "table_match": true
+      },
+      {
+        "rom": 19,
+        "display": "HOLD TIME=500 MSEC",
+        "raw": 26,
+        "register": "91",
+        "observed": 578,
+        "predicted": 578,
+        "display_match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+        "transaction": 4,
+        "dispatch": 25,
+        "table_match": true
+      },
+      {
+        "rom": 19,
+        "display": "ATTACK TIME=533 MSEC",
+        "raw": 27,
+        "register": "92",
+        "observed": 542,
+        "predicted": 542,
+        "display_match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+        "transaction": 5,
+        "dispatch": 26,
+        "table_match": true
+      },
+      {
+        "rom": 19,
+        "display": "ATTACK TIME=500 MSEC",
+        "raw": 26,
+        "register": "92",
+        "observed": 578,
+        "predicted": 578,
+        "display_match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+        "transaction": 6,
+        "dispatch": 27,
+        "table_match": true
+      },
+      {
+        "rom": 19,
+        "display": "RELEASE TIME=125 MSEC",
+        "raw": 11,
+        "register": "94",
+        "observed": 2314,
+        "predicted": 2314,
+        "display_match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+        "transaction": 7,
+        "dispatch": 28,
+        "table_match": true
+      },
+      {
+        "rom": 19,
+        "display": "RELEASE TIME=100 MSEC",
+        "raw": 10,
+        "register": "94",
+        "observed": 2892,
+        "predicted": 2892,
+        "display_match": true,
+        "source_blob": "9098adbaba87fefacdfa8c50e382270a17464326",
+        "capture_sha256": "ee04c2efc7ad5db6a79790c26b3258b2f7426d2b41a4aee61a7a5cc29acedd46",
+        "transaction": 8,
+        "dispatch": 29,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "HOLD TIME=800 MSEC",
+        "raw": 34,
+        "register": "91",
+        "observed": 361,
+        "predicted": 361,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+        "transaction": 5,
+        "dispatch": 24,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "HOLD TIME=750 MSEC",
+        "raw": 33,
+        "register": "91",
+        "observed": 385,
+        "predicted": 385,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+        "transaction": 6,
+        "dispatch": 25,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "ATTACK TIME=750 MSEC",
+        "raw": 33,
+        "register": "92",
+        "observed": 385,
+        "predicted": 385,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+        "transaction": 7,
+        "dispatch": 26,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "ATTACK TIME=700 MSEC",
+        "raw": 32,
+        "register": "92",
+        "observed": 413,
+        "predicted": 413,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+        "transaction": 8,
+        "dispatch": 27,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "RELEASE TIME=  2 MSEC",
+        "raw": 1,
+        "register": "94",
+        "observed": 144631,
+        "predicted": 144631,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+        "transaction": 9,
+        "dispatch": 28,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "RELEASE TIME=  1 MSEC",
+        "raw": 0,
+        "register": "94",
+        "observed": 289262,
+        "predicted": 289262,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "76e0b078d7290cf70c8d5a12b0a209bc73b068bb02d095104a7de444359181e8",
+        "transaction": 10,
+        "dispatch": 29,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "HOLD TIME=800 MSEC",
+        "raw": 34,
+        "register": "91",
+        "observed": 361,
+        "predicted": 361,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+        "transaction": 5,
+        "dispatch": 24,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "HOLD TIME=750 MSEC",
+        "raw": 33,
+        "register": "91",
+        "observed": 385,
+        "predicted": 385,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+        "transaction": 6,
+        "dispatch": 25,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "ATTACK TIME=750 MSEC",
+        "raw": 33,
+        "register": "92",
+        "observed": 385,
+        "predicted": 385,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+        "transaction": 7,
+        "dispatch": 26,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "ATTACK TIME=700 MSEC",
+        "raw": 32,
+        "register": "92",
+        "observed": 413,
+        "predicted": 413,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+        "transaction": 8,
+        "dispatch": 27,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "RELEASE TIME=  2 MSEC",
+        "raw": 1,
+        "register": "94",
+        "observed": 144631,
+        "predicted": 144631,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+        "transaction": 9,
+        "dispatch": 28,
+        "table_match": true
+      },
+      {
+        "rom": 20,
+        "display": "RELEASE TIME=  1 MSEC",
+        "raw": 0,
+        "register": "94",
+        "observed": 289262,
+        "predicted": 289262,
+        "display_match": true,
+        "source_blob": "5e73d09f691ef57482a34c0a609b567f0c97ccc6",
+        "capture_sha256": "1b052f29cb4b8bc9e2e18b4031509640d45cb22b9d48a61cb7c8ea8cfe4aa1be",
+        "transaction": 10,
+        "dispatch": 29,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "ATTACK TIME=  2 MSEC",
+        "raw": 1,
+        "register": "92",
+        "observed": 144631,
+        "predicted": 144631,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+        "transaction": 5,
+        "dispatch": 32,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "ATTACK TIME=  1 MSEC",
+        "raw": 0,
+        "register": "92",
+        "observed": 289262,
+        "predicted": 289262,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+        "transaction": 6,
+        "dispatch": 33,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "HOLD TIME=225 MSEC",
+        "raw": 15,
+        "register": "91",
+        "observed": 1285,
+        "predicted": 1285,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+        "transaction": 7,
+        "dispatch": 34,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "HOLD TIME=200 MSEC",
+        "raw": 14,
+        "register": "91",
+        "observed": 1446,
+        "predicted": 1446,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+        "transaction": 8,
+        "dispatch": 35,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "RELEASE TIME= 30 MSEC",
+        "raw": 6,
+        "register": "94",
+        "observed": 9642,
+        "predicted": 9642,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+        "transaction": 11,
+        "dispatch": 38,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "RELEASE TIME= 20 MSEC",
+        "raw": 5,
+        "register": "94",
+        "observed": 14463,
+        "predicted": 14463,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6170a161529b45b8236ad98bbd352453e9c5db6fce8da69cb197054af774b404",
+        "transaction": 12,
+        "dispatch": 39,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "ATTACK TIME=  2 MSEC",
+        "raw": 1,
+        "register": "92",
+        "observed": 144631,
+        "predicted": 144631,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+        "transaction": 5,
+        "dispatch": 32,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "ATTACK TIME=  1 MSEC",
+        "raw": 0,
+        "register": "92",
+        "observed": 289262,
+        "predicted": 289262,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+        "transaction": 6,
+        "dispatch": 33,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "HOLD TIME=225 MSEC",
+        "raw": 15,
+        "register": "91",
+        "observed": 1285,
+        "predicted": 1285,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+        "transaction": 7,
+        "dispatch": 34,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "HOLD TIME=200 MSEC",
+        "raw": 14,
+        "register": "91",
+        "observed": 1446,
+        "predicted": 1446,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+        "transaction": 8,
+        "dispatch": 35,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "RELEASE TIME= 30 MSEC",
+        "raw": 6,
+        "register": "94",
+        "observed": 9642,
+        "predicted": 9642,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+        "transaction": 11,
+        "dispatch": 38,
+        "table_match": true
+      },
+      {
+        "rom": 21,
+        "display": "RELEASE TIME= 20 MSEC",
+        "raw": 5,
+        "register": "94",
+        "observed": 14463,
+        "predicted": 14463,
+        "display_match": true,
+        "source_blob": "3113ce173325595dca7e273466ff738f81099962",
+        "capture_sha256": "6e0d3b55fd429b33c42a7ab08195c301898763239a1052335958ba33fb484df7",
+        "transaction": 12,
+        "dispatch": 39,
+        "table_match": true
+      }
+    ],
+    "observed_defaults": [
+      {
+        "rom": 19,
+        "variation": 1,
+        "lcd": "HOLD TIME=500 MSEC",
+        "ms": 500,
+        "index": 26,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 1,
+        "lcd": "ATTACK TIME=500 MSEC",
+        "ms": 500,
+        "index": 26,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 1,
+        "lcd": "RELEASE TIME=100 MSEC",
+        "ms": 100,
+        "index": 10,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 2,
+        "lcd": "HOLD TIME=125 MSEC",
+        "ms": 125,
+        "index": 11,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 2,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 2,
+        "lcd": "RELEASE TIME=  8 MSEC",
+        "ms": 8,
+        "index": 3,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 3,
+        "lcd": "HOLD TIME=125 MSEC",
+        "ms": 125,
+        "index": 11,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 3,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 3,
+        "lcd": "RELEASE TIME=  8 MSEC",
+        "ms": 8,
+        "index": 3,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 4,
+        "lcd": "HOLD TIME=10.0 SEC",
+        "ms": 10000,
+        "index": 62,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 4,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 19,
+        "variation": 4,
+        "lcd": "RELEASE TIME=566 MSEC",
+        "ms": 566,
+        "index": 28,
+        "source_blob": "9627ad78aab8c55f758ab3bbf3c9e815d246712f"
+      },
+      {
+        "rom": 20,
+        "variation": 1,
+        "lcd": "HOLD TIME=750 MSEC",
+        "ms": 750,
+        "index": 33,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 1,
+        "lcd": "ATTACK TIME=700 MSEC",
+        "ms": 700,
+        "index": 32,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 1,
+        "lcd": "RELEASE TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 2,
+        "lcd": "HOLD TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 2,
+        "lcd": "ATTACK TIME=  8 MSEC",
+        "ms": 8,
+        "index": 3,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 2,
+        "lcd": "RELEASE TIME=1.00 SEC",
+        "ms": 1000,
+        "index": 38,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 3,
+        "lcd": "HOLD TIME=10.0 SEC",
+        "ms": 10000,
+        "index": 62,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 3,
+        "lcd": "ATTACK TIME=10.0 SEC",
+        "ms": 10000,
+        "index": 62,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 3,
+        "lcd": "RELEASE TIME= 1.5 SEC",
+        "ms": 1500,
+        "index": 46,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 4,
+        "lcd": "HOLD TIME= 1.6 SEC",
+        "ms": 1600,
+        "index": 47,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 4,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 20,
+        "variation": 4,
+        "lcd": "RELEASE TIME=10.0 SEC",
+        "ms": 10000,
+        "index": 62,
+        "source_blob": "b38ce608944d8f03c9cba6ee2a2f121c17c6e450"
+      },
+      {
+        "rom": 21,
+        "variation": 1,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 1,
+        "lcd": "HOLD TIME=200 MSEC",
+        "ms": 200,
+        "index": 14,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 1,
+        "lcd": "RELEASE TIME= 20 MSEC",
+        "ms": 20,
+        "index": 5,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 2,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 2,
+        "lcd": "HOLD TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 2,
+        "lcd": "RELEASE TIME=225 MSEC",
+        "ms": 225,
+        "index": 15,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 3,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 3,
+        "lcd": "HOLD TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 3,
+        "lcd": "RELEASE TIME=325 MSEC",
+        "ms": 325,
+        "index": 19,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 4,
+        "lcd": "ATTACK TIME=  1 MSEC",
+        "ms": 1,
+        "index": 0,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 4,
+        "lcd": "HOLD TIME=10.0 SEC",
+        "ms": 10000,
+        "index": 62,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      },
+      {
+        "rom": 21,
+        "variation": 4,
+        "lcd": "RELEASE TIME=10.0 SEC",
+        "ms": 10000,
+        "index": 62,
+        "source_blob": "9f37a664e3e32c7ccc104f592da379ef453db2db"
+      }
+    ],
+    "summary": {
+      "direct_matches": 63,
+      "anchors": 30,
+      "anchors_matched": 30,
+      "defaults": 36,
+      "defaults_matched": 36
+    },
+    "bindings": {
+      "roms": [
+        19,
+        20,
+        21
+      ],
+      "hold": "0x91",
+      "attack": "0x92",
+      "release": "0x94"
+    }
+  },
+  "detune_depth": {
+    "family_id": "selector09-unsigned-multiply-shift-add",
+    "status": "Confirmed original instructions in 0f0953e; no repeat local trace required.",
+    "formula": "D2 = (uint32(raw_byte) * uint16(multiplier)) >> 7; D2 = (D2 & 0xffff0000) | ((D2 + uint16(addend)) & 0xffff); D2 <<= 8; coefficient24 = D2 & 0xffffff. ADD.W retains high word; observed product range leaves shifted result within low 16 bits.",
+    "observed": {
+      "raw_depth": 21,
+      "multiplier": 64,
+      "product": 1344,
+      "right_shift_bits": 7,
+      "shifted_integer": 10,
+      "addend": 0,
+      "left_shift_bits": 8,
+      "emitted_coefficient24": "0x000a00",
+      "destination_gpr": "0x68",
+      "dsp_consumer": "See captured DSP-use line"
+    }
+  },
+  "unresolved": [
+    "Exact threshold 0dB endpoint and signed saturation, plus operation stream confirming normalization for other effects; lower threshold scaling is numerically confirmed in dynamics/guitar ROMs.",
+    "Exact original display renderer for all 63 timing labels, legal index bounds and direction policy; current shared handler uses nearest time as preview policy.",
+    "Decay tables and raw LF retention still need new local evidence."
+  ],
+  "policy": "Numerical evidence only. No modification of production branches."
+}
