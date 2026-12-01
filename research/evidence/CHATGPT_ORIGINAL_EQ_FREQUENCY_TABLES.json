@@ -1,0 +1,3431 @@
+{
+  "schema": "trollfx-original-eq-frequency-tables-and-integer-interpolation-v1",
+  "sources": [
+    {
+      "ref": "496c0dc",
+      "path": "research/evidence/shared-calculations/mid-eq-256hz-table-and-interpolation.json",
+      "blob": "614b533964a0ce413bb0a9689b296cae5b169a68"
+    },
+    {
+      "ref": "e60cfd7",
+      "path": "research/evidence/CHATGPT_BATCH04_EQ_FILTER_FAMILIES.json",
+      "blob": "d8465b324cc1bba10d9f7a286fb4e2c826082a05"
+    },
+    {
+      "ref": "7e584ef",
+      "path": "research/evidence/shared-calculations/direct-table-memory-reads.json",
+      "blob": "746acd53a626931e35cee435d6d103ce33324331"
+    },
+    {
+      "ref": "chatgpt/all50-calculation-family-audit",
+      "path": "research/evidence/CHATGPT_TREBLE_FREQUENCY_FAMILY_AUDIT.json",
+      "blob": "b28106f068823498a58085a246e1831fd88b0623"
+    }
+  ],
+  "source_dump": {
+    "base": "0xfb5f08",
+    "entry_width": 2,
+    "source_log_sha256": "611e8044d29b5c21e72005868f3dbe010109a98e90b0a375747ca2926921648f",
+    "reinterpretation": "Reassembled existing 16-bit words into bytes; read adjacent big-endian 24-bit nodes."
+  },
+  "summary": {
+    "mid": {
+      "captured": 34,
+      "matched": 34,
+      "distinct": 30,
+      "roms": [
+        28,
+        29,
+        30,
+        46,
+        47,
+        49
+      ]
+    },
+    "bass": {
+      "captured": 20,
+      "matched": 20,
+      "distinct": 15,
+      "roms": [
+        33,
+        34,
+        35,
+        36,
+        42,
+        45,
+        47,
+        49
+      ]
+    },
+    "treble": {
+      "captured": 24,
+      "matched": 24,
+      "distinct": 18,
+      "roms": [
+        33,
+        34,
+        35,
+        36,
+        42,
+        45,
+        46,
+        47,
+        49
+      ]
+    },
+    "mid_direct_overlap_nodes": 41,
+    "mid_direct_overlap_bytes": 123
+  },
+  "families": {
+    "mid": {
+      "base": "0xfb601d",
+      "nodes": [
+        {
+          "index": 0,
+          "hz": 0,
+          "address": "0xfb601d",
+          "word24": "0x800000",
+          "signed24": -8388608
+        },
+        {
+          "index": 1,
+          "hz": 256,
+          "address": "0xfb6020",
+          "word24": "0x802fd8",
+          "signed24": -8376360
+        },
+        {
+          "index": 2,
+          "hz": 512,
+          "address": "0xfb6023",
+          "word24": "0x80bf3d",
+          "signed24": -8339651
+        },
+        {
+          "index": 3,
+          "hz": 768,
+          "address": "0xfb6026",
+          "word24": "0x81adc3",
+          "signed24": -8278589
+        },
+        {
+          "index": 4,
+          "hz": 1024,
+          "address": "0xfb6029",
+          "word24": "0x82fab9",
+          "signed24": -8193351
+        },
+        {
+          "index": 5,
+          "hz": 1280,
+          "address": "0xfb602c",
+          "word24": "0x84a524",
+          "signed24": -8084188
+        },
+        {
+          "index": 6,
+          "hz": 1536,
+          "address": "0xfb602f",
+          "word24": "0x86abc7",
+          "signed24": -7951417
+        },
+        {
+          "index": 7,
+          "hz": 1792,
+          "address": "0xfb6032",
+          "word24": "0x890d1e",
+          "signed24": -7795426
+        },
+        {
+          "index": 8,
+          "hz": 2048,
+          "address": "0xfb6035",
+          "word24": "0x8bc760",
+          "signed24": -7616672
+        },
+        {
+          "index": 9,
+          "hz": 2304,
+          "address": "0xfb6038",
+          "word24": "0x8ed885",
+          "signed24": -7415675
+        },
+        {
+          "index": 10,
+          "hz": 2560,
+          "address": "0xfb603b",
+          "word24": "0x923e41",
+          "signed24": -7193023
+        },
+        {
+          "index": 11,
+          "hz": 2816,
+          "address": "0xfb603e",
+          "word24": "0x95f60a",
+          "signed24": -6949366
+        },
+        {
+          "index": 12,
+          "hz": 3072,
+          "address": "0xfb6041",
+          "word24": "0x99fd19",
+          "signed24": -6685415
+        },
+        {
+          "index": 13,
+          "hz": 3328,
+          "address": "0xfb6044",
+          "word24": "0x9e506a",
+          "signed24": -6401942
+        },
+        {
+          "index": 14,
+          "hz": 3584,
+          "address": "0xfb6047",
+          "word24": "0xa2ecc3",
+          "signed24": -6099773
+        },
+        {
+          "index": 15,
+          "hz": 3840,
+          "address": "0xfb604a",
+          "word24": "0xa7ceaf",
+          "signed24": -5779793
+        },
+        {
+          "index": 16,
+          "hz": 4096,
+          "address": "0xfb604d",
+          "word24": "0xacf28b",
+          "signed24": -5442933
+        },
+        {
+          "index": 17,
+          "hz": 4352,
+          "address": "0xfb6050",
+          "word24": "0xb2547b",
+          "signed24": -5090181
+        },
+        {
+          "index": 18,
+          "hz": 4608,
+          "address": "0xfb6053",
+          "word24": "0xb7f07d",
+          "signed24": -4722563
+        },
+        {
+          "index": 19,
+          "hz": 4864,
+          "address": "0xfb6056",
+          "word24": "0xbdc25e",
+          "signed24": -4341154
+        },
+        {
+          "index": 20,
+          "hz": 5120,
+          "address": "0xfb6059",
+          "word24": "0xc3c5c3",
+          "signed24": -3947069
+        },
+        {
+          "index": 21,
+          "hz": 5376,
+          "address": "0xfb605c",
+          "word24": "0xc9f62f",
+          "signed24": -3541457
+        },
+        {
+          "index": 22,
+          "hz": 5632,
+          "address": "0xfb605f",
+          "word24": "0xd04f00",
+          "signed24": -3125504
+        },
+        {
+          "index": 23,
+          "hz": 5888,
+          "address": "0xfb6062",
+          "word24": "0xd6cb79",
+          "signed24": -2700423
+        },
+        {
+          "index": 24,
+          "hz": 6144,
+          "address": "0xfb6065",
+          "word24": "0xdd66bf",
+          "signed24": -2267457
+        },
+        {
+          "index": 25,
+          "hz": 6400,
+          "address": "0xfb6068",
+          "word24": "0xe41be2",
+          "signed24": -1827870
+        },
+        {
+          "index": 26,
+          "hz": 6656,
+          "address": "0xfb606b",
+          "word24": "0xeae5e0",
+          "signed24": -1382944
+        },
+        {
+          "index": 27,
+          "hz": 6912,
+          "address": "0xfb606e",
+          "word24": "0xf1bfa4",
+          "signed24": -933980
+        },
+        {
+          "index": 28,
+          "hz": 7168,
+          "address": "0xfb6071",
+          "word24": "0xf8a410",
+          "signed24": -482288
+        },
+        {
+          "index": 29,
+          "hz": 7424,
+          "address": "0xfb6074",
+          "word24": "0xff8dfc",
+          "signed24": -29188
+        },
+        {
+          "index": 30,
+          "hz": 7680,
+          "address": "0xfb6077",
+          "word24": "0x06783c",
+          "signed24": 423996
+        },
+        {
+          "index": 31,
+          "hz": 7936,
+          "address": "0xfb607a",
+          "word24": "0x0d5da7",
+          "signed24": 875943
+        },
+        {
+          "index": 32,
+          "hz": 8192,
+          "address": "0xfb607d",
+          "word24": "0x143914",
+          "signed24": 1325332
+        },
+        {
+          "index": 33,
+          "hz": 8448,
+          "address": "0xfb6080",
+          "word24": "0x1b0563",
+          "signed24": 1770851
+        },
+        {
+          "index": 34,
+          "hz": 8704,
+          "address": "0xfb6083",
+          "word24": "0x21bd7d",
+          "signed24": 2211197
+        },
+        {
+          "index": 35,
+          "hz": 8960,
+          "address": "0xfb6086",
+          "word24": "0x285c5f",
+          "signed24": 2645087
+        },
+        {
+          "index": 36,
+          "hz": 9216,
+          "address": "0xfb6089",
+          "word24": "0x2edd16",
+          "signed24": 3071254
+        },
+        {
+          "index": 37,
+          "hz": 9472,
+          "address": "0xfb608c",
+          "word24": "0x353ac3",
+          "signed24": 3488451
+        },
+        {
+          "index": 38,
+          "hz": 9728,
+          "address": "0xfb608f",
+          "word24": "0x3b70a7",
+          "signed24": 3895463
+        },
+        {
+          "index": 39,
+          "hz": 9984,
+          "address": "0xfb6092",
+          "word24": "0x417a18",
+          "signed24": 4291096
+        },
+        {
+          "index": 40,
+          "hz": 10240,
+          "address": "0xfb6095",
+          "word24": "0x7fffff",
+          "signed24": 8388607
+        }
+      ],
+      "domain_catalog_hz": [
+        0,
+        9999
+      ],
+      "classification": "Direct table and traced arithmetic in 496c0dc; all existing observations exact. Final 10240 Hz node is 0x7fffff, unlike cosine, possibly endpoint/sentinel. Preserve original word; do not evaluate beyond table or infer endpoint branch behavior. No runtime trace near upper segment or 0 Hz."
+    },
+    "bass": {
+      "base": "0xfb600e",
+      "nodes": [
+        {
+          "index": 0,
+          "hz": 0,
+          "address": "0xfb600e",
+          "word24": "0x7fff9c",
+          "signed24": 8388508
+        },
+        {
+          "index": 1,
+          "hz": 256,
+          "address": "0xfb6011",
+          "word24": "0x79433a",
+          "signed24": 7947066
+        },
+        {
+          "index": 2,
+          "hz": 512,
+          "address": "0xfb6014",
+          "word24": "0x72dc94",
+          "signed24": 7527572
+        },
+        {
+          "index": 3,
+          "hz": 768,
+          "address": "0xfb6017",
+          "word24": "0x6cc38a",
+          "signed24": 7127946
+        },
+        {
+          "index": 4,
+          "hz": 1024,
+          "address": "0xfb601a",
+          "word24": "0x66f099",
+          "signed24": 6746265
+        }
+      ],
+      "domain_catalog_hz": [
+        0,
+        1000
+      ],
+      "classification": "New identification from existing dump; base pointer in exported following routine at 0x02a898, all 20 existing observations exact under same integer interpolation. Five nodes cover catalog range; confirm actual bass operation path and endpoint guard locally."
+    },
+    "treble": {
+      "base": "0xfb6098",
+      "nodes": [
+        {
+          "index": 0,
+          "hz": 1000,
+          "address": "0xfb6098",
+          "word24": "0x677995",
+          "signed24": 6781333
+        },
+        {
+          "index": 1,
+          "hz": 2000,
+          "address": "0xfb609b",
+          "word24": "0x52d1d1",
+          "signed24": 5427665
+        },
+        {
+          "index": 2,
+          "hz": 3000,
+          "address": "0xfb609e",
+          "word24": "0x40d087",
+          "signed24": 4247687
+        },
+        {
+          "index": 3,
+          "hz": 4000,
+          "address": "0xfb60a1",
+          "word24": "0x30a4a2",
+          "signed24": 3187874
+        },
+        {
+          "index": 4,
+          "hz": 5000,
+          "address": "0xfb60a4",
+          "word24": "0x21b936",
+          "signed24": 2210102
+        },
+        {
+          "index": 5,
+          "hz": 6000,
+          "address": "0xfb60a7",
+          "word24": "0x139d3c",
+          "signed24": 1285436
+        },
+        {
+          "index": 6,
+          "hz": 7000,
+          "address": "0xfb60aa",
+          "word24": "0x05f4aa",
+          "signed24": 390314
+        },
+        {
+          "index": 7,
+          "hz": 8000,
+          "address": "0xfb60ad",
+          "word24": "0xf86e67",
+          "signed24": -496025
+        },
+        {
+          "index": 8,
+          "hz": 9000,
+          "address": "0xfb60b0",
+          "word24": "0xeabc7c",
+          "signed24": -1393540
+        },
+        {
+          "index": 9,
+          "hz": 10000,
+          "address": "0xfb60b3",
+          "word24": "0xdc8cf1",
+          "signed24": -2323215
+        },
+        {
+          "index": 10,
+          "hz": 11000,
+          "address": "0xfb60b6",
+          "word24": "0xcd81d6",
+          "signed24": -3309098
+        },
+        {
+          "index": 11,
+          "hz": 12000,
+          "address": "0xfb60b9",
+          "word24": "0xbd26c6",
+          "signed24": -4380986
+        },
+        {
+          "index": 12,
+          "hz": 13000,
+          "address": "0xfb60bc",
+          "word24": "0xaae133",
+          "signed24": -5578445
+        },
+        {
+          "index": 13,
+          "hz": 14000,
+          "address": "0xfb60bf",
+          "word24": "0x95d685",
+          "signed24": -6957435
+        },
+        {
+          "index": 14,
+          "hz": 15000,
+          "address": "0xfb60c2",
+          "word24": "0x802926",
+          "signed24": -8378074
+        }
+      ],
+      "domain_catalog_khz": [
+        1,
+        15
+      ],
+      "classification": "New identification from existing dump, 15 consecutive 24-bit values. Every existing 1–13 kHz observation matches direct indexed word; 14/15 kHz values observed in memory, not runtime tested. Next 24-bit word 0xfb60c5 duplicates last, purpose unknown; do not extend domain."
+    }
+  },
+  "interpolation": {
+    "equation": "i=f>>8; r=f&255; a=sign_extend24(table[i]); b=sign_extend24(table[i+1]); d=a-b; c=a-sign(d)*floor(abs(d)*r/256); first=c&0xffffff; second=(-first)&0xffffff",
+    "instruction_derivation": "MULU.W with D3=(r<<8) on high/low 16-bit halves, truncate low product by 16 bits, then sum and restore difference sign. Equivalent to integer truncation toward zero of (a-b)*r/256, not rounding the final interpolated coefficient. Signed difference max is within 24-bit magnitude for observed domain; use int64 multiply.",
+    "edge_case": "At mid 0 Hz first node 0x800000; two's-complement negation gives same bit pattern. Firmware endpoint handling and sign saturation not confirmed. 10240 node has large jump; preserve observed table, verify 9984–9999 explicitly.",
+    "example_701": {
+      "index": 2,
+      "remainder": 189,
+      "lo": -8339651,
+      "hi": -8278589,
+      "delta": -61062,
+      "scaled_difference": -45080,
+      "result": -8294571
+    }
+  },
+  "treble_following_word": {
+    "address": "0xfb60c5",
+    "word24": "0x802926",
+    "purpose": "unknown"
+  },
+  "observations": [
+    {
+      "rom": 28,
+      "control": "PRE-EQ FC",
+      "family": "mid",
+      "hz": 228,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 228,
+        "lo": -8388608,
+        "hi": -8376360,
+        "delta": -12248,
+        "scaled_difference": -10908,
+        "result": -8377700
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8399516,
+          "old": 8399468,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8377700,
+          "old": 8377748,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8399516,
+        8377700
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 43
+    },
+    {
+      "rom": 28,
+      "control": "PRE-EQ FC",
+      "family": "mid",
+      "hz": 227,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 227,
+        "lo": -8388608,
+        "hi": -8376360,
+        "delta": -12248,
+        "scaled_difference": -10860,
+        "result": -8377748
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8399468,
+          "old": 8399516,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8377748,
+          "old": 8377700,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8399468,
+        8377748
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 44
+    },
+    {
+      "rom": 28,
+      "control": "EQ1 FC",
+      "family": "mid",
+      "hz": 510,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 254,
+        "lo": -8376360,
+        "hi": -8339651,
+        "delta": -36709,
+        "scaled_difference": -36422,
+        "result": -8339938
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8437278,
+          "old": 8437134,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8339938,
+          "old": 8340082,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8437278,
+        8339938
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 27,
+      "dispatch": 57
+    },
+    {
+      "rom": 28,
+      "control": "EQ1 FC",
+      "family": "mid",
+      "hz": 509,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 253,
+        "lo": -8376360,
+        "hi": -8339651,
+        "delta": -36709,
+        "scaled_difference": -36278,
+        "result": -8340082
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8437134,
+          "old": 8437278,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8340082,
+          "old": 8339938,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8437134,
+        8340082
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 28,
+      "dispatch": 58
+    },
+    {
+      "rom": 28,
+      "control": "EQ2 FC",
+      "family": "mid",
+      "hz": 6001,
+      "arithmetic": {
+        "index": 23,
+        "remainder": 113,
+        "lo": -2700423,
+        "hi": -2267457,
+        "delta": -432966,
+        "scaled_difference": -191113,
+        "result": -2509310
+      },
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 14267906,
+          "old": 14266215,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 2509310,
+          "old": 2511001,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        14267906,
+        2509310
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 63
+    },
+    {
+      "rom": 28,
+      "control": "EQ2 FC",
+      "family": "mid",
+      "hz": 6000,
+      "arithmetic": {
+        "index": 23,
+        "remainder": 112,
+        "lo": -2700423,
+        "hi": -2267457,
+        "delta": -432966,
+        "scaled_difference": -189422,
+        "result": -2511001
+      },
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 14266215,
+          "old": 14267906,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 2511001,
+          "old": 2509310,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        14266215,
+        2511001
+      ],
+      "match": true,
+      "source_blob": "e075f32f680c7b1798fb65b7948b76235bf01838",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-28/slot-28-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 64
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ FC",
+      "family": "mid",
+      "hz": 9059,
+      "arithmetic": {
+        "index": 35,
+        "remainder": 99,
+        "lo": 2645087,
+        "hi": 3071254,
+        "delta": -426167,
+        "scaled_difference": -164806,
+        "result": 2809893
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 2809893,
+          "old": 2808229,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 13967323,
+          "old": 13968987,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        2809893,
+        13967323
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 42
+    },
+    {
+      "rom": 29,
+      "control": "PRE-EQ FC",
+      "family": "mid",
+      "hz": 9058,
+      "arithmetic": {
+        "index": 35,
+        "remainder": 98,
+        "lo": 2645087,
+        "hi": 3071254,
+        "delta": -426167,
+        "scaled_difference": -163142,
+        "result": 2808229
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 2808229,
+          "old": 2809893,
+          "pc": "0x08",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 13968987,
+          "old": 13967323,
+          "pc": "0x07",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        2808229,
+        13968987
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 43
+    },
+    {
+      "rom": 29,
+      "control": "EQ1 FC",
+      "family": "mid",
+      "hz": 965,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 197,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -65593,
+        "result": -8212996
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8564220,
+          "old": 8563887,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8212996,
+          "old": 8213329,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8564220,
+        8212996
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 56
+    },
+    {
+      "rom": 29,
+      "control": "EQ1 FC",
+      "family": "mid",
+      "hz": 964,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 196,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -65260,
+        "result": -8213329
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8563887,
+          "old": 8564220,
+          "pc": "0x31",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8213329,
+          "old": 8212996,
+          "pc": "0x30",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8563887,
+        8213329
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 57
+    },
+    {
+      "rom": 29,
+      "control": "EQ2 FC",
+      "family": "mid",
+      "hz": 5295,
+      "arithmetic": {
+        "index": 20,
+        "remainder": 175,
+        "lo": -3947069,
+        "hi": -3541457,
+        "delta": -405612,
+        "scaled_difference": -277273,
+        "result": -3669796
+      },
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 13107420,
+          "old": 13105836,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 3669796,
+          "old": 3671380,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        13107420,
+        3669796
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 62
+    },
+    {
+      "rom": 29,
+      "control": "EQ2 FC",
+      "family": "mid",
+      "hz": 5294,
+      "arithmetic": {
+        "index": 20,
+        "remainder": 174,
+        "lo": -3947069,
+        "hi": -3541457,
+        "delta": -405612,
+        "scaled_difference": -275689,
+        "result": -3671380
+      },
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 13105836,
+          "old": 13107420,
+          "pc": "0x3a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 3671380,
+          "old": 3669796,
+          "pc": "0x39",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        13105836,
+        3671380
+      ],
+      "match": true,
+      "source_blob": "665673dc95676fb62da92123b113ca4b678cea8b",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-29/slot-29-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 63
+    },
+    {
+      "rom": 30,
+      "control": "PRE-EQ FC",
+      "family": "mid",
+      "hz": 7090,
+      "arithmetic": {
+        "index": 27,
+        "remainder": 178,
+        "lo": -933980,
+        "hi": -482288,
+        "delta": -451692,
+        "scaled_difference": -314067,
+        "result": -619913
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 16157303,
+          "old": 16155538,
+          "pc": "0x22",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 619913,
+          "old": 621678,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        16157303,
+        619913
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 7,
+      "dispatch": 38
+    },
+    {
+      "rom": 30,
+      "control": "PRE-EQ FC",
+      "family": "mid",
+      "hz": 7089,
+      "arithmetic": {
+        "index": 27,
+        "remainder": 177,
+        "lo": -933980,
+        "hi": -482288,
+        "delta": -451692,
+        "scaled_difference": -312302,
+        "result": -621678
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 16155538,
+          "old": 16157303,
+          "pc": "0x22",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 621678,
+          "old": 619913,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        16155538,
+        621678
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 8,
+      "dispatch": 39
+    },
+    {
+      "rom": 30,
+      "control": "EQ1 FC",
+      "family": "mid",
+      "hz": 1112,
+      "arithmetic": {
+        "index": 4,
+        "remainder": 88,
+        "lo": -8193351,
+        "hi": -8084188,
+        "delta": -109163,
+        "scaled_difference": -37524,
+        "result": -8155827
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8621389,
+          "old": 8620963,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8155827,
+          "old": 8156253,
+          "pc": "0x3c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8621389,
+        8155827
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 56
+    },
+    {
+      "rom": 30,
+      "control": "EQ1 FC",
+      "family": "mid",
+      "hz": 1111,
+      "arithmetic": {
+        "index": 4,
+        "remainder": 87,
+        "lo": -8193351,
+        "hi": -8084188,
+        "delta": -109163,
+        "scaled_difference": -37098,
+        "result": -8156253
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8620963,
+          "old": 8621389,
+          "pc": "0x3d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8156253,
+          "old": 8155827,
+          "pc": "0x3c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8620963,
+        8156253
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 57
+    },
+    {
+      "rom": 30,
+      "control": "EQ2 FC",
+      "family": "mid",
+      "hz": 2401,
+      "arithmetic": {
+        "index": 9,
+        "remainder": 97,
+        "lo": -7415675,
+        "hi": -7193023,
+        "delta": -222652,
+        "scaled_difference": -84364,
+        "result": -7331311
+      },
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 9445905,
+          "old": 9445035,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 7331311,
+          "old": 7332181,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        9445905,
+        7331311
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 31,
+      "dispatch": 62
+    },
+    {
+      "rom": 30,
+      "control": "EQ2 FC",
+      "family": "mid",
+      "hz": 2400,
+      "arithmetic": {
+        "index": 9,
+        "remainder": 96,
+        "lo": -7415675,
+        "hi": -7193023,
+        "delta": -222652,
+        "scaled_difference": -83494,
+        "result": -7332181
+      },
+      "writes": [
+        {
+          "reg": "0xa8",
+          "value": 9445035,
+          "old": 9445905,
+          "pc": "0x46",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0xa9",
+          "value": 7332181,
+          "old": 7331311,
+          "pc": "0x45",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        9445035,
+        7332181
+      ],
+      "match": true,
+      "source_blob": "ace25bb0308dec663298db02c0a3edc513c4413f",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-30/slot-30-variation-1-transactions.json",
+      "transaction": 32,
+      "dispatch": 63
+    },
+    {
+      "rom": 33,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 121,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 121,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 208650,
+        "result": 8179858
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8179858,
+          "old": 8181583,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8597358,
+          "old": 8595633,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8179858,
+        8597358
+      ],
+      "match": true,
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 48
+    },
+    {
+      "rom": 33,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 120,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 120,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 206925,
+        "result": 8181583
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8181583,
+          "old": 8179858,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8595633,
+          "old": 8597358,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8181583,
+        8595633
+      ],
+      "match": true,
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 49
+    },
+    {
+      "rom": 34,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 201,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 201,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 346600,
+        "result": 8041908
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8041908,
+          "old": 8043632,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8735308,
+          "old": 8733584,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8041908,
+        8735308
+      ],
+      "match": true,
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction": 19,
+      "dispatch": 47
+    },
+    {
+      "rom": 34,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 200,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 200,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 344876,
+        "result": 8043632
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8043632,
+          "old": 8041908,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8733584,
+          "old": 8735308,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8043632,
+        8733584
+      ],
+      "match": true,
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction": 20,
+      "dispatch": 48
+    },
+    {
+      "rom": 35,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 501,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 245,
+        "lo": 7947066,
+        "hi": 7527572,
+        "delta": 419494,
+        "scaled_difference": 401468,
+        "result": 7545598
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7545598,
+          "old": 7547236,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9231618,
+          "old": 9229980,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        7545598,
+        9231618
+      ],
+      "match": true,
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 58
+    },
+    {
+      "rom": 35,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 500,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 244,
+        "lo": 7947066,
+        "hi": 7527572,
+        "delta": 419494,
+        "scaled_difference": 399830,
+        "result": 7547236
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7547236,
+          "old": 7545598,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9229980,
+          "old": 9231618,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        7547236,
+        9229980
+      ],
+      "match": true,
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 59
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 194,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 194,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 334530,
+        "result": 8053978
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8053978,
+          "old": 8055703,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8723238,
+          "old": 8721513,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8053978,
+        8723238
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 50
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 193,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 193,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 332805,
+        "result": 8055703
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8055703,
+          "old": 8053978,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8721513,
+          "old": 8723238,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8055703,
+        8721513
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 51
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 194,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 194,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 334530,
+        "result": 8053978
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8053978,
+          "old": 8055703,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8723238,
+          "old": 8721513,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8053978,
+        8723238
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 50
+    },
+    {
+      "rom": 36,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 193,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 193,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 332805,
+        "result": 8055703
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8055703,
+          "old": 8053978,
+          "pc": "0x06",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8721513,
+          "old": 8723238,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8055703,
+        8721513
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 51
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 201,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 201,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 346600,
+        "result": 8041908
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8041908,
+          "old": 8043632,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8735308,
+          "old": 8733584,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8041908,
+        8735308
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 38
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 200,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 200,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 344876,
+        "result": 8043632
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8043632,
+          "old": 8041908,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8733584,
+          "old": 8735308,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8043632,
+        8733584
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 39
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 201,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 201,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 346600,
+        "result": 8041908
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8041908,
+          "old": 8043632,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8735308,
+          "old": 8733584,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8041908,
+        8735308
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 38
+    },
+    {
+      "rom": 42,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 200,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 200,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 344876,
+        "result": 8043632
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8043632,
+          "old": 8041908,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8733584,
+          "old": 8735308,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8043632,
+        8733584
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 39
+    },
+    {
+      "rom": 45,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 501,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 245,
+        "lo": 7947066,
+        "hi": 7527572,
+        "delta": 419494,
+        "scaled_difference": 401468,
+        "result": 7545598
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7545598,
+          "old": 7547236,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9231618,
+          "old": 9229980,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        7545598,
+        9231618
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 31
+    },
+    {
+      "rom": 45,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 500,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 244,
+        "lo": 7947066,
+        "hi": 7527572,
+        "delta": 419494,
+        "scaled_difference": 399830,
+        "result": 7547236
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7547236,
+          "old": 7545598,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9229980,
+          "old": 9231618,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        7547236,
+        9229980
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 32
+    },
+    {
+      "rom": 46,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 3708,
+      "arithmetic": {
+        "index": 14,
+        "remainder": 124,
+        "lo": -6099773,
+        "hi": -5779793,
+        "delta": -319980,
+        "scaled_difference": -154990,
+        "result": -5944783
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 10832433,
+          "old": 10831183,
+          "pc": "0x18",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 5944783,
+          "old": 5946033,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        10832433,
+        5944783
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 46
+    },
+    {
+      "rom": 46,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 3707,
+      "arithmetic": {
+        "index": 14,
+        "remainder": 123,
+        "lo": -6099773,
+        "hi": -5779793,
+        "delta": -319980,
+        "scaled_difference": -153740,
+        "result": -5946033
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 10831183,
+          "old": 10832433,
+          "pc": "0x18",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 5946033,
+          "old": 5944783,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        10831183,
+        5946033
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 47
+    },
+    {
+      "rom": 46,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 5192,
+      "arithmetic": {
+        "index": 20,
+        "remainder": 72,
+        "lo": -3947069,
+        "hi": -3541457,
+        "delta": -405612,
+        "scaled_difference": -114078,
+        "result": -3832991
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 12944225,
+          "old": 12942640,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 3832991,
+          "old": 3834576,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        12944225,
+        3832991
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 52
+    },
+    {
+      "rom": 46,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 5191,
+      "arithmetic": {
+        "index": 20,
+        "remainder": 71,
+        "lo": -3947069,
+        "hi": -3541457,
+        "delta": -405612,
+        "scaled_difference": -112493,
+        "result": -3834576
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 12942640,
+          "old": 12944225,
+          "pc": "0x21",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 3834576,
+          "old": 3832991,
+          "pc": "0x20",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        12942640,
+        3834576
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 53
+    },
+    {
+      "rom": 47,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 501,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 245,
+        "lo": 7947066,
+        "hi": 7527572,
+        "delta": 419494,
+        "scaled_difference": 401468,
+        "result": 7545598
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7545598,
+          "old": 7547236,
+          "pc": "0x0d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9231618,
+          "old": 9229980,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        7545598,
+        9231618
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 13,
+      "dispatch": 43
+    },
+    {
+      "rom": 47,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 500,
+      "arithmetic": {
+        "index": 1,
+        "remainder": 244,
+        "lo": 7947066,
+        "hi": 7527572,
+        "delta": 419494,
+        "scaled_difference": 399830,
+        "result": 7547236
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 7547236,
+          "old": 7545598,
+          "pc": "0x0d",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 9229980,
+          "old": 9231618,
+          "pc": "0x0c",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        7547236,
+        9229980
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 14,
+      "dispatch": 44
+    },
+    {
+      "rom": 47,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 1001,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 233,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -77579,
+        "result": -8201010
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8576206,
+          "old": 8575873,
+          "pc": "0x13",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8201010,
+          "old": 8201343,
+          "pc": "0x12",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8576206,
+        8201010
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 47
+    },
+    {
+      "rom": 47,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 1000,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 232,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -77246,
+        "result": -8201343
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8575873,
+          "old": 8576206,
+          "pc": "0x13",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8201343,
+          "old": 8201010,
+          "pc": "0x12",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8575873,
+        8201343
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 48
+    },
+    {
+      "rom": 47,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 2001,
+      "arithmetic": {
+        "index": 7,
+        "remainder": 209,
+        "lo": -7795426,
+        "hi": -7616672,
+        "delta": -178754,
+        "scaled_difference": -145935,
+        "result": -7649491
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 9127725,
+          "old": 9127027,
+          "pc": "0x1c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 7649491,
+          "old": 7650189,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        9127725,
+        7649491
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 53
+    },
+    {
+      "rom": 47,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 2000,
+      "arithmetic": {
+        "index": 7,
+        "remainder": 208,
+        "lo": -7795426,
+        "hi": -7616672,
+        "delta": -178754,
+        "scaled_difference": -145237,
+        "result": -7650189
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 9127027,
+          "old": 9127725,
+          "pc": "0x1c",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 7650189,
+          "old": 7649491,
+          "pc": "0x1b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        9127027,
+        7650189
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 54
+    },
+    {
+      "rom": 49,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 100,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 100,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 172438,
+        "result": 8216070
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8216070,
+          "old": 8214346,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8561146,
+          "old": 8562870,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8216070,
+        8561146
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 21
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 701,
+      "arithmetic": {
+        "index": 2,
+        "remainder": 189,
+        "lo": -8339651,
+        "hi": -8278589,
+        "delta": -61062,
+        "scaled_difference": -45080,
+        "result": -8294571
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482645,
+          "old": 8482407,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294571,
+          "old": 8294809,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8482645,
+        8294571
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 24
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 700,
+      "arithmetic": {
+        "index": 2,
+        "remainder": 188,
+        "lo": -8339651,
+        "hi": -8278589,
+        "delta": -61062,
+        "scaled_difference": -44842,
+        "result": -8294809
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482407,
+          "old": 8482645,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294809,
+          "old": 8294571,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8482407,
+        8294809
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 25
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 1001,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 233,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -77579,
+        "result": -8201010
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8576206,
+          "old": 8575873,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201010,
+          "old": 8201343,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8576206,
+        8201010
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 30
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 1000,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 232,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -77246,
+        "result": -8201343
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8575873,
+          "old": 8576206,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201343,
+          "old": 8201010,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8575873,
+        8201343
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 31
+    },
+    {
+      "rom": 49,
+      "control": "BASS FC",
+      "family": "bass",
+      "hz": 100,
+      "arithmetic": {
+        "index": 0,
+        "remainder": 100,
+        "lo": 8388508,
+        "hi": 7947066,
+        "delta": 441442,
+        "scaled_difference": 172438,
+        "result": 8216070
+      },
+      "writes": [
+        {
+          "reg": "0x57",
+          "value": 8216070,
+          "old": 8214346,
+          "pc": "0x05",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x58",
+          "value": 8561146,
+          "old": 8562870,
+          "pc": "0x04",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8216070,
+        8561146
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 21
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 701,
+      "arithmetic": {
+        "index": 2,
+        "remainder": 189,
+        "lo": -8339651,
+        "hi": -8278589,
+        "delta": -61062,
+        "scaled_difference": -45080,
+        "result": -8294571
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482645,
+          "old": 8482407,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294571,
+          "old": 8294809,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8482645,
+        8294571
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 24
+    },
+    {
+      "rom": 49,
+      "control": "MID1 FC",
+      "family": "mid",
+      "hz": 700,
+      "arithmetic": {
+        "index": 2,
+        "remainder": 188,
+        "lo": -8339651,
+        "hi": -8278589,
+        "delta": -61062,
+        "scaled_difference": -44842,
+        "result": -8294809
+      },
+      "writes": [
+        {
+          "reg": "0x5b",
+          "value": 8482407,
+          "old": 8482645,
+          "pc": "0x0a",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x5c",
+          "value": 8294809,
+          "old": 8294571,
+          "pc": "0x0b",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8482407,
+        8294809
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 25
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 1001,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 233,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -77579,
+        "result": -8201010
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8576206,
+          "old": 8575873,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201010,
+          "old": 8201343,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8576206,
+        8201010
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 30
+    },
+    {
+      "rom": 49,
+      "control": "MID2 FC",
+      "family": "mid",
+      "hz": 1000,
+      "arithmetic": {
+        "index": 3,
+        "remainder": 232,
+        "lo": -8278589,
+        "hi": -8193351,
+        "delta": -85238,
+        "scaled_difference": -77246,
+        "result": -8201343
+      },
+      "writes": [
+        {
+          "reg": "0x61",
+          "value": 8575873,
+          "old": 8576206,
+          "pc": "0x16",
+          "role": "mac_right",
+          "match": true
+        },
+        {
+          "reg": "0x62",
+          "value": 8201343,
+          "old": 8201010,
+          "pc": "0x17",
+          "role": "mac_right",
+          "match": true
+        }
+      ],
+      "predicted_words": [
+        8575873,
+        8201343
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 31
+    },
+    {
+      "rom": 33,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 11000,
+      "writes": [
+        [
+          "0x67",
+          "0xcd81d6"
+        ],
+        [
+          "0x68",
+          "0x327e2a"
+        ]
+      ],
+      "predicted_words": [
+        13468118,
+        3309098
+      ],
+      "match": true,
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction": 25,
+      "dispatch": 52
+    },
+    {
+      "rom": 33,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 10000,
+      "writes": [
+        [
+          "0x67",
+          "0xdc8cf1"
+        ],
+        [
+          "0x68",
+          "0x23730f"
+        ]
+      ],
+      "predicted_words": [
+        14454001,
+        2323215
+      ],
+      "match": true,
+      "source_blob": "22110464a949b41f753241a7618a967281cd34e7",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-33/slot-33-variation-1-transactions.json",
+      "transaction": 26,
+      "dispatch": 53
+    },
+    {
+      "rom": 34,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 6000,
+      "writes": [
+        [
+          "0x67",
+          "0x139d3c"
+        ],
+        [
+          "0x68",
+          "0xec62c4"
+        ]
+      ],
+      "predicted_words": [
+        1285436,
+        15491780
+      ],
+      "match": true,
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction": 23,
+      "dispatch": 51
+    },
+    {
+      "rom": 34,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 5000,
+      "writes": [
+        [
+          "0x67",
+          "0x21b936"
+        ],
+        [
+          "0x68",
+          "0xde46ca"
+        ]
+      ],
+      "predicted_words": [
+        2210102,
+        14567114
+      ],
+      "match": true,
+      "source_blob": "32306de4c0e1d1f2de18008834a5685f6d73345d",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-34/slot-34-variation-1-transactions.json",
+      "transaction": 24,
+      "dispatch": 52
+    },
+    {
+      "rom": 35,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 2000,
+      "writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "predicted_words": [
+        5427665,
+        11349551
+      ],
+      "match": true,
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction": 33,
+      "dispatch": 62
+    },
+    {
+      "rom": 35,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 1000,
+      "writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "predicted_words": [
+        6781333,
+        9995883
+      ],
+      "match": true,
+      "source_blob": "2087abfb443cf1a7a9242cbf6f560aeb20575590",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-35/slot-35-variation-1-transactions.json",
+      "transaction": 34,
+      "dispatch": 63
+    },
+    {
+      "rom": 36,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 2000,
+      "writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "predicted_words": [
+        5427665,
+        11349551
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 54
+    },
+    {
+      "rom": 36,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 1000,
+      "writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "predicted_words": [
+        6781333,
+        9995883
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 55
+    },
+    {
+      "rom": 36,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 2000,
+      "writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "predicted_words": [
+        5427665,
+        11349551
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 54
+    },
+    {
+      "rom": 36,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 1000,
+      "writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "predicted_words": [
+        6781333,
+        9995883
+      ],
+      "match": true,
+      "source_blob": "26a506bac18e870f1b3163a2c32dac1dcf4c10a5",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-36/slot-36-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 55
+    },
+    {
+      "rom": 42,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 6000,
+      "writes": [
+        [
+          "0x67",
+          "0x139d3c"
+        ],
+        [
+          "0x68",
+          "0xec62c4"
+        ]
+      ],
+      "predicted_words": [
+        1285436,
+        15491780
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 42
+    },
+    {
+      "rom": 42,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 5000,
+      "writes": [
+        [
+          "0x67",
+          "0x21b936"
+        ],
+        [
+          "0x68",
+          "0xde46ca"
+        ]
+      ],
+      "predicted_words": [
+        2210102,
+        14567114
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 43
+    },
+    {
+      "rom": 42,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 6000,
+      "writes": [
+        [
+          "0x67",
+          "0x139d3c"
+        ],
+        [
+          "0x68",
+          "0xec62c4"
+        ]
+      ],
+      "predicted_words": [
+        1285436,
+        15491780
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 21,
+      "dispatch": 42
+    },
+    {
+      "rom": 42,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 5000,
+      "writes": [
+        [
+          "0x67",
+          "0x21b936"
+        ],
+        [
+          "0x68",
+          "0xde46ca"
+        ]
+      ],
+      "predicted_words": [
+        2210102,
+        14567114
+      ],
+      "match": true,
+      "source_blob": "10ceb496fd11a4b5607b1f6513e48da7501c6239",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-42/slot-42-variation-1-transactions.json",
+      "transaction": 22,
+      "dispatch": 43
+    },
+    {
+      "rom": 45,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 2000,
+      "writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "predicted_words": [
+        5427665,
+        11349551
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 15,
+      "dispatch": 35
+    },
+    {
+      "rom": 45,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 1000,
+      "writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "predicted_words": [
+        6781333,
+        9995883
+      ],
+      "match": true,
+      "source_blob": "77240a3d82dde5dd305236cca24fb63effcf7f10",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-45/slot-45-variation-1-transactions.json",
+      "transaction": 16,
+      "dispatch": 36
+    },
+    {
+      "rom": 46,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 13000,
+      "writes": [
+        [
+          "0x67",
+          "0xaae133"
+        ],
+        [
+          "0x68",
+          "0x551ecd"
+        ]
+      ],
+      "predicted_words": [
+        11198771,
+        5578445
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 58
+    },
+    {
+      "rom": 46,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 12000,
+      "writes": [
+        [
+          "0x67",
+          "0xbd26c6"
+        ],
+        [
+          "0x68",
+          "0x42d93a"
+        ]
+      ],
+      "predicted_words": [
+        12396230,
+        4380986
+      ],
+      "match": true,
+      "source_blob": "55b589dd4727302dd637393898f2858840ee3675",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-46/slot-46-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 59
+    },
+    {
+      "rom": 47,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 2000,
+      "writes": [
+        [
+          "0x67",
+          "0x52d1d1"
+        ],
+        [
+          "0x68",
+          "0xad2e2f"
+        ]
+      ],
+      "predicted_words": [
+        5427665,
+        11349551
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 29,
+      "dispatch": 59
+    },
+    {
+      "rom": 47,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 1000,
+      "writes": [
+        [
+          "0x67",
+          "0x677995"
+        ],
+        [
+          "0x68",
+          "0x98866b"
+        ]
+      ],
+      "predicted_words": [
+        6781333,
+        9995883
+      ],
+      "match": true,
+      "source_blob": "e80d169d794257a700ad63bfa63ff6276b8a70f2",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction": 30,
+      "dispatch": 60
+    },
+    {
+      "rom": 49,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 12000,
+      "writes": [
+        [
+          "0x67",
+          "0xbd26c6"
+        ],
+        [
+          "0x68",
+          "0x42d93a"
+        ]
+      ],
+      "predicted_words": [
+        12396230,
+        4380986
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 36
+    },
+    {
+      "rom": 49,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 11000,
+      "writes": [
+        [
+          "0x67",
+          "0xcd81d6"
+        ],
+        [
+          "0x68",
+          "0x327e2a"
+        ]
+      ],
+      "predicted_words": [
+        13468118,
+        3309098
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 37
+    },
+    {
+      "rom": 49,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 12000,
+      "writes": [
+        [
+          "0x67",
+          "0xbd26c6"
+        ],
+        [
+          "0x68",
+          "0x42d93a"
+        ]
+      ],
+      "predicted_words": [
+        12396230,
+        4380986
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 17,
+      "dispatch": 36
+    },
+    {
+      "rom": 49,
+      "control": "TREBLE FC",
+      "family": "treble",
+      "hz": 11000,
+      "writes": [
+        [
+          "0x67",
+          "0xcd81d6"
+        ],
+        [
+          "0x68",
+          "0x327e2a"
+        ]
+      ],
+      "predicted_words": [
+        13468118,
+        3309098
+      ],
+      "match": true,
+      "source_blob": "ac9e128a5647a07b575ae2447cbe0d6b73048b70",
+      "capture": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-49/slot-49-variation-1-transactions.json",
+      "transaction": 18,
+      "dispatch": 37
+    }
+  ],
+  "limitations": [
+    "No proof all legal domain values have been exercised in original firmware. Bass/treble memory associations verified by observed coefficients; local instruction paths and raw UI indexing need confirmation.",
+    "Do not modify approved effects or production branches. Replace approximations in new production only after appropriate review."
+  ]
+}
