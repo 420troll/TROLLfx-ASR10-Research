@@ -8,6 +8,7 @@
 #include "base/source/fstreamer.h"
 #include "trollfx/factory_program_controller.hpp"
 #include "trollfx/rom10_factory_mapped_handlers.hpp"
+#include "trollfx/rom10_decay_feedback_preview.hpp"
 #include "FactoryPackageProvider.h"
 
 #include <algorithm>
@@ -23,10 +24,16 @@ using namespace Steinberg::Vst;
 using trollfx::es5510::FactoryMappedParameter;
 
 enum : ParamID { kHostMix = 0, kBypass = 1, kMappedBase = 2 };
-constexpr int32 kParameterCount = 20;
+constexpr int32 kParameterCount = 23;
 constexpr int32 kStateMagic = 0x52313031; // R101
 constexpr ParamID kInputSendBase = kMappedBase + 12;
 constexpr ParamID kInputSoloBase = kInputSendBase + 3;
+constexpr ParamID kNewMappedBase = 20;
+constexpr std::size_t kExistingMappedCount = 12;
+constexpr ParamID mapped_id(std::size_t i) noexcept {
+    return i < kExistingMappedCount ? kMappedBase + static_cast<ParamID>(i)
+        : kNewMappedBase + static_cast<ParamID>(i-kExistingMappedCount);
+}
 constexpr std::array<std::uint8_t, 3> kInputBusSerialPorts{{0, 2, 3}};
 
 const FactoryMappedParameter kMappings[] = {
@@ -54,7 +61,14 @@ const FactoryMappedParameter kMappings[] = {
         &trollfx::es5510::rom10::encode_ddl_time_r},
     {"chorus_feedback", "C FB", "", -99, 99, 0, nullptr, 0,
         nullptr, &trollfx::es5510::rom10::encode_chorus_feedback_transition},
+    {"reverb_decay_time", "R Decay", "", 0, 99, 24, nullptr, 0,
+        nullptr, nullptr, &trollfx::es5510::rom10::encode_decay_pair, "low_freq_decay"},
+    {"low_freq_decay", "R LF Decay", "", -99, 99, 5, nullptr, 0,
+        nullptr, nullptr, &trollfx::es5510::rom10::encode_lf_pair, "reverb_decay_time"},
+    {"ddl_feedback", "D FB", "", 0, 99, 25, nullptr, 0,
+        &trollfx::es5510::rom10::encode_ddl_feedback_target},
 };
+static_assert(std::size(kMappings) == 15);
 
 const FactoryEffectIdentity kIdentity{
     10, "CHOR+REV+DDL", "20e6fe0f4df56c54b9dfdea4d5b0bd02d1d67558525e89078dcafa15372afd29",
@@ -87,7 +101,7 @@ public:
             UString(name, 128).fromAscii(mapping.label.data());
             String128 units;
             UString(units, 128).fromAscii(mapping.units.data());
-            auto* parameter = new RangeParameter(name, kMappedBase + static_cast<ParamID>(i),
+            auto* parameter = new RangeParameter(name, mapped_id(i),
                 mapping.units.empty() ? nullptr : units, mapping.minimum, mapping.maximum,
                 mapping.default_value, mapping.maximum - mapping.minimum,
                 ParameterInfo::kCanAutomate);
@@ -219,8 +233,11 @@ private:
         } else if (id >= kInputSoloBase && id < kInputSoloBase + 3) {
             const auto bus = static_cast<std::size_t>(id - kInputSoloBase);
             controller_.setInputBusSolo(bus, normalized >= 0.5);
-        } else if (id >= kMappedBase && id < kMappedBase + std::size(kMappings)) {
-            const auto index = static_cast<std::size_t>(id - kMappedBase);
+        } else if ((id >= kMappedBase && id < kInputSendBase) ||
+                   (id >= kNewMappedBase && id < static_cast<ParamID>(kParameterCount))) {
+            const auto index = id < kInputSendBase
+                ? static_cast<std::size_t>(id - kMappedBase)
+                : kExistingMappedCount + static_cast<std::size_t>(id - kNewMappedBase);
             const auto* parameter = parameters.getParameter(id);
             if (!parameter) return;
             const auto value = static_cast<std::int32_t>(std::llround(parameter->toPlain(normalized)));
