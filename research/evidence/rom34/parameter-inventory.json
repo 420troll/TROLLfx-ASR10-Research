@@ -1,0 +1,730 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 34,
+    "program": "ROM-34",
+    "name": "EQ+VIBR+DDL",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "vibr_rate_1",
+      "display_name": "VIBR RATE",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "width_1",
+      "display_name": "WIDTH",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "l_r_lfo_1",
+      "display_name": "L/R LFO",
+      "displayed_range": "OUT-OF-PHASE or IN-PHASE",
+      "units": null,
+      "display_format": "enumeration",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "sample_hold_rate_1",
+      "display_name": "SAMPLE/HOLD RATE",
+      "displayed_range": "0 to 100",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "delay_time_l_1",
+      "display_name": "DELAY TIME L",
+      "displayed_range": "0 to 1500 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "delay_time_r_1",
+      "display_name": "DELAY TIME R",
+      "displayed_range": "0 to 1500 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "delay_feedback_1",
+      "display_name": "DELAY FEEDBACK",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "echotime_l_1",
+      "display_name": "ECHOTIME L",
+      "displayed_range": "0 to 1500 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "echotime_r_1",
+      "display_name": "ECHOTIME R",
+      "displayed_range": "0 to 1500 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "echo_level_1",
+      "display_name": "ECHO LEVEL",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "bass_fc_1",
+      "display_name": "BASS FC",
+      "displayed_range": "0 to 1000 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "bass_gain_1",
+      "display_name": "BASS GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "treble_fc_1",
+      "display_name": "TREBLE FC",
+      "displayed_range": "01KHz to 15KHz",
+      "units": "kHz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "treble_gain_1",
+      "display_name": "TREBLE GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "eq_trim_1",
+      "display_name": "EQ TRIM",
+      "displayed_range": "-24 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  BLUE FLANGER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=50"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=99"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "VIBR RATE=33 WIDTH=10"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "VIBR RATE=33 WIDTH=10"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "L/R LFO=IN-PHASE"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "SAMPLE/HOLD RATE=0"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DLY TIME L=251  R=500"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DLY TIME L=251  R=500"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DELAY FEEDBACK=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "ECHOTIME L=1500 R=1000"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "ECHOTIME L=1500 R=1000"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "ECHO LEVEL=0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BASS FC=200  GAIN=+0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "BASS FC=200  GAIN=+0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "TREBLE FC=5  GAIN=+0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "TREBLE FC=5  GAIN=+0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "DST1=SAMPLE/HOLD RATE"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "MAX1=100"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST2=ECHO LEVEL"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "VAR=1  BLUE FLANGER"
+          }
+        ],
+        "variation_name": "BLUE FLANGER"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  ORGAN VIBRATO"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=99"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "VIBR RATE=89 WIDTH=2"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "VIBR RATE=89 WIDTH=2"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "L/R LFO=IN-PHASE"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "SAMPLE/HOLD RATE=0"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DLY TIME L=251  R=500"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DLY TIME L=251  R=500"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DELAY FEEDBACK=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "ECHOTIME L=1500 R=1000"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "ECHOTIME L=1500 R=1000"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "ECHO LEVEL=0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BASS FC=200  GAIN=+0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "BASS FC=200  GAIN=+0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "TREBLE FC=5  GAIN=+0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "TREBLE FC=5  GAIN=+0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "DST1=ECHO LEVEL"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST2=BUS2 MIX"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "VAR=2  ORGAN VIBRATO"
+          }
+        ],
+        "variation_name": "ORGAN VIBRATO"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  ANIMATOR"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=90"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "VIBR RATE=28 WIDTH=11"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "VIBR RATE=28 WIDTH=11"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "L/R LFO=OUT-OF-PHASE"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "SAMPLE/HOLD RATE=0"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DLY TIME L=10   R=11"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DLY TIME L=10   R=11"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DELAY FEEDBACK=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "ECHOTIME L=0    R=1000"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "ECHOTIME L=0    R=1000"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "ECHO LEVEL=0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BASS FC=100  GAIN=+0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "BASS FC=100  GAIN=+0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "TREBLE FC=5  GAIN=+0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "TREBLE FC=5  GAIN=+0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST2=VIBR WIDTH"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "VAR=3  ANIMATOR"
+          }
+        ],
+        "variation_name": "ANIMATOR"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  WILD VIBE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=50"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "VIBR RATE=67 WIDTH=99"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "VIBR RATE=67 WIDTH=99"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "L/R LFO=OUT-OF-PHASE"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "SAMPLE/HOLD RATE=71"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DLY TIME L=678  R=1036"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DLY TIME L=678  R=1036"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DELAY FEEDBACK=+29"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "ECHOTIME L=0    R=1000"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "ECHOTIME L=0    R=1000"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "ECHO LEVEL=0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BASS FC=100  GAIN=+0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "BASS FC=100  GAIN=+0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "TREBLE FC=12 GAIN=+9"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "TREBLE FC=12 GAIN=+9"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "DST1=ECHO LEVEL"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST2=SAMPLE/HOLD RATE"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX2=100"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "VAR=4  WILD VIBE"
+          }
+        ],
+        "variation_name": "WILD VIBE"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

@@ -1,0 +1,890 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 14,
+    "program": "ROM-14",
+    "name": "SMALL ROOM",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "decay_time_small_room_1",
+      "display_name": "DECAY TIME Small Room",
+      "displayed_range": "0.20 to 100.0 sec.",
+      "units": "seconds",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "large_room_1",
+      "display_name": "Large Room",
+      "displayed_range": "0.20 to 150.0 sec.",
+      "units": "seconds",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hall_reverb2_1",
+      "display_name": "Hall Reverb2",
+      "displayed_range": "0.70 to 250.0 sec.",
+      "units": "seconds",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "predelay_time_1",
+      "display_name": "PREDELAY TIME",
+      "displayed_range": "0 to 450 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "lf_decay_time_1",
+      "display_name": "LF DECAY TIME",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hf_damping_1",
+      "display_name": "HF DAMPING",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hf_bandwidth_1",
+      "display_name": "HF BANDWIDTH",
+      "displayed_range": "1 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "diffus1_1",
+      "display_name": "DIFFUS1",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "diffus2_1",
+      "display_name": "DIFFUS2",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "decay_definition_1",
+      "display_name": "DECAY DEFINITION",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "detune_rate_1",
+      "display_name": "DETUNE RATE",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "detune_depth_1",
+      "display_name": "DETUNE DEPTH",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "primary_send_level_1",
+      "display_name": "PRIMARY SEND LEVEL",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_1_time_1",
+      "display_name": "REFL 1 TIME",
+      "displayed_range": "0 to 120 milliseconds",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_1_level_1",
+      "display_name": "REFL 1 LEVEL",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_1_send_1",
+      "display_name": "REFL 1 SEND",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_2_time_1",
+      "display_name": "REFL 2 TIME",
+      "displayed_range": "0 to 120 milliseconds",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_2_level_1",
+      "display_name": "REFL 2 LEVEL",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "ref_2_send_1",
+      "display_name": "REF 2 SEND",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "positn_bal_1_to_3_1",
+      "display_name": "POSITN BAL (1 to 3)",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  WOOD ROOM"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=47"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=49"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "DECAY TIME=0.78"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "PREDELAY TIME=0"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LF DECAY TIME=-4"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HF DAMPING=73"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HF BANDWIDTH=99"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DIFFUS1=70 DIFFUS2=76"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DIFFUS1=70 DIFFUS2=76"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DECAY DEFINITION=26"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DETUN RATE=16 DEPTH=0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DETUN RATE=16 DEPTH=0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "PRIMARY SEND LEV=+99"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "REFL1 TIME=8"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "REFL1 LEVEL=0  SEND=0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "REFL1 LEVEL=0  SEND=0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "REFL2 TIME=11"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "REFL2 LEVEL=0  SEND=0"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL2 LEVEL=0  SEND=0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "POSITN BAL=+99 +19 +0"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "POSITN BAL=+99 +19 +0"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "POSITN BAL=+99 +19 +0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "DST2=BUS2 MIX"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "VAR=1  WOOD ROOM"
+          }
+        ],
+        "variation_name": "WOOD ROOM"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  FAT AMBIENCE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=49"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=49"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "DECAY TIME=0.78"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "PREDELAY TIME=0"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LF DECAY TIME=+14"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HF DAMPING=35"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HF BANDWIDTH=36"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DECAY DEFINITION=23"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DETUN RATE=20 DEPTH=3"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DETUN RATE=20 DEPTH=3"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "PRIMARY SEND LEV=-78"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "REFL1 TIME=12"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "REFL1 LEVEL=0  SEND=18"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "REFL1 LEVEL=0  SEND=18"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "REFL2 TIME=23"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "REFL2 LEVEL=0  SEND=0"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL2 LEVEL=0  SEND=0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "POSITN BAL=+73 +21 +0"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "POSITN BAL=+73 +21 +0"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "POSITN BAL=+73 +21 +0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "DST2=BUS2 MIX"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "VAR=2  FAT AMBIENCE"
+          }
+        ],
+        "variation_name": "FAT AMBIENCE"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  BATHROOM"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=41"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=48"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "DECAY TIME=0.95"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "PREDELAY TIME=0"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LF DECAY TIME=-99"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HF DAMPING=53"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HF BANDWIDTH=72"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DECAY DEFINITION=38"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DETUN RATE=0  DEPTH=0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DETUN RATE=0  DEPTH=0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "PRIMARY SEND LEV=+99"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "REFL1 TIME=5"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "REFL1 LEVEL=0  SEND=99"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "REFL1 LEVEL=0  SEND=99"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "REFL2 TIME=3"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "REFL2 LEVEL=0  SEND=99"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL2 LEVEL=0  SEND=99"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "POSITN BAL=+61 -20 +19"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "POSITN BAL=+61 -20 +19"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "POSITN BAL=+61 -20 +19"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "DST2=BUS2 MIX"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "VAR=3  BATHROOM"
+          }
+        ],
+        "variation_name": "BATHROOM"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  TILED ROOM"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=49"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=45"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "DECAY TIME=0.71"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "PREDELAY TIME=0"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LF DECAY TIME=-10"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HF DAMPING=4"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HF BANDWIDTH=95"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DECAY DEFINITION=44"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DETUN RATE=20 DEPTH=18"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DETUN RATE=20 DEPTH=18"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "PRIMARY SEND LEV=-71"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "REFL1 TIME=3"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "REFL1 LEVEL=25 SEND=38"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "REFL1 LEVEL=25 SEND=38"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "REFL2 TIME=4"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "REFL2 LEVEL=51 SEND=38"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL2 LEVEL=51 SEND=38"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "POSITN BAL=+39 -15 +17"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "POSITN BAL=+39 -15 +17"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "POSITN BAL=+39 -15 +17"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "DST2=BUS2 MIX"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "VAR=4  TILED ROOM"
+          }
+        ],
+        "variation_name": "TILED ROOM"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

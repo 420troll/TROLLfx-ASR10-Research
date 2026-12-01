@@ -1,0 +1,330 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 13,
+    "program": "ROM-13",
+    "name": "WAH+DIST+REV",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "bus1_rev_after_dist_1",
+      "display_name": "BUS1 REV AFTER DIST",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "wah_filter_center_1",
+      "display_name": "WAH FILTER CENTER",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "wah_range_1",
+      "display_name": "WAH RANGE",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1 SUMPN FOR NUTHIN"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER DIST=50"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=31"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME=50"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "REVERB DAMPING=5"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "COMPRESSOR THRESHLD=84"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIST GAIN IN=87 OUT=31"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DIST GAIN IN=87 OUT=31"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "WAH CENTER=0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "WAH RANGE=+50"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "SYSTEM FEEDBACK=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "RANGE MOD=KBD   +50"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "RANGE MOD=KBD   +50"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "VAR=1 SUMPN FOR NUTHIN"
+          }
+        ],
+        "variation_name": "VAR=1 SUMPN FOR NUTHIN"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2 JERRYS PATCH"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER DIST=25"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=25"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME=70"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "REVERB DAMPING=28"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "COMPRESSOR THRESHLD=0"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIST GAIN IN=39 OUT=99"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DIST GAIN IN=39 OUT=99"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "WAH CENTER=0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "WAH RANGE=+99"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "SYSTEM FEEDBACK=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "RANGE MOD=KBD   +0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "RANGE MOD=KBD   +0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "VAR=2 JERRYS PATCH"
+          }
+        ],
+        "variation_name": "VAR=2 JERRYS PATCH"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3 DOWN TIME"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER DIST=39"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=31"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME=56"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "REVERB DAMPING=0"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "COMPRESSOR THRESHLD=39"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIST GAIN IN=50 OUT=78"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DIST GAIN IN=50 OUT=78"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "WAH CENTER=84"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "WAH RANGE=-99"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "SYSTEM FEEDBACK=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "RANGE MOD=KBD   +0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "RANGE MOD=KBD   +0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "VAR=3 DOWN TIME"
+          }
+        ],
+        "variation_name": "VAR=3 DOWN TIME"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4 MUTRON LIVES"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER DIST=39"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=31"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME=70"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "REVERB DAMPING=9"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "COMPRESSOR THRESHLD=82"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIST GAIN IN=78 OUT=33"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "DIST GAIN IN=78 OUT=33"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "WAH CENTER=8"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "WAH RANGE=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "SYSTEM FEEDBACK=+5"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "RANGE MOD=KBD   +99"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "RANGE MOD=KBD   +99"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "VAR=4 MUTRON LIVES"
+          }
+        ],
+        "variation_name": "VAR=4 MUTRON LIVES"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

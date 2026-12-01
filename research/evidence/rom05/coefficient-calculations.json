@@ -1,0 +1,49 @@
+{
+  "schema": "asr10-coefficient-calculations-v1",
+  "effect": {
+    "slot": 5,
+    "name": "44KHZ DELAYS"
+  },
+  "status": "partial",
+  "source_dataset": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+  "calculations": [
+    {
+      "slot": 5,
+      "factory_name": "44KHZ DELAYS",
+      "variation": 1,
+      "control": "BS1 TIME L",
+      "display_range_documented": "not established by this experiment",
+      "selector": "0x06",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979e0",
+      "input_word": 350,
+      "operation_arguments": {
+        "destination_gpr": "0x0b",
+        "addend": 0
+      },
+      "executed_arithmetic": "signed input * 44; add operation addend; add 1; shift left 8",
+      "samples": [
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x3c2900"
+        },
+        {
+          "display_ms": 351,
+          "gpr": "0x0b",
+          "value24": "0x3c5500"
+        },
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x3c2900"
+        }
+      ],
+      "classification": "verified handler arithmetic at captured points; not a full-domain mapping",
+      "selector_table_offset": "0x18",
+      "display_unit": "milliseconds"
+    }
+  ],
+  "mapping_points_source": "parameter-mappings.json",
+  "notes": "Shared arithmetic is indexed separately; effect-specific destinations remain in parameter-mappings.json."
+}

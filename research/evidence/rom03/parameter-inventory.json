@@ -1,0 +1,426 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 3,
+    "program": "ROM-03",
+    "name": "ROOM REVERB",
+    "active_program_words": 60,
+    "reference_rate_hz": 44100.0
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "decay_time_1",
+      "display_name": "DECAY TIME",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "low_freq_decay_1",
+      "display_name": "LOW FREQ DECAY",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "diffusion_1",
+      "display_name": "DIFFUSION",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hi_freq_damping_1",
+      "display_name": "HI FREQ DAMPING",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hi_freq_bandwidth_1",
+      "display_name": "HI FREQ BANDWIDTH",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "detune_rate_1",
+      "display_name": "DETUNE RATE",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "detune_amt_1",
+      "display_name": "DETUNE AMT",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "pre_delay_time_1",
+      "display_name": "PRE-DELAY TIME",
+      "displayed_range": "0 to 500",
+      "units": "ms",
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1    SMALL ROOM"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "REVERB MIX BUS1=39"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "REVERB MIX BUS2=39"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB MIX BUS3=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "DECAY TIME=64"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW FREQ DECAY=+6"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIFFUSION=50"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ DAMPING=9"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HI FREQ BANDWIDTH=84"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DETUNE RATE=26 AMT=8"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DETUNE RATE=26 AMT=8"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "PRE-DELAY TIME=1"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "VAR=1    SMALL ROOM"
+          }
+        ],
+        "variation_name": "  SMALL ROOM"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2   BRIGHT ROOM"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "REVERB MIX BUS1=50"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "REVERB MIX BUS2=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB MIX BUS3=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "DECAY TIME=50"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW FREQ DECAY=-25"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIFFUSION=50"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ DAMPING=0"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HI FREQ BANDWIDTH=99"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DETUNE RATE=26 AMT=8"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DETUNE RATE=26 AMT=8"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "PRE-DELAY TIME=1"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "VAR=2   BRIGHT ROOM"
+          }
+        ],
+        "variation_name": " BRIGHT ROOM"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  DARK CHAMBER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "REVERB MIX BUS1=39"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "REVERB MIX BUS2=39"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB MIX BUS3=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "DECAY TIME=50"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW FREQ DECAY=+50"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIFFUSION=8"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ DAMPING=47"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HI FREQ BANDWIDTH=75"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DETUNE RATE=50 AMT=1"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DETUNE RATE=50 AMT=1"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "PRE-DELAY TIME=1"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "VAR=3  DARK CHAMBER"
+          }
+        ],
+        "variation_name": "DARK CHAMBER"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  SHORT AMBIENCE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "REVERB MIX BUS1=47"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "REVERB MIX BUS2=47"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB MIX BUS3=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "DECAY TIME=0"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW FREQ DECAY=+0"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "DIFFUSION=8"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ DAMPING=0"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HI FREQ BANDWIDTH=99"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "DETUNE RATE=26 AMT=8"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DETUNE RATE=26 AMT=8"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "PRE-DELAY TIME=50"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "BUS1 MIXMOD=WHEEL +0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "VAR=4  SHORT AMBIENCE"
+          }
+        ],
+        "variation_name": "SHORT AMBIENCE"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

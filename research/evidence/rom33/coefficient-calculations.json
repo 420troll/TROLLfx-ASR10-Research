@@ -1,0 +1,52 @@
+{
+  "schema": "asr10-coefficient-calculations-v1",
+  "effect": {
+    "slot": 33,
+    "name": "EQ+CHOR+DDL"
+  },
+  "status": "partial",
+  "source_dataset": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+  "calculations": [
+    {
+      "slot": 33,
+      "factory_name": "SMOOTH DELAYS",
+      "variation": 1,
+      "control": "DLY TIME L",
+      "display_unit": "milliseconds",
+      "selector": "0x07",
+      "selector_table_offset": "0x1c",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979cc",
+      "operation_arguments": {
+        "destination_gpr": "0x3f",
+        "addend": 8
+      },
+      "executed_arithmetic": "signed input * 30; add operation-stream addend 8; add 1; shift left 8",
+      "samples": [
+        {
+          "display_ms": 375,
+          "gpr": "0x3f",
+          "value24": "0x2bfb00"
+        },
+        {
+          "display_ms": 376,
+          "gpr": "0x3f",
+          "value24": "0x2c1900"
+        },
+        {
+          "display_ms": 375,
+          "gpr": "0x3f",
+          "value24": "0x2bfb00"
+        }
+      ],
+      "classification": "same selector/handler as ROM-04 and ROM-25; operation-stream destination and addend parameterize the calculation; verified reversible adjacent anchors",
+      "private_trace_sha256": "881806f2cbdcc9f8b78d2ed8006253bcd3905f74d73493a5e48b8bc5f092deca",
+      "limitations": [
+        "Only 375/376 ms and exact restoration were traced.",
+        "Range limits, overflow, other variations and DSP first use remain unverified."
+      ]
+    }
+  ],
+  "mapping_points_source": "parameter-mappings.json",
+  "notes": "Shared arithmetic is indexed separately; effect-specific destinations remain in parameter-mappings.json."
+}

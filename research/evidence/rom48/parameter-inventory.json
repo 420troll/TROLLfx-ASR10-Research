@@ -1,0 +1,362 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 48,
+    "program": "ROM-48",
+    "name": "RUMBLE FILTR",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "high_pass_fc_1",
+      "display_name": "HIGH PASS FC",
+      "displayed_range": "4 to 8000 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "low_pass_fc_1",
+      "display_name": "LOW PASS FC",
+      "displayed_range": "100 Hz to 15 KHz",
+      "units": "kHz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "filter_gain_1",
+      "display_name": "FILTER GAIN",
+      "displayed_range": "-48 to +48 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  LOW CUT"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=68"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "BUS3 MIX=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HIGH PASS FC= 210"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW PASS FC=15 K"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "FILTER GAIN=+1"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DST1=BUS2 MIX"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DST2=BUS3 MIX"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "VAR=1  LOW CUT"
+          }
+        ],
+        "variation_name": "LOW CUT"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  HI CUT"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=56"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "BUS3 MIX=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HIGH PASS FC=   4"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW PASS FC=6725"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "FILTER GAIN=-1"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DST1=BUS2 MIX"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DST2=BUS3 MIX"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "VAR=2  HI CUT"
+          }
+        ],
+        "variation_name": "HI CUT"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  PHONE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=60"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "BUS3 MIX=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HIGH PASS FC= 600"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW PASS FC=5650"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "FILTER GAIN=+0"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DST2=BUS3 MIX"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "VAR=3  PHONE"
+          }
+        ],
+        "variation_name": "PHONE"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  INTERCOM"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=72"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "BUS3 MIX=0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HIGH PASS FC= 420"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "LOW PASS FC=11 K"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "FILTER GAIN=+9"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "DST1=BUS2 MIX"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DST2=BUS3 MIX"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "VAR=4  INTERCOM"
+          }
+        ],
+        "variation_name": "INTERCOM"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

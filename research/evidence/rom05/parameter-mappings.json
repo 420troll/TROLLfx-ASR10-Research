@@ -1,0 +1,63 @@
+{
+  "schema": "asr10-parameter-mappings-v1",
+  "effect": {
+    "slot": 5,
+    "name": "44KHZ DELAYS"
+  },
+  "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
+  "recovered_mapping_count": 1,
+  "mappings": [
+    {
+      "source_dataset": "ASR10_FACTORY_PARAMETER_RECOVERY_V03",
+      "status": "verified discrete points only",
+      "slot": 5,
+      "factory_name": "44KHZ DELAYS",
+      "parameter_id": "delay_time_l",
+      "display_name": "BS1 TIME L",
+      "display_order": 3,
+      "units": "display steps",
+      "display_format": "integer",
+      "display_domain": {
+        "minimum": null,
+        "maximum": null,
+        "documented_range": "0 to 1300 ms",
+        "live_range_scan": "not run"
+      },
+      "conversion": "verified discrete points only",
+      "register_verification": "two repeated Up/Down trials, exact reverse and same GPR",
+      "audio_verification": "native ES5510 compared; output was finite but bit-identical for this stimulus/window",
+      "points": [
+        {
+          "value": 350,
+          "text": "350",
+          "writes": [
+            [
+              11,
+              "0x3C2900"
+            ]
+          ]
+        },
+        {
+          "value": 351,
+          "text": "351",
+          "writes": [
+            [
+              11,
+              "0x3C5500"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved_parameters": [
+    "effect_variation",
+    "bus1_and_2_delay_mix_1",
+    "bus1_and_2_feedback_1",
+    "delay_time_1"
+  ],
+  "v05_verified_controls": [],
+  "v05_control_count": 0,
+  "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
+  "mapping_evidence_sources": []
+}

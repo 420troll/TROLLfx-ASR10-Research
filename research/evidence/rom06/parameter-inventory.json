@@ -1,0 +1,458 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 6,
+    "program": "ROM-06",
+    "name": "CHORUS+REVRB",
+    "active_program_words": 60,
+    "reference_rate_hz": 44100.0
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "bus1_rev_after_chor_1",
+      "display_name": "BUS1 REV AFTER CHOR",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "bus2_reverb_mix_1",
+      "display_name": "BUS2 REVERB MIX",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "early_rflection_lev_1",
+      "display_name": "EARLY RFLECTION LEV",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "chorus_rate_1",
+      "display_name": "CHORUS RATE",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "chorus_amt_1",
+      "display_name": "CHORUS AMT",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "chorus_mix_1",
+      "display_name": "CHORUS MIX",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "chorus_feedback_1",
+      "display_name": "CHORUS FEEDBACK",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1 WARM CHORUS"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER CHOR=25"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=25"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME =24"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "LOW FREQ DECAY=+5"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DIFFUSION=50"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HI FREQ DAMPING=1"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ BANDWIDTH=86"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "REVERB DETUNE RATE=36"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "REVERB DETUNE AMT=12"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "EARLY RFLECTION LEV=19"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "CHORUS RATE=24 AMT=39"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "CHORUS RATE=24 AMT=39"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "CHORUS MIX=99"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "CHORUS FEEDBACK=+9"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "CHO MIX MOD=WHEEL +0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "CHO MIX MOD=WHEEL +0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "VAR=1 WARM CHORUS"
+          }
+        ],
+        "variation_name": "VAR=1 WARM CHORUS"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2 ETHEREAL WASH"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER CHOR=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=25"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME =24"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "LOW FREQ DECAY=+5"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DIFFUSION=50"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HI FREQ DAMPING=1"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ BANDWIDTH=86"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "REVERB DETUNE RATE=36"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "REVERB DETUNE AMT=12"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "EARLY RFLECTION LEV=19"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "CHORUS RATE=24 AMT=39"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "CHORUS RATE=24 AMT=39"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "CHORUS MIX=99"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "CHORUS FEEDBACK=+9"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "CHO MIX MOD=WHEEL +0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "CHO MIX MOD=WHEEL +0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "VAR=2 ETHEREAL WASH"
+          }
+        ],
+        "variation_name": "VAR=2 ETHEREAL WASH"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3 WIDE POLICE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER CHOR=25"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=25"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME =24"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "LOW FREQ DECAY=+5"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DIFFUSION=50"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HI FREQ DAMPING=1"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ BANDWIDTH=86"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "REVERB DETUNE RATE=36"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "REVERB DETUNE AMT=12"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "EARLY RFLECTION LEV=19"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "CHORUS RATE=18 AMT=75"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "CHORUS RATE=18 AMT=75"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "CHORUS MIX=50"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "CHORUS FEEDBACK=+50"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "CHO MIX MOD=WHEEL +0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "CHO MIX MOD=WHEEL +0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "VAR=3 WIDE POLICE"
+          }
+        ],
+        "variation_name": "VAR=3 WIDE POLICE"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4 WHEEL-MIX CHORUS"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 REV AFTER CHOR=25"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 REVERB MIX=25"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "REVERB DECAY TIME =24"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "LOW FREQ DECAY=+5"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DIFFUSION=50"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "HI FREQ DAMPING=1"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "HI FREQ BANDWIDTH=86"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "REVERB DETUNE RATE=36"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "REVERB DETUNE AMT=12"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "EARLY RFLECTION LEV=19"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "CHORUS RATE=28 AMT=25"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "CHORUS RATE=28 AMT=25"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "CHORUS MIX=0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "CHORUS FEEDBACK=+0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "CHO MIX MOD=WHEEL +99"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "CHO MIX MOD=WHEEL +99"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "VAR=4 WHEEL-MIX CHORUS"
+          }
+        ],
+        "variation_name": "VAR=4 WHEEL-MIX CHORUS"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

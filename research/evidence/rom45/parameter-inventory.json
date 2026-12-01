@@ -1,0 +1,570 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 45,
+    "program": "ROM-45",
+    "name": "INVRS EXPNDR",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "expansion_ratio_1",
+      "display_name": "EXPANSION RATIO",
+      "displayed_range": "1/1 to 40/1, INF",
+      "units": null,
+      "display_format": "enumeration",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "threshold_1",
+      "display_name": "THRESHOLD",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "attack_time_1",
+      "display_name": "ATTACK TIME",
+      "displayed_range": "50µs to 100ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "release_time_1",
+      "display_name": "RELEASE TIME",
+      "displayed_range": "1ms to 10.0s",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gate_off_1",
+      "display_name": "GATE OFF",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gate_on_1",
+      "display_name": "GATE ON",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "bass_fc_1",
+      "display_name": "BASS FC",
+      "displayed_range": "0 to 1000 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gain_1",
+      "display_name": "GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "treble_fc_1",
+      "display_name": "TREBLE FC",
+      "displayed_range": "1KHz to 15KHz",
+      "units": "kHz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gain_2",
+      "display_name": "GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "eq_trim_1",
+      "display_name": "EQ TRIM",
+      "displayed_range": "-24 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  VOC SMOOTHER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "EXPANSION RATIO=  7/1"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "THRESHOLD=-38"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME= 20 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "RELEASE TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "DST1=EXPANSION RATIO"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MIN1=  1"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MAX1=  1"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DST2=EQ TRIM"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MIN2=-24"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "MAX2=+0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "VAR=1  VOC SMOOTHER"
+          }
+        ],
+        "variation_name": "VOC SMOOTHER"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  REVERB SMOOTHER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "EXPANSION RATIO=  2/1"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "THRESHOLD=-13"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME=  8 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "RELEASE TIME=400 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "DST1=EXPANSION RATIO"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MIN1=  1"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MAX1=  1"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DST2=BASS GAIN"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MIN2=-48"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "MAX2=+24"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "VAR=2  REVERB SMOOTHER"
+          }
+        ],
+        "variation_name": "REVERB SMOOTHER"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  GTR SMOOTHER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "EXPANSION RATIO=  2/1"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "THRESHOLD=-28"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME=100 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "RELEASE TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "DST1=EXPANSION RATIO"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MIN1=  1"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MAX1=  1"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DST2=TREBLE GAIN"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MIN2=-48"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "MAX2=+24"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "VAR=3  GTR SMOOTHER"
+          }
+        ],
+        "variation_name": "GTR SMOOTHER"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  ULTRA SQUASH"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "EXPANSION RATIO=INF/1"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "THRESHOLD=-24"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME= 14 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "RELEASE TIME= 50 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=+0  ON=-96"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "BASS FC=500  GAIN=+0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "TREBLE FC=1  GAIN=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "EQ TRIM=+0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "DST1=EXPANSION RATIO"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MIN1=  1"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MAX1=  1"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DST2=GATE ON"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "MIN2=-96"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "MAX2=+0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "VAR=4  ULTRA SQUASH"
+          }
+        ],
+        "variation_name": "ULTRA SQUASH"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

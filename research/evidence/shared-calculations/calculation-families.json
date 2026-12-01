@@ -1,0 +1,674 @@
+{
+  "schema": "asr10-shared-calculation-families-v1",
+  "provenance": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+  "policy": "A family is shared arithmetic evidence, not proof of identical scaling, selectors, destinations, or register ordering across ROMs.",
+  "families": [
+    {
+      "family_id": "selector-10-scalar-gpr-write",
+      "firmware": "ASR-10 OS 3.53",
+      "selector": "0x10",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a86",
+      "operation_stream_pattern": "0x10RR00FF; RR selects target GPR",
+      "observations": [
+        {
+          "slot": 11,
+          "factory_name": "CMP+DIST+REV",
+          "variation": 1,
+          "control": "DIST GAIN IN",
+          "display_transition": "75->76->75",
+          "operation": "0x108f00ff",
+          "gpr": "0x8f",
+          "values24": [
+            "0x347200",
+            "0x35fa00",
+            "0x347200"
+          ],
+          "commit_and_first_dsp_use": {
+            "pc": "0x2e",
+            "operation": "mac_right",
+            "value_matches_commit": true
+          }
+        },
+        {
+          "slot": 12,
+          "factory_name": "DIST+CHO+REV",
+          "variation": 1,
+          "control": "DIST GAIN IN",
+          "display_transition": "80->81->80",
+          "operation": "0x100500ff",
+          "gpr": "0x05",
+          "values24": [
+            "0x402700",
+            "0x420600",
+            "0x402700"
+          ],
+          "commit_and_first_dsp_use": {
+            "pc": "0x05",
+            "operation": "ram_offset",
+            "value_matches_commit": true
+          }
+        },
+        {
+          "slot": 27,
+          "factory_name": "VCF+DISTORT",
+          "variation": 1,
+          "control": "DIST LEVEL IN",
+          "display_transition": "0->1->0",
+          "operation": "0x10a200ff",
+          "gpr": "0xa2",
+          "values24": [
+            "0x000000",
+            "0x000b00",
+            "0x000000"
+          ],
+          "commit_and_first_dsp_use": {
+            "pc": "0x0f",
+            "operation": "mac_right",
+            "value_matches_commit": true
+          }
+        }
+      ],
+      "related_slot_families_observed": {
+        "distortion_gain_or_level": [
+          11,
+          12,
+          13,
+          27
+        ],
+        "guitar_amp_levels": [
+          28,
+          29,
+          30
+        ],
+        "other_mixed_effect_selector_10_uses": [
+          13,
+          22,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          33,
+          34,
+          35,
+          36,
+          40
+        ]
+      },
+      "private_report_sha256": "c5067f47dd2f021f7aa447ec4f0018c5d680d3ec03e992c624728e30ce35e7dd",
+      "private_transaction_sha256": {
+        "rom11": "e399b58ac6d5009c73a5510620b91de6bb9898bac3ddaab9dbac833c8b3134c0",
+        "rom12": "e36364b16113fd72c6f43d53e95aa1763d2f5865fc81dab554d8ed120001880d",
+        "rom27": "a9260aacc35875d87695b9672566c97c44395286246c9c58bb1a429349638041"
+      },
+      "downstream_conversion_paths": [
+        {
+          "slot": 27,
+          "path": "0xFFF97A86 descriptor A2 -> indirect callback 0xFFF97662 -> local callback path -> emitter argument 0x00000B00 -> GPR 0xA2",
+          "commit_frame": 2336714,
+          "first_dsp_use_frame": 2336715,
+          "first_dsp_use_pc": "0x0f"
+        },
+        {
+          "slot": 11,
+          "path": "0xFFF97A86 descriptor byte 0x61 -> 0xFFF884BE -> FFB0BC/FFB392 RAM/ROM table-driven path -> GPR 0x8F",
+          "commit_frame": 1602581,
+          "first_dsp_use_frame": 1602582,
+          "first_dsp_use_pc": "0x2e"
+        },
+        {
+          "slot": 12,
+          "path": "not traced at arithmetic/callback level"
+        }
+      ],
+      "classification": "shared selector and entry handler, but effect-specific callback/helper branches and no shared coefficient conversion formula established",
+      "limitations": [
+        "Only one adjacent UI step per effect was inspected.",
+        "The handler's calculation versus caller/operation-stream supplied value division is not yet understood.",
+        "Full domains, audio response, and other variations remain unverified."
+      ]
+    },
+    {
+      "family_id": "selector-09-eq-bass-frequency-pair",
+      "firmware": "ASR-10 OS 3.53",
+      "parameter": "BASS FC",
+      "operation_stream_word": "0x0900123c",
+      "selector": "0x09",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a0a",
+      "ordered_destination_gprs": [
+        "0x57",
+        "0x58"
+      ],
+      "observations": [
+        {
+          "slot": 49,
+          "factory_name": "PARAM EQ",
+          "variation": 1,
+          "display_transition_hz": "100->101->100",
+          "gpr_0x57": [
+            "0x7d5e06",
+            "0x7d574a",
+            "0x7d5e06"
+          ],
+          "gpr_0x58": [
+            "0x82a1fa",
+            "0x82a8b6",
+            "0x82a1fa"
+          ],
+          "up_delta24": [
+            -1724,
+            1724
+          ]
+        },
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "variation": 1,
+          "display_transition_hz": "200->201->200",
+          "gpr_0x57": [
+            "0x7abc70",
+            "0x7ab5b4",
+            "0x7abc70"
+          ],
+          "gpr_0x58": [
+            "0x854390",
+            "0x854a4c",
+            "0x854390"
+          ],
+          "up_delta24": [
+            -1724,
+            1724
+          ]
+        },
+        {
+          "slot": 33,
+          "factory_name": "EQ+CHOR+DDL",
+          "variation": 1,
+          "display_transition_hz": "120->121->120",
+          "gpr_0x57": [
+            "0x7cd74f",
+            "0x7cd092",
+            "0x7cd74f"
+          ],
+          "gpr_0x58": [
+            "0x8328b1",
+            "0x832f6e",
+            "0x8328b1"
+          ],
+          "up_delta24": [
+            -1725,
+            1725
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "0bf328808be2a838ac88d14686ecf66ebacf191c6cabd8a8e346030053fd97d0"
+        },
+        {
+          "slot": 34,
+          "factory_name": "EQ+VIBR+DDL",
+          "variation": 1,
+          "display_transition_hz": "200->201->200",
+          "gpr_0x57": [
+            "0x7abc70",
+            "0x7ab5b4",
+            "0x7abc70"
+          ],
+          "gpr_0x58": [
+            "0x854390",
+            "0x854a4c",
+            "0x854390"
+          ],
+          "up_delta24": [
+            -1724,
+            1724
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "1d8e469234d367131084262b253a7791b85c4ef2c68eccca1b350489f5a984c9"
+        },
+        {
+          "slot": 35,
+          "factory_name": "EQ+FLNGR+DDL",
+          "variation": 1,
+          "display_transition_hz": "500->501->500",
+          "gpr_0x57": [
+            "0x732964",
+            "0x7322fe",
+            "0x732964"
+          ],
+          "gpr_0x58": [
+            "0x8cd69c",
+            "0x8cdd02",
+            "0x8cd69c"
+          ],
+          "up_delta24": [
+            -1638,
+            1638
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "57471cde35bbba5e9e5e2b4f789cbc54c425890e7a34ea0e38284aae90216a74"
+        },
+        {
+          "slot": 36,
+          "factory_name": "EQ+TREM+DDL",
+          "variation": 1,
+          "display_transition_hz": "193->194->193",
+          "gpr_0x57": [
+            "0x7aeb97",
+            "0x7ae4da",
+            "0x7aeb97"
+          ],
+          "gpr_0x58": [
+            "0x851469",
+            "0x851b26",
+            "0x851469"
+          ],
+          "up_delta24": [
+            -1725,
+            1725
+          ],
+          "register_commit_and_dsp_use_match": true,
+          "transaction_sha256": "92ca84feea7cea86705b7dfe3c7a8d53534b3e17bdd9e0de3a80a0c0faf030f6"
+        }
+      ],
+      "common_handler_evidence": "Slots 33-36, 42 and 49 use selector 0x09 and handler 0xFFF97A0A for BASS FC; writes go to ordered GPRs 0x57 and 0x58. Slots 33-36 also have matching register-commit and DSP-use evidence. Shared dispatch is verified, but a complete shared coefficient curve is not.",
+      "private_report_sha256": "19eece20be4089968f7085ac5c7119fb1e16b9ee7fbccdeebe7ada3e79d9e005",
+      "private_source_transaction_sha256": {
+        "rom49": "aa24c9914aaf74db87e93053ac5979c8643047f12043368354d36450388cb23a",
+        "rom42": "747287be810aee72420bd905cf46018e010f88b4556780230af75eabfba7ae93"
+      },
+      "limitations": [
+        "Only one adjacent frequency step was compared per effect; coefficient delta varies by sampled frequency.",
+        "The exact ROM/table reads that generate the BASS FC coefficient pair remain unisolated.",
+        "No full-domain frequency curve or universal affine mapping is established.",
+        "DSP commit/use is confirmed for slots 33-36, not for every listed effect; first-use fidelity remains limited to captured transactions."
+      ],
+      "classification": "shared selector/handler and complementary pair confirmed across slots 33-36, 42 and 49; FFF884BE is post-write housekeeping in traced ROM-33 path; full transform not recovered",
+      "helper_pc_evidence": {
+        "address": "0xfff884be",
+        "observed_in_slots": [
+          36,
+          42,
+          49
+        ],
+        "not_seen_in_slots": [
+          33,
+          34,
+          35
+        ],
+        "interpretation": "A bounded ROM-33 call-path trace shows this helper is invoked after both coefficient writes and services DUART/I/O status plus queued RAM records, with no coefficient-table access in the observed segment. Treat it as post-write housekeeping there; its occurrence in ROM-36 may be the same generic path, but that specific call role was not directly traced."
+      },
+      "additional_scan_report_sha256": "2949a9e40764414672e4571e5f4214e1435885caccb0a156a14cb3761c21cb70",
+      "private_helper_callpath_report_sha256": "d9bd4d371d27fd400e19784cddeda44202c0647a0b36e094d6701feec0beb94a"
+    },
+    {
+      "family_id": "selector-09-compressor-ratio-coefficient-table",
+      "firmware": "ASR-10 OS 3.53",
+      "selector": "0x09",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a0a",
+      "coefficient_table_base": "0xfffb5972",
+      "lookup_index_expression": "raw_parameter_byte * 2; read 16-bit word then following byte to assemble 24-bit coefficient",
+      "destination_gpr": "0x8b",
+      "observed_rom42_points": [
+        {
+          "display": "4/1",
+          "raw_index": "0x15",
+          "table_address": "0xfffb599c",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "display": "5/1",
+          "raw_index": "0x16",
+          "table_address": "0xfffb599e",
+          "coefficient": "0x199999"
+        },
+        {
+          "display": "10/1",
+          "raw_index": "0x1b",
+          "table_address": "0xfffb59a8",
+          "coefficient": "0x0ccccc"
+        }
+      ],
+      "full_selectable_domain_crosscheck": {
+        "raw_indices": "0..34",
+        "display_choices": 35,
+        "coefficient_outputs_match_prior_os_capture": "35/35",
+        "all_outputs_unique": true,
+        "all_inferred_indices_match_display_order": true,
+        "evidence_artifact": "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json"
+      },
+      "cross_effect_runtime_confirmation": [
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "variation": 1,
+          "display": "10/1",
+          "raw_index": "0x1b",
+          "coefficient": "0x0ccccc",
+          "selector": "0x09",
+          "handler_pc": "0xfff97a0a"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "variation": 1,
+          "display": "40/1",
+          "raw_index": "0x21",
+          "coefficient": "0x033333",
+          "selector": "0x09",
+          "handler_pc": "0xfff97a0a"
+        }
+      ],
+      "cross_effect_os_capture_anchors": [
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "display": "4/1",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "display": "4/1",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "display": "4/1",
+          "coefficient": "0x1fffff"
+        },
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "display": "5/1",
+          "coefficient": "0x199999"
+        },
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "display": "5/1",
+          "coefficient": "0x199999"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "display": "5/1",
+          "coefficient": "0x199999"
+        },
+        {
+          "slot": 42,
+          "factory_name": "EQ+COMPRESSOR",
+          "display": "10/1",
+          "coefficient": "0x0ccccc"
+        },
+        {
+          "slot": 46,
+          "factory_name": "DE-ESSER",
+          "display": "10/1",
+          "coefficient": "0x0ccccc"
+        },
+        {
+          "slot": 47,
+          "factory_name": "DE-ESSER+REVERB",
+          "display": "10/1",
+          "coefficient": "0x0ccccc"
+        }
+      ],
+      "private_report_sha256": "411ce1790bc57c83816eae6415c2af4b5bc057a00f494530f09219efb92a3ac0",
+      "private_trace_sha256": {
+        "rom42_four_five": "151334acb95bfb8d3261b88a586af9df9717660175d2ab453d61f1e7d8a6902e",
+        "rom42_four_ten": "4d557985ec415fc7baaccebb3a042fcaaaa54df7543df35f12cdef6fd3a0d8b3",
+        "rom46_ten_restore": "10a99bd75ac23ed01134b5cce5c5498643cd125ff9a5e500821e5750cab016da"
+      },
+      "limitations": [
+        "The remaining 32 ROM42 raw indices were recovered by unique inverse table-output match to the recorded OS values, not direct A6 capture for every choice.",
+        "ROM47 is directly traced through the shared handler/table at 40/1; its 4/5/10 anchors remain normal panel captures only.",
+        "The observed 35-entry selectable domain does not establish a firmware-side guard against invalid raw indices.",
+        "Host write request path is confirmed; DSP commit timing and first microinstruction consumption are not included."
+      ],
+      "classification": "same selector, handler, table and coefficient values confirmed for ROM42 anchors and ROM46 at 10/1; broader cross-effect equivalence is not yet established"
+    },
+    {
+      "family_id": "selector-0b-rate-word-table",
+      "firmware": "ASR-10 OS 3.53",
+      "selector": "0x0b",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff97a4e",
+      "lookup_table_base": "0xfff856d6",
+      "lookup_index_expression": "raw_parameter_byte * 2",
+      "coefficient_expansion": "zero_extend_16_bit_table_word_to_24_bits",
+      "interpolation": false,
+      "observed_points": [
+        {
+          "display": 20,
+          "raw": "0x14",
+          "coefficient": "0x0003d7"
+        },
+        {
+          "display": 21,
+          "raw": "0x15",
+          "coefficient": "0x00049c"
+        }
+      ],
+      "full_domain_validation": {
+        "legal_display_range": "0..99",
+        "table_entries": 100,
+        "words_strictly_increasing_and_unique": true,
+        "normal_os_transactions_exactly_match_table": {
+          "ROM-07 PHASE RATE": true,
+          "ROM-08 FLANGE RATE": true
+        },
+        "tested_variations": [
+          1
+        ],
+        "evidence_artifact": "docs/ASR10_ROM07_08_RATE_TABLE_V1.json",
+        "table_slice_sha256": "d0e783c5da7e386371220942f237b36235825783fb10dae456bdb114554f5d90"
+      },
+      "effects": [
+        {
+          "slot": 7,
+          "factory_name": "PHASER",
+          "variation": 1,
+          "control": "PHASE RATE",
+          "ordered_destinations": [
+            "0x8e"
+          ]
+        },
+        {
+          "slot": 8,
+          "factory_name": "FLANGER",
+          "variation": 1,
+          "control": "FLANGE RATE",
+          "ordered_destinations": [
+            "0x85",
+            "0x84"
+          ]
+        }
+      ],
+      "matched_no_edit_host_writes": 0,
+      "sanitized_report_sha256": "77b40e72b23269e0c9c9e0379a59ca73709c41bdf62e2648f888adf4e856196b",
+      "private_trace_sha256": {
+        "rom07": "3536095b318a52dd7f13c474573ce49a68a4ce2c6b533c6b65810aab1d8eb470",
+        "rom08": "b7e05b5fa38cef1fecca8775ee25fe247d7c3db73d30c997108cb6c9b3ade73f"
+      },
+      "limitations": [
+        "The complete 0..99 display-to-output table is verified in variation 1 only; other variations' operation streams were not live-tested.",
+        "Direct A6 raw-state correlation was captured at 20 and 21; full-domain raw/display identity follows from the UI sweep matching a unique, strictly increasing table.",
+        "The handler has no bounds check; only the documented legal range 0..99 is claimed.",
+        "Periodic GPR 0x86 activity occurs outside this selector handler; its producer and function remain unknown."
+      ],
+      "classification": "same handler and lookup table verified at two adjacent points; full-domain equivalence unverified"
+    }
+  ],
+  "rom_references": {
+    "1": [
+      "hall-room-low-frequency-decay"
+    ],
+    "3": [
+      "hall-room-low-frequency-decay"
+    ],
+    "4": [
+      "delay-time-scaled-offset"
+    ],
+    "5": [
+      "delay-time-scaled-offset"
+    ],
+    "7": [
+      "selector-0b-phaser-flanger-rate"
+    ],
+    "8": [
+      "selector-0b-phaser-flanger-rate"
+    ],
+    "11": [
+      "selector-10-effect-specific-scalars"
+    ],
+    "12": [
+      "selector-10-effect-specific-scalars"
+    ],
+    "25": [
+      "delay-time-scaled-offset"
+    ],
+    "27": [
+      "selector-10-effect-specific-scalars"
+    ],
+    "33": [
+      "selector-09-eq-bass-frequency-pair"
+    ],
+    "34": [
+      "selector-09-eq-bass-frequency-pair"
+    ],
+    "35": [
+      "selector-09-eq-bass-frequency-pair"
+    ],
+    "36": [
+      "selector-09-eq-bass-frequency-pair"
+    ],
+    "42": [
+      "selector-09-eq-bass-frequency-pair",
+      "compressor-ratio-discrete-table"
+    ],
+    "46": [
+      "compressor-ratio-discrete-table"
+    ],
+    "47": [
+      "compressor-ratio-discrete-table"
+    ],
+    "49": [
+      "selector-09-eq-bass-frequency-pair"
+    ]
+  },
+  "scope_note": "Related slots are search references from observed selector/family usage; they do not prove a shared formula or scale. ROM-specific destination GPRs and arithmetic must remain distinct.",
+  "additional_families": [
+    {
+      "family_id": "delay-time-scaled-offset",
+      "controls": [
+        "ROM-04 BS1/BS2 delay times",
+        "ROM-05 bus delay times",
+        "ROM-25 multitap delay"
+      ],
+      "evidence": "docs/FACTORY_MAPPING_FAMILY_RESEARCH_CHECKPOINT_20261130.md and docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+      "arithmetic": "(display-derived input * multiplier + operation-stream addend + 1) << 8, then handler-specific fixed-point processing",
+      "constants_and_destinations": {
+        "ROM-04": {
+          "selector": "0x07",
+          "handler": "0xFFF979CC",
+          "multiplier": 30,
+          "destination": "GPR 0x0B"
+        },
+        "ROM-05": {
+          "selector": "0x06",
+          "handler": "0xFFF979E0",
+          "multiplier": 44,
+          "destination": "GPR 0x0B"
+        },
+        "ROM-25": {
+          "selector": "0x07",
+          "handler": "0xFFF979CC",
+          "destination": "GPR 0x1F",
+          "addend": 8
+        }
+      },
+      "status": "shared arithmetic pattern observed; constants, selectors, addends and destinations remain effect-specific; ranges and overflow unresolved"
+    },
+    {
+      "family_id": "selector-0b-phaser-flanger-rate",
+      "controls": [
+        "ROM-07 PHASE RATE",
+        "ROM-08 FLANGE RATE"
+      ],
+      "evidence": "docs/ASR10_ROM07_08_RATE_TABLE_V1.json",
+      "selector": "0x0B",
+      "handler": "0xFFF97A4E",
+      "table_address": "0xFFF856D6",
+      "table_entries": 100,
+      "rom08_ordered_destinations": [
+        "0x85",
+        "0x84"
+      ],
+      "rom07_destination": "0x8E",
+      "status": "full variation-1 0..99 table and domain recovered; variation operation streams not independently checked"
+    },
+    {
+      "family_id": "selector-09-eq-bass-frequency-pair",
+      "controls": [
+        "ROM-33 through ROM-36 BASS FC",
+        "ROM-42 EQ+COMPRESSOR BASS FC",
+        "ROM-49 PARAM EQ BASS FC"
+      ],
+      "evidence": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+      "selector": "0x09",
+      "handler": "0xFFF97A0A",
+      "ordered_destinations": [
+        "0x57",
+        "0x58"
+      ],
+      "status": "complementary pair and selected DSP uses observed; one-Hz deltas vary by ROM and sampled point; no universal linear increment"
+    },
+    {
+      "family_id": "compressor-ratio-discrete-table",
+      "controls": [
+        "ROM-42 COMP RATIO; selected anchors ROM-46/47"
+      ],
+      "evidence": "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json",
+      "selector": "0x09",
+      "handler": "0xFFF97A0A",
+      "table_address": "0xFFFB5972",
+      "ROM42_domain_count": 35,
+      "destination": "0x8B",
+      "status": "ROM-42 full discrete table recovered; ROM-46/47 only selected cross-effect anchors; do not substitute division formula"
+    },
+    {
+      "family_id": "hall-room-low-frequency-decay",
+      "controls": [
+        "ROM-01 HALL LOW FREQ DECAY",
+        "ROM-03 ROOM LOW FREQ DECAY"
+      ],
+      "evidence": "docs/ASR10_HALL_ROOM_LFD_INTERACTION_CAPTURE_V1.json and docs/ASR10_HALL_LFD_DIRECTION_MAP_V1.json",
+      "status": "distinct handlers and different write behavior; HALL full display direction map at fixed decay context; negative conversion and cross-context law unresolved"
+    },
+    {
+      "family_id": "selector-10-effect-specific-scalars",
+      "controls": [
+        "ROM-11 DIST GAIN IN",
+        "ROM-12 DIST GAIN IN",
+        "ROM-27 DIST LEVEL IN"
+      ],
+      "evidence": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+      "selector": "0x10",
+      "handler": "0xFFF97A86",
+      "status": "shared dispatch only; different operation words, destinations and callback/value scales; not one shared coefficient formula"
+    },
+    {
+      "family_id": "sparse-candidate-groups",
+      "controls": [
+        "84 indexed transition points across 14 slots"
+      ],
+      "evidence": "docs/FACTORY_MAPPING_FAMILY_CANDIDATES_V2.json",
+      "status": "8 exact destination/delta signatures, 9 cross-destination delta-vector candidates, 21 register-pair invariants. These are pattern candidates, not proven shared firmware calculations."
+    }
+  ]
+}

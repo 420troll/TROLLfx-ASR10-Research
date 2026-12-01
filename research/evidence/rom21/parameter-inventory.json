@@ -1,0 +1,746 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 21,
+    "program": "ROM-21",
+    "name": "GATED REVERB",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "attack_time_1",
+      "display_name": "ATTACK TIME",
+      "displayed_range": "1ms to 10.0s",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hold_time_1",
+      "display_name": "HOLD TIME",
+      "displayed_range": "1ms to 10.0s",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "decay_time_1",
+      "display_name": "DECAY TIME",
+      "displayed_range": "0.2 to 100.0 sec.",
+      "units": "seconds",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "release_time_1",
+      "display_name": "RELEASE TIME",
+      "displayed_range": "1ms to 10.0s",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "trigger_thresh_1",
+      "display_name": "TRIGGER THRESH",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "retrigger_thresh_1",
+      "display_name": "RETRIGGER THRESH",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hf_damping_1",
+      "display_name": "HF DAMPING",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "diffus1_1",
+      "display_name": "DIFFUS1",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "diffus2_1",
+      "display_name": "DIFFUS2",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "definition_1",
+      "display_name": "DEFINITION",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "slapback_1",
+      "display_name": "SLAPBACK",
+      "displayed_range": "0 to 500 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "slapback_level_1",
+      "display_name": "SLAPBACK LEVEL",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "er_lev_1_to_4_1",
+      "display_name": "ER LEV (1 to 4)",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "l_r_balance_1",
+      "display_name": "L/R BALANCE",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  DRUM GATE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=42"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HOLD TIME=200 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DECAY TIME=1.73 SEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "RELEASE TIME= 20 MSEC"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "TRIGGER THRESH=-25"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "RETRIGGER THRESH=-7"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "HF DAMPING=0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DIFFUS1=88 DIFFUS2=89"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DIFFUS1=88 DIFFUS2=89"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DEFINITION=58"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "SLAPBACK=22"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "SLAPBACK LEVEL=0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "ER LEV=+8  -15 +23 -20"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "ER LEV=+8  -15 +23 -20"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "ER LEV=+8  -15 +23 -20"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "ER LEV=+8  -15 +23 -20"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "L/R BALANCE=+0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=SLAPBACK LEVEL"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=BUS1 MIX"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=0"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=1  DRUM GATE"
+          }
+        ],
+        "variation_name": "DRUM GATE"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  VOCAL GATE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=49"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=40"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HOLD TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DECAY TIME=2.70 SEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "RELEASE TIME=225 MSEC"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "TRIGGER THRESH=-30"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "RETRIGGER THRESH=-30"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "HF DAMPING=99"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DEFINITION=0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "SLAPBACK=0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "SLAPBACK LEVEL=0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "L/R BALANCE=+0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=SLAPBACK"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=500"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=2  VOCAL GATE"
+          }
+        ],
+        "variation_name": "VOCAL GATE"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  SLAP GATE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=38"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=42"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HOLD TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DECAY TIME=3.20 SEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "RELEASE TIME=325 MSEC"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "TRIGGER THRESH=-28"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "RETRIGGER THRESH=-27"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "HF DAMPING=68"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DEFINITION=40"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "SLAPBACK=500"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "SLAPBACK LEVEL=0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "ER LEV=+0  +0  +0  +0"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "L/R BALANCE=+0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=SLAPBACK LEVEL"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=BUS2 MIX"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=3  SLAP GATE"
+          }
+        ],
+        "variation_name": "SLAP GATE"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  TECHNO GATE"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=38"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ATTACK TIME=  1 MSEC"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "HOLD TIME=10.0 SEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "DECAY TIME=0.20 SEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "RELEASE TIME=10.0 SEC"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "TRIGGER THRESH=-96"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "RETRIGGER THRESH=-96"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "HF DAMPING=0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "DEFINITION=51"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "SLAPBACK=0"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "SLAPBACK LEVEL=0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "ER LEV=+99 +99 +99 +99"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "ER LEV=+99 +99 +99 +99"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "ER LEV=+99 +99 +99 +99"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "ER LEV=+99 +99 +99 +99"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "L/R BALANCE=+0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=SLAPBACK"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=500"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=SLAPBACK LEVEL"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=4  TECHNO GATE"
+          }
+        ],
+        "variation_name": "TECHNO GATE"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

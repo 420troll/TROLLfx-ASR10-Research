@@ -1,0 +1,93 @@
+{
+  "schema": "asr10-coefficient-calculations-v1",
+  "effect": {
+    "slot": 3,
+    "name": "ROOM REVERB"
+  },
+  "status": "partial",
+  "source_dataset": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+  "calculations": [],
+  "mapping_points_source": "parameter-mappings.json",
+  "notes": "Shared arithmetic is indexed separately; effect-specific destinations remain in parameter-mappings.json.",
+  "coupled_decay_lfd_evidence": {
+    "capture_id": "hall-room-lfd-decay50-matched-20261130",
+    "dispatch_evidence": [
+      {
+        "slot": 3,
+        "factory_name": "ROOM REVERB",
+        "variation": 1,
+        "dispatcher_pc": "0x71c2",
+        "operation_selector": "0x01",
+        "handler_table": "0x8048",
+        "handler_pc": "0xfff9787c",
+        "dispatch_return_pc": "0x71e4"
+      }
+    ],
+    "effect": [
+      {
+        "slot": 3,
+        "factory_name": "ROOM REVERB",
+        "variation": 1,
+        "display_state": [
+          {
+            "id": "decay_time",
+            "display_name": "DECAY TIME",
+            "display_value": "50",
+            "raw_value": null
+          },
+          {
+            "id": "low_freq_decay",
+            "display_name": "LOW FREQ DECAY",
+            "display_value": "+6/+7",
+            "raw_values": [
+              "0x08",
+              "0x09"
+            ]
+          }
+        ],
+        "register_semantics": {
+          "0x5b": "LFD raw byte is emitted in the high byte; no additional GPR write was observed in the matched edit window"
+        },
+        "parameters": [
+          {
+            "id": "low_freq_decay",
+            "display_name": "LOW FREQ DECAY",
+            "points": [
+              {
+                "value": "+6",
+                "text": "+6",
+                "writes": [
+                  [
+                    91,
+                    "0x080000"
+                  ]
+                ]
+              },
+              {
+                "value": "+7",
+                "text": "+7",
+                "writes": [
+                  [
+                    91,
+                    "0x090000"
+                  ]
+                ]
+              },
+              {
+                "value": "+6",
+                "text": "+6",
+                "writes": [
+                  [
+                    91,
+                    "0x080000"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "limitations": "ROOM uses a different selector/handler; do not transfer HALL calculation."
+  }
+}

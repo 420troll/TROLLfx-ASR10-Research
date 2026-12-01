@@ -1,0 +1,97 @@
+{
+  "schema": "asr10-coefficient-calculations-v1",
+  "effect": {
+    "slot": 4,
+    "name": "DUAL DELAYS"
+  },
+  "status": "partial",
+  "source_dataset": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+  "calculations": [
+    {
+      "slot": 4,
+      "factory_name": "DUAL DELAYS",
+      "variation": 1,
+      "control": "BUS1 FEEDBACK",
+      "selector": "0x19",
+      "selector_table_offset": "0x64",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff9789c",
+      "operation_arguments": {
+        "destination_gpr": "0x06"
+      },
+      "handler_operation": "assemble three bytes read from (A6) into 24-bit value; negate modulo 24 bits; write operation-stream destination",
+      "matched_transition": [
+        {
+          "display": 50,
+          "gpr": "0x06",
+          "value24": "0xbfbfc0"
+        },
+        {
+          "display": 51,
+          "operand_bytes": [
+            "0x41",
+            "0x41",
+            "0x41"
+          ],
+          "gpr": "0x06",
+          "value24": "0xbebebf"
+        },
+        {
+          "display": 50,
+          "gpr": "0x06",
+          "value24": "0xbfbfc0"
+        }
+      ],
+      "full_domain_evidence": {
+        "display_range": "0..99",
+        "stable_gpr_0x06_changes": "98/98 transitions",
+        "up_down_equal_values": "70/98; direction/history-dependent states exist"
+      },
+      "separate_transient": {
+        "gpr": "0x7f",
+        "behavior": "long ramp burst appears only in initial activation/edit window and settles at 0x7fff00; absent during matched steady-state 50<->51 edits",
+        "cause": "unresolved; not attributed to feedback mapping"
+      },
+      "private_trace_sha256": "a7f15132ead5a1c57016143a47ca3fce9b78c1b6717b871c66740368a40f26b3",
+      "private_sweep_sha256": "d1b3bdd5dec5706b396840fe14d1dae62ed5929f5c7531c8718b0a74aa75d3b3",
+      "classification": "handler negation primitive recovered at one reversible point; full UI-to-operand conversion remains direction-sensitive and unverified"
+    },
+    {
+      "slot": 4,
+      "factory_name": "DUAL DELAYS",
+      "variation": 1,
+      "control": "BS1 TIME L",
+      "display_range_documented": "not established by this experiment",
+      "selector": "0x07",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979cc",
+      "input_word": 350,
+      "operation_arguments": {
+        "destination_gpr": "0x0b",
+        "addend": 0
+      },
+      "executed_arithmetic": "signed input * 30; add operation addend; add 1; shift left 8",
+      "samples": [
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x290500"
+        },
+        {
+          "display_ms": 351,
+          "gpr": "0x0b",
+          "value24": "0x292300"
+        },
+        {
+          "display_ms": 350,
+          "gpr": "0x0b",
+          "value24": "0x290500"
+        }
+      ],
+      "classification": "verified handler arithmetic at captured points; not a full-domain mapping",
+      "selector_table_offset": "0x1c"
+    }
+  ],
+  "mapping_points_source": "parameter-mappings.json",
+  "notes": "Shared arithmetic is indexed separately; effect-specific destinations remain in parameter-mappings.json."
+}

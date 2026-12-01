@@ -1,0 +1,505 @@
+{
+  "schema": "asr10-coefficient-calculations-v1",
+  "effect": {
+    "slot": 42,
+    "name": "EQ+CMPRESSOR"
+  },
+  "status": "partial",
+  "source_dataset": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+  "calculations": [],
+  "mapping_points_source": "parameter-mappings.json",
+  "notes": "Shared arithmetic is indexed separately; effect-specific destinations remain in parameter-mappings.json.",
+  "lookup_tables": [
+    {
+      "table_id": "rom42-selector-09-compressor-ratio-table",
+      "reference_slot": 42,
+      "control": {
+        "id": "comp_ratio",
+        "display_name": "COMP RATIO",
+        "observed_domain_count": 35,
+        "destination_gprs": [
+          "0x8b"
+        ],
+        "raw_state": "byte index into the selector-09 table; display order corresponds to indices 0..34",
+        "points": [
+          {
+            "value": "1/1",
+            "text": "1/1",
+            "writes": [
+              [
+                139,
+                "0x7fffff"
+              ]
+            ],
+            "raw_index": 0,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x7fff"
+          },
+          {
+            "value": "1.1/1",
+            "text": "1.1/1",
+            "writes": [
+              [
+                139,
+                "0x745c5c"
+              ]
+            ],
+            "raw_index": 1,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x745c"
+          },
+          {
+            "value": "1.2/1",
+            "text": "1.2/1",
+            "writes": [
+              [
+                139,
+                "0x6aa9a9"
+              ]
+            ],
+            "raw_index": 2,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x6aa9"
+          },
+          {
+            "value": "1.3/1",
+            "text": "1.3/1",
+            "writes": [
+              [
+                139,
+                "0x627575"
+              ]
+            ],
+            "raw_index": 3,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x6275"
+          },
+          {
+            "value": "1.4/1",
+            "text": "1.4/1",
+            "writes": [
+              [
+                139,
+                "0x5b6d6d"
+              ]
+            ],
+            "raw_index": 4,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x5b6d"
+          },
+          {
+            "value": "1.5/1",
+            "text": "1.5/1",
+            "writes": [
+              [
+                139,
+                "0x555454"
+              ]
+            ],
+            "raw_index": 5,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x5554"
+          },
+          {
+            "value": "1.6/1",
+            "text": "1.6/1",
+            "writes": [
+              [
+                139,
+                "0x4fffff"
+              ]
+            ],
+            "raw_index": 6,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x4fff"
+          },
+          {
+            "value": "1.7/1",
+            "text": "1.7/1",
+            "writes": [
+              [
+                139,
+                "0x4b4a4a"
+              ]
+            ],
+            "raw_index": 7,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x4b4a"
+          },
+          {
+            "value": "1.8/1",
+            "text": "1.8/1",
+            "writes": [
+              [
+                139,
+                "0x471b1b"
+              ]
+            ],
+            "raw_index": 8,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x471b"
+          },
+          {
+            "value": "1.9/1",
+            "text": "1.9/1",
+            "writes": [
+              [
+                139,
+                "0x435d5d"
+              ]
+            ],
+            "raw_index": 9,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x435d"
+          },
+          {
+            "value": "2/1",
+            "text": "2/1",
+            "writes": [
+              [
+                139,
+                "0x3fffff"
+              ]
+            ],
+            "raw_index": 10,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x3fff"
+          },
+          {
+            "value": "2.1/1",
+            "text": "2.1/1",
+            "writes": [
+              [
+                139,
+                "0x3cf3f3"
+              ]
+            ],
+            "raw_index": 11,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x3cf3"
+          },
+          {
+            "value": "2.2/1",
+            "text": "2.2/1",
+            "writes": [
+              [
+                139,
+                "0x3a2e2e"
+              ]
+            ],
+            "raw_index": 12,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x3a2e"
+          },
+          {
+            "value": "2.3/1",
+            "text": "2.3/1",
+            "writes": [
+              [
+                139,
+                "0x37a6a6"
+              ]
+            ],
+            "raw_index": 13,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x37a6"
+          },
+          {
+            "value": "2.4/1",
+            "text": "2.4/1",
+            "writes": [
+              [
+                139,
+                "0x355454"
+              ]
+            ],
+            "raw_index": 14,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x3554"
+          },
+          {
+            "value": "2.5/1",
+            "text": "2.5/1",
+            "writes": [
+              [
+                139,
+                "0x333232"
+              ]
+            ],
+            "raw_index": 15,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x3332"
+          },
+          {
+            "value": "2.6/1",
+            "text": "2.6/1",
+            "writes": [
+              [
+                139,
+                "0x313a3a"
+              ]
+            ],
+            "raw_index": 16,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x313a"
+          },
+          {
+            "value": "2.7/1",
+            "text": "2.7/1",
+            "writes": [
+              [
+                139,
+                "0x2f6767"
+              ]
+            ],
+            "raw_index": 17,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x2f67"
+          },
+          {
+            "value": "2.8/1",
+            "text": "2.8/1",
+            "writes": [
+              [
+                139,
+                "0x2db6b6"
+              ]
+            ],
+            "raw_index": 18,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x2db6"
+          },
+          {
+            "value": "2.9/1",
+            "text": "2.9/1",
+            "writes": [
+              [
+                139,
+                "0x2c2222"
+              ]
+            ],
+            "raw_index": 19,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x2c22"
+          },
+          {
+            "value": "3/1",
+            "text": "3/1",
+            "writes": [
+              [
+                139,
+                "0x2aaaaa"
+              ]
+            ],
+            "raw_index": 20,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x2aaa"
+          },
+          {
+            "value": "4/1",
+            "text": "4/1",
+            "writes": [
+              [
+                139,
+                "0x1fffff"
+              ]
+            ],
+            "raw_index": 21,
+            "raw_index_evidence": "directly traced",
+            "table_word16": "0x1fff"
+          },
+          {
+            "value": "5/1",
+            "text": "5/1",
+            "writes": [
+              [
+                139,
+                "0x199999"
+              ]
+            ],
+            "raw_index": 22,
+            "raw_index_evidence": "directly traced",
+            "table_word16": "0x1999"
+          },
+          {
+            "value": "6/1",
+            "text": "6/1",
+            "writes": [
+              [
+                139,
+                "0x155555"
+              ]
+            ],
+            "raw_index": 23,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x1555"
+          },
+          {
+            "value": "7/1",
+            "text": "7/1",
+            "writes": [
+              [
+                139,
+                "0x124949"
+              ]
+            ],
+            "raw_index": 24,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x1249"
+          },
+          {
+            "value": "8/1",
+            "text": "8/1",
+            "writes": [
+              [
+                139,
+                "0x0fffff"
+              ]
+            ],
+            "raw_index": 25,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x0fff"
+          },
+          {
+            "value": "9/1",
+            "text": "9/1",
+            "writes": [
+              [
+                139,
+                "0x0e3838"
+              ]
+            ],
+            "raw_index": 26,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x0e38"
+          },
+          {
+            "value": "10/1",
+            "text": "10/1",
+            "writes": [
+              [
+                139,
+                "0x0ccccc"
+              ]
+            ],
+            "raw_index": 27,
+            "raw_index_evidence": "directly traced",
+            "table_word16": "0x0ccc"
+          },
+          {
+            "value": "15/1",
+            "text": "15/1",
+            "writes": [
+              [
+                139,
+                "0x088888"
+              ]
+            ],
+            "raw_index": 28,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x0888"
+          },
+          {
+            "value": "20/1",
+            "text": "20/1",
+            "writes": [
+              [
+                139,
+                "0x066666"
+              ]
+            ],
+            "raw_index": 29,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x0666"
+          },
+          {
+            "value": "25/1",
+            "text": "25/1",
+            "writes": [
+              [
+                139,
+                "0x051e1e"
+              ]
+            ],
+            "raw_index": 30,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x051e"
+          },
+          {
+            "value": "30/1",
+            "text": "30/1",
+            "writes": [
+              [
+                139,
+                "0x044444"
+              ]
+            ],
+            "raw_index": 31,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x0444"
+          },
+          {
+            "value": "35/1",
+            "text": "35/1",
+            "writes": [
+              [
+                139,
+                "0x03a8a8"
+              ]
+            ],
+            "raw_index": 32,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x03a8"
+          },
+          {
+            "value": "40/1",
+            "text": "40/1",
+            "writes": [
+              [
+                139,
+                "0x033333"
+              ]
+            ],
+            "raw_index": 33,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x0333"
+          },
+          {
+            "value": "INF/1",
+            "text": "INF/1",
+            "writes": [
+              [
+                139,
+                "0x000000"
+              ]
+            ],
+            "raw_index": 34,
+            "raw_index_evidence": "unique inverse lookup match; ordinal agrees",
+            "table_word16": "0x0000"
+          }
+        ],
+        "raw_state_evidence": "4/1, 5/1 and 10/1 indexes were directly traced from A6; remaining indexes are uniquely inverted from table outputs that match the existing OS capture and agree with display-choice order",
+        "lookup": {
+          "table_base": "0xfffb5972",
+          "entry_count_observed": 35,
+          "entry_stride_bytes": 2,
+          "entry_word_bits": 16,
+          "coefficient_expansion": "(word16 << 8) | (word16 & 0xff)",
+          "destination_gpr": "0x8b",
+          "direct_runtime_raw_indices": {
+            "4/1": "0x15",
+            "5/1": "0x16",
+            "10/1": "0x1b"
+          },
+          "firmware_context_os_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+          "table_payload_sha256": "29930f79ad70e4ef64c52ee9fa930ba9f4695a67ed7dec26361fe9992851100b",
+          "crosscheck_report_sha256": "c250d3ba2897eb098573db84f235c9d36c3e02064f2f9bd4a4b1e5ee025890b9",
+          "crosscheck_result": "35 of 35 expanded table coefficients exactly match captured OS GPR writes; all outputs unique; inferred indices agree with choice order",
+          "bounds_limit": "35 selectable indices observed (0..34); invalid raw-byte guard not established"
+        }
+      },
+      "cross_effect_runtime_evidence": [],
+      "provenance_scope": "ROM-42 35-choice table; ROM-46/47 only listed anchors unless full slot-specific table is separately captured"
+    }
+  ]
+}

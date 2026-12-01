@@ -1,0 +1,20 @@
+{
+  "schema": "asr10-dsp-register-usage-v1",
+  "effect": {
+    "slot": 42,
+    "name": "EQ+COMPRESSOR"
+  },
+  "status": "partial: compressor-ratio lookup emits GPR 0x8B; downstream consumer operands are unresolved for this export",
+  "register_consumers": [
+    {
+      "control": "COMP RATIO",
+      "register": "0x8B",
+      "values": "see coefficient-calculations.json",
+      "consumer": "not established from current public evidence"
+    }
+  ],
+  "source_evidence": [
+    "docs/ASR10_ROM42_COMP_RATIO_OS_CAPTURE_V1.json",
+    "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json"
+  ]
+}

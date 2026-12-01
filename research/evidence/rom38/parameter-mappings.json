@@ -1,0 +1,401 @@
+{
+  "schema": "asr10-parameter-mappings-v1",
+  "effect": {
+    "slot": 38,
+    "name": "8-VOICE CHOR"
+  },
+  "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
+  "recovered_mapping_count": 6,
+  "mappings": [],
+  "unresolved_parameters": [
+    "effect_variation",
+    "lfo_rate_1",
+    "width_1",
+    "stereo_spread_1",
+    "chorus_regen_1",
+    "l_regen_time_1",
+    "r_regen_time_1",
+    "delay_regen_1"
+  ],
+  "v05_verified_controls": [
+    {
+      "slot": 38,
+      "factory_name": "8-VOICE CHOR",
+      "variation": 1,
+      "parameter_id": "lfo_rate",
+      "display_name": "LFO RATE",
+      "editor_order": 3,
+      "documented_label": "LFO RATE",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "LFO RATE=5  WIDTH=80  ",
+      "observed_lcd_after": "LFO RATE=6  WIDTH=80  ",
+      "verified_points": [
+        {
+          "value": 5,
+          "text": "5",
+          "ordered_writes": [
+            {
+              "gpr": "0x90",
+              "value24": "0x00033c"
+            },
+            {
+              "gpr": "0x91",
+              "value24": "0x00051a"
+            },
+            {
+              "gpr": "0x92",
+              "value24": "0x000366"
+            },
+            {
+              "gpr": "0x93",
+              "value24": "0x0003ce"
+            },
+            {
+              "gpr": "0x94",
+              "value24": "0x0004a5"
+            },
+            {
+              "gpr": "0x95",
+              "value24": "0x0004c3"
+            },
+            {
+              "gpr": "0x96",
+              "value24": "0x000555"
+            },
+            {
+              "gpr": "0x97",
+              "value24": "0x000423"
+            }
+          ]
+        },
+        {
+          "value": 6,
+          "text": "6",
+          "ordered_writes": [
+            {
+              "gpr": "0x90",
+              "value24": "0x00037c"
+            },
+            {
+              "gpr": "0x91",
+              "value24": "0x00057f"
+            },
+            {
+              "gpr": "0x92",
+              "value24": "0x0003a9"
+            },
+            {
+              "gpr": "0x93",
+              "value24": "0x000419"
+            },
+            {
+              "gpr": "0x94",
+              "value24": "0x000500"
+            },
+            {
+              "gpr": "0x95",
+              "value24": "0x000520"
+            },
+            {
+              "gpr": "0x96",
+              "value24": "0x0005be"
+            },
+            {
+              "gpr": "0x97",
+              "value24": "0x000475"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-38-var1-lfo-rate-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.137518",
+        "rms_after": "0.137221",
+        "difference_rms": "0.160982",
+        "difference_peak": "0.581635",
+        "peak_before": "0.421509",
+        "peak_after": "0.421234"
+      }
+    },
+    {
+      "slot": 38,
+      "factory_name": "8-VOICE CHOR",
+      "variation": 1,
+      "parameter_id": "lfo_width",
+      "display_name": "LFO RATE WIDTH",
+      "editor_order": 4,
+      "documented_label": "WIDTH",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "LFO RATE=5  WIDTH=80  ",
+      "observed_lcd_after": "LFO RATE=5  WIDTH=81  ",
+      "verified_points": [
+        {
+          "value": 80,
+          "text": "80",
+          "ordered_writes": [
+            {
+              "gpr": "0x8D",
+              "value24": "0x006700"
+            }
+          ]
+        },
+        {
+          "value": 81,
+          "text": "81",
+          "ordered_writes": [
+            {
+              "gpr": "0x8D",
+              "value24": "0x006800"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-38-var1-lfo-rate-width-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.137518",
+        "rms_after": "0.137697",
+        "difference_rms": "0.00907954",
+        "difference_peak": "0.0393372",
+        "peak_before": "0.421509",
+        "peak_after": "0.415161"
+      }
+    },
+    {
+      "slot": 38,
+      "factory_name": "8-VOICE CHOR",
+      "variation": 1,
+      "parameter_id": "chorus_regen",
+      "display_name": "CHORUS REGEN",
+      "editor_order": 6,
+      "documented_label": "CHORUS REGEN",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "CHORUS REGEN=13       ",
+      "observed_lcd_after": "CHORUS REGEN=14       ",
+      "verified_points": [
+        {
+          "value": 13,
+          "text": "13",
+          "ordered_writes": [
+            {
+              "gpr": "0x8A",
+              "value24": "0xeeeeef"
+            }
+          ]
+        },
+        {
+          "value": 14,
+          "text": "14",
+          "ordered_writes": [
+            {
+              "gpr": "0x8A",
+              "value24": "0xededee"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-38-var1-chorus-regen-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.137518",
+        "rms_after": "0.137705",
+        "difference_rms": "0.000724812",
+        "difference_peak": "0.00299072",
+        "peak_before": "0.421509",
+        "peak_after": "0.423798"
+      }
+    },
+    {
+      "slot": 38,
+      "factory_name": "8-VOICE CHOR",
+      "variation": 1,
+      "parameter_id": "l_regen_time",
+      "display_name": "L REGEN TIME",
+      "editor_order": 7,
+      "documented_label": "L REGEN TIME",
+      "documented_range": "0 to 800 ms",
+      "units": "ms",
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "L REGEN TIME=300      ",
+      "observed_lcd_after": "L REGEN TIME=301      ",
+      "verified_points": [
+        {
+          "value": 300,
+          "text": "300",
+          "ordered_writes": [
+            {
+              "gpr": "0x45",
+              "value24": "0x233000"
+            }
+          ]
+        },
+        {
+          "value": 301,
+          "text": "301",
+          "ordered_writes": [
+            {
+              "gpr": "0x45",
+              "value24": "0x234e00"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-38-var1-l-regen-time-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.137518",
+        "rms_after": "0.137188",
+        "difference_rms": "0.0181312",
+        "difference_peak": "0.0780945",
+        "peak_before": "0.421509",
+        "peak_after": "0.41571"
+      }
+    },
+    {
+      "slot": 38,
+      "factory_name": "8-VOICE CHOR",
+      "variation": 1,
+      "parameter_id": "r_regen_time",
+      "display_name": "R REGEN TIME",
+      "editor_order": 8,
+      "documented_label": "R REGEN TIME",
+      "documented_range": "0 to 800 ms",
+      "units": "ms",
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "R REGEN TIME=300      ",
+      "observed_lcd_after": "R REGEN TIME=301      ",
+      "verified_points": [
+        {
+          "value": 300,
+          "text": "300",
+          "ordered_writes": [
+            {
+              "gpr": "0x43",
+              "value24": "0xa32900"
+            }
+          ]
+        },
+        {
+          "value": 301,
+          "text": "301",
+          "ordered_writes": [
+            {
+              "gpr": "0x43",
+              "value24": "0xa34700"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-38-var1-r-regen-time-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.137518",
+        "rms_after": "0.137004",
+        "difference_rms": "0.0174551",
+        "difference_peak": "0.0855103",
+        "peak_before": "0.421509",
+        "peak_after": "0.415802"
+      }
+    },
+    {
+      "slot": 38,
+      "factory_name": "8-VOICE CHOR",
+      "variation": 1,
+      "parameter_id": "delay_regen",
+      "display_name": "DELAY REGEN",
+      "editor_order": 9,
+      "documented_label": "DELAY REGEN",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "DELAY REGEN=47        ",
+      "observed_lcd_after": "DELAY REGEN=48        ",
+      "verified_points": [
+        {
+          "value": 47,
+          "text": "47",
+          "ordered_writes": [
+            {
+              "gpr": "0x89",
+              "value24": "0xc2c2c3"
+            }
+          ]
+        },
+        {
+          "value": 48,
+          "text": "48",
+          "ordered_writes": [
+            {
+              "gpr": "0x89",
+              "value24": "0xc1c1c2"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-38-var1-delay-regen-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.137518",
+        "rms_after": "0.137545",
+        "difference_rms": "0.000256754",
+        "difference_peak": "0.000915527",
+        "peak_before": "0.421509",
+        "peak_after": "0.422058"
+      }
+    }
+  ],
+  "v05_control_count": 6,
+  "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
+  "mapping_evidence_sources": [
+    "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json"
+  ]
+}

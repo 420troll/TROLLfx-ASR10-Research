@@ -1,0 +1,451 @@
+{
+  "schema": "asr10-parameter-mappings-v1",
+  "effect": {
+    "slot": 3,
+    "name": "ROOM REVERB"
+  },
+  "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
+  "recovered_mapping_count": 8,
+  "mappings": [
+    {
+      "source_dataset": "ASR10_FACTORY_PARAMETER_MAPPINGS_V02",
+      "status": "observed point mappings; no interpolation implied",
+      "id": "decay_time",
+      "ui_label": "DECAY TIME",
+      "units": "display steps",
+      "display_format": "integer",
+      "points": [
+        {
+          "value": 64,
+          "text": "64",
+          "writes": [
+            [
+              110,
+              "0x520000"
+            ]
+          ]
+        },
+        {
+          "value": 65,
+          "text": "65",
+          "writes": [
+            [
+              110,
+              "0x530000"
+            ]
+          ]
+        }
+      ],
+      "live_display_order": 4
+    },
+    {
+      "source_dataset": "ASR10_FACTORY_PARAMETER_MAPPINGS_V02",
+      "status": "observed point mappings; no interpolation implied",
+      "id": "diffusion",
+      "ui_label": "DIFFUSION",
+      "units": "display steps",
+      "display_format": "integer",
+      "points": [
+        {
+          "value": 50,
+          "text": "50",
+          "writes": [
+            [
+              7,
+              "0x400000"
+            ],
+            [
+              9,
+              "0xC00000"
+            ],
+            [
+              10,
+              "0x5FFFFF"
+            ],
+            [
+              11,
+              "0x330000"
+            ],
+            [
+              12,
+              "0xCD0000"
+            ],
+            [
+              18,
+              "0x6BADFF"
+            ]
+          ]
+        },
+        {
+          "value": 51,
+          "text": "51",
+          "writes": [
+            [
+              7,
+              "0x410000"
+            ],
+            [
+              9,
+              "0xBF0000"
+            ],
+            [
+              10,
+              "0x5EFDFF"
+            ],
+            [
+              11,
+              "0x33CC00"
+            ],
+            [
+              12,
+              "0xCC3400"
+            ],
+            [
+              18,
+              "0x6B0A2A"
+            ]
+          ]
+        }
+      ],
+      "live_display_order": 6
+    },
+    {
+      "source_dataset": "ASR10_FACTORY_PARAMETER_MAPPINGS_V02",
+      "status": "observed point mappings; no interpolation implied",
+      "id": "hi_freq_damping",
+      "ui_label": "HI FREQ DAMPING",
+      "units": "display steps",
+      "display_format": "integer",
+      "points": [
+        {
+          "value": 9,
+          "text": "9",
+          "writes": [
+            [
+              108,
+              "0x73FFFF"
+            ],
+            [
+              109,
+              "0x0C0000"
+            ]
+          ]
+        },
+        {
+          "value": 10,
+          "text": "10",
+          "writes": [
+            [
+              108,
+              "0x72FFFF"
+            ],
+            [
+              109,
+              "0x0D0000"
+            ]
+          ]
+        }
+      ],
+      "live_display_order": 7
+    }
+  ],
+  "unresolved_parameters": [
+    "effect_variation",
+    "decay_time_1",
+    "low_freq_decay_1",
+    "diffusion_1",
+    "hi_freq_damping_1",
+    "hi_freq_bandwidth_1",
+    "detune_rate_1",
+    "detune_amt_1",
+    "pre_delay_time_1"
+  ],
+  "v05_verified_controls": [
+    {
+      "slot": 3,
+      "factory_name": "ROOM REVERB",
+      "variation": 1,
+      "parameter_id": "low_freq_decay",
+      "display_name": "LOW FREQ DECAY",
+      "editor_order": 5,
+      "documented_label": "LOW FREQ DECAY",
+      "documented_range": "-99 to +99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "LOW FREQ DECAY=+6     ",
+      "observed_lcd_after": "LOW FREQ DECAY=+7     ",
+      "verified_points": [
+        {
+          "value": 6,
+          "text": "+6",
+          "ordered_writes": [
+            {
+              "gpr": "0x5B",
+              "value24": "0x080000"
+            }
+          ]
+        },
+        {
+          "value": 7,
+          "text": "+7",
+          "ordered_writes": [
+            {
+              "gpr": "0x5B",
+              "value24": "0x090000"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-03-var1-low-freq-decay-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.15458",
+        "rms_after": "0.154606",
+        "difference_rms": "0.000201618",
+        "difference_peak": "0.000549316",
+        "peak_before": "0.29541",
+        "peak_after": "0.295624"
+      }
+    },
+    {
+      "slot": 3,
+      "factory_name": "ROOM REVERB",
+      "variation": 1,
+      "parameter_id": "hi_freq_bandwidth",
+      "display_name": "HI FREQ BANDWIDTH",
+      "editor_order": 8,
+      "documented_label": "HI FREQ BANDWIDTH",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "HI FREQ BANDWIDTH=84  ",
+      "observed_lcd_after": "HI FREQ BANDWIDTH=85  ",
+      "verified_points": [
+        {
+          "value": 84,
+          "text": "84",
+          "ordered_writes": [
+            {
+              "gpr": "0x02",
+              "value24": "0x6c0000"
+            },
+            {
+              "gpr": "0x00",
+              "value24": "0x13ffff"
+            }
+          ]
+        },
+        {
+          "value": 85,
+          "text": "85",
+          "ordered_writes": [
+            {
+              "gpr": "0x02",
+              "value24": "0x6d0000"
+            },
+            {
+              "gpr": "0x00",
+              "value24": "0x12ffff"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-03-var1-hi-freq-bandwidth-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.15458",
+        "rms_after": "0.154556",
+        "difference_rms": "6.04224e-05",
+        "difference_peak": "0.000183105",
+        "peak_before": "0.29541",
+        "peak_after": "0.29541"
+      }
+    },
+    {
+      "slot": 3,
+      "factory_name": "ROOM REVERB",
+      "variation": 1,
+      "parameter_id": "detune_rate",
+      "display_name": "DETUNE RATE",
+      "editor_order": 9,
+      "documented_label": "DETUNE RATE",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "DETUNE RATE=26 AMT=8  ",
+      "observed_lcd_after": "DETUNE RATE=27 AMT=8  ",
+      "verified_points": [
+        {
+          "value": 26,
+          "text": "26",
+          "ordered_writes": [
+            {
+              "gpr": "0x6A",
+              "value24": "0x000873"
+            }
+          ]
+        },
+        {
+          "value": 27,
+          "text": "27",
+          "ordered_writes": [
+            {
+              "gpr": "0x6A",
+              "value24": "0x000937"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-03-var1-detune-rate-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.15458",
+        "rms_after": "0.15502",
+        "difference_rms": "0.0152123",
+        "difference_peak": "0.0569763",
+        "peak_before": "0.29541",
+        "peak_after": "0.295349"
+      }
+    },
+    {
+      "slot": 3,
+      "factory_name": "ROOM REVERB",
+      "variation": 1,
+      "parameter_id": "detune_amount",
+      "display_name": "DETUNE AMT",
+      "editor_order": 10,
+      "documented_label": "DETUNE AMT",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "DETUNE RATE=26 AMT=8  ",
+      "observed_lcd_after": "DETUNE RATE=26 AMT=9  ",
+      "verified_points": [
+        {
+          "value": 8,
+          "text": "8",
+          "ordered_writes": [
+            {
+              "gpr": "0x68",
+              "value24": "0x000580"
+            }
+          ]
+        },
+        {
+          "value": 9,
+          "text": "9",
+          "ordered_writes": [
+            {
+              "gpr": "0x68",
+              "value24": "0x000600"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-03-var1-detune-amt-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.15458",
+        "rms_after": "0.154932",
+        "difference_rms": "0.00171341",
+        "difference_peak": "0.00592041",
+        "peak_before": "0.29541",
+        "peak_after": "0.294861"
+      }
+    },
+    {
+      "slot": 3,
+      "factory_name": "ROOM REVERB",
+      "variation": 1,
+      "parameter_id": "pre_delay_time",
+      "display_name": "PRE-DELAY TIME",
+      "editor_order": 11,
+      "documented_label": "PRE-DELAY TIME",
+      "documented_range": "0 to 500",
+      "units": "ms",
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "PRE-DELAY TIME=1      ",
+      "observed_lcd_after": "PRE-DELAY TIME=2      ",
+      "verified_points": [
+        {
+          "value": 1,
+          "text": "1",
+          "ordered_writes": [
+            {
+              "gpr": "0x01",
+              "value24": "0x164300"
+            },
+            {
+              "gpr": "0x08",
+              "value24": "0x50dd00"
+            }
+          ]
+        },
+        {
+          "value": 2,
+          "text": "2",
+          "ordered_writes": [
+            {
+              "gpr": "0x01",
+              "value24": "0x166100"
+            },
+            {
+              "gpr": "0x08",
+              "value24": "0x50fb00"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-03-var1-pre-delay-time-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.15458",
+        "rms_after": "0.126255",
+        "difference_rms": "0.0853733",
+        "difference_peak": "0.229279",
+        "peak_before": "0.29541",
+        "peak_after": "0.305359"
+      }
+    }
+  ],
+  "v05_control_count": 5,
+  "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
+  "mapping_evidence_sources": [
+    "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json"
+  ]
+}

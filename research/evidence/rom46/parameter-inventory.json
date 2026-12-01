@@ -1,0 +1,778 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 46,
+    "program": "ROM-46",
+    "name": "DE-ESSER",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "output_gain_1",
+      "display_name": "OUTPUT GAIN",
+      "displayed_range": "-48 to +48 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "comp_ratio_1",
+      "display_name": "COMP RATIO",
+      "displayed_range": "1/1 to 40/1, INF",
+      "units": null,
+      "display_format": "enumeration",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "threshold_1",
+      "display_name": "THRESHOLD",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "attack_time_1",
+      "display_name": "ATTACK TIME",
+      "displayed_range": "50µs to 100ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "release_time_1",
+      "display_name": "RELEASE TIME",
+      "displayed_range": "1ms to 10.0s",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gate_off_1",
+      "display_name": "GATE OFF",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gate_on_1",
+      "display_name": "GATE ON",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "high_pass_fc_1",
+      "display_name": "HIGH PASS FC",
+      "displayed_range": "4 to 8000 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "bass_fc_1",
+      "display_name": "BASS FC",
+      "displayed_range": "0 to 1000 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gain_1",
+      "display_name": "GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "mid1_fc_1",
+      "display_name": "MID1 FC",
+      "displayed_range": "0 to 9999 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gain_2",
+      "display_name": "GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "mid1_q_1",
+      "display_name": "MID1 Q",
+      "displayed_range": "1 to 18",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "treble_fc_1",
+      "display_name": "TREBLE FC",
+      "displayed_range": "1KHz to 15KHz",
+      "units": "kHz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gain_3",
+      "display_name": "GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "eq_trim_1",
+      "display_name": "EQ TRIM",
+      "displayed_range": "-48 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  HEAVY DE-ESSER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "OUTPUT GAIN=+0"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "COMP RATIO= 10/1"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "THRESHOLD=-36"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ATTACK TIME=  2 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "RELEASE TIME=  7 MSEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=-65 ON=-60"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "GATE OFF=-65 ON=-60"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HIGH PASS FC=8000"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "BASS FC=1000 GAIN=-48"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "BASS FC=1000 GAIN=-48"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MID1 FC=3707 GAIN=-48"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MID1 FC=3707 GAIN=-48"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MID1 Q=1"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MID2 FC=5191 GAIN=+0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MID2 FC=5191 GAIN=+0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MID2 Q=1"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "TREBLE FC=12 GAIN=+24"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "TREBLE FC=12 GAIN=+24"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ TRIM=-6"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=OUTPUT GAIN"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=+0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=+0"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=MID1 FC"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=9999"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=1  HEAVY DE-ESSER"
+          }
+        ],
+        "variation_name": "HEAVY DE-ESSER"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  MILD DE-ESSER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "OUTPUT GAIN=+0"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "COMP RATIO=  6/1"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "THRESHOLD=-29"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ATTACK TIME= 50 USEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "RELEASE TIME= 14 MSEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=-96 ON=-96"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "GATE OFF=-96 ON=-96"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HIGH PASS FC=8000"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "BASS FC=500  GAIN=-48"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "BASS FC=500  GAIN=-48"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MID1 FC=1000 GAIN=-48"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MID1 FC=1000 GAIN=-48"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MID1 Q=1"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MID2 FC=9019 GAIN=+24"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MID2 FC=9019 GAIN=+24"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MID2 Q=1"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "TREBLE FC=15 GAIN=+20"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "TREBLE FC=15 GAIN=+20"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ TRIM=-10"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=OUTPUT GAIN"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=+0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=+0"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=MID2 FC"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=9999"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=2  MILD DE-ESSER"
+          }
+        ],
+        "variation_name": "MILD DE-ESSER"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  MIDRANGE STRESS"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "OUTPUT GAIN=+0"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "COMP RATIO=  4/1"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "THRESHOLD=-37"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ATTACK TIME= 10 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "RELEASE TIME=100 MSEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=-65 ON=-60"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "GATE OFF=-65 ON=-60"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HIGH PASS FC=   4"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "BASS FC=80   GAIN=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "BASS FC=80   GAIN=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MID1 FC=3466 GAIN=+13"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MID1 FC=3466 GAIN=+13"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MID1 Q=3"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MID2 FC=2000 GAIN=+0"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MID2 FC=2000 GAIN=+0"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MID2 Q=1"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "TREBLE FC=10 GAIN=+0"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "TREBLE FC=10 GAIN=+0"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ TRIM=-6"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=MID2 FC"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=9999"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=MID2 GAIN"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=-48"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=+24"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=3  MIDRANGE STRESS"
+          }
+        ],
+        "variation_name": "MIDRANGE STRESS"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  MALE DE-ESSER"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "OUTPUT GAIN=+0"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "COMP RATIO=  4/1"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "THRESHOLD=-20"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ATTACK TIME= 10 MSEC"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "RELEASE TIME=100 MSEC"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "GATE OFF=-65 ON=-60"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "GATE OFF=-65 ON=-60"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "HIGH PASS FC=  44"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "BASS FC=100  GAIN=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "BASS FC=100  GAIN=+0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "MID1 FC=1000 GAIN=+0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "MID1 FC=1000 GAIN=+0"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "MID1 Q=1"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "MID2 FC=7000 GAIN=+24"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "MID2 FC=7000 GAIN=+24"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "MID2 Q=1"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "TREBLE FC=10 GAIN=+3"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "TREBLE FC=10 GAIN=+3"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ TRIM=-6"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "DST1=MID1 FC"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "MAX1=9999"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST2=MID1 GAIN"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN2=-48"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX2=+24"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "VAR=4  MALE DE-ESSER"
+          }
+        ],
+        "variation_name": "MALE DE-ESSER"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

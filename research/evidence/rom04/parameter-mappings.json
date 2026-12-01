@@ -1,0 +1,215 @@
+{
+  "schema": "asr10-parameter-mappings-v1",
+  "effect": {
+    "slot": 4,
+    "name": "DUAL DELAYS"
+  },
+  "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
+  "recovered_mapping_count": 4,
+  "mappings": [
+    {
+      "source_dataset": "ASR10_FACTORY_PARAMETER_MAPPINGS_V02",
+      "status": "observed point mappings; no interpolation implied",
+      "id": "delay_time_l",
+      "ui_label": "BS1 TIME L",
+      "manual_label": "DELAY TIME",
+      "units": "display steps",
+      "display_format": "integer",
+      "points": [
+        {
+          "value": 350,
+          "text": "350",
+          "writes": [
+            [
+              11,
+              "0x290500"
+            ]
+          ]
+        },
+        {
+          "value": 351,
+          "text": "351",
+          "writes": [
+            [
+              11,
+              "0x292300"
+            ]
+          ]
+        }
+      ],
+      "live_display_order": 3
+    }
+  ],
+  "unresolved_parameters": [
+    "effect_variation",
+    "bus1_and_2_delay_mix_1",
+    "bus1_and_2_feedback_1",
+    "delay_time_1"
+  ],
+  "v05_verified_controls": [
+    {
+      "slot": 4,
+      "factory_name": "DUAL DELAYS",
+      "variation": 1,
+      "parameter_id": "dual_bs1_time_r",
+      "display_name": "BS1 TIME R",
+      "editor_order": 4,
+      "documented_label": "DELAY TIME",
+      "documented_range": "0 to 2000 ms",
+      "units": "ms",
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "BS1 TIME L=350  R=700 ",
+      "observed_lcd_after": "BS1 TIME L=350  R=701 ",
+      "verified_points": [
+        {
+          "value": 700,
+          "text": "700",
+          "ordered_writes": [
+            {
+              "gpr": "0x0C",
+              "value24": "0x520900"
+            }
+          ]
+        },
+        {
+          "value": 701,
+          "text": "701",
+          "ordered_writes": [
+            {
+              "gpr": "0x0C",
+              "value24": "0x522700"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-04-var1-bs1-time-r-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "NO_DIFFERENCE_WITH_1_36S_STIMULUS",
+      "runtime_ready": false,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.105115",
+        "rms_after": "0.105115",
+        "difference_rms": "0",
+        "difference_peak": "0",
+        "peak_before": "0.216827",
+        "peak_after": "0.216827"
+      }
+    },
+    {
+      "slot": 4,
+      "factory_name": "DUAL DELAYS",
+      "variation": 1,
+      "parameter_id": "dual_bus2_feedback",
+      "display_name": "BUS2 FEEDBACK",
+      "editor_order": 6,
+      "documented_label": "BUS1 (and 2) FEEDBACK",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "BUS2 FEEDBACK=25      ",
+      "observed_lcd_after": "BUS2 FEEDBACK=26      ",
+      "verified_points": [
+        {
+          "value": 25,
+          "text": "25",
+          "ordered_writes": [
+            {
+              "gpr": "0x07",
+              "value24": "0xdfdfe0"
+            }
+          ]
+        },
+        {
+          "value": 26,
+          "text": "26",
+          "ordered_writes": [
+            {
+              "gpr": "0x07",
+              "value24": "0xdededf"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-04-var1-bus2-feedback-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.105115",
+        "rms_after": "0.105119",
+        "difference_rms": "0.000572237",
+        "difference_peak": "0.00106812",
+        "peak_before": "0.216827",
+        "peak_after": "0.217865"
+      }
+    },
+    {
+      "slot": 4,
+      "factory_name": "DUAL DELAYS",
+      "variation": 1,
+      "parameter_id": "dual_bs2_time_l",
+      "display_name": "BS2 TIME L",
+      "editor_order": 7,
+      "documented_label": "DELAY TIME",
+      "documented_range": "0 to 2000 ms",
+      "units": "ms",
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "BS2 TIME L=50   R=60  ",
+      "observed_lcd_after": "BS2 TIME L=51   R=60  ",
+      "verified_points": [
+        {
+          "value": 50,
+          "text": "50",
+          "ordered_writes": [
+            {
+              "gpr": "0x0F",
+              "value24": "0xf03e00"
+            }
+          ]
+        },
+        {
+          "value": 51,
+          "text": "51",
+          "ordered_writes": [
+            {
+              "gpr": "0x0F",
+              "value24": "0xf05c00"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-04-var1-bs2-time-l-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.105115",
+        "rms_after": "0.132059",
+        "difference_rms": "0.0659331",
+        "difference_peak": "0.18689",
+        "peak_before": "0.216827",
+        "peak_after": "0.271332"
+      }
+    }
+  ],
+  "v05_control_count": 3,
+  "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
+  "mapping_evidence_sources": [
+    "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json"
+  ]
+}

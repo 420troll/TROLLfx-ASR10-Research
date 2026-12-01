@@ -1,0 +1,3228 @@
+{
+  "schema": "asr10-factory-firmware-master-index-v1",
+  "repository": "420troll/TROLLfx-ASR10-Research",
+  "scope": "ROM-01..ROM-50",
+  "generated_from": "existing catalog, live editor registry, observed mapping datasets and sanitized local editor observations",
+  "completeness": {
+    "rom_count": 50,
+    "parameter_count": 616,
+    "roms_with_any_mapping_points": 16,
+    "fully_mapped_parameters": 0,
+    "partially_mapped_parameters": 71,
+    "unresolved_parameters": 545,
+    "unmatched_mapping_evidence_records": 16,
+    "rom35_point_observed_controls": 22,
+    "roms_ready_for_implementation": []
+  },
+  "roms": [
+    {
+      "rom": 1,
+      "effect_name": "HALL REVERB",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "HALL REVERB"
+      },
+      "total_discovered_parameters": 9,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "decay_time_1",
+        "detune_amt_1",
+        "detune_rate_1",
+        "diffusion_1",
+        "evidence:reverb_mix_bus1",
+        "evidence:reverb_mix_bus2",
+        "hi_freq_damping_1",
+        "low_freq_decay_1",
+        "pre_delay_time_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "hi_freq_bandwidth_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "partial: program initializer manifest summarized; boundary/settled register values unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom01/parameter-inventory.json",
+        "research/evidence/rom01/parameter-mappings.json",
+        "research/evidence/rom01/coefficient-calculations.json",
+        "research/evidence/rom01/variations.json",
+        "research/evidence/rom01/routing.json",
+        "research/evidence/rom01/initialization-summary.json",
+        "research/evidence/rom01/dsp-register-usage.json",
+        "research/evidence/rom01/source-index.json",
+        "research/evidence/rom01/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_time_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_amt_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffusion_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hi_freq_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hi_freq_damping_1.",
+        "Recover exact selector/handler and raw/display conversion for low_freq_decay_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "reverb_mix_bus1",
+        "reverb_mix_bus2"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 2,
+      "effect_name": "44KHZ REVERB",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "44KHZ REVERB"
+      },
+      "total_discovered_parameters": 9,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "evidence:reverb_mix_bus1",
+        "evidence:reverb_mix_bus2"
+      ],
+      "unresolved_mappings": [
+        "decay_time_1",
+        "detune_amt_1",
+        "detune_rate_1",
+        "diffusion_1",
+        "effect_variation",
+        "hi_freq_bandwidth_1",
+        "hi_freq_damping_1",
+        "low_freq_decay_1",
+        "pre_delay_time_1"
+      ],
+      "variation_recovery": {
+        "status": "unresolved",
+        "observed_variation_count": 0
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "partial: program initializer manifest summarized; boundary/settled register values unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom02/parameter-inventory.json",
+        "research/evidence/rom02/parameter-mappings.json",
+        "research/evidence/rom02/coefficient-calculations.json",
+        "research/evidence/rom02/variations.json",
+        "research/evidence/rom02/routing.json",
+        "research/evidence/rom02/initialization-summary.json",
+        "research/evidence/rom02/dsp-register-usage.json",
+        "research/evidence/rom02/source-index.json",
+        "research/evidence/rom02/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_time_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_amt_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffusion_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hi_freq_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hi_freq_damping_1.",
+        "Recover exact selector/handler and raw/display conversion for low_freq_decay_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "reverb_mix_bus1",
+        "reverb_mix_bus2"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 3,
+      "effect_name": "ROOM REVERB",
+      "program_identity": {
+        "active_program_words": 60,
+        "reference_sample_rate_hz": 44100.0,
+        "capture_status": "validated",
+        "name": "ROOM REVERB"
+      },
+      "total_discovered_parameters": 9,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "decay_time_1",
+        "detune_amt_1",
+        "detune_rate_1",
+        "diffusion_1",
+        "hi_freq_bandwidth_1",
+        "hi_freq_damping_1",
+        "low_freq_decay_1",
+        "pre_delay_time_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom03/parameter-inventory.json",
+        "research/evidence/rom03/parameter-mappings.json",
+        "research/evidence/rom03/coefficient-calculations.json",
+        "research/evidence/rom03/variations.json",
+        "research/evidence/rom03/routing.json",
+        "research/evidence/rom03/initialization-summary.json",
+        "research/evidence/rom03/dsp-register-usage.json",
+        "research/evidence/rom03/source-index.json",
+        "research/evidence/rom03/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_time_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_amt_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffusion_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hi_freq_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hi_freq_damping_1.",
+        "Recover exact selector/handler and raw/display conversion for low_freq_decay_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 4,
+      "effect_name": "DUAL DELAYS",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "DUAL DELAYS"
+      },
+      "total_discovered_parameters": 4,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "evidence:delay_time_l",
+        "evidence:dual_bs1_time_r",
+        "evidence:dual_bs2_time_l",
+        "evidence:dual_bus2_feedback"
+      ],
+      "unresolved_mappings": [
+        "bus1_and_2_delay_mix_1",
+        "bus1_and_2_feedback_1",
+        "delay_time_1",
+        "effect_variation"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom04/parameter-inventory.json",
+        "research/evidence/rom04/parameter-mappings.json",
+        "research/evidence/rom04/coefficient-calculations.json",
+        "research/evidence/rom04/variations.json",
+        "research/evidence/rom04/routing.json",
+        "research/evidence/rom04/initialization-summary.json",
+        "research/evidence/rom04/dsp-register-usage.json",
+        "research/evidence/rom04/source-index.json",
+        "research/evidence/rom04/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_and_2_delay_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for bus1_and_2_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_time_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "delay_time_l",
+        "dual_bs1_time_r",
+        "dual_bs2_time_l",
+        "dual_bus2_feedback"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 5,
+      "effect_name": "44KHZ DELAYS",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "44KHZ DELAYS"
+      },
+      "total_discovered_parameters": 4,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "evidence:delay_time_l"
+      ],
+      "unresolved_mappings": [
+        "bus1_and_2_delay_mix_1",
+        "bus1_and_2_feedback_1",
+        "delay_time_1",
+        "effect_variation"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom05/parameter-inventory.json",
+        "research/evidence/rom05/parameter-mappings.json",
+        "research/evidence/rom05/coefficient-calculations.json",
+        "research/evidence/rom05/variations.json",
+        "research/evidence/rom05/routing.json",
+        "research/evidence/rom05/initialization-summary.json",
+        "research/evidence/rom05/dsp-register-usage.json",
+        "research/evidence/rom05/source-index.json",
+        "research/evidence/rom05/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_and_2_delay_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for bus1_and_2_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_time_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "delay_time_l"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 6,
+      "effect_name": "CHORUS+REVRB",
+      "program_identity": {
+        "active_program_words": 60,
+        "reference_sample_rate_hz": 44100.0,
+        "capture_status": "validated",
+        "name": "CHORUS+REVRB"
+      },
+      "total_discovered_parameters": 8,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "bus1_rev_after_chor_1",
+        "chorus_feedback_1",
+        "chorus_rate_1",
+        "evidence:chorus_rate_amount",
+        "evidence:diffusion",
+        "evidence:reverb_decay_time"
+      ],
+      "unresolved_mappings": [
+        "bus2_reverb_mix_1",
+        "chorus_amt_1",
+        "chorus_mix_1",
+        "early_rflection_lev_1",
+        "effect_variation"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom06/parameter-inventory.json",
+        "research/evidence/rom06/parameter-mappings.json",
+        "research/evidence/rom06/coefficient-calculations.json",
+        "research/evidence/rom06/variations.json",
+        "research/evidence/rom06/routing.json",
+        "research/evidence/rom06/initialization-summary.json",
+        "research/evidence/rom06/dsp-register-usage.json",
+        "research/evidence/rom06/source-index.json",
+        "research/evidence/rom06/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_rev_after_chor_1.",
+        "Recover exact selector/handler and raw/display conversion for bus2_reverb_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for chorus_amt_1.",
+        "Recover exact selector/handler and raw/display conversion for chorus_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for chorus_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for chorus_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for early_rflection_lev_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "chorus_rate_amount",
+        "diffusion",
+        "reverb_decay_time"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 7,
+      "effect_name": "PHASER+REVRB",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "PHASER+REVRB"
+      },
+      "total_discovered_parameters": 8,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "phase_rate_1"
+      ],
+      "unresolved_mappings": [
+        "bus1_reverb_mix_1",
+        "bus2_reverb_mix_1",
+        "effect_variation",
+        "phase_center_1",
+        "phase_depth_1",
+        "phase_feedback_1",
+        "phase_width_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom07/parameter-inventory.json",
+        "research/evidence/rom07/parameter-mappings.json",
+        "research/evidence/rom07/coefficient-calculations.json",
+        "research/evidence/rom07/variations.json",
+        "research/evidence/rom07/routing.json",
+        "research/evidence/rom07/initialization-summary.json",
+        "research/evidence/rom07/dsp-register-usage.json",
+        "research/evidence/rom07/source-index.json",
+        "research/evidence/rom07/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_reverb_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for bus2_reverb_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for phase_center_1.",
+        "Recover exact selector/handler and raw/display conversion for phase_depth_1.",
+        "Recover exact selector/handler and raw/display conversion for phase_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for phase_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for phase_width_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": [
+        {
+          "parameter_id": "phase_rate_1",
+          "variation": 1,
+          "domain": "full displayed domain",
+          "source": "research/evidence/rom07/coefficient-calculations.json",
+          "limitation": "Variations 2-4 were not independently checked for operation-stream destinations or initialization."
+        }
+      ]
+    },
+    {
+      "rom": 8,
+      "effect_name": "FLANGER+REV",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "FLANGER+REV"
+      },
+      "total_discovered_parameters": 8,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "flange_center_1",
+        "flange_depth_1",
+        "flange_rate_1",
+        "flange_width_1"
+      ],
+      "unresolved_mappings": [
+        "bus1_reverb_mix_1",
+        "bus2_reverb_mix_1",
+        "effect_variation",
+        "flange_feedback_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom08/parameter-inventory.json",
+        "research/evidence/rom08/parameter-mappings.json",
+        "research/evidence/rom08/coefficient-calculations.json",
+        "research/evidence/rom08/variations.json",
+        "research/evidence/rom08/routing.json",
+        "research/evidence/rom08/initialization-summary.json",
+        "research/evidence/rom08/dsp-register-usage.json",
+        "research/evidence/rom08/source-index.json",
+        "research/evidence/rom08/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_reverb_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for bus2_reverb_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for flange_center_1.",
+        "Recover exact selector/handler and raw/display conversion for flange_depth_1.",
+        "Recover exact selector/handler and raw/display conversion for flange_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for flange_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for flange_width_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": [
+        {
+          "parameter_id": "flange_rate_1",
+          "variation": 1,
+          "domain": "full displayed domain",
+          "source": "research/evidence/rom08/coefficient-calculations.json",
+          "limitation": "Variations 2-4 were not independently checked for operation-stream destinations or initialization."
+        }
+      ]
+    },
+    {
+      "rom": 9,
+      "effect_name": "ROT.SPKR+REV",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "ROT.SPKR+REV"
+      },
+      "total_discovered_parameters": 10,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bus1_rev_after_roto_1",
+        "bus2_reverb_mix_1",
+        "dist_gain_in_out_in_and_out_1",
+        "distortion_filter_1",
+        "effect_variation",
+        "fast_slow_switch_1",
+        "rotor_fast_1",
+        "rotor_inertia_1",
+        "rotor_slow_1",
+        "speaker_gain_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom09/parameter-inventory.json",
+        "research/evidence/rom09/parameter-mappings.json",
+        "research/evidence/rom09/coefficient-calculations.json",
+        "research/evidence/rom09/variations.json",
+        "research/evidence/rom09/routing.json",
+        "research/evidence/rom09/initialization-summary.json",
+        "research/evidence/rom09/dsp-register-usage.json",
+        "research/evidence/rom09/source-index.json",
+        "research/evidence/rom09/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_rev_after_roto_1.",
+        "Recover exact selector/handler and raw/display conversion for bus2_reverb_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_gain_in_out_in_and_out_1.",
+        "Recover exact selector/handler and raw/display conversion for distortion_filter_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for fast_slow_switch_1.",
+        "Recover exact selector/handler and raw/display conversion for rotor_fast_1.",
+        "Recover exact selector/handler and raw/display conversion for rotor_inertia_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 10,
+      "effect_name": "CHOR+REV+DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "CHOR+REV+DDL"
+      },
+      "total_discovered_parameters": 16,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "bus1_rev_after_chor",
+        "bus2_reverb_mix",
+        "bus3_ddl_mix",
+        "chorus_amount",
+        "chorus_feedback",
+        "chorus_mix",
+        "chorus_rate",
+        "ddl_feedback",
+        "ddl_feedback_modulation",
+        "ddl_time_l",
+        "ddl_time_r",
+        "hi_freq_damping",
+        "low_freq_decay",
+        "reverb_decay_time",
+        "reverb_detune_amount",
+        "reverb_detune_rate"
+      ],
+      "unresolved_mappings": [],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "recovered with caveats",
+      "initialization_recovery": "partial",
+      "existing_production_implementation": {
+        "present": true,
+        "status": "documented V0.4 standalone baseline; approved source is on its own branch, current repository file is a working integration source",
+        "source_paths": [
+          "plugin/source/rom10_effect_plugin.cpp"
+        ],
+        "mapped_controls_in_production": 15
+      },
+      "evidence_files": [
+        "research/evidence/rom10/parameter-inventory.json",
+        "research/evidence/rom10/parameter-mappings.json",
+        "research/evidence/rom10/coefficient-calculations.json",
+        "research/evidence/rom10/variations.json",
+        "research/evidence/rom10/routing.json",
+        "research/evidence/rom10/initialization-summary.json",
+        "research/evidence/rom10/dsp-register-usage.json",
+        "research/evidence/rom10/source-index.json",
+        "research/evidence/rom10/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus3_ddl_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for ddl_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for ddl_time_l_r_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 11,
+      "effect_name": "CMP+DIST+REV",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "CMP+DIST+REV"
+      },
+      "total_discovered_parameters": 7,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bus1_rev_after_dist_1",
+        "compressor_threshld_1",
+        "dist_flange_rate_1",
+        "dist_gain_in_and_out_1",
+        "dist_lpf_hpf_1",
+        "effect_variation",
+        "system_feedback_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom11/parameter-inventory.json",
+        "research/evidence/rom11/parameter-mappings.json",
+        "research/evidence/rom11/coefficient-calculations.json",
+        "research/evidence/rom11/variations.json",
+        "research/evidence/rom11/routing.json",
+        "research/evidence/rom11/initialization-summary.json",
+        "research/evidence/rom11/dsp-register-usage.json",
+        "research/evidence/rom11/source-index.json",
+        "research/evidence/rom11/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_rev_after_dist_1.",
+        "Recover exact selector/handler and raw/display conversion for compressor_threshld_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_flange_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_gain_in_and_out_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_lpf_hpf_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for system_feedback_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 12,
+      "effect_name": "DIST+CHO+REV",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "DIST+CHO+REV"
+      },
+      "total_discovered_parameters": 8,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bus1_dist_into_chor_mix_1",
+        "bus3_reverb_mix_1",
+        "chor_into_rev_mix_1",
+        "dist_filter_fc_1",
+        "dist_filter_q_1",
+        "dist_gain_in_and_out_1",
+        "distortion_mix_1",
+        "effect_variation"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom12/parameter-inventory.json",
+        "research/evidence/rom12/parameter-mappings.json",
+        "research/evidence/rom12/coefficient-calculations.json",
+        "research/evidence/rom12/variations.json",
+        "research/evidence/rom12/routing.json",
+        "research/evidence/rom12/initialization-summary.json",
+        "research/evidence/rom12/dsp-register-usage.json",
+        "research/evidence/rom12/source-index.json",
+        "research/evidence/rom12/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_dist_into_chor_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for bus3_reverb_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for chor_into_rev_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_filter_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_filter_q_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_gain_in_and_out_1.",
+        "Recover exact selector/handler and raw/display conversion for distortion_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 13,
+      "effect_name": "WAH+DIST+REV",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "WAH+DIST+REV"
+      },
+      "total_discovered_parameters": 4,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bus1_rev_after_dist_1",
+        "effect_variation",
+        "wah_filter_center_1",
+        "wah_range_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom13/parameter-inventory.json",
+        "research/evidence/rom13/parameter-mappings.json",
+        "research/evidence/rom13/coefficient-calculations.json",
+        "research/evidence/rom13/variations.json",
+        "research/evidence/rom13/routing.json",
+        "research/evidence/rom13/initialization-summary.json",
+        "research/evidence/rom13/dsp-register-usage.json",
+        "research/evidence/rom13/source-index.json",
+        "research/evidence/rom13/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bus1_rev_after_dist_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for wah_filter_center_1.",
+        "Recover exact selector/handler and raw/display conversion for wah_range_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 14,
+      "effect_name": "SMALL ROOM",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "SMALL ROOM"
+      },
+      "total_discovered_parameters": 21,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "decay_definition_1",
+        "decay_time_small_room_1",
+        "detune_depth_1",
+        "detune_rate_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "hall_reverb2_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "large_room_1",
+        "lf_decay_time_1",
+        "positn_bal_1_to_3_1",
+        "predelay_time_1",
+        "primary_send_level_1",
+        "ref_2_send_1",
+        "refl_1_level_1",
+        "refl_1_send_1",
+        "refl_1_time_1",
+        "refl_2_level_1",
+        "refl_2_time_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom14/parameter-inventory.json",
+        "research/evidence/rom14/parameter-mappings.json",
+        "research/evidence/rom14/coefficient-calculations.json",
+        "research/evidence/rom14/variations.json",
+        "research/evidence/rom14/routing.json",
+        "research/evidence/rom14/initialization-summary.json",
+        "research/evidence/rom14/dsp-register-usage.json",
+        "research/evidence/rom14/source-index.json",
+        "research/evidence/rom14/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_time_small_room_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_depth_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hall_reverb2_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 15,
+      "effect_name": "LARGE ROOM",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "LARGE ROOM"
+      },
+      "total_discovered_parameters": 21,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "decay_definition_1",
+        "decay_time_small_room_1",
+        "detune_depth_1",
+        "detune_rate_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "hall_reverb2_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "large_room_1",
+        "lf_decay_time_1",
+        "positn_bal_1_to_3_1",
+        "predelay_time_1",
+        "primary_send_level_1",
+        "ref_2_send_1",
+        "refl_1_level_1",
+        "refl_1_send_1",
+        "refl_1_time_1",
+        "refl_2_level_1",
+        "refl_2_time_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom15/parameter-inventory.json",
+        "research/evidence/rom15/parameter-mappings.json",
+        "research/evidence/rom15/coefficient-calculations.json",
+        "research/evidence/rom15/variations.json",
+        "research/evidence/rom15/routing.json",
+        "research/evidence/rom15/initialization-summary.json",
+        "research/evidence/rom15/dsp-register-usage.json",
+        "research/evidence/rom15/source-index.json",
+        "research/evidence/rom15/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_time_small_room_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_depth_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hall_reverb2_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 16,
+      "effect_name": "HALL REVERB2",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "HALL REVERB2"
+      },
+      "total_discovered_parameters": 21,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "decay_definition_1",
+        "decay_time_small_room_1",
+        "detune_depth_1",
+        "detune_rate_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "hall_reverb2_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "large_room_1",
+        "lf_decay_time_1",
+        "positn_bal_1_to_3_1",
+        "predelay_time_1",
+        "primary_send_level_1",
+        "ref_2_send_1",
+        "refl_1_level_1",
+        "refl_1_send_1",
+        "refl_1_time_1",
+        "refl_2_level_1",
+        "refl_2_time_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom16/parameter-inventory.json",
+        "research/evidence/rom16/parameter-mappings.json",
+        "research/evidence/rom16/coefficient-calculations.json",
+        "research/evidence/rom16/variations.json",
+        "research/evidence/rom16/routing.json",
+        "research/evidence/rom16/initialization-summary.json",
+        "research/evidence/rom16/dsp-register-usage.json",
+        "research/evidence/rom16/source-index.json",
+        "research/evidence/rom16/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_time_small_room_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_depth_1.",
+        "Recover exact selector/handler and raw/display conversion for detune_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hall_reverb2_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 17,
+      "effect_name": "SMALL PLATE",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "SMALL PLATE"
+      },
+      "total_discovered_parameters": 12,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "decay_definition_1",
+        "decay_time_small_plate_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "er_lev_1_to_4_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "l_r_balance_1",
+        "large_plate_1",
+        "large_plate_2",
+        "predelay_time_small_plate_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom17/parameter-inventory.json",
+        "research/evidence/rom17/parameter-mappings.json",
+        "research/evidence/rom17/coefficient-calculations.json",
+        "research/evidence/rom17/variations.json",
+        "research/evidence/rom17/routing.json",
+        "research/evidence/rom17/initialization-summary.json",
+        "research/evidence/rom17/dsp-register-usage.json",
+        "research/evidence/rom17/source-index.json",
+        "research/evidence/rom17/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_time_small_plate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for er_lev_1_to_4_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 18,
+      "effect_name": "LARGE PLATE",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "LARGE PLATE"
+      },
+      "total_discovered_parameters": 12,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "decay_definition_1",
+        "decay_time_small_plate_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "er_lev_1_to_4_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "l_r_balance_1",
+        "large_plate_1",
+        "large_plate_2",
+        "predelay_time_small_plate_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom18/parameter-inventory.json",
+        "research/evidence/rom18/parameter-mappings.json",
+        "research/evidence/rom18/coefficient-calculations.json",
+        "research/evidence/rom18/variations.json",
+        "research/evidence/rom18/routing.json",
+        "research/evidence/rom18/initialization-summary.json",
+        "research/evidence/rom18/dsp-register-usage.json",
+        "research/evidence/rom18/source-index.json",
+        "research/evidence/rom18/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_time_small_plate_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for er_lev_1_to_4_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 19,
+      "effect_name": "REVRSE REVRB",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "REVRSE REVRB"
+      },
+      "total_discovered_parameters": 11,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "decay_definition_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "hf_damping_1",
+        "hold_time_1",
+        "release_time_1",
+        "slapback_level_1",
+        "slapback_time_1",
+        "trigger_threshold_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom19/parameter-inventory.json",
+        "research/evidence/rom19/parameter-mappings.json",
+        "research/evidence/rom19/coefficient-calculations.json",
+        "research/evidence/rom19/variations.json",
+        "research/evidence/rom19/routing.json",
+        "research/evidence/rom19/initialization-summary.json",
+        "research/evidence/rom19/dsp-register-usage.json",
+        "research/evidence/rom19/source-index.json",
+        "research/evidence/rom19/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Recover exact selector/handler and raw/display conversion for hold_time_1.",
+        "Recover exact selector/handler and raw/display conversion for release_time_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 20,
+      "effect_name": "REVRSE REVB2",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "REVRSE REVB2"
+      },
+      "total_discovered_parameters": 10,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "decay_definition_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "hf_damping_1",
+        "hold_time_1",
+        "pre_trigger_time_1",
+        "release_time_1",
+        "trigger_threshold_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom20/parameter-inventory.json",
+        "research/evidence/rom20/parameter-mappings.json",
+        "research/evidence/rom20/coefficient-calculations.json",
+        "research/evidence/rom20/variations.json",
+        "research/evidence/rom20/routing.json",
+        "research/evidence/rom20/initialization-summary.json",
+        "research/evidence/rom20/dsp-register-usage.json",
+        "research/evidence/rom20/source-index.json",
+        "research/evidence/rom20/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_definition_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Recover exact selector/handler and raw/display conversion for hold_time_1.",
+        "Recover exact selector/handler and raw/display conversion for pre_trigger_time_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 21,
+      "effect_name": "GATED REVERB",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "GATED REVERB"
+      },
+      "total_discovered_parameters": 15,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "decay_time_1",
+        "definition_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "er_lev_1_to_4_1",
+        "hf_damping_1",
+        "hold_time_1",
+        "l_r_balance_1",
+        "release_time_1",
+        "retrigger_thresh_1",
+        "slapback_1",
+        "slapback_level_1",
+        "trigger_thresh_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom21/parameter-inventory.json",
+        "research/evidence/rom21/parameter-mappings.json",
+        "research/evidence/rom21/coefficient-calculations.json",
+        "research/evidence/rom21/variations.json",
+        "research/evidence/rom21/routing.json",
+        "research/evidence/rom21/initialization-summary.json",
+        "research/evidence/rom21/dsp-register-usage.json",
+        "research/evidence/rom21/source-index.json",
+        "research/evidence/rom21/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for decay_time_1.",
+        "Recover exact selector/handler and raw/display conversion for definition_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for er_lev_1_to_4_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 22,
+      "effect_name": "NLIN REVRB 1",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "NLIN REVRB 1"
+      },
+      "total_discovered_parameters": 16,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "densty_1_1",
+        "densty_2_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "env_lev_1_to_9_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "l_r_balance_1",
+        "non_lin_2_1",
+        "non_lin_2_2",
+        "primary_send_level_1",
+        "refl_1_send_level_1",
+        "refl_1_time_non_lin_1_3_1",
+        "refl_2_send_level_1",
+        "refl_2_time_non_lin_1_3_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom22/parameter-inventory.json",
+        "research/evidence/rom22/parameter-mappings.json",
+        "research/evidence/rom22/coefficient-calculations.json",
+        "research/evidence/rom22/variations.json",
+        "research/evidence/rom22/routing.json",
+        "research/evidence/rom22/initialization-summary.json",
+        "research/evidence/rom22/dsp-register-usage.json",
+        "research/evidence/rom22/source-index.json",
+        "research/evidence/rom22/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for densty_1_1.",
+        "Recover exact selector/handler and raw/display conversion for densty_2_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for env_lev_1_to_9_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 23,
+      "effect_name": "NLIN REVRB 2",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "NLIN REVRB 2"
+      },
+      "total_discovered_parameters": 16,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "densty_1_1",
+        "densty_2_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "env_lev_1_to_9_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "l_r_balance_1",
+        "non_lin_2_1",
+        "non_lin_2_2",
+        "primary_send_level_1",
+        "refl_1_send_level_1",
+        "refl_1_time_non_lin_1_3_1",
+        "refl_2_send_level_1",
+        "refl_2_time_non_lin_1_3_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom23/parameter-inventory.json",
+        "research/evidence/rom23/parameter-mappings.json",
+        "research/evidence/rom23/coefficient-calculations.json",
+        "research/evidence/rom23/variations.json",
+        "research/evidence/rom23/routing.json",
+        "research/evidence/rom23/initialization-summary.json",
+        "research/evidence/rom23/dsp-register-usage.json",
+        "research/evidence/rom23/source-index.json",
+        "research/evidence/rom23/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for densty_1_1.",
+        "Recover exact selector/handler and raw/display conversion for densty_2_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for env_lev_1_to_9_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 24,
+      "effect_name": "NLIN REVRB 3",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "NLIN REVRB 3"
+      },
+      "total_discovered_parameters": 16,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "densty_1_1",
+        "densty_2_1",
+        "diffus1_1",
+        "diffus2_1",
+        "effect_variation",
+        "env_lev_1_to_9_1",
+        "hf_bandwidth_1",
+        "hf_damping_1",
+        "l_r_balance_1",
+        "non_lin_2_1",
+        "non_lin_2_2",
+        "primary_send_level_1",
+        "refl_1_send_level_1",
+        "refl_1_time_non_lin_1_3_1",
+        "refl_2_send_level_1",
+        "refl_2_time_non_lin_1_3_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom24/parameter-inventory.json",
+        "research/evidence/rom24/parameter-mappings.json",
+        "research/evidence/rom24/coefficient-calculations.json",
+        "research/evidence/rom24/variations.json",
+        "research/evidence/rom24/routing.json",
+        "research/evidence/rom24/initialization-summary.json",
+        "research/evidence/rom24/dsp-register-usage.json",
+        "research/evidence/rom24/source-index.json",
+        "research/evidence/rom24/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for densty_1_1.",
+        "Recover exact selector/handler and raw/display conversion for densty_2_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus1_1.",
+        "Recover exact selector/handler and raw/display conversion for diffus2_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for env_lev_1_to_9_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_bandwidth_1.",
+        "Recover exact selector/handler and raw/display conversion for hf_damping_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 25,
+      "effect_name": "MULTITAP DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "MULTITAP DDL"
+      },
+      "total_discovered_parameters": 6,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "dly_1_level_1",
+        "dly_1_pan_1",
+        "dly_1_rgn_1",
+        "dly_1_time_1",
+        "effect_variation",
+        "regen_damping_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom25/parameter-inventory.json",
+        "research/evidence/rom25/parameter-mappings.json",
+        "research/evidence/rom25/coefficient-calculations.json",
+        "research/evidence/rom25/variations.json",
+        "research/evidence/rom25/routing.json",
+        "research/evidence/rom25/initialization-summary.json",
+        "research/evidence/rom25/dsp-register-usage.json",
+        "research/evidence/rom25/source-index.json",
+        "research/evidence/rom25/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for dly_1_level_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_1_pan_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_1_rgn_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_1_time_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for regen_damping_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 26,
+      "effect_name": "EQ+DELAY LFO",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "EQ+DELAY LFO"
+      },
+      "total_discovered_parameters": 16,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bass_fc_1",
+        "delay_regen_1",
+        "dly_cross_regen_1",
+        "dly_time_l_1",
+        "dly_time_r_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "l_r_lfo_1",
+        "lfo_rate_1",
+        "lfo_width_1",
+        "r_delay_input_1",
+        "r_output_level_1",
+        "regen_damping_1",
+        "treble_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom26/parameter-inventory.json",
+        "research/evidence/rom26/parameter-mappings.json",
+        "research/evidence/rom26/coefficient-calculations.json",
+        "research/evidence/rom26/variations.json",
+        "research/evidence/rom26/routing.json",
+        "research/evidence/rom26/initialization-summary.json",
+        "research/evidence/rom26/dsp-register-usage.json",
+        "research/evidence/rom26/source-index.json",
+        "research/evidence/rom26/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_regen_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_cross_regen_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_l_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_r_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_trim_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 27,
+      "effect_name": "VCF+DISTORT",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "VCF+DISTORT"
+      },
+      "total_discovered_parameters": 13,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_1",
+        "dist_level_in_1",
+        "dist_level_out_1",
+        "distortion_bypass_1",
+        "effect_variation",
+        "post_dist_env_fol_1",
+        "post_dist_vcf_fc_1",
+        "post_dist_vcf_q_1",
+        "pre_dist_env_fol_1",
+        "pre_dist_vcf_fc_1",
+        "pre_dist_vcf_q_1",
+        "pre_eq_hp_fc_1",
+        "release_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom27/parameter-inventory.json",
+        "research/evidence/rom27/parameter-mappings.json",
+        "research/evidence/rom27/coefficient-calculations.json",
+        "research/evidence/rom27/variations.json",
+        "research/evidence/rom27/routing.json",
+        "research/evidence/rom27/initialization-summary.json",
+        "research/evidence/rom27/dsp-register-usage.json",
+        "research/evidence/rom27/source-index.json",
+        "research/evidence/rom27/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_level_in_1.",
+        "Recover exact selector/handler and raw/display conversion for dist_level_out_1.",
+        "Recover exact selector/handler and raw/display conversion for distortion_bypass_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for post_dist_env_fol_1.",
+        "Recover exact selector/handler and raw/display conversion for post_dist_vcf_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for post_dist_vcf_q_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 28,
+      "effect_name": "GUITAR AMP1",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "GUITAR AMP1"
+      },
+      "total_discovered_parameters": 20,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "preamp_gain_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "eq1_fc_1",
+        "eq1_q_1",
+        "eq2_fc_1",
+        "eq2_q_1",
+        "gain_1",
+        "gain_2",
+        "gate_off_1",
+        "gate_on_1",
+        "gate_release_1",
+        "high_pass_fc_1",
+        "low_pass_fc_1",
+        "output_level_1",
+        "pre_eq_fc_1",
+        "pre_eq_gain_1",
+        "pre_eq_high_1",
+        "pre_eq_q_1",
+        "pre_eq_trim_1",
+        "tube_bias_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom28/parameter-inventory.json",
+        "research/evidence/rom28/parameter-mappings.json",
+        "research/evidence/rom28/coefficient-calculations.json",
+        "research/evidence/rom28/variations.json",
+        "research/evidence/rom28/routing.json",
+        "research/evidence/rom28/initialization-summary.json",
+        "research/evidence/rom28/dsp-register-usage.json",
+        "research/evidence/rom28/source-index.json",
+        "research/evidence/rom28/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq1_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for eq1_q_1.",
+        "Recover exact selector/handler and raw/display conversion for eq2_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for eq2_q_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_2.",
+        "Recover exact selector/handler and raw/display conversion for gate_off_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 29,
+      "effect_name": "GUITAR AMP2",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "GUITAR AMP2"
+      },
+      "total_discovered_parameters": 20,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "effect_variation",
+        "eq1_fc_1",
+        "eq1_q_1",
+        "eq2_fc_1",
+        "eq2_q_1",
+        "gain_1",
+        "gain_2",
+        "gate_off_1",
+        "gate_on_1",
+        "gate_release_1",
+        "high_pass_fc_1",
+        "low_pass_fc_1",
+        "output_level_1",
+        "pre_eq_fc_1",
+        "pre_eq_gain_1",
+        "pre_eq_high_1",
+        "pre_eq_q_1",
+        "pre_eq_trim_1",
+        "preamp_gain_1",
+        "tube_bias_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom29/parameter-inventory.json",
+        "research/evidence/rom29/parameter-mappings.json",
+        "research/evidence/rom29/coefficient-calculations.json",
+        "research/evidence/rom29/variations.json",
+        "research/evidence/rom29/routing.json",
+        "research/evidence/rom29/initialization-summary.json",
+        "research/evidence/rom29/dsp-register-usage.json",
+        "research/evidence/rom29/source-index.json",
+        "research/evidence/rom29/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq1_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for eq1_q_1.",
+        "Recover exact selector/handler and raw/display conversion for eq2_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for eq2_q_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_2.",
+        "Recover exact selector/handler and raw/display conversion for gate_off_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 30,
+      "effect_name": "GUITAR AMP3",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "GUITAR AMP3"
+      },
+      "total_discovered_parameters": 20,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "effect_variation",
+        "eq1_fc_1",
+        "eq1_q_1",
+        "eq2_fc_1",
+        "eq2_q_1",
+        "expansion_ratio_1",
+        "gain_1",
+        "gain_2",
+        "gate_off_1",
+        "gate_on_1",
+        "gate_release_1",
+        "high_pass_fc_1",
+        "low_pass_fc_1",
+        "output_level_1",
+        "pre_eq_fc_1",
+        "pre_eq_gain_1",
+        "pre_eq_q_1",
+        "pre_eq_trim_1",
+        "preamp_gain_1",
+        "threshold_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom30/parameter-inventory.json",
+        "research/evidence/rom30/parameter-mappings.json",
+        "research/evidence/rom30/coefficient-calculations.json",
+        "research/evidence/rom30/variations.json",
+        "research/evidence/rom30/routing.json",
+        "research/evidence/rom30/initialization-summary.json",
+        "research/evidence/rom30/dsp-register-usage.json",
+        "research/evidence/rom30/source-index.json",
+        "research/evidence/rom30/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq1_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for eq1_q_1.",
+        "Recover exact selector/handler and raw/display conversion for eq2_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for eq2_q_1.",
+        "Recover exact selector/handler and raw/display conversion for expansion_ratio_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_2.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 31,
+      "effect_name": "SPKR CABINET",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "SPKR CABINET"
+      },
+      "total_discovered_parameters": 2,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "effect_variation",
+        "output_gain_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom31/parameter-inventory.json",
+        "research/evidence/rom31/parameter-mappings.json",
+        "research/evidence/rom31/coefficient-calculations.json",
+        "research/evidence/rom31/variations.json",
+        "research/evidence/rom31/routing.json",
+        "research/evidence/rom31/initialization-summary.json",
+        "research/evidence/rom31/dsp-register-usage.json",
+        "research/evidence/rom31/source-index.json",
+        "research/evidence/rom31/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for output_gain_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 32,
+      "effect_name": "TUNABLE SPKR",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "TUNABLE SPKR"
+      },
+      "total_discovered_parameters": 6,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "effect_variation",
+        "gain_1",
+        "input_trim_1",
+        "mid1_fc_1",
+        "mid1_q_1",
+        "output_gain_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom32/parameter-inventory.json",
+        "research/evidence/rom32/parameter-mappings.json",
+        "research/evidence/rom32/coefficient-calculations.json",
+        "research/evidence/rom32/variations.json",
+        "research/evidence/rom32/routing.json",
+        "research/evidence/rom32/initialization-summary.json",
+        "research/evidence/rom32/dsp-register-usage.json",
+        "research/evidence/rom32/source-index.json",
+        "research/evidence/rom32/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for input_trim_1.",
+        "Recover exact selector/handler and raw/display conversion for mid1_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for mid1_q_1.",
+        "Recover exact selector/handler and raw/display conversion for output_gain_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 33,
+      "effect_name": "EQ+CHOR+DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "EQ+CHOR+DDL"
+      },
+      "total_discovered_parameters": 16,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bass_fc_1",
+        "chor_rate_1",
+        "chor_width_1",
+        "chorus_center_1",
+        "delay_regen_1",
+        "dly_time_l_1",
+        "dly_time_r_1",
+        "echo_level_1",
+        "echotime_l_1",
+        "echotime_r_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "l_r_lfo_1",
+        "treble_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom33/parameter-inventory.json",
+        "research/evidence/rom33/parameter-mappings.json",
+        "research/evidence/rom33/coefficient-calculations.json",
+        "research/evidence/rom33/variations.json",
+        "research/evidence/rom33/routing.json",
+        "research/evidence/rom33/initialization-summary.json",
+        "research/evidence/rom33/dsp-register-usage.json",
+        "research/evidence/rom33/source-index.json",
+        "research/evidence/rom33/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for chor_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for chor_width_1.",
+        "Recover exact selector/handler and raw/display conversion for chorus_center_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_regen_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_l_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_r_1.",
+        "Recover exact selector/handler and raw/display conversion for echo_level_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 34,
+      "effect_name": "EQ+VIBR+DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "EQ+VIBR+DDL"
+      },
+      "total_discovered_parameters": 16,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bass_fc_1",
+        "bass_gain_1",
+        "delay_feedback_1",
+        "delay_time_l_1",
+        "delay_time_r_1",
+        "echo_level_1",
+        "echotime_l_1",
+        "echotime_r_1",
+        "effect_variation",
+        "eq_trim_1",
+        "l_r_lfo_1",
+        "sample_hold_rate_1",
+        "treble_fc_1",
+        "treble_gain_1",
+        "vibr_rate_1",
+        "width_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom34/parameter-inventory.json",
+        "research/evidence/rom34/parameter-mappings.json",
+        "research/evidence/rom34/coefficient-calculations.json",
+        "research/evidence/rom34/variations.json",
+        "research/evidence/rom34/routing.json",
+        "research/evidence/rom34/initialization-summary.json",
+        "research/evidence/rom34/dsp-register-usage.json",
+        "research/evidence/rom34/source-index.json",
+        "research/evidence/rom34/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for bass_gain_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_time_l_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_time_r_1.",
+        "Recover exact selector/handler and raw/display conversion for echo_level_1.",
+        "Recover exact selector/handler and raw/display conversion for echotime_l_1.",
+        "Recover exact selector/handler and raw/display conversion for echotime_r_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 35,
+      "effect_name": "EQ+FLNGR+DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "EQ+FLNGR+DDL"
+      },
+      "total_discovered_parameters": 29,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "bass_frequency",
+        "bass_gain",
+        "bus2_mix",
+        "delay_feedback",
+        "delay_time_l",
+        "delay_time_r",
+        "dst1",
+        "dst2",
+        "echo_level",
+        "echo_time_l",
+        "echo_time_r",
+        "flange_center",
+        "flange_feedback",
+        "flange_rate",
+        "flange_width",
+        "lr_lfo_phase",
+        "min1",
+        "min2",
+        "notch_depth",
+        "sample_hold_rate",
+        "treble_frequency",
+        "treble_gain"
+      ],
+      "unresolved_mappings": [
+        "bus1_mix",
+        "effect_variation",
+        "eq_trim",
+        "max1",
+        "max2",
+        "mod_src1",
+        "mod_src2"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "partial",
+      "existing_production_implementation": {
+        "present": true,
+        "status": "uncompiled program-only PC candidate; no verified DSP edit controls are wired",
+        "source_paths": [
+          "plugin/source/rom35_effect_plugin.cpp"
+        ],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom35/parameter-inventory.json",
+        "research/evidence/rom35/parameter-mappings.json",
+        "research/evidence/rom35/coefficient-calculations.json",
+        "research/evidence/rom35/variations.json",
+        "research/evidence/rom35/routing.json",
+        "research/evidence/rom35/initialization-summary.json",
+        "research/evidence/rom35/dsp-register-usage.json",
+        "research/evidence/rom35/source-index.json",
+        "research/evidence/rom35/README.md",
+        "research/evidence/rom35/control-transactions.json"
+      ],
+      "remaining_firmware_probes": [
+        "For each control: query min/default/max/interior in both directions and coupled peers; correlate ordered committed register groups and first DSP use.",
+        "Compare per-variation program identity, initialization, routing and internal modulation state.",
+        "Probe isolated bus inputs and recover physical input/output serial pairs."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 36,
+      "effect_name": "EQ+TREM+DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "EQ+TREM+DDL"
+      },
+      "total_discovered_parameters": 18,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "bass_fc_1",
+        "bus1_dly_aft_trem_1",
+        "bus2_delay_mix_1",
+        "delay_feedback_1",
+        "depth_1",
+        "dly_time_l_1",
+        "dly_time_r_1",
+        "echo_level_1",
+        "echo_time_l_1",
+        "echo_time_r_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "l_r_lfo_1",
+        "sample_hold_rate_1",
+        "treble_fc_1",
+        "trem_rate_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom36/parameter-inventory.json",
+        "research/evidence/rom36/parameter-mappings.json",
+        "research/evidence/rom36/coefficient-calculations.json",
+        "research/evidence/rom36/variations.json",
+        "research/evidence/rom36/routing.json",
+        "research/evidence/rom36/initialization-summary.json",
+        "research/evidence/rom36/dsp-register-usage.json",
+        "research/evidence/rom36/source-index.json",
+        "research/evidence/rom36/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for bus1_dly_aft_trem_1.",
+        "Recover exact selector/handler and raw/display conversion for bus2_delay_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for depth_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_l_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_r_1.",
+        "Recover exact selector/handler and raw/display conversion for echo_level_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 37,
+      "effect_name": "PHASER+DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "PHASER+DDL"
+      },
+      "total_discovered_parameters": 11,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "delay_feedback_1",
+        "dly_time_l_1",
+        "dly_time_r_1",
+        "effect_variation",
+        "l_r_lfo_1",
+        "notch_depth_1",
+        "phase_center_1",
+        "phase_rate_1",
+        "phaser_feedback_1",
+        "sample_hold_rate_1",
+        "width_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom37/parameter-inventory.json",
+        "research/evidence/rom37/parameter-mappings.json",
+        "research/evidence/rom37/coefficient-calculations.json",
+        "research/evidence/rom37/variations.json",
+        "research/evidence/rom37/routing.json",
+        "research/evidence/rom37/initialization-summary.json",
+        "research/evidence/rom37/dsp-register-usage.json",
+        "research/evidence/rom37/source-index.json",
+        "research/evidence/rom37/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for delay_feedback_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_l_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_r_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for l_r_lfo_1.",
+        "Recover exact selector/handler and raw/display conversion for notch_depth_1.",
+        "Recover exact selector/handler and raw/display conversion for phase_center_1.",
+        "Recover exact selector/handler and raw/display conversion for phase_rate_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 38,
+      "effect_name": "8-VOICE CHOR",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "8-VOICE CHOR"
+      },
+      "total_discovered_parameters": 8,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "chorus_regen_1",
+        "delay_regen_1",
+        "evidence:lfo_width",
+        "l_regen_time_1",
+        "lfo_rate_1",
+        "r_regen_time_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "stereo_spread_1",
+        "width_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom38/parameter-inventory.json",
+        "research/evidence/rom38/parameter-mappings.json",
+        "research/evidence/rom38/coefficient-calculations.json",
+        "research/evidence/rom38/variations.json",
+        "research/evidence/rom38/routing.json",
+        "research/evidence/rom38/initialization-summary.json",
+        "research/evidence/rom38/dsp-register-usage.json",
+        "research/evidence/rom38/source-index.json",
+        "research/evidence/rom38/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for chorus_regen_1.",
+        "Recover exact selector/handler and raw/display conversion for delay_regen_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for l_regen_time_1.",
+        "Recover exact selector/handler and raw/display conversion for lfo_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for r_regen_time_1.",
+        "Recover exact selector/handler and raw/display conversion for stereo_spread_1.",
+        "Recover exact selector/handler and raw/display conversion for width_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "lfo_width"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 39,
+      "effect_name": "PITCH SHIFT",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "PITCH SHIFT"
+      },
+      "total_discovered_parameters": 12,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "evidence:vc1_fine",
+        "evidence:vc1_semitone",
+        "lfo_rate_1",
+        "quality_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "vc_1_fine_1",
+        "vc_1_pan_1",
+        "vc_1_semi_1",
+        "vc_1_vol_1",
+        "vc_2_fine_1",
+        "vc_2_pan_1",
+        "vc_2_semi_1",
+        "vc_2_vol_1",
+        "width_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom39/parameter-inventory.json",
+        "research/evidence/rom39/parameter-mappings.json",
+        "research/evidence/rom39/coefficient-calculations.json",
+        "research/evidence/rom39/variations.json",
+        "research/evidence/rom39/routing.json",
+        "research/evidence/rom39/initialization-summary.json",
+        "research/evidence/rom39/dsp-register-usage.json",
+        "research/evidence/rom39/source-index.json",
+        "research/evidence/rom39/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for lfo_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for quality_1.",
+        "Recover exact selector/handler and raw/display conversion for vc_1_fine_1.",
+        "Recover exact selector/handler and raw/display conversion for vc_1_pan_1.",
+        "Recover exact selector/handler and raw/display conversion for vc_1_semi_1.",
+        "Recover exact selector/handler and raw/display conversion for vc_1_vol_1.",
+        "Recover exact selector/handler and raw/display conversion for vc_2_fine_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "vc1_fine",
+        "vc1_semitone"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 40,
+      "effect_name": "PITCH+DDL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "PITCH+DDL"
+      },
+      "total_discovered_parameters": 14,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "dly_mix_1",
+        "dly_regen_1",
+        "dly_time_l_1",
+        "dly_time_r_1",
+        "dry_level_to_ddl_1",
+        "effect_variation",
+        "vc_1_fine_1",
+        "vc_1_semi_1",
+        "vc_2_fine_1",
+        "vc_2_semi_1",
+        "voice_1_pan_1",
+        "voice_1_vol_1",
+        "voice_2_pan_1",
+        "voice_2_vol_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom40/parameter-inventory.json",
+        "research/evidence/rom40/parameter-mappings.json",
+        "research/evidence/rom40/coefficient-calculations.json",
+        "research/evidence/rom40/variations.json",
+        "research/evidence/rom40/routing.json",
+        "research/evidence/rom40/initialization-summary.json",
+        "research/evidence/rom40/dsp-register-usage.json",
+        "research/evidence/rom40/source-index.json",
+        "research/evidence/rom40/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for dly_mix_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_regen_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_l_1.",
+        "Recover exact selector/handler and raw/display conversion for dly_time_r_1.",
+        "Recover exact selector/handler and raw/display conversion for dry_level_to_ddl_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for vc_1_fine_1.",
+        "Recover exact selector/handler and raw/display conversion for vc_1_semi_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 41,
+      "effect_name": "FAST PITCHSH",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "FAST PITCHSH"
+      },
+      "total_discovered_parameters": 9,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "evidence:voice1_fine"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "lfo_rate_1",
+        "voice_1_fine_1",
+        "voice_1_pan_1",
+        "voice_1_vol_1",
+        "voice_2_fine_1",
+        "voice_2_pan_1",
+        "voice_2_vol_1",
+        "width_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom41/parameter-inventory.json",
+        "research/evidence/rom41/parameter-mappings.json",
+        "research/evidence/rom41/coefficient-calculations.json",
+        "research/evidence/rom41/variations.json",
+        "research/evidence/rom41/routing.json",
+        "research/evidence/rom41/initialization-summary.json",
+        "research/evidence/rom41/dsp-register-usage.json",
+        "research/evidence/rom41/source-index.json",
+        "research/evidence/rom41/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for lfo_rate_1.",
+        "Recover exact selector/handler and raw/display conversion for voice_1_fine_1.",
+        "Recover exact selector/handler and raw/display conversion for voice_1_pan_1.",
+        "Recover exact selector/handler and raw/display conversion for voice_1_vol_1.",
+        "Recover exact selector/handler and raw/display conversion for voice_2_fine_1.",
+        "Recover exact selector/handler and raw/display conversion for voice_2_pan_1.",
+        "Recover exact selector/handler and raw/display conversion for voice_2_vol_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [
+        "voice1_fine"
+      ],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 42,
+      "effect_name": "EQ+CMPRESSOR",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "EQ+CMPRESSOR"
+      },
+      "total_discovered_parameters": 14,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "comp_ratio_1"
+      ],
+      "unresolved_mappings": [
+        "bass_fc_1",
+        "comp_attack_1",
+        "comp_gain_1",
+        "comp_release_1",
+        "comp_threshold_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "gate_off_1",
+        "gate_on_1",
+        "gate_release_1",
+        "treble_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom42/parameter-inventory.json",
+        "research/evidence/rom42/parameter-mappings.json",
+        "research/evidence/rom42/coefficient-calculations.json",
+        "research/evidence/rom42/variations.json",
+        "research/evidence/rom42/routing.json",
+        "research/evidence/rom42/initialization-summary.json",
+        "research/evidence/rom42/dsp-register-usage.json",
+        "research/evidence/rom42/source-index.json",
+        "research/evidence/rom42/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for comp_attack_1.",
+        "Recover exact selector/handler and raw/display conversion for comp_gain_1.",
+        "Recover exact selector/handler and raw/display conversion for comp_ratio_1.",
+        "Recover exact selector/handler and raw/display conversion for comp_release_1.",
+        "Recover exact selector/handler and raw/display conversion for comp_threshold_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_trim_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": [
+        {
+          "parameter_id": "comp_ratio_1",
+          "variation": 1,
+          "domain": "full displayed domain",
+          "source": "research/evidence/rom42/coefficient-calculations.json",
+          "limitation": "Variations 2-4 were not independently checked for operation-stream destinations or initialization."
+        }
+      ]
+    },
+    {
+      "rom": 43,
+      "effect_name": "EXPANDER",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "EXPANDER"
+      },
+      "total_discovered_parameters": 13,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "effect_variation",
+        "eq_gain_1",
+        "expansion_ratio_1",
+        "high_pass_fc_1",
+        "hold_time_1",
+        "low_pass_fc_1",
+        "mask_threshold_1",
+        "output_gain_1",
+        "release_time_1",
+        "threshold_1",
+        "trigger_mask_1",
+        "trigger_time_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom43/parameter-inventory.json",
+        "research/evidence/rom43/parameter-mappings.json",
+        "research/evidence/rom43/coefficient-calculations.json",
+        "research/evidence/rom43/variations.json",
+        "research/evidence/rom43/routing.json",
+        "research/evidence/rom43/initialization-summary.json",
+        "research/evidence/rom43/dsp-register-usage.json",
+        "research/evidence/rom43/source-index.json",
+        "research/evidence/rom43/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_gain_1.",
+        "Recover exact selector/handler and raw/display conversion for expansion_ratio_1.",
+        "Recover exact selector/handler and raw/display conversion for high_pass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for hold_time_1.",
+        "Recover exact selector/handler and raw/display conversion for low_pass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for mask_threshold_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 44,
+      "effect_name": "KEYED EXPNDR",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "KEYED EXPNDR"
+      },
+      "total_discovered_parameters": 14,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "effect_variation",
+        "eq_gain_1",
+        "expansion_ratio_1",
+        "high_pass_fc_1",
+        "hold_time_1",
+        "low_pass_fc_1",
+        "mask_threshold_1",
+        "output_gain_1",
+        "output_mix_1",
+        "release_time_1",
+        "threshold_1",
+        "trigger_mask_1",
+        "trigger_time_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom44/parameter-inventory.json",
+        "research/evidence/rom44/parameter-mappings.json",
+        "research/evidence/rom44/coefficient-calculations.json",
+        "research/evidence/rom44/variations.json",
+        "research/evidence/rom44/routing.json",
+        "research/evidence/rom44/initialization-summary.json",
+        "research/evidence/rom44/dsp-register-usage.json",
+        "research/evidence/rom44/source-index.json",
+        "research/evidence/rom44/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_gain_1.",
+        "Recover exact selector/handler and raw/display conversion for expansion_ratio_1.",
+        "Recover exact selector/handler and raw/display conversion for high_pass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for hold_time_1.",
+        "Recover exact selector/handler and raw/display conversion for low_pass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for mask_threshold_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 45,
+      "effect_name": "INVRS EXPNDR",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "INVRS EXPNDR"
+      },
+      "total_discovered_parameters": 12,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "bass_fc_1",
+        "effect_variation",
+        "eq_trim_1",
+        "expansion_ratio_1",
+        "gain_1",
+        "gain_2",
+        "gate_off_1",
+        "gate_on_1",
+        "release_time_1",
+        "threshold_1",
+        "treble_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom45/parameter-inventory.json",
+        "research/evidence/rom45/parameter-mappings.json",
+        "research/evidence/rom45/coefficient-calculations.json",
+        "research/evidence/rom45/variations.json",
+        "research/evidence/rom45/routing.json",
+        "research/evidence/rom45/initialization-summary.json",
+        "research/evidence/rom45/dsp-register-usage.json",
+        "research/evidence/rom45/source-index.json",
+        "research/evidence/rom45/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_trim_1.",
+        "Recover exact selector/handler and raw/display conversion for expansion_ratio_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_2.",
+        "Recover exact selector/handler and raw/display conversion for gate_off_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 46,
+      "effect_name": "DE-ESSER",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "DE-ESSER"
+      },
+      "total_discovered_parameters": 17,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "bass_fc_1",
+        "comp_ratio_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "gain_3",
+        "gate_off_1",
+        "gate_on_1",
+        "high_pass_fc_1",
+        "mid1_fc_1",
+        "mid1_q_1",
+        "output_gain_1",
+        "release_time_1",
+        "threshold_1",
+        "treble_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom46/parameter-inventory.json",
+        "research/evidence/rom46/parameter-mappings.json",
+        "research/evidence/rom46/coefficient-calculations.json",
+        "research/evidence/rom46/variations.json",
+        "research/evidence/rom46/routing.json",
+        "research/evidence/rom46/initialization-summary.json",
+        "research/evidence/rom46/dsp-register-usage.json",
+        "research/evidence/rom46/source-index.json",
+        "research/evidence/rom46/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for comp_ratio_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_trim_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_2.",
+        "Recover exact selector/handler and raw/display conversion for gain_3.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 47,
+      "effect_name": "DUCKER",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "DUCKER"
+      },
+      "total_discovered_parameters": 18,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "attack_time_1",
+        "bass_fc_1",
+        "comp_ratio_1",
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "gain_3",
+        "gate_off_1",
+        "gate_on_1",
+        "high_pass_fc_1",
+        "mid1_fc_1",
+        "mid1_q_1",
+        "output_gain_1",
+        "output_mix_1",
+        "release_time_1",
+        "threshold_1",
+        "treble_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom47/parameter-inventory.json",
+        "research/evidence/rom47/parameter-mappings.json",
+        "research/evidence/rom47/coefficient-calculations.json",
+        "research/evidence/rom47/variations.json",
+        "research/evidence/rom47/routing.json",
+        "research/evidence/rom47/initialization-summary.json",
+        "research/evidence/rom47/dsp-register-usage.json",
+        "research/evidence/rom47/source-index.json",
+        "research/evidence/rom47/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for attack_time_1.",
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for comp_ratio_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_trim_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_2.",
+        "Recover exact selector/handler and raw/display conversion for gain_3.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 48,
+      "effect_name": "RUMBLE FILTR",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "RUMBLE FILTR"
+      },
+      "total_discovered_parameters": 4,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "effect_variation",
+        "filter_gain_1",
+        "high_pass_fc_1",
+        "low_pass_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom48/parameter-inventory.json",
+        "research/evidence/rom48/parameter-mappings.json",
+        "research/evidence/rom48/coefficient-calculations.json",
+        "research/evidence/rom48/variations.json",
+        "research/evidence/rom48/routing.json",
+        "research/evidence/rom48/initialization-summary.json",
+        "research/evidence/rom48/dsp-register-usage.json",
+        "research/evidence/rom48/source-index.json",
+        "research/evidence/rom48/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for filter_gain_1.",
+        "Recover exact selector/handler and raw/display conversion for high_pass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for low_pass_fc_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 49,
+      "effect_name": "PARAM EQ",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "PARAM EQ"
+      },
+      "total_discovered_parameters": 9,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [
+        "bass_fc_1"
+      ],
+      "unresolved_mappings": [
+        "effect_variation",
+        "eq_trim_1",
+        "gain_1",
+        "gain_2",
+        "gain_3",
+        "mid1_fc_1",
+        "mid1_q_1",
+        "treble_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom49/parameter-inventory.json",
+        "research/evidence/rom49/parameter-mappings.json",
+        "research/evidence/rom49/coefficient-calculations.json",
+        "research/evidence/rom49/variations.json",
+        "research/evidence/rom49/routing.json",
+        "research/evidence/rom49/initialization-summary.json",
+        "research/evidence/rom49/dsp-register-usage.json",
+        "research/evidence/rom49/source-index.json",
+        "research/evidence/rom49/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for bass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for eq_trim_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_1.",
+        "Recover exact selector/handler and raw/display conversion for gain_2.",
+        "Recover exact selector/handler and raw/display conversion for gain_3.",
+        "Recover exact selector/handler and raw/display conversion for mid1_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for mid1_q_1.",
+        "Curate observed point mappings into complete arithmetic/direction/coupling evidence."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    },
+    {
+      "rom": 50,
+      "effect_name": "VAN DER POL",
+      "program_identity": {
+        "active_program_words": 89,
+        "reference_sample_rate_hz": 29761.895,
+        "capture_status": "validated",
+        "name": "VAN DER POL"
+      },
+      "total_discovered_parameters": 4,
+      "fully_recovered_mappings": [],
+      "partially_recovered_mappings": [],
+      "unresolved_mappings": [
+        "effect_variation",
+        "filter_gain_1",
+        "high_pass_fc_1",
+        "low_pass_fc_1"
+      ],
+      "variation_recovery": {
+        "status": "partial",
+        "observed_variation_count": 4
+      },
+      "routing_recovery": "unresolved",
+      "initialization_recovery": "unresolved",
+      "existing_production_implementation": {
+        "present": false,
+        "status": "no standalone per-ROM implementation located",
+        "source_paths": [],
+        "mapped_controls_in_production": 0
+      },
+      "evidence_files": [
+        "research/evidence/rom50/parameter-inventory.json",
+        "research/evidence/rom50/parameter-mappings.json",
+        "research/evidence/rom50/coefficient-calculations.json",
+        "research/evidence/rom50/variations.json",
+        "research/evidence/rom50/routing.json",
+        "research/evidence/rom50/initialization-summary.json",
+        "research/evidence/rom50/dsp-register-usage.json",
+        "research/evidence/rom50/source-index.json",
+        "research/evidence/rom50/README.md"
+      ],
+      "remaining_firmware_probes": [
+        "Recover exact selector/handler and raw/display conversion for effect_variation.",
+        "Recover exact selector/handler and raw/display conversion for filter_gain_1.",
+        "Recover exact selector/handler and raw/display conversion for high_pass_fc_1.",
+        "Recover exact selector/handler and raw/display conversion for low_pass_fc_1.",
+        "Inspect existing local research for any captured mappings before new firmware probes."
+      ],
+      "unmatched_mapping_evidence_ids": [],
+      "variation_scoped_full_domain_mappings": []
+    }
+  ]
+}

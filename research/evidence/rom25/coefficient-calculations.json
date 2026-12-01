@@ -1,0 +1,53 @@
+{
+  "schema": "asr10-coefficient-calculations-v1",
+  "effect": {
+    "slot": 25,
+    "name": "MULTITAP DDL"
+  },
+  "status": "partial",
+  "source_dataset": "docs/ASR10_HANDLER_CALCULATION_EVIDENCE_V1.json",
+  "calculations": [
+    {
+      "slot": 25,
+      "factory_name": "MULTITAP DDL",
+      "variation": 1,
+      "control": "DLY1 TIME",
+      "display_unit": "milliseconds",
+      "selector": "0x07",
+      "selector_table_offset": "0x1c",
+      "handler_table": "0x8048",
+      "handler_pc": "0xfff979cc",
+      "operation_arguments": {
+        "destination_gpr": "0x1f",
+        "addend": 8
+      },
+      "executed_arithmetic": "signed input * 30; add operation-stream addend 8; add 1; shift left 8",
+      "samples": [
+        {
+          "display_ms": 575,
+          "gpr": "0x1f",
+          "value24": "0x436b00"
+        },
+        {
+          "display_ms": 576,
+          "gpr": "0x1f",
+          "value24": "0x438900"
+        },
+        {
+          "display_ms": 575,
+          "gpr": "0x1f",
+          "value24": "0x436b00"
+        }
+      ],
+      "classification": "same selector/handler as ROM-04 with destination and addend supplied by operation stream; verified at captured points",
+      "private_trace_sha256": "97cb481485c558fbbfbbe65403c6d53ec3e617fffe7a140ab6e2364d5bc0d7db",
+      "private_panel_report_sha256": "96c9003acd44abfc69796e7fb65357d6e4beb82dda2ff0fd25ed01a2785a3252",
+      "limitations": [
+        "Only 575/576 ms and exact restoration were traced.",
+        "Range limits, overflow, nonzero offsets outside this operation and DSP first use remain unverified."
+      ]
+    }
+  ],
+  "mapping_points_source": "parameter-mappings.json",
+  "notes": "Shared arithmetic is indexed separately; effect-specific destinations remain in parameter-mappings.json."
+}

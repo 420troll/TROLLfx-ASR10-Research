@@ -1,0 +1,325 @@
+{
+  "schema": "asr10-parameter-mappings-v1",
+  "effect": {
+    "slot": 10,
+    "name": "CHOR+REV+DDL"
+  },
+  "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
+  "recovered_mapping_count": 0,
+  "mappings": [],
+  "unresolved_parameters": [
+    "effect_variation",
+    "bus3_ddl_mix_1",
+    "ddl_time_l_r_1",
+    "ddl_feedback_1"
+  ],
+  "v05_verified_controls": [],
+  "v05_control_count": 0,
+  "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
+  "mapping_evidence_sources": [],
+  "curated_inventory_mapping_summary": [
+    {
+      "id": "bus1_rev_after_chor",
+      "display_name": "BUS1 REV AFTER CHOR",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 25,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF978F4",
+      "selector": "0x02",
+      "ordered_register_destinations": [
+        "0x7C",
+        "0x7D"
+      ],
+      "mapping_status": "mix table lookup; captured points exist; no full table",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "bus2_reverb_mix",
+      "display_name": "BUS2 REVERB MIX",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 25,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF978C6",
+      "selector": "0x0E",
+      "ordered_register_destinations": [
+        "0x7A",
+        "0x7B"
+      ],
+      "mapping_status": "mix table lookup; captured points exist; no full table",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "reverb_decay_time",
+      "display_name": "REVERB DECAY TIME",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 24,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF9792C",
+      "selector": "0x03",
+      "ordered_register_destinations": [
+        "0x6E",
+        "0x6C",
+        "0x71",
+        "0x72",
+        "0x73"
+      ],
+      "mapping_status": "five-register ordered update; complete transform unresolved",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "low_freq_decay",
+      "display_name": "LOW FREQ DECAY",
+      "displayed_range": [
+        -99,
+        99
+      ],
+      "displayed_default_v1": 5,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97922",
+      "selector": "0x05",
+      "ordered_register_destinations": [
+        "0x6E",
+        "0x5B",
+        "0x03",
+        "0x04",
+        "0x05"
+      ],
+      "mapping_status": "five-register ordered update; dependent on decay; display-to-raw unresolved and potentially directional",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "hi_freq_damping",
+      "display_name": "HI FREQ DAMPING",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 1,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97A2C",
+      "selector": "0x0A",
+      "ordered_register_destinations": [
+        "0x01",
+        "0x02"
+      ],
+      "mapping_status": "complementary pair; full table unresolved",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "reverb_detune_rate",
+      "display_name": "REVERB DETUNE RATE",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 36,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97A4E",
+      "selector": "0x0B",
+      "ordered_register_destinations": [
+        "0x6A"
+      ],
+      "mapping_status": "single-register anchor; table/math unresolved",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "reverb_detune_amount",
+      "display_name": "REVERB DETUNE AMT",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 12,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97A66",
+      "selector": "0x0C",
+      "ordered_register_destinations": [
+        "0x6D"
+      ],
+      "mapping_status": "single-register anchor; formula unresolved",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "chorus_rate",
+      "display_name": "CHORUS RATE",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 10,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97A74",
+      "selector": "0x0D",
+      "ordered_register_destinations": [
+        "0x90",
+        "0x91"
+      ],
+      "mapping_status": "ordered pair; full mapping unresolved",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "chorus_amount",
+      "display_name": "CHORUS AMT",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 28,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97A66",
+      "selector": "0x0C",
+      "ordered_register_destinations": [
+        "0x8D"
+      ],
+      "mapping_status": "shares handler with detune amount; not proof of same transform",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "chorus_mix",
+      "display_name": "CHORUS MIX",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 50,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF978E4",
+      "selector": "0x17",
+      "ordered_register_destinations": [
+        "0x76",
+        "0x77"
+      ],
+      "mapping_status": "captured points and provisional interpolation; not complete firmware table",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "chorus_feedback",
+      "display_name": "CHORUS FEEDBACK",
+      "displayed_range": [
+        -99,
+        99
+      ],
+      "displayed_default_v1": 0,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF9787C",
+      "selector": "0x01",
+      "ordered_register_destinations": [
+        "0x86"
+      ],
+      "mapping_status": "direction-sensitive full sweep; 56 labels differ by direction",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "bus3_ddl_mix",
+      "display_name": "BUS3 DDL MIX",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 25,
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF978DE",
+      "selector": "0x0F",
+      "ordered_register_destinations": [
+        "0x00",
+        "0x05"
+      ],
+      "mapping_status": "captured points and provisional interpolation; not complete firmware table",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "ddl_time_l",
+      "display_name": "DDL TIME L",
+      "displayed_range": [
+        0,
+        1500
+      ],
+      "displayed_default_v1": 100,
+      "internal_raw_range": "integer milliseconds 0..1500",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF979CC",
+      "selector": "0x07",
+      "ordered_register_destinations": [
+        "0x1A"
+      ],
+      "mapping_status": "exact formula recovered",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "ddl_time_r",
+      "display_name": "DDL TIME R",
+      "displayed_range": [
+        0,
+        1500
+      ],
+      "displayed_default_v1": 200,
+      "internal_raw_range": "integer milliseconds 0..1500",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF979CC",
+      "selector": "0x07",
+      "ordered_register_destinations": [
+        "0x1B"
+      ],
+      "mapping_status": "exact formula recovered",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "ddl_feedback",
+      "display_name": "DDL FEEDBACK",
+      "displayed_range": [
+        0,
+        99
+      ],
+      "displayed_default_v1": 25,
+      "internal_raw_range": "integer 0..99",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97A0A",
+      "selector": "0x09",
+      "ordered_register_destinations": [
+        "indirect operation indices 0x60,0x00"
+      ],
+      "mapping_status": "coefficient pair exact; final DSP GPR destinations unresolved",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    },
+    {
+      "id": "ddl_feedback_modulation",
+      "display_name": "DDL FB MOD source + amount",
+      "displayed_range": null,
+      "displayed_default_v1": "WHEEL, 0",
+      "internal_raw_range": "unknown; see mapping_status",
+      "display_to_raw": "unresolved unless specified in parameter report",
+      "handler": "0xFFF97A84",
+      "selector": "0x00",
+      "ordered_register_destinations": [],
+      "mapping_status": "source choices and signed amount; captured edits update indirect OS state only; DSP route/cadence unresolved",
+      "confidence": "recovered dispatch; calculation status is parameter-specific"
+    }
+  ],
+  "curated_numeric_reports": [
+    "research/evidence/rom10/reverb-decay.json",
+    "research/evidence/rom10/low-frequency-decay.json",
+    "research/evidence/rom10/ddl-feedback.json",
+    "research/evidence/rom10/modulation.json"
+  ]
+}

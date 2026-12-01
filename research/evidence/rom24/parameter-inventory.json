@@ -1,0 +1,826 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 24,
+    "program": "ROM-24",
+    "name": "NLIN REVRB 3",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "env_lev_1_to_9_1",
+      "display_name": "ENV LEV (1 to 9)",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hf_damping_1",
+      "display_name": "HF DAMPING",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "hf_bandwidth_1",
+      "display_name": "HF BANDWIDTH",
+      "displayed_range": "1 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "diffus1_1",
+      "display_name": "DIFFUS1",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "diffus2_1",
+      "display_name": "DIFFUS2",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "densty_1_1",
+      "display_name": "DENSTY 1",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "densty_2_1",
+      "display_name": "DENSTY 2",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "primary_send_level_1",
+      "display_name": "PRIMARY SEND LEVEL",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_1_time_non_lin_1_3_1",
+      "display_name": "REFL 1 TIME Non Lin 1, 3",
+      "displayed_range": "0 to 600 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "non_lin_2_1",
+      "display_name": "Non Lin 2",
+      "displayed_range": "0 to 85 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_1_send_level_1",
+      "display_name": "REFL 1 SEND LEVEL",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_2_time_non_lin_1_3_1",
+      "display_name": "REFL 2 TIME Non Lin 1, 3",
+      "displayed_range": "0 to 600 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "non_lin_2_2",
+      "display_name": "Non Lin 2",
+      "displayed_range": "0 to 85 ms",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "refl_2_send_level_1",
+      "display_name": "REFL 2 SEND LEVEL",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "l_r_balance_1",
+      "display_name": "L/R BALANCE",
+      "displayed_range": "-99 to +99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  THE REAL THING"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=38"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ENV LEV=61 63 67 70 75"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ENV LEV=61 63 67 70 75"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "ENV LEV=61 63 67 70 75"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "ENV LEV=61 63 67 70 75"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "ENV LEV=61 63 67 70 75"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "<ENV LEV> 70 70 45 20"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "<ENV LEV> 70 70 45 20"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "<ENV LEV> 70 70 45 20"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "<ENV LEV> 70 70 45 20"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "HF DAMPING=48"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "HF BANDWIDTH=83"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "DIFFUS1=89 DIFFUS2=83"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "DIFFUS1=89 DIFFUS2=83"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "DENSTY1=55 DENSTY2=11"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DENSTY1=55 DENSTY2=11"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "PRIMARY SEND LEV=+80"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL1 TIME=36"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "REFL1 SEND LEVEL=+58"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "REFL2 TIME=23"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "REFL2 SEND LEVEL=-40"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "L/R BALANCE=+6"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "DST2=PRIMARY SEND LEV"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MIN2=-99"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "MAX2=+99"
+          },
+          {
+            "ordinal": 32,
+            "lcd": "VAR=1  THE REAL THING"
+          }
+        ],
+        "variation_name": "THE REAL THING"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  KICK LIN"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=38"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ENV LEV=61 65 56 52 44"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ENV LEV=61 65 56 52 44"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "ENV LEV=61 65 56 52 44"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "ENV LEV=61 65 56 52 44"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "ENV LEV=61 65 56 52 44"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "<ENV LEV> 43 36 21 15"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "<ENV LEV> 43 36 21 15"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "<ENV LEV> 43 36 21 15"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "<ENV LEV> 43 36 21 15"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "HF DAMPING=48"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "HF BANDWIDTH=83"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "DIFFUS1=89 DIFFUS2=83"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "DIFFUS1=89 DIFFUS2=83"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "DENSTY1=55 DENSTY2=11"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DENSTY1=55 DENSTY2=11"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "PRIMARY SEND LEV=+80"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL1 TIME=36"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "REFL1 SEND LEVEL=+58"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "REFL2 TIME=25"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "REFL2 SEND LEVEL=-4"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "L/R BALANCE=+6"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST1=REFL1 TIME"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX1=600"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "DST2=REFL2 TIME"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "MAX2=600"
+          },
+          {
+            "ordinal": 32,
+            "lcd": "VAR=2  KICK LIN"
+          }
+        ],
+        "variation_name": "KICK LIN"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  HORN STABS"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=46"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ENV LEV=70 65 16 0  0"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ENV LEV=70 65 16 0  0"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "ENV LEV=70 65 16 0  0"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "ENV LEV=70 65 16 0  0"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "ENV LEV=70 65 16 0  0"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "<ENV LEV> 0  0  0  0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "<ENV LEV> 0  0  0  0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "<ENV LEV> 0  0  0  0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "<ENV LEV> 0  0  0  0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "HF DAMPING=48"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "HF BANDWIDTH=83"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "DIFFUS1=89 DIFFUS2=83"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "DIFFUS1=89 DIFFUS2=83"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "DENSTY1=55 DENSTY2=11"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DENSTY1=55 DENSTY2=11"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "PRIMARY SEND LEV=+80"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL1 TIME=36"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "REFL1 SEND LEVEL=+58"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "REFL2 TIME=23"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "REFL2 SEND LEVEL=-40"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "L/R BALANCE=+6"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "DST2=HF BANDWIDTH"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MIN2=1"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 32,
+            "lcd": "VAR=3  HORN STABS"
+          }
+        ],
+        "variation_name": "HORN STABS"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  BRICK ROOM"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=38"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=50"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "ENV LEV=60 66 56 63 61"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "ENV LEV=60 66 56 63 61"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "ENV LEV=60 66 56 63 61"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "ENV LEV=60 66 56 63 61"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "ENV LEV=60 66 56 63 61"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "<ENV LEV> 58 70 45 0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "<ENV LEV> 58 70 45 0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "<ENV LEV> 58 70 45 0"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "<ENV LEV> 58 70 45 0"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "HF DAMPING=41"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "HF BANDWIDTH=49"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "DIFFUS1=99 DIFFUS2=99"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "DENSTY1=56 DENSTY2=37"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "DENSTY1=56 DENSTY2=37"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "PRIMARY SEND LEV=+99"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "REFL1 TIME=0"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "REFL1 SEND LEVEL=+0"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "REFL2 TIME=0"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "REFL2 SEND LEVEL=+0"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "L/R BALANCE=+0"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "DST1=REFL1 TIME"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "MAX1=600"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "DST2=REFL1 SEND LEVEL"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "MIN2=-99"
+          },
+          {
+            "ordinal": 31,
+            "lcd": "MAX2=+99"
+          },
+          {
+            "ordinal": 32,
+            "lcd": "VAR=4  BRICK ROOM"
+          }
+        ],
+        "variation_name": "BRICK ROOM"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}

@@ -1,0 +1,273 @@
+{
+  "schema": "asr10-parameter-mappings-v1",
+  "effect": {
+    "slot": 39,
+    "name": "PITCH SHIFT"
+  },
+  "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
+  "recovered_mapping_count": 4,
+  "mappings": [
+    {
+      "source_dataset": "ASR10_FACTORY_PARAMETER_RECOVERY_V03",
+      "status": "verified discrete points only",
+      "slot": 39,
+      "factory_name": "PITCH SHIFT",
+      "parameter_id": "quality",
+      "display_name": "QUALITY",
+      "display_order": 9,
+      "units": "mode",
+      "display_format": "text",
+      "display_domain": {
+        "values": [
+          "LONG/SMOOTHER",
+          "SHORT/COARSER"
+        ]
+      },
+      "conversion": "verified discrete modes only",
+      "register_verification": "six ordered GPR writes repeat and reverse exactly across two trials",
+      "audio_verification": "large native ES5510 difference measured; finite output",
+      "points": [
+        {
+          "value": 0,
+          "text": "LONG/SMOOTHER",
+          "writes": [
+            [
+              4,
+              "0x0667DE"
+            ],
+            [
+              7,
+              "0x0667DE"
+            ],
+            [
+              10,
+              "0x002F1F"
+            ],
+            [
+              97,
+              "0x044446"
+            ],
+            [
+              100,
+              "0x044446"
+            ],
+            [
+              160,
+              "0x7FFFEE"
+            ]
+          ]
+        },
+        {
+          "value": 1,
+          "text": "SHORT/COARSER",
+          "writes": [
+            [
+              4,
+              "0x03CFE1"
+            ],
+            [
+              7,
+              "0x03CFE1"
+            ],
+            [
+              10,
+              "0x004F40"
+            ],
+            [
+              97,
+              "0x028978"
+            ],
+            [
+              100,
+              "0x028978"
+            ],
+            [
+              160,
+              "0x7FFFCF"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved_parameters": [
+    "effect_variation",
+    "vc_1_semi_1",
+    "vc_1_fine_1",
+    "vc_1_vol_1",
+    "vc_1_pan_1",
+    "vc_2_semi_1",
+    "vc_2_fine_1",
+    "vc_2_vol_1",
+    "vc_2_pan_1",
+    "quality_1",
+    "lfo_rate_1",
+    "width_1"
+  ],
+  "v05_verified_controls": [
+    {
+      "slot": 39,
+      "factory_name": "PITCH SHIFT",
+      "variation": 1,
+      "parameter_id": "lfo_rate",
+      "display_name": "LFO RATE",
+      "editor_order": 12,
+      "documented_label": "LFO RATE",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "LFO RATE=30 WIDTH=4   ",
+      "observed_lcd_after": "LFO RATE=31 WIDTH=4   ",
+      "verified_points": [
+        {
+          "value": 30,
+          "text": "30",
+          "ordered_writes": [
+            {
+              "gpr": "0x90",
+              "value24": "0x00012f"
+            }
+          ]
+        },
+        {
+          "value": 31,
+          "text": "31",
+          "ordered_writes": [
+            {
+              "gpr": "0x90",
+              "value24": "0x000145"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-39-var1-lfo-rate-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.131132",
+        "rms_after": "0.131126",
+        "difference_rms": "0.0764789",
+        "difference_peak": "0.313293",
+        "peak_before": "0.200012",
+        "peak_after": "0.200012"
+      }
+    },
+    {
+      "slot": 39,
+      "factory_name": "PITCH SHIFT",
+      "variation": 1,
+      "parameter_id": "vc1_semitone",
+      "display_name": "VC1 SEMI",
+      "editor_order": 3,
+      "documented_label": "VC 1 SEMI",
+      "documented_range": "-12 to +12",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "VC1 SEMI=+0  FINE=-5  ",
+      "observed_lcd_after": "VC1 SEMI=+1  FINE=-5  ",
+      "verified_points": [
+        {
+          "value": 0,
+          "text": "+0",
+          "ordered_writes": [
+            {
+              "gpr": "0x60",
+              "value24": "0xff9b75"
+            }
+          ]
+        },
+        {
+          "value": 1,
+          "text": "+1",
+          "ordered_writes": [
+            {
+              "gpr": "0x60",
+              "value24": "0x072f94"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-39-var1-vc1-semi-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.131132",
+        "rms_after": "0.13072",
+        "difference_rms": "0.140387",
+        "difference_peak": "0.399872",
+        "peak_before": "0.200012",
+        "peak_after": "0.200012"
+      }
+    },
+    {
+      "slot": 39,
+      "factory_name": "PITCH SHIFT",
+      "variation": 1,
+      "parameter_id": "vc1_fine",
+      "display_name": "VC1 FINE",
+      "editor_order": 4,
+      "documented_label": "VC 1 FINE",
+      "documented_range": "-99 to +99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "VC1 SEMI=+0  FINE=-5  ",
+      "observed_lcd_after": "VC1 SEMI=+0  FINE=-4  ",
+      "verified_points": [
+        {
+          "value": -5,
+          "text": "-5",
+          "ordered_writes": [
+            {
+              "gpr": "0x60",
+              "value24": "0xff9b75"
+            }
+          ]
+        },
+        {
+          "value": -4,
+          "text": "-4",
+          "ordered_writes": [
+            {
+              "gpr": "0x60",
+              "value24": "0xffa9d2"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-39-var1-vc1-semi-fine-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.131132",
+        "rms_after": "0.131124",
+        "difference_rms": "0.0875502",
+        "difference_peak": "0.289398",
+        "peak_before": "0.200012",
+        "peak_after": "0.200012"
+      }
+    }
+  ],
+  "v05_control_count": 3,
+  "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
+  "mapping_evidence_sources": [
+    "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json"
+  ]
+}

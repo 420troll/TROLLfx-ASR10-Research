@@ -1,0 +1,388 @@
+{
+  "schema": "asr10-parameter-mappings-v1",
+  "effect": {
+    "slot": 6,
+    "name": "CHORUS+REVRB"
+  },
+  "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
+  "recovered_mapping_count": 6,
+  "mappings": [
+    {
+      "source_dataset": "ASR10_FACTORY_PARAMETER_MAPPINGS_V02",
+      "status": "observed point mappings; no interpolation implied",
+      "id": "chorus_rate",
+      "ui_label": "CHORUS RATE",
+      "units": "display steps",
+      "display_format": "integer",
+      "points": [
+        {
+          "value": 24,
+          "text": "24",
+          "writes": [
+            [
+              144,
+              "0x0007F7"
+            ],
+            [
+              145,
+              "0x000C91"
+            ],
+            [
+              146,
+              "0x000B11"
+            ]
+          ]
+        },
+        {
+          "value": 25,
+          "text": "25",
+          "writes": [
+            [
+              144,
+              "0x000836"
+            ],
+            [
+              145,
+              "0x000CF5"
+            ],
+            [
+              146,
+              "0x000B69"
+            ]
+          ]
+        }
+      ],
+      "live_display_order": 11
+    }
+  ],
+  "unresolved_parameters": [
+    "effect_variation",
+    "bus1_rev_after_chor_1",
+    "bus2_reverb_mix_1",
+    "early_rflection_lev_1",
+    "chorus_rate_1",
+    "chorus_amt_1",
+    "chorus_mix_1",
+    "chorus_feedback_1"
+  ],
+  "v05_verified_controls": [
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "variation": 1,
+      "parameter_id": "reverb_decay_time",
+      "display_name": "REVERB DECAY TIME",
+      "editor_order": 3,
+      "documented_label": null,
+      "documented_range": null,
+      "units": null,
+      "range_status": "NOT_FOUND_IN_V1_MANUAL_CATALOG",
+      "observed_lcd_before": "REVERB DECAY TIME =24 ",
+      "observed_lcd_after": "REVERB DECAY TIME =25 ",
+      "verified_points": [
+        {
+          "value": 24,
+          "text": "24",
+          "ordered_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x1f0000"
+            },
+            {
+              "gpr": "0x6C",
+              "value24": "0x07001f"
+            },
+            {
+              "gpr": "0x71",
+              "value24": "0x1f0000"
+            },
+            {
+              "gpr": "0x72",
+              "value24": "0xe10000"
+            },
+            {
+              "gpr": "0x73",
+              "value24": "0x787dff"
+            }
+          ]
+        },
+        {
+          "value": 25,
+          "text": "25",
+          "ordered_writes": [
+            {
+              "gpr": "0x6E",
+              "value24": "0x200000"
+            },
+            {
+              "gpr": "0x6C",
+              "value24": "0x070020"
+            },
+            {
+              "gpr": "0x71",
+              "value24": "0x200000"
+            },
+            {
+              "gpr": "0x72",
+              "value24": "0xe00000"
+            },
+            {
+              "gpr": "0x73",
+              "value24": "0x77ffff"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-06-var1-reverb-decay-time-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.129254",
+        "rms_after": "0.129177",
+        "difference_rms": "0.000155013",
+        "difference_peak": "0.000427246",
+        "peak_before": "0.224182",
+        "peak_after": "0.223999"
+      }
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "variation": 1,
+      "parameter_id": "diffusion",
+      "display_name": "DIFFUSION",
+      "editor_order": 5,
+      "documented_label": null,
+      "documented_range": null,
+      "units": null,
+      "range_status": "NOT_FOUND_IN_V1_MANUAL_CATALOG",
+      "observed_lcd_before": "DIFFUSION=50          ",
+      "observed_lcd_after": "DIFFUSION=51          ",
+      "verified_points": [
+        {
+          "value": 50,
+          "text": "50",
+          "ordered_writes": [
+            {
+              "gpr": "0x5A",
+              "value24": "0x400000"
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0xc00000"
+            },
+            {
+              "gpr": "0x5C",
+              "value24": "0x5fffff"
+            }
+          ]
+        },
+        {
+          "value": 51,
+          "text": "51",
+          "ordered_writes": [
+            {
+              "gpr": "0x5A",
+              "value24": "0x410000"
+            },
+            {
+              "gpr": "0x5B",
+              "value24": "0xbf0000"
+            },
+            {
+              "gpr": "0x5C",
+              "value24": "0x5efdff"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-06-var1-diffusion-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "AUDIO_DIFFERENCE_OBSERVED",
+      "runtime_ready": true,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.129254",
+        "rms_after": "0.129343",
+        "difference_rms": "0.000256731",
+        "difference_peak": "0.00088501",
+        "peak_before": "0.224182",
+        "peak_after": "0.224365"
+      }
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "variation": 1,
+      "parameter_id": "bus1_rev_after_chor",
+      "display_name": "BUS1 REV AFTER CHOR",
+      "editor_order": 1,
+      "documented_label": "BUS1 REV AFTER CHOR",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "BUS1 REV AFTER CHOR=25",
+      "observed_lcd_after": "BUS1 REV AFTER CHOR=26",
+      "verified_points": [
+        {
+          "value": 25,
+          "text": "25",
+          "ordered_writes": [
+            {
+              "gpr": "0x7C",
+              "value24": "0x350000"
+            }
+          ]
+        },
+        {
+          "value": 26,
+          "text": "26",
+          "ordered_writes": [
+            {
+              "gpr": "0x7C",
+              "value24": "0x370000"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-06-var1-bus1-rev-after-chor-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "NO_DIFFERENCE_WITH_1_36S_STIMULUS",
+      "runtime_ready": false,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.129254",
+        "rms_after": "0.129254",
+        "difference_rms": "0",
+        "difference_peak": "0",
+        "peak_before": "0.224182",
+        "peak_after": "0.224182"
+      }
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "variation": 1,
+      "parameter_id": "chorus_feedback",
+      "display_name": "CHORUS FEEDBACK",
+      "editor_order": 14,
+      "documented_label": "CHORUS FEEDBACK",
+      "documented_range": "-99 to +99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "CHORUS FEEDBACK=+9    ",
+      "observed_lcd_after": "CHORUS FEEDBACK=+10   ",
+      "verified_points": [
+        {
+          "value": 9,
+          "text": "+9",
+          "ordered_writes": [
+            {
+              "gpr": "0x86",
+              "value24": "0x0c0000"
+            }
+          ]
+        },
+        {
+          "value": 10,
+          "text": "+10",
+          "ordered_writes": [
+            {
+              "gpr": "0x86",
+              "value24": "0x0d0000"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-06-var1-chorus-feedback-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "NO_DIFFERENCE_WITH_1_36S_STIMULUS",
+      "runtime_ready": false,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.129254",
+        "rms_after": "0.129254",
+        "difference_rms": "0",
+        "difference_peak": "0",
+        "peak_before": "0.224182",
+        "peak_after": "0.224182"
+      }
+    },
+    {
+      "slot": 6,
+      "factory_name": "CHORUS+REVRB",
+      "variation": 1,
+      "parameter_id": "chorus_rate_amount",
+      "display_name": "CHORUS RATE AMT",
+      "editor_order": 12,
+      "documented_label": "CHORUS AMT",
+      "documented_range": "0 to 99",
+      "units": null,
+      "range_status": "DOCUMENTED",
+      "observed_lcd_before": "CHORUS RATE=24 AMT=39 ",
+      "observed_lcd_after": "CHORUS RATE=24 AMT=40 ",
+      "verified_points": [
+        {
+          "value": 39,
+          "text": "39",
+          "ordered_writes": [
+            {
+              "gpr": "0x8D",
+              "value24": "0x001900"
+            }
+          ]
+        },
+        {
+          "value": 40,
+          "text": "40",
+          "ordered_writes": [
+            {
+              "gpr": "0x8D",
+              "value24": "0x001980"
+            }
+          ]
+        }
+      ],
+      "probe_evidence_id": "slot-06-var1-chorus-rate-amt-evidence.json",
+      "probe_trials": 2,
+      "display_restored_each_trial": true,
+      "mapping_status": "REGISTER_VERIFIED_ADJACENT_POINTS",
+      "audio_status": "NO_DIFFERENCE_WITH_1_36S_STIMULUS",
+      "runtime_ready": false,
+      "runtime_event_accepted": true,
+      "native_audio_measurement": {
+        "frames": "65536",
+        "finite": "131072",
+        "rms_before": "0.129254",
+        "rms_after": "0.129254",
+        "difference_rms": "0",
+        "difference_peak": "0",
+        "peak_before": "0.224182",
+        "peak_after": "0.224182"
+      }
+    }
+  ],
+  "v05_control_count": 5,
+  "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
+  "mapping_evidence_sources": [
+    "tools/force_simulator/data/ASR10_FACTORY_DSP_PARAMETER_MAPPINGS_V05.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "asr10-dsp-register-usage-v1",
+  "effect": {
+    "slot": 8,
+    "name": "FLANGER+REVERB"
+  },
+  "status": "partial: complete rate lookup output destinations recovered; full instruction operands and downstream consumer sequence not fully curated",
+  "table_lookup": {
+    "selector": "0x0B",
+    "handler": "0xFFF97A4E",
+    "lookup_table": "0xFFF856D6",
+    "entry_count": 100,
+    "output_registers_ordered": [
+      "0x85",
+      "0x84"
+    ],
+    "output_format": "16-bit table word zero-extended to 24-bit GPR value"
+  },
+  "dsp_consumers": "unresolved beyond observed output GPR destinations",
+  "source_evidence": [
+    "docs/ASR10_ROM07_08_RATE_TABLE_V1.json"
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "schema": "asr10-effect-parameter-inventory-v1",
+  "effect": {
+    "slot": 28,
+    "program": "ROM-28",
+    "name": "GUITAR AMP1",
+    "active_program_words": 89,
+    "reference_rate_hz": 29761.895
+  },
+  "catalog_basis": "manual-derived catalog; not exhaustive independently verified specification",
+  "parameters": [
+    {
+      "id": "effect_variation",
+      "display_name": "VAR",
+      "displayed_range": "four Effect Variations (manual description)",
+      "units": null,
+      "display_format": null,
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; emulator values and register mapping unverified"
+    },
+    {
+      "id": "preamp_gain_1",
+      "display_name": "PREAMP GAIN",
+      "displayed_range": "-48 to +48 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "output_level_1",
+      "display_name": "OUTPUT LEVEL",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "tube_bias_1",
+      "display_name": "TUBE BIAS",
+      "displayed_range": "0 to 99",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "pre_eq_trim_1",
+      "display_name": "PRE-EQ TRIM",
+      "displayed_range": "-24 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "pre_eq_high_1",
+      "display_name": "PRE-EQ HIGH",
+      "displayed_range": "4 to 1000 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "pre_eq_fc_1",
+      "display_name": "PRE-EQ FC",
+      "displayed_range": "0 to 9999 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "pre_eq_gain_1",
+      "display_name": "PRE-EQ GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "pre_eq_q_1",
+      "display_name": "PRE-EQ Q",
+      "displayed_range": "1 to 18",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gate_off_1",
+      "display_name": "GATE OFF",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gate_on_1",
+      "display_name": "GATE ON",
+      "displayed_range": "-96 to +0 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gate_release_1",
+      "display_name": "GATE RELEASE",
+      "displayed_range": "1ms to 10.0s",
+      "units": "ms",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "high_pass_fc_1",
+      "display_name": "HIGH PASS FC",
+      "displayed_range": "4 to 1000 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "eq1_fc_1",
+      "display_name": "EQ1 FC",
+      "displayed_range": "0 to 9999 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gain_1",
+      "display_name": "GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "eq1_q_1",
+      "display_name": "EQ1 Q",
+      "displayed_range": "1 to 18",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "eq2_fc_1",
+      "display_name": "EQ2 FC",
+      "displayed_range": "0 to 9999 Hz",
+      "units": "Hz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "gain_2",
+      "display_name": "GAIN",
+      "displayed_range": "-48 to +24 dB",
+      "units": "dB",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "eq2_q_1",
+      "display_name": "EQ2 Q",
+      "displayed_range": "1 to 18",
+      "units": null,
+      "display_format": "integer",
+      "display_step": 1,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    },
+    {
+      "id": "low_pass_fc_1",
+      "display_name": "LOW PASS FC",
+      "displayed_range": "2.0 to 15.0 KHz",
+      "units": "kHz",
+      "display_format": "numeric",
+      "display_step": null,
+      "default": null,
+      "internal_raw_range": null,
+      "display_to_raw": null,
+      "handler": null,
+      "selector": null,
+      "ordered_register_destinations": [],
+      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
+      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+    }
+  ],
+  "evidence_status": "manual catalog baseline; live observations are separately identified",
+  "live_editor_observation": {
+    "source": "OS 3.53 emulator live 22-character LCD inventory V04",
+    "available": true,
+    "variation_count": 4,
+    "variations": {
+      "1": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=1  POWER CHORDS"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=70"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "PREAMP GAIN=+12"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "OUTPUT LEVEL=42"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "TUBE BIAS=10"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "PRE-EQ TRIM=-11"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "PRE-EQ HIGH= 150"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "PRE-EQ FC=227  G=+0"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "PRE-EQ FC=227  G=+0"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "PRE-EQ Q=2"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "GATE OFF=-72 ON=-67"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "GATE OFF=-72 ON=-67"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "GATE RELEASE=  3 MSEC"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "HIGH PASS FC=  26"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "EQ1 FC=509  GAIN=-3"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "EQ1 FC=509  GAIN=-3"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ1 Q=4"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "EQ2 FC=6000 GAIN=+4"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ2 FC=6000 GAIN=+4"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "EQ2 Q=2"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "LOW PASS FC=4.0"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST1=BUS2 MIX"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "DST2=EQ2 FC"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MAX2=9999"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "VAR=1  POWER CHORDS"
+          }
+        ],
+        "variation_name": "POWER CHORDS"
+      },
+      "2": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=2  WOODSTOCK LEAD"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=76"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "PREAMP GAIN=+46"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "OUTPUT LEVEL=25"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "TUBE BIAS=38"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "PRE-EQ TRIM=-10"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "PRE-EQ HIGH= 100"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "PRE-EQ FC=3007 G=+1"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "PRE-EQ FC=3007 G=+1"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "PRE-EQ Q=3"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "GATE OFF=-63 ON=-54"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "GATE OFF=-63 ON=-54"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "GATE RELEASE=  2 MSEC"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "HIGH PASS FC=  88"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "EQ1 FC=670  GAIN=+7"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "EQ1 FC=670  GAIN=+7"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ1 Q=2"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "EQ2 FC=4271 GAIN=+6"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ2 FC=4271 GAIN=+6"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "EQ2 Q=1"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "LOW PASS FC=3.5"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST1=BUS2 MIX"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX1=99"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "DST2=TUBE BIAS"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "VAR=2  WOODSTOCK LEAD"
+          }
+        ],
+        "variation_name": "WOODSTOCK LEAD"
+      },
+      "3": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=3  MED CRUNCH"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=91"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=69"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "PREAMP GAIN=-9"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "OUTPUT LEVEL=48"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "TUBE BIAS=18"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "PRE-EQ TRIM=-3"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "PRE-EQ HIGH= 125"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "PRE-EQ FC=5000 G=+4"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "PRE-EQ FC=5000 G=+4"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "PRE-EQ Q=2"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "GATE OFF=-74 ON=-63"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "GATE OFF=-74 ON=-63"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "GATE RELEASE=  5 MSEC"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "HIGH PASS FC=  22"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "EQ1 FC=740  GAIN=-2"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "EQ1 FC=740  GAIN=-2"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ1 Q=1"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "EQ2 FC=3428 GAIN=+1"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ2 FC=3428 GAIN=+1"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "EQ2 Q=2"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "LOW PASS FC=4.5"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST1=BUS1 MIX"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX1=0"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "DST2=BUS2 MIX"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MAX2=99"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "VAR=3  MED CRUNCH"
+          }
+        ],
+        "variation_name": "MED CRUNCH"
+      },
+      "4": {
+        "lcd_pages": [
+          {
+            "ordinal": 0,
+            "lcd": "VAR=4  PUNCHY 12-INCH"
+          },
+          {
+            "ordinal": 1,
+            "lcd": "BUS1 MIX=99"
+          },
+          {
+            "ordinal": 2,
+            "lcd": "BUS2 MIX=80"
+          },
+          {
+            "ordinal": 3,
+            "lcd": "PREAMP GAIN=-5"
+          },
+          {
+            "ordinal": 4,
+            "lcd": "OUTPUT LEVEL=68"
+          },
+          {
+            "ordinal": 5,
+            "lcd": "TUBE BIAS=0"
+          },
+          {
+            "ordinal": 6,
+            "lcd": "PRE-EQ TRIM=-24"
+          },
+          {
+            "ordinal": 7,
+            "lcd": "PRE-EQ HIGH=   4"
+          },
+          {
+            "ordinal": 8,
+            "lcd": "PRE-EQ FC=188  G=+1"
+          },
+          {
+            "ordinal": 9,
+            "lcd": "PRE-EQ FC=188  G=+1"
+          },
+          {
+            "ordinal": 10,
+            "lcd": "PRE-EQ Q=2"
+          },
+          {
+            "ordinal": 11,
+            "lcd": "GATE OFF=-73 ON=-63"
+          },
+          {
+            "ordinal": 12,
+            "lcd": "GATE OFF=-73 ON=-63"
+          },
+          {
+            "ordinal": 13,
+            "lcd": "GATE RELEASE=  3 MSEC"
+          },
+          {
+            "ordinal": 14,
+            "lcd": "HIGH PASS FC=  15"
+          },
+          {
+            "ordinal": 15,
+            "lcd": "EQ1 FC=916  GAIN=+1"
+          },
+          {
+            "ordinal": 16,
+            "lcd": "EQ1 FC=916  GAIN=+1"
+          },
+          {
+            "ordinal": 17,
+            "lcd": "EQ1 Q=4"
+          },
+          {
+            "ordinal": 18,
+            "lcd": "EQ2 FC=6223 GAIN=+1"
+          },
+          {
+            "ordinal": 19,
+            "lcd": "EQ2 FC=6223 GAIN=+1"
+          },
+          {
+            "ordinal": 20,
+            "lcd": "EQ2 Q=2"
+          },
+          {
+            "ordinal": 21,
+            "lcd": "LOW PASS FC=6.0"
+          },
+          {
+            "ordinal": 22,
+            "lcd": "MOD SRC1=OFF"
+          },
+          {
+            "ordinal": 23,
+            "lcd": "DST1=EQ2 FC"
+          },
+          {
+            "ordinal": 24,
+            "lcd": "MIN1=0"
+          },
+          {
+            "ordinal": 25,
+            "lcd": "MAX1=9999"
+          },
+          {
+            "ordinal": 26,
+            "lcd": "MOD SRC2=OFF"
+          },
+          {
+            "ordinal": 27,
+            "lcd": "DST2=EQ2 FC"
+          },
+          {
+            "ordinal": 28,
+            "lcd": "MIN2=0"
+          },
+          {
+            "ordinal": 29,
+            "lcd": "MAX2=9999"
+          },
+          {
+            "ordinal": 30,
+            "lcd": "VAR=4  PUNCHY 12-INCH"
+          }
+        ],
+        "variation_name": "PUNCHY 12-INCH"
+      }
+    }
+  },
+  "variation_note": "LCD edit-buffer values are preserved in variations.json when available; they are not presumed raw firmware values."
+}
