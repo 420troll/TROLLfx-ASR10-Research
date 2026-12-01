@@ -1,0 +1,76 @@
+{
+  "schema": "chatgpt-rom35-dedicated-branch-handoff-v1",
+  "source_commit": "1fe89735e3889c2de0cd441545b12c6440e3bede",
+  "source_branch": "chatgpt/rom35-v01",
+  "scope": "Independent numerical check and cross-branch handoff; not new firmware captures or production changes.",
+  "sources": [
+    "research/evidence/rom35/coefficient-calculations.json",
+    "research/evidence/rom35/routing.json"
+  ],
+  "delay": {
+    "formula": "((30*t_ms+9)<<8)&0xffffff",
+    "gpr": "0x34",
+    "observed_points": [
+      [
+        0,
+        "0x000900"
+      ],
+      [
+        1,
+        "0x002700"
+      ],
+      [
+        2,
+        "0x004500"
+      ],
+      [
+        300,
+        "0x233100"
+      ],
+      [
+        586,
+        "0x44B500"
+      ],
+      [
+        1113,
+        "0x827700"
+      ],
+      [
+        1500,
+        "0xAFD100"
+      ]
+    ],
+    "offline_match": "7/7",
+    "related_destinations": {
+      "delay_right": "0x47",
+      "echo_left": "0x4A",
+      "echo_right": "0x4B"
+    },
+    "caveat": "Other destinations match adjacent anchors only. Physical RAM allocation and maximum combined delay are unknown."
+  },
+  "width_center": {
+    "relation": "(GPR_6B-GPR_6A)&0xffffff == 0xE31D00",
+    "offline_match": "8/8 pre/post states across 4 transactions",
+    "caveat": "Observed invariant at one variation and peer state, not universal; both register values may depend on width, center and history."
+  },
+  "serial": {
+    "host_serial": "0x48",
+    "program_words": 89,
+    "read_ports": [
+      "SER0L/R",
+      "SER2L/R",
+      "SER3L/R"
+    ],
+    "write_ports": [
+      "SER1L/R"
+    ],
+    "caveat": "Program operand analysis only; physical bus assignment requires isolated input probes."
+  },
+  "handoff": [
+    "Use this pinned dedicated branch as an additional source; avoid wholesale replacement of consolidated files.",
+    "Do not repeat left delay endpoint scan; only fill absent raw descriptor or other channel/variation evidence if needed.",
+    "Use the known working selector and headless environment, not direct knob jumps.",
+    "Local agent should provide numerical selector-09 descriptor inputs and effective lookup address, raw operand and ordered writes; isolate actual bus inputs and variation initialization as needed.",
+    "Preserve branch and raw local captures; leave dedicated agent paused."
+  ]
+}
