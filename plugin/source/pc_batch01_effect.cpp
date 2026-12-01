@@ -23,8 +23,10 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using generated_factory_mapping::kMappings;
 constexpr ParamID kMix=0, kBypass=1, kMappedBase=2;
-constexpr ParamID kInputRoute=kMappedBase+static_cast<ParamID>(kMappings.size());
-constexpr ParamID kVariation=kInputRoute+1;
+constexpr bool kSplitInput=generated_factory_mapping::kSplitInput;
+constexpr ParamID kMappedEnd=kMappedBase+static_cast<ParamID>(kMappings.size());
+constexpr ParamID kInputRoute=kMappedEnd;
+constexpr ParamID kVariation=kMappedEnd+(kSplitInput?0:1);
 constexpr int32 kCount=static_cast<int32>(kVariation+1);
 using generated_factory_mapping::kInputPorts;
 constexpr int32 kStateMagic=generated_factory_mapping::kStateMagic;
@@ -60,6 +62,7 @@ public:
                 m.maximum-m.minimum,ParameterInfo::kCanAutomate);
             p->setPrecision(0); parameters.addParameter(p);
         }
+        if constexpr(!kSplitInput) {
         auto* route=new StringListParameter(STR16("Input"),kInputRoute,nullptr,
             ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
         route->appendString(STR16("Factory"));
@@ -69,6 +72,7 @@ public:
             UString(label,128).fromAscii(name);route->appendString(label);
         }
         parameters.addParameter(route);
+        }
         auto* variation=new StringListParameter(STR16("Var"),kVariation,nullptr,
             ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
         for(const auto* name:generated_factory_mapping::kVariationNames) {
@@ -188,7 +192,7 @@ private:
     void apply(ParamID id,ParamValue v) noexcept {
         if(id==kMix) controller_.setMix(static_cast<float>(v*100.0));
         else if(id==kBypass) bypass_=v>=0.5;
-        else if(id==kInputRoute) {
+        else if(!kSplitInput && id==kInputRoute) {
             const auto selected=static_cast<std::size_t>(std::llround(v*kInputPorts.size()));
             const auto port=selected==0 && provider_ && provider_->package()
                 ? provider_->package()->descriptor.routing.input_port
@@ -196,13 +200,21 @@ private:
             for(std::size_t i=0;i<kInputPorts.size();++i)
                 controller_.setInputBusLevel(i,kInputPorts[i]==port?100:0);
         }
-        else if(id>=kMappedBase && id<kInputRoute) {
+        else if(id>=kMappedBase && id<kMappedEnd) {
             const auto& m=kMappings[id-kMappedBase];
             controller_.setParameter(m.id,static_cast<int32>(std::llround(
                 m.minimum+v*(m.maximum-m.minimum))));
         }
     }
     void applyAll() noexcept {
+        if constexpr(kSplitInput) {
+            // Equal amplitude split, with conservative headroom for summed paths.
+            constexpr int gain=100/static_cast<int>(kInputPorts.size());
+            for(std::size_t i=0;i<kInputPorts.size();++i) controller_.setInputBusLevel(i,gain);
+            // Preserve factory state except for corrected pan coefficients.
+            controller_.refreshInitialParameter("pan1");
+            controller_.refreshInitialParameter("pan3");
+        }
         for(int32 i=0;i<kCount;++i) apply(i,getParamNormalized(i));
     }
     std::unique_ptr<FactoryPackageProvider> provider_;
@@ -215,6 +227,6 @@ private:
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
         kVstAudioEffectClass,generated_factory_mapping::kPluginName,0,
-        Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,
+        Steinberg::Vst::PlugType::kFx,generated_factory_mapping::kPluginVersion,kVstVersionString,
         FactoryPreviewEffect::createInstance)
 END_FACTORY
