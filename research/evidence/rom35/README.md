@@ -23,3 +23,8 @@ See `source-index.json` for local evidence provenance and `coefficient-calculati
 ## Accelerated recovery update (mined delay evidence)
 
 The preserved partial delay sweep and direct analogue probe establish the ROM-35 DLY TIME L mapping to GPR 0x34 at 0, 1, 2, 300, 586, 1113 and 1500 ms. Every point matches `((30 * ms + 8 + 1) << 8) & 0xffffff`; the endpoints map to `0x000900` and `0xAFD100`. The partial sweep stopped at 586 ms and is not being repeated. Existing one-step transactions independently confirm the +1 ms delta and four destinations for DLY L/R and ECHO L/R. Physical RAM capacity and combined four-channel allocation limits remain unresolved; the evidence reports programmed offset addresses only. See `coefficient-calculations.json` for captured values and provenance.
+
+
+## Variation and rate update
+
+The four 20-field internal display arrays have been imported from the all-ROM consolidated array already present in `include/trollfx/rom35_variation_defaults.hpp` at the synchronized `47c6fd9` baseline. `variations.json` and the inventory mark these as display defaults; they do not establish raw parameter state, recall initialization, modulation fields for variations 2–4, shared program/memory identity or routing. A separate saved rate probe confirms FLANGERATE 31→32 writes GPR 0x90 from `0x000145` to `0x00015D` identically twice. This is a finite difference only; the full rate curve remains unknown.

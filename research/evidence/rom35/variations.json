@@ -9,22 +9,22 @@
   "recovered_variations": {
     "1": {
       "name": "PAN A FLANGE",
-      "program_identity": "Factory slot 35 program, 89 active words, 29,761.895 Hz",
+      "program_identity": "Factory slot 35 program identity recorded as 89 active words, 29,761.895 Hz; shared-program identity across variations not directly checked.",
       "parameter_defaults": {
+        "dly_time_l": "300",
+        "dly_time_r": "300",
+        "echo_time_l": "300",
+        "echo_time_r": "300",
+        "delay_feedback": "+0",
+        "flange_feedback": "-35",
+        "lr_lfo_phase": "OUT-OF-PHASE",
         "bus1_mix": "99",
         "bus2_mix": "90",
         "flange_rate": "31",
         "width": "4",
         "flange_center": "1",
-        "flange_feedback": "-35",
         "notch_depth": "-99",
-        "lr_lfo_phase": "OUT-OF-PHASE",
         "sample_hold_rate": "0",
-        "dly_time_l": "300",
-        "dly_time_r": "300",
-        "delay_feedback": "+0",
-        "echo_time_l": "300",
-        "echo_time_r": "300",
         "echo_level": "0",
         "bass_fc": "500",
         "bass_gain": "+0",
@@ -40,14 +40,97 @@
         "min2": "0",
         "max2": "99"
       },
-      "status": "Live LCD defaults observed for all editor fields in existing inventory capture."
+      "status": "20 internal display values imported from the all-ROM consolidated variation array in include/trollfx/rom35_variation_defaults.hpp. Display defaults only; not a live recall transaction, raw firmware value array, or proof of variation initialization compatibility."
+    },
+    "2": {
+      "name": "KEYS FLANGE",
+      "program_identity": "Factory slot 35 program identity recorded as 89 active words, 29,761.895 Hz; shared-program identity across variations not directly checked.",
+      "parameter_defaults": {
+        "dly_time_l": "375",
+        "dly_time_r": "500",
+        "echo_time_l": "1250",
+        "echo_time_r": "1500",
+        "delay_feedback": "+10",
+        "flange_feedback": "-32",
+        "lr_lfo_phase": "OUT-OF-PHASE",
+        "bus1_mix": "98",
+        "bus2_mix": "86",
+        "flange_rate": "33",
+        "width": "9",
+        "flange_center": "4",
+        "notch_depth": "-82",
+        "sample_hold_rate": "0",
+        "echo_level": "24",
+        "bass_fc": "64",
+        "bass_gain": "-3",
+        "treble_fc": "5",
+        "treble_gain": "+0",
+        "eq_trim": "+0"
+      },
+      "status": "20 internal display values imported from the all-ROM consolidated variation array in include/trollfx/rom35_variation_defaults.hpp. Display defaults only; not a live recall transaction, raw firmware value array, or proof of variation initialization compatibility."
+    },
+    "3": {
+      "name": "PSYCHO FLANGE",
+      "program_identity": "Factory slot 35 program identity recorded as 89 active words, 29,761.895 Hz; shared-program identity across variations not directly checked.",
+      "parameter_defaults": {
+        "dly_time_l": "500",
+        "dly_time_r": "750",
+        "echo_time_l": "1250",
+        "echo_time_r": "1500",
+        "delay_feedback": "+18",
+        "flange_feedback": "+74",
+        "lr_lfo_phase": "OUT-OF-PHASE",
+        "bus1_mix": "99",
+        "bus2_mix": "85",
+        "flange_rate": "24",
+        "width": "32",
+        "flange_center": "6",
+        "notch_depth": "0",
+        "sample_hold_rate": "0",
+        "echo_level": "0",
+        "bass_fc": "129",
+        "bass_gain": "-6",
+        "treble_fc": "5",
+        "treble_gain": "+0",
+        "eq_trim": "+0"
+      },
+      "status": "20 internal display values imported from the all-ROM consolidated variation array in include/trollfx/rom35_variation_defaults.hpp. Display defaults only; not a live recall transaction, raw firmware value array, or proof of variation initialization compatibility."
+    },
+    "4": {
+      "name": "SAMPLE AND HOLD",
+      "program_identity": "Factory slot 35 program identity recorded as 89 active words, 29,761.895 Hz; shared-program identity across variations not directly checked.",
+      "parameter_defaults": {
+        "dly_time_l": "500",
+        "dly_time_r": "750",
+        "echo_time_l": "1250",
+        "echo_time_r": "1500",
+        "delay_feedback": "+10",
+        "flange_feedback": "+99",
+        "lr_lfo_phase": "OUT-OF-PHASE",
+        "bus1_mix": "99",
+        "bus2_mix": "50",
+        "flange_rate": "61",
+        "width": "20",
+        "flange_center": "1",
+        "notch_depth": "23",
+        "sample_hold_rate": "79",
+        "echo_level": "50",
+        "bass_fc": "129",
+        "bass_gain": "-6",
+        "treble_fc": "5",
+        "treble_gain": "+0",
+        "eq_trim": "+0"
+      },
+      "status": "20 internal display values imported from the all-ROM consolidated variation array in include/trollfx/rom35_variation_defaults.hpp. Display defaults only; not a live recall transaction, raw firmware value array, or proof of variation initialization compatibility."
     }
   },
-  "unrecovered_variations": {
-    "2": "KEYS FLANGE",
-    "3": "PSYCHO FLANGE",
-    "4": "SAMPLE AND HOLD"
-  },
-  "unresolved": "No local captures found for recalling variations 2-4. Their defaults, ordered initialization writes, program identity, memory configuration, and routing differences are not established.",
-  "edit_buffer_policy": "Manual/schema says each variation is individually editable; independent-buffer compatibility is supported by manual description, but firmware recall behavior was not captured."
+  "unrecovered_variations": {},
+  "unresolved": "All four 20-field internal display arrays are available from the all-ROM consolidation. Raw firmware state, ordered initialization writes, variation recall buffer behavior, program/memory identity across variations, physical routing differences, and modulation fields for variations 2-4 remain unresolved.",
+  "edit_buffer_policy": "Manual/schema says each variation is individually editable; independent-buffer compatibility is supported by manual description, but firmware recall behavior was not captured.",
+  "variation_array_provenance": {
+    "source": "include/trollfx/rom35_variation_defaults.hpp at upstream commit 47c6fd9 (consolidated all-ROM research branch)",
+    "scope": "20 internal fields x 4 variations",
+    "capture_status": "display defaults recovered; no variation-specific initialization capture",
+    "external_modulation_fields": "Only variation 1 assignments remain in existing live editor inventory; variation 2-4 modulation assignments are not included in the consolidated array."
+  }
 }

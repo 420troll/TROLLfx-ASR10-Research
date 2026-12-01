@@ -1592,6 +1592,25 @@
       },
       "other_channel_confirmation": "Existing independent one-step observations show all four controls (DLY L/R and ECHO L/R) use selector 07 and their assigned GPRs 0x34/0x47/0x4A/0x4B; each observed 300 to 301 ms transition is 0x233100 to 0x234F00. The 0/1500 endpoints have only been directly checked on DLY TIME L.",
       "status": "Numerical arithmetic strongly confirmed over widely separated values for DLY TIME L; shared handler identity and +1 ms slope observed on all four channels. Full endpoint and RAM-limit confirmation for each channel remains open."
+    },
+    "flange_rate": {
+      "handler": "0xFFF97A0A",
+      "selector": "0x09",
+      "display_change": {
+        "from": 31,
+        "to": 32,
+        "direction": "up"
+      },
+      "ordered_register_group": [
+        {
+          "gpr": "0x90",
+          "old_hex": "0x000145",
+          "new_hex": "0x00015D",
+          "delta_hex": "0x18"
+        }
+      ],
+      "repeatability": "The same 31\u219232 transition and GPR 0x90 result were observed twice in the ROM-35 rate probe.",
+      "status": "Exact finite difference confirmed. The full 0..99 formula and endpoints remain unresolved; do not extrapolate a linear law from this one step."
     }
   }
 }
