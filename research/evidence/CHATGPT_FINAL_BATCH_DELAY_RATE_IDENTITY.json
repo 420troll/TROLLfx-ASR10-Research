@@ -1,0 +1,1213 @@
+{
+  "schema": "trollfx-final-batch-delay-rate-identity-audit-v1",
+  "source_ref": "496c0dc",
+  "identity": {
+    "catalog": "docs/ASR10_ROM_EFFECT_CATALOG.json",
+    "manifest": "docs/FACTORY_EFFECT_INITIALIZATION_MANIFEST.json",
+    "findings": "ROM02 direct initializer manifest identifies 60 active instructions, conflicting with catalog 89. ROM03 catalog explicitly notes active program matches independent ROM02 replay; not proof ROOM runs at 44.1 kHz. ROM03/04 delay slope 30, ROM02/05 slope44. Clock rates remain asset-dependent; do not assign by stale catalog. ROM05 actual END index unverified."
+  },
+  "equation": "word24=((display_ms*slope+offset)&65535)<<8; selector07 slope30, selector18 slope44; offsets effective, no extra +1",
+  "summary": {
+    "register_observations": 32,
+    "matched": 32,
+    "bindings": 12,
+    "feedback": 8,
+    "feedback_matches": 8,
+    "mix_pairs": 22
+  },
+  "delay_bindings": [
+    {
+      "rom": 2,
+      "gpr": "0x10",
+      "slope": 44,
+      "offset": 18176,
+      "points": [
+        {
+          "rom": 2,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x18",
+          "ms": 1,
+          "actual": 4664320,
+          "predicted": 4664320,
+          "dsp_pc": "0x10"
+        },
+        {
+          "rom": 2,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=0",
+          "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x18",
+          "ms": 0,
+          "actual": 4653056,
+          "predicted": 4653056,
+          "dsp_pc": "0x10"
+        }
+      ]
+    },
+    {
+      "rom": 2,
+      "gpr": "0x13",
+      "slope": 44,
+      "offset": 33178,
+      "points": [
+        {
+          "rom": 2,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x18",
+          "ms": 1,
+          "actual": 8504832,
+          "predicted": 8504832,
+          "dsp_pc": "0x13"
+        },
+        {
+          "rom": 2,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=0",
+          "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x18",
+          "ms": 0,
+          "actual": 8493568,
+          "predicted": 8493568,
+          "dsp_pc": "0x13"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "gpr": "0x01",
+      "slope": 30,
+      "offset": 5669,
+      "points": [
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=2",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x07",
+          "ms": 2,
+          "actual": 1466624,
+          "predicted": 1466624,
+          "dsp_pc": "0x01"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x07",
+          "ms": 1,
+          "actual": 1458944,
+          "predicted": 1458944,
+          "dsp_pc": "0x01"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=2",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x07",
+          "ms": 2,
+          "actual": 1466624,
+          "predicted": 1466624,
+          "dsp_pc": "0x01"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x07",
+          "ms": 1,
+          "actual": 1458944,
+          "predicted": 1458944,
+          "dsp_pc": "0x01"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=2",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x07",
+          "ms": 2,
+          "actual": 1466624,
+          "predicted": 1466624,
+          "dsp_pc": "0x01"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x07",
+          "ms": 1,
+          "actual": 1458944,
+          "predicted": 1458944,
+          "dsp_pc": "0x01"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "gpr": "0x08",
+      "slope": 30,
+      "offset": 20671,
+      "points": [
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=2",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x07",
+          "ms": 2,
+          "actual": 5307136,
+          "predicted": 5307136,
+          "dsp_pc": "0x08"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x07",
+          "ms": 1,
+          "actual": 5299456,
+          "predicted": 5299456,
+          "dsp_pc": "0x08"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=2",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x07",
+          "ms": 2,
+          "actual": 5307136,
+          "predicted": 5307136,
+          "dsp_pc": "0x08"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x07",
+          "ms": 1,
+          "actual": 5299456,
+          "predicted": 5299456,
+          "dsp_pc": "0x08"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=2",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 21,
+          "dispatch": 34,
+          "selector": "0x07",
+          "ms": 2,
+          "actual": 5307136,
+          "predicted": 5307136,
+          "dsp_pc": "0x08"
+        },
+        {
+          "rom": 3,
+          "label": "PRE-DELAY TIME",
+          "panel": "PRE-DELAY TIME=1",
+          "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+          "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+          "transaction": 22,
+          "dispatch": 35,
+          "selector": "0x07",
+          "ms": 1,
+          "actual": 5299456,
+          "predicted": 5299456,
+          "dsp_pc": "0x08"
+        }
+      ]
+    },
+    {
+      "rom": 4,
+      "gpr": "0x0b",
+      "slope": 30,
+      "offset": 1,
+      "points": [
+        {
+          "rom": 4,
+          "label": "BS1 TIME L",
+          "panel": "BS1 TIME L=351  R=700",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 5,
+          "dispatch": 13,
+          "selector": "0x07",
+          "ms": 351,
+          "actual": 2695936,
+          "predicted": 2695936,
+          "dsp_pc": "0x0b"
+        },
+        {
+          "rom": 4,
+          "label": "BS1 TIME L",
+          "panel": "BS1 TIME L=350  R=700",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 6,
+          "dispatch": 14,
+          "selector": "0x07",
+          "ms": 350,
+          "actual": 2688256,
+          "predicted": 2688256,
+          "dsp_pc": "0x0b"
+        }
+      ]
+    },
+    {
+      "rom": 4,
+      "gpr": "0x0c",
+      "slope": 30,
+      "offset": 1,
+      "points": [
+        {
+          "rom": 4,
+          "label": "R",
+          "panel": "BS1 TIME L=350  R=701",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 7,
+          "dispatch": 15,
+          "selector": "0x07",
+          "ms": 701,
+          "actual": 5383936,
+          "predicted": 5383936,
+          "dsp_pc": "0x0c"
+        },
+        {
+          "rom": 4,
+          "label": "R",
+          "panel": "BS1 TIME L=350  R=700",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 8,
+          "dispatch": 16,
+          "selector": "0x07",
+          "ms": 700,
+          "actual": 5376256,
+          "predicted": 5376256,
+          "dsp_pc": "0x0c"
+        }
+      ]
+    },
+    {
+      "rom": 4,
+      "gpr": "0x0f",
+      "slope": 30,
+      "offset": 60002,
+      "points": [
+        {
+          "rom": 4,
+          "label": "BS2 TIME L",
+          "panel": "BS2 TIME L=51   R=60",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 13,
+          "dispatch": 21,
+          "selector": "0x07",
+          "ms": 51,
+          "actual": 15752192,
+          "predicted": 15752192,
+          "dsp_pc": "0x0f"
+        },
+        {
+          "rom": 4,
+          "label": "BS2 TIME L",
+          "panel": "BS2 TIME L=50   R=60",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 14,
+          "dispatch": 22,
+          "selector": "0x07",
+          "ms": 50,
+          "actual": 15744512,
+          "predicted": 15744512,
+          "dsp_pc": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 4,
+      "gpr": "0x10",
+      "slope": 30,
+      "offset": 60002,
+      "points": [
+        {
+          "rom": 4,
+          "label": "R",
+          "panel": "BS2 TIME L=50   R=61",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 15,
+          "dispatch": 23,
+          "selector": "0x07",
+          "ms": 61,
+          "actual": 15828992,
+          "predicted": 15828992,
+          "dsp_pc": "0x10"
+        },
+        {
+          "rom": 4,
+          "label": "R",
+          "panel": "BS2 TIME L=50   R=60",
+          "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+          "transaction": 16,
+          "dispatch": 24,
+          "selector": "0x07",
+          "ms": 60,
+          "actual": 15821312,
+          "predicted": 15821312,
+          "dsp_pc": "0x10"
+        }
+      ]
+    },
+    {
+      "rom": 5,
+      "gpr": "0x0b",
+      "slope": 44,
+      "offset": 1,
+      "points": [
+        {
+          "rom": 5,
+          "label": "BS1 TIME L",
+          "panel": "BS1 TIME L=351  R=700",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 5,
+          "dispatch": 13,
+          "selector": "0x18",
+          "ms": 351,
+          "actual": 3953920,
+          "predicted": 3953920,
+          "dsp_pc": "0x0b"
+        },
+        {
+          "rom": 5,
+          "label": "BS1 TIME L",
+          "panel": "BS1 TIME L=350  R=700",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 6,
+          "dispatch": 14,
+          "selector": "0x18",
+          "ms": 350,
+          "actual": 3942656,
+          "predicted": 3942656,
+          "dsp_pc": "0x0b"
+        }
+      ]
+    },
+    {
+      "rom": 5,
+      "gpr": "0x0c",
+      "slope": 44,
+      "offset": 1,
+      "points": [
+        {
+          "rom": 5,
+          "label": "R",
+          "panel": "BS1 TIME L=350  R=701",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 7,
+          "dispatch": 15,
+          "selector": "0x18",
+          "ms": 701,
+          "actual": 7896320,
+          "predicted": 7896320,
+          "dsp_pc": "0x0c"
+        },
+        {
+          "rom": 5,
+          "label": "R",
+          "panel": "BS1 TIME L=350  R=700",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 8,
+          "dispatch": 16,
+          "selector": "0x18",
+          "ms": 700,
+          "actual": 7885056,
+          "predicted": 7885056,
+          "dsp_pc": "0x0c"
+        }
+      ]
+    },
+    {
+      "rom": 5,
+      "gpr": "0x0f",
+      "slope": 44,
+      "offset": 57202,
+      "points": [
+        {
+          "rom": 5,
+          "label": "BS2 TIME L",
+          "panel": "BS2 TIME L=51   R=60",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 13,
+          "dispatch": 21,
+          "selector": "0x18",
+          "ms": 51,
+          "actual": 15218176,
+          "predicted": 15218176,
+          "dsp_pc": "0x0f"
+        },
+        {
+          "rom": 5,
+          "label": "BS2 TIME L",
+          "panel": "BS2 TIME L=50   R=60",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 14,
+          "dispatch": 22,
+          "selector": "0x18",
+          "ms": 50,
+          "actual": 15206912,
+          "predicted": 15206912,
+          "dsp_pc": "0x0f"
+        }
+      ]
+    },
+    {
+      "rom": 5,
+      "gpr": "0x10",
+      "slope": 44,
+      "offset": 57202,
+      "points": [
+        {
+          "rom": 5,
+          "label": "R",
+          "panel": "BS2 TIME L=50   R=61",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 15,
+          "dispatch": 23,
+          "selector": "0x18",
+          "ms": 61,
+          "actual": 15330816,
+          "predicted": 15330816,
+          "dsp_pc": "0x10"
+        },
+        {
+          "rom": 5,
+          "label": "R",
+          "panel": "BS2 TIME L=50   R=60",
+          "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+          "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+          "transaction": 16,
+          "dispatch": 24,
+          "selector": "0x18",
+          "ms": 60,
+          "actual": 15319552,
+          "predicted": 15319552,
+          "dsp_pc": "0x10"
+        }
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "rom": 4,
+      "label": "BUS1 FEEDBACK",
+      "panel": "BUS1 FEEDBACK=20",
+      "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 11,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x06",
+          "value": 15066598,
+          "use": "0x06"
+        }
+      ],
+      "raw_inferred": 26,
+      "display_candidate": 20,
+      "match": true
+    },
+    {
+      "rom": 4,
+      "label": "BUS1 FEEDBACK",
+      "panel": "BUS1 FEEDBACK=19",
+      "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 12,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x06",
+          "value": 15132391,
+          "use": "0x06"
+        }
+      ],
+      "raw_inferred": 25,
+      "display_candidate": 19,
+      "match": true
+    },
+    {
+      "rom": 4,
+      "label": "BUS2 FEEDBACK",
+      "panel": "BUS2 FEEDBACK=26",
+      "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 19,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x07",
+          "value": 14606047,
+          "use": "0x07"
+        }
+      ],
+      "raw_inferred": 33,
+      "display_candidate": 26,
+      "match": true
+    },
+    {
+      "rom": 4,
+      "label": "BUS2 FEEDBACK",
+      "panel": "BUS2 FEEDBACK=25",
+      "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 20,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x07",
+          "value": 14671840,
+          "use": "0x07"
+        }
+      ],
+      "raw_inferred": 32,
+      "display_candidate": 25,
+      "match": true
+    },
+    {
+      "rom": 5,
+      "label": "BUS1 FEEDBACK",
+      "panel": "BUS1 FEEDBACK=20",
+      "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 11,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x06",
+          "value": 15066598,
+          "use": "0x06"
+        }
+      ],
+      "raw_inferred": 26,
+      "display_candidate": 20,
+      "match": true
+    },
+    {
+      "rom": 5,
+      "label": "BUS1 FEEDBACK",
+      "panel": "BUS1 FEEDBACK=19",
+      "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 12,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x06",
+          "value": 15132391,
+          "use": "0x06"
+        }
+      ],
+      "raw_inferred": 25,
+      "display_candidate": 19,
+      "match": true
+    },
+    {
+      "rom": 5,
+      "label": "BUS2 FEEDBACK",
+      "panel": "BUS2 FEEDBACK=26",
+      "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+      "transaction": 11,
+      "dispatch": 19,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x07",
+          "value": 14606047,
+          "use": "0x07"
+        }
+      ],
+      "raw_inferred": 33,
+      "display_candidate": 26,
+      "match": true
+    },
+    {
+      "rom": 5,
+      "label": "BUS2 FEEDBACK",
+      "panel": "BUS2 FEEDBACK=25",
+      "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+      "transaction": 12,
+      "dispatch": 20,
+      "selector": "0x19",
+      "w": [
+        {
+          "reg": "0x07",
+          "value": 14671840,
+          "use": "0x07"
+        }
+      ],
+      "raw_inferred": 32,
+      "display_candidate": 25,
+      "match": true
+    }
+  ],
+  "mix_pairs": [
+    {
+      "rom": 2,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=26",
+      "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 16,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 3604480,
+          "use": "0x08"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 2,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=25",
+      "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 17,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 3473408,
+          "use": "0x08"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 2,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=1",
+      "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 18,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 103680,
+          "use": "0x09"
+        },
+        {
+          "reg": "0x79",
+          "value": 8387584,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 2,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=0",
+      "source_blob": "dc473e5cf60cdf54e92ae2b492bae0f617ed24c3",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-02/slot-02-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 19,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 0,
+          "use": "0x09"
+        },
+        {
+          "reg": "0x79",
+          "value": 8388352,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=40",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 16,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 6029312,
+          "use": "0x05"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=39",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 17,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 5898240,
+          "use": "0x05"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=1",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 18,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 103680,
+          "use": "0x06"
+        },
+        {
+          "reg": "0x79",
+          "value": 8387584,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=0",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v2/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 19,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 0,
+          "use": "0x06"
+        },
+        {
+          "reg": "0x79",
+          "value": 8388352,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=40",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 16,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 6029312,
+          "use": "0x05"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=39",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 17,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 5898240,
+          "use": "0x05"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=1",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 18,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 103680,
+          "use": "0x06"
+        },
+        {
+          "reg": "0x79",
+          "value": 8387584,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=0",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v3/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 19,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 0,
+          "use": "0x06"
+        },
+        {
+          "reg": "0x79",
+          "value": 8388352,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=40",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 3,
+      "dispatch": 16,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 6029312,
+          "use": "0x05"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS2",
+      "panel": "REVERB MIX BUS2=39",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 4,
+      "dispatch": 17,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 5898240,
+          "use": "0x05"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=1",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 5,
+      "dispatch": 18,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 103680,
+          "use": "0x06"
+        },
+        {
+          "reg": "0x79",
+          "value": 8387584,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 3,
+      "label": "REVERB MIX BUS3",
+      "panel": "REVERB MIX BUS3=0",
+      "source_blob": "ebd0a21aa26d7bfaeb4833a7b9c6fc86cde561e4",
+      "capture": "asr10-resumable-discovery-20261127/room-v4/slot-03/slot-03-variation-1-transactions.json",
+      "transaction": 6,
+      "dispatch": 19,
+      "selector": "0x0f",
+      "w": [
+        {
+          "reg": "0x78",
+          "value": 0,
+          "use": "0x06"
+        },
+        {
+          "reg": "0x79",
+          "value": 8388352,
+          "use": "0x03"
+        }
+      ]
+    },
+    {
+      "rom": 4,
+      "label": "BUS1 DELAY MIX",
+      "panel": "BUS1 DELAY MIX=25",
+      "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 10,
+      "selector": "0x02",
+      "w": [
+        {
+          "reg": "0x7c",
+          "value": 3473408,
+          "use": "0x04"
+        },
+        {
+          "reg": "0x7d",
+          "value": 8388352,
+          "use": "0x01"
+        }
+      ]
+    },
+    {
+      "rom": 4,
+      "label": "BUS2 DELAY MIX",
+      "panel": "BUS2 DELAY MIX=24",
+      "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 17,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 3375104,
+          "use": "0x03"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 4,
+      "label": "BUS2 DELAY MIX",
+      "panel": "BUS2 DELAY MIX=23",
+      "source_blob": "1b62bd3dba780ebb294147c84e5ceca3f1a0da2f",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-04/slot-04-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 18,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 3276800,
+          "use": "0x03"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 5,
+      "label": "BUS1 DELAY MIX",
+      "panel": "BUS1 DELAY MIX=25",
+      "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+      "transaction": 2,
+      "dispatch": 10,
+      "selector": "0x02",
+      "w": [
+        {
+          "reg": "0x7c",
+          "value": 3473408,
+          "use": "0x04"
+        },
+        {
+          "reg": "0x7d",
+          "value": 8388352,
+          "use": "0x01"
+        }
+      ]
+    },
+    {
+      "rom": 5,
+      "label": "BUS2 DELAY MIX",
+      "panel": "BUS2 DELAY MIX=24",
+      "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+      "transaction": 9,
+      "dispatch": 17,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 3375104,
+          "use": "0x03"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    },
+    {
+      "rom": 5,
+      "label": "BUS2 DELAY MIX",
+      "panel": "BUS2 DELAY MIX=23",
+      "source_blob": "d27254e9c858bf1c832fa19107162a1d3efa945e",
+      "capture": "asr10-resumable-discovery-20261127/batch-a-v1/slot-05/slot-05-variation-1-transactions.json",
+      "transaction": 10,
+      "dispatch": 18,
+      "selector": "0x0e",
+      "w": [
+        {
+          "reg": "0x7a",
+          "value": 3276800,
+          "use": "0x03"
+        },
+        {
+          "reg": "0x7b",
+          "value": 8388352,
+          "use": "0x02"
+        }
+      ]
+    }
+  ],
+  "limits": "ROM02 missing factory defaults. ROM04 catalog 2000ms, ROM05 catalog 1300ms conflicts with earlier user manual 2000ms; do not extend unverified bounds. BUS2 150ms per earlier user manual, physical partition/wrap unresolved. Local asset inspection needed for END index, DSP cadence, memory region, ROM02 variations. No production edits."
+}
