@@ -46,14 +46,14 @@ inline bool eight_rate(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     // Eight voice multipliers are calibrated at v=5; v=6 uses exact group.
     constexpr unsigned a[8]={828,1306,870,974,1189,1219,1365,1059};
     constexpr unsigned b[8]={892,1407,937,1049,1280,1312,1470,1141};
-    for(unsigned i=0;i<8;++i)w[i]={0x90+i,v==6?b[i]:(a[i]*kRate[unsigned(v+19)]+97u)/194u};
+    for(unsigned i=0;i<8;++i)w[i]={static_cast<std::uint8_t>(0x90+i),v==6?b[i]:(a[i]*kRate[unsigned(v+19)]+97u)/194u};
     n=8;return true;
 }
 inline bool quality(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,6,0,1))return false;
     constexpr unsigned regs[6]={0x04,0x07,0x0a,0xa0,0x61,0x64};
     constexpr unsigned words[2][6]={{0x0667de,0x0667de,0x002f1f,0x7fffee,0x044446,0x044446},{0x03cfe1,0x03cfe1,0x004f40,0x7fffcf,0x028978,0x028978}};
-    for(unsigned i=0;i<6;++i)w[i]={regs[i],words[v][i]};n=6;return true;
+    for(unsigned i=0;i<6;++i)w[i]={static_cast<std::uint8_t>(regs[i]),words[v][i]};n=6;return true;
 }
 template<unsigned Gpr,bool Ddl>
 inline bool pitch_candidate(int semi,int fine,Write* w,std::size_t cap,std::size_t& n) noexcept {
@@ -131,7 +131,7 @@ inline constexpr std::array<FactoryMappedParameter,9> kMappings{{
     {"speaker","Spkr Gain","",0,99,31,nullptr,0,&encode_speaker},
     {"filter","Dist Filt","",0,99,89,nullptr,0,&encode_filter}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"VAR=1 ROTORY OVERDRIVE","VAR=2 CLEAN 122","VAR=3 PRESSURE SWITCH","VAR=4 PATCH SEL SWITCH"}};
+inline constexpr std::array<const char*,4> kVariationNames{{"ROTORY OVERDRIVE","CLEAN 122","PRESSURE SWITCH","PATCH SEL SWITCH"}};
 inline constexpr std::array<std::array<int,9>,4> kVariationDefaults{{
     {{25,25,25,25,25,25,50,31,89}},
     {{25,25,25,25,25,50,0,68,50}},
