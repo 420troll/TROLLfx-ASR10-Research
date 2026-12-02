@@ -10,6 +10,10 @@
 #include "trollfx/factory_program_controller.hpp"
 #include "FactoryPackageProvider.h"
 #include "FactoryMappedParameters.hpp"
+#if defined(TROLLFX_PC_EXPERIMENTAL10)
+#include "trollfx/fx_unit_editor_model.hpp"
+#include <string>
+#endif
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -23,7 +27,9 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using generated_factory_mapping::kMappings;
 constexpr ParamID kMix=0, kBypass=1, kMappedBase=2;
-#if defined(TROLLFX_PC_FINAL_FILTER)
+#if defined(TROLLFX_PC_EXPERIMENTAL10)
+constexpr double kDefaultMix=35.0;
+#elif defined(TROLLFX_PC_FINAL_FILTER)
 constexpr double kDefaultMix=generated_factory_mapping::kRevisionMixDefault;
 #elif defined(TROLLFX_PC_BATCH06)
 constexpr double kDefaultMix=generated_factory_mapping::kFinalMixDefault;
@@ -112,7 +118,12 @@ public:
                 parameters.addParameter(p); continue;
             }
             String128 label{},units{};
+            #if defined(TROLLFX_PC_EXPERIMENTAL10)
+            const auto full=trollfx::es5510::fx_unit::editor::display_label(generated_factory_mapping::kSlot,m);
+            UString(label,128).fromAscii(full.c_str());
+#else
             UString(label,128).fromAscii(m.label.data());
+#endif
             UString(units,128).fromAscii(m.units.data());
             auto* p=new RangeParameter(label,kMappedBase+static_cast<ParamID>(i),
                 m.units.empty()?nullptr:units,m.minimum,m.maximum,m.default_value,
@@ -128,6 +139,9 @@ public:
             const char name[]={'S','E','R',char('0'+port),0};
             UString(label,128).fromAscii(name);route->appendString(label);
         }
+#if defined(TROLLFX_PC_EXPERIMENTAL10)
+        if constexpr(kInputPorts.size()>1)route->appendString(STR16("All inputs (split)"));
+#endif
         parameters.addParameter(route);
         }
         auto* variation=new StringListParameter(STR16("Var"),kVariation,nullptr,
@@ -137,15 +151,18 @@ public:
         }
         parameters.addParameter(variation);
         provider_.reset(new FactoryPackageProvider(make_factory_provider()));
-        if(!provider_->package() || !controller_.prepare(*provider_->package(),48000.0)) return kResultFalse;
+        if(!provider_->package() || !prepareController(48000.0)) return kResultFalse;
         applyAll();
         return kResultOk;
     }
     tresult PLUGIN_API setupProcessing(ProcessSetup& setup) SMTG_OVERRIDE {
         if(!provider_ || !provider_->package() ||
-            !controller_.prepare(*provider_->package(),setup.sampleRate)) return kResultFalse;
-        latency_=static_cast<uint32>(std::ceil(setup.sampleRate /
-            provider_->package()->descriptor.factory_reference_rate_hz)+1.0);
+            !prepareController(setup.sampleRate)) return kResultFalse;
+        double engineRate=provider_->package()->descriptor.factory_reference_rate_hz;
+#if defined(TROLLFX_PC_EXPERIMENTAL10)
+        if constexpr(generated_factory_mapping::kSlot==1)engineRate=48000.0;
+#endif
+        latency_=static_cast<uint32>(std::ceil(setup.sampleRate / engineRate)+1.0);
         applyAll();
         return SingleComponentEffect::setupProcessing(setup);
     }
@@ -223,6 +240,13 @@ public:
     }
     REFCOUNT_METHODS(SingleComponentEffect)
 private:
+    bool prepareController(double rate) {
+#if defined(TROLLFX_PC_EXPERIMENTAL10)
+        if constexpr(generated_factory_mapping::kSlot==1)
+            return controller_.prepareHallCompatibility(*provider_->package(),rate);
+#endif
+        return controller_.prepare(*provider_->package(),rate);
+    }
     void recallVariation(ParamValue v) noexcept {
         const auto count=generated_factory_mapping::kVariationNames.size();
         const auto next=static_cast<std::size_t>(std::llround(std::clamp(v,0.0,1.0)*double(count-1)));
@@ -251,7 +275,17 @@ private:
         if(id==kMix) controller_.setMix(static_cast<float>(v*100.0));
         else if(id==kBypass) bypass_=v>=0.5;
         else if(!kSplitInput && id==kInputRoute) {
+            #if defined(TROLLFX_PC_EXPERIMENTAL10)
+            constexpr auto last=kInputPorts.size()+(kInputPorts.size()>1?1:0);
+            const auto selected=static_cast<std::size_t>(std::llround(v*last));
+            if(selected>kInputPorts.size()){
+                for(std::size_t i=0;i<kInputPorts.size();++i)
+                    controller_.setInputBusLevel(i,100/int(kInputPorts.size()));
+                return;
+            }
+#else
             const auto selected=static_cast<std::size_t>(std::llround(v*kInputPorts.size()));
+#endif
             const auto port=selected==0 && provider_ && provider_->package()
                 ? provider_->package()->descriptor.routing.input_port
                 : selected>0 ? kInputPorts[selected-1] : kInputPorts[0];
