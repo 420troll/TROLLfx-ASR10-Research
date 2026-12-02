@@ -28,7 +28,7 @@ In the observed branch, the target word is below `4000`, so the routine subtract
 In instruction terms, for this branch:
 
 ```text
-step = 0x00A0 - unsigned_byte(A5 + 7)
+step = (0x00A0 - unsigned_byte(A5 + 7)) mod 256
 candidate = state - step                 // target word < 0x4000
 next_state = clamp(candidate, 0x0104, 0x6000)
 ```
