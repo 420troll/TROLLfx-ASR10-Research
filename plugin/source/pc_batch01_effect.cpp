@@ -23,7 +23,9 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using generated_factory_mapping::kMappings;
 constexpr ParamID kMix=0, kBypass=1, kMappedBase=2;
-#if defined(TROLLFX_PC_BATCH06)
+#if defined(TROLLFX_PC_FINAL_FILTER)
+constexpr double kDefaultMix=generated_factory_mapping::kRevisionMixDefault;
+#elif defined(TROLLFX_PC_BATCH06)
 constexpr double kDefaultMix=generated_factory_mapping::kFinalMixDefault;
 #elif defined(TROLLFX_PC_BATCH04)
 constexpr double kDefaultMix=100.0;
@@ -38,6 +40,35 @@ constexpr int32 kCount=static_cast<int32>(kVariation+1);
 using generated_factory_mapping::kInputPorts;
 constexpr int32 kStateMagic=generated_factory_mapping::kStateMagic;
 const FUID kUID(0x8D21B964,0x7C054F62,generated_factory_mapping::kUidPart3,generated_factory_mapping::kUidPart4);
+
+// Preserve native Hz values; only the new versioned guitar UI uses ordinal choices.
+inline bool discreteGuitar(const trollfx::es5510::FactoryMappedParameter& m) noexcept {
+#if defined(TROLLFX_PC_FINAL_FILTER)
+    return generated_factory_mapping::kGuitarDiscrete&&m.id=="lowpass";
+#else
+    (void)m;return false;
+#endif
+}
+inline double nativeNormalized(const trollfx::es5510::FactoryMappedParameter& m,int value) noexcept {
+#if defined(TROLLFX_PC_FINAL_FILTER)
+    if(discreteGuitar(m)){
+        const auto& hz=trollfx::es5510::filter_revision::kGuitarCutoffHz;
+        std::size_t best=0;
+        for(std::size_t i=1;i<hz.size();++i)if(std::abs(value-hz[i])<std::abs(value-hz[best]))best=i;
+        return double(best)/double(hz.size()-1);
+    }
+#endif
+    return double(value-m.minimum)/double(m.maximum-m.minimum);
+}
+inline int nativeValue(const trollfx::es5510::FactoryMappedParameter& m,double normalized) noexcept {
+#if defined(TROLLFX_PC_FINAL_FILTER)
+    if(discreteGuitar(m)){
+        const auto& hz=trollfx::es5510::filter_revision::kGuitarCutoffHz;
+        return hz[std::size_t(std::llround(std::clamp(normalized,0.0,1.0)*double(hz.size()-1)))];
+    }
+#endif
+    return int(std::llround(m.minimum+normalized*(m.maximum-m.minimum)));
+}
 
 class FactoryPreviewEffect final : public SingleComponentEffect {
 public:
@@ -56,6 +87,15 @@ public:
             ParameterInfo::kCanAutomate|ParameterInfo::kIsBypass,kBypass);
         for(std::size_t i=0;i<kMappings.size();++i) {
             const auto& m=kMappings[i];
+#if defined(TROLLFX_PC_FINAL_FILTER)
+            if(discreteGuitar(m)){
+                auto* p=new StringListParameter(STR16("Low Pass"),kMappedBase+static_cast<ParamID>(i),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+                for(const auto* name:trollfx::es5510::filter_revision::kGuitarCutoffLabels){
+                    String128 label{};UString(label,128).fromAscii(name);p->appendString(label);
+                }
+                p->setNormalized(nativeNormalized(m,m.default_value));parameters.addParameter(p);continue;
+            }
+#endif
 #if defined(TROLLFX_PC_BATCH04)
             if(m.id=="ratio") {
                 auto* p=new StringListParameter(STR16("Ratio"),kMappedBase+static_cast<ParamID>(i),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
@@ -166,7 +206,7 @@ public:
         values[kBypass]=0.0;
         for(std::size_t i=0;i<kMappings.size();++i) {
             const auto& m=kMappings[i];
-            values[kMappedBase+i]=double(m.default_value-m.minimum)/double(m.maximum-m.minimum);
+            values[kMappedBase+i]=nativeNormalized(m,m.default_value);
         }
         for(int32 i=0;i<count;++i) {
             auto& v=values[i];
@@ -190,7 +230,7 @@ private:
             const auto& m=kMappings[i];
             const auto value=generated_factory_mapping::variationDefault(next,m.id);
             const auto id=kMappedBase+static_cast<ParamID>(i);
-            const auto normalized=double(value-m.minimum)/double(m.maximum-m.minimum);
+            const auto normalized=nativeNormalized(m,value);
             setParamNormalized(id,normalized);
             controller_.setParameter(m.id,value);
         }
@@ -220,8 +260,7 @@ private:
         }
         else if(id>=kMappedBase && id<kMappedEnd) {
             const auto& m=kMappings[id-kMappedBase];
-            controller_.setParameter(m.id,static_cast<int32>(std::llround(
-                m.minimum+v*(m.maximum-m.minimum))));
+            controller_.setParameter(m.id,nativeValue(m,v));
         }
     }
     void applyAll() noexcept {
