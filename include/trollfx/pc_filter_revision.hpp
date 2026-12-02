@@ -34,19 +34,30 @@ inline bool guitar_lowpass(int hz,Write* w,std::size_t cap,std::size_t& n) noexc
     n=8;return true;
 }
 struct PoleAnchor {int hz;std::uint32_t word;};
-// The final 8000 Hz word is ROM46 initialization inference, not an isolated
-// ROM47 edit. Preserve the full 24-bit pattern, including the sign bit.
-inline constexpr std::array<PoleAnchor,7> kDetectorHp{{{4,8222u},{5,9777u},{210,364274u},{250,431454u},{850,1371094u},{1000,1607274u},{8000,8884625u}}};
-template<unsigned R>
-inline bool detector_highpass(int hz,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(!domain(hz,w,cap,n,1,4,8000))return false;
-    for(std::size_t i=1;i<kDetectorHp.size();++i){
-        const auto a=kDetectorHp[i-1],b=kDetectorHp[i];
+// Observed display-correlated words from a5a8de7. Interpolation is provisional;
+// unsigned 24-bit patterns retain the original high-frequency sign bit.
+inline constexpr std::array<PoleAnchor,10> kDetectorHp{{{4,0x201eu},{5,0x2631u},{210,0x58ef2u},{250,0x6955eu},{600,0xf2337u},{700,0x11cfc2u},{850,0x14ebd6u},{1000,0x18866au},{6725,0x76580fu},{8000,0x879191u}}};
+// 100 Hz is a nominal one-pole extrapolation, not a recovered original word.
+inline constexpr std::array<PoleAnchor,5> kDetectorLp{{{100,0x2a58au},{1400,0x20d48au},{1700,0x25ec9au},{13000,0x69aeefu},{15000,0x6a09e5u}}};
+template<unsigned R,std::size_t N>
+inline bool detector_pole(int hz,Write* w,std::size_t cap,std::size_t& n,
+    const std::array<PoleAnchor,N>& table) noexcept {
+    if(!domain(hz,w,cap,n,1,table.front().hz,table.back().hz))return false;
+    for(std::size_t i=1;i<table.size();++i){
+        const auto a=table[i-1],b=table[i];
         if(hz<=b.hz){
-            const auto c=a.word+std::uint32_t((std::uint64_t(b.word-a.word)*unsigned(hz-a.hz))/unsigned(b.hz-a.hz));
-            w[0]={R,c};n=1;return true;
+            const auto c=std::int64_t(a.word)+(std::int64_t(b.word)-a.word)*(hz-a.hz)/(b.hz-a.hz);
+            w[0]={R,std::uint32_t(c)&0xffffffu};n=1;return true;
         }
     }
     return false;
+}
+template<unsigned R>
+inline bool detector_highpass(int hz,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    return detector_pole<R>(hz,w,cap,n,kDetectorHp);
+}
+template<unsigned R>
+inline bool detector_lowpass(int hz,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    return detector_pole<R>(hz,w,cap,n,kDetectorLp);
 }
 } // namespace trollfx::es5510::filter_revision
