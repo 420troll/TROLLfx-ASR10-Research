@@ -1,0 +1,51 @@
+{
+  "schema": "ar-dsp-lab-v01-comparator-validation",
+  "synthetic_controlled_fixtures": true,
+  "cases": {
+    "identical": {
+      "exit_code": 0,
+      "stdout": {
+        "match": true,
+        "matched_events": 6
+      },
+      "stderr": ""
+    },
+    "changed_ordered_write": {
+      "exit_code": 1,
+      "stdout": {
+        "match": false,
+        "matched_events": 3,
+        "reference": [
+          "RW",
+          "12",
+          "03",
+          "089",
+          "00abcd"
+        ],
+        "candidate": [
+          "RW",
+          "12",
+          "03",
+          "089",
+          "00abce"
+        ]
+      },
+      "stderr": ""
+    },
+    "truncated_trace": {
+      "exit_code": 1,
+      "stdout": {
+        "match": false,
+        "matched_events": 5,
+        "reference": [
+          "END",
+          "12",
+          "03"
+        ],
+        "candidate": null
+      },
+      "stderr": ""
+    }
+  },
+  "limitation": "Comparator compares recognized I/RQ/RR/RW/W/END records only; it does not validate capture metadata, completeness, or rendered audio."
+}
