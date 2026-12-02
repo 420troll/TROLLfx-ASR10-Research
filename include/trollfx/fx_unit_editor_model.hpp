@@ -6,11 +6,17 @@
 #include <array>
 #include <cmath>
 namespace trollfx::es5510::fx_unit::editor {
+inline constexpr EffectSlot kSlotsRaw[] = {
+#define TROLLFX_COLLECTION_SLOT(slot,name) static_cast<EffectSlot>(slot),
+#include "trollfx/fx_unit_collection_slots.inc"
+#undef TROLLFX_COLLECTION_SLOT
+};
 inline constexpr auto kSlots=[]() constexpr {
-    std::array<EffectSlot,50> slots{};
-    for(unsigned i=0;i<slots.size();++i)slots[i]=static_cast<EffectSlot>(i+1);
+    std::array<EffectSlot,sizeof(kSlotsRaw)/sizeof(kSlotsRaw[0])> slots{};
+    for(unsigned i=0;i<slots.size();++i)slots[i]=kSlotsRaw[i];
     return slots;
 }();
+static_assert(kSlots.size()==25);
 inline constexpr unsigned kWidth=800,kHeight=480,kColumns=4,kRows=3,kPageSize=kColumns*kRows;
 inline constexpr unsigned kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
 constexpr unsigned variation_id(EffectSlot slot) noexcept{return 1000+64*slot;}
