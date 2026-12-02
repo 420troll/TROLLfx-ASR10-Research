@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// 25-effect collection candidate: one original-program engine, selected-effect custom editor.
+// 50-effect collection candidate: one original-program engine, selected-effect custom editor.
 // All asset loading and retired engine destruction are off the audio thread.
 #include "public.sdk/source/vst/vstsinglecomponenteffect.h"
 #include "public.sdk/source/vst/vstparameters.h"
@@ -28,8 +28,8 @@ constexpr unsigned kMaxControls=32;
 constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=unit::editor::kBypass,kActive=unit::editor::kActive,kLoad=unit::editor::kLoad;
 constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
 constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
-constexpr int32 kMagic=0x46582503; // FX25 V0.3
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46582503);
+constexpr int32 kMagic=0x46585010; // FX50 V1.0 candidate
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585010);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -280,6 +280,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit 25 V0.3",0,
-        Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit 50 V1.0 Preview",0,
+        Steinberg::Vst::PlugType::kFx,"1.0.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
