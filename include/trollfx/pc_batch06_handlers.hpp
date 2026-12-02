@@ -927,23 +927,24 @@ namespace rom50 {
 inline bool encode_highpass(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==700){if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x11cfc2u};n=1;return true;}
     if(v==600){if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x0f2337u};n=1;return true;}
-    return batch04::pole<0x67,false,4,8000>(v,w,cap,n);
+    return filter_revision::detector_highpass<0x67>(v,w,cap,n);
 }
 inline bool encode_filter_gain(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==1){if(!domain(v,w,cap,n,1,-48,48))return false;w[0]={0xa0,0x008f00u};n=1;return true;}
     if(v==0){if(!domain(v,w,cap,n,1,-48,48))return false;w[0]={0xa0,0x008000u};n=1;return true;}
     return batch04::db_gain<0xa0,0xff,-48,48>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,2> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,3> kMappings{{
     {"highpass","High Pass","Hz",4,8000,600,nullptr,0,&encode_highpass},
-    {"filter_gain","Filter Gain","dB",-48,48,0,nullptr,0,&encode_filter_gain}
+    {"filter_gain","Filter Gain","dB",-48,48,0,nullptr,0,&encode_filter_gain},
+    {"lowpass","Low Pass","Hz",100,15000,15000,nullptr,0,&filter_revision::detector_lowpass<0x57>}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"EXCITER","SIXTIES CURVE","HYPED CURVE","SERIOUS BOTTOM"}};
-inline constexpr std::array<std::array<int,2>,4> kVariationDefaults{{
-    {{600,0}},
-    {{100,6}},
-    {{210,14}},
-    {{4,37}}
+inline constexpr std::array<std::array<int,3>,4> kVariationDefaults{{
+    {{600,0,15000}},
+    {{100,6,2000}},
+    {{210,14,8000}},
+    {{4,37,100}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
