@@ -74,7 +74,7 @@ public:
             const auto slot=kSlots[i];const auto& d=*unit::find(slot);
             const auto prefix=std::to_string(unsigned(slot))+" ";
             if(d.variation_count>1){
-                String128 title{};UString(title,128).fromAscii((prefix+"Variation").c_str());
+                String128 title{};UString(title,128).fromAscii((prefix+"Preview preset").c_str());
                 auto* v=new StringListParameter(title,varID(slot),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
                 for(unsigned j=0;j<d.variation_count;++j){String128 label{};UString(label,128).fromAscii(d.variation_names[j]);v->appendString(label);}
                 parameters.addParameter(v);
@@ -82,7 +82,7 @@ public:
             for(unsigned j=0;j<d.mapping_count;++j){
                 const auto& m=d.mappings[j];banks_[i].values[j].store(m.default_value);
                 String128 title{},units{};
-                UString(title,128).fromAscii((prefix+std::string(m.label)).c_str());
+                UString(title,128).fromAscii((prefix+unit::editor::display_label(slot,m)).c_str());
                 UString(units,128).fromAscii(std::string(m.units).c_str());
                 if(unit::editor::guitar_cutoff(slot,m)){
                     auto* p=new StringListParameter(title,controlID(slot,j),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
