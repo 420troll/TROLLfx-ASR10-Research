@@ -120,8 +120,8 @@ private:
         const auto slot=unsigned(d.slot);
         const auto title=(slot<10?L"0":L"")+std::to_wstring(slot)+L"  "+wide(d.name)+L"  v";
         text(dc,box(28,42,450,29),title,accent,22,true);
-        const int v=factory_variations_verified(d.slot)?discrete(read(variation_id(d.slot)),unsigned(d.variation_count)):0;
-        text(dc,box(28,72,450,25),factory_variations_verified(d.slot)?L"Variation "+std::to_wstring(v+1)+L"  "+wide(d.variation_names[v])+L"  v":L"Factory variations pending verification",accent,15);
+        const int v=display_presets_available(d.slot)?discrete(read(variation_id(d.slot)),unsigned(d.variation_count)):0;
+        text(dc,box(28,72,450,25),display_presets_available(d.slot)?L"Captured "+std::to_wstring(v+1)+L"  "+wide(d.variation_names[v])+L"  v":L"Factory variations pending verification",accent,15);
         fill(dc,box(500,39,178,66),panel);
         text(dc,box(512,42,154,23),L"MIX  "+std::to_wstring(int(std::lround(read(kMix)*100)))+L"%",light,15,true);
         bar(dc,box(514,80,150,8),read(kMix));
@@ -151,7 +151,7 @@ private:
         const auto p=visible();
         std::array<double,kPageSize+6> next{};
         next[0]=read(kSelect);next[1]=read(kMix);next[2]=read(kBypass);
-        next[3]=read(kActive);next[4]=read(kLoad);next[5]=factory_variations_verified(p.definition->slot)?read(variation_id(p.definition->slot)):0;
+        next[3]=read(kActive);next[4]=read(kLoad);next[5]=display_presets_available(p.definition->slot)?read(variation_id(p.definition->slot)):0;
         for(unsigned i=0;i<p.count();++i)next[6+i]=read(p.id(i));
         if(!snapshotValid_||next!=snapshot_||snapshotPage_!=page_){
             snapshot_=next;snapshotPage_=page_;snapshotValid_=true;
@@ -178,7 +178,7 @@ private:
     }
     void menu(bool variation){
         finish();auto p=visible();const auto& d=*p.definition;
-        if(variation&&!factory_variations_verified(d.slot))return;
+        if(variation&&!display_presets_available(d.slot))return;
         HMENU menu=CreatePopupMenu();if(!menu)return;
         const unsigned count=variation?unsigned(d.variation_count):unsigned(kSlots.size());
         const auto id=variation?variation_id(d.slot):kSelect;
