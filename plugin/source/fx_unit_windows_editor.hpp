@@ -147,6 +147,17 @@ private:
         text(dc,box(568,440,132,32),L"PAGE "+std::to_wstring(page_+1)+L" / "+std::to_wstring(page_count(d)),light,14,true,DT_CENTER);
         button(dc,box(708,440,76,32),L">");
     }
+    void refresh(){
+        const auto p=visible();
+        std::array<double,kPageSize+6> next{};
+        next[0]=read(kSelect);next[1]=read(kMix);next[2]=read(kBypass);
+        next[3]=read(kActive);next[4]=read(kLoad);next[5]=read(variation_id(p.definition->slot));
+        for(unsigned i=0;i<p.count();++i)next[6+i]=read(p.id(i));
+        if(!snapshotValid_||next!=snapshot_||snapshotPage_!=page_){
+            snapshot_=next;snapshotPage_=page_;snapshotValid_=true;
+            InvalidateRect(hwnd_,nullptr,FALSE);
+        }
+    }
     void paint(){
         PAINTSTRUCT ps{};HDC target=BeginPaint(hwnd_,&ps);
         RECT r{};GetClientRect(hwnd_,&r);
@@ -224,15 +235,13 @@ private:
         switch(message){
         case WM_ERASEBKGND:return 1;
         case WM_PAINT:self->paint();return 0;
-        case WM_TIMER:
-            self->visible();
-            InvalidateRect(hwnd,nullptr,FALSE);return 0;
+        case WM_TIMER:self->refresh();return 0;
         case WM_LBUTTONDOWN:self->down(self->logical(raw));return 0;
         case WM_MOUSEMOVE:if(self->dragging_)self->drag(self->logical(raw));return 0;
         case WM_LBUTTONUP:self->finish();return 0;
         case WM_CAPTURECHANGED:self->finish();return 0;
         case WM_MOUSEWHEEL:{POINT p=raw;ScreenToClient(hwnd,&p);self->wheel(self->logical(p),GET_WHEEL_DELTA_WPARAM(wp));return 0;}
-        case WM_NCDESTROY:KillTimer(hwnd,1);SetWindowLongPtrW(hwnd,GWLP_USERDATA,0);self->hwnd_=nullptr;break;
+        case WM_NCDESTROY:self->finish();KillTimer(hwnd,1);SetWindowLongPtrW(hwnd,GWLP_USERDATA,0);self->hwnd_=nullptr;break;
         }
         return DefWindowProcW(hwnd,message,wp,lp);
     }
@@ -245,6 +254,9 @@ private:
     bool dragging_=false;
     ID dragID_=0;
     RECT dragRail_{};
+    std::array<double,kPageSize+6> snapshot_{};
+    unsigned snapshotPage_=0;
+    bool snapshotValid_=false;
 };
 }
 #endif
