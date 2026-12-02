@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate a single batch slot from local validated factory assets."""
 import argparse
+import math
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,7 +17,9 @@ def main():
     slot=args.slot
     expected,title=CATALOG[str(slot)]
     row=next(r for r in parse_index(args.provider_index) if r["slot"]==slot)
-    if row["name"]!=expected or row["active_words"]!=89 or abs(row["rate_hz"]-29761.895)>0.01:
+    if row["name"]!=expected or not 1<=row["active_words"]<=160 or not math.isfinite(row["rate_hz"]) or not 8000<=row["rate_hz"]<=96000:
+        raise ValueError(f"ROM{slot:02d} package identity mismatch")
+    if slot!=50 and (row["active_words"]!=89 or abs(row["rate_hz"]-29761.895)>0.01):
         raise ValueError(f"ROM{slot:02d} package identity mismatch")
     ports=[i for i in range(4) if i!=row["output_port"] and not (row["host_serial"] & (1<<(i+2)))]
     if row["input_port"] not in ports:
@@ -29,7 +32,7 @@ def main():
     if not ports:
         raise ValueError("No validated input serial ports")
     # Dynamics/EQ use the validated factory input only; never fan audio into unknown key ports.
-    if slot >= 43:
+    if 43 <= slot < 50:
         ports = [row["input_port"]]
     split = "true"
     state_magic = f"0x524C0000u|{slot}u"
@@ -41,6 +44,8 @@ def main():
        f'using trollfx::es5510::batch04::kRatioLabels;\n'
        f'inline constexpr char kPluginName[]="{title} V{version}";\n'
        f'inline constexpr bool kSplitInput={split};\n'
+       f'inline constexpr bool kGuitarDiscrete={str(slot in (28,29,30)).lower()};\n'
+       f'inline constexpr double kRevisionMixDefault={35 if slot==50 else 100}.0;\n'
        f'inline constexpr char kPluginVersion[]="{version}.0";\n'
        f'inline constexpr std::uint32_t kStateMagic={state_magic};\n'
        f'inline constexpr std::uint32_t kUidPart3=0xA91E2700u|{slot}u;\n'
