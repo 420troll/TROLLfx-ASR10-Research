@@ -164,8 +164,16 @@ struct FactoryProgramController::Impl {
                     const auto high=lf==parameters[li].applied ? hall_lfd_high :
                         (lf>parameters[li].applied ? hall_v02_maps::kLfdHighUp[row] :
                                                       hall_v02_maps::kLfdHighDown[row]);
+                    // The recovered LF sweep at raw DECAY 52 is bounded to
+                    // signed offsets [-52,+75]. The original decay routine also
+                    // limits its default positive offset to 127-raw. Until other
+                    // raw-decay sweeps are recovered, use the same conservative
+                    // combined 7-bit coefficient bound for the listening pilot.
+                    const int raw=state.hall_decay_raw_code;
+                    const int signed_high=high>=128?int(high)-256:int(high);
+                    const auto bounded=std::clamp(signed_high,-raw,127-raw);
                     const ParameterPoint::RegisterWrite w{0x5b,
-                        ((std::uint32_t(high)&0xffu)<<16)|state.hall_decay_raw_code};
+                        ((std::uint32_t(bounded)&0xffu)<<16)|std::uint32_t(raw)};
                     if (runtime.setRegisterGroup(&w,1,status.processed_dsp_frames)) {
                         write_pending=true;pending_parameter=li;pending_value=lf;
                         pending_generation=runtime.getRealtimeStatus().parameter_write_generation;
