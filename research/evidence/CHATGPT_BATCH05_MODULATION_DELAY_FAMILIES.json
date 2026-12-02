@@ -43,7 +43,7 @@
     },
     "raw_signed_scalar": {
       "captured": 16,
-      "matched": 14,
+      "matched": 16,
       "roms": [
         26,
         37,
@@ -80,7 +80,7 @@
     "width": "ROM26 coefficient 31*display<<8; ROM39/41 display<<13; ROM38 width inferred raw q<<8; ROM37 width raw q<<16. Width full domains not established by two anchors.",
     "raw_display": "sign(q)*floor((100*abs(q)+32)/128) candidate, raw inferred from coefficient. Keep direction-dependent raw state, do not equate visible display with unique raw.",
     "delay": "((30*display_ms+offset_words)<<8)&0xffffff; offsets independently checked across distinct captured displays, physical memory limits not established.",
-    "feedback": "Selector01 signed raw q<<16; selector16 repeated byte; selector19 modular negative repeated byte. These are candidate raw arithmetic, not proven full domain."
+    "feedback": "Selector01 signed raw q<<16; ROM40 REGEN is full-domain verified as direct signed input q=display, GPR 0x89=(display<<16)&0xffffff; see research/evidence/rom40/delay-regen-full-domain.json. Other captured feedback mappings retain their prior coverage. Selector16 repeated byte; selector19 modular negative repeated byte."
   },
   "delay_bindings": [
     {
@@ -2159,8 +2159,12 @@
         -126
       ],
       "offset_words": null,
-      "predicted": null,
-      "match": false
+      "predicted": 10354688,
+      "match": true,
+      "mapping_type": "direct_signed_scalar",
+      "resolution_evidence": "research/evidence/rom40/delay-regen-full-domain.json",
+      "resolved_full_domain": true,
+      "scaled_signed_display_candidate_match": false
     },
     {
       "rom": 40,
@@ -2194,8 +2198,12 @@
         -127
       ],
       "offset_words": null,
-      "predicted": null,
-      "match": false
+      "predicted": 10289152,
+      "match": true,
+      "mapping_type": "direct_signed_scalar",
+      "resolution_evidence": "research/evidence/rom40/delay-regen-full-domain.json",
+      "resolved_full_domain": true,
+      "scaled_signed_display_candidate_match": false
     }
   ],
   "eight_voice_chorus": {
@@ -2533,8 +2541,20 @@
     "local_request": "Inspect selector0D handler for master-rate raw index, source table and eight multipliers. Export operands and arithmetic from existing rate5/6 captures, plus table domain; no broad sweeps."
   },
   "limitations": [
-    "Rate and raw signed arithmetic coverage limited to captured settings; legal endpoints, feedback saturation, delay physical memory and routing pending.",
+    "Rate and raw signed arithmetic remain limited to captured settings outside ROM40 REGEN, whose complete -99..+99 mapping is published; feedback saturation for the remaining controls, delay physical memory and routing remain pending.",
     "ROM38 group must be committed atomically; existing five-write production capacity insufficient.",
     "No production modifications."
-  ]
+  ],
+  "rom40_signed_delay_regen": {
+    "evidence": "research/evidence/rom40/delay-regen-full-domain.json",
+    "domain": "-99 to +99, step 1",
+    "points": 199,
+    "increasing_transitions": 198,
+    "decreasing_transitions": 198,
+    "endpoint_boundaries_verified": true,
+    "formula": "(display * 65536) & 0xFFFFFF",
+    "cpu_raw_signed_byte_equals_display": true,
+    "up_down_gpr_values_equal": true,
+    "scaled_signed_display_family": "rejected"
+  }
 }
