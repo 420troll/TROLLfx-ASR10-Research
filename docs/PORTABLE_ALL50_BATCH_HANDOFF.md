@@ -1,0 +1,12 @@
+# All-50 portable controller batch V1
+
+Build from this branch, not from the older two-controller pipeline. The source uses the consolidated 50-slot registry (670 mappings) and existing host-independent FactoryProgramController, plus the three protected ROOM, SMALL PLATE and listening-approved ROM04 portable implementations behind one factory. This is a compile/construction milestone, not an audio or full firmware authenticity claim.
+
+Windows or Linux: configure portable/CMakeLists.txt with BUILD_TESTING=ON; build target TrollfxPortableAll50 in Release; run ctest -C Release --output-on-failure. Use TROLLFX_CORE_HALL_DECAY_COMPAT=ON if needed for collection Hall compatibility. No VST or private assets needed for constructor smoke. Report all errors; do not remove mappings or substitute Mix-only controllers to pass. Report exact counts from tests. Example:
+```
+cmake -S portable -B build/portable-all50 -DBUILD_TESTING=ON -DTROLLFX_CORE_HALL_DECAY_COMPAT=ON
+cmake --build build/portable-all50 --config Release --target TrollfxPortableAll50
+ctest --test-dir build/portable-all50 -C Release --output-on-failure
+```
+
+After compile, prepare each slot with validated local package, verify real audio and parameter dispatch; use known per-slot standalone routes, no blanket route override. Hall needs the corrected listening-approved compatibility path (not yet wired into factory); generic construction does not authorize generic Hall playback. Specialized ROM03/04/17 definitions differ from consolidated registry; use approved metadata and Mix semantics, not registry defaults. ROM04 uses native internal Mix and no outer wet/dry. No new Windows or Force installs in this initial compile milestone. No rewrite of approved releases. Subsequent common wrapper and generated metadata work must bind every effect to the same factory and preserve source-specific behavior. Report separate counts for compile, package preparation, render, plugin install and listening approval. No claims that 670 mappings are verified firmware behavior.
