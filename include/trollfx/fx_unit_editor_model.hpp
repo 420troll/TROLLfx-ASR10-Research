@@ -16,7 +16,7 @@ inline constexpr auto kSlots=[]() constexpr {
     for(unsigned i=0;i<slots.size();++i)slots[i]=kSlotsRaw[i];
     return slots;
 }();
-static_assert(kSlots.size()==25);
+static_assert(kSlots.size()==50);
 inline constexpr unsigned kWidth=800,kHeight=480,kColumns=4,kRows=3,kPageSize=kColumns*kRows;
 inline constexpr unsigned kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
 constexpr unsigned variation_id(EffectSlot slot) noexcept{return 1000+64*slot;}
