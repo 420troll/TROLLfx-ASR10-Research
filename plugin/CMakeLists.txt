@@ -957,3 +957,56 @@ if(ASR10_PC_FX_UNIT_PILOT)
   target_compile_features(TrollfxFXUnitSwitchCheck PRIVATE cxx_std_17)
   target_link_libraries(TrollfxFXUnitSwitchCheck PRIVATE Threads::Threads)
 endif()
+
+# ---------------------------------------------------------------- Original guitar table and detector filter refinements
+option(ASR10_PC_FINAL_FILTER "Build nine guitar and detector filter revisions" OFF)
+set(FINAL_FILTER_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated assets with provider-index.tsv")
+set(FINAL_FILTER_RUNTIME_ASSET_ROOT "" CACHE STRING "Asset directory as seen by Windows")
+if(ASR10_PC_FINAL_FILTER)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(NOT EXISTS "${FINAL_FILTER_FACTORY_ASSET_ROOT}/provider-index.tsv")
+    message(FATAL_ERROR "Set FINAL_FILTER_FACTORY_ASSET_ROOT to the validated asset root")
+  endif()
+  if(FINAL_FILTER_RUNTIME_ASSET_ROOT STREQUAL "")
+    set(FINAL_FILTER_RUNTIME_ASSET_ROOT "${FINAL_FILTER_FACTORY_ASSET_ROOT}")
+  endif()
+  foreach(slot IN ITEMS 28 29 30 43 44 46 47 48 50)
+    set(gen_dir "${PROJECT_BINARY_DIR}/final-filter-rom${slot}-generated")
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_pc_final_filter_identity.py"
+      --slot "${slot}" --provider-index "${FINAL_FILTER_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${gen_dir}"
+      RESULT_VARIABLE gen_result)
+    if(NOT gen_result EQUAL 0)
+      message(FATAL_ERROR "ROM${slot} identity generation failed")
+    endif()
+    if(slot LESS 31)
+      set(target TrollfxASR10Rom${slot}V04)
+    else()
+      set(target TrollfxASR10Rom${slot}V03)
+    endif()
+    smtg_add_vst3plugin(${target}
+      source/pc_batch01_effect.cpp
+      "${gen_dir}/FactoryProgramIdentity.cpp"
+      ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+      ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+      ${EMU}/src/factory_program_controller.cpp
+      ${EMU}/src/es5510_factory_runtime.cpp)
+    target_include_directories(${target} PRIVATE
+      source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${gen_dir}")
+    target_compile_definitions(${target} PRIVATE TROLLFX_PC_BATCH04=1)
+    target_link_libraries(${target} PRIVATE sdk asr10core_pic)
+    if(UNIX AND NOT APPLE)
+      target_link_libraries(${target} PRIVATE ${CMAKE_DL_LIBS})
+    endif()
+    if(MINGW)
+      target_link_libraries(${target} PRIVATE ole32 oleaut32 uuid shell32 version)
+      target_link_options(${target} PRIVATE -static)
+    endif()
+    if(SMTG_MAC)
+      smtg_target_set_bundle(${target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.finalfilter.rom${slot}" COMPANY_NAME "TROLLfx")
+    endif()
+    file(WRITE "${gen_dir}/factory-assets-path.txt" "${FINAL_FILTER_RUNTIME_ASSET_ROOT}\n")
+    smtg_target_add_plugin_resources(${target} RESOURCES "${gen_dir}/factory-assets-path.txt")
+    list(APPEND final_filter_targets ${target})
+  endforeach()
+  add_custom_target(TrollfxASR10PCFinalFilter DEPENDS ${final_filter_targets})
+endif()
