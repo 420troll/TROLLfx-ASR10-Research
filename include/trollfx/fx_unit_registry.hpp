@@ -170,5 +170,5 @@ inline constexpr std::size_t mapping_count() noexcept {
     return count;
 }
 static_assert(kDefinitions.size()==50);
-static_assert(mapping_count()==665);
+static_assert(mapping_count()==669);
 } // namespace trollfx::es5510::fx_unit
