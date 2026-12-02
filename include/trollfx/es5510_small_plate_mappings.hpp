@@ -75,7 +75,8 @@ inline Group decay_definition(int value) noexcept {
 // Captures: each ER level's 0->+1 change writes its own GPR 0xa0..0xa3 by +0x010000.
 inline Group early_reflection_level(unsigned index,int value) noexcept {
     value=std::clamp(value,-99,99); Group g;
-    if(index>3) return g; g.count=1;
+    if(index>3) return g;
+    g.count=1;
     g.writes[0]={static_cast<std::uint8_t>(0xa0+index),
                  static_cast<std::uint32_t>((static_cast<std::uint32_t>(value)<<16)&0xffffffu)};
     return g;
