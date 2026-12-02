@@ -76,6 +76,63 @@ inline int nativeValue(const trollfx::es5510::FactoryMappedParameter& m,double n
     return int(std::llround(m.minimum+normalized*(m.maximum-m.minimum)));
 }
 
+#if defined(TROLLFX_PC_EXPERIMENTAL10)
+inline std::string experimentalLabel(const trollfx::es5510::FactoryMappedParameter& m) {
+    const auto id=m.id;
+    constexpr auto slot=generated_factory_mapping::kSlot;
+    if(id=="lf")return "Low Frequency Decay";
+    if(id=="hf_damp"||id=="damp")return "High Frequency Damping";
+    if(id=="det_rate")return "Detune Rate";
+    if(id=="det_amt")return "Detune Amount";
+    if(id=="predelay")return "Pre-Delay";
+    if(id=="bus1")return "Bus 1 Mix";
+    if(id=="bus2")return "Bus 2 Mix";
+    if(id=="bus3")return "Bus 3 Mix";
+    if(id=="dly_time_l"||id=="delay_l")return "Delay Time Left";
+    if(id=="dly_time_r"||id=="delay_r")return "Delay Time Right";
+    if(id=="echo_time_l")return "Echo Time Left";
+    if(id=="echo_time_r")return "Echo Time Right";
+    if(id=="phase_fb")return "Phaser Feedback";
+    if(id=="notch")return "Notch Depth";
+    if(id=="sample_hold")return "Sample and Hold Rate";
+    if(id=="regen")return "Delay Regeneration";
+    if(id=="cross")return "Cross Regeneration";
+    if(id=="damping")return "Regeneration Damping";
+    if(id=="bass_fc")return "Bass Frequency";
+    if(id=="treble_fc")return "Treble Frequency";
+    if(id=="flange_rate")return "Flanger Rate";
+    if(id=="flange_center")return "Flanger Center";
+    if(id=="flange_feedback")return "Flanger Feedback";
+    if(id=="chor_regen")return "Chorus Regeneration";
+    if(id=="delay_regen")return "Delay Regeneration";
+    if(id=="regen_l")return "Regeneration Left";
+    if(id=="regen_r")return "Regeneration Right";
+    if(id=="dry_ddl")return "Dry Signal to Delay";
+    if(id=="dist_in")return "Distortion Input Gain";
+    if(id=="dist_out")return "Distortion Output Gain";
+    if(id=="speaker")return "Speaker Gain";
+    if(id=="filter")return "Distortion Filter";
+    if(id=="diff")return "Diffusion";
+    if(slot==37){
+        if(id=="rate")return "Phaser Rate";
+        if(id=="width")return "Phaser Width";
+        if(id=="center")return "Phaser Center";
+        if(id=="feedback")return "Delay Feedback";
+    }
+    if(slot==35&&id=="width")return "Flanger Width";
+    if((slot==39||slot==40)&&id.size()>=4){
+        const char voice=id.back();
+        if(voice=='1'||voice=='2'){
+            const std::string prefix=std::string("Voice ")+voice+" ";
+            if(id.substr(0,id.size()-1)=="semi")return prefix+"Semitones";
+            if(id.substr(0,id.size()-1)=="fine")return prefix+"Fine Tune";
+            if(id.substr(0,id.size()-1)=="vol")return prefix+"Volume";
+            if(id.substr(0,id.size()-1)=="pan")return prefix+"Pan";
+        }
+    }
+    return trollfx::es5510::fx_unit::editor::display_label(slot,m);
+}
+#endif
 class FactoryPreviewEffect final : public SingleComponentEffect {
 public:
     FactoryPreviewEffect():controller_(kMappings.data(),kMappings.size(),kInputPorts.data(),kInputPorts.size()) {}
@@ -119,7 +176,7 @@ public:
             }
             String128 label{},units{};
             #if defined(TROLLFX_PC_EXPERIMENTAL10)
-            const auto full=trollfx::es5510::fx_unit::editor::display_label(generated_factory_mapping::kSlot,m);
+            const auto full=experimentalLabel(m);
             UString(label,128).fromAscii(full.c_str());
 #else
             UString(label,128).fromAscii(m.label.data());
