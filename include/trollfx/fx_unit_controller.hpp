@@ -44,7 +44,8 @@ public:
             return StageResult::InvalidPackage;
         std::array<std::uint8_t,4> ports{};
         std::size_t count=0;
-        if(policy==InputPolicy::FactoryInput)ports[count++]=d.routing.input_port;
+        const bool hall=d.slot==1;
+        if(hall||policy==InputPolicy::FactoryInput)ports[count++]=d.routing.input_port;
         else {
             // Explicit compatibility option, not proof of original bus topology.
             for(std::uint8_t p=0;p<4;++p)
@@ -56,10 +57,12 @@ public:
         try {
             auto next=std::make_unique<Prepared>(*def,ports.data(),count);
             if(!std::isfinite(d.factory_reference_rate_hz)||d.factory_reference_rate_hz<8000.0)return StageResult::InvalidPackage;
-            const auto latency=std::ceil(host_rate/d.factory_reference_rate_hz)+1.0;
+            const double engine_rate=hall?48000.0:d.factory_reference_rate_hz;
+            const auto latency=std::ceil(host_rate/engine_rate)+1.0;
             if(latency>kLatency)return StageResult::InvalidPackage;
             next->pad_delay=kLatency-static_cast<unsigned>(latency);
-            if(!next->engine.prepare(package,host_rate))return StageResult::PrepareFailed;
+            if(!(hall?next->engine.prepareHallCompatibility(package,host_rate):
+                      next->engine.prepare(package,host_rate)))return StageResult::PrepareFailed;
             for(std::size_t i=0;i<count;++i)
                 if(!next->engine.setInputBusLevel(i,100/int(count)))return StageResult::PrepareFailed;
             return mailbox_.stage(std::move(next))?StageResult::Queued:StageResult::Busy;
