@@ -28,8 +28,8 @@ constexpr unsigned kMaxControls=32;
 constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=unit::editor::kBypass,kActive=unit::editor::kActive,kLoad=unit::editor::kLoad;
 constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
 constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
-constexpr int32 kMagic=0x46585532; // FXU2
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585532);
+constexpr int32 kMagic=0x46585534; // FXU4 (Hall comparison pilot)
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585534);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -265,6 +265,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit V0.2",0,
-        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit V0.2.1",0,
+        Steinberg::Vst::PlugType::kFx,"0.2.1",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
