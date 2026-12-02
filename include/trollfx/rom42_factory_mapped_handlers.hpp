@@ -40,31 +40,28 @@ inline bool release(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
 static_assert(time_us(10000)==0x7f923c && time_us(11000)==0x7f9c37 &&
               time_us(12000)==0x7fa488 && time_us(100000)==0x7ff506 &&
               time_us(200000)==0x7ffa83);
+// Shared firmware-derived coefficient tables; 338a7ee and 408a2b3.
+// Retain the verified older GATE ON anchors until its own trace family is checked.
 inline bool gain(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!valid(v,-48,48,w,cap,n))return false;
-    const auto a=v==0?0x8000u:v==1?0x8f00u:unsigned(std::llround(128.0*std::pow(10.0,v/20.0)))<<8;
-    w[0]={0x8a,std::min(a,0x7fffffu)};n=1;return true;
+    w[0]={0x8a,shared_level::gain(v)};n=1;return true;
 }
 inline bool threshold(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!valid(v,-96,0,w,cap,n))return false;
-    const auto a=v==-18?0x100a00u:v==-17?0x11fe00u:
-        std::min(0x7fffffu,unsigned(std::llround((0x100a00u/256.0)*std::pow(10.0,(v+18)/20.0)))<<8);
-    w[0]={0x89,a};n=1;return true;
+    w[0]={0x89,shared_level::threshold(v)};n=1;return true;
 }
 template<unsigned Gpr>
 inline bool gate(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!valid(v,-96,0,w,cap,n))return false;
-    const auto a=v==-75?0x5a9u:v==-74?0x65au:v==-50?0x65adu:v==-49?0x7215u:
-        std::min(0x7fffffu,unsigned(std::llround(0x65adu*std::pow(10.0,(v+50)/20.0))));
+    auto a=shared_level::threshold(v);
+    if constexpr(Gpr==0x8f) {
+        if(v==-50)a=0x65adu;
+        if(v==-49)a=0x7215u;
+    }
     w[0]={Gpr,a};n=1;return true;
 }
 inline bool treble(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(!valid(v,1,15,w,cap,n)||cap<2)return false;
-    // Shared measured points at 1,2,5,6 kHz; interpolate 3/4,
-    // bounded exponential continuation above 6 (unverified).
-    constexpr unsigned a[]={0x677995u,0x52d1d1u,0x427448u,0x3212bfu,0x21b936u,0x139d3cu};
-    const auto x=v<=6?a[v-1]:unsigned(std::llround(a[5]*std::pow(double(a[5])/a[4],v-6)));
-    w[0]={0x67,x};w[1]={0x68,(0u-x)&0xffffffu};n=2;return true;
+    return rom35::encode_treble_fc(v,w,cap,n);
 }
 inline constexpr std::array<FactoryMappedParameter,12> kMappings{{
     {"comp_gain","C Gain","dB",-48,48,0,nullptr,0,&gain},
