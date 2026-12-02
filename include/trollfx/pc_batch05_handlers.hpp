@@ -3,6 +3,7 @@
 // provisional except where directly recovered and validated. Captured anchors
 // override candidate formulas. No host rotary state machine implemented yet.
 #pragma once
+#include "trollfx/verified_calculations.hpp"
 #include "trollfx/pc_batch04_handlers.hpp"
 namespace trollfx::es5510::batch05 {
 using rom08::Write;
@@ -69,13 +70,13 @@ template<unsigned A,unsigned B>
 inline bool voice_pan(int pan,int vol,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(pan,w,cap,n,2,-99,99)||vol<0||vol>99)return false;
     // Complementary indices into the existing 128-word sine table.
-    // Research d4e6ba7: 84 direct words + 44 predicted, identical to
-    // rom10::kMixTableA; all eight full-volume pitch pairs reproduced.
+    // Checkpoint 3644f77: all 128 directly recovered words.
+    // Eight full-volume pitch pairs reproduced; keep prior index policy.
     // Display-to-raw pan index and intermediate volume remain provisional.
     const unsigned i=unsigned((pan+99)*127+99)/198u;
     const unsigned volume=unsigned(vol*32767+49)/99u;
-    w[0]={A,(unsigned(rom10::kMixTableA[127-i])*volume)>>7};
-    w[1]={B,(unsigned(rom10::kMixTableA[i])*volume)>>7};n=2;return true;
+    w[0]={A,(unsigned(verified_calculations::kSharedSine[127-i])*volume)>>7};
+    w[1]={B,(unsigned(verified_calculations::kSharedSine[i])*volume)>>7};n=2;return true;
 }
 template<unsigned A,unsigned B>
 inline bool voice_vol(int vol,int pan,Write* w,std::size_t cap,std::size_t& n) noexcept {return voice_pan<A,B>(pan,vol,w,cap,n);}
@@ -539,9 +540,9 @@ inline bool encode_delay_mix(int v,Write* w,std::size_t cap,std::size_t& n) noex
     return batch01::busmix<0x0f,0x01>(v,w,cap,n);
 }
 inline bool encode_regen(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==-98){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x89,0x9e0000u};n=1;return true;}
-    if(v==-99){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x89,0x9d0000u};n=1;return true;}
-    return scalar<0x89,65536,-99,99,false>(v,w,cap,n);
+    // OS 3.53 ROM40 V1: 199/199 values, both directions, evidence 866c5c8.
+    if(!domain(v,w,cap,n,1,-99,99))return false;
+    w[0]={0x89,verified_calculations::direct_signed_q16(v)};n=1;return true;
 }
 inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"bus1","B1 Mix","",0,99,73,nullptr,0,&encode_bus1},
