@@ -219,14 +219,16 @@ private:
     uint32 latency_=3;
 };
 }
+#if defined(TROLLFX_ROM35_TABLE_REVISION)
+static constexpr char kTablePluginName[]="TROLLfx ASR-10 ROM35 V0.4";
+static constexpr char kTablePluginVersion[]="0.4.0";
+#else
+static constexpr char kTablePluginName[]="TROLLfx ASR-10 ROM35 V0.3 Preview";
+static constexpr char kTablePluginVersion[]="0.3.0";
+#endif
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-#if defined(TROLLFX_ROM35_TABLE_REVISION)
-        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.4",0,
-        Steinberg::Vst::PlugType::kFx,"0.4.0",kVstVersionString,
-#else
-        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.3 Preview",0,
-        Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,
-#endif
+        kVstAudioEffectClass,kTablePluginName,0,
+        Steinberg::Vst::PlugType::kFx,kTablePluginVersion,kVstVersionString,
         Rom35Effect::createInstance)
 END_FACTORY
