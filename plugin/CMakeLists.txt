@@ -992,7 +992,7 @@ if(ASR10_PC_FINAL_FILTER)
       ${EMU}/src/es5510_factory_runtime.cpp)
     target_include_directories(${target} PRIVATE
       source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${gen_dir}")
-    target_compile_definitions(${target} PRIVATE TROLLFX_PC_BATCH04=1)
+    target_compile_definitions(${target} PRIVATE TROLLFX_PC_BATCH04=1 TROLLFX_PC_FINAL_FILTER=1)
     target_link_libraries(${target} PRIVATE sdk asr10core_pic)
     if(UNIX AND NOT APPLE)
       target_link_libraries(${target} PRIVATE ${CMAKE_DL_LIBS})
