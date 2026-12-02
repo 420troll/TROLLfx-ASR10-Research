@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Four-program collection pilot: one original-program engine, generic host UI.
+// All-50 collection candidate: one original-program engine, selected-effect custom editor.
 // All asset loading and retired engine destruction are off the audio thread.
 #include "public.sdk/source/vst/vstsinglecomponenteffect.h"
 #include "public.sdk/source/vst/vstparameters.h"
@@ -9,7 +9,8 @@
 #include "pluginterfaces/base/ustring.h"
 #include "base/source/fstreamer.h"
 #include "trollfx/fx_unit_controller.hpp"
-#include "FxUnitPilotIdentities.hpp"
+#include "FxUnitCollectionIdentities.hpp"
+#include "fx_unit_windows_editor.hpp"
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -22,13 +23,13 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using namespace trollfx::es5510;
 namespace unit=trollfx::es5510::fx_unit;
-constexpr std::array<EffectSlot,4> kSlots{{1,4,28,37}};
+constexpr auto kSlots=unit::editor::kSlots;
 constexpr unsigned kMaxControls=32;
-constexpr ParamID kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
-constexpr ParamID varID(EffectSlot slot){return 1000+64*slot;}
-constexpr ParamID controlID(EffectSlot slot,unsigned i){return varID(slot)+1+i;}
-constexpr int32 kMagic=0x46585531; // FXU1
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585531);
+constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=unit::editor::kBypass,kActive=unit::editor::kActive,kLoad=unit::editor::kLoad;
+constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
+constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
+constexpr int32 kMagic=0x46585533; // FXU3
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585533);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -56,7 +57,7 @@ public:
         for(unsigned i=0;i<kSlots.size();++i){
             const auto* d=unit::find(kSlots[i]);
             if(!d||!unit::validate(*d)||d->mapping_count>kMaxControls){delete select;delete active;return kResultFalse;}
-            String128 name{}; UString(name,128).fromAscii(kPilotIdentities[i].name.c_str());
+            String128 name{}; UString(name,128).fromAscii(kCollectionIdentities[i].name.c_str());
             select->appendString(name);active->appendString(name);
         }
         parameters.addParameter(select);
@@ -139,7 +140,7 @@ public:
         }
         if(d.outputParameterChanges){
             const int active=controller_?indexOf(static_cast<EffectSlot>(controller_->active_slot())):-1;
-            publish(d.outputParameterChanges,kActive,double(active+1)/4.0);
+            publish(d.outputParameterChanges,kActive,double(active+1)/double(kSlots.size()));
             publish(d.outputParameterChanges,kLoad,double(load_.load())/3.0);
             for(unsigned i=0;i<kSlots.size();++i)if(pending_[i]){
                 const auto& def=*unit::find(kSlots[i]);bool ok=true;
@@ -164,9 +165,9 @@ public:
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE{
         if(!state)return kResultFalse;IBStreamer s(state,kLittleEndian);
         int32 magic=0,selected=0,mix=0,bypass=0;
-        if(!s.readInt32(magic)||magic!=kMagic||!s.readInt32(selected)||selected<0||selected>=4||
+        if(!s.readInt32(magic)||magic!=kMagic||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
            !s.readInt32(mix)||mix<0||mix>100||!s.readInt32(bypass)||(bypass!=0&&bypass!=1))return kResultFalse;
-        std::array<int32,4> vars{};std::array<std::array<int32,kMaxControls>,4> values{};
+        std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{};
         for(unsigned i=0;i<kSlots.size();++i){
             const auto& def=*unit::find(kSlots[i]);int32 slot=0,count=0;
             if(!s.readInt32(slot)||slot!=kSlots[i]||!s.readInt32(vars[i])||vars[i]<0||std::size_t(vars[i])>=def.variation_count||
@@ -187,10 +188,17 @@ public:
             }
         }
         mix_.store(mix);bypass_.store(bypass!=0);selected_.store(selected);
-        setParamNormalized(kSelect,double(selected)/3);setParamNormalized(kMix,double(mix)/100);setParamNormalized(kBypass,double(bypass));
+        setParamNormalized(kSelect,double(selected)/double(kSlots.size()-1));setParamNormalized(kMix,double(mix)/100);setParamNormalized(kBypass,double(bypass));
         return kResultOk;
     }
-    IPlugView* PLUGIN_API createView(FIDString) SMTG_OVERRIDE{return nullptr;}
+    IPlugView* PLUGIN_API createView(FIDString name) SMTG_OVERRIDE{
+#if defined(_WIN32)
+        if(name&&std::strcmp(name,ViewType::kEditor)==0)return new unit::editor::WindowsView(*this);
+#else
+        (void)name;
+#endif
+        return nullptr;
+    }
     OBJ_METHODS(FxUnitPilot,SingleComponentEffect)
     tresult PLUGIN_API queryInterface(const TUID iid,void** obj) SMTG_OVERRIDE{return SingleComponentEffect::queryInterface(iid,obj);}
     REFCOUNT_METHODS(SingleComponentEffect)
@@ -199,7 +207,7 @@ private:
         for(auto slot:kSlots)if(id==varID(slot))return true;return false;
     }
     void apply(ParamID id,ParamValue v) noexcept{
-        if(id==kSelect){selected_.store(int(std::llround(v*3)));setParamNormalized(id,v);return;}
+        if(id==kSelect){selected_.store(int(std::llround(v*double(kSlots.size()-1))));setParamNormalized(id,v);return;}
         if(id==kMix){mix_.store(int(std::llround(v*100)));setParamNormalized(id,v);return;}
         if(id==kBypass){bypass_.store(v>=0.5);setParamNormalized(id,v);return;}
         for(unsigned i=0;i<kSlots.size();++i){
@@ -235,10 +243,16 @@ private:
             if(selected!=last&&controller_->can_stage()){
                 load_.store(1);
                 try{
-                    FactoryPackageProvider provider(kPilotIdentities[selected]);
+                    FactoryPackageProvider provider(kCollectionIdentities[selected]);
                     if(selected_.load()!=selected)continue;
                     const auto* package=provider.package();
-                    const auto policy=kSlots[selected]==4?unit::InputPolicy::FactoryInput:unit::InputPolicy::LegacySplit;
+                    // Preserve the prior individual insert policy where known; dedicated
+                    // multi-send control/routing is not yet part of this wrapper.
+                    const auto slot=kSlots[selected];
+                    const bool single=(slot==4||slot==5||slot==6||slot==7||slot==8||
+                        slot==33||slot==34||slot==35||slot==36||slot==42||
+                        (slot>=43&&slot<=49));
+                    const auto policy=single?unit::InputPolicy::FactoryInput:unit::InputPolicy::LegacySplit;
                     const auto result=package?controller_->stage(*package,sampleRate_,policy):unit::StageResult::InvalidPackage;
                     if(result!=unit::StageResult::Busy){last=selected;load_.store(result==unit::StageResult::Queued?2:3);}
                 }catch(...){last=selected;load_.store(3);}
@@ -246,8 +260,8 @@ private:
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
         }
     }
-    std::array<Bank,4> banks_{};
-    std::array<bool,4> pending_{};
+    std::array<Bank,kSlots.size()> banks_{};
+    std::array<bool,kSlots.size()> pending_{};
     std::atomic<int> selected_{0},mix_{35},load_{0};
     std::atomic<bool> bypass_{false},stop_{true};
     double sampleRate_=48000;
@@ -257,6 +271,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit Pilot",0,
-        Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit V0.3",0,
+        Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
