@@ -28,8 +28,8 @@ constexpr unsigned kMaxControls=32;
 constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=unit::editor::kBypass,kActive=unit::editor::kActive,kLoad=unit::editor::kLoad;
 constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
 constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
-constexpr int32 kMagic=0x46585010; // FX50 V1.0 candidate
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585010);
+constexpr int32 kMagic=0x46585011; // FX50 V1.0.1 candidate
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585011);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -73,8 +73,8 @@ public:
         for(unsigned i=0;i<kSlots.size();++i){
             const auto slot=kSlots[i];const auto& d=*unit::find(slot);
             const auto prefix=std::to_string(unsigned(slot))+" ";
-            if(unit::editor::factory_variations_verified(d.slot)&&d.variation_count>1){
-                String128 title{};UString(title,128).fromAscii((prefix+"Factory Variation").c_str());
+            if(unit::editor::display_presets_available(d.slot)&&d.variation_count>1){
+                String128 title{};UString(title,128).fromAscii((prefix+"Captured Settings").c_str());
                 auto* v=new StringListParameter(title,varID(slot),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
                 for(unsigned j=0;j<d.variation_count;++j){String128 label{};UString(label,128).fromAscii(d.variation_names[j]);v->appendString(label);}
                 parameters.addParameter(v);
@@ -179,7 +179,7 @@ public:
         std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{};
         for(unsigned i=0;i<kSlots.size();++i){
             const auto& def=*unit::find(kSlots[i]);int32 slot=0,count=0;
-            if(!s.readInt32(slot)||slot!=kSlots[i]||!s.readInt32(vars[i])||vars[i]<0||std::size_t(vars[i])>=def.variation_count||(!unit::editor::factory_variations_verified(def.slot)&&vars[i]!=0)||
+            if(!s.readInt32(slot)||slot!=kSlots[i]||!s.readInt32(vars[i])||vars[i]<0||std::size_t(vars[i])>=def.variation_count||(!unit::editor::display_presets_available(def.slot)&&vars[i]!=0)||
                !s.readInt32(count)||count!=int32(def.mapping_count))return kResultFalse;
             for(unsigned j=0;j<def.mapping_count;++j){int32 id=0,v=0;
                 if(!s.readInt32(id)||id!=int32(controlID(kSlots[i],j))||!s.readInt32(v)||v<def.mappings[j].minimum||v>def.mappings[j].maximum)return kResultFalse;
@@ -190,7 +190,7 @@ public:
         // No DSP or worker ownership mutation occurs here.
         for(unsigned i=0;i<kSlots.size();++i){
             const auto& def=*unit::find(kSlots[i]);banks_[i].variation.store(vars[i]);
-            if(unit::editor::factory_variations_verified(def.slot)&&def.variation_count>1)setParamNormalized(varID(kSlots[i]),double(vars[i])/double(def.variation_count-1));
+            if(unit::editor::display_presets_available(def.slot)&&def.variation_count>1)setParamNormalized(varID(kSlots[i]),double(vars[i])/double(def.variation_count-1));
             for(unsigned j=0;j<def.mapping_count;++j){
                 banks_[i].values[j].store(values[i][j]);
                 setParamNormalized(controlID(kSlots[i],j),normalized(kSlots[i],values[i][j],def.mappings[j]));
@@ -221,7 +221,7 @@ private:
         if(id==kBypass){bypass_.store(v>=0.5);setParamNormalized(id,v);return;}
         for(unsigned i=0;i<kSlots.size();++i){
             const auto slot=kSlots[i];const auto& def=*unit::find(slot);
-            if(id==varID(slot)&&unit::editor::factory_variations_verified(slot)&&def.variation_count>1){
+            if(id==varID(slot)&&unit::editor::display_presets_available(slot)&&def.variation_count>1){
                 const int k=int(std::llround(v*double(def.variation_count-1)));
                 banks_[i].variation.store(k);setParamNormalized(id,v);
                 for(unsigned j=0;j<def.mapping_count;++j){int val=0;if(!def.default_value(k,j,val))continue;
@@ -280,6 +280,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit 50 V1.0 Preview",0,
-        Steinberg::Vst::PlugType::kFx,"1.0.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit 50 V1.0.1 Preview",0,
+        Steinberg::Vst::PlugType::kFx,"1.0.1",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
