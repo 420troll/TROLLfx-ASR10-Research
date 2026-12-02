@@ -10,6 +10,8 @@
 #include "trollfx/rom10_delay_time.hpp"
 #include "trollfx/rom10_mix_coefficients.hpp"
 #include "trollfx/rom35_variation_defaults.hpp"
+#include "trollfx/shared_eq_coefficients.hpp"
+#include "trollfx/shared_level_coefficients.hpp"
 #include <array>
 #include <cmath>
 namespace trollfx::es5510::rom35 {
@@ -128,26 +130,25 @@ inline bool encode_sample_hold(std::int32_t v,Write* out,std::size_t cap,std::si
 }
 // Approximate shelving coefficient curves, anchored at observed points.
 // No original firmware frequency or gain table has been recovered.
+// Original shared tables: 408a2b3 (frequency), 338a7ee (gain).
+// Preserve the native ROM35 destinations and original parameter IDs.
+// Gain endpoint saturation and full display-domain equivalence remain provisional.
 inline bool encode_bass_fc(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
     n=0; if(!out || cap<2 || v<0 || v>1000) return false;
-    const int x[]={0,100,101,120,121,193,194,200,201,500,501,1000};
-    const unsigned y[]={0x7fffff,0x7d5e06,0x7d574a,0x7cd74f,0x7cd092,0x7aeb97,0x7ae4da,0x7abc70,0x7ab5b4,0x732964,0x7322fe,0x67a000};
-    std::size_t i=0; while(i+1<11 && v>x[i+1]) ++i;
-    const auto d=static_cast<unsigned>(x[i+1]-x[i]);
-    const auto a=y[i]-static_cast<unsigned>((static_cast<std::uint64_t>(y[i]-y[i+1])*(v-x[i])+d/2)/d);
-    out[0]={0x57,a}; out[1]={0x58,(0u-a)&0xffffffu}; n=2; return true;
+    const auto a=shared_eq::bass(v);
+    out[0]={0x57,a}; out[1]={0x58,shared_eq::negate(a)}; n=2; return true;
 }
 inline bool encode_treble_fc(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
     n=0; if(!out || cap<2 || v<1 || v>15) return false;
-    const auto a=v==1?0x677995u:v==2?0x52d1d1u:static_cast<unsigned>(std::llround(0x52d1d1u*std::pow(0x52d1d1u/double(0x677995u),v-2)));
-    out[0]={0x67,a}; out[1]={0x68,(0u-a)&0xffffffu}; n=2; return true;
+    const auto a=shared_eq::treble(v);
+    out[0]={0x67,a}; out[1]={0x68,shared_eq::negate(a)}; n=2; return true;
 }
 template<bool Treble>
 inline bool encode_eq_gain(std::int32_t v,Write* out,std::size_t cap,std::size_t& n) noexcept {
     n=0; if(!out || cap<(Treble?2u:1u) || v< -48 || v>24) return false;
-    const auto a=v==0?0x8000u:v==1?0x8f00u:static_cast<unsigned>(std::llround(128.0*std::pow(10.0,v/20.0)))<<8;
+    const auto a=shared_level::gain(v);
     out[0]={Treble?0x65:0x56,a};
-    if(Treble) out[1]={0x66,(0u-a)&0xffffffu};
+    if(Treble) out[1]={0x66,shared_eq::negate(a)};
     n=Treble?2:1; return true;
 }
 // Stable ordering for this experimental mapped candidate. Do not insert
