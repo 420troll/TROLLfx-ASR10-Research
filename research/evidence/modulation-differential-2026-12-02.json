@@ -1,0 +1,4329 @@
+{
+  "schema": "asr10-modulation-differential-evidence-v1",
+  "title": "ROM07, ROM08, ROM37 OpenASR raw-control differential evidence",
+  "generated_utc": "2026-12-02",
+  "scope": "Derived numerical evidence only. No production DSP, parameter mapping, firmware or raw capture files are modified or included.",
+  "source_provenance": {
+    "analysis_repository": "420troll/TROLLfx-ASR10-Research",
+    "analysis_branch": "codex/modulation-differential-20261202",
+    "analysis_base_commit": "49f73ef7ac557ec56f42061b52f016fcc78a63e3",
+    "requested_publication_branch": "checkpoint/2026-12-01-verified-calculations",
+    "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+    "production_header_sha256": {
+      "include/trollfx/rom07_factory_mapped_handlers.hpp": "fd93343e2b90ca743405675b78d0ccc735c054783b75b3b4c2b655618bef6794",
+      "include/trollfx/rom08_factory_mapped_handlers.hpp": "073014081cade749dd9d05b62e3be9efbca2c49fb2c76c5f9eb6f23f97221d08",
+      "include/trollfx/pc_batch05_handlers.hpp": "862bc0c9acb414636cdb2cccfcaa1678cce0384fcbcf256d204fbab50dca5fb0"
+    },
+    "production_encoder_candidate": "Compiled standalone from the three pinned production headers; full-domain output JSONL SHA-256 95cfa05f7b5805ec9842c03606a11bf897698d40094f4795dd125a4e06bc1a9d.",
+    "openasr_cli": {
+      "path": "/mnt/c/Users/Gamer/TROLLfx-ASR10-Research-modulation-differential/build/research-cli/asr10-cli",
+      "sha256": "6c4f5dfb6c691fb26b211e050cbd6f81b01bad4503df4ca1a16946ff0b1cb84a",
+      "source_commit": "49f73ef7ac557ec56f42061b52f016fcc78a63e3"
+    },
+    "original_transaction_evidence_commit": "a5a8de750e629891a751fb0380a5122e5819765d",
+    "original_transaction_evidence_sha256": {
+      "ROM-07": "850f89bff0c5980faab08ced06d98ede72c82e695d3c9497579e6d1735385dd0",
+      "ROM-08": "9739c9661bd5a74974639c812ca4df54b44f7de3a657386df441d77f1c1600a3",
+      "ROM-37": "ec8b6b1ec256d2336cc6fe546e3919992b43803b0d7baaa2bb82c0bf01263db0"
+    },
+    "openasr_rom_sha256": {
+      "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    },
+    "openasr_os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "private_capture_root": "/home/gamer/research/private-results/asr10-modulation-differential-20261202",
+    "validated_package_root": "/home/gamer/research/private-results/asr10-all-50-effects/validated-packages/packages"
+  },
+  "validated_run_checkpoints": [
+    {
+      "rom": "07",
+      "effect_id": 7,
+      "display_name": "PHASER+REVRB",
+      "variation": 1,
+      "package_name": "ROM-07-PHASER-REVRB",
+      "package_path": "/home/gamer/research/private-results/asr10-all-50-effects/validated-packages/packages/ROM-07-PHASER-REVRB",
+      "checkpoint_kind": "OS-selected first-instruction RUN-boundary snapshot",
+      "checkpoint_sha256": "f17883321877f522dc8105fbff3b825a45769870144c82a46b9d876f7f04abf0",
+      "first_instruction_run_boundary": {
+        "frame": 1199083,
+        "cycles": 580117058,
+        "pc": "00"
+      },
+      "active_program_words": 89,
+      "active_program_sha256": "b77666aa1aeca2357b4a66416286d84817a2786f2fa83db164d185a16d0cd120",
+      "host_output_rate_hz": 44100,
+      "measured_effect_rate_hz": 29761.895,
+      "runtime_route": {
+        "inputs_port": 2,
+        "outputs_port": 1,
+        "host_serial": 72,
+        "ASR_ROUTE": [
+          -1,
+          -1,
+          1,
+          -1,
+          0
+        ]
+      },
+      "schedule_count": 205,
+      "schedule_sha256": "e4ddcada28ebb597f2d598d2ce5b5d2eefd2ba44cd2049a9444a27ec89343b13",
+      "schedule_window_frames": 32768,
+      "program_sha256": "b77666aa1aeca2357b4a66416286d84817a2786f2fa83db164d185a16d0cd120",
+      "gpr_sha256": "9b29a375bf5d3ada758045f6de57059685fe6f4c28d0961a06e2ca8953e4a7d8",
+      "run_boundary_gprs": {
+        "0x86": "0x600000",
+        "0x88": "0x7fffff",
+        "0x8c": "0x000000",
+        "0x8d": "0x733333",
+        "0x8e": "0x000157"
+      },
+      "run_boundary_state_warning": "RUN-boundary GPRs describe state at first DSP instruction before panel edits; they are not guaranteed to equal the displayed control default.",
+      "memory_configuration": {
+        "dram_mask": 1048575,
+        "memincrement": 256,
+        "memmask": 16776960,
+        "memshift": 8,
+        "memsiz": 255
+      },
+      "delay_configuration": {
+        "ABASE": 0,
+        "BBASE": 0,
+        "DBASE": 10401280,
+        "DLENGTH": 16777215
+      }
+    },
+    {
+      "rom": "08",
+      "effect_id": 8,
+      "display_name": "FLANGER+REV",
+      "variation": 1,
+      "package_name": "ROM-08-FLANGER-REV",
+      "package_path": "/home/gamer/research/private-results/asr10-all-50-effects/validated-packages/packages/ROM-08-FLANGER-REV",
+      "checkpoint_kind": "OS-selected first-instruction RUN-boundary snapshot",
+      "checkpoint_sha256": "755a6a204a12d6e5f666235193eb1ddd17f4d67acd363aad959de9e10f63326a",
+      "first_instruction_run_boundary": {
+        "frame": 1248379,
+        "cycles": 606566876,
+        "pc": "00"
+      },
+      "active_program_words": 89,
+      "active_program_sha256": "6b670218377c1fb52e0c01d33534fda5426aaa87558c9ba491c416b4c19d3fc4",
+      "host_output_rate_hz": 44100,
+      "measured_effect_rate_hz": 29761.895,
+      "runtime_route": {
+        "inputs_port": 2,
+        "outputs_port": 1,
+        "host_serial": 72,
+        "ASR_ROUTE": [
+          -1,
+          -1,
+          1,
+          -1,
+          0
+        ]
+      },
+      "schedule_count": 223,
+      "schedule_sha256": "dd9d856d8aacda96bc9fcb33410eba1b517200a410ff1191c6e4b1bb0c982d61",
+      "schedule_window_frames": 32768,
+      "program_sha256": "6b670218377c1fb52e0c01d33534fda5426aaa87558c9ba491c416b4c19d3fc4",
+      "gpr_sha256": "c8d342c7d40e60a62afa251277a907ea1afc87cce205bbd432a2f39ecd10c2b9",
+      "run_boundary_gprs": {
+        "0x68": "0x00fe00",
+        "0x67": "0x00fe00",
+        "0x64": "0x08ef00",
+        "0x63": "0x08ef00",
+        "0x8d": "0x00fe00",
+        "0x8e": "0x00fe00",
+        "0x86": "0x500000"
+      },
+      "run_boundary_state_warning": "RUN-boundary GPRs describe state at first DSP instruction before panel edits; they are not guaranteed to equal the displayed control default.",
+      "memory_configuration": {
+        "dram_mask": 1048575,
+        "memincrement": 256,
+        "memmask": 16776960,
+        "memshift": 8,
+        "memsiz": 255
+      },
+      "delay_configuration": {
+        "ABASE": 0,
+        "BBASE": 0,
+        "DBASE": 15050496,
+        "DLENGTH": 16777215
+      }
+    },
+    {
+      "rom": "37",
+      "effect_id": 37,
+      "display_name": "PHASER+DDL",
+      "variation": 1,
+      "package_name": "ROM-37-PHASER-DDL",
+      "package_path": "/home/gamer/research/private-results/asr10-all-50-effects/validated-packages/packages/ROM-37-PHASER-DDL",
+      "checkpoint_kind": "OS-selected first-instruction RUN-boundary snapshot",
+      "checkpoint_sha256": "9fac50afc5d3450e2d3fa3c282753c53cb70746b02ae510f7a1af8ea31996ea0",
+      "first_instruction_run_boundary": {
+        "frame": 2676733,
+        "cycles": 1373066438,
+        "pc": "00"
+      },
+      "active_program_words": 89,
+      "active_program_sha256": "228e89811afaff1c864975bda65d7af0dac5c414d98abcbbf6abee24b07a98a6",
+      "host_output_rate_hz": 44100,
+      "measured_effect_rate_hz": 29761.895,
+      "runtime_route": {
+        "inputs_port": 2,
+        "outputs_port": 1,
+        "host_serial": 72,
+        "ASR_ROUTE": [
+          -1,
+          -1,
+          1,
+          -1,
+          0
+        ]
+      },
+      "schedule_count": 125,
+      "schedule_sha256": "24c1792f4403ef43bd13c17986da9adb793865538ecfce421b0d53bde0526d82",
+      "schedule_window_frames": 32768,
+      "program_sha256": "228e89811afaff1c864975bda65d7af0dac5c414d98abcbbf6abee24b07a98a6",
+      "gpr_sha256": "8b2e41b21d5116b681d7fb4a9a0d436117703ada8760aed1c3414ea0161ae7ba",
+      "run_boundary_gprs": {
+        "0x8a": "0x200000",
+        "0x8c": "0x000000",
+        "0x8d": "0x733333",
+        "0x89": "0x000000",
+        "0x98": "0x7fffff",
+        "0x99": "0x7fffff",
+        "0x8e": "0x000107",
+        "0x91": "0x000000"
+      },
+      "run_boundary_state_warning": "RUN-boundary GPRs describe state at first DSP instruction before panel edits; they are not guaranteed to equal the displayed control default.",
+      "memory_configuration": {
+        "dram_mask": 1048575,
+        "memincrement": 256,
+        "memmask": 16776960,
+        "memshift": 8,
+        "memsiz": 255
+      },
+      "delay_configuration": {
+        "ABASE": 4128783,
+        "BBASE": 3997199,
+        "DBASE": 14973440,
+        "DLENGTH": 16777215
+      }
+    }
+  ],
+  "handler_bindings": [
+    {
+      "rom": "07",
+      "control": "center",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x8c"
+      ]
+    },
+    {
+      "rom": "07",
+      "control": "width",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x8d"
+      ]
+    },
+    {
+      "rom": "07",
+      "control": "feedback",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x86",
+        "0x86"
+      ]
+    },
+    {
+      "rom": "08",
+      "control": "center",
+      "selector": "0x15",
+      "handler": "0xfff979f4",
+      "ordered_gprs": [
+        "0x68",
+        "0x67",
+        "0x64",
+        "0x63",
+        "0x8d",
+        "0x8e"
+      ]
+    },
+    {
+      "rom": "08",
+      "control": "width",
+      "selector": "0x14",
+      "handler": "0xfff97b10",
+      "ordered_gprs": [
+        "0x8d",
+        "0x8e"
+      ]
+    },
+    {
+      "rom": "08",
+      "control": "feedback",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x86",
+        "0x86"
+      ]
+    },
+    {
+      "rom": "37",
+      "control": "center",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x8c"
+      ]
+    },
+    {
+      "rom": "37",
+      "control": "width",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x8d"
+      ]
+    },
+    {
+      "rom": "37",
+      "control": "phase feedback",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x8a"
+      ]
+    },
+    {
+      "rom": "37",
+      "control": "notch depth",
+      "selector": "0x16",
+      "handler": "0xfff9788a",
+      "ordered_gprs": [
+        "0x98"
+      ]
+    },
+    {
+      "rom": "37",
+      "control": "delay feedback",
+      "selector": "0x01",
+      "handler": "0xfff9787c",
+      "ordered_gprs": [
+        "0x89"
+      ]
+    }
+  ],
+  "sweep_differentials": [
+    {
+      "rom": "07",
+      "parameter": "center",
+      "capture": "ROM-07/range-sweeps/host.log",
+      "capture_sha256": "93ab742278df290565971c1ae39c613273b44307b33c59b90fef2101de3798b9",
+      "description": "PHASE CENTER 0\u219299\u21920",
+      "display_samples_before_repaint_collapse": 216,
+      "display_samples_after_repaint_collapse": 198,
+      "paired_raw_state_samples": 198,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 198,
+        "payload_exact": 72,
+        "payload_mismatch": 126
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 198,
+      "raw_write_event_records": 202
+    },
+    {
+      "rom": "07",
+      "parameter": "width",
+      "capture": "ROM-07/range-sweeps/host.log",
+      "capture_sha256": "93ab742278df290565971c1ae39c613273b44307b33c59b90fef2101de3798b9",
+      "description": "PHASE WIDTH 75\u21920\u219299",
+      "display_samples_before_repaint_collapse": 190,
+      "display_samples_after_repaint_collapse": 174,
+      "paired_raw_state_samples": 174,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 174,
+        "payload_exact": 64,
+        "payload_mismatch": 110
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 174,
+      "raw_write_event_records": 174
+    },
+    {
+      "rom": "07",
+      "parameter": "feedback",
+      "capture": "ROM-07/range-sweeps/host.log",
+      "capture_sha256": "93ab742278df290565971c1ae39c613273b44307b33c59b90fef2101de3798b9",
+      "description": "PHASE FEEDBACK +50\u2192\u221299\u2192+99",
+      "display_samples_before_repaint_collapse": 350,
+      "display_samples_after_repaint_collapse": 348,
+      "paired_raw_state_samples": 348,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 348,
+        "payload_exact": 137,
+        "payload_mismatch": 211
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 348,
+      "raw_write_event_records": 792
+    },
+    {
+      "rom": "08",
+      "parameter": "center",
+      "capture": "ROM-08/range-sweeps/host.log",
+      "capture_sha256": "d5b31b50b9cb11aa4904dfd0cffd63fdfbaae9910f7bbc003ce0063d705e8230",
+      "description": "FLANGE CENTER 19\u21920\u219299\u219219 (peer width UI state initially 19)",
+      "display_samples_before_repaint_collapse": 118,
+      "display_samples_after_repaint_collapse": 118,
+      "paired_raw_state_samples": 118,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": 19,
+        "compared": 118,
+        "payload_exact": 16,
+        "payload_mismatch": 102
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 118,
+      "raw_write_event_records": 734
+    },
+    {
+      "rom": "08",
+      "parameter": "feedback",
+      "capture": "ROM-08/feedback-sweep/host.log",
+      "capture_sha256": "5c4cdf60bbd21c44ac777acf460798d519e9ae94648f888ad72a401aec674d07",
+      "description": "FLANGE FEEDBACK +58\u2192\u221299\u2192+99",
+      "display_samples_before_repaint_collapse": 359,
+      "display_samples_after_repaint_collapse": 356,
+      "paired_raw_state_samples": 356,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 356,
+        "payload_exact": 218,
+        "payload_mismatch": 138
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 356,
+      "raw_write_event_records": 868
+    },
+    {
+      "rom": "08",
+      "parameter": "width",
+      "capture": "ROM-08/coupled-width99/host.log",
+      "capture_sha256": "d31c9c63f0f55531804ffd9e82a2c7a5253ea0535def60ca061cd25782d67d94",
+      "description": "FLANGE WIDTH 19\u219299 at center 19",
+      "display_samples_before_repaint_collapse": 88,
+      "display_samples_after_repaint_collapse": 80,
+      "paired_raw_state_samples": 80,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": 99,
+        "compared": 80,
+        "payload_exact": 12,
+        "payload_mismatch": 68
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 80,
+      "raw_write_event_records": 170
+    },
+    {
+      "rom": "37",
+      "parameter": "center",
+      "capture": "ROM-37/center-sweep/host.log",
+      "capture_sha256": "3224bcb342ef2624ba47251a84a225ab8911c61783f6d26516be3a0477a3d90e",
+      "description": "PHASE CENTER \u221221\u2192\u221299\u2192+99",
+      "display_samples_before_repaint_collapse": 276,
+      "display_samples_after_repaint_collapse": 276,
+      "paired_raw_state_samples": 276,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 276,
+        "payload_exact": 237,
+        "payload_mismatch": 39
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 276,
+      "raw_write_event_records": 280
+    },
+    {
+      "rom": "37",
+      "parameter": "width",
+      "capture": "ROM-37/width-sweep/host.log",
+      "capture_sha256": "912275cc080baa9f8c303c94e70fd1570e557291db19c418757086634aee4375",
+      "description": "PHASE WIDTH 79\u21920\u219299",
+      "display_samples_before_repaint_collapse": 181,
+      "display_samples_after_repaint_collapse": 178,
+      "paired_raw_state_samples": 178,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 178,
+        "payload_exact": 148,
+        "payload_mismatch": 30
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 178,
+      "raw_write_event_records": 178
+    },
+    {
+      "rom": "37",
+      "parameter": "phase_fb",
+      "capture": "ROM-37/feedback-depth-sweeps/host.log",
+      "capture_sha256": "736ab2d3a21d4b3863c4dae113b6c321320d99b0b8d6b22c847c269ca93a22ba",
+      "description": "PHASER FEEDBACK +83\u2192\u221299\u2192+99",
+      "display_samples_before_repaint_collapse": 382,
+      "display_samples_after_repaint_collapse": 381,
+      "paired_raw_state_samples": 381,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 381,
+        "payload_exact": 315,
+        "payload_mismatch": 66
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 381,
+      "raw_write_event_records": 384
+    },
+    {
+      "rom": "37",
+      "parameter": "notch",
+      "capture": "ROM-37/feedback-depth-sweeps/host.log",
+      "capture_sha256": "736ab2d3a21d4b3863c4dae113b6c321320d99b0b8d6b22c847c269ca93a22ba",
+      "description": "NOTCH DEPTH +80\u2192\u221299\u2192+99",
+      "display_samples_before_repaint_collapse": 378,
+      "display_samples_after_repaint_collapse": 378,
+      "paired_raw_state_samples": 378,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 378,
+        "payload_exact": 150,
+        "payload_mismatch": 228
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 378,
+      "raw_write_event_records": 377
+    },
+    {
+      "rom": "37",
+      "parameter": "feedback",
+      "capture": "ROM-37/feedback-depth-sweeps/host.log",
+      "capture_sha256": "736ab2d3a21d4b3863c4dae113b6c321320d99b0b8d6b22c847c269ca93a22ba",
+      "description": "DELAY FEEDBACK +24\u2192\u221299\u2192+99",
+      "display_samples_before_repaint_collapse": 322,
+      "display_samples_after_repaint_collapse": 322,
+      "paired_raw_state_samples": 322,
+      "candidate_comparison": {
+        "method": "Compare nearest raw write per destination within \u00b112ms of each completed display state after merging display fragments within 5ms. This payload comparison does not assess duplicated request count or timing.",
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "candidate_domain_peer": -1,
+        "compared": 322,
+        "payload_exact": 273,
+        "payload_mismatch": 49
+      },
+      "host_write_event_tuple_fields": [
+        "event",
+        "cycles",
+        "frame",
+        "time_s",
+        "gpr",
+        "value24"
+      ],
+      "observation_records": 322,
+      "raw_write_event_records": 321
+    }
+  ],
+  "sweep_observation_artifact": {
+    "path": "research/evidence/modulation-differential-2026-12-02-sweeps.jsonl",
+    "sha256": "e558a5dc37c1c91367b299a2e5b28aa6b27a613e72af39c2b8ec0ac6faeb04dc",
+    "record_count": 7289,
+    "record_types": [
+      "display_observation",
+      "raw_write_event"
+    ]
+  },
+  "original_transactions": [
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE CENTER",
+      "display_before": "PHASE CENTER=0",
+      "display_after": "PHASE CENTER=1",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 21,
+      "action_id": "effect_pilot_11",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 776778604,
+      "stable_display_cycles": 777115018,
+      "dispatches": [
+        {
+          "dispatch": 38,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 38,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8c",
+          "before": "0x000000",
+          "requested": "0x010000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8c",
+          "old": "0x000000",
+          "new": "0x010000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x36",
+          "register": "0x8c",
+          "role": "alu_operand",
+          "commit_value": "0x010000",
+          "used_value": "0x010000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8c",
+            "value24": "0x010000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE CENTER",
+      "display_before": "PHASE CENTER=1",
+      "display_after": "PHASE CENTER=0",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 22,
+      "action_id": "effect_pilot_11",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 781119420,
+      "stable_display_cycles": 781455852,
+      "dispatches": [
+        {
+          "dispatch": 39,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 39,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8c",
+          "before": "0x010000",
+          "requested": "0x000000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8c",
+          "old": "0x010000",
+          "new": "0x000000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x36",
+          "register": "0x8c",
+          "role": "alu_operand",
+          "commit_value": "0x000000",
+          "used_value": "0x000000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8c",
+            "value24": "0x000000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE WIDTH",
+      "display_before": "PHASE WIDTH=75",
+      "display_after": "PHASE WIDTH=76",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 25,
+      "action_id": "effect_pilot_13",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 811121330,
+      "stable_display_cycles": 811473698,
+      "dispatches": [
+        {
+          "dispatch": 42,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 42,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x600000",
+          "requested": "0x610000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x600000",
+          "new": "0x610000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x37",
+          "register": "0x8d",
+          "role": "mac_right",
+          "commit_value": "0x610000",
+          "used_value": "0x610000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x610000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE WIDTH",
+      "display_before": "PHASE WIDTH=76",
+      "display_after": "PHASE WIDTH=75",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 26,
+      "action_id": "effect_pilot_13",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 815477882,
+      "stable_display_cycles": 815830326,
+      "dispatches": [
+        {
+          "dispatch": 43,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 43,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x610000",
+          "requested": "0x600000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x610000",
+          "new": "0x600000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x37",
+          "register": "0x8d",
+          "role": "mac_right",
+          "commit_value": "0x600000",
+          "used_value": "0x600000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x600000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE FEEDBACK",
+      "display_before": "PHASE FEEDBACK=+50",
+      "display_after": "PHASE FEEDBACK=+51",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 27,
+      "action_id": "effect_pilot_14",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 828338770,
+      "stable_display_cycles": 828691152,
+      "dispatches": [
+        {
+          "dispatch": 44,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 44,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x400000",
+          "requested": "0x410000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x410000",
+          "requested": "0x410000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x400000",
+          "new": "0x410000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x410000",
+          "new": "0x410000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x410000",
+          "used_value": "0x410000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x410000",
+          "used_value": "0x410000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x410000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE FEEDBACK",
+      "display_before": "PHASE FEEDBACK=+51",
+      "display_after": "PHASE FEEDBACK=+50",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 28,
+      "action_id": "effect_pilot_14",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 832695804,
+      "stable_display_cycles": 833048156,
+      "dispatches": [
+        {
+          "dispatch": 45,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 45,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x410000",
+          "requested": "0x400000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x400000",
+          "requested": "0x400000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x410000",
+          "new": "0x400000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x400000",
+          "new": "0x400000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x400000",
+          "used_value": "0x400000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x400000",
+          "used_value": "0x400000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x400000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE CENTER",
+      "display_before": "PHASE CENTER=0",
+      "display_after": "PHASE CENTER=1",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 21,
+      "action_id": "effect_pilot_11",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 776778604,
+      "stable_display_cycles": 777115018,
+      "dispatches": [
+        {
+          "dispatch": 38,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 38,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8c",
+          "before": "0x000000",
+          "requested": "0x010000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8c",
+          "old": "0x000000",
+          "new": "0x010000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x36",
+          "register": "0x8c",
+          "role": "alu_operand",
+          "commit_value": "0x010000",
+          "used_value": "0x010000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8c",
+            "value24": "0x010000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE CENTER",
+      "display_before": "PHASE CENTER=1",
+      "display_after": "PHASE CENTER=0",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 22,
+      "action_id": "effect_pilot_11",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 781119420,
+      "stable_display_cycles": 781455852,
+      "dispatches": [
+        {
+          "dispatch": 39,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 39,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8c",
+          "before": "0x010000",
+          "requested": "0x000000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8c",
+          "old": "0x010000",
+          "new": "0x000000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x36",
+          "register": "0x8c",
+          "role": "alu_operand",
+          "commit_value": "0x000000",
+          "used_value": "0x000000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8c",
+            "value24": "0x000000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE WIDTH",
+      "display_before": "PHASE WIDTH=75",
+      "display_after": "PHASE WIDTH=76",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 25,
+      "action_id": "effect_pilot_13",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 811121330,
+      "stable_display_cycles": 811473698,
+      "dispatches": [
+        {
+          "dispatch": 42,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 42,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x600000",
+          "requested": "0x610000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x600000",
+          "new": "0x610000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x37",
+          "register": "0x8d",
+          "role": "mac_right",
+          "commit_value": "0x610000",
+          "used_value": "0x610000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x610000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE WIDTH",
+      "display_before": "PHASE WIDTH=76",
+      "display_after": "PHASE WIDTH=75",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 26,
+      "action_id": "effect_pilot_13",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 815477882,
+      "stable_display_cycles": 815830326,
+      "dispatches": [
+        {
+          "dispatch": 43,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 43,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x610000",
+          "requested": "0x600000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x610000",
+          "new": "0x600000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x37",
+          "register": "0x8d",
+          "role": "mac_right",
+          "commit_value": "0x600000",
+          "used_value": "0x600000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x600000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE FEEDBACK",
+      "display_before": "PHASE FEEDBACK=+50",
+      "display_after": "PHASE FEEDBACK=+51",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 27,
+      "action_id": "effect_pilot_14",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 828338770,
+      "stable_display_cycles": 828691152,
+      "dispatches": [
+        {
+          "dispatch": 44,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 44,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x400000",
+          "requested": "0x410000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x410000",
+          "requested": "0x410000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x400000",
+          "new": "0x410000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x410000",
+          "new": "0x410000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x410000",
+          "used_value": "0x410000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x410000",
+          "used_value": "0x410000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x410000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "07",
+      "variation": 1,
+      "control_label": "PHASE FEEDBACK",
+      "display_before": "PHASE FEEDBACK=+51",
+      "display_after": "PHASE FEEDBACK=+50",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-07/slot-07-variation-1-transactions.json",
+      "transaction_id": 28,
+      "action_id": "effect_pilot_14",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 832695804,
+      "stable_display_cycles": 833048156,
+      "dispatches": [
+        {
+          "dispatch": 45,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 45,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x410000",
+          "requested": "0x400000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x400000",
+          "requested": "0x400000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x410000",
+          "new": "0x400000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x400000",
+          "new": "0x400000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x400000",
+          "used_value": "0x400000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x35",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x400000",
+          "used_value": "0x400000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x400000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE CENTER",
+      "display_before": "FLANGE CENTER=19",
+      "display_after": "FLANGE CENTER=20",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 21,
+      "action_id": "effect_pilot_11",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 803310290,
+      "stable_display_cycles": 803662602,
+      "dispatches": [
+        {
+          "dispatch": 38,
+          "pc": "0x0071c2",
+          "selector": "0x15",
+          "table_target": "0xfff979f4"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 38,
+          "handler_pc": "0xf979f4"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x68",
+          "before": "0x006400",
+          "requested": "0x006800"
+        },
+        {
+          "register": "0x67",
+          "before": "0x006400",
+          "requested": "0x006800"
+        },
+        {
+          "register": "0x64",
+          "before": "0x085500",
+          "requested": "0x085900"
+        },
+        {
+          "register": "0x63",
+          "before": "0x085500",
+          "requested": "0x085900"
+        },
+        {
+          "register": "0x8d",
+          "before": "0x003232",
+          "requested": "0x003232"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003232",
+          "requested": "0x003232"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x68",
+          "old": "0x006400",
+          "new": "0x006800",
+          "changed": true
+        },
+        {
+          "register": "0x67",
+          "old": "0x006400",
+          "new": "0x006800",
+          "changed": true
+        },
+        {
+          "register": "0x64",
+          "old": "0x085500",
+          "new": "0x085900",
+          "changed": true
+        },
+        {
+          "register": "0x63",
+          "old": "0x085500",
+          "new": "0x085900",
+          "changed": true
+        },
+        {
+          "register": "0x8d",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x10",
+          "register": "0x68",
+          "role": "alu_operand",
+          "commit_value": "0x006800",
+          "used_value": "0x006800",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x11",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x006800",
+          "used_value": "0x006800",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x12",
+          "register": "0x64",
+          "role": "alu_operand",
+          "commit_value": "0x085900",
+          "used_value": "0x085900",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x13",
+          "register": "0x63",
+          "role": "alu_operand",
+          "commit_value": "0x085900",
+          "used_value": "0x085900",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 19,
+        "expected_single_payload": [
+          {
+            "gpr": "0x68",
+            "value24": "0x006800"
+          },
+          {
+            "gpr": "0x67",
+            "value24": "0x006800"
+          },
+          {
+            "gpr": "0x64",
+            "value24": "0x085900"
+          },
+          {
+            "gpr": "0x63",
+            "value24": "0x085900"
+          },
+          {
+            "gpr": "0x8d",
+            "value24": "0x003232"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003232"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE CENTER",
+      "display_before": "FLANGE CENTER=20",
+      "display_after": "FLANGE CENTER=19",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 22,
+      "action_id": "effect_pilot_11",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 807666794,
+      "stable_display_cycles": 808019172,
+      "dispatches": [
+        {
+          "dispatch": 39,
+          "pc": "0x0071c2",
+          "selector": "0x15",
+          "table_target": "0xfff979f4"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 39,
+          "handler_pc": "0xf979f4"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x68",
+          "before": "0x006800",
+          "requested": "0x006400"
+        },
+        {
+          "register": "0x67",
+          "before": "0x006800",
+          "requested": "0x006400"
+        },
+        {
+          "register": "0x64",
+          "before": "0x085900",
+          "requested": "0x085500"
+        },
+        {
+          "register": "0x63",
+          "before": "0x085900",
+          "requested": "0x085500"
+        },
+        {
+          "register": "0x8d",
+          "before": "0x003232",
+          "requested": "0x003232"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003232",
+          "requested": "0x003232"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x68",
+          "old": "0x006800",
+          "new": "0x006400",
+          "changed": true
+        },
+        {
+          "register": "0x67",
+          "old": "0x006800",
+          "new": "0x006400",
+          "changed": true
+        },
+        {
+          "register": "0x64",
+          "old": "0x085900",
+          "new": "0x085500",
+          "changed": true
+        },
+        {
+          "register": "0x63",
+          "old": "0x085900",
+          "new": "0x085500",
+          "changed": true
+        },
+        {
+          "register": "0x8d",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x10",
+          "register": "0x68",
+          "role": "alu_operand",
+          "commit_value": "0x006400",
+          "used_value": "0x006400",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x11",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x006400",
+          "used_value": "0x006400",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x12",
+          "register": "0x64",
+          "role": "alu_operand",
+          "commit_value": "0x085500",
+          "used_value": "0x085500",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x13",
+          "register": "0x63",
+          "role": "alu_operand",
+          "commit_value": "0x085500",
+          "used_value": "0x085500",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 19,
+        "expected_single_payload": [
+          {
+            "gpr": "0x68",
+            "value24": "0x006400"
+          },
+          {
+            "gpr": "0x67",
+            "value24": "0x006400"
+          },
+          {
+            "gpr": "0x64",
+            "value24": "0x085500"
+          },
+          {
+            "gpr": "0x63",
+            "value24": "0x085500"
+          },
+          {
+            "gpr": "0x8d",
+            "value24": "0x003232"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003232"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE WIDTH",
+      "display_before": "FLANGE WIDTH=19",
+      "display_after": "FLANGE WIDTH=20",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 25,
+      "action_id": "effect_pilot_13",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 837683702,
+      "stable_display_cycles": 838020006,
+      "dispatches": [
+        {
+          "dispatch": 42,
+          "pc": "0x0071c2",
+          "selector": "0x14",
+          "table_target": "0xfff97b10"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 42,
+          "handler_pc": "0xf97b10"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x003232",
+          "requested": "0x003434"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003232",
+          "requested": "0x003434"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x003232",
+          "new": "0x003434",
+          "changed": true
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003232",
+          "new": "0x003434",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003434",
+          "used_value": "0x003434",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003434",
+          "used_value": "0x003434",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 99,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x003434"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003434"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE WIDTH",
+      "display_before": "FLANGE WIDTH=20",
+      "display_after": "FLANGE WIDTH=19",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 26,
+      "action_id": "effect_pilot_13",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 842024150,
+      "stable_display_cycles": 842376530,
+      "dispatches": [
+        {
+          "dispatch": 43,
+          "pc": "0x0071c2",
+          "selector": "0x14",
+          "table_target": "0xfff97b10"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 43,
+          "handler_pc": "0xf97b10"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x003434",
+          "requested": "0x003232"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003434",
+          "requested": "0x003232"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x003434",
+          "new": "0x003232",
+          "changed": true
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003434",
+          "new": "0x003232",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 99,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x003232"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003232"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE FEEDBACK",
+      "display_before": "FLANGE FEEDBACK=+58",
+      "display_after": "FLANGE FEEDBACK=+59",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 27,
+      "action_id": "effect_pilot_14",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 854886400,
+      "stable_display_cycles": 855238822,
+      "dispatches": [
+        {
+          "dispatch": 44,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 44,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x4b0000",
+          "requested": "0x4c0000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x4c0000",
+          "requested": "0x4c0000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x4b0000",
+          "new": "0x4c0000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x4c0000",
+          "new": "0x4c0000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4c0000",
+          "used_value": "0x4c0000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4c0000",
+          "used_value": "0x4c0000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x4c0000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE FEEDBACK",
+      "display_before": "FLANGE FEEDBACK=+59",
+      "display_after": "FLANGE FEEDBACK=+58",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-a-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 28,
+      "action_id": "effect_pilot_14",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 859242856,
+      "stable_display_cycles": 859595174,
+      "dispatches": [
+        {
+          "dispatch": 45,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 45,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x4c0000",
+          "requested": "0x4b0000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x4b0000",
+          "requested": "0x4b0000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x4c0000",
+          "new": "0x4b0000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x4b0000",
+          "new": "0x4b0000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4b0000",
+          "used_value": "0x4b0000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4b0000",
+          "used_value": "0x4b0000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x4b0000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE CENTER",
+      "display_before": "FLANGE CENTER=19",
+      "display_after": "FLANGE CENTER=20",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 21,
+      "action_id": "effect_pilot_11",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 803310290,
+      "stable_display_cycles": 803662602,
+      "dispatches": [
+        {
+          "dispatch": 38,
+          "pc": "0x0071c2",
+          "selector": "0x15",
+          "table_target": "0xfff979f4"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 38,
+          "handler_pc": "0xf979f4"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x68",
+          "before": "0x006400",
+          "requested": "0x006800"
+        },
+        {
+          "register": "0x67",
+          "before": "0x006400",
+          "requested": "0x006800"
+        },
+        {
+          "register": "0x64",
+          "before": "0x085500",
+          "requested": "0x085900"
+        },
+        {
+          "register": "0x63",
+          "before": "0x085500",
+          "requested": "0x085900"
+        },
+        {
+          "register": "0x8d",
+          "before": "0x003232",
+          "requested": "0x003232"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003232",
+          "requested": "0x003232"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x68",
+          "old": "0x006400",
+          "new": "0x006800",
+          "changed": true
+        },
+        {
+          "register": "0x67",
+          "old": "0x006400",
+          "new": "0x006800",
+          "changed": true
+        },
+        {
+          "register": "0x64",
+          "old": "0x085500",
+          "new": "0x085900",
+          "changed": true
+        },
+        {
+          "register": "0x63",
+          "old": "0x085500",
+          "new": "0x085900",
+          "changed": true
+        },
+        {
+          "register": "0x8d",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x10",
+          "register": "0x68",
+          "role": "alu_operand",
+          "commit_value": "0x006800",
+          "used_value": "0x006800",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x11",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x006800",
+          "used_value": "0x006800",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x12",
+          "register": "0x64",
+          "role": "alu_operand",
+          "commit_value": "0x085900",
+          "used_value": "0x085900",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x13",
+          "register": "0x63",
+          "role": "alu_operand",
+          "commit_value": "0x085900",
+          "used_value": "0x085900",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 19,
+        "expected_single_payload": [
+          {
+            "gpr": "0x68",
+            "value24": "0x006800"
+          },
+          {
+            "gpr": "0x67",
+            "value24": "0x006800"
+          },
+          {
+            "gpr": "0x64",
+            "value24": "0x085900"
+          },
+          {
+            "gpr": "0x63",
+            "value24": "0x085900"
+          },
+          {
+            "gpr": "0x8d",
+            "value24": "0x003232"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003232"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE CENTER",
+      "display_before": "FLANGE CENTER=20",
+      "display_after": "FLANGE CENTER=19",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 22,
+      "action_id": "effect_pilot_11",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 807666794,
+      "stable_display_cycles": 808019172,
+      "dispatches": [
+        {
+          "dispatch": 39,
+          "pc": "0x0071c2",
+          "selector": "0x15",
+          "table_target": "0xfff979f4"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 39,
+          "handler_pc": "0xf979f4"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x68",
+          "before": "0x006800",
+          "requested": "0x006400"
+        },
+        {
+          "register": "0x67",
+          "before": "0x006800",
+          "requested": "0x006400"
+        },
+        {
+          "register": "0x64",
+          "before": "0x085900",
+          "requested": "0x085500"
+        },
+        {
+          "register": "0x63",
+          "before": "0x085900",
+          "requested": "0x085500"
+        },
+        {
+          "register": "0x8d",
+          "before": "0x003232",
+          "requested": "0x003232"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003232",
+          "requested": "0x003232"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x68",
+          "old": "0x006800",
+          "new": "0x006400",
+          "changed": true
+        },
+        {
+          "register": "0x67",
+          "old": "0x006800",
+          "new": "0x006400",
+          "changed": true
+        },
+        {
+          "register": "0x64",
+          "old": "0x085900",
+          "new": "0x085500",
+          "changed": true
+        },
+        {
+          "register": "0x63",
+          "old": "0x085900",
+          "new": "0x085500",
+          "changed": true
+        },
+        {
+          "register": "0x8d",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003232",
+          "new": "0x003232",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x10",
+          "register": "0x68",
+          "role": "alu_operand",
+          "commit_value": "0x006400",
+          "used_value": "0x006400",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x11",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x006400",
+          "used_value": "0x006400",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x12",
+          "register": "0x64",
+          "role": "alu_operand",
+          "commit_value": "0x085500",
+          "used_value": "0x085500",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x13",
+          "register": "0x63",
+          "role": "alu_operand",
+          "commit_value": "0x085500",
+          "used_value": "0x085500",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 19,
+        "expected_single_payload": [
+          {
+            "gpr": "0x68",
+            "value24": "0x006400"
+          },
+          {
+            "gpr": "0x67",
+            "value24": "0x006400"
+          },
+          {
+            "gpr": "0x64",
+            "value24": "0x085500"
+          },
+          {
+            "gpr": "0x63",
+            "value24": "0x085500"
+          },
+          {
+            "gpr": "0x8d",
+            "value24": "0x003232"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003232"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE WIDTH",
+      "display_before": "FLANGE WIDTH=19",
+      "display_after": "FLANGE WIDTH=20",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 25,
+      "action_id": "effect_pilot_13",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 837683702,
+      "stable_display_cycles": 838020006,
+      "dispatches": [
+        {
+          "dispatch": 42,
+          "pc": "0x0071c2",
+          "selector": "0x14",
+          "table_target": "0xfff97b10"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 42,
+          "handler_pc": "0xf97b10"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x003232",
+          "requested": "0x003434"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003232",
+          "requested": "0x003434"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x003232",
+          "new": "0x003434",
+          "changed": true
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003232",
+          "new": "0x003434",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003434",
+          "used_value": "0x003434",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003434",
+          "used_value": "0x003434",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 99,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x003434"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003434"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE WIDTH",
+      "display_before": "FLANGE WIDTH=20",
+      "display_after": "FLANGE WIDTH=19",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 26,
+      "action_id": "effect_pilot_13",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 842024150,
+      "stable_display_cycles": 842376530,
+      "dispatches": [
+        {
+          "dispatch": 43,
+          "pc": "0x0071c2",
+          "selector": "0x14",
+          "table_target": "0xfff97b10"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 43,
+          "handler_pc": "0xf97b10"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8d",
+          "before": "0x003434",
+          "requested": "0x003232"
+        },
+        {
+          "register": "0x8e",
+          "before": "0x003434",
+          "requested": "0x003232"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8d",
+          "old": "0x003434",
+          "new": "0x003232",
+          "changed": true
+        },
+        {
+          "register": "0x8e",
+          "old": "0x003434",
+          "new": "0x003232",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x38",
+          "register": "0x8d",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x39",
+          "register": "0x8e",
+          "role": "alu_operand",
+          "commit_value": "0x003232",
+          "used_value": "0x003232",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": 99,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8d",
+            "value24": "0x003232"
+          },
+          {
+            "gpr": "0x8e",
+            "value24": "0x003232"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE FEEDBACK",
+      "display_before": "FLANGE FEEDBACK=+58",
+      "display_after": "FLANGE FEEDBACK=+59",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 27,
+      "action_id": "effect_pilot_14",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 854886400,
+      "stable_display_cycles": 855238822,
+      "dispatches": [
+        {
+          "dispatch": 44,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 44,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x4b0000",
+          "requested": "0x4c0000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x4c0000",
+          "requested": "0x4c0000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x4b0000",
+          "new": "0x4c0000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x4c0000",
+          "new": "0x4c0000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4c0000",
+          "used_value": "0x4c0000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4c0000",
+          "used_value": "0x4c0000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x4c0000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "08",
+      "variation": 1,
+      "control_label": "FLANGE FEEDBACK",
+      "display_before": "FLANGE FEEDBACK=+59",
+      "display_after": "FLANGE FEEDBACK=+58",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-08/slot-08-variation-1-transactions.json",
+      "transaction_id": 28,
+      "action_id": "effect_pilot_14",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 859242856,
+      "stable_display_cycles": 859595174,
+      "dispatches": [
+        {
+          "dispatch": 45,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 45,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x86",
+          "before": "0x4c0000",
+          "requested": "0x4b0000"
+        },
+        {
+          "register": "0x86",
+          "before": "0x4b0000",
+          "requested": "0x4b0000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x86",
+          "old": "0x4c0000",
+          "new": "0x4b0000",
+          "changed": true
+        },
+        {
+          "register": "0x86",
+          "old": "0x4b0000",
+          "new": "0x4b0000",
+          "changed": false
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4b0000",
+          "used_value": "0x4b0000",
+          "value_match": true
+        },
+        {
+          "dsp_pc": "0x1d",
+          "register": "0x86",
+          "role": "mac_right",
+          "commit_value": "0x4b0000",
+          "used_value": "0x4b0000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x86",
+            "value24": "0x4b0000"
+          }
+        ],
+        "exact_ordered_payload_match": false,
+        "payload_matches_with_two_identical_requests": true
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "PHASE CENTER",
+      "display_before": "PHASE CENTER=-21",
+      "display_after": "PHASE CENTER=-20",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 7,
+      "action_id": "effect_pilot_5",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 1472370934,
+      "stable_display_cycles": 1472723348,
+      "dispatches": [
+        {
+          "dispatch": 28,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 28,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8c",
+          "before": "0xe50000",
+          "requested": "0xe60000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8c",
+          "old": "0xe50000",
+          "new": "0xe60000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x0c",
+          "register": "0x8c",
+          "role": "alu_operand",
+          "commit_value": "0xe60000",
+          "used_value": "0xe60000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8c",
+            "value24": "0xe60000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "PHASE CENTER",
+      "display_before": "PHASE CENTER=-20",
+      "display_after": "PHASE CENTER=-21",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 8,
+      "action_id": "effect_pilot_5",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 1476727688,
+      "stable_display_cycles": 1477080040,
+      "dispatches": [
+        {
+          "dispatch": 29,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 29,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8c",
+          "before": "0xe60000",
+          "requested": "0xe50000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8c",
+          "old": "0xe60000",
+          "new": "0xe50000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x0c",
+          "register": "0x8c",
+          "role": "alu_operand",
+          "commit_value": "0xe50000",
+          "used_value": "0xe50000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8c",
+            "value24": "0xe50000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "PHASER FEEDBACK",
+      "display_before": "PHASER FEEDBACK=+83",
+      "display_after": "PHASER FEEDBACK=+84",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 9,
+      "action_id": "effect_pilot_6",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 1489590116,
+      "stable_display_cycles": 1489942472,
+      "dispatches": [
+        {
+          "dispatch": 30,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 30,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8a",
+          "before": "0x6b0000",
+          "requested": "0x6c0000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8a",
+          "old": "0x6b0000",
+          "new": "0x6c0000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x01",
+          "register": "0x8a",
+          "role": "mac_right",
+          "commit_value": "0x6c0000",
+          "used_value": "0x6c0000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8a",
+            "value24": "0x6c0000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "PHASER FEEDBACK",
+      "display_before": "PHASER FEEDBACK=+84",
+      "display_after": "PHASER FEEDBACK=+83",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 10,
+      "action_id": "effect_pilot_6",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 1493946836,
+      "stable_display_cycles": 1494299172,
+      "dispatches": [
+        {
+          "dispatch": 31,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 31,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x8a",
+          "before": "0x6c0000",
+          "requested": "0x6b0000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x8a",
+          "old": "0x6c0000",
+          "new": "0x6b0000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x01",
+          "register": "0x8a",
+          "role": "mac_right",
+          "commit_value": "0x6b0000",
+          "used_value": "0x6b0000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x8a",
+            "value24": "0x6b0000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "NOTCH DEPTH",
+      "display_before": "NOTCH DEPTH=+80",
+      "display_after": "NOTCH DEPTH=+81",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 11,
+      "action_id": "effect_pilot_7",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 1506777142,
+      "stable_display_cycles": 1507129492,
+      "dispatches": [
+        {
+          "dispatch": 32,
+          "pc": "0x0071c2",
+          "selector": "0x16",
+          "table_target": "0xfff9788a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 32,
+          "handler_pc": "0xf9788a"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x98",
+          "before": "0x676767",
+          "requested": "0x686868"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x98",
+          "old": "0x676767",
+          "new": "0x686868",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x45",
+          "register": "0x98",
+          "role": "alu_operand",
+          "commit_value": "0x686868",
+          "used_value": "0x686868",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x98",
+            "value24": "0x686868"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "NOTCH DEPTH",
+      "display_before": "NOTCH DEPTH=+81",
+      "display_after": "NOTCH DEPTH=+80",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 12,
+      "action_id": "effect_pilot_7",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 1511134622,
+      "stable_display_cycles": 1511487084,
+      "dispatches": [
+        {
+          "dispatch": 33,
+          "pc": "0x0071c2",
+          "selector": "0x16",
+          "table_target": "0xfff9788a"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 33,
+          "handler_pc": "0xf9788a"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x98",
+          "before": "0x686868",
+          "requested": "0x676767"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x98",
+          "old": "0x686868",
+          "new": "0x676767",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x45",
+          "register": "0x98",
+          "role": "alu_operand",
+          "commit_value": "0x676767",
+          "used_value": "0x676767",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x98",
+            "value24": "0x676767"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "DELAY FEEDBACK",
+      "display_before": "DELAY FEEDBACK=+24",
+      "display_after": "DELAY FEEDBACK=+25",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 19,
+      "action_id": "effect_pilot_12",
+      "direction": "up",
+      "iteration": 1,
+      "begin_cycles": 1600227406,
+      "stable_display_cycles": 1600579806,
+      "dispatches": [
+        {
+          "dispatch": 41,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 41,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x89",
+          "before": "0x1f0000",
+          "requested": "0x200000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x89",
+          "old": "0x1f0000",
+          "new": "0x200000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x06",
+          "register": "0x89",
+          "role": "mac_right",
+          "commit_value": "0x200000",
+          "used_value": "0x200000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x89",
+            "value24": "0x200000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    },
+    {
+      "rom": "37",
+      "variation": 1,
+      "control_label": "DELAY FEEDBACK",
+      "display_before": "DELAY FEEDBACK=+25",
+      "display_after": "DELAY FEEDBACK=+24",
+      "source_capture_id": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-37/slot-37-variation-1-transactions.json",
+      "transaction_id": 20,
+      "action_id": "effect_pilot_12",
+      "direction": "down",
+      "iteration": 1,
+      "begin_cycles": 1604584304,
+      "stable_display_cycles": 1604936710,
+      "dispatches": [
+        {
+          "dispatch": 42,
+          "pc": "0x0071c2",
+          "selector": "0x01",
+          "table_target": "0xfff9787c"
+        }
+      ],
+      "handlers": [
+        {
+          "dispatch": 42,
+          "handler_pc": "0xf9787c"
+        }
+      ],
+      "ordered_register_requests": [
+        {
+          "register": "0x89",
+          "before": "0x200000",
+          "requested": "0x1f0000"
+        }
+      ],
+      "register_commits": [
+        {
+          "register": "0x89",
+          "old": "0x200000",
+          "new": "0x1f0000",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x06",
+          "register": "0x89",
+          "role": "mac_right",
+          "commit_value": "0x1f0000",
+          "used_value": "0x1f0000",
+          "value_match": true
+        }
+      ],
+      "candidate_comparison": {
+        "production_candidate_commit": "ae8e3162712a10437f23ca87aafb2b79f70191e2",
+        "peer": -1,
+        "expected_single_payload": [
+          {
+            "gpr": "0x89",
+            "value24": "0x1f0000"
+          }
+        ],
+        "exact_ordered_payload_match": true,
+        "payload_matches_with_two_identical_requests": false
+      }
+    }
+  ],
+  "coupled_rom08_center_width_endpoint_trials": [
+    {
+      "capture": "ROM-08/coupled-width0/host.log",
+      "capture_sha256": "2e6bc73a6e184ef3d39b90ae4915714aa385955adbdd60d1dfc0f9f2b235431b",
+      "width_display_before_center_trials": 0,
+      "width_endpoint_setup": "ROM08 width page was incremented/decremented to the displayed endpoint; the center probe was performed after returning to the center page.",
+      "center_increment_restore_trials": [
+        {
+          "direction": "up",
+          "iteration": 1,
+          "begin": {
+            "time_s": 44.22,
+            "cycles": 708353762,
+            "frame": 1437813
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=19",
+            "after": "FLANGE CENTER=20",
+            "time_s": 44.242,
+            "cycles": 708706124,
+            "frame": 1438469
+          },
+          "ordered_writes": [
+            {
+              "time_s": 44.222,
+              "event": 10764,
+              "cycles": 708371148,
+              "frame": 1437845,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 44.222,
+              "event": 10765,
+              "cycles": 708372732,
+              "frame": 1437848,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 44.222,
+              "event": 10766,
+              "cycles": 708374316,
+              "frame": 1437851,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 44.222,
+              "event": 10767,
+              "cycles": 708376920,
+              "frame": 1437856,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 44.222,
+              "event": 10768,
+              "cycles": 708380044,
+              "frame": 1437862,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x000000"
+            },
+            {
+              "time_s": 44.222,
+              "event": 10769,
+              "cycles": 708381640,
+              "frame": 1437865,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x000000"
+            }
+          ]
+        },
+        {
+          "direction": "down",
+          "iteration": 1,
+          "begin": {
+            "time_s": 44.492,
+            "cycles": 712710406,
+            "frame": 1445917
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=20",
+            "after": "FLANGE CENTER=19",
+            "time_s": 44.514,
+            "cycles": 713062810,
+            "frame": 1446572
+          },
+          "ordered_writes": [
+            {
+              "time_s": 44.494,
+              "event": 10770,
+              "cycles": 712727988,
+              "frame": 1445950,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 44.494,
+              "event": 10771,
+              "cycles": 712729572,
+              "frame": 1445953,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 44.494,
+              "event": 10772,
+              "cycles": 712731156,
+              "frame": 1445956,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 44.494,
+              "event": 10773,
+              "cycles": 712735060,
+              "frame": 1445963,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 44.494,
+              "event": 10774,
+              "cycles": 712736884,
+              "frame": 1445966,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x000000"
+            },
+            {
+              "time_s": 44.494,
+              "event": 10775,
+              "cycles": 712738480,
+              "frame": 1445969,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x000000"
+            }
+          ]
+        },
+        {
+          "direction": "up",
+          "iteration": 2,
+          "begin": {
+            "time_s": 44.765,
+            "cycles": 717083108,
+            "frame": 1454051
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=19",
+            "after": "FLANGE CENTER=20",
+            "time_s": 44.787,
+            "cycles": 717435448,
+            "frame": 1454706
+          },
+          "ordered_writes": [
+            {
+              "time_s": 44.766,
+              "event": 10776,
+              "cycles": 717098712,
+              "frame": 1454080,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 44.767,
+              "event": 10777,
+              "cycles": 717100728,
+              "frame": 1454084,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 44.767,
+              "event": 10778,
+              "cycles": 717102312,
+              "frame": 1454086,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 44.767,
+              "event": 10779,
+              "cycles": 717106262,
+              "frame": 1454094,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 44.767,
+              "event": 10780,
+              "cycles": 717108086,
+              "frame": 1454097,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x000000"
+            },
+            {
+              "time_s": 44.767,
+              "event": 10781,
+              "cycles": 717109682,
+              "frame": 1454100,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x000000"
+            }
+          ]
+        },
+        {
+          "direction": "down",
+          "iteration": 2,
+          "begin": {
+            "time_s": 45.037,
+            "cycles": 721439620,
+            "frame": 1462154
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=20",
+            "after": "FLANGE CENTER=19",
+            "time_s": 45.059,
+            "cycles": 721791982,
+            "frame": 1462810
+          },
+          "ordered_writes": [
+            {
+              "time_s": 45.038,
+              "event": 10782,
+              "cycles": 721454726,
+              "frame": 1462182,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 45.039,
+              "event": 10783,
+              "cycles": 721456742,
+              "frame": 1462186,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 45.039,
+              "event": 10784,
+              "cycles": 721459658,
+              "frame": 1462192,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 45.039,
+              "event": 10785,
+              "cycles": 721462262,
+              "frame": 1462196,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 45.039,
+              "event": 10786,
+              "cycles": 721464086,
+              "frame": 1462200,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x000000"
+            },
+            {
+              "time_s": 45.039,
+              "event": 10787,
+              "cycles": 721465682,
+              "frame": 1462203,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x000000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capture": "ROM-08/coupled-width99/host.log",
+      "capture_sha256": "d31c9c63f0f55531804ffd9e82a2c7a5253ea0535def60ca061cd25782d67d94",
+      "width_display_before_center_trials": 99,
+      "width_endpoint_setup": "ROM08 width page was incremented/decremented to the displayed endpoint; the center probe was performed after returning to the center page.",
+      "center_increment_restore_trials": [
+        {
+          "direction": "up",
+          "iteration": 1,
+          "begin": {
+            "time_s": 51.22,
+            "cycles": 820476712,
+            "frame": 1646369
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=19",
+            "after": "FLANGE CENTER=20",
+            "time_s": 51.242,
+            "cycles": 820829164,
+            "frame": 1647025
+          },
+          "ordered_writes": [
+            {
+              "time_s": 51.222,
+              "event": 10886,
+              "cycles": 820494830,
+              "frame": 1646403,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 51.222,
+              "event": 10887,
+              "cycles": 820496414,
+              "frame": 1646406,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 51.222,
+              "event": 10888,
+              "cycles": 820497998,
+              "frame": 1646409,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 51.222,
+              "event": 10889,
+              "cycles": 820501948,
+              "frame": 1646416,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 51.222,
+              "event": 10890,
+              "cycles": 820503774,
+              "frame": 1646420,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x006868"
+            },
+            {
+              "time_s": 51.222,
+              "event": 10891,
+              "cycles": 820505372,
+              "frame": 1646423,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x006868"
+            }
+          ]
+        },
+        {
+          "direction": "down",
+          "iteration": 1,
+          "begin": {
+            "time_s": 51.492,
+            "cycles": 824833396,
+            "frame": 1654473
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=20",
+            "after": "FLANGE CENTER=19",
+            "time_s": 51.514,
+            "cycles": 825185838,
+            "frame": 1655129
+          },
+          "ordered_writes": [
+            {
+              "time_s": 51.493,
+              "event": 10892,
+              "cycles": 824848432,
+              "frame": 1654501,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 51.494,
+              "event": 10893,
+              "cycles": 824850448,
+              "frame": 1654505,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 51.494,
+              "event": 10894,
+              "cycles": 824852032,
+              "frame": 1654508,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 51.494,
+              "event": 10895,
+              "cycles": 824855968,
+              "frame": 1654515,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 51.494,
+              "event": 10896,
+              "cycles": 824857794,
+              "frame": 1654519,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x006464"
+            },
+            {
+              "time_s": 51.494,
+              "event": 10897,
+              "cycles": 824859392,
+              "frame": 1654522,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x006464"
+            }
+          ]
+        },
+        {
+          "direction": "up",
+          "iteration": 2,
+          "begin": {
+            "time_s": 51.765,
+            "cycles": 829205918,
+            "frame": 1662607
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=19",
+            "after": "FLANGE CENTER=20",
+            "time_s": 51.787,
+            "cycles": 829558292,
+            "frame": 1663262
+          },
+          "ordered_writes": [
+            {
+              "time_s": 51.766,
+              "event": 10898,
+              "cycles": 829220820,
+              "frame": 1662634,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 51.767,
+              "event": 10899,
+              "cycles": 829224182,
+              "frame": 1662641,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006800"
+            },
+            {
+              "time_s": 51.767,
+              "event": 10900,
+              "cycles": 829225766,
+              "frame": 1662644,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 51.767,
+              "event": 10901,
+              "cycles": 829227350,
+              "frame": 1662646,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085900"
+            },
+            {
+              "time_s": 51.767,
+              "event": 10902,
+              "cycles": 829230196,
+              "frame": 1662652,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x006868"
+            },
+            {
+              "time_s": 51.767,
+              "event": 10903,
+              "cycles": 829231794,
+              "frame": 1662655,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x006868"
+            }
+          ]
+        },
+        {
+          "direction": "down",
+          "iteration": 2,
+          "begin": {
+            "time_s": 52.037,
+            "cycles": 833563230,
+            "frame": 1670712
+          },
+          "display_transition": {
+            "before": "FLANGE CENTER=20",
+            "after": "FLANGE CENTER=19",
+            "time_s": 52.059,
+            "cycles": 833915800,
+            "frame": 1671368
+          },
+          "ordered_writes": [
+            {
+              "time_s": 52.039,
+              "event": 10904,
+              "cycles": 833580300,
+              "frame": 1670743,
+              "pc": "0xfff97792",
+              "gpr": "0x68",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 52.039,
+              "event": 10905,
+              "cycles": 833581884,
+              "frame": 1670746,
+              "pc": "0xfff97792",
+              "gpr": "0x67",
+              "value24": "0x006400"
+            },
+            {
+              "time_s": 52.039,
+              "event": 10906,
+              "cycles": 833583468,
+              "frame": 1670749,
+              "pc": "0xfff97792",
+              "gpr": "0x64",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 52.039,
+              "event": 10907,
+              "cycles": 833586072,
+              "frame": 1670754,
+              "pc": "0xfff97792",
+              "gpr": "0x63",
+              "value24": "0x085500"
+            },
+            {
+              "time_s": 52.039,
+              "event": 10908,
+              "cycles": 833587898,
+              "frame": 1670758,
+              "pc": "0xfff97792",
+              "gpr": "0x8d",
+              "value24": "0x006464"
+            },
+            {
+              "time_s": 52.039,
+              "event": 10909,
+              "cycles": 833589496,
+              "frame": 1670761,
+              "pc": "0xfff97792",
+              "gpr": "0x8e",
+              "value24": "0x006464"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rom37_width_retained_alias": {
+    "capture": "ROM-37/width-sweep/host.log",
+    "capture_sha256": "912275cc080baa9f8c303c94e70fd1570e557291db19c418757086634aee4375",
+    "display": "PHASE RATE=30 WIDTH=79",
+    "sequence_interpretation": "A width79 raw code 0x65 is followed by width80 raw 0x67, then display width79 raw 0x66 on the return step. The user-visible value aliases a retained code based on edit direction/history.",
+    "raw_gpr8d_host_events": [
+      {
+        "event": 37663,
+        "cycles": 1373349684,
+        "frame": 2677272,
+        "pc": "0xfff97792",
+        "gpr": "0x8d",
+        "value24": "0x650000",
+        "time_s": 85.736
+      },
+      {
+        "event": 38253,
+        "cycles": 1399763558,
+        "frame": 2726485,
+        "pc": "0xfff97792",
+        "gpr": "0x8d",
+        "value24": "0x650000",
+        "time_s": 87.385
+      },
+      {
+        "event": 38262,
+        "cycles": 1399799114,
+        "frame": 2726552,
+        "pc": "0xfff97792",
+        "gpr": "0x8d",
+        "value24": "0x670000",
+        "time_s": 87.387
+      },
+      {
+        "event": 38263,
+        "cycles": 1401622470,
+        "frame": 2729943,
+        "pc": "0xfff97792",
+        "gpr": "0x8d",
+        "value24": "0x660000",
+        "time_s": 87.501
+      }
+    ]
+  },
+  "rom07_isolated_depth_edit": {
+    "capture": "ROM-07/depth-manual/host.log",
+    "capture_sha256": "8331275fab34afcf3b66cc9743b92d09316d83ae6b3dff838380b323db4e397d",
+    "display_sequence": [
+      "PHASE DEPTH=99",
+      "PHASE DEPTH=98",
+      "PHASE DEPTH=99"
+    ],
+    "raw_gpr88_host_events": [
+      {
+        "event": 9847,
+        "cycles": 610124742,
+        "frame": 1255011,
+        "pc": "0xfff97792",
+        "gpr": "0x88",
+        "value24": "0x7f7f7f",
+        "time_s": 38.088
+      },
+      {
+        "event": 9848,
+        "cycles": 610134398,
+        "frame": 1255029,
+        "pc": "0xfff97792",
+        "gpr": "0x88",
+        "value24": "0x7e7e7e",
+        "time_s": 38.088
+      },
+      {
+        "event": 9867,
+        "cycles": 613532718,
+        "frame": 1261350,
+        "pc": "0xfff97792",
+        "gpr": "0x88",
+        "value24": "0x7f7f7f",
+        "time_s": 38.301
+      }
+    ]
+  },
+  "continuous_dsp_trace_summaries": [
+    {
+      "rom": "07",
+      "capture": "ROM-07/dsp-trace/host.log",
+      "capture_sha256": "a5441f3b30203db02a7c36de55c26d690e355a5f4edfa7b6e2a2624491681b85",
+      "target_selected_at_marker": "PANEL_SEARCH_FOUND",
+      "sample_count": 525,
+      "frame_start": 781000,
+      "frame_end": 1305000,
+      "mapped_parameter_registers": {
+        "0x86": {
+          "samples": 525,
+          "unique_values": 1,
+          "first_value24": "0x400000",
+          "last_value24": "0x400000"
+        },
+        "0x88": {
+          "samples": 525,
+          "unique_values": 1,
+          "first_value24": "0x7f7f7f",
+          "last_value24": "0x7f7f7f"
+        },
+        "0x8c": {
+          "samples": 525,
+          "unique_values": 1,
+          "first_value24": "0x000000",
+          "last_value24": "0x000000"
+        },
+        "0x8d": {
+          "samples": 525,
+          "unique_values": 1,
+          "first_value24": "0x600000",
+          "last_value24": "0x600000"
+        },
+        "0x8e": {
+          "samples": 525,
+          "unique_values": 1,
+          "first_value24": "0x0003d7",
+          "last_value24": "0x0003d7"
+        }
+      },
+      "dynamic_state_registers": {
+        "0x40": {
+          "samples": 525,
+          "unique_values": 525,
+          "first_value24": "0xf94c92",
+          "last_value24": "0x02ae1b"
+        },
+        "0x41": {
+          "samples": 525,
+          "unique_values": 520,
+          "first_value24": "0xff3798",
+          "last_value24": "0xf3a84a"
+        }
+      },
+      "machl_unique_values": 1
+    },
+    {
+      "rom": "08",
+      "capture": "ROM-08/dsp-trace/host.log",
+      "capture_sha256": "58e098c9a332795ea65f4b72487d0726e8b024b6eceb2eba82ecc2970420a75d",
+      "target_selected_at_marker": "PANEL_SEARCH_FOUND",
+      "sample_count": 476,
+      "frame_start": 828000,
+      "frame_end": 1303000,
+      "mapped_parameter_registers": {
+        "0x68": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x006400",
+          "last_value24": "0x006400"
+        },
+        "0x67": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x006400",
+          "last_value24": "0x006400"
+        },
+        "0x64": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x085500",
+          "last_value24": "0x085500"
+        },
+        "0x63": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x085500",
+          "last_value24": "0x085500"
+        },
+        "0x8d": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x003232",
+          "last_value24": "0x003232"
+        },
+        "0x8e": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x003232",
+          "last_value24": "0x003232"
+        },
+        "0x86": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x4b0000",
+          "last_value24": "0x4b0000"
+        }
+      },
+      "dynamic_state_registers": {
+        "0x40": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x156400",
+          "last_value24": "0x156400"
+        },
+        "0x41": {
+          "samples": 476,
+          "unique_values": 1,
+          "first_value24": "0x17dc00",
+          "last_value24": "0x17dc00"
+        }
+      },
+      "machl_unique_values": 476
+    },
+    {
+      "rom": "37",
+      "capture": "ROM-37/dsp-trace/host.log",
+      "capture_sha256": "733cf64fedec0bdc4ca4f060e44cf524a55b08695038d01a0ba1994bc8dbdb8f",
+      "target_selected_at_marker": "PANEL_SEARCH_FOUND",
+      "sample_count": 235,
+      "frame_start": 2206000,
+      "frame_end": 2440000,
+      "mapped_parameter_registers": {
+        "0x8a": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0x6b0000",
+          "last_value24": "0x6b0000"
+        },
+        "0x8c": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0xe50000",
+          "last_value24": "0xe50000"
+        },
+        "0x8d": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0x650000",
+          "last_value24": "0x650000"
+        },
+        "0x89": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0x1f0000",
+          "last_value24": "0x1f0000"
+        },
+        "0x98": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0x676767",
+          "last_value24": "0x676767"
+        },
+        "0x99": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0x7fffff",
+          "last_value24": "0x7fffff"
+        },
+        "0x8e": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0x00012f",
+          "last_value24": "0x00012f"
+        },
+        "0x91": {
+          "samples": 235,
+          "unique_values": 1,
+          "first_value24": "0x010101",
+          "last_value24": "0x010101"
+        }
+      },
+      "dynamic_state_registers": {
+        "0x92": {
+          "samples": 235,
+          "unique_values": 235,
+          "first_value24": "0xdda7a2",
+          "last_value24": "0x3c040b"
+        }
+      },
+      "machl_unique_values": 1
+    }
+  ],
+  "capture_sha256": {
+    "ROM-07/range-sweeps/host.log": "93ab742278df290565971c1ae39c613273b44307b33c59b90fef2101de3798b9",
+    "ROM-08/range-sweeps/host.log": "d5b31b50b9cb11aa4904dfd0cffd63fdfbaae9910f7bbc003ce0063d705e8230",
+    "ROM-08/feedback-sweep/host.log": "5c4cdf60bbd21c44ac777acf460798d519e9ae94648f888ad72a401aec674d07",
+    "ROM-08/coupled-width99/host.log": "d31c9c63f0f55531804ffd9e82a2c7a5253ea0535def60ca061cd25782d67d94",
+    "ROM-37/center-sweep/host.log": "3224bcb342ef2624ba47251a84a225ab8911c61783f6d26516be3a0477a3d90e",
+    "ROM-37/width-sweep/host.log": "912275cc080baa9f8c303c94e70fd1570e557291db19c418757086634aee4375",
+    "ROM-37/feedback-depth-sweeps/host.log": "736ab2d3a21d4b3863c4dae113b6c321320d99b0b8d6b22c847c269ca93a22ba",
+    "ROM-08/coupled-width0/host.log": "2e6bc73a6e184ef3d39b90ae4915714aa385955adbdd60d1dfc0f9f2b235431b",
+    "ROM-07/depth-manual/host.log": "8331275fab34afcf3b66cc9743b92d09316d83ae6b3dff838380b323db4e397d",
+    "ROM-07/dsp-trace/host.log": "a5441f3b30203db02a7c36de55c26d690e355a5f4edfa7b6e2a2624491681b85",
+    "ROM-08/dsp-trace/host.log": "58e098c9a332795ea65f4b72487d0726e8b024b6eceb2eba82ecc2970420a75d",
+    "ROM-37/dsp-trace/host.log": "733cf64fedec0bdc4ca4f060e44cf524a55b08695038d01a0ba1994bc8dbdb8f",
+    "ROM-07/no-edit/host.log": "4efe851cff30a49e3ff6d412386d203283574f41224f80f35d8f2619ae4d45c5",
+    "ROM-08/no-edit/host.log": "61cbc9f19869c9324e77bdaeab677a593ea8af83eda7087630e679ca8490dbc4",
+    "ROM-37/no-edit/host.log": "28921d2270f9b9a0f45ab67ff02489115fe8f6f8d756930ba807d7312061d988",
+    "ROM-07/center-handler/host.log": "9e77744797eca1365ef8a69dca4b5eedae35ccb66b9d12c4aed7ea4a739fcf97",
+    "ROM-37/width-selection-probe/slot-37-width-79.log": "530448d4b02afefbb912adbe04b63e5efaa22fa8b0440153be2cc795951598f2"
+  },
+  "method_and_limits": [
+    "OpenASR was run against the local asr10booth firmware ROM pair and OS353 disk identified by SHA-256 above; selected effects and variation 1 were verified in the captured host logs.",
+    "The supplied validated package checkpoints are first-instruction RUN snapshots with effect processing at 29761.895 Hz, host output at 44100 Hz, input port 2, output port 1 and ASR_ROUTE [-1,-1,1,-1,0]. Checkpoint GPR state is pre-edit and must not be read as a front-panel default.",
+    "Sweep display fragments less than 5ms apart were collapsed. Raw writes were paired to completed display values within \u00b112ms. Exact arrays preserve the event/cycle/frame evidence and expected production candidate output for each paired point.",
+    "For signed controls, one nearest write per destination GPR is used for payload comparison; selector-01 request duplication and write timing are reported separately in original transaction evidence. Do not interpret payload match rate as proof of timing equivalence.",
+    "ROM08 width sweep was captured at displayed center 19. ROM08 center sweep re-emits GPR8D/8E along with the four center registers; width page is not displayed during that center sweep, so the JSON reports the raw re-emitted values and does not relabel them as a displayed width.",
+    "ROM37 same-value width alias is stateful: width 79 raw 0x65 at entry, 80 raw 0x67, return to 79 raw 0x66.",
+    "Brief traces after the target panel search show mapped parameter registers fixed while internal DSP state or MACHL changes. Captures are short and are not asserted to cover a measured number of modulation periods.",
+    "No exact OpenASR-vs-production full audio replay was completed: a bit-identical shared state/write adapter and matched stereo-stimulus harness for these ROMs were not established. No claim of acoustic or numerical audio parity is made.",
+    "Raw firmware images, OS disk, factory package binaries, raw ES5510 snapshots, WAVs and emulator logs are excluded from the repository artifact; only hashes, metadata and derived numerical records are published."
+  ]
+}
