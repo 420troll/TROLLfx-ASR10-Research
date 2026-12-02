@@ -812,3 +812,97 @@ if(ASR10_PC_GUITAR_V03)
   endforeach()
   add_custom_target(TrollfxASR10PCGuitarV03 DEPENDS ${guitar_v03_targets})
 endif()
+
+# ---------------------------------------------------------------- Original EQ table refinements
+option(ASR10_ROM35_TABLE_REVISION "Build ROM-35 original-program listening candidate" OFF)
+set(TABLE_REVISION_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated factory assets containing provider-index.tsv")
+set(TABLE_REVISION_RUNTIME_ASSET_ROOT "" CACHE STRING "Asset directory as seen by the Windows host; defaults to the build asset root")
+if(ASR10_ROM35_TABLE_REVISION)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(NOT EXISTS "${TABLE_REVISION_FACTORY_ASSET_ROOT}/provider-index.tsv")
+    message(FATAL_ERROR "Set TABLE_REVISION_FACTORY_ASSET_ROOT to the local validated assets directory")
+  endif()
+  set(rom35_table_generated "${PROJECT_BINARY_DIR}/rom35-table-generated")
+  execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_rom35_pc_identity.py"
+    --provider-index "${TABLE_REVISION_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${rom35_table_generated}"
+    RESULT_VARIABLE rom35_table_gen_result)
+  if(NOT rom35_table_gen_result EQUAL 0)
+    message(FATAL_ERROR "ROM-35 private identity generation failed")
+  endif()
+  set(rom35_table_target TrollfxASR10Rom35V04)
+  smtg_add_vst3plugin(${rom35_table_target}
+    source/rom35_effect_plugin.cpp
+    "${rom35_table_generated}/FactoryProgramIdentity.cpp"
+    ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+    ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+    ${EMU}/src/factory_program_controller.cpp
+    ${EMU}/src/es5510_factory_runtime.cpp)
+  target_include_directories(${rom35_table_target} PRIVATE
+    source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${rom35_table_generated}")
+  target_compile_definitions(${rom35_table_target} PRIVATE TROLLFX_ROM35_TABLE_REVISION=1)
+  target_link_libraries(${rom35_table_target} PRIVATE sdk asr10core_pic)
+  if(UNIX AND NOT APPLE)
+    target_link_libraries(${rom35_table_target} PRIVATE ${CMAKE_DL_LIBS})
+  endif()
+  if(MINGW)
+    target_link_libraries(${rom35_table_target} PRIVATE ole32 oleaut32 uuid shell32 version)
+    target_link_options(${rom35_table_target} PRIVATE -static)
+  endif()
+  if(SMTG_MAC)
+    smtg_target_set_bundle(${rom35_table_target}
+      BUNDLE_IDENTIFIER "audio.trollfx.asr10.rom35.v04.vst3"
+      COMPANY_NAME "TROLLfx")
+  endif()
+  if(TABLE_REVISION_RUNTIME_ASSET_ROOT STREQUAL "")
+    set(TABLE_REVISION_RUNTIME_ASSET_ROOT "${TABLE_REVISION_FACTORY_ASSET_ROOT}")
+  endif()
+  file(WRITE "${rom35_table_generated}/factory-assets-path.txt" "${TABLE_REVISION_RUNTIME_ASSET_ROOT}\n")
+  smtg_target_add_plugin_resources(${rom35_table_target}
+    RESOURCES "${rom35_table_generated}/factory-assets-path.txt")
+endif()
+option(ASR10_ROM42_TABLE_REVISION "Build ROM-42 original-program listening candidate" OFF)
+set(TABLE_REVISION_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated factory assets containing provider-index.tsv")
+set(TABLE_REVISION_RUNTIME_ASSET_ROOT "" CACHE STRING "Asset directory as seen by the Windows host; defaults to the build asset root")
+if(ASR10_ROM42_TABLE_REVISION)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(NOT EXISTS "${TABLE_REVISION_FACTORY_ASSET_ROOT}/provider-index.tsv")
+    message(FATAL_ERROR "Set TABLE_REVISION_FACTORY_ASSET_ROOT to the local validated assets directory")
+  endif()
+  set(rom42_table_generated "${PROJECT_BINARY_DIR}/rom42-table-generated")
+  execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_rom42_pc_identity.py"
+    --provider-index "${TABLE_REVISION_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${rom42_table_generated}"
+    RESULT_VARIABLE rom42_table_gen_result)
+  if(NOT rom42_table_gen_result EQUAL 0)
+    message(FATAL_ERROR "ROM-42 private identity generation failed")
+  endif()
+  set(rom42_table_target TrollfxASR10Rom42V02)
+  smtg_add_vst3plugin(${rom42_table_target}
+    source/rom42_effect_plugin.cpp
+    "${rom42_table_generated}/FactoryProgramIdentity.cpp"
+    ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+    ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+    ${EMU}/src/factory_program_controller.cpp
+    ${EMU}/src/es5510_factory_runtime.cpp)
+  target_include_directories(${rom42_table_target} PRIVATE
+    source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${rom42_table_generated}")
+  target_compile_definitions(${rom42_table_target} PRIVATE TROLLFX_ROM42_TABLE_REVISION=1)
+  target_link_libraries(${rom42_table_target} PRIVATE sdk asr10core_pic)
+  if(UNIX AND NOT APPLE)
+    target_link_libraries(${rom42_table_target} PRIVATE ${CMAKE_DL_LIBS})
+  endif()
+  if(MINGW)
+    target_link_libraries(${rom42_table_target} PRIVATE ole32 oleaut32 uuid shell32 version)
+    target_link_options(${rom42_table_target} PRIVATE -static)
+  endif()
+  if(SMTG_MAC)
+    smtg_target_set_bundle(${rom42_table_target}
+      BUNDLE_IDENTIFIER "audio.trollfx.asr10.rom42.v02.vst3"
+      COMPANY_NAME "TROLLfx")
+  endif()
+  if(TABLE_REVISION_RUNTIME_ASSET_ROOT STREQUAL "")
+    set(TABLE_REVISION_RUNTIME_ASSET_ROOT "${TABLE_REVISION_FACTORY_ASSET_ROOT}")
+  endif()
+  file(WRITE "${rom42_table_generated}/factory-assets-path.txt" "${TABLE_REVISION_RUNTIME_ASSET_ROOT}\n")
+  smtg_target_add_plugin_resources(${rom42_table_target}
+    RESOURCES "${rom42_table_generated}/factory-assets-path.txt")
+endif()
