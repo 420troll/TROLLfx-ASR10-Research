@@ -17,6 +17,7 @@
     "evidence:MID2 Q",
     "evidence:ON",
     "gate_off_1",
+    "high_pass_fc_1",
     "mid1_fc_1",
     "mid1_q_1",
     "output_gain_1",
@@ -30,8 +31,7 @@
     "gain_1",
     "gain_2",
     "gain_3",
-    "gate_on_1",
-    "high_pass_fc_1"
+    "gate_on_1"
   ],
   "variation_scoped_full_domain_mappings": [],
   "variation_recovery": {
@@ -47,18 +47,21 @@
     "mapped_controls_in_production": 0
   },
   "evidence_files": [
+    "research/evidence/rom46/README.md",
+    "research/evidence/rom46/coefficient-calculations.json",
+    "research/evidence/rom46/control-transactions.json",
+    "research/evidence/rom46/dsp-register-usage.json",
+    "research/evidence/rom46/initialization-summary.json",
     "research/evidence/rom46/parameter-inventory.json",
     "research/evidence/rom46/parameter-mappings.json",
-    "research/evidence/rom46/coefficient-calculations.json",
-    "research/evidence/rom46/variations.json",
     "research/evidence/rom46/routing.json",
-    "research/evidence/rom46/initialization-summary.json",
-    "research/evidence/rom46/dsp-register-usage.json",
     "research/evidence/rom46/source-index.json",
-    "research/evidence/rom46/README.md",
-    "research/evidence/rom46/control-transactions.json"
+    "research/evidence/rom46/variations.json",
+    "research/evidence/shared-calculations/detector-filter-register-bindings.json"
   ],
-  "remaining_specific_firmware_probes": [],
+  "remaining_specific_firmware_probes": [
+    "Complete parameter-domain calculations and DSP operand consumer correlation for detector filter controls."
+  ],
   "status_dimensions": {
     "inventory_known": true,
     "parameter_observed": true,

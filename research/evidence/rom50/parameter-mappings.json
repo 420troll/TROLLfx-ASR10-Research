@@ -5,18 +5,79 @@
     "name": "VAN DER POL"
   },
   "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
-  "recovered_mapping_count": 0,
-  "mappings": [],
+  "recovered_mapping_count": 2,
+  "mappings": [
+    {
+      "source_dataset": "research/evidence/shared-calculations/detector-filter-register-bindings.json",
+      "status": "observed adjacent display/register points; no interpolation or full-range calculation implied",
+      "id": "high_pass_fc_1",
+      "ui_label": "HIGH PASS FC",
+      "units": "Hz",
+      "display_format": "as observed on factory LCD",
+      "points": [
+        {
+          "value": 600,
+          "text": "600",
+          "writes": [
+            [
+              103,
+              "0x0f2337"
+            ]
+          ]
+        },
+        {
+          "value": 700,
+          "text": "700",
+          "writes": [
+            [
+              103,
+              "0x11cfc2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source_dataset": "research/evidence/shared-calculations/detector-filter-register-bindings.json",
+      "status": "observed adjacent display/register points; no interpolation or full-range calculation implied",
+      "id": "low_pass_fc_1",
+      "ui_label": "LOW PASS FC",
+      "units": "Hz",
+      "display_format": "as observed on factory LCD",
+      "points": [
+        {
+          "value": 15000,
+          "text": "15 K",
+          "writes": [
+            [
+              87,
+              "0x6a09e5"
+            ]
+          ]
+        },
+        {
+          "value": 13000,
+          "text": "13 K",
+          "writes": [
+            [
+              87,
+              "0x69aeef"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
   "unresolved_parameters": [
     "effect_variation",
-    "high_pass_fc_1",
-    "low_pass_fc_1",
     "filter_gain_1"
   ],
   "v05_verified_controls": [],
   "v05_control_count": 0,
   "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
-  "mapping_evidence_sources": [],
+  "mapping_evidence_sources": [
+    "research/evidence/shared-calculations/detector-filter-register-bindings.json"
+  ],
   "transaction_evidence_file": "control-transactions.json",
   "transaction_control_labels": [
     "FILTER GAIN",

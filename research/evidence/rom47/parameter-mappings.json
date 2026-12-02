@@ -5,8 +5,39 @@
     "name": "DUCKER"
   },
   "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
-  "recovered_mapping_count": 0,
-  "mappings": [],
+  "recovered_mapping_count": 1,
+  "mappings": [
+    {
+      "source_dataset": "research/evidence/shared-calculations/detector-filter-register-bindings.json",
+      "status": "observed adjacent display/register points; no interpolation or full-range calculation implied",
+      "id": "high_pass_fc_1",
+      "ui_label": "HIGH PASS FC",
+      "units": "index",
+      "display_format": "as observed on factory LCD",
+      "points": [
+        {
+          "value": 4,
+          "text": "4",
+          "writes": [
+            [
+              160,
+              "0x00201e"
+            ]
+          ]
+        },
+        {
+          "value": 5,
+          "text": "5",
+          "writes": [
+            [
+              160,
+              "0x002631"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
   "unresolved_parameters": [
     "effect_variation",
     "output_gain_1",
@@ -24,13 +55,14 @@
     "mid1_q_1",
     "treble_fc_1",
     "gain_3",
-    "high_pass_fc_1",
     "eq_trim_1"
   ],
   "v05_verified_controls": [],
   "v05_control_count": 0,
   "v05_policy": "Only exact repeated adjacent points are listed. A documented range does not authorize interpolation.",
-  "mapping_evidence_sources": [],
+  "mapping_evidence_sources": [
+    "research/evidence/shared-calculations/detector-filter-register-bindings.json"
+  ],
   "transaction_evidence_file": "control-transactions.json",
   "transaction_control_labels": [
     "ATTACK TIME",

@@ -11,11 +11,11 @@
   "fully_recovered_mappings": [],
   "partially_recovered_mappings": [
     "filter_gain_1",
-    "high_pass_fc_1"
+    "high_pass_fc_1",
+    "low_pass_fc_1"
   ],
   "unresolved_mappings": [
-    "effect_variation",
-    "low_pass_fc_1"
+    "effect_variation"
   ],
   "variation_scoped_full_domain_mappings": [],
   "variation_recovery": {
@@ -31,18 +31,21 @@
     "mapped_controls_in_production": 0
   },
   "evidence_files": [
+    "research/evidence/rom50/README.md",
+    "research/evidence/rom50/coefficient-calculations.json",
+    "research/evidence/rom50/control-transactions.json",
+    "research/evidence/rom50/dsp-register-usage.json",
+    "research/evidence/rom50/initialization-summary.json",
     "research/evidence/rom50/parameter-inventory.json",
     "research/evidence/rom50/parameter-mappings.json",
-    "research/evidence/rom50/coefficient-calculations.json",
-    "research/evidence/rom50/variations.json",
     "research/evidence/rom50/routing.json",
-    "research/evidence/rom50/initialization-summary.json",
-    "research/evidence/rom50/dsp-register-usage.json",
     "research/evidence/rom50/source-index.json",
-    "research/evidence/rom50/README.md",
-    "research/evidence/rom50/control-transactions.json"
+    "research/evidence/rom50/variations.json",
+    "research/evidence/shared-calculations/detector-filter-register-bindings.json"
   ],
-  "remaining_specific_firmware_probes": [],
+  "remaining_specific_firmware_probes": [
+    "Complete parameter-domain calculations and DSP operand consumer correlation for detector filter controls."
+  ],
   "status_dimensions": {
     "inventory_known": true,
     "parameter_observed": true,

@@ -14,6 +14,7 @@
     "eq_gain_1",
     "high_pass_fc_1",
     "hold_time_1",
+    "low_pass_fc_1",
     "mask_threshold_1",
     "output_gain_1",
     "release_time_1",
@@ -23,8 +24,7 @@
   ],
   "unresolved_mappings": [
     "effect_variation",
-    "expansion_ratio_1",
-    "low_pass_fc_1"
+    "expansion_ratio_1"
   ],
   "variation_scoped_full_domain_mappings": [],
   "variation_recovery": {
@@ -40,18 +40,20 @@
     "mapped_controls_in_production": 0
   },
   "evidence_files": [
+    "research/evidence/rom43/README.md",
+    "research/evidence/rom43/coefficient-calculations.json",
+    "research/evidence/rom43/control-transactions.json",
+    "research/evidence/rom43/dsp-register-usage.json",
+    "research/evidence/rom43/initialization-summary.json",
     "research/evidence/rom43/parameter-inventory.json",
     "research/evidence/rom43/parameter-mappings.json",
-    "research/evidence/rom43/coefficient-calculations.json",
-    "research/evidence/rom43/variations.json",
     "research/evidence/rom43/routing.json",
-    "research/evidence/rom43/initialization-summary.json",
-    "research/evidence/rom43/dsp-register-usage.json",
     "research/evidence/rom43/source-index.json",
-    "research/evidence/rom43/README.md",
-    "research/evidence/rom43/control-transactions.json"
+    "research/evidence/rom43/variations.json",
+    "research/evidence/shared-calculations/detector-filter-register-bindings.json"
   ],
   "remaining_specific_firmware_probes": [
+    "Complete parameter-domain calculations and DSP operand consumer correlation for detector filter controls.",
     "Trace threshold raw conversion and identify a stable committed destination/first DSP use; one reversible display edit exists but its host writes are unattributed."
   ],
   "status_dimensions": {

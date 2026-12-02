@@ -1,0 +1,652 @@
+{
+  "schema": "asr10-detector-family-filter-register-bindings-v1",
+  "scope": "Only directly observed editable detector/dynamics HIGH PASS FC and LOW PASS FC transactions are listed; absent controls and unobserved variations remain unresolved.",
+  "handler": {
+    "selector": "0x09",
+    "handler_pc": "0xF97A0A",
+    "status": "observed in each listed transaction"
+  },
+  "binding_observations": [
+    {
+      "rom": 43,
+      "effect_name": "EXPANDER",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC= 850",
+      "display_after": "HIGH PASS FC=1000",
+      "direction": "up",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x14ebd6",
+          "new": "0x18866a",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x01",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x18866a",
+          "used_value": "0x18866a",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction_id": 11,
+      "action_id": "effect_pilot_7"
+    },
+    {
+      "rom": 43,
+      "effect_name": "EXPANDER",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC=1000",
+      "display_after": "HIGH PASS FC= 850",
+      "direction": "down",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x18866a",
+          "new": "0x14ebd6",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x01",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x14ebd6",
+          "used_value": "0x14ebd6",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-43/slot-43-variation-1-transactions.json",
+      "transaction_id": 12,
+      "action_id": "effect_pilot_7"
+    },
+    {
+      "rom": 44,
+      "effect_name": "KEYED EXPNDR",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC=   4",
+      "display_after": "HIGH PASS FC=   5",
+      "direction": "up",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x00201e",
+          "new": "0x002631",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x01",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x002631",
+          "used_value": "0x002631",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction_id": 11,
+      "action_id": "effect_pilot_7"
+    },
+    {
+      "rom": 44,
+      "effect_name": "KEYED EXPNDR",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC=   5",
+      "display_after": "HIGH PASS FC=   4",
+      "direction": "down",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x002631",
+          "new": "0x00201e",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x01",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x00201e",
+          "used_value": "0x00201e",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction_id": 12,
+      "action_id": "effect_pilot_7"
+    },
+    {
+      "rom": 44,
+      "effect_name": "KEYED EXPNDR",
+      "control": "LOW PASS FC",
+      "display_before": "LOW PASS FC=1400",
+      "display_after": "LOW PASS FC=1700",
+      "direction": "up",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x20d48a",
+          "new": "0x25ec9a",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x09",
+          "register": "0x57",
+          "role": "alu_operand",
+          "commit_value": "0x25ec9a",
+          "used_value": "0x25ec9a",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction_id": 13,
+      "action_id": "effect_pilot_8"
+    },
+    {
+      "rom": 44,
+      "effect_name": "KEYED EXPNDR",
+      "control": "LOW PASS FC",
+      "display_before": "LOW PASS FC=1700",
+      "display_after": "LOW PASS FC=1400",
+      "direction": "down",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x25ec9a",
+          "new": "0x20d48a",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x09",
+          "register": "0x57",
+          "role": "alu_operand",
+          "commit_value": "0x20d48a",
+          "used_value": "0x20d48a",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-44/slot-44-variation-1-transactions.json",
+      "transaction_id": 14,
+      "action_id": "effect_pilot_8"
+    },
+    {
+      "rom": 47,
+      "effect_name": "DUCKER",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC=   4",
+      "display_after": "HIGH PASS FC=   5",
+      "direction": "up",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0xa0",
+          "old": "0x00201e",
+          "new": "0x002631",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction_id": 33,
+      "action_id": "effect_pilot_19"
+    },
+    {
+      "rom": 47,
+      "effect_name": "DUCKER",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC=   5",
+      "display_after": "HIGH PASS FC=   4",
+      "direction": "down",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0xa0",
+          "old": "0x002631",
+          "new": "0x00201e",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-47/slot-47-variation-1-transactions.json",
+      "transaction_id": 34,
+      "action_id": "effect_pilot_19"
+    },
+    {
+      "rom": 48,
+      "effect_name": "RUMBLE FILTR",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC= 210",
+      "display_after": "HIGH PASS FC= 250",
+      "direction": "up",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x058ef2",
+          "new": "0x06955e",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x29",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x06955e",
+          "used_value": "0x06955e",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-48/slot-48-variation-1-transactions.json",
+      "transaction_id": 5,
+      "action_id": "effect_pilot_4"
+    },
+    {
+      "rom": 48,
+      "effect_name": "RUMBLE FILTR",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC= 250",
+      "display_after": "HIGH PASS FC= 210",
+      "direction": "down",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x06955e",
+          "new": "0x058ef2",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x29",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x058ef2",
+          "used_value": "0x058ef2",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-48/slot-48-variation-1-transactions.json",
+      "transaction_id": 6,
+      "action_id": "effect_pilot_4"
+    },
+    {
+      "rom": 50,
+      "effect_name": "VAN DER POL",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC= 600",
+      "display_after": "HIGH PASS FC= 700",
+      "direction": "up",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x0f2337",
+          "new": "0x11cfc2",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x14",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x11cfc2",
+          "used_value": "0x11cfc2",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-50/slot-50-variation-1-transactions.json",
+      "transaction_id": 1,
+      "action_id": "effect_pilot_2"
+    },
+    {
+      "rom": 50,
+      "effect_name": "VAN DER POL",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC= 700",
+      "display_after": "HIGH PASS FC= 600",
+      "direction": "down",
+      "selector": "0x09",
+      "handler_pc": "0xf97a0a",
+      "register_commits": [
+        {
+          "register": "0x67",
+          "old": "0x11cfc2",
+          "new": "0x0f2337",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [
+        {
+          "dsp_pc": "0x14",
+          "register": "0x67",
+          "role": "alu_operand",
+          "commit_value": "0x0f2337",
+          "used_value": "0x0f2337",
+          "value_match": true
+        }
+      ],
+      "source_evidence": "asr10-resumable-discovery-20261127/batch-b-scaled-v1/slot-50/slot-50-variation-1-transactions.json",
+      "transaction_id": 2,
+      "action_id": "effect_pilot_2"
+    },
+    {
+      "rom": 43,
+      "effect_name": "EXPANDER",
+      "control": "LOW PASS FC",
+      "display_before": "LOW PASS FC=15 K",
+      "display_after": "LOW PASS FC=13 K",
+      "direction": "down",
+      "selector": null,
+      "handler_pc": null,
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x6A09E5",
+          "new": "0x69AEEF",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [],
+      "source_evidence": "private targeted headless emulator capture: ROM43 LOW PASS FC 15K down one step",
+      "transaction_id": null,
+      "action_id": "display-gated down tap",
+      "certainty": "direct display and GPR write observation; dispatch not separately traced"
+    },
+    {
+      "rom": 46,
+      "effect_name": "DE-ESSER",
+      "control": "HIGH PASS FC",
+      "display_before": "HIGH PASS FC=8000",
+      "display_after": "HIGH PASS FC=6725",
+      "direction": "down",
+      "selector": null,
+      "handler_pc": null,
+      "register_commits": [
+        {
+          "register": "0xA0",
+          "old": "0x879191",
+          "new": "0x76580F",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [],
+      "source_evidence": "private targeted headless emulator capture: ROM46 HIGH PASS FC 8000 down one step",
+      "transaction_id": null,
+      "action_id": "display-gated down tap",
+      "certainty": "direct display and GPR write observation; dispatch not separately traced"
+    },
+    {
+      "rom": 48,
+      "effect_name": "RUMBLE FILTR",
+      "control": "LOW PASS FC",
+      "display_before": "LOW PASS FC=15 K",
+      "display_after": "LOW PASS FC=13 K",
+      "direction": "down",
+      "selector": null,
+      "handler_pc": null,
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x6A09E5",
+          "new": "0x69AEEF",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [],
+      "source_evidence": "private targeted headless emulator capture: ROM48 LOW PASS FC 15K down one step",
+      "transaction_id": null,
+      "action_id": "display-gated down tap",
+      "certainty": "direct display and GPR write observation; dispatch not separately traced"
+    },
+    {
+      "rom": 50,
+      "effect_name": "VAN DER POL",
+      "control": "LOW PASS FC",
+      "display_before": "LOW PASS FC=15 K",
+      "display_after": "LOW PASS FC=13 K",
+      "direction": "down",
+      "selector": null,
+      "handler_pc": null,
+      "register_commits": [
+        {
+          "register": "0x57",
+          "old": "0x6A09E5",
+          "new": "0x69AEEF",
+          "changed": true
+        }
+      ],
+      "dsp_uses": [],
+      "source_evidence": "private targeted headless emulator capture: ROM50 LOW PASS FC 15K down one step",
+      "transaction_id": null,
+      "action_id": "display-gated down tap",
+      "certainty": "direct display and GPR write observation; dispatch not separately traced"
+    }
+  ],
+  "summary": {
+    "rom43": {
+      "effect_name": "EXPANDER",
+      "controls": {
+        "HIGH PASS FC": {
+          "observed_destinations": [
+            "0x67"
+          ],
+          "observation_count": 2,
+          "dsp_consumers": [
+            {
+              "dsp_pc": "0x01",
+              "register": "0x67",
+              "role": "alu_operand"
+            }
+          ]
+        },
+        "LOW PASS FC": {
+          "observed_destinations": [
+            "0x57"
+          ],
+          "observation_count": 1,
+          "dsp_consumers": [],
+          "observed_point": "15 kHz -> 13 kHz; GPR 0x57 0x6A09E5 -> 0x69AEEF"
+        }
+      }
+    },
+    "rom44": {
+      "effect_name": "KEYED EXPNDR",
+      "controls": {
+        "HIGH PASS FC": {
+          "observed_destinations": [
+            "0x67"
+          ],
+          "observation_count": 2,
+          "dsp_consumers": [
+            {
+              "dsp_pc": "0x01",
+              "register": "0x67",
+              "role": "alu_operand"
+            }
+          ]
+        },
+        "LOW PASS FC": {
+          "observed_destinations": [
+            "0x57"
+          ],
+          "observation_count": 2,
+          "dsp_consumers": [
+            {
+              "dsp_pc": "0x09",
+              "register": "0x57",
+              "role": "alu_operand"
+            }
+          ]
+        }
+      }
+    },
+    "rom47": {
+      "effect_name": "DUCKER",
+      "controls": {
+        "HIGH PASS FC": {
+          "observed_destinations": [
+            "0xa0"
+          ],
+          "observation_count": 2,
+          "dsp_consumers": []
+        }
+      }
+    },
+    "rom48": {
+      "effect_name": "RUMBLE FILTR",
+      "controls": {
+        "HIGH PASS FC": {
+          "observed_destinations": [
+            "0x67"
+          ],
+          "observation_count": 2,
+          "dsp_consumers": [
+            {
+              "dsp_pc": "0x29",
+              "register": "0x67",
+              "role": "alu_operand"
+            }
+          ]
+        },
+        "LOW PASS FC": {
+          "observed_destinations": [
+            "0x57"
+          ],
+          "observation_count": 1,
+          "dsp_consumers": [],
+          "observed_point": "15 kHz -> 13 kHz; GPR 0x57 0x6A09E5 -> 0x69AEEF"
+        }
+      }
+    },
+    "rom50": {
+      "effect_name": "VAN DER POL",
+      "controls": {
+        "HIGH PASS FC": {
+          "observed_destinations": [
+            "0x67"
+          ],
+          "observation_count": 2,
+          "dsp_consumers": [
+            {
+              "dsp_pc": "0x14",
+              "register": "0x67",
+              "role": "alu_operand"
+            }
+          ]
+        },
+        "LOW PASS FC": {
+          "observed_destinations": [
+            "0x57"
+          ],
+          "observation_count": 1,
+          "dsp_consumers": [],
+          "observed_point": "15 kHz -> 13 kHz; GPR 0x57 0x6A09E5 -> 0x69AEEF"
+        }
+      }
+    },
+    "rom46": {
+      "effect_name": "DE-ESSER",
+      "controls": {
+        "HIGH PASS FC": {
+          "observed_destinations": [
+            "0xA0"
+          ],
+          "observation_count": 1,
+          "dsp_consumers": [],
+          "observed_point": "8000 Hz -> 6725 Hz; GPR 0xA0 0x879191 -> 0x76580F"
+        }
+      }
+    }
+  },
+  "unresolved": [
+    {
+      "rom": 47,
+      "control": "HIGH PASS FC",
+      "reason": "register 0xA0 was committed, but current transaction evidence has no matching DSP operand-consumer row."
+    },
+    {
+      "roms": [
+        43,
+        44,
+        47,
+        48,
+        50
+      ],
+      "scope": "Only captures for variation 1 or a single displayed control state; other variation-specific destinations and values are not assumed."
+    },
+    {
+      "rom": 46,
+      "control": "HIGH PASS FC",
+      "reason": "destination GPR 0xA0 and one observed 8000-to-6725 Hz update are recovered; downstream DSP consumer and remaining table/range are unresolved."
+    },
+    {
+      "roms": [
+        43,
+        46,
+        47,
+        48,
+        50
+      ],
+      "scope": "For newly captured bindings, dispatch and downstream DSP operand-consumer correlation were not separately instrumented; the listed destination is a display-correlated host GPR write."
+    },
+    {
+      "roms": [
+        43,
+        44,
+        46,
+        47,
+        48,
+        50
+      ],
+      "scope": "Current points primarily cover variation 1. Other variation-specific destinations and values remain unverified."
+    }
+  ],
+  "provenance": {
+    "source_files": [
+      "research/evidence/rom43/control-transactions.json",
+      "research/evidence/rom44/control-transactions.json",
+      "research/evidence/rom47/control-transactions.json",
+      "research/evidence/rom48/control-transactions.json",
+      "research/evidence/rom50/control-transactions.json"
+    ],
+    "capture_policy": "derived from existing private headless emulator transactions already summarized in the repository; raw captures remain private.",
+    "targeted_private_capture_locations": [
+      "/home/gamer/research/private-results/asr10-rom43-lowpass-binding/probe.log",
+      "/home/gamer/research/private-results/asr10-rom46-highpass-binding-down/probe.log",
+      "/home/gamer/research/private-results/asr10-rom48-lowpass-binding/probe.log",
+      "/home/gamer/research/private-results/asr10-rom50-lowpass-binding/probe.log"
+    ]
+  }
+}
