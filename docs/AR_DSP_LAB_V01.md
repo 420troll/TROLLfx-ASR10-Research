@@ -20,9 +20,15 @@ truncated A/B instruction traces. The original OS emulator produced a ROM07 WAV
 and ROM07/08/37 GPR traces. The native production research engine rendered
 validated ROM01 HALL state through `FactoryRuntime`.
 
-The current public production runtime package registry only exposes validated
-ROM01 HALL and ROM02 REVERB. There are no target-effect descriptors or renderer
-adapters for ROM07/08/37 in this branch, so cross-engine A/B audio or instruction
-comparison for those targets remains unavailable. No private firmware or raw
-trace logs are published. See the validation report for exact limitations,
-reproduction steps, and result files.
+The existing generic `RegistryFactoryRuntimeProcessor` now has a research-only
+matched-run driver for validated ROM07/08/37 packages. It loads each original
+RUN-boundary checkpoint and replays the captured first-32,768-frame host GPR
+schedule at the measured clock and route. All three runtime adapters match the
+OpenASR direct ES5510 core bit-for-bit after latency alignment. The independent
+MAME-derived reference matches ROM07; ROM08 and ROM37 diverge on one-word RAM
+request addresses (first at ROM08 frame 3164/PC 04 and ROM37 frame 1/PC 00).
+Initial register state is equal and all captured host writes were applied, so
+these tested discrepancies are not initialization or dropped-schedule errors.
+The capture does not establish CPU behavior beyond 32,768 frames. Private raw
+traces and package assets remain local; see the matched-run report for exact
+numerical results and reproducible commands.
