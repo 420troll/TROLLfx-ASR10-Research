@@ -32,6 +32,26 @@ inline int native_value(const FactoryMappedParameter& m,double n) noexcept {
 inline double normalized(const FactoryMappedParameter& m,int value) noexcept {
     return double(std::clamp(value,m.minimum,m.maximum)-m.minimum)/double(m.maximum-m.minimum);
 }
+// Original discrete choices, shared with the DSP mapping. Do not make up
+// intermediate guitar cutoff settings. Native Hz values remain in state.
+inline bool guitar_cutoff(EffectSlot slot,const FactoryMappedParameter& m) noexcept {
+    return (slot==28||slot==29||slot==30)&&m.id=="lowpass";
+}
+inline int native_value(EffectSlot slot,const FactoryMappedParameter& m,double n) noexcept {
+    if(guitar_cutoff(slot,m))
+        return filter_revision::kGuitarCutoffHz[discrete(n,filter_revision::kGuitarCutoffHz.size())];
+    return native_value(m,n);
+}
+inline double normalized(EffectSlot slot,const FactoryMappedParameter& m,int value) noexcept {
+    if(guitar_cutoff(slot,m)){
+        const auto& hz=filter_revision::kGuitarCutoffHz;
+        std::size_t best=0;
+        for(std::size_t i=1;i<hz.size();++i)
+            if(std::abs(value-hz[i])<std::abs(value-hz[best]))best=i;
+        return double(best)/double(hz.size()-1);
+    }
+    return normalized(m,value);
+}
 struct Page {
     const Definition* definition=nullptr;
     unsigned page=0;
