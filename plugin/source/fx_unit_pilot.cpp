@@ -10,6 +10,7 @@
 #include "base/source/fstreamer.h"
 #include "trollfx/fx_unit_controller.hpp"
 #include "FxUnitPilotIdentities.hpp"
+#include "fx_unit_windows_editor.hpp"
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -22,13 +23,13 @@ using namespace Steinberg;
 using namespace Steinberg::Vst;
 using namespace trollfx::es5510;
 namespace unit=trollfx::es5510::fx_unit;
-constexpr std::array<EffectSlot,4> kSlots{{1,4,28,37}};
+constexpr auto kSlots=unit::editor::kSlots;
 constexpr unsigned kMaxControls=32;
-constexpr ParamID kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
-constexpr ParamID varID(EffectSlot slot){return 1000+64*slot;}
-constexpr ParamID controlID(EffectSlot slot,unsigned i){return varID(slot)+1+i;}
-constexpr int32 kMagic=0x46585531; // FXU1
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585531);
+constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=unit::editor::kBypass,kActive=unit::editor::kActive,kLoad=unit::editor::kLoad;
+constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
+constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
+constexpr int32 kMagic=0x46585532; // FXU2
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585532);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -190,7 +191,14 @@ public:
         setParamNormalized(kSelect,double(selected)/3);setParamNormalized(kMix,double(mix)/100);setParamNormalized(kBypass,double(bypass));
         return kResultOk;
     }
-    IPlugView* PLUGIN_API createView(FIDString) SMTG_OVERRIDE{return nullptr;}
+    IPlugView* PLUGIN_API createView(FIDString name) SMTG_OVERRIDE{
+#if defined(_WIN32)
+        if(name&&std::strcmp(name,ViewType::kEditor)==0)return new unit::editor::WindowsView(*this);
+#else
+        (void)name;
+#endif
+        return nullptr;
+    }
     OBJ_METHODS(FxUnitPilot,SingleComponentEffect)
     tresult PLUGIN_API queryInterface(const TUID iid,void** obj) SMTG_OVERRIDE{return SingleComponentEffect::queryInterface(iid,obj);}
     REFCOUNT_METHODS(SingleComponentEffect)
@@ -257,6 +265,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit Pilot",0,
-        Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit V0.2",0,
+        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
