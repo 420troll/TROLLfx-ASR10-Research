@@ -242,14 +242,16 @@ private:
     uint32 latency_=3;
 };
 }
+#if defined(TROLLFX_ROM42_TABLE_REVISION)
+static constexpr char kTablePluginName[]="ASR42 EQ+Comp V0.2";
+static constexpr char kTablePluginVersion[]="0.2.0";
+#else
+static constexpr char kTablePluginName[]="ASR42 EQ+Comp V0.1";
+static constexpr char kTablePluginVersion[]="0.1.0";
+#endif
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-#if defined(TROLLFX_ROM42_TABLE_REVISION)
-        kVstAudioEffectClass,"ASR42 EQ+Comp V0.2",0,
-        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,
-#else
-        kVstAudioEffectClass,"ASR42 EQ+Comp V0.1",0,
-        Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,
-#endif
+        kVstAudioEffectClass,kTablePluginName,0,
+        Steinberg::Vst::PlugType::kFx,kTablePluginVersion,kVstVersionString,
         FactoryPreviewEffect::createInstance)
 END_FACTORY
