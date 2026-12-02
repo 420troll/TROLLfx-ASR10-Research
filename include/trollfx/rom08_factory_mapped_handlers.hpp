@@ -81,6 +81,17 @@ inline bool width(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,2))return false;
     const auto a=ceil_raw(v)*0x202u;w[0]={0x8d,a};w[1]={0x8e,a};n=2;return true;
 }
+// Selector 15 re-emits width after the four center address writes.
+inline bool center_with_width(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,6)||peer<0||peer>99)return false;
+    std::size_t a=0,b=0;
+    if(!center(v,w,cap,a)||!width(peer,w+a,cap-a,b))return false;
+    n=a+b;return true;
+}
+inline bool width_with_center(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(peer<0||peer>99)return false;
+    return width(v,w,cap,n);
+}
 inline bool feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1,-99))return false;
     w[0]={0x86,(unsigned(signed_raw(v))&255u)<<16};n=1;return true;
@@ -100,9 +111,9 @@ inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"detune_rate","Det Rate","",0,99,36,nullptr,0,&rate<0x6a>},
     {"detune_amt","Det Amt","",0,99,12,nullptr,0,&detune},
     {"early_level","Early Lev","",0,99,19,nullptr,0,&early},
-    {"center","Center","",0,99,19,nullptr,0,&center},
+    {"center","Center","",0,99,19,nullptr,0,nullptr,nullptr,&center_with_width,"width"},
     {"flange_rate","F Rate","",0,99,20,nullptr,0,&rate<0x85,0x84>},
-    {"width","Width","",0,99,19,nullptr,0,&width},
+    {"width","Width","",0,99,19,nullptr,0,nullptr,nullptr,&width_with_center,"center"},
     {"feedback","Feedback","",-99,99,58,nullptr,0,&feedback},
     {"depth","Depth","",0,99,99,nullptr,0,&depth}
 }};
