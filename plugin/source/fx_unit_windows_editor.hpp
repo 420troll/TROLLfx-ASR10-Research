@@ -131,7 +131,7 @@ private:
             const auto r=tile(i);const auto& m=*p.control(i);const auto n=read(p.id(i));
             fill(dc,r,panel);
             text(dc,box(r.left+10,r.top+3,166,24),wide(m.label),light,15,true);
-            std::wstring value=std::to_wstring(native_value(m,n));
+            std::wstring value=std::to_wstring(native_value(d.slot,m,n));
             if(!m.units.empty())value+=L" "+wide(m.units);
             text(dc,box(r.left+10,r.top+26,166,24),value,accent,19,true);
             bar(dc,box(r.left+14,r.top+65,158,8),n);
@@ -218,6 +218,11 @@ private:
         auto page=visible();const int direction=delta>0?1:-1;
         for(unsigned i=0;i<page.count();++i)if(hit(p,tile(i))){
             const auto& m=*page.control(i);
+            if(guitar_cutoff(page.definition->slot,m)){
+                const auto count=filter_revision::kGuitarCutoffHz.size();
+                const int next=std::clamp(discrete(read(page.id(i)),count)+direction,0,int(count)-1);
+                clickEdit(page.id(i),double(next)/double(count-1));return;
+            }
             const auto value=native_value(m,read(page.id(i)));
             clickEdit(page.id(i),normalized(m,value+direction));return;
         }
