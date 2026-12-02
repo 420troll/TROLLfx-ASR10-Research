@@ -22,5 +22,22 @@ int main(){
         }
     }
     if(controls!=mapping_count())return 5;
+    unsigned selectedControls=0,selectedPages=0;
+    std::set<unsigned> selectedSlots;
+    for(unsigned i=0;i<kSlots.size();++i){
+        const auto slot=kSlots[i];const auto* d=find(slot);
+        if(!d||!selectedSlots.insert(slot).second||discrete(double(i)/double(kSlots.size()-1),kSlots.size())!=int(i))return 6;
+        selectedControls+=unsigned(d->mapping_count);selectedPages+=page_count(*d);
+        for(unsigned j=0;j<d->mapping_count;++j){
+            const auto& m=d->mappings[j];
+            if(guitar_cutoff(slot,m)){
+                for(int hz:trollfx::es5510::filter_revision::kGuitarCutoffHz)
+                    if(native_value(slot,m,normalized(slot,m,hz))!=hz)return 7;
+            }else for(int v:{m.minimum,m.default_value,m.maximum})
+                if(native_value(slot,m,normalized(slot,m,v))!=v)return 8;
+        }
+    }
+    if(selectedSlots.size()!=25||selectedControls!=330||selectedPages!=39)return 9;
+    std::cout<<"PASS selected "<<selectedSlots.size()<<" algorithms, "<<selectedControls<<" controls, "<<selectedPages<<" pages; legal guitar cutoff roundtrips\n";
     std::cout<<"PASS "<<kDefinitions.size()<<" algorithms, "<<controls<<" controls, "<<pages<<" pages; stable IDs and endpoint/default roundtrips\n";
 }
