@@ -14,7 +14,12 @@ using rom08::neg24;
 using rom08::mix;
 using rom08::rate;
 using rom08::complement;
-using rom08::detune;
+// ROM07 observed 9 -> 0x600 and 10 -> 0x680; ROM08 helper
+// gives 0x680 and 0x700 instead. Preserve the observed ROM07 offset.
+inline bool detune(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,1))return false;
+    w[0]={0x6d,unsigned(v+3)*128u};n=1;return true;
+}
 using rom08::early;
 inline bool decay(int v,int lf,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,5)||lf< -99||lf>99)return false;
