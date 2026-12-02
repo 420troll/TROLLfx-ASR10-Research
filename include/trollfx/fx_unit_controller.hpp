@@ -67,6 +67,7 @@ public:
     }
     // Control thread: reclaim the old engine after the audio thread has switched.
     bool collect_retired() noexcept {return mailbox_.collect();}
+    bool can_stage() const noexcept {return mailbox_.can_stage();}
     unsigned active_slot() const noexcept {return active_slot_.load(std::memory_order_acquire);}
     // Audio thread only; a stale-slot edit is rejected, never reinterpreted.
     bool set_parameter(EffectSlot slot,std::string_view id,int value) noexcept {
