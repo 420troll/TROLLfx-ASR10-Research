@@ -907,8 +907,8 @@ if(ASR10_ROM42_TABLE_REVISION)
     RESOURCES "${rom42_table_generated}/factory-assets-path.txt")
 endif()
 
-# ---------------------------------------------------------------- FX Unit four-program pilot
-option(ASR10_PC_FX_UNIT_PILOT "Build the consolidated FX Unit switching pilot" OFF)
+# ---------------------------------------------------------------- FX Unit 25-effect editor collection
+option(ASR10_PC_FX_UNIT_25 "Build the consolidated FX Unit switching pilot" OFF)
 set(FX_UNIT_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated assets with provider-index.tsv")
 set(FX_UNIT_RUNTIME_ASSET_ROOT "" CACHE STRING "Asset directory as seen by Windows")
 if(ASR10_PC_FX_UNIT_PILOT)
@@ -921,13 +921,13 @@ if(ASR10_PC_FX_UNIT_PILOT)
     set(FX_UNIT_RUNTIME_ASSET_ROOT "${FX_UNIT_FACTORY_ASSET_ROOT}")
   endif()
   set(fx_unit_gen "${PROJECT_BINARY_DIR}/fx-unit-pilot-generated")
-  execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_fx_unit_pilot_identity.py"
+  execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_fx_unit_collection_identity.py"
     --provider-index "${FX_UNIT_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${fx_unit_gen}"
     RESULT_VARIABLE fx_unit_gen_result)
   if(NOT fx_unit_gen_result EQUAL 0)
     message(FATAL_ERROR "FX Unit pilot identity generation failed")
   endif()
-  set(fx_unit_target TrollfxASR10FXUnitPilotV01)
+  set(fx_unit_target TrollfxASR10FXUnit25V03)
   smtg_add_vst3plugin(${fx_unit_target}
     source/fx_unit_pilot.cpp
     ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
@@ -937,6 +937,9 @@ if(ASR10_PC_FX_UNIT_PILOT)
   target_include_directories(${fx_unit_target} PRIVATE source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${fx_unit_gen}")
   target_compile_features(${fx_unit_target} PRIVATE cxx_std_17)
   target_link_libraries(${fx_unit_target} PRIVATE sdk asr10core_pic Threads::Threads)
+  if(WIN32)
+    target_link_libraries(${fx_unit_target} PRIVATE user32 gdi32)
+  endif()
   if(UNIX AND NOT APPLE)
     target_link_libraries(${fx_unit_target} PRIVATE ${CMAKE_DL_LIBS})
   endif()
@@ -945,7 +948,7 @@ if(ASR10_PC_FX_UNIT_PILOT)
     target_link_options(${fx_unit_target} PRIVATE -static)
   endif()
   if(SMTG_MAC)
-    smtg_target_set_bundle(${fx_unit_target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.fxunit.pilot.v01" COMPANY_NAME "TROLLfx")
+    smtg_target_set_bundle(${fx_unit_target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.fxunit.25.v03" COMPANY_NAME "TROLLfx")
   endif()
   file(WRITE "${fx_unit_gen}/factory-assets-path.txt" "${FX_UNIT_RUNTIME_ASSET_ROOT}\n")
   smtg_target_add_plugin_resources(${fx_unit_target} RESOURCES "${fx_unit_gen}/factory-assets-path.txt")
@@ -956,6 +959,9 @@ if(ASR10_PC_FX_UNIT_PILOT)
   target_include_directories(TrollfxFXUnitSwitchCheck PRIVATE ${EMU}/include)
   target_compile_features(TrollfxFXUnitSwitchCheck PRIVATE cxx_std_17)
   target_link_libraries(TrollfxFXUnitSwitchCheck PRIVATE Threads::Threads)
+  add_executable(TrollfxFXUnitEditorCheck EXCLUDE_FROM_ALL ${EMU}/tests/test_fx_unit_editor_model.cpp)
+  target_include_directories(TrollfxFXUnitEditorCheck PRIVATE ${EMU}/include ${EMU}/src)
+  target_compile_features(TrollfxFXUnitEditorCheck PRIVATE cxx_std_17)
 endif()
 
 # ---------------------------------------------------------------- Original guitar table and detector filter refinements
