@@ -15,10 +15,20 @@ class Controller final {
     struct Prepared {
         const Definition* definition;
         FactoryProgramController engine;
+        std::array<std::array<float,32>,2> pad{};
+        std::size_t pad_delay=0,pad_pos=0;
+        void align(float* const* out,std::size_t frames) noexcept {
+            if(!pad_delay)return;
+            for(std::size_t i=0;i<frames;++i){
+                for(unsigned c=0;c<2;++c){const auto v=out[c][i];out[c][i]=pad[c][pad_pos];pad[c][pad_pos]=v;}
+                pad_pos=(pad_pos+1)%pad_delay;
+            }
+        }
         Prepared(const Definition& d,const std::uint8_t* ports,std::size_t count)
             :definition(&d),engine(d.mappings,d.mapping_count,ports,count){}
     };
 public:
+    static constexpr unsigned kLatency=32;
     // Control thread only. Caller validates provenance using FactoryPackageProvider.
     // Stage at current host rate; the wrapper must coordinate sample-rate changes
     // while processing is stopped. All package/checkpoint work happens here.
@@ -45,6 +55,10 @@ public:
         }
         try {
             auto next=std::make_unique<Prepared>(*def,ports.data(),count);
+            if(!std::isfinite(d.factory_reference_rate_hz)||d.factory_reference_rate_hz<8000.0)return StageResult::InvalidPackage;
+            const auto latency=std::ceil(host_rate/d.factory_reference_rate_hz)+1.0;
+            if(latency>kLatency)return StageResult::InvalidPackage;
+            next->pad_delay=kLatency-static_cast<unsigned>(latency);
             if(!next->engine.prepare(package,host_rate))return StageResult::PrepareFailed;
             for(std::size_t i=0;i<count;++i)
                 if(!next->engine.setInputBusLevel(i,100/int(count)))return StageResult::PrepareFailed;
@@ -80,12 +94,16 @@ public:
         if(auto* a=mailbox_.active())a->engine.setMix(mix_);
     }
     // Audio thread only. Short fade-out/fade-in; old DSP memory is not reused.
-    // The fixed-latency host adapter and external bypass are later wrapper work.
+    // Align every selected path to the fixed reported host latency.
     void process(const float* const* in,float* const* out,std::size_t frames) noexcept {
+        process(in,out,frames,[](EffectSlot) noexcept {});
+    }
+    template<class OnActivate>
+    void process(const float* const* in,float* const* out,std::size_t frames,OnActivate&& on_activate) noexcept {
         if(!out||!out[0]||!out[1])return;
         std::size_t pos=0;
         while(pos<frames){
-            if(!remaining_&&fade_==Fade::Out)activate();
+            if(!remaining_&&fade_==Fade::Out){activate();on_activate(static_cast<EffectSlot>(active_slot()));}
             if(!remaining_&&fade_==Fade::In)fade_=Fade::Steady;
             if(fade_==Fade::Steady&&mailbox_.ready()){
                 // Fade the currently audible path, including initial dry fallback.
@@ -94,10 +112,12 @@ public:
             const auto n=fade_==Fade::Steady?frames-pos:std::min(frames-pos,remaining_);
             const float* x[2]{in&&in[0]?in[0]+pos:nullptr,in&&in[1]?in[1]+pos:nullptr};
             float* y[2]{out[0]+pos,out[1]+pos};
-            if(auto* a=mailbox_.active())a->engine.process(x,y,n);
+            if(auto* a=mailbox_.active()){a->engine.process(x,y,n);a->align(y,n);}
             else for(std::size_t i=0;i<n;++i){
                 const auto l=x[0]?x[0][i]:0.f,r=x[1]?x[1][i]:0.f;
-                y[0][i]=std::isfinite(l)?l:0.f;y[1][i]=std::isfinite(r)?r:0.f;
+                y[0][i]=dry_[0][dry_pos_];y[1][i]=dry_[1][dry_pos_];
+                dry_[0][dry_pos_]=std::isfinite(l)?l:0.f;dry_[1][dry_pos_]=std::isfinite(r)?r:0.f;
+                dry_pos_=(dry_pos_+1)%kLatency;
             }
             if(fade_!=Fade::Steady){
                 for(std::size_t i=0;i<n;++i){
@@ -127,5 +147,7 @@ private:
     Fade fade_=Fade::Steady;
     std::size_t remaining_=0;
     float mix_=35.f;
+    std::array<std::array<float,kLatency>,2> dry_{};
+    std::size_t dry_pos_=0;
 };
 } // namespace trollfx::es5510::fx_unit
