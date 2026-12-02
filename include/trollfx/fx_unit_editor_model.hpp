@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Host-independent editor layout and stable pilot parameter IDs.
+#pragma once
+#include "trollfx/fx_unit_registry.hpp"
+#include <algorithm>
+#include <array>
+#include <cmath>
+namespace trollfx::es5510::fx_unit::editor {
+inline constexpr auto kSlots=[]() constexpr {
+    std::array<EffectSlot,50> slots{};
+    for(unsigned i=0;i<slots.size();++i)slots[i]=static_cast<EffectSlot>(i+1);
+    return slots;
+}();
+inline constexpr unsigned kWidth=800,kHeight=480,kColumns=4,kRows=3,kPageSize=kColumns*kRows;
+inline constexpr unsigned kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
+constexpr unsigned variation_id(EffectSlot slot) noexcept{return 1000+64*slot;}
+constexpr unsigned control_id(EffectSlot slot,unsigned index) noexcept{return variation_id(slot)+1+index;}
+constexpr unsigned page_count(const Definition& d) noexcept{return unsigned((d.mapping_count+kPageSize-1)/kPageSize);}
+inline int discrete(double n,unsigned count) noexcept {
+    if(!std::isfinite(n)||count<2)return 0;
+    return int(std::llround(std::clamp(n,0.0,1.0)*double(count-1)));
+}
+inline int native_value(const FactoryMappedParameter& m,double n) noexcept {
+    return int(std::llround(m.minimum+std::clamp(n,0.0,1.0)*double(m.maximum-m.minimum)));
+}
+inline double normalized(const FactoryMappedParameter& m,int value) noexcept {
+    return double(std::clamp(value,m.minimum,m.maximum)-m.minimum)/double(m.maximum-m.minimum);
+}
+struct Page {
+    const Definition* definition=nullptr;
+    unsigned page=0;
+    constexpr unsigned count()const noexcept {
+        if(!definition||page>=page_count(*definition))return 0;
+        const auto remaining=definition->mapping_count-page*kPageSize;
+        return unsigned(remaining<kPageSize?remaining:kPageSize);
+    }
+    constexpr const FactoryMappedParameter* control(unsigned local)const noexcept {
+        return local<count()?definition->mappings+page*kPageSize+local:nullptr;
+    }
+    constexpr unsigned id(unsigned local)const noexcept {
+        return control(local)?control_id(definition->slot,page*kPageSize+local):0;
+    }
+};
+}
