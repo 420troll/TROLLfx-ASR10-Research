@@ -4,8 +4,122 @@
     "slot": 2,
     "name": "44KHZ REVERB"
   },
-  "status": "unresolved",
-  "variation_count_observed": 0,
-  "variations": [],
-  "source": "local V04 live editor inventory; raw logs excluded"
+  "status": "complete; four live variations and full LCD page cycles directly observed",
+  "variation_count_observed": 4,
+  "variations": [
+    {
+      "variation": 1,
+      "lcd_name": "FAVORITE REVERB",
+      "lcd_display": "VAR=1 FAVORITE REVERB ",
+      "page_count": 12,
+      "page_cycle_steps": 12,
+      "page_cycle": [
+        "VAR=1 FAVORITE REVERB ",
+        "REVERB MIX BUS1=25    ",
+        "REVERB MIX BUS2=25    ",
+        "REVERB MIX BUS3=0     ",
+        "DECAY TIME=39         ",
+        "LOW FREQ DECAY=+6     ",
+        "DIFFUSION=50          ",
+        "HI FREQ DAMPING=50    ",
+        "HI FREQ BANDWIDTH=50  ",
+        "DETUNE RATE=20 AMT=4  ",
+        "PRE-DELAY TIME=0      ",
+        "BUS1 MIXMOD=WHEEL +0  "
+      ],
+      "returns_to_start": true
+    },
+    {
+      "variation": 2,
+      "lcd_name": "SHORT REVERB",
+      "lcd_display": "VAR=2  SHORT REVERB   ",
+      "page_count": 12,
+      "page_cycle_steps": 12,
+      "page_cycle": [
+        "VAR=2  SHORT REVERB   ",
+        "REVERB MIX BUS1=31    ",
+        "REVERB MIX BUS2=31    ",
+        "REVERB MIX BUS3=0     ",
+        "DECAY TIME=15         ",
+        "LOW FREQ DECAY=-5     ",
+        "DIFFUSION=50          ",
+        "HI FREQ DAMPING=15    ",
+        "HI FREQ BANDWIDTH=99  ",
+        "DETUNE RATE=20 AMT=4  ",
+        "PRE-DELAY TIME=1      ",
+        "BUS1 MIXMOD=WHEEL +23 "
+      ],
+      "returns_to_start": true
+    },
+    {
+      "variation": 3,
+      "lcd_name": "MEDIUM REVERB",
+      "lcd_display": "VAR=3  MEDIUM REVERB  ",
+      "page_count": 12,
+      "page_cycle_steps": 12,
+      "page_cycle": [
+        "VAR=3  MEDIUM REVERB  ",
+        "REVERB MIX BUS1=25    ",
+        "REVERB MIX BUS2=25    ",
+        "REVERB MIX BUS3=0     ",
+        "DECAY TIME=50         ",
+        "LOW FREQ DECAY=+0     ",
+        "DIFFUSION=50          ",
+        "HI FREQ DAMPING=50    ",
+        "HI FREQ BANDWIDTH=50  ",
+        "DETUNE RATE=20 AMT=4  ",
+        "PRE-DELAY TIME=1      ",
+        "BUS1 MIXMOD=WHEEL +0  "
+      ],
+      "returns_to_start": true
+    },
+    {
+      "variation": 4,
+      "lcd_name": "LONG REVERB",
+      "lcd_display": "VAR=4   LONG REVERB   ",
+      "page_count": 12,
+      "page_cycle_steps": 12,
+      "page_cycle": [
+        "VAR=4   LONG REVERB   ",
+        "REVERB MIX BUS1=25    ",
+        "REVERB MIX BUS2=25    ",
+        "REVERB MIX BUS3=0     ",
+        "DECAY TIME=62         ",
+        "LOW FREQ DECAY=+6     ",
+        "DIFFUSION=50          ",
+        "HI FREQ DAMPING=50    ",
+        "HI FREQ BANDWIDTH=50  ",
+        "DETUNE RATE=20 AMT=4  ",
+        "PRE-DELAY TIME=1      ",
+        "BUS1 MIXMOD=WHEEL +0  "
+      ],
+      "returns_to_start": true
+    }
+  ],
+  "endpoint_check": {
+    "action": "Up on variation 4 page",
+    "before_display": "VAR=4   LONG REVERB   ",
+    "after_display": "VAR=4   LONG REVERB   ",
+    "result": "no further variation displayed"
+  },
+  "firmware_identity": {
+    "os": "ASR-10 OS 3.53",
+    "os_disk_sha256": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9",
+    "boot_rom_sha256": {
+      "asr_lo.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "asr_hi.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    }
+  },
+  "capture_provenance": {
+    "method": "OS 3.53 live emulator panel LCD observation",
+    "selection_display": "FX=ROM-02 44KHZ REVERB",
+    "selection_time_seconds": 16.192,
+    "selection_frame": 482665,
+    "cli": {
+      "binary_sha256": "8e6ca7c28b17b90ca6f62b5db0c931674063494b67897c7de0fbc112de3b1dfd",
+      "source_commit": "0575a01b0a6209dc38d8e67560f6c21c5caab6dc"
+    },
+    "capture_log_sha256": "e4801f02e78e5b9987788f7d609be4c24df799189503cc0c204cc7f22a623f12"
+  },
+  "source": "Direct observation; 22-character LCD strings preserved. No ROM-01 substitution or inferred variation state."
 }
