@@ -23,6 +23,8 @@ inline constexpr unsigned kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
 // The current catalog marks every factory variation family provisional or
 // unresolved. Enable a slot only after full factory-state verification.
 constexpr bool factory_variations_verified(EffectSlot) noexcept {return false;}
+// ROM07's four complete LCD rows are observed; hidden DSP state is not.
+constexpr bool display_presets_available(EffectSlot slot) noexcept {return slot==7||factory_variations_verified(slot);}
 constexpr unsigned variation_id(EffectSlot slot) noexcept{return 1000+64*slot;}
 constexpr unsigned control_id(EffectSlot slot,unsigned index) noexcept{return variation_id(slot)+1+index;}
 // UI-only metadata: never change registration order or DSP IDs.
@@ -57,7 +59,7 @@ inline std::string display_label(EffectSlot slot,const FactoryMappedParameter& m
 }
 constexpr unsigned display_index(const Definition& d,unsigned position) noexcept {
     // Put the entire modulation group first, followed by reverb and routing.
-    if((d.slot==7&&d.mapping_count==14)||(d.slot==8&&d.mapping_count==15)){
+    if((d.slot==7&&d.mapping_count==15)||(d.slot==8&&d.mapping_count==15)){
         const unsigned modulation=unsigned(d.mapping_count)-10;
         if(position<modulation)return 10+position;
         if(position<modulation+8)return 2+position-modulation;
