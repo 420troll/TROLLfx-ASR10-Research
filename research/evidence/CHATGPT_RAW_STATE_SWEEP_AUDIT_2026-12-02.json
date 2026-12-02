@@ -1,0 +1,402 @@
+{
+  "schema": "ar-raw-state-sweep-audit-v1",
+  "source_commit": "ca85a2bb8c7a89874f1e26576e5d321ac49b6ee7",
+  "source_path": "research/evidence/modulation-differential-2026-12-02-sweeps.jsonl",
+  "classification": "candidate equations tested against nearest-write associations, not proven original CPU arithmetic",
+  "method": "Join display observations to raw_write_event by capture/event. Missing associations excluded. For scalar controls decode signed high byte q; test sign(q)*floor((100*abs(q)+36)/128), shifted or repeated unsigned byte packing. Scan bias 0..127. For ROM08 center infer q from observed center coefficient, test special zero and q*1024-256*floor((q-1)/32), upper pair +0x7f100, width min(50,4*q,4*(127-q))*257 at captured requested width19. For width sweep center19 test existence of raw q consistent with displayed value and min(2*q,100)*257. Width inference does not establish inverse or raw retained state. Nearest-write pairing may be contaminated by ramps. No production code changed.",
+  "results": {
+    "07/center": {
+      "observations": 198,
+      "compared": 198,
+      "missing": 0,
+      "match": 196,
+      "mismatch": 2,
+      "alias_displays": 28,
+      "packing_matches": 198,
+      "best_display_bias": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": 86,
+          "q": 111,
+          "w": {
+            "0x8c": 7274496
+          }
+        },
+        {
+          "d": 36,
+          "q": 47,
+          "w": {
+            "0x8c": 3080192
+          }
+        }
+      ]
+    },
+    "07/width": {
+      "observations": 174,
+      "compared": 174,
+      "missing": 0,
+      "match": 173,
+      "mismatch": 1,
+      "alias_displays": 21,
+      "packing_matches": 174,
+      "best_display_bias": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": 36,
+          "q": 47,
+          "w": {
+            "0x8d": 3080192
+          }
+        }
+      ]
+    },
+    "07/feedback": {
+      "observations": 348,
+      "compared": 347,
+      "missing": 1,
+      "match": 309,
+      "mismatch": 38,
+      "alias_displays": 72,
+      "packing_matches": 347,
+      "best_display_bias": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": 36,
+          "q": 47,
+          "w": {
+            "0x86": 3080192
+          }
+        },
+        {
+          "d": 28,
+          "q": 37,
+          "w": {
+            "0x86": 2424832
+          }
+        },
+        {
+          "d": 21,
+          "q": 28,
+          "w": {
+            "0x86": 1835008
+          }
+        },
+        {
+          "d": 18,
+          "q": 24,
+          "w": {
+            "0x86": 1572864
+          }
+        },
+        {
+          "d": 14,
+          "q": 19,
+          "w": {
+            "0x86": 1245184
+          }
+        },
+        {
+          "d": 11,
+          "q": 15,
+          "w": {
+            "0x86": 983040
+          }
+        },
+        {
+          "d": 0,
+          "q": 1,
+          "w": {
+            "0x86": 65536
+          }
+        },
+        {
+          "d": -2,
+          "q": -2,
+          "w": {
+            "0x86": 16646144
+          }
+        }
+      ]
+    },
+    "08/center": {
+      "observations": 118,
+      "compared": 118,
+      "missing": 0,
+      "match": 118,
+      "mismatch": 0,
+      "alias_displays": 5,
+      "packing_matches": 0,
+      "best_display_bias": null,
+      "examples": []
+    },
+    "08/feedback": {
+      "observations": 356,
+      "compared": 355,
+      "missing": 1,
+      "match": 328,
+      "mismatch": 27,
+      "alias_displays": 65,
+      "packing_matches": 355,
+      "best_display_bias": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": 57,
+          "q": 1,
+          "w": {
+            "0x86": 65536
+          }
+        },
+        {
+          "d": 36,
+          "q": 47,
+          "w": {
+            "0x86": 3080192
+          }
+        },
+        {
+          "d": -66,
+          "q": -84,
+          "w": {
+            "0x86": 11272192
+          }
+        },
+        {
+          "d": -70,
+          "q": -89,
+          "w": {
+            "0x86": 10944512
+          }
+        },
+        {
+          "d": -77,
+          "q": -98,
+          "w": {
+            "0x86": 10354688
+          }
+        },
+        {
+          "d": -80,
+          "q": -102,
+          "w": {
+            "0x86": 10092544
+          }
+        },
+        {
+          "d": -84,
+          "q": -107,
+          "w": {
+            "0x86": 9764864
+          }
+        },
+        {
+          "d": -95,
+          "q": -121,
+          "w": {
+            "0x86": 8847360
+          }
+        }
+      ]
+    },
+    "08/width": {
+      "observations": 80,
+      "compared": 80,
+      "missing": 0,
+      "match": 80,
+      "mismatch": 0,
+      "alias_displays": 0,
+      "packing_matches": 0,
+      "best_display_bias": null,
+      "examples": []
+    },
+    "37/center": {
+      "observations": 276,
+      "compared": 276,
+      "missing": 0,
+      "match": 274,
+      "mismatch": 2,
+      "alias_displays": 22,
+      "packing_matches": 276,
+      "best_display_bias": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": -86,
+          "q": -111,
+          "w": {
+            "0x8c": 9502720
+          }
+        },
+        {
+          "d": -36,
+          "q": -47,
+          "w": {
+            "0x8c": 13697024
+          }
+        }
+      ]
+    },
+    "37/width": {
+      "observations": 178,
+      "compared": 178,
+      "missing": 0,
+      "match": 177,
+      "mismatch": 1,
+      "alias_displays": 22,
+      "packing_matches": 178,
+      "best_display_bias": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": 36,
+          "q": 47,
+          "w": {
+            "0x8d": 3080192
+          }
+        }
+      ]
+    },
+    "37/phase_fb": {
+      "observations": 381,
+      "compared": 380,
+      "missing": 1,
+      "match": 377,
+      "mismatch": 3,
+      "alias_displays": 51,
+      "packing_matches": 380,
+      "best_display_bias": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": 36,
+          "q": 47,
+          "w": {
+            "0x8a": 3080192
+          }
+        },
+        {
+          "d": -86,
+          "q": -111,
+          "w": {
+            "0x8a": 9502720
+          }
+        },
+        {
+          "d": -36,
+          "q": -47,
+          "w": {
+            "0x8a": 13697024
+          }
+        }
+      ]
+    },
+    "37/notch": {
+      "observations": 378,
+      "compared": 377,
+      "missing": 1,
+      "match": 374,
+      "mismatch": 3,
+      "alias_displays": 51,
+      "packing_matches": 377,
+      "best_display_bias": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": 36,
+          "q": 47,
+          "w": {
+            "0x98": 3092271
+          }
+        },
+        {
+          "d": -86,
+          "q": -111,
+          "w": {
+            "0x98": 9539985
+          }
+        },
+        {
+          "d": -36,
+          "q": -47,
+          "w": {
+            "0x98": 13750737
+          }
+        }
+      ]
+    },
+    "37/feedback": {
+      "observations": 322,
+      "compared": 321,
+      "missing": 1,
+      "match": 319,
+      "mismatch": 2,
+      "alias_displays": 35,
+      "packing_matches": 321,
+      "best_display_bias": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "examples": [
+        {
+          "d": -86,
+          "q": -111,
+          "w": {
+            "0x89": 9502720
+          }
+        },
+        {
+          "d": -36,
+          "q": -47,
+          "w": {
+            "0x89": 13697024
+          }
+        }
+      ]
+    }
+  }
+}
