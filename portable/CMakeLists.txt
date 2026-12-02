@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(TROLLfxES5510Core VERSION 1.0.0 LANGUAGES CXX)
 
-option(TROLLFX_CORE_HALL_DECAY_COMPAT "Build legacy collection HALL decay editor APIs" OFF)
+option(TROLLFX_CORE_HALL_DECAY_COMPAT "Build listening-approved HALL compatibility APIs" ON)
 option(TROLLFX_BUILD_PORTABLE_EXAMPLE "Compile the framework-neutral integration example" ON)
 include(CTest)
 
