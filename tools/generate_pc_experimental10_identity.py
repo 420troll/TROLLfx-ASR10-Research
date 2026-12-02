@@ -43,6 +43,7 @@ def main():
        f'inline constexpr std::array<std::uint8_t,{len(ports)}> kInputPorts{{{{'+','.join(map(str,ports))+'}};\n'
        f'inline constexpr char kPluginName[]="ASR{slot:02d} {title} Exp10 V0.1";\n'
        'inline constexpr bool kSplitInput=false;\n'
+       f'inline constexpr bool kDefaultSplit={str(slot in (9,26,37,38,39,40) and len(ports)>1).lower()};\n'
        'inline constexpr char kPluginVersion[]="0.1.0";\n'
        f'inline constexpr std::uint32_t kStateMagic=0x45580000u|{slot}u;\n'
        f'inline constexpr std::uint32_t kUidPart3=0xA91E2700u|{slot}u;\n'
