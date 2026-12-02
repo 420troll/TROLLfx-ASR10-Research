@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Provisional listening candidates, not original firmware lookup tables.
-// Guitar anchors: e60cfd7; one-pole bindings and anchors: 4b3955a.
-// Unobserved guitar nodes interpolate signed coefficients within captures;
-// outside 4-8 kHz use bounded two-section analytic candidates with endpoint
-// Q retained and effective frequency limited to 0.49 * reference rate.
+// Hybrid original-record / provisional listening candidate.
+// 27fe518: 9 direct original records. Display mapping 4/4.5/5/6/8 kHz
+// confirmed by captured before/after writes and DSP consumers; 2/2.5/3/3.5
+// inferred from frequency reconstruction, not isolated LCD edits.
+// Other values interpolate or use previous bounded analytic candidates.
+// Record 9 at FB6320 is unresolved (two 0x3fffff words), not used.
+// One-pole bindings unchanged: 4b3955a.
 #pragma once
 #include "trollfx/pc_batch04_shared_handlers.hpp"
 namespace trollfx::es5510::filter_revision {
@@ -11,10 +13,10 @@ using rom08::Write;
 using rom08::domain;
 inline constexpr std::array<std::uint8_t,8> kGuitarRegisters{{0xa0,0xa2,0xa1,0xa3,0xa4,0xa5,0xb6,0xb7}};
 inline constexpr std::array<std::array<int,8>,27> kGuitarLowPass{{
-    {{167218, 334437, 147785, 295570, -2724352, -2536768, 6249782, 6139931}},
-    {{244810, 489619, 219074, 438148, -2471683, -2245425, 5686749, 5563433}},
-    {{332936, 665872, 300032, 600065, -2251033, -1993597, 5113593, 4987771}},
-    {{430265, 860529, 389350, 778700, -2060135, -1777507, 4533381, 4414410}},
+    {{170825, 341651, 151672, 303345, -2873621, -2713833, 6384621, 6301445}},
+    {{233238, 466476, 240390, 480780, -2661787, -2351347, 5923137, 5584091}},
+    {{338619, 677238, 306347, 612695, -2361055, -2123844, 5200883, 5092756}},
+    {{414966, 829932, 412371, 824742, -2170408, -1800039, 4704845, 4344856}},
     {{535720, 1071440, 486016, 972033, -1896975, -1593937, 3948396, 3844173}},
     {{618735, 1237470, 598013, 1196026, -1721920, -1296686, 3441282, 3098937}},
     {{744307, 1488614, 672054, 1344109, -1468496, -1105051, 2685571, 2611137}},
