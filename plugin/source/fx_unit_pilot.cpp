@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// All-50 collection candidate: one original-program engine, selected-effect custom editor.
+// 25-effect collection candidate: one original-program engine, selected-effect custom editor.
 // All asset loading and retired engine destruction are off the audio thread.
 #include "public.sdk/source/vst/vstsinglecomponenteffect.h"
 #include "public.sdk/source/vst/vstparameters.h"
@@ -28,14 +28,14 @@ constexpr unsigned kMaxControls=32;
 constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=unit::editor::kBypass,kActive=unit::editor::kActive,kLoad=unit::editor::kLoad;
 constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
 constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
-constexpr int32 kMagic=0x46585533; // FXU3
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585533);
+constexpr int32 kMagic=0x46582503; // FX25 V0.3
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46582503);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
 }
-double normalized(int value,const FactoryMappedParameter& m){
-    return double(value-m.minimum)/double(m.maximum-m.minimum);
+double normalized(EffectSlot slot,int value,const FactoryMappedParameter& m){
+    return unit::editor::normalized(slot,m,value);
 }
 struct Bank {
     std::atomic<int> variation{0};
@@ -54,7 +54,9 @@ public:
         auto* select=new StringListParameter(STR16("Effect"),kSelect,nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
         auto* active=new StringListParameter(STR16("Active effect"),kActive,nullptr,ParameterInfo::kIsReadOnly|ParameterInfo::kIsList);
         active->appendString(STR16("None"));
+        static_assert(kSlots.size()==kCollectionIdentities.size());
         for(unsigned i=0;i<kSlots.size();++i){
+            if(kCollectionIdentities[i].slot!=kSlots[i]){delete select;delete active;return kResultFalse;}
             const auto* d=unit::find(kSlots[i]);
             if(!d||!unit::validate(*d)||d->mapping_count>kMaxControls){delete select;delete active;return kResultFalse;}
             String128 name{}; UString(name,128).fromAscii(kCollectionIdentities[i].name.c_str());
@@ -82,6 +84,13 @@ public:
                 String128 title{},units{};
                 UString(title,128).fromAscii((prefix+std::string(m.label)).c_str());
                 UString(units,128).fromAscii(std::string(m.units).c_str());
+                if(unit::editor::guitar_cutoff(slot,m)){
+                    auto* p=new StringListParameter(title,controlID(slot,j),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+                    for(const auto* name:filter_revision::kGuitarCutoffLabels){
+                        String128 label{};UString(label,128).fromAscii(name);p->appendString(label);
+                    }
+                    p->setNormalized(normalized(slot,m.default_value,m));parameters.addParameter(p);continue;
+                }
                 auto* p=new RangeParameter(title,controlID(slot,j),m.units.empty()?nullptr:units,m.minimum,m.maximum,m.default_value,m.maximum-m.minimum,ParameterInfo::kCanAutomate);
                 p->setPrecision(0);parameters.addParameter(p);
             }
@@ -145,7 +154,7 @@ public:
             for(unsigned i=0;i<kSlots.size();++i)if(pending_[i]){
                 const auto& def=*unit::find(kSlots[i]);bool ok=true;
                 for(unsigned j=0;j<def.mapping_count;++j)
-                    ok=publish(d.outputParameterChanges,controlID(kSlots[i],j),normalized(banks_[i].values[j].load(),def.mappings[j]))&&ok;
+                    ok=publish(d.outputParameterChanges,controlID(kSlots[i],j),normalized(kSlots[i],banks_[i].values[j].load(),def.mappings[j]))&&ok;
                 pending_[i]=!ok;
             }
         }
@@ -184,7 +193,7 @@ public:
             if(def.variation_count>1)setParamNormalized(varID(kSlots[i]),double(vars[i])/double(def.variation_count-1));
             for(unsigned j=0;j<def.mapping_count;++j){
                 banks_[i].values[j].store(values[i][j]);
-                setParamNormalized(controlID(kSlots[i],j),normalized(values[i][j],def.mappings[j]));
+                setParamNormalized(controlID(kSlots[i],j),normalized(kSlots[i],values[i][j],def.mappings[j]));
             }
         }
         mix_.store(mix);bypass_.store(bypass!=0);selected_.store(selected);
@@ -216,12 +225,12 @@ private:
                 const int k=int(std::llround(v*double(def.variation_count-1)));
                 banks_[i].variation.store(k);setParamNormalized(id,v);
                 for(unsigned j=0;j<def.mapping_count;++j){int val=0;if(!def.default_value(k,j,val))continue;
-                    banks_[i].values[j].store(val);setParamNormalized(controlID(slot,j),normalized(val,def.mappings[j]));}
+                    banks_[i].values[j].store(val);setParamNormalized(controlID(slot,j),normalized(slot,val,def.mappings[j]));}
                 pending_[i]=true;return;
             }
             if(id>varID(slot)&&id<=varID(slot)+def.mapping_count){
                 const auto j=id-varID(slot)-1;const auto& m=def.mappings[j];
-                banks_[i].values[j].store(int(std::llround(m.minimum+v*(m.maximum-m.minimum))));
+                banks_[i].values[j].store(unit::editor::native_value(slot,m,v));
                 setParamNormalized(id,v);return;
             }
         }
@@ -271,6 +280,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit V0.3",0,
+        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit 25 V0.3",0,
         Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
