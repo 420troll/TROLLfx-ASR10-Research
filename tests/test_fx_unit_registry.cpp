@@ -3,7 +3,7 @@
 #include <iostream>
 using namespace trollfx::es5510::fx_unit;
 int main(){
-    if(find(0)||find(51)||mapping_count()!=665)return 1;
+    if(find(0)||find(51)||mapping_count()!=669)return 1;
     std::size_t count=0,variations=0;
     for(unsigned slot=1;slot<=50;++slot){
         const auto* d=find(static_cast<trollfx::es5510::EffectSlot>(slot));
