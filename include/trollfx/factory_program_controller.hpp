@@ -73,6 +73,8 @@ public:
     bool prepare(const ValidatedEffectPackage& package,
                  std::shared_ptr<const es5510_capture::State> checkpoint,
                  double host_rate_hz) override;
+    // Collection-only compatibility path for the hardware-approved HALL rate and raw state.
+    bool prepareHallCompatibility(const ValidatedEffectPackage& package,double host_rate_hz);
     bool setParameter(std::string_view stable_id, std::int32_t value) noexcept override;
     // Call only during host initialization/setup, before audio processing.
     // Force a direct encoder to be applied even if its target equals the factory default.
