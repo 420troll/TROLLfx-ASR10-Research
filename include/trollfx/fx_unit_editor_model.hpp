@@ -20,6 +20,9 @@ inline constexpr auto kSlots=[]() constexpr {
 static_assert(kSlots.size()==50);
 inline constexpr unsigned kWidth=800,kHeight=480,kColumns=4,kRows=3,kPageSize=kColumns*kRows;
 inline constexpr unsigned kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
+// The current catalog marks every factory variation family provisional or
+// unresolved. Enable a slot only after full factory-state verification.
+constexpr bool factory_variations_verified(EffectSlot) noexcept {return false;}
 constexpr unsigned variation_id(EffectSlot slot) noexcept{return 1000+64*slot;}
 constexpr unsigned control_id(EffectSlot slot,unsigned index) noexcept{return variation_id(slot)+1+index;}
 // UI-only metadata: never change registration order or DSP IDs.
