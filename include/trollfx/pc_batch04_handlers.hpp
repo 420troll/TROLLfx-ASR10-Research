@@ -580,7 +580,7 @@ inline bool encode_highpass(int v,Write* w,std::size_t cap,std::size_t& n) noexc
     case 1000: if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x18866au};n=1;return true;
     case 850: if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x14ebd6u};n=1;return true;
     default:break;}
-    return pole<0x67,false,4,8000>(v,w,cap,n);
+    return filter_revision::detector_highpass<0x67>(v,w,cap,n);
 }
 inline bool encode_mask(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     switch(v){
@@ -610,7 +610,7 @@ inline bool encode_out_gain(int v,Write* w,std::size_t cap,std::size_t& n) noexc
     default:break;}
     return db_gain<0x8a,0xff,-48,48>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,10> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,11> kMappings{{
     {"threshold","Threshold","dB",-96,0,-70,nullptr,0,&encode_threshold},
     {"attack","Attack","us",50,100000,50,nullptr,0,&encode_attack},
     {"release","Release","ms",1,10000,70,nullptr,0,&encode_release},
@@ -620,14 +620,15 @@ inline constexpr std::array<FactoryMappedParameter,10> kMappings{{
     {"mask","Trig Mask","",0,1,0,nullptr,0,&encode_mask},
     {"trig_time","Trig Time","ms",1,10000,1,nullptr,0,&encode_trig_time},
     {"mask_thresh","Mask Thrs","dB",-96,0,-96,nullptr,0,&encode_mask_thresh},
-    {"out_gain","Out Gain","dB",-48,48,0,nullptr,0,&encode_out_gain}
+    {"out_gain","Out Gain","dB",-48,48,0,nullptr,0,&encode_out_gain},
+    {"lowpass","Low Pass","Hz",100,15000,15000,nullptr,0,&filter_revision::detector_lowpass<0x57>}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"NOISE GATE","MORE DYNAMICS","HYPER DYNAMICS","GUITAR EXPANDER"}};
-inline constexpr std::array<std::array<int,10>,4> kVariationDefaults{{
-    {{-70,50,70,1,0,850,0,1,-96,0}},
-    {{-20,50,700,1,0,4,0,1,-96,0}},
-    {{-20,1000,1,1,0,4,0,1,-96,0}},
-    {{-20,50,1000,1,0,4,0,1,0,0}}
+inline constexpr std::array<std::array<int,11>,4> kVariationDefaults{{
+    {{-70,50,70,1,0,850,0,1,-96,0,15000}},
+    {{-20,50,700,1,0,4,0,1,-96,0,15000}},
+    {{-20,1000,1,1,0,4,0,1,-96,0,15000}},
+    {{-20,50,1000,1,0,4,0,1,0,0,15000}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
@@ -675,14 +676,14 @@ inline bool encode_highpass(int v,Write* w,std::size_t cap,std::size_t& n) noexc
     case 5: if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x002631u};n=1;return true;
     case 4: if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x00201eu};n=1;return true;
     default:break;}
-    return pole<0x67,false,4,8000>(v,w,cap,n);
+    return filter_revision::detector_highpass<0x67>(v,w,cap,n);
 }
 inline bool encode_lowpass(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     switch(v){
     case 1700: if(!domain(v,w,cap,n,1,100,15000))return false;w[0]={0x57,0x25ec9au};n=1;return true;
     case 1400: if(!domain(v,w,cap,n,1,100,15000))return false;w[0]={0x57,0x20d48au};n=1;return true;
     default:break;}
-    return pole<0x57,false,100,15000>(v,w,cap,n);
+    return filter_revision::detector_lowpass<0x57>(v,w,cap,n);
 }
 inline bool encode_mask(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     switch(v){
@@ -941,7 +942,7 @@ inline bool encode_trim(int v,Write* w,std::size_t cap,std::size_t& n) noexcept 
     default:break;}
     return trim(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,18> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,19> kMappings{{
     {"out_gain","Out Gain","dB",-48,48,0,nullptr,0,&encode_out_gain},
     {"ratio","Ratio","",0,34,27,nullptr,0,&encode_ratio},
     {"threshold","Threshold","dB",-96,0,-36,nullptr,0,&encode_threshold},
@@ -959,14 +960,15 @@ inline constexpr std::array<FactoryMappedParameter,18> kMappings{{
     {"Mid2_q","Mid2 Q","",1,18,1,nullptr,0,&encode_Mid2_q},
     {"treble_fc","Treble FC","kHz",1,15,12,nullptr,0,&encode_treble_fc},
     {"treble_gain","Treble Gain","dB",-48,24,24,nullptr,0,&encode_treble_gain},
-    {"trim","EQ Trim","dB",-48,0,-6,nullptr,0,&encode_trim}
+    {"trim","EQ Trim","dB",-48,0,-6,nullptr,0,&encode_trim},
+    {"highpass","High Pass","Hz",4,8000,8000,nullptr,0,&filter_revision::detector_highpass<0xa0>}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"HEAVY DE-ESSER","MILD DE-ESSER","MIDRANGE STRESS","MALE DE-ESSER"}};
-inline constexpr std::array<std::array<int,18>,4> kVariationDefaults{{
-    {{0,27,-36,2000,7,-65,-60,1000,-48,3707,-48,1,5191,0,1,12,24,-6}},
-    {{0,23,-29,50,14,-96,-96,500,-48,1000,-48,1,9019,24,1,15,20,-10}},
-    {{0,21,-37,10000,100,-65,-60,80,0,3466,13,3,2000,0,1,10,0,-6}},
-    {{0,21,-20,10000,100,-65,-60,100,0,1000,0,1,7000,24,1,10,3,-6}}
+inline constexpr std::array<std::array<int,19>,4> kVariationDefaults{{
+    {{0,27,-36,2000,7,-65,-60,1000,-48,3707,-48,1,5191,0,1,12,24,-6,8000}},
+    {{0,23,-29,50,14,-96,-96,500,-48,1000,-48,1,9019,24,1,15,20,-10,8000}},
+    {{0,21,-37,10000,100,-65,-60,80,0,3466,13,3,2000,0,1,10,0,-6,4}},
+    {{0,21,-20,10000,100,-65,-60,100,0,1000,0,1,7000,24,1,10,3,-6,44}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
@@ -1136,7 +1138,7 @@ inline bool encode_highpass(int v,Write* w,std::size_t cap,std::size_t& n) noexc
     case 250: if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x06955eu};n=1;return true;
     case 210: if(!domain(v,w,cap,n,1,4,8000))return false;w[0]={0x67,0x058ef2u};n=1;return true;
     default:break;}
-    return pole<0x67,false,4,8000>(v,w,cap,n);
+    return filter_revision::detector_highpass<0x67>(v,w,cap,n);
 }
 inline bool encode_filter_gain(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     switch(v){
@@ -1145,18 +1147,19 @@ inline bool encode_filter_gain(int v,Write* w,std::size_t cap,std::size_t& n) no
     default:break;}
     return db_gain<0xa0,0xff,-48,48>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,4> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,5> kMappings{{
     {"bus2","B2 Mix","",0,99,68,nullptr,0,&encode_bus2},
     {"bus3","B3 Mix","",0,99,0,nullptr,0,&encode_bus3},
     {"highpass","High Pass","Hz",4,8000,210,nullptr,0,&encode_highpass},
-    {"filter_gain","Filt Gain","dB",-48,48,1,nullptr,0,&encode_filter_gain}
+    {"filter_gain","Filt Gain","dB",-48,48,1,nullptr,0,&encode_filter_gain},
+    {"lowpass","Low Pass","Hz",100,15000,15000,nullptr,0,&filter_revision::detector_lowpass<0x57>}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"LOW CUT","HI CUT","PHONE","INTERCOM"}};
-inline constexpr std::array<std::array<int,4>,4> kVariationDefaults{{
-    {{68,0,210,1}},
-    {{56,0,4,-1}},
-    {{60,0,600,0}},
-    {{72,0,420,9}}
+inline constexpr std::array<std::array<int,5>,4> kVariationDefaults{{
+    {{68,0,210,1,15000}},
+    {{56,0,4,-1,6725}},
+    {{60,0,600,0,5650}},
+    {{72,0,420,9,11000}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;
