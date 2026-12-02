@@ -28,8 +28,16 @@ constexpr ParamID kInputRoute=kMappedBase+static_cast<ParamID>(kMappings.size())
 constexpr ParamID kVariation=kInputRoute+1;
 constexpr int32 kCount=static_cast<int32>(kVariation+1);
 using generated_factory_mapping::kInputPorts;
+#if defined(TROLLFX_ROM42_TABLE_REVISION)
+constexpr int32 kStateMagic=0x52343232;
+#else
 constexpr int32 kStateMagic=0x52343231; // R421
+#endif
+#if defined(TROLLFX_ROM42_TABLE_REVISION)
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2742,0x42C1A702);
+#else
 const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2742,0x42C1A701);
+#endif
 
 class FactoryPreviewEffect final : public SingleComponentEffect {
 public:
@@ -236,7 +244,12 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
+#if defined(TROLLFX_ROM42_TABLE_REVISION)
+        kVstAudioEffectClass,"ASR42 EQ+Comp V0.2",0,
+        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,
+#else
         kVstAudioEffectClass,"ASR42 EQ+Comp V0.1",0,
         Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,
+#endif
         FactoryPreviewEffect::createInstance)
 END_FACTORY
