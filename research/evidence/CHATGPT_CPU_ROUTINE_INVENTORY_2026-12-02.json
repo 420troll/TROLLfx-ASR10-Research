@@ -1,0 +1,559 @@
+{
+  "schema": "ar-cpu-routine-inventory-v1",
+  "source_commit": "a5a8de750e629891a751fb0380a5122e5819765d",
+  "callback_source_commit": "8a22fdb7d4c9e90ba1922935bad4ebe173508c5f",
+  "method": "Read each romNN/control-transactions.json and collect distinct control labels from transaction windows containing selector00. Mixed initialization windows can misattribute selector00 to unrelated controls. ROM01 path 404. Follow-up isolated-only inspection confirms selector00 table target fff97a84 in ROM02/03/06-13; no immediate request for source edits in 02/03/06/07/08/10/11/12, 30 requests per rotary edit in 09 (background groups), six GPR91 requests per range edit in 13. Isolated MIN1/MIN2 edits in ROM21/35/42/45/49 and RETRIGGER THRESH ROM21, ON ROM45 show no immediate writes. Do not infer periodic callback identity from selector00 alone.",
+  "counts": {
+    "slots": 50,
+    "datasets": 49,
+    "selector00_windows": 47,
+    "no_selector00_observed": 2,
+    "confirmed_callback_slots": 6,
+    "transactions": 2136
+  },
+  "slots": [
+    {
+      "rom": 1,
+      "transactions": null,
+      "selector00_window_labels": null,
+      "confirmed_callback": null,
+      "status": "dataset unavailable at scanned path"
+    },
+    {
+      "rom": 2,
+      "transactions": 26,
+      "selector00_window_labels": [
+        "REVERB MIX BUS1",
+        "BUS1 MIXMOD"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 3,
+      "transactions": 78,
+      "selector00_window_labels": [
+        null,
+        "REVERB MIX BUS1",
+        "BUS1 MIXMOD"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 4,
+      "transactions": 16,
+      "selector00_window_labels": [],
+      "confirmed_callback": null,
+      "status": "no selector00 observed; callback absence not established"
+    },
+    {
+      "rom": 5,
+      "transactions": 16,
+      "selector00_window_labels": [],
+      "confirmed_callback": null,
+      "status": "no selector00 observed; callback absence not established"
+    },
+    {
+      "rom": 6,
+      "transactions": 54,
+      "selector00_window_labels": [
+        "BUS1 REV AFTER CHOR",
+        "CHO MIX MOD"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 7,
+      "transactions": 60,
+      "selector00_window_labels": [
+        "BUS1 REVERB MIX",
+        "FBACK MOD"
+      ],
+      "confirmed_callback": {
+        "entry": "02A700",
+        "type": "feedback slew",
+        "gpr": "86"
+      },
+      "status": "callback identified; coverage not exhaustive"
+    },
+    {
+      "rom": 8,
+      "transactions": 60,
+      "selector00_window_labels": [
+        "BUS1 REVERB MIX",
+        "FBACK MOD"
+      ],
+      "confirmed_callback": {
+        "entry": "FFF9E100",
+        "type": "feedback slew",
+        "gpr": "86"
+      },
+      "status": "callback identified; coverage not exhaustive"
+    },
+    {
+      "rom": 9,
+      "transactions": 26,
+      "selector00_window_labels": [
+        "BUS1 REV AFTER ROTO",
+        "ROTOR FAST",
+        "ROTOR SLOW",
+        "ROTOR INERTIA",
+        "FAST-SLOW SWITCH"
+      ],
+      "confirmed_callback": {
+        "entry": "FFF9F408",
+        "type": "rotor",
+        "gpr": "6C,6A,69,03,96"
+      },
+      "status": "callback identified; coverage not exhaustive"
+    },
+    {
+      "rom": 10,
+      "transactions": 34,
+      "selector00_window_labels": [
+        "BUS1 REV AFTER CHOR",
+        "DDL FB MOD"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 11,
+      "transactions": 26,
+      "selector00_window_labels": [
+        "BUS1 REV AFTER DIST",
+        "FBACK MOD"
+      ],
+      "confirmed_callback": {
+        "entry": "FFF9D5BE",
+        "type": "threshold slew",
+        "gpr": "86"
+      },
+      "status": "callback identified; coverage not exhaustive"
+    },
+    {
+      "rom": 12,
+      "transactions": 38,
+      "selector00_window_labels": [
+        "FILTER MOD"
+      ],
+      "confirmed_callback": {
+        "entry": "FFF9FC8E",
+        "type": "mix recurrence",
+        "gpr": "85"
+      },
+      "status": "callback identified; coverage not exhaustive"
+    },
+    {
+      "rom": 13,
+      "transactions": 24,
+      "selector00_window_labels": [
+        "BUS1 REV AFTER DIST",
+        "RANGE MOD"
+      ],
+      "confirmed_callback": {
+        "entry": "FA036A",
+        "type": "direct mix assignment",
+        "gpr": "91"
+      },
+      "status": "callback identified; coverage not exhaustive"
+    },
+    {
+      "rom": 14,
+      "transactions": 58,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 15,
+      "transactions": 58,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 16,
+      "transactions": 60,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 17,
+      "transactions": 44,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 18,
+      "transactions": 44,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 19,
+      "transactions": 24,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 20,
+      "transactions": 52,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 21,
+      "transactions": 84,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "RETRIGGER THRESH",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 22,
+      "transactions": 100,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 23,
+      "transactions": 92,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 24,
+      "transactions": 100,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 25,
+      "transactions": 56,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 26,
+      "transactions": 34,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 27,
+      "transactions": 32,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 28,
+      "transactions": 48,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 29,
+      "transactions": 46,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 30,
+      "transactions": 46,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 31,
+      "transactions": 10,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 32,
+      "transactions": 30,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 33,
+      "transactions": 36,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 34,
+      "transactions": 36,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 35,
+      "transactions": 44,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 36,
+      "transactions": 72,
+      "selector00_window_labels": [
+        "BUS1 DLY AFT TREM",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 37,
+      "transactions": 28,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 38,
+      "transactions": 24,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 39,
+      "transactions": 26,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 40,
+      "transactions": 42,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 41,
+      "transactions": 28,
+      "selector00_window_labels": [
+        "BUS1 MIX",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 42,
+      "transactions": 56,
+      "selector00_window_labels": [
+        "COMP GAIN",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 43,
+      "transactions": 28,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 44,
+      "transactions": 32,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 45,
+      "transactions": 32,
+      "selector00_window_labels": [
+        "EXPANSION RATIO",
+        "ON",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 46,
+      "transactions": 54,
+      "selector00_window_labels": [
+        "OUTPUT GAIN",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 47,
+      "transactions": 46,
+      "selector00_window_labels": [
+        "OUTPUT GAIN",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 48,
+      "transactions": 16,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 49,
+      "transactions": 48,
+      "selector00_window_labels": [
+        "BASS FC",
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    },
+    {
+      "rom": 50,
+      "transactions": 12,
+      "selector00_window_labels": [
+        "MIN1",
+        "MIN2"
+      ],
+      "confirmed_callback": null,
+      "status": "selector00 lead only"
+    }
+  ],
+  "next": "Local research Codex should inventory the OS effect task at 007818 / helper 0071E6 / indirect dispatch 00721E for every slot and variation, capture entry/return and idle host writes, deduplicate identical callbacks and classify null/one-time/periodic. Prioritize ROM02/03/06/10, ROM21, ROM45, then shared MIN/MAX modulation infrastructure. Preserve no-external-modulation product scope. No production changes."
+}
