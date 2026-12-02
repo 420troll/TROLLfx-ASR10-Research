@@ -14,7 +14,7 @@ int main(){
             if(!p.count()||p.count()>kPageSize||p.control(p.count()))return 2;
             for(unsigned i=0;i<p.count();++i){
                 const auto* m=p.control(i);
-                if(m!=d.mappings+page*kPageSize+i||!ids.insert(p.id(i)).second)return 3;
+                if(m!=d.mappings+display_index(d,page*kPageSize+i)||p.id(i)!=control_id(d.slot,unsigned(m-d.mappings))||!ids.insert(p.id(i)).second)return 3;
                 for(int v:{m->minimum,m->default_value,m->maximum})
                     if(native_value(*m,normalized(*m,v))!=v)return 4;
                 ++controls;
