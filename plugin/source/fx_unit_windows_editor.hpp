@@ -121,7 +121,7 @@ private:
         const auto title=(slot<10?L"0":L"")+std::to_wstring(slot)+L"  "+wide(d.name)+L"  v";
         text(dc,box(28,42,450,29),title,accent,22,true);
         const int v=discrete(read(variation_id(d.slot)),unsigned(d.variation_count));
-        text(dc,box(28,72,450,25),L"VAR "+std::to_wstring(v+1)+L"  "+wide(d.variation_names[v])+L"  v",accent,15);
+        text(dc,box(28,72,450,25),L"Preview preset "+std::to_wstring(v+1)+L"  "+wide(d.variation_names[v])+L"  v",accent,15);
         fill(dc,box(500,39,178,66),panel);
         text(dc,box(512,42,154,23),L"MIX  "+std::to_wstring(int(std::lround(read(kMix)*100)))+L"%",light,15,true);
         bar(dc,box(514,80,150,8),read(kMix));
@@ -130,7 +130,7 @@ private:
         for(unsigned i=0;i<p.count();++i){
             const auto r=tile(i);const auto& m=*p.control(i);const auto n=read(p.id(i));
             fill(dc,r,panel);
-            text(dc,box(r.left+10,r.top+3,166,24),wide(m.label),light,15,true);
+            text(dc,box(r.left+10,r.top+3,166,24),wide(display_label(d.slot,m)),light,12,true);
             std::wstring value=std::to_wstring(native_value(d.slot,m,n));
             if(!m.units.empty())value+=L" "+wide(m.units);
             text(dc,box(r.left+10,r.top+26,166,24),value,accent,19,true);
