@@ -29,8 +29,8 @@ def main():
             raise ValueError(f"Malformed collection manifest: {line}")
         selected.append((int(match[1]),json.loads(match[2])))
     ids=[slot for slot,_ in selected]
-    if len(ids)!=25 or ids!=sorted(set(ids)) or any(not 1<=slot<=50 for slot in ids):
-        raise ValueError("Expected 25 unique ascending ROM slots")
+    if len(ids)!=50 or ids!=sorted(set(ids)) or any(not 1<=slot<=50 for slot in ids):
+        raise ValueError("Expected 50 unique ascending ROM slots")
     identities=[]
     for slot,name in selected:
         r=rows[slot-1]
