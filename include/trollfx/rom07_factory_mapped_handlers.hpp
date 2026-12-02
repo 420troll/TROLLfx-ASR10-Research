@@ -4,6 +4,7 @@
 // Full-range mappings other than rate are provisional listening estimates.
 #pragma once
 #include "trollfx/rom08_factory_mapped_handlers.hpp"
+#include <algorithm>
 namespace trollfx::es5510::rom07 {
 using Write=ParameterPoint::RegisterWrite;
 using rom08::domain;
@@ -18,7 +19,10 @@ using rom08::early;
 inline bool decay(int v,int lf,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,5)||lf< -99||lf>99)return false;
     const auto r=floor_raw(v),a=r<<16;
-    const auto l=unsigned(lf<0?-int(near_raw(unsigned(-lf))):int(near_raw(unsigned(lf))))&255u;
+    // Listening candidate: apply the Hall-style combined coefficient bound.
+    // ROM07 packed register and adjacent points observed; full-domain limit not yet verified.
+    const int offset=lf<0?-int(near_raw(unsigned(-lf))):int(near_raw(unsigned(lf)));
+    const auto l=unsigned(std::clamp(offset,-int(r),127-int(r)))&255u;
     w[0]={0x6e,a}; w[1]={0x6c,(l<<16)|r}; w[2]={0x00,a};
     w[3]={0x05,neg24(a)}; w[4]={0x06,0x7fffffu-r*r*512u};n=5;return true;
 }
@@ -42,8 +46,12 @@ inline bool feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     const auto raw=v<0?-int(magnitude):int(magnitude);
     w[0]={0x86,(unsigned(raw)&255u)<<16};n=1;return true;
 }
-// PHASE DEPTH destination not established. Do not reuse ROM08's GPR blindly.
-inline constexpr std::array<FactoryMappedParameter,14> kMappings{{
+// ROM07 initialization writes 0x88=0x7f7f7f at displayed depth 99.
+ // Candidate destination and curve: isolated depth edit not yet captured.
+ inline bool depth(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+     return rom08::depth(v,w,cap,n);
+ }
+inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"bus1_mix","B1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
     {"bus2_mix","B2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
     {"decay","Decay","",0,99,39,nullptr,0,nullptr,nullptr,&decay,"lf_decay"},
@@ -57,14 +65,15 @@ inline constexpr std::array<FactoryMappedParameter,14> kMappings{{
     {"center","Center","",0,99,0,nullptr,0,&scalar<0x8c>},
     {"phase_rate","P Rate","",0,99,20,nullptr,0,&rate<0x8e>},
     {"width","Width","",0,99,75,nullptr,0,&scalar<0x8d>},
-    {"feedback","Feedback","",-99,99,50,nullptr,0,&feedback}
+    {"feedback","Feedback","",-99,99,50,nullptr,0,&feedback},
+    {"depth","Phase Depth","",0,99,99,nullptr,0,&depth}
 }};
-inline constexpr std::array<const char*,4> kVariationNames{{"Medium","Bright","Deep","Fast"}};
-inline constexpr std::array<std::array<int,14>,4> kVariationDefaults{{
-    {{25,25,39,0,50,8,86,36,9,19,0,20,75,50}},
-    {{25,25,39,0,50,8,86,36,9,19,25,22,5,78}},
-    {{25,25,39,0,50,8,86,36,9,19,75,18,12,0}},
-    {{25,25,39,0,50,8,86,36,9,19,0,50,40,0}},
+inline constexpr std::array<const char*,4> kVariationNames{{"Medium Phase","Bright Phase","Deep Phase","Fast Phase"}};
+inline constexpr std::array<std::array<int,15>,4> kVariationDefaults{{
+    {{25,25,39,0,50,8,86,36,9,19,0,20,75,50,99}},
+    {{25,25,39,0,50,8,86,36,9,19,25,22,5,78,99}},
+    {{25,25,39,0,50,8,86,36,9,19,75,18,12,0,99}},
+    {{25,25,39,0,50,8,86,36,9,19,0,50,40,0,99}},
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];
