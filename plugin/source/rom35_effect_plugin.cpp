@@ -28,8 +28,16 @@ constexpr ParamID kInputRoute=kMappedBase+static_cast<ParamID>(kMappings.size())
 constexpr ParamID kVariation=kInputRoute+1;
 constexpr int32 kCount=static_cast<int32>(kVariation+1);
 constexpr std::array<std::uint8_t,3> kInputPorts{{0,2,3}};
+#if defined(TROLLFX_ROM35_TABLE_REVISION)
+constexpr int32 kStateMagic=0x52333534;
+#else
 constexpr int32 kStateMagic=0x52333533; // R353
+#endif
+#if defined(TROLLFX_ROM35_TABLE_REVISION)
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2735,0x35C1A704);
+#else
 const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2735,0x35C1A703);
+#endif
 
 class Rom35Effect final : public SingleComponentEffect {
 public:
@@ -213,7 +221,12 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
+#if defined(TROLLFX_ROM35_TABLE_REVISION)
+        kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.4",0,
+        Steinberg::Vst::PlugType::kFx,"0.4.0",kVstVersionString,
+#else
         kVstAudioEffectClass,"TROLLfx ASR-10 ROM35 V0.3 Preview",0,
         Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,
+#endif
         Rom35Effect::createInstance)
 END_FACTORY
