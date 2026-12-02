@@ -7,7 +7,7 @@ Captured from the original OS 3.53 firmware in OpenASR on 2026-12-02. This note 
 - The effect task enters the ROM09 routine at `FFF9F408` with return PC `00781C`.
 - The caller path is the OS effect task at `007818` (`JSR $71E6`). Its helper loads the program data pointer into `A5`, sets `A4` to `001488`, then dispatches through the effect entry at `00721E` (`JMP (A1,D0.w)`). The ROM09 update returns to `00781C`.
 - The routine emits the ordered group `GPR 6C, 6A, 69, 03, 96` through the common host writer at `FFF97792` (which calls `FFF97694`).
-- At the selected ROM09 rate of 29,761.895 DSP frames/s, 1,281 successive five-write groups were observed. The median start-to-start interval was 192,040 CPU cycles / 357 DSP frames. Ordinary intervals were 187,808–215,588 cycles / 349–401 frames; one 1,643,360-cycle / 3,140-frame gap occurred during the capture. The median corresponds to about 12 ms.
+- At the selected ROM09 rate of 29,761.895 DSP frames/s, 1,282 successive five-write groups (1,281 intervals) were observed. The median start-to-start interval was 192,040 CPU cycles / 357 DSP frames. Ordinary intervals were 187,808–215,588 cycles / 349–401 frames; one 1,643,360-cycle / 3,140-frame gap occurred during the capture. The median corresponds to about 12 ms.
 
 ## State update
 
@@ -34,6 +34,8 @@ next_state = clamp(candidate, 0x0104, 0x6000)
 ```
 
 The complementary branch adds the same `step` when the selected target is at or above `4000`; the routine applies the same saved bounds. This describes the observed 68000 branch structure, not a replacement control model.
+
+At this operating point, the selected target word is zero and the step source byte is `32`, producing step `6E`. The capture establishes that this byte drives the step calculation; it does not equate the ROM data byte with the displayed `ROTOR INERTIA` value.
 
 ## Five fixed point outputs
 
