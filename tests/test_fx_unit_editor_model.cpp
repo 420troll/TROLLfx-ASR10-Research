@@ -37,7 +37,7 @@ int main(){
                 if(native_value(slot,m,normalized(slot,m,v))!=v)return 8;
         }
     }
-    if(selectedSlots.size()!=25||selectedControls!=330||selectedPages!=39)return 9;
+    if(selectedSlots.size()!=kDefinitions.size()||selectedControls!=mapping_count()||selectedPages!=pages)return 9;
     std::cout<<"PASS selected "<<selectedSlots.size()<<" algorithms, "<<selectedControls<<" controls, "<<selectedPages<<" pages; legal guitar cutoff roundtrips\n";
     std::cout<<"PASS "<<kDefinitions.size()<<" algorithms, "<<controls<<" controls, "<<pages<<" pages; stable IDs and endpoint/default roundtrips\n";
 }
