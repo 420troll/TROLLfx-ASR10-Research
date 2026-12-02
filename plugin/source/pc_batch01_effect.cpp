@@ -141,10 +141,11 @@ public:
         }
 #if defined(TROLLFX_PC_EXPERIMENTAL10)
         if constexpr(kInputPorts.size()>1)route->appendString(STR16("All inputs (split)"));
+        if constexpr(generated_factory_mapping::kDefaultSplit)route->setNormalized(1.0);
 #endif
         parameters.addParameter(route);
         }
-        auto* variation=new StringListParameter(STR16("Var"),kVariation,nullptr,
+        auto* variation=new StringListParameter(STR16("Variation"),kVariation,nullptr,
             ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
         for(const auto* name:generated_factory_mapping::kVariationNames) {
             String128 label{}; UString(label,128).fromAscii(name); variation->appendString(label);
