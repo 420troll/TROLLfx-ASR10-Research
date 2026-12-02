@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -17,9 +18,24 @@ def main():
     rows=parse_index(args.provider_index)
     if [r["slot"] for r in rows]!=list(range(1,51)):
         raise ValueError("Expected exactly ROM01–50 in slot order")
+    manifest=ROOT/"include"/"trollfx"/"fx_unit_collection_slots.inc"
+    selected=[]
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        line=line.strip()
+        if not line or line.startswith("//"):
+            continue
+        match=re.fullmatch(r'TROLLFX_COLLECTION_SLOT\((\d+),\s*("[^"]*")\)',line)
+        if not match:
+            raise ValueError(f"Malformed collection manifest: {line}")
+        selected.append((int(match[1]),json.loads(match[2])))
+    ids=[slot for slot,_ in selected]
+    if len(ids)!=25 or ids!=sorted(set(ids)) or any(not 1<=slot<=50 for slot in ids):
+        raise ValueError("Expected 25 unique ascending ROM slots")
     identities=[]
-    for r in rows:
-        slot=r["slot"]
+    for slot,name in selected:
+        r=rows[slot-1]
+        if r["name"]!=name:
+            raise ValueError(f"ROM{slot:02d}: expected {name!r}, got {r['name']!r}")
         if not math.isfinite(r["rate_hz"]) or not 8000<=r["rate_hz"]<=96000 or not 1<=r["active_words"]<=160:
             raise ValueError(f"ROM{slot:02d}: unsupported identity")
         if r["input_port"]==r["output_port"]:
@@ -30,7 +46,7 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/"FxUnitCollectionIdentities.hpp").write_text(
         '#pragma once\n#include "FactoryPackageProvider.h"\n#include <array>\n'
-        'inline const std::array<FactoryEffectIdentity,50> kCollectionIdentities{{\n'+
+        f'inline const std::array<FactoryEffectIdentity,{len(selected)}> kCollectionIdentities{{{{\n'+
         ",\n".join(identities)+'\n}};\n',encoding="utf-8")
 if __name__=="__main__":
     main()
