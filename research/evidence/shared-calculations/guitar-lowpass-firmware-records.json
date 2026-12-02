@@ -359,7 +359,7 @@
       },
       {
         "record_index": 7,
-        "nominal_cutoff_hz": 5500,
+        "nominal_cutoff_hz": 6000,
         "address": "0xfb62dc",
         "header_word": "0x0008",
         "record_bytes_hex": "0008a00e765fa21cecbea10ced33a319da67a4efbd2aa5f63162b6166957b71619cf",
@@ -409,7 +409,7 @@
       },
       {
         "record_index": 8,
-        "nominal_cutoff_hz": 6000,
+        "nominal_cutoff_hz": 8000,
         "address": "0xfb62fe",
         "header_word": "0x0008",
         "record_bytes_hex": "0008a0138d0aa2271a14a110d3f8a321a7f0a4fb53bba503c8ccb6f6781bb7f8e753",
@@ -459,7 +459,7 @@
       },
       {
         "record_index": 9,
-        "nominal_cutoff_hz": 6500,
+        "nominal_cutoff_hz": 15000,
         "address": "0xfb6320",
         "header_word": "0x0008",
         "record_bytes_hex": "0008a0000000a23fffffa1000000a33fffffa4000000a5000000b6000000b7000000",
@@ -505,10 +505,31 @@
             "coefficient24": "0x000000"
           }
         ],
-        "all_zero_coefficients": false
+        "all_zero_coefficients": false,
+        "filter_behavior": "pass-through configuration: A0=0, A1=0, A2=0x3fffff, A3=0x3fffff; remaining writes zero"
       }
     ],
-    "direct_read_sha256": "17c82f0de704207d8da65fe2d7bc2f92e22a0355d9be408b360af725583055cd"
+    "direct_read_sha256": "17c82f0de704207d8da65fe2d7bc2f92e22a0355d9be408b360af725583055cd",
+    "record_index_interpretation": {
+      "status": "corrected by display-driven ROM30 trace",
+      "legal_display_hz_by_record_index": [
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        6000,
+        8000,
+        15000
+      ],
+      "record9_note": "Earlier prose described record 9 as all-zero. Corrected: it is a nonzero pass-through record and is selected at the 15.0 kHz display endpoint.",
+      "record_pointer_formula": "0xFB61EE + 34 * record_index",
+      "max_display_hz": 15000,
+      "max_record_index": 9,
+      "max_record_pointer": "0xFB6320"
+    }
   },
   "observed_bindings": [
     {

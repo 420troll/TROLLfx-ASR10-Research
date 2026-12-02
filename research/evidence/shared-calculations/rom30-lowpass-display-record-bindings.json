@@ -1,0 +1,130 @@
+{
+  "schema": "asr10-guitar-lowpass-display-record-bindings-v1",
+  "effect": {
+    "rom": 30,
+    "name": "GUITAR AMP3",
+    "control": "LOW PASS FC"
+  },
+  "result": "complete legal display-to-record binding recovered",
+  "legal_display_hz": [
+    {
+      "display": "2.0",
+      "hz": 2000,
+      "record_index": 0,
+      "record_pointer": "0xFB61EE"
+    },
+    {
+      "display": "2.5",
+      "hz": 2500,
+      "record_index": 1,
+      "record_pointer": "0xFB6210"
+    },
+    {
+      "display": "3.0",
+      "hz": 3000,
+      "record_index": 2,
+      "record_pointer": "0xFB6232"
+    },
+    {
+      "display": "3.5",
+      "hz": 3500,
+      "record_index": 3,
+      "record_pointer": "0xFB6254"
+    },
+    {
+      "display": "4.0",
+      "hz": 4000,
+      "record_index": 4,
+      "record_pointer": "0xFB6276"
+    },
+    {
+      "display": "4.5",
+      "hz": 4500,
+      "record_index": 5,
+      "record_pointer": "0xFB6298"
+    },
+    {
+      "display": "5.0",
+      "hz": 5000,
+      "record_index": 6,
+      "record_pointer": "0xFB62BA"
+    },
+    {
+      "display": "6.0",
+      "hz": 6000,
+      "record_index": 7,
+      "record_pointer": "0xFB62DC"
+    },
+    {
+      "display": "8.0",
+      "hz": 8000,
+      "record_index": 8,
+      "record_pointer": "0xFB62FE"
+    },
+    {
+      "display": "15.0",
+      "hz": 15000,
+      "record_index": 9,
+      "record_pointer": "0xFB6320"
+    }
+  ],
+  "record_table": {
+    "base": "0xFB61EE",
+    "stride_bytes": 34,
+    "entry_count": 10,
+    "record9_pointer": "0xFB6320",
+    "maximum_setting": "15.0 kHz"
+  },
+  "observations": [
+    {
+      "capture": "private ROM30 LOW PASS FC downward trace",
+      "steps": [
+        "6.0->5.0",
+        "5.0->4.5",
+        "4.5->4.0",
+        "4.0->3.5",
+        "3.5->3.0",
+        "3.0->2.5",
+        "2.5->2.0"
+      ],
+      "register_write_groups": "each settled target writes the matching eight-register record; identities and ordering match the shared table."
+    },
+    {
+      "capture": "private ROM30 LOW PASS FC upward/reverse trace",
+      "steps": [
+        "6.0->8.0",
+        "8.0->15.0",
+        "15.0->8.0",
+        "8.0->6.0"
+      ],
+      "register_write_groups": "8.0 writes record 8; 15.0 writes record 9; reverse steps restore the matching groups."
+    }
+  ],
+  "record9": {
+    "pointer": "0xFB6320",
+    "usable": true,
+    "behavior": "pass-through",
+    "nonzero_coefficients": {
+      "0xA2": "0x3FFFFF",
+      "0xA3": "0x3FFFFF"
+    },
+    "zero_coefficients": [
+      "0xA0",
+      "0xA1",
+      "0xA4",
+      "0xA5",
+      "0xB6",
+      "0xB7"
+    ]
+  },
+  "interpretation": "Each table record consists of the 0x0008 header followed by eight ordered GPR/value writes. The record pointer is computed from the observed table base and fixed stride; the selected record was identified by matching its entire ordered write group.",
+  "provenance": {
+    "prior_commit": "27fe518",
+    "additional_method": "headless OS 3.53 emulator; display-gated reversible panel up/down edits; ESPHOST GPR commit logging",
+    "private_capture_locations": [
+      "/home/gamer/research/private-results/asr10-rom30-lp-8k-next/probe-corrected.log",
+      "/home/gamer/research/private-results/asr10-rom30-lp-8k-next/probe-full-lower-table.log"
+    ],
+    "raw_captures_published": false
+  }
+}
