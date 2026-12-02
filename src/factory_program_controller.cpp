@@ -1,6 +1,7 @@
 #include "trollfx/factory_program_controller.hpp"
 
 #include "trollfx/stereo_insert_adapter.hpp"
+#include "trollfx/es5510_hall_v02_maps.hpp"
 
 #include <algorithm>
 #include <array>
@@ -40,6 +41,9 @@ struct FactoryProgramController::Impl {
     std::size_t pending_parameter = 0;
     std::int32_t pending_value = 0;
     std::uint64_t pending_generation = 0;
+    bool hall_compatibility = false;
+    bool hall_lfd_reapply = false;
+    std::uint8_t hall_lfd_high = 8;
 
     Impl(const FactoryMappedParameter* definitions, std::size_t count,
          const std::uint8_t* serial_ports = nullptr, std::size_t bus_count = 0)
@@ -123,6 +127,8 @@ struct FactoryProgramController::Impl {
         write_pending = false;
         pending_generation = 0;
         next_parameter = 0;
+        hall_lfd_reapply = false;
+        hall_lfd_high = 8;
         for (std::size_t i = 0; i < mapping_count; ++i)
             parameters[i].applied = mappings[i].default_value;
     }
@@ -134,11 +140,53 @@ struct FactoryProgramController::Impl {
             write_pending = false;
         }
         if (write_pending || status.parameter_writes_pending != 0) return;
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
+        if (hall_compatibility) {
+            if (!status.initialization_schedule_complete) return;
+            const auto state = runtime.getStatus();
+            const auto di = find_mapping("decay"), li = find_mapping("lf");
+            if (state.hall_decay_step_available && di < mapping_count && li < mapping_count) {
+                const int decay = parameters[di].target.load(std::memory_order_acquire);
+                const int lf = parameters[li].target.load(std::memory_order_acquire);
+                if (decay != state.hall_decay_display_value) {
+                    // Use the original direction-sensitive raw editor path, including
+                    // duplicate display codes, rather than reverse-guessing a raw code.
+                    if (runtime.setHallDecayDisplayValue(decay,status.processed_dsp_frames)) {
+                        write_pending=true;pending_parameter=di;pending_value=decay;
+                        pending_generation=runtime.getRealtimeStatus().parameter_write_generation;
+                        hall_lfd_reapply=true;
+                    }
+                    return;
+                }
+                parameters[di].applied=decay;
+                if (lf != parameters[li].applied || hall_lfd_reapply) {
+                    const auto row=std::size_t(lf+99);
+                    const auto high=lf==parameters[li].applied ? hall_lfd_high :
+                        (lf>parameters[li].applied ? hall_v02_maps::kLfdHighUp[row] :
+                                                      hall_v02_maps::kLfdHighDown[row]);
+                    const ParameterPoint::RegisterWrite w{0x5b,
+                        ((std::uint32_t(high)&0xffu)<<16)|state.hall_decay_raw_code};
+                    if (runtime.setRegisterGroup(&w,1,status.processed_dsp_frames)) {
+                        write_pending=true;pending_parameter=li;pending_value=lf;
+                        pending_generation=runtime.getRealtimeStatus().parameter_write_generation;
+                        hall_lfd_high=std::uint8_t(high);
+                        hall_lfd_reapply=false;
+                    }
+                    return;
+                }
+            } else {
+                // An unfamiliar checkpoint must not freeze every other parameter.
+                // Keep the pre-existing generic mapping fallback for this package.
+                hall_compatibility=false;
+            }
+        }
+#endif
         for (std::size_t offset = 0; offset < mapping_count; ++offset) {
             const auto i = (next_parameter + offset) % mapping_count;
             const auto target = parameters[i].target.load(std::memory_order_acquire);
             if (target == parameters[i].applied) continue;
             const auto& mapping = mappings[i];
+            if (hall_compatibility && (mapping.id=="decay" || mapping.id=="lf")) continue;
             const ParameterPoint::RegisterWrite* writes = nullptr;
             std::size_t write_count = 0;
             std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
@@ -187,8 +235,36 @@ FactoryProgramController::~FactoryProgramController() = default;
 FactoryProgramController::FactoryProgramController(FactoryProgramController&&) noexcept = default;
 FactoryProgramController& FactoryProgramController::operator=(FactoryProgramController&&) noexcept = default;
 
+bool FactoryProgramController::prepareHallCompatibility(const ValidatedEffectPackage& package,
+                                                         double host_rate_hz) {
+#if TROLLFX_ENABLE_HALL_DECAY_COMPAT
+    auto& s = *impl_;
+    s.hall_compatibility=false;
+    if (package.descriptor.slot!=1 || package.descriptor.factory_variation!=1 ||
+        !std::isfinite(host_rate_hz) || host_rate_hz<8000.0 || host_rate_hz>192000.0 ||
+        s.find_mapping("decay")>=s.mapping_count || s.find_mapping("lf")>=s.mapping_count ||
+        !s.valid_mappings() || !s.runtime.loadEffect(package,RateMode::Experimental48000)) {
+        s.ready.store(false,std::memory_order_release);return false;
+    }
+    s.host_rate_hz=host_rate_hz;
+    s.latency_frames=static_cast<std::uint32_t>(std::ceil(host_rate_hz/48000.0)+1.0);
+    if(s.latency_frames>=s.dry_delay[0].size()){
+        s.ready.store(false,std::memory_order_release);return false;
+    }
+    for(auto& channel:s.dry_delay)channel.fill(0.0f);
+    s.dry_position=0;
+    s.reset_mapping_state();
+    s.hall_compatibility=true;
+    s.ready.store(true,std::memory_order_release);
+    return true;
+#else
+    return prepare(package,host_rate_hz);
+#endif
+}
+
 bool FactoryProgramController::prepare(const ValidatedEffectPackage& package, double host_rate_hz) {
     auto& s = *impl_;
+    s.hall_compatibility=false;
     if (!std::isfinite(host_rate_hz) || host_rate_hz < 8000.0 || host_rate_hz > 192000.0 ||
         !s.valid_mappings() ||
         !s.runtime.loadEffect(package, RateMode::FactoryReference)) {
@@ -213,6 +289,7 @@ bool FactoryProgramController::prepare(
     const ValidatedEffectPackage& package,
     std::shared_ptr<const es5510_capture::State> checkpoint, double host_rate_hz) {
     auto& s = *impl_;
+    s.hall_compatibility=false;
     if (!std::isfinite(host_rate_hz) || host_rate_hz < 8000.0 || host_rate_hz > 192000.0 ||
         !s.valid_mappings() ||
         !s.runtime.loadEffect(package, std::move(checkpoint), RateMode::FactoryReference)) {
