@@ -1,7 +1,7 @@
 # ROM-07 PHASER+REVERB evidence
 
-Variation 1 PHASE RATE is recovered across all documented values 0–99. Selector 0x0B calls 0xFFF97A4E, reads the 100-word table at 0xFFF856D6, and writes the zero-extended word to GPR 0x8E. The full ordered table is in `coefficient-calculations.json`.
+Variation 1 isolated full-OS input probes now confirm audible paths from SER0/BUS1, SER2/BUS2 and SER3/BUS3 to the SER1 stereo output. SER3 is dry and preserves left/right ordering; SER0 and SER2 are processed stereo paths with tails. See [`routing.json`](routing.json) for the derived sine and impulse measurements, method and confidence.
 
-Variations 2–4 operation-stream destinations, initialization, routing and program identity have not been checked. Other controls remain point-mapped or unresolved. See `source-index.json` and `MASTER_INDEX.json`.
+The validated factory package manifest enables serial input port 2 and output port 1 only. That input assignment omits SER0/BUS1, which carries the modulation path, explaining the missing modulation in the current package configuration. It also omits the separately observed SER3 dry path.
 
-Existing one-step transaction evidence, when available, is in `control-transactions.json`. These are observed points with event-correlation caveats, not full-range mappings.
+Only variation 1 has been measured. Other variations, exact bus mix coefficients and simultaneous input summation remain unresolved. Parameter calculations and prior findings are in the other files in this directory.

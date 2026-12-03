@@ -1,16 +1,67 @@
 {
-  "schema": "asr10-routing-v1",
-  "effect": {
-    "slot": 7,
-    "name": "PHASER+REVRB"
+  "schema": "asr10-routing-probe-v1",
+  "effect": {"slot": 7, "name": "PHASER+REVRB"},
+  "status": "variation-1 isolated full-OS routing confirmed; variation comparison pending",
+  "serial_mapping": {
+    "SER0": "BUS1 / phaser modulation path",
+    "SER1": "stereo output pair",
+    "SER2": "BUS2 / reverb path",
+    "SER3": "BUS3 / dry path"
   },
-  "status": "unresolved; program catalog identity is not routing evidence",
-  "physical_input_serial_pairs": null,
-  "output_serial_pairs": null,
-  "signal_flow": null,
-  "variation_differences": null,
-  "source_evidence": [
-    "docs/ASR10_ROM_EFFECT_CATALOG.json"
+  "probe_method": {
+    "execution": "Original ASR-10 OS and effect task running in OpenASR; DSP program is the factory ROM07 program.",
+    "selection": "Factory slot ROM07, variation 1.",
+    "input_isolation": "For each probe, one physical serial pair was driven and all other serial inputs were explicitly written as zero on every frame.",
+    "tone": "440 Hz, 0.25 full-scale duplicated to both lanes; output measured at 48 kHz.",
+    "impulse": "Single 0.25 full-scale impulse, separately on left and right lane; output measured at 48 kHz.",
+    "capture_window": "Sine statistics use a 3.75 s stable window after variation 1 selection. Impulse event is at 40.700 s in these host captures.",
+    "private_capture_policy": "Raw firmware, DSP program words, memory dumps and WAV/log captures remain local. This file contains derived measurements only."
+  },
+  "measured_paths": [
+    {
+      "input": "SER0 / BUS1",
+      "output": "SER1 stereo",
+      "classification": "processed stereo modulation path with a decaying tail",
+      "sine_440_hz": {"left_rms": 4557, "right_rms": 4376, "left_coherent_amplitude": 5571, "right_coherent_amplitude": 5318, "peak": 10418},
+      "impulse_observation": "Both output channels respond to either one-sided input; left/right responses are not identical. Decaying output remains measurable through at least 1 s.",
+      "confidence": "high for audible path and processing; medium for naming the specific algorithm from audio alone"
+    },
+    {
+      "input": "SER2 / BUS2",
+      "output": "SER1 stereo",
+      "classification": "processed stereo reverb path with cross-channel tail",
+      "sine_440_hz": {"left_rms": 6067, "right_rms": 5788, "left_coherent_amplitude": 8579, "right_coherent_amplitude": 8184, "peak": 8742},
+      "impulse_observation": "An impulse initially exits primarily on the corresponding output side; both sides then contain a decaying tail. A left-only impulse's first 5 ms output RMS was 24.1 left / 0.0 right; the 5–10 ms window was 12.2 / 15.8. A right-only impulse's first 5 ms RMS was 23.8 / 1.9.",
+      "confidence": "high for audible path and stereo tail; medium for reverb classification"
+    },
+    {
+      "input": "SER3 / BUS3",
+      "output": "SER1 stereo",
+      "classification": "dry stereo passthrough",
+      "sine_440_hz": {"left_rms": 5790, "right_rms": 5790, "left_coherent_amplitude": 8188, "right_coherent_amplitude": 8188, "peak": 8189},
+      "impulse_observation": "A left-only impulse appears only on output-left and a right-only impulse only on output-right; no tail above the capture noise floor.",
+      "confidence": "high"
+    },
+    {
+      "input": "SER1",
+      "output": "SER1 stereo",
+      "classification": "no observable input-to-output path in this probe",
+      "sine_440_hz": {"left_rms": 0, "right_rms": 0, "peak": 0},
+      "confidence": "high for this selected effect/configuration"
+    }
   ],
-  "next_probe": "Use existing isolated physical input capture and per-variation initialization traces before asserting bus routing."
+  "topology_findings": {
+    "stereo_channel_order": "Confirmed left-to-left and right-to-right at the dry SER3 path. Processed buses can produce energy on both output sides.",
+    "output_serial_pair": "SER1 left/right.",
+    "input_summation": "Not quantified. The isolated-input probes establish individual paths, not the simultaneous bus mix law or coefficient values.",
+    "bus_mix_calculation": "Not yet recovered numerically.",
+    "factory_package_route": {"configured_input_ports": [2], "configured_output_ports": [1], "host_serial": "0x48"},
+    "package_routing_assessment": "The factory package input assignment enables SER2 only and therefore excludes the independently audible SER0/BUS1 modulation path. This is sufficient to explain why modulation is missing under that input configuration; SER3 dry is also not enabled.",
+    "variation_differences": "Unknown; this capture covers variation 1 only."
+  },
+  "evidence": [
+    "OpenASR audio pump source: https://github.com/peroberg/OpenASR/blob/master/src/mame/ensoniq/asr10_boot.cpp#L824-L842 (physical bus/serial mapping)",
+    "Private full-OS isolated sine and left/right impulse captures; derived measurements recorded above.",
+    "Validated ROM07 factory package manifest reports configured_input_ports=[2], configured_output_ports=[1]."
+  ]
 }

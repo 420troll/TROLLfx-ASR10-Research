@@ -1,0 +1,652 @@
+{
+  "schema": "asr10-serial-routing-matrix-v1",
+  "purpose": "Incremental per-effect evidence matrix. Null fields mean no effect-specific probe has established the value.",
+  "platform_bus_serial_mapping": {
+    "BUS1": "SER0",
+    "BUS2": "SER2",
+    "BUS3": "SER3",
+    "stereo_output": "SER1"
+  },
+  "platform_mapping_source": "https://github.com/peroberg/OpenASR/blob/master/src/mame/ensoniq/asr10_boot.cpp#L824-L842",
+  "platform_mapping_scope": "Known from audio-pump source and established listening evidence; cross-effect consistency remains under investigation.",
+  "entries": [
+    {
+      "rom": 1,
+      "name": "HALL REVERB",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 2,
+      "name": "44KHZ REVERB",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 3,
+      "name": "ROOM REVERB",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 4,
+      "name": "DUAL DELAYS",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 5,
+      "name": "44KHZ DELAYS",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 6,
+      "name": "CHORUS+REVRB",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 7,
+      "name": "PHASER+REVRB",
+      "serial_input_assignments": {
+        "observed": [
+          0,
+          2,
+          3
+        ],
+        "excluded_or_no_path": [
+          1
+        ]
+      },
+      "serial_output_assignments": {
+        "observed": [
+          1
+        ]
+      },
+      "processing_by_bus": {
+        "SER0": "modulation path (phaser)",
+        "SER2": "reverb path",
+        "SER3": "dry passthrough"
+      },
+      "mixing_topology": "isolated paths observed; simultaneous summation not measured",
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "variation 1 isolated input probe complete",
+      "supporting_evidence": [
+        "research/evidence/rom07/routing.json"
+      ]
+    },
+    {
+      "rom": 8,
+      "name": "FLANGER+REV",
+      "serial_input_assignments": {
+        "observed": [
+          0,
+          2,
+          3
+        ],
+        "excluded_or_no_path": [
+          1
+        ]
+      },
+      "serial_output_assignments": {
+        "observed": [
+          1
+        ]
+      },
+      "processing_by_bus": {
+        "SER0": "modulation path (flanger)",
+        "SER2": "reverb path",
+        "SER3": "dry passthrough"
+      },
+      "mixing_topology": "isolated paths observed; simultaneous summation not measured",
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "variation 1 isolated input probe complete",
+      "supporting_evidence": [
+        "research/evidence/rom08/routing.json"
+      ]
+    },
+    {
+      "rom": 9,
+      "name": "ROT.SPKR+REV",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 10,
+      "name": "CHOR+REV+DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 11,
+      "name": "CMP+DIST+REV",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 12,
+      "name": "DIST+CHO+REV",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 13,
+      "name": "WAH+DIST+REV",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 14,
+      "name": "SMALL ROOM",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 15,
+      "name": "LARGE ROOM",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 16,
+      "name": "HALL REVERB2",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 17,
+      "name": "SMALL PLATE",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 18,
+      "name": "LARGE PLATE",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 19,
+      "name": "REVRSE REVRB",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 20,
+      "name": "REVRSE REVB2",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 21,
+      "name": "GATED REVERB",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 22,
+      "name": "NLIN REVRB 1",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 23,
+      "name": "NLIN REVRB 2",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 24,
+      "name": "NLIN REVRB 3",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 25,
+      "name": "MULTITAP DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 26,
+      "name": "EQ+DELAY LFO",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 27,
+      "name": "VCF+DISTORT",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 28,
+      "name": "GUITAR AMP1",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 29,
+      "name": "GUITAR AMP2",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 30,
+      "name": "GUITAR AMP3",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 31,
+      "name": "SPKR CABINET",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 32,
+      "name": "TUNABLE SPKR",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 33,
+      "name": "EQ+CHOR+DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 34,
+      "name": "EQ+VIBR+DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 35,
+      "name": "EQ+FLNGR+DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 36,
+      "name": "EQ+TREM+DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 37,
+      "name": "PHASER+DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 38,
+      "name": "8-VOICE CHOR",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 39,
+      "name": "PITCH SHIFT",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 40,
+      "name": "PITCH+DDL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 41,
+      "name": "FAST PITCHSH",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 42,
+      "name": "EQ+CMPRESSOR",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 43,
+      "name": "EXPANDER",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 44,
+      "name": "KEYED EXPNDR",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 45,
+      "name": "INVRS EXPNDR",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 46,
+      "name": "DE-ESSER",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 47,
+      "name": "DUCKER",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 48,
+      "name": "RUMBLE FILTR",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 49,
+      "name": "PARAM EQ",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    },
+    {
+      "rom": 50,
+      "name": "VAN DER POL",
+      "serial_input_assignments": null,
+      "serial_output_assignments": null,
+      "processing_by_bus": null,
+      "mixing_topology": null,
+      "recommended_default_stereo_insert_input": null,
+      "variation_differences": "not yet compared",
+      "status": "not probed",
+      "supporting_evidence": []
+    }
+  ]
+}
