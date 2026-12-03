@@ -120,6 +120,14 @@ struct FactoryRuntime::Impl {
     unsigned rotor_fast=96,rotor_slow=1,rotor_inertia=50;
     bool rotor_fast_selected=false;
     cpu_background::FeedbackCallback feedback_callback{};
+    cpu_background::Rom12Smoothing rom12_smoothing{};
+    cpu_background::NominalClock rom12_clock{};
+    bool rom12_active=false, rom12_pending=false;
+    std::uint32_t rom12_target_word=0;
+    bool supports_rom12_smoothing() const noexcept {
+        return generic && descriptor.slot==12 && descriptor.factory_variation==1 &&
+            mode==RateMode::FactoryReference && std::abs(dsp_rate-29761.895)<0.01;
+    }
     bool feedback_adoption_attempted=false;
     bool feedback_target_pending=false;
     std::uint32_t feedback_pending_word=0;
@@ -236,6 +244,7 @@ struct FactoryRuntime::Impl {
 
     void clear_stream_state() noexcept {
         rotor_callback={};rotor_enabled=false;rotor_adoption_attempted=false;
+        rom12_active=false;rom12_pending=false;
         feedback_callback.reset();
         feedback_adoption_attempted=false;
         feedback_target_pending=false;
@@ -410,7 +419,11 @@ struct FactoryRuntime::Impl {
             const bool feedback_edit=event.feedback_target && !event.firmware_write &&
                 supports_feedback_callback() && event.index==0x86 &&
                 (event.value&0xffffu)==0;
-            if(feedback_edit && (!feedback_adoption_attempted||feedback_callback.active)){
+            const bool cutoff_edit=event.parameter_write && !event.firmware_write &&
+                supports_rom12_smoothing() && event.index==0x85 && event.value<=0x7fffffu;
+            if(cutoff_edit){
+                rom12_target_word=event.value;rom12_pending=true;
+            } else if(feedback_edit && (!feedback_adoption_attempted||feedback_callback.active)){
                 feedback_pending_word=event.value;
                 feedback_target_pending=true;
             } else {
@@ -456,6 +469,27 @@ struct FactoryRuntime::Impl {
             if(feedback_callback.tick(dsp_frames,write)){
                 simulator_trace_write(descriptor.slot,dsp_frames,write.gpr,write.value24);
                 host_write_gpr(dsp,write.gpr,write.value24);
+            }
+        }
+        if(supports_rom12_smoothing() && pending_firmware_writes==0 &&
+           dsp_frames>=initialization_complete_frame){
+            if(!rom12_active){
+                const auto initial=dsp.register_value(0x85);
+                if(initial<=0x7fffffu){
+                    rom12_smoothing.current=static_cast<std::int32_t>(initial);
+                    if(!rom12_pending)rom12_target_word=initial;
+                    rom12_clock.reset(dsp_frames);rom12_active=true;
+                }else if(rom12_pending){
+                    host_write_gpr(dsp,0x85,rom12_target_word);rom12_pending=false;
+                }
+            }
+            if(rom12_active && rom12_clock.due(dsp_frames)){
+                cpu_background::Write w{};
+                if(rom12_smoothing.update(static_cast<std::int32_t>(rom12_target_word),w)){
+                    simulator_trace_write(descriptor.slot,dsp_frames,w.gpr,w.value24);
+                    host_write_gpr(dsp,w.gpr,w.value24);
+                }
+                rom12_pending=false;
             }
         }
         if(rotor_enabled && generic && descriptor.slot==9 && descriptor.factory_variation==1 &&
@@ -649,6 +683,7 @@ bool FactoryRuntime::setProcessingRate(RateMode mode) {
     if (!s.loaded) { s.set_error(StatusCode::Empty, "no effect is loaded"); return false; }
     if(s.mode!=mode){
         s.rotor_callback={};s.rotor_adoption_attempted=false;
+        s.rom12_active=false;s.rom12_pending=false;
         s.feedback_callback.reset();
         s.feedback_adoption_attempted=false;
         s.feedback_target_pending=false;
