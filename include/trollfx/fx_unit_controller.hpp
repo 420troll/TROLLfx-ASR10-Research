@@ -49,8 +49,8 @@ public:
         const auto route = policy == InputPolicy::EffectDefault ? insert_route(d.slot) :
             (policy == InputPolicy::FactoryInput ? InsertRoute::PackageSingle : InsertRoute::LegacySplit);
         if(hall||route==InsertRoute::PackageSingle)ports[count++]=d.routing.input_port;
-        else if(route==InsertRoute::Bus1VerifiedV1) {
-            // Original OS isolated routing confirmed in all four ROM07/08 variations.
+        else if(route==InsertRoute::Bus1Verified) {
+            // Primary processing path measured in original OS; ROM07/08 all variations, others VAR1.
             // Reject incompatible packages rather than writing to an output lane.
             if(d.routing.output_port!=kMainOutputSerial ||
                (d.routing.host_serial_mode & (1u<<(kBus1Serial+2))))
