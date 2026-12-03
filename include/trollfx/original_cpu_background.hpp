@@ -42,10 +42,21 @@ struct Slew {
 };
 struct Rotor {
     std::int32_t state = 0x0104; // captured lower bound, not a universal initial state
-    constexpr void tick(std::uint16_t target_word, std::uint8_t inertia_byte) noexcept {
+    // Raw speed bounds are high bytes of original stacked words.
+    // Their low bytes are not universally established: callers must provide
+    // observed complete words, never infer a constant low byte.
+    constexpr bool tick_bounded(std::uint16_t target_word, std::uint8_t inertia_byte,
+                                std::uint16_t bound_a, std::uint16_t bound_b) noexcept {
+        const auto lo = std::min(bound_a, bound_b);
+        const auto hi = std::max(bound_a, bound_b);
+        if (hi > 0x7fffu) return false; // outside recovered signed-positive state domain
         const auto step = (0xa0u - static_cast<unsigned>(inertia_byte)) & 255u;
         state = clamp32(state + (target_word >= 0x4000 ? static_cast<int>(step) :
-                                 -static_cast<int>(step)), 0x0104, 0x6000);
+                                 -static_cast<int>(step)), lo, hi);
+        return true;
+    }
+    constexpr void tick(std::uint16_t target_word, std::uint8_t inertia_byte) noexcept {
+        (void)tick_bounded(target_word, inertia_byte, 0x0104, 0x6000);
     }
     constexpr std::array<Write,5> coefficients() const noexcept {
         return {{{0x6c,word24(asr(2LL * 0x3cf0 * state,16) + 0x310)},
@@ -149,6 +160,17 @@ constexpr bool verify_rotor_vectors() noexcept {
     for(unsigned i=0;i<5;++i) if(a[i].value24!=av[i]||b[i].value24!=bv[i]) return false;
     return true;
 }
+constexpr bool verify_rotor_bound_operands() noexcept {
+    Rotor r{0x0704};
+    if (!r.tick_bounded(0x4000, 64, 0x6000, 0x0704) || r.state != 0x0764) return false;
+    if (!r.tick_bounded(0, 64, 0x0704, 0x6000) || r.state != 0x0704) return false;
+    if (!r.tick_bounded(0, 64, 0x0704, 0x6000) || r.state != 0x0704) return false;
+    r.state = 0x5ff0;
+    if (!r.tick_bounded(0x4000, 50, 0x0104, 0x6000) || r.state != 0x6000) return false;
+    if (r.tick_bounded(0, 50, 0x0104, 0x8000) || r.state != 0x6000) return false;
+    return true;
+}
+static_assert(verify_rotor_bound_operands(),"Rotor explicit bound operands");
 static_assert(verify_rotor_vectors(),"Original rotor vectors");
 static_assert(feedback_target(0,0,0x40)==64,"Original feedback base");
 static_assert(quarter_step(0,0x170000)==0x5c000,"Original ROM12 first update");
