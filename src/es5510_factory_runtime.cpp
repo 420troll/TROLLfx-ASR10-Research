@@ -1,3 +1,4 @@
+#include "trollfx/rom09_rotor_runtime.hpp"
 #include "trollfx/original_cpu_background.hpp"
 #include "trollfx/es5510_factory_runtime.hpp"
 #if TROLLFX_ENABLE_HALL_DECAY_COMPAT
@@ -114,6 +115,10 @@ void host_write_gpr(ES5510& dsp, std::uint8_t index, std::uint32_t value) noexce
 } // namespace
 
 struct FactoryRuntime::Impl {
+    cpu_background::Rom09Runtime rotor_callback{};
+    bool rotor_enabled=false, rotor_adoption_attempted=false;
+    unsigned rotor_fast=96,rotor_slow=1,rotor_inertia=50;
+    bool rotor_fast_selected=false;
     cpu_background::FeedbackCallback feedback_callback{};
     bool feedback_adoption_attempted=false;
     bool feedback_target_pending=false;
@@ -230,6 +235,7 @@ struct FactoryRuntime::Impl {
     }
 
     void clear_stream_state() noexcept {
+        rotor_callback={};rotor_enabled=false;rotor_adoption_attempted=false;
         feedback_callback.reset();
         feedback_adoption_attempted=false;
         feedback_target_pending=false;
@@ -452,6 +458,18 @@ struct FactoryRuntime::Impl {
                 host_write_gpr(dsp,write.gpr,write.value24);
             }
         }
+        if(rotor_enabled && generic && descriptor.slot==9 && descriptor.factory_variation==1 &&
+           mode==RateMode::FactoryReference && std::abs(dsp_rate-29761.895)<0.01 &&
+           pending_firmware_writes==0 && dsp_frames>=initialization_complete_frame){
+            if(!rotor_adoption_attempted){
+                rotor_adoption_attempted=true;
+                const std::array<std::uint32_t,5> words{{dsp.register_value(0x6c),dsp.register_value(0x6a),dsp.register_value(0x69),dsp.register_value(0x03),dsp.register_value(0x96)}};
+                rotor_callback.adopt(words,dsp_frames);
+            }
+            std::array<cpu_background::Write,5> writes{};
+            if(rotor_callback.tick(dsp_frames,rotor_fast,rotor_slow,rotor_inertia,rotor_fast_selected,writes))
+                for(const auto& w:writes){simulator_trace_write(descriptor.slot,dsp_frames,w.gpr,w.value24);host_write_gpr(dsp,w.gpr,w.value24);}
+        }
         // Generic factory programs: emulate silent, disconnected input buses.
         // Preserve the approved Hall/legacy path and every configured output.
         if (generic && descriptor.slot != 1) {
@@ -630,6 +648,7 @@ bool FactoryRuntime::setProcessingRate(RateMode mode) {
     auto& s = *impl_;
     if (!s.loaded) { s.set_error(StatusCode::Empty, "no effect is loaded"); return false; }
     if(s.mode!=mode){
+        s.rotor_callback={};s.rotor_adoption_attempted=false;
         s.feedback_callback.reset();
         s.feedback_adoption_attempted=false;
         s.feedback_target_pending=false;
@@ -669,6 +688,12 @@ bool FactoryRuntime::setRegister(std::uint8_t index, std::uint32_t value, std::u
     s.status.code = StatusCode::Ready;
     s.message = s.status.message = "register event scheduled";
     return true;
+}
+
+bool FactoryRuntime::setRotorOperands(unsigned fast,unsigned slow,unsigned inertia,bool fast_selected) noexcept {
+    auto& s=*impl_;
+    if(!s.loaded||!s.generic||s.descriptor.slot!=9||fast>127||slow>127||inertia>127)return false;
+    s.rotor_fast=fast;s.rotor_slow=slow;s.rotor_inertia=inertia;s.rotor_fast_selected=fast_selected;s.rotor_enabled=true;return true;
 }
 
 bool FactoryRuntime::setRegisterGroup(const ParameterPoint::RegisterWrite* writes,

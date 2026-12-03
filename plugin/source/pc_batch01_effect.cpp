@@ -315,7 +315,10 @@ private:
             const auto id=kMappedBase+static_cast<ParamID>(i);
             const auto normalized=nativeNormalized(m,value);
             setParamNormalized(id,normalized);
-            controller_.setParameter(m.id,value);
+            if(m.rotor_operand && m.original_raw_domain){
+                const int raw=m.rotor_operand==1?96:m.rotor_operand==2?(next==3?7:1):(next==3?64:50);
+                controller_.setRawParameter(m.id,raw);
+            }else controller_.setParameter(m.id,value);
         }
         variation_pending_=true;
     }

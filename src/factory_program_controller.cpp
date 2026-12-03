@@ -105,6 +105,14 @@ struct FactoryProgramController::Impl {
         if (mapping_count && (!mappings || !parameters)) return false;
         for (std::size_t i = 0; i < mapping_count; ++i) {
             const auto& m = mappings[i];
+            if(m.rotor_operand){
+                if(m.rotor_operand>4 || m.id.empty() || m.label.empty() || m.minimum!=0 ||
+                   m.maximum!=(m.rotor_operand==4?1:99) || m.default_value<0 || m.default_value>m.maximum ||
+                   m.encoder || m.transition_encoder || m.coupled_encoder || m.points || m.point_count ||
+                   (m.rotor_operand!=4 && (!m.original_raw_domain || !valid_raw_value(m,factory_value(m)) || original_parameter::display(factory_value(m))!=m.default_value)))return false;
+                for(std::size_t j=i+1;j<mapping_count;++j)if(m.id==mappings[j].id||m.rotor_operand==mappings[j].rotor_operand)return false;
+                continue;
+            }
             const unsigned encoder_count = unsigned(m.encoder != nullptr) +
                 unsigned(m.transition_encoder != nullptr) + unsigned(m.coupled_encoder != nullptr);
             const bool has_encoder = encoder_count != 0;
@@ -165,6 +173,13 @@ struct FactoryProgramController::Impl {
     }
 
     void service_parameter_writes() noexcept {
+        // Snapshot CPU targets before DSP frames. No fake GPR writes.
+        int rotor_values[4]{};unsigned rotor_mask=0;
+        for(std::size_t i=0;i<mapping_count;++i)if(mappings[i].rotor_operand){
+            const unsigned n=mappings[i].rotor_operand-1;
+            rotor_values[n]=parameters[i].target.load(std::memory_order_acquire);rotor_mask|=1u<<n;
+        }
+        if(rotor_mask==15)runtime.setRotorOperands(rotor_values[0],rotor_values[1],rotor_values[2],rotor_values[3]!=0);
         const auto status = runtime.getRealtimeStatus();
         if (write_pending && status.parameter_write_applied_generation >= pending_generation) {
             parameters[pending_parameter].applied = pending_value;
@@ -225,6 +240,7 @@ struct FactoryProgramController::Impl {
             const auto target = parameters[i].target.load(std::memory_order_acquire);
             if (target == parameters[i].applied) continue;
             const auto& mapping = mappings[i];
+            if(mapping.rotor_operand){parameters[i].applied=target;continue;}
             if (hall_compatibility && (mapping.id=="decay" || mapping.id=="lf")) continue;
             const ParameterPoint::RegisterWrite* writes = nullptr;
             std::size_t write_count = 0;

@@ -53,6 +53,8 @@ struct FactoryMappedParameter {
     bool original_raw_domain = false;
     // Raw factory seed; INT32_MIN means no independently established seed.
     std::int32_t factory_raw = INT32_MIN;
+    // ROM09 CPU operands, not direct DSP GPR encoders: 1 fast, 2 slow, 3 inertia, 4 switch.
+    std::uint8_t rotor_operand = 0;
 
 };
 

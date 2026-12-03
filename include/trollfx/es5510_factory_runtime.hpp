@@ -123,6 +123,8 @@ public:
     bool setRegister(std::uint8_t index, std::uint32_t value, std::uint64_t scheduled_frame);
     // Atomically queue one evidence-derived ordered register group. The group
     // shares the bounded parameter-write queue/generation tracking.
+    // Audio-thread only; explicit ROM09 host switch, not original external source selection.
+    bool setRotorOperands(unsigned fast,unsigned slow,unsigned inertia,bool fast_selected) noexcept;
     bool setRegisterGroup(const ParameterPoint::RegisterWrite* writes, std::size_t count,
                           std::uint64_t scheduled_frame, bool feedback_target = false);
     // Directional OS-style step. Does not accept an LCD scalar because LCD
