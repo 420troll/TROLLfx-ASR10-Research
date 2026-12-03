@@ -193,7 +193,8 @@
         }
       },
       "interpretation": "The existing FactoryRuntime and registry host adapter reproduce direct original-core execution exactly over 200000 frames (> one 5.85 s modulation cycle) with Width set to 99. The independent MAME-derived ES5510 model diverges from direct core at the first instruction due to a one-word delay-address difference. This establishes a concrete emulation discrepancy candidate; it does not determine physical hardware behavior."
-    }
+    },
+    "pulse_origin_assessment": "For the observed firmware-driven emulator run, the pulse is explained by the original ROM37 instruction path: the legal Width and Phase Center coefficients cause the signed MAC sum to exceed the negative Q1.23 range during negative LFO extrema, while the positive extrema remain inside range. The near-negative-rail coefficient samples and 5.85 s output pulse agree. This is not a parameter mapping error or missing post-edit CPU coefficient update. FactoryRuntime matches the direct core exactly with the same coefficients. Physical hardware attribution remains conditional on resolving the independent direct-versus-MAME delay-address difference."
   },
   "evidence": {
     "prior_full_signed_center_sweep": "AR DSP Lab signed-parameter-editing.json",
@@ -207,6 +208,91 @@
     "Width law is directly verified at observed raw points including the full-width endpoint; no per-display 0..99 GPR dump is asserted.",
     "Oscillator candidate identification is inherited from the published GPR scan; this targeted capture adds full-cycle output-envelope evidence.",
     "No physical hardware capture is available.",
-    "FactoryRuntime and direct OpenASR core share the same DSP arithmetic; their exact match validates loading, schedule, routing and adapter behavior rather than an independent implementation."
-  ]
+    "FactoryRuntime and direct OpenASR core share the same DSP arithmetic; their exact match validates loading, schedule, routing and adapter behavior rather than an independent implementation.",
+    "The exact pulse saturation mechanism is inferred from decoded DSP instructions, captured coefficients, repeated near-negative-rail GPR samples and direct-core arithmetic; it is not verified against physical ES5510 silicon."
+  ],
+  "fixed_point_modulation_path": {
+    "program_words": [
+      {
+        "pc": "0x07",
+        "word": "0x8E01F3251128",
+        "decoded": "SUB g01,MACH -> g25; MAC g01*g8e -> +DOL",
+        "role": "phase state update and rate product"
+      },
+      {
+        "pc": "0x08",
+        "word": "0x8E00F3000128",
+        "decoded": "ADD g00,MACH -> g00; MAC g00*g8e -> +DOL",
+        "role": "quadrature phase state update and rate product"
+      },
+      {
+        "pc": "0x09",
+        "word": "0x0427F3011128",
+        "decoded": "SUB g01,MACH -> g01; MAC g27*g04 -> +DOL",
+        "role": "phase recurrence"
+      },
+      {
+        "pc": "0x0A",
+        "word": "0x052899262040",
+        "decoded": "ADDU g26,g99 -> g26; MAC+ g28*g05 -> g28",
+        "role": "24-bit wrapping phase accumulator and MAC state"
+      },
+      {
+        "pc": "0x0B",
+        "word": "0xFFFF002790C0",
+        "decoded": "MOV g27,g00 -> g27; MAC+ ZERO*ZERO -> ZERO",
+        "role": "copies phase trajectory"
+      },
+      {
+        "pc": "0x0C",
+        "word": "0xFF928CF39040",
+        "decoded": "MOV MACH,g8c -> MACH; MAC+ g92*ZERO -> g92",
+        "role": "loads signed Phase Center into the MAC high word; preserves low accumulator remainder"
+      },
+      {
+        "pc": "0x0D",
+        "word": "0x8D9206FB9040",
+        "decoded": "MOV CMR,g06 -> CMR; MAC+ g92*g8d -> g92",
+        "role": "Width multiplies the modulation operand while the MAC accumulator carries Phase Center"
+      },
+      {
+        "pc": "0x0E",
+        "word": "0xFF9492931040",
+        "decoded": "SUB g93,g92 -> g93; MAC+ g94*ZERO -> g94",
+        "role": "subtracts modulated coefficient into adjacent stage"
+      }
+    ],
+    "coefficient_scales_q1_23": {
+      "width_raw_0x7f": "127/128 = 0.9921875",
+      "phase_center_raw_0xe5": "-27/128 = -0.2109375",
+      "formula_approximation": "phase_center + lfo_value * width"
+    },
+    "overrange_at_width_99_center_minus_21": {
+      "negative_lfo_peak_example": "-1.0 * 0.9921875 - 0.2109375 = -1.203125",
+      "positive_lfo_peak_example": "+1.0 * 0.9921875 - 0.2109375 = +0.78125",
+      "negative_overrange": "about 0.203125 below the signed Q1.23 floor before fractional accumulator remainder",
+      "interpretation": "asymmetric lower-rail saturation is predicted at negative modulation extrema; the positive extrema stay in range"
+    },
+    "mac_fixed_point_semantics": {
+      "operand_interpretation": "signed 24-bit two-complement",
+      "product_scale": "SIGREG=0xFFFFFF selects a 1-bit product shift, so product is multiplied by 2",
+      "accumulation": "MAC+ adds product to the signed 48-bit MACHL accumulator",
+      "output": "when no signed 48-bit overflow, destination receives bits 47..24; the low 24-bit accumulator remainder is retained",
+      "overflow_output": "direct OpenASR ES5510 core emits 0x800000 for negative overflow or 0x7FFFFF for positive overflow; ROM37 instruction PC 0x0A uses ADDU, which wraps modulo 24 bits",
+      "evidence_scope": "decoded ROM37 program plus the existing OpenASR direct-core arithmetic implementation; the MAME-derived engine differs at a delay RAM address, and no physical silicon trace is available"
+    },
+    "observed_wide_width_state": {
+      "capture_trace_samples_after_width99": 567,
+      "GPR_0x92_near_negative_rail_samples": 137,
+      "near_rail_values": [
+        "0x800000",
+        "0x800001",
+        "0x800002"
+      ],
+      "observed_GPR_0x00_and_0x01_period_hz": 0.171084,
+      "observed_directional_cycle_period_seconds": 5.845,
+      "audio_envelope_period_seconds": 5.85,
+      "capture_duration_seconds_after_width99": 19.088
+    }
+  }
 }
