@@ -54,7 +54,7 @@ inline void process_stereo_insert_buses(Runtime& runtime, bool ready, double hos
         const std::uint8_t* serial_ports, std::size_t bus_count,
         const float* send_levels, const bool* solos,
         std::array<std::array<float, Delay>, 2>& dry_delay,
-        std::size_t& dry_position) noexcept {
+        std::size_t& dry_position, bool factory_sum_only = false) noexcept {
     if (!outputs || !outputs[0] || !outputs[1] || !serial_ports || !send_levels ||
         !solos || bus_count == 0 || bus_count > 4) return;
     bool any_solo = false;
@@ -80,6 +80,17 @@ inline void process_stereo_insert_buses(Runtime& runtime, bool ready, double hos
         }
         const bool rendered = ready && runtime.processStereoBuses(
             bus_input.data(), serial_ports, bus_count, effected.data(), count, host_rate_hz);
+        if (factory_sum_only) {
+            // Factory DSP output already includes its native dry/processed sum.
+            // No extra host dry path, crossfade, or normalization.
+            for (std::size_t i = 0; i < count; ++i) {
+                const float l = rendered ? effected[2 * i] : 0.0f;
+                const float r = rendered ? effected[2 * i + 1] : 0.0f;
+                outputs[0][base + i] = std::isfinite(l) ? l : 0.0f;
+                outputs[1][base + i] = std::isfinite(r) ? r : 0.0f;
+            }
+            continue;
+        }
         for (std::size_t i = 0; i < count; ++i) {
             const auto read = (dry_position + Delay - latency_frames) % Delay;
             const float dl = latency_frames ? dry_delay[0][read] : dry_input[2 * i];
