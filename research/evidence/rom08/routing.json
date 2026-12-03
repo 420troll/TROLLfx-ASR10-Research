@@ -78,8 +78,8 @@
   "topology_findings": {
     "stereo_channel_order": "Confirmed left-to-left and right-to-right at the dry SER3 path. Processed buses can produce energy on both output sides.",
     "output_serial_pair": "SER1 left/right.",
-    "input_summation": "Not quantified. The isolated-input probes establish individual paths, not the simultaneous bus mix law or coefficient values.",
-    "bus_mix_calculation": "Not yet recovered numerically.",
+    "input_summation": "At variation 1, simultaneous identical 440 Hz inputs on SER0, SER2 and SER3 produce SER1 output equal to the sample-aligned sum of the three corresponding isolated-input output captures within 1.2\u20131.6 signed PCM counts RMSE, with no clipping. See simultaneous_bus_sum_probe.",
+    "bus_mix_calculation": "The observed output contributions sum additively for this test. Exact per-bus input/send coefficients and behavior for other stimuli are not yet recovered.",
     "factory_package_route": {
       "configured_input_ports": [
         2
@@ -87,9 +87,10 @@
       "configured_output_ports": [
         1
       ],
-      "host_serial": "0x48"
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the validated batch capture runner"
     },
-    "package_routing_assessment": "The factory package input assignment enables SER2 only and therefore excludes the independently audible SER0/BUS1 modulation path. This is sufficient to explain why modulation is missing under that input configuration; SER3 dry is also not enabled.",
+    "package_routing_assessment": "The validated test package manifest reflects a batch-runner route that feeds only SER2/BUS2. That route excludes the independently audible SER0/BUS1 path and therefore explains missing modulation in this test configuration. This runner route is not proof of the original hardware factory input patch.",
     "variation_differences": {
       "reverb_send_displays": {
         "BUS1": {
@@ -118,5 +119,35 @@
     "OpenASR audio pump source: https://github.com/peroberg/OpenASR/blob/master/src/mame/ensoniq/asr10_boot.cpp#L824-L842 (physical bus/serial mapping)",
     "Private full-OS isolated sine and left/right impulse captures; derived measurements recorded above.",
     "Validated ROM08 factory package manifest reports configured_input_ports=[2], configured_output_ports=[1]."
-  ]
+  ],
+  "simultaneous_bus_sum_probe": {
+    "variation": 1,
+    "input_route": "SER0, SER2 and SER3 fed the same 440 Hz, 0.25 full-scale stereo tone; other physical serial inputs were zero.",
+    "comparison": "Simultaneous SER1 output compared sample-by-sample with the sum of the three independently captured SER1 outputs from the same selection timing.",
+    "units": "48 kHz signed 16-bit PCM counts",
+    "metrics": {
+      "output_rms_left_right": [
+        15904.2,
+        15950.3
+      ],
+      "isolated_output_sum_rms_left_right": [
+        15903.3,
+        15949.6
+      ],
+      "rmse_vs_sum_left_right": [
+        1.4,
+        1.2
+      ],
+      "correlation_vs_sum_left_right": [
+        1.0,
+        1.0
+      ],
+      "simultaneous_output_peak_left_right": [
+        31423,
+        32242
+      ]
+    },
+    "conclusion": "Output summation is additive within capture quantization for this test; no clipping observed.",
+    "limits": "This does not recover the internal per-bus send coefficients or establish additivity for nonlinear/dynamic behavior, other levels, or variations 2\u20134."
+  }
 }
