@@ -1,0 +1,1574 @@
+{
+  "schema": "asr10-rom06-09-13-processing-path-classification-v1",
+  "method": {
+    "execution": "Full original OS/effect-task run in OpenASR; one physical stereo serial input driven per impulse capture; other serial inputs explicitly zeroed.",
+    "stimulus": "One simultaneous L/R 0.25 full-scale impulse after variation 1 was selected.",
+    "output": "SER1 stereo at 48 kHz signed 16-bit PCM.",
+    "impulse_event": "Selection schedule plus 4.000 s.",
+    "impulse_windows": [
+      "0-5ms",
+      "5-50ms",
+      "50-250ms",
+      "250ms-1s",
+      "1-2s",
+      "2-4s"
+    ],
+    "empirical_gain": "440 Hz coherent fundamental output amplitude divided by nominal 8192-count input sine amplitude. This is a measured transfer ratio at tested settings, not an internal GPR mix coefficient.",
+    "sum_probe": "For each effect, simultaneous equal tones were compared to the sample-aligned sum of separate SER0/SER2/SER3 runs."
+  },
+  "entries": [
+    {
+      "rom": 6,
+      "name": "CHORUS+REVRB",
+      "variation": 1,
+      "ports": [
+        {
+          "input_serial": "SER0",
+          "bus": "BUS1",
+          "observed_classification": "Chorus/modulation output with stereo coloration and a decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.172729,
+            0.021729
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                343.22,
+                403.51
+              ],
+              "peak_left_right": [
+                3650,
+                4476
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                24.16,
+                19.09
+              ],
+              "peak_left_right": [
+                282,
+                325
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                4.87,
+                6.8
+              ],
+              "peak_left_right": [
+                83,
+                150
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                1.29,
+                1.11
+              ],
+              "peak_left_right": [
+                22,
+                14
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.08,
+                0.17
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.14,
+                0.08
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER2",
+          "bus": "BUS2",
+          "observed_classification": "Reverb output with a stereo decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            1.060913,
+            1.060791
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                47.65,
+                1.98
+              ],
+              "peak_left_right": [
+                586,
+                3
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                29.59,
+                24.25
+              ],
+              "peak_left_right": [
+                843,
+                583
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                8.32,
+                11.78
+              ],
+              "peak_left_right": [
+                345,
+                464
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                2.22,
+                1.91
+              ],
+              "peak_left_right": [
+                75,
+                53
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.09,
+                0.18
+              ],
+              "peak_left_right": [
+                1,
+                2
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.14,
+                0.07
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER3",
+          "bus": "BUS3",
+          "observed_classification": "Dry stereo passthrough; no impulse tail above the local noise floor.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.999512,
+            0.999512
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                1.82,
+                1.86
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                1.08,
+                1.07
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                0.44,
+                0.44
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "simultaneous_bus_sum": {
+        "stimulus": "same 440 Hz, 0.25 full-scale stereo tone injected simultaneously into SER0, SER2 and SER3; SER1 output compared to aligned sum of isolated SER0/SER2/SER3 output captures",
+        "rmse_vs_saturated_isolated_sum_left_right": [
+          1.3,
+          1.3
+        ],
+        "correlation_left_right": [
+          1.0,
+          1.0
+        ],
+        "simultaneous_peak_left_right": [
+          29619,
+          29912
+        ],
+        "predicted_samples_at_or_beyond_s16_limit": 0,
+        "classification": "Additive to 16-bit output quantization for this level; ROM12 right output shows saturation. Internal per-bus coefficients remain unknown."
+      }
+    },
+    {
+      "rom": 9,
+      "name": "ROT.SPKR+REV",
+      "variation": 1,
+      "ports": [
+        {
+          "input_serial": "SER0",
+          "bus": "BUS1",
+          "observed_classification": "Rotating-speaker/modulation path with delayed onset and decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.225342,
+            0.296753
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                6.97,
+                0.12
+              ],
+              "peak_left_right": [
+                63,
+                1
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                17.73,
+                12.49
+              ],
+              "peak_left_right": [
+                330,
+                234
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                4.02,
+                5.83
+              ],
+              "peak_left_right": [
+                147,
+                197
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                1.15,
+                0.89
+              ],
+              "peak_left_right": [
+                33,
+                24
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.3,
+                0.06
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.29,
+                0.07
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER2",
+          "bus": "BUS2",
+          "observed_classification": "Reverb path with a stereo decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.97937,
+            0.938965
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                7.83,
+                2.11
+              ],
+              "peak_left_right": [
+                83,
+                11
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                41.24,
+                29.09
+              ],
+              "peak_left_right": [
+                1502,
+                1064
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                9.44,
+                13.63
+              ],
+              "peak_left_right": [
+                646,
+                800
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                2.55,
+                2.07
+              ],
+              "peak_left_right": [
+                135,
+                98
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.14,
+                0.16
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.02,
+                0.05
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER3",
+          "bus": "BUS3",
+          "observed_classification": "Dry stereo passthrough; no impulse tail above the local noise floor.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.999512,
+            0.999512
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                1.65,
+                1.62
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                1.04,
+                1.04
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                0.42,
+                0.42
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "simultaneous_bus_sum": {
+        "stimulus": "same 440 Hz, 0.25 full-scale stereo tone injected simultaneously into SER0, SER2 and SER3; SER1 output compared to aligned sum of isolated SER0/SER2/SER3 output captures",
+        "rmse_vs_saturated_isolated_sum_left_right": [
+          1.3,
+          1.2
+        ],
+        "correlation_left_right": [
+          1.0,
+          1.0
+        ],
+        "simultaneous_peak_left_right": [
+          25435,
+          24723
+        ],
+        "predicted_samples_at_or_beyond_s16_limit": 0,
+        "classification": "Additive to 16-bit output quantization for this level; ROM12 right output shows saturation. Internal per-bus coefficients remain unknown."
+      }
+    },
+    {
+      "rom": 10,
+      "name": "CHOR+REV+DDL",
+      "variation": 1,
+      "ports": [
+        {
+          "input_serial": "SER0",
+          "bus": "BUS1",
+          "observed_classification": "Chorus path with a short reverb-like tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            1.055908,
+            0.955933
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                29.47,
+                25.05
+              ],
+              "peak_left_right": [
+                289,
+                250
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                26.66,
+                20.89
+              ],
+              "peak_left_right": [
+                396,
+                315
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                8.25,
+                11.36
+              ],
+              "peak_left_right": [
+                208,
+                280
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                2.07,
+                1.8
+              ],
+              "peak_left_right": [
+                39,
+                31
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.17,
+                0.13
+              ],
+              "peak_left_right": [
+                1,
+                2
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.1,
+                0.11
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER2",
+          "bus": "BUS2",
+          "observed_classification": "Reverb path with a short decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            1.10083,
+            1.118164
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                30.39,
+                33.87
+              ],
+              "peak_left_right": [
+                371,
+                472
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                31.13,
+                24.44
+              ],
+              "peak_left_right": [
+                745,
+                489
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                9.85,
+                13.73
+              ],
+              "peak_left_right": [
+                280,
+                424
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                2.48,
+                2.15
+              ],
+              "peak_left_right": [
+                57,
+                39
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.18,
+                0.15
+              ],
+              "peak_left_right": [
+                1,
+                2
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.1,
+                0.11
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER3",
+          "bus": "BUS3",
+          "observed_classification": "Delay path: impulse response is weak in the first 50 ms and strongly appears at 50\u2013250 ms, with a tail to about 1 s.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.710693,
+            0.939453
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                1.01,
+                1.02
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                1.0,
+                1.0
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                42.4,
+                41.13
+              ],
+              "peak_left_right": [
+                3590,
+                3512
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                1.35,
+                5.49
+              ],
+              "peak_left_right": [
+                189,
+                738
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "simultaneous_bus_sum": {
+        "stimulus": "same 440 Hz, 0.25 full-scale stereo tone injected simultaneously into SER0, SER2 and SER3; SER1 output compared to aligned sum of isolated SER0/SER2/SER3 output captures",
+        "rmse_vs_saturated_isolated_sum_left_right": [
+          1.4,
+          1.3
+        ],
+        "correlation_left_right": [
+          1.0,
+          1.0
+        ],
+        "simultaneous_peak_left_right": [
+          29332,
+          30646
+        ],
+        "predicted_samples_at_or_beyond_s16_limit": 0,
+        "classification": "Additive to 16-bit output quantization for this level; ROM12 right output shows saturation. Internal per-bus coefficients remain unknown."
+      }
+    },
+    {
+      "rom": 11,
+      "name": "CMP+DIST+REV",
+      "variation": 1,
+      "ports": [
+        {
+          "input_serial": "SER0",
+          "bus": "BUS1",
+          "observed_classification": "Compressor/distortion response with a decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.209839,
+            0.194946
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                155.77,
+                155.43
+              ],
+              "peak_left_right": [
+                185,
+                186
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                80.41,
+                85.69
+              ],
+              "peak_left_right": [
+                492,
+                311
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                24.73,
+                16.23
+              ],
+              "peak_left_right": [
+                173,
+                96
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                8.36,
+                8.02
+              ],
+              "peak_left_right": [
+                54,
+                55
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.08,
+                0.27
+              ],
+              "peak_left_right": [
+                1,
+                2
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.0,
+                0.25
+              ],
+              "peak_left_right": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER2",
+          "bus": "BUS2",
+          "observed_classification": "Reverb-like wet response with measurable late energy beyond 2 s.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            1.126831,
+            1.072876
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                2.42,
+                85.75
+              ],
+              "peak_left_right": [
+                3,
+                1062
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                25.73,
+                41.62
+              ],
+              "peak_left_right": [
+                801,
+                1378
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                15.95,
+                8.72
+              ],
+              "peak_left_right": [
+                571,
+                421
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                2.37,
+                3.12
+              ],
+              "peak_left_right": [
+                98,
+                124
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.39,
+                0.15
+              ],
+              "peak_left_right": [
+                2,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.3,
+                0.14
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER3",
+          "bus": "BUS3",
+          "observed_classification": "Steady 440 Hz passes at near unity; the short impulse is suppressed to the noise floor, indicating transient-dependent processing rather than a proven dry path.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.999512,
+            0.999634
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                1.54,
+                1.43
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                1.36,
+                1.36
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                0.56,
+                0.55
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                0.06,
+                0.05
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.01,
+                0.01
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.01,
+                0.01
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "simultaneous_bus_sum": {
+        "stimulus": "same 440 Hz, 0.25 full-scale stereo tone injected simultaneously into SER0, SER2 and SER3; SER1 output compared to aligned sum of isolated SER0/SER2/SER3 output captures",
+        "rmse_vs_saturated_isolated_sum_left_right": [
+          1.6,
+          1.5
+        ],
+        "correlation_left_right": [
+          1.0,
+          1.0
+        ],
+        "simultaneous_peak_left_right": [
+          20427,
+          19026
+        ],
+        "predicted_samples_at_or_beyond_s16_limit": 0,
+        "classification": "Additive to 16-bit output quantization for this level; ROM12 right output shows saturation. Internal per-bus coefficients remain unknown."
+      }
+    },
+    {
+      "rom": 12,
+      "name": "DIST+CHO+REV",
+      "variation": 1,
+      "ports": [
+        {
+          "input_serial": "SER0",
+          "bus": "BUS1",
+          "observed_classification": "Processed distortion/modulation path with a decaying response.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.439575,
+            0.511963
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                145.32,
+                131.15
+              ],
+              "peak_left_right": [
+                673,
+                492
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                203.67,
+                194.35
+              ],
+              "peak_left_right": [
+                3246,
+                3293
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                49.98,
+                57.47
+              ],
+              "peak_left_right": [
+                467,
+                699
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                5.39,
+                4.12
+              ],
+              "peak_left_right": [
+                89,
+                81
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.08,
+                0.1
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.01,
+                0.12
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER2",
+          "bus": "BUS2",
+          "observed_classification": "Processed wet path with a decaying response.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.8396,
+            0.977783
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                104.36,
+                65.37
+              ],
+              "peak_left_right": [
+                1354,
+                854
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                175.63,
+                165.14
+              ],
+              "peak_left_right": [
+                6389,
+                6397
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                34.97,
+                42.5
+              ],
+              "peak_left_right": [
+                768,
+                852
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                3.81,
+                2.99
+              ],
+              "peak_left_right": [
+                126,
+                121
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.09,
+                0.07
+              ],
+              "peak_left_right": [
+                2,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER3",
+          "bus": "BUS3",
+          "observed_classification": "Dry unity-like stereo passthrough; no impulse tail above the local noise floor.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.999512,
+            0.999512
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                1.5,
+                1.43
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                1.02,
+                1.01
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                0.41,
+                0.41
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "simultaneous_bus_sum": {
+        "stimulus": "same 440 Hz, 0.25 full-scale stereo tone injected simultaneously into SER0, SER2 and SER3; SER1 output compared to aligned sum of isolated SER0/SER2/SER3 output captures",
+        "rmse_vs_saturated_isolated_sum_left_right": [
+          1.6,
+          5.9
+        ],
+        "correlation_left_right": [
+          1.0,
+          1.0
+        ],
+        "simultaneous_peak_left_right": [
+          31947,
+          32768
+        ],
+        "predicted_samples_at_or_beyond_s16_limit": 2690,
+        "classification": "Additive to 16-bit output quantization for this level; ROM12 right output shows saturation. Internal per-bus coefficients remain unknown."
+      }
+    },
+    {
+      "rom": 13,
+      "name": "WAH+DIST+REV",
+      "variation": 1,
+      "ports": [
+        {
+          "input_serial": "SER0",
+          "bus": "BUS1",
+          "observed_classification": "Wah/distortion response with a decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.251099,
+            0.244263
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                170.63,
+                170.7
+              ],
+              "peak_left_right": [
+                187,
+                187
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                74.72,
+                67.63
+              ],
+              "peak_left_right": [
+                159,
+                159
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                22.47,
+                19.33
+              ],
+              "peak_left_right": [
+                54,
+                77
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                3.56,
+                3.85
+              ],
+              "peak_left_right": [
+                22,
+                20
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.1,
+                0.11
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.0,
+                0.0
+              ],
+              "peak_left_right": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER2",
+          "bus": "BUS2",
+          "observed_classification": "Processed wet response with a decaying tail.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            1.127686,
+            1.085449
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                2.06,
+                133.19
+              ],
+              "peak_left_right": [
+                3,
+                1858
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                40.26,
+                74.44
+              ],
+              "peak_left_right": [
+                1215,
+                2778
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                23.34,
+                12.63
+              ],
+              "peak_left_right": [
+                1194,
+                684
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                3.36,
+                4.54
+              ],
+              "peak_left_right": [
+                176,
+                215
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.07,
+                0.13
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.05,
+                0.02
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "input_serial": "SER3",
+          "bus": "BUS3",
+          "observed_classification": "Steady 440 Hz passes at near unity; the short impulse is suppressed to the noise floor. Exact section behavior needs a longer or lower-level transient probe.",
+          "classification_confidence": "high for measured signal behavior; medium for mapping the program name to an individual bus path",
+          "empirical_440_hz_coherent_gain_ratio_to_0_25_input": [
+            0.999512,
+            0.999512
+          ],
+          "impulse_response_bins": [
+            {
+              "window": "0-5ms",
+              "rms_left_right": [
+                1.1,
+                1.23
+              ],
+              "peak_left_right": [
+                2,
+                3
+              ]
+            },
+            {
+              "window": "5-50ms",
+              "rms_left_right": [
+                1.17,
+                1.11
+              ],
+              "peak_left_right": [
+                3,
+                3
+              ]
+            },
+            {
+              "window": "50-250ms",
+              "rms_left_right": [
+                0.45,
+                0.44
+              ],
+              "peak_left_right": [
+                2,
+                2
+              ]
+            },
+            {
+              "window": "250ms-1s",
+              "rms_left_right": [
+                0.15,
+                0.13
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "1-2s",
+              "rms_left_right": [
+                0.11,
+                0.05
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ]
+            },
+            {
+              "window": "2-4s",
+              "rms_left_right": [
+                0.11,
+                0.0
+              ],
+              "peak_left_right": [
+                1,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "simultaneous_bus_sum": {
+        "stimulus": "same 440 Hz, 0.25 full-scale stereo tone injected simultaneously into SER0, SER2 and SER3; SER1 output compared to aligned sum of isolated SER0/SER2/SER3 output captures",
+        "rmse_vs_saturated_isolated_sum_left_right": [
+          1.5,
+          1.4
+        ],
+        "correlation_left_right": [
+          1.0,
+          1.0
+        ],
+        "simultaneous_peak_left_right": [
+          19756,
+          17739
+        ],
+        "predicted_samples_at_or_beyond_s16_limit": 0,
+        "classification": "Additive to 16-bit output quantization for this level; ROM12 right output shows saturation. Internal per-bus coefficients remain unknown."
+      }
+    }
+  ],
+  "limits": [
+    "Impulse response was tested at one level and variation 1 only.",
+    "Per-bus gain ratios are empirical 440 Hz transfer values and include effect processing.",
+    "Exact CPU/DSP bus send coefficients and wider nonlinear transfer curves remain to be recovered."
+  ]
+}

@@ -1,0 +1,969 @@
+{
+  "schema": "asr10-validated-package-route-audit-v1",
+  "result": "All 50 validated package manifests describe the same batch capture runner route: audio is injected into SER2/BUS2 and output is taken from SER1. This omits the independently measured SER0/BUS1 and SER3/BUS3 paths in every slot. These manifests record runner selection; they do not establish the original hardware factory input patch. Therefore no original-hardware factory-default bypass is claimed from these files alone.",
+  "counts": {
+    "manifests": 50,
+    "runner_route_SER2_only": 50,
+    "original_hardware_default_bypasses_proven": 0
+  },
+  "hardware_bus_serial_mapping": {
+    "BUS1": "SER0",
+    "BUS2": "SER2",
+    "BUS3": "SER3",
+    "stereo_output": "SER1"
+  },
+  "per_package": [
+    {
+      "rom": 1,
+      "effect": "HALL REVERB",
+      "package_directory": "ROM-01-HALL-REVERB",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 2,
+      "effect": "44KHZ REVERB",
+      "package_directory": "ROM-02-44KHZ-REVERB",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 3,
+      "effect": "ROOM REVERB",
+      "package_directory": "ROM-03-ROOM-REVERB",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 4,
+      "effect": "DUAL DELAYS",
+      "package_directory": "ROM-04-DUAL-DELAYS",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 5,
+      "effect": "44KHZ DELAYS",
+      "package_directory": "ROM-05-44KHZ-DELAYS",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 6,
+      "effect": "CHORUS+REVRB",
+      "package_directory": "ROM-06-CHORUS-REVRB",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 7,
+      "effect": "PHASER+REVRB",
+      "package_directory": "ROM-07-PHASER-REVRB",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 8,
+      "effect": "FLANGER+REV",
+      "package_directory": "ROM-08-FLANGER-REV",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 9,
+      "effect": "ROT.SPKR+REV",
+      "package_directory": "ROM-09-ROT-SPKR-REV",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 10,
+      "effect": "CHOR+REV+DDL",
+      "package_directory": "ROM-10-CHOR-REV-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 11,
+      "effect": "CMP+DIST+REV",
+      "package_directory": "ROM-11-CMP-DIST-REV",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 12,
+      "effect": "DIST+CHO+REV",
+      "package_directory": "ROM-12-DIST-CHO-REV",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 13,
+      "effect": "WAH+DIST+REV",
+      "package_directory": "ROM-13-WAH-DIST-REV",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 14,
+      "effect": "SMALL ROOM",
+      "package_directory": "ROM-14-SMALL-ROOM",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 15,
+      "effect": "LARGE ROOM",
+      "package_directory": "ROM-15-LARGE-ROOM",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 16,
+      "effect": "HALL REVERB2",
+      "package_directory": "ROM-16-HALL-REVERB2",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 17,
+      "effect": "SMALL PLATE",
+      "package_directory": "ROM-17-SMALL-PLATE",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 18,
+      "effect": "LARGE PLATE",
+      "package_directory": "ROM-18-LARGE-PLATE",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 19,
+      "effect": "REVRSE REVRB",
+      "package_directory": "ROM-19-REVRSE-REVRB",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 20,
+      "effect": "REVRSE REVB2",
+      "package_directory": "ROM-20-REVRSE-REVB2",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 21,
+      "effect": "GATED REVERB",
+      "package_directory": "ROM-21-GATED-REVERB",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 22,
+      "effect": "NLIN REVRB 1",
+      "package_directory": "ROM-22-NLIN-REVRB-1",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 23,
+      "effect": "NLIN REVRB 2",
+      "package_directory": "ROM-23-NLIN-REVRB-2",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 24,
+      "effect": "NLIN REVRB 3",
+      "package_directory": "ROM-24-NLIN-REVRB-3",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 25,
+      "effect": "MULTITAP DDL",
+      "package_directory": "ROM-25-MULTITAP-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 26,
+      "effect": "EQ+DELAY LFO",
+      "package_directory": "ROM-26-EQ-DELAY-LFO",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 27,
+      "effect": "VCF+DISTORT",
+      "package_directory": "ROM-27-VCF-DISTORT",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 28,
+      "effect": "GUITAR AMP1",
+      "package_directory": "ROM-28-GUITAR-AMP1",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 29,
+      "effect": "GUITAR AMP2",
+      "package_directory": "ROM-29-GUITAR-AMP2",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 30,
+      "effect": "GUITAR AMP3",
+      "package_directory": "ROM-30-GUITAR-AMP3",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 31,
+      "effect": "SPKR CABINET",
+      "package_directory": "ROM-31-SPKR-CABINET",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 32,
+      "effect": "TUNABLE SPKR",
+      "package_directory": "ROM-32-TUNABLE-SPKR",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 33,
+      "effect": "EQ+CHOR+DDL",
+      "package_directory": "ROM-33-EQ-CHOR-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 34,
+      "effect": "EQ+VIBR+DDL",
+      "package_directory": "ROM-34-EQ-VIBR-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 35,
+      "effect": "EQ+FLNGR+DDL",
+      "package_directory": "ROM-35-EQ-FLNGR-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 36,
+      "effect": "EQ+TREM+DDL",
+      "package_directory": "ROM-36-EQ-TREM-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 37,
+      "effect": "PHASER+DDL",
+      "package_directory": "ROM-37-PHASER-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 38,
+      "effect": "8-VOICE CHOR",
+      "package_directory": "ROM-38-8-VOICE-CHOR",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 39,
+      "effect": "PITCH SHIFT",
+      "package_directory": "ROM-39-PITCH-SHIFT",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 40,
+      "effect": "PITCH+DDL",
+      "package_directory": "ROM-40-PITCH-DDL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 41,
+      "effect": "FAST PITCHSH",
+      "package_directory": "ROM-41-FAST-PITCHSH",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 42,
+      "effect": "EQ+CMPRESSOR",
+      "package_directory": "ROM-42-EQ-CMPRESSOR",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 43,
+      "effect": "EXPANDER",
+      "package_directory": "ROM-43-EXPANDER",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 44,
+      "effect": "KEYED EXPNDR",
+      "package_directory": "ROM-44-KEYED-EXPNDR",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 45,
+      "effect": "INVRS EXPNDR",
+      "package_directory": "ROM-45-INVRS-EXPNDR",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 46,
+      "effect": "DE-ESSER",
+      "package_directory": "ROM-46-DE-ESSER",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 47,
+      "effect": "DUCKER",
+      "package_directory": "ROM-47-DUCKER",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 48,
+      "effect": "RUMBLE FILTR",
+      "package_directory": "ROM-48-RUMBLE-FILTR",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 49,
+      "effect": "PARAM EQ",
+      "package_directory": "ROM-49-PARAM-EQ",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    },
+    {
+      "rom": 50,
+      "effect": "VAN DER POL",
+      "package_directory": "ROM-50-VAN-DER-POL",
+      "configured_input_ports": [
+        2
+      ],
+      "configured_output_ports": [
+        1
+      ],
+      "host_serial": "0x48",
+      "route_source": "ASR_ROUTE=-1,-1,1,-1,0 in the batch capture runner",
+      "runner_input": "SER2 / BUS2 only",
+      "measured_omitted_paths": [
+        "SER0 / BUS1",
+        "SER3 / BUS3"
+      ],
+      "original_hardware_factory_default": "not established by this package metadata"
+    }
+  ],
+  "processing_classification": "research/evidence/serial-routing-isolated-tone-probes.json; ROM06 and ROM09\u201313 impulse classifications are in research/evidence/rom06-09-13-processing-path-classification.json",
+  "production_guidance": "Treat this as the original-program capture input configuration. Do not propagate it as a shared hardware input default."
+}

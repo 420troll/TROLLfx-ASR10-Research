@@ -1,0 +1,2361 @@
+{
+  "schema": "asr10-rom07-08-reverb-bus-mix-coefficients-v1",
+  "effects": [
+    7,
+    8
+  ],
+  "method": {
+    "source": "Full original OS edit sweep on ROM07 and ROM08, both BUS1 and BUS2 mix controls. For each control: from default 25 stepped down to 0, up to 99, then down to 0. GPR write stream and settled LCD display were aligned at each one-step edit. Each of the four independently recovered tables matched.",
+    "coverage": "Displays 0\u201399; 223 transitions per bus/control per effect.",
+    "written_register_order": {
+      "BUS1": [
+        "0x7C",
+        "0x7D"
+      ],
+      "BUS2": [
+        "0x7A",
+        "0x7B"
+      ]
+    },
+    "gpr_pair_usage": "The existing transaction evidence records both words used by DSP MAC operations. The raw 24-bit words are retained in the table.",
+    "coefficient_interpretation": "Q1.23 ratios are included as raw_word / 0x800000; use the raw words for exact reproduction."
+  },
+  "result": {
+    "bus1_and_bus2_tables_match": true,
+    "rom07_and_rom08_tables_match": true,
+    "direction_dependent_display_values": [
+      1,
+      4,
+      8,
+      12,
+      15,
+      19,
+      22,
+      26,
+      29,
+      33,
+      36,
+      40,
+      44,
+      47,
+      51,
+      54,
+      58,
+      62,
+      65,
+      69,
+      72,
+      76,
+      79,
+      83,
+      86,
+      90,
+      94,
+      97
+    ],
+    "direction_dependent_count": 28,
+    "mix_curve": "For displays 0\u201349, the first GPR word rises while the second remains 0x7FFF00. For displays 50\u201399, the first remains 0x7FFF00 and the second falls. The exact captured lookup, including direction-specific duplicate states, is the authoritative mapping.",
+    "display26_example": {
+      "increasing": [
+        "0x370000",
+        "0x7FFF00"
+      ],
+      "decreasing": [
+        "0x390000",
+        "0x7FFF00"
+      ]
+    },
+    "default_display25": {
+      "first": "0x350000",
+      "second": "0x7FFF00"
+    }
+  },
+  "entries": [
+    {
+      "display": 0,
+      "increasing": null,
+      "decreasing": {
+        "BUS1_GPR_7C": "0x000000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x000000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.0,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 1,
+      "increasing": {
+        "BUS1_GPR_7C": "0x000000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x000000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.0,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x010000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x010000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.0078125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 2,
+      "increasing": {
+        "BUS1_GPR_7C": "0x020000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x020000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.015625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x020000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x020000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.015625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 3,
+      "increasing": {
+        "BUS1_GPR_7C": "0x040000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x040000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.03125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x040000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x040000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.03125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 4,
+      "increasing": {
+        "BUS1_GPR_7C": "0x070000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x070000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.0546875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x090000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x090000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.0703125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 5,
+      "increasing": {
+        "BUS1_GPR_7C": "0x0A8000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x0A8000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.08203125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x0A8000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x0A8000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.08203125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 6,
+      "increasing": {
+        "BUS1_GPR_7C": "0x0C0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x0C0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.09375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x0C0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x0C0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.09375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 7,
+      "increasing": {
+        "BUS1_GPR_7C": "0x0E0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x0E0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.109375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x0E0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x0E0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.109375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 8,
+      "increasing": {
+        "BUS1_GPR_7C": "0x100000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x100000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x120000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x120000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.140625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 9,
+      "increasing": {
+        "BUS1_GPR_7C": "0x138000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x138000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.15234375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x138000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x138000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.15234375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 10,
+      "increasing": {
+        "BUS1_GPR_7C": "0x150000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x150000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.1640625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x150000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x150000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.1640625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 11,
+      "increasing": {
+        "BUS1_GPR_7C": "0x168000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x168000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.17578125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x168000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x168000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.17578125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 12,
+      "increasing": {
+        "BUS1_GPR_7C": "0x180000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x180000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.1875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x190000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x190000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.1953125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 13,
+      "increasing": {
+        "BUS1_GPR_7C": "0x1B0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x1B0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.2109375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x1B0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x1B0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.2109375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 14,
+      "increasing": {
+        "BUS1_GPR_7C": "0x1D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x1D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.2265625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x1D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x1D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.2265625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 15,
+      "increasing": {
+        "BUS1_GPR_7C": "0x1F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x1F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.2421875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x200000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x200000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.25,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 16,
+      "increasing": {
+        "BUS1_GPR_7C": "0x220000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x220000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.265625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x220000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x220000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.265625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 17,
+      "increasing": {
+        "BUS1_GPR_7C": "0x240000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x240000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.28125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x240000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x240000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.28125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 18,
+      "increasing": {
+        "BUS1_GPR_7C": "0x258000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x258000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.29296875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x258000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x258000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.29296875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 19,
+      "increasing": {
+        "BUS1_GPR_7C": "0x270000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x270000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.3046875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x290000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x290000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.3203125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 20,
+      "increasing": {
+        "BUS1_GPR_7C": "0x2B0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x2B0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.3359375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x2B0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x2B0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.3359375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 21,
+      "increasing": {
+        "BUS1_GPR_7C": "0x2D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x2D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.3515625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x2D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x2D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.3515625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 22,
+      "increasing": {
+        "BUS1_GPR_7C": "0x2F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x2F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.3671875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x308000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x308000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.37890625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 23,
+      "increasing": {
+        "BUS1_GPR_7C": "0x320000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x320000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.390625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x320000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x320000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.390625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 24,
+      "increasing": {
+        "BUS1_GPR_7C": "0x338000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x338000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.40234375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x338000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x338000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.40234375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 25,
+      "increasing": {
+        "BUS1_GPR_7C": "0x350000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x350000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4140625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x350000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x350000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4140625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 26,
+      "increasing": {
+        "BUS1_GPR_7C": "0x370000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x370000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4296875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x390000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x390000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4453125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 27,
+      "increasing": {
+        "BUS1_GPR_7C": "0x3B0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x3B0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4609375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x3B0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x3B0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4609375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 28,
+      "increasing": {
+        "BUS1_GPR_7C": "0x3D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x3D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4765625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x3D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x3D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4765625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 29,
+      "increasing": {
+        "BUS1_GPR_7C": "0x3F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x3F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.4921875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x410000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x410000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5078125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 30,
+      "increasing": {
+        "BUS1_GPR_7C": "0x430000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x430000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5234375,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x430000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x430000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5234375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 31,
+      "increasing": {
+        "BUS1_GPR_7C": "0x450000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x450000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5390625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x450000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x450000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5390625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 32,
+      "increasing": {
+        "BUS1_GPR_7C": "0x470000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x470000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5546875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x470000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x470000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5546875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 33,
+      "increasing": {
+        "BUS1_GPR_7C": "0x490000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x490000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5703125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x4B0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x4B0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.5859375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 34,
+      "increasing": {
+        "BUS1_GPR_7C": "0x4D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x4D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6015625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x4D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x4D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6015625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 35,
+      "increasing": {
+        "BUS1_GPR_7C": "0x4F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x4F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6171875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x4F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x4F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6171875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 36,
+      "increasing": {
+        "BUS1_GPR_7C": "0x510000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x510000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6328125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x530000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x530000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6484375,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 37,
+      "increasing": {
+        "BUS1_GPR_7C": "0x550000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x550000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6640625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x550000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x550000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6640625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 38,
+      "increasing": {
+        "BUS1_GPR_7C": "0x580000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x580000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x580000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x580000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.6875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 39,
+      "increasing": {
+        "BUS1_GPR_7C": "0x5A0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x5A0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.703125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x5A0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x5A0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.703125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 40,
+      "increasing": {
+        "BUS1_GPR_7C": "0x5C0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x5C0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.71875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x5F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x5F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.7421875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 41,
+      "increasing": {
+        "BUS1_GPR_7C": "0x620000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x620000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.765625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x620000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x620000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.765625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 42,
+      "increasing": {
+        "BUS1_GPR_7C": "0x650000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x650000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.7890625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x650000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x650000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.7890625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 43,
+      "increasing": {
+        "BUS1_GPR_7C": "0x670000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x670000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.8046875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x670000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x670000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.8046875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 44,
+      "increasing": {
+        "BUS1_GPR_7C": "0x6A0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x6A0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.828125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x6D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x6D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.8515625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 45,
+      "increasing": {
+        "BUS1_GPR_7C": "0x6F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x6F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.8671875,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x6F0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x6F0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.8671875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 46,
+      "increasing": {
+        "BUS1_GPR_7C": "0x720000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x720000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.890625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x720000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x720000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.890625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 47,
+      "increasing": {
+        "BUS1_GPR_7C": "0x750000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x750000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.9140625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x770000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x770000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.9296875,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 48,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7A0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x7A0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.953125,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7A0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x7A0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.953125,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 49,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x7D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.9765625,
+          0.999969482
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7D0000",
+        "BUS1_GPR_7D": "0x7FFF00",
+        "BUS2_GPR_7A": "0x7D0000",
+        "BUS2_GPR_7B": "0x7FFF00",
+        "q1_23_coefficients": [
+          0.9765625,
+          0.999969482
+        ]
+      }
+    },
+    {
+      "display": 50,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x7D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x7D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.9765625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x7D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x7D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.9765625
+        ]
+      }
+    },
+    {
+      "display": 51,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x7A0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x7A0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.953125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x770000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x770000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.9296875
+        ]
+      }
+    },
+    {
+      "display": 52,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x750000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x750000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.9140625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x750000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x750000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.9140625
+        ]
+      }
+    },
+    {
+      "display": 53,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x720000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x720000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.890625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x720000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x720000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.890625
+        ]
+      }
+    },
+    {
+      "display": 54,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x6F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x6F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.8671875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x6D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x6D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.8515625
+        ]
+      }
+    },
+    {
+      "display": 55,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x6A0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x6A0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.828125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x6A0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x6A0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.828125
+        ]
+      }
+    },
+    {
+      "display": 56,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x670000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x670000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.8046875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x670000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x670000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.8046875
+        ]
+      }
+    },
+    {
+      "display": 57,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x650000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x650000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.7890625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x650000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x650000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.7890625
+        ]
+      }
+    },
+    {
+      "display": 58,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x620000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x620000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.765625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x5F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x5F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.7421875
+        ]
+      }
+    },
+    {
+      "display": 59,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x5C0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x5C0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.71875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x5C0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x5C0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.71875
+        ]
+      }
+    },
+    {
+      "display": 60,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x5A0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x5A0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.703125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x5A0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x5A0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.703125
+        ]
+      }
+    },
+    {
+      "display": 61,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x580000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x580000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x580000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x580000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6875
+        ]
+      }
+    },
+    {
+      "display": 62,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x550000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x550000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6640625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x530000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x530000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6484375
+        ]
+      }
+    },
+    {
+      "display": 63,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x510000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x510000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6328125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x510000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x510000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6328125
+        ]
+      }
+    },
+    {
+      "display": 64,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x4F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x4F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6171875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x4F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x4F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6171875
+        ]
+      }
+    },
+    {
+      "display": 65,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x4D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x4D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.6015625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x4B0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x4B0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5859375
+        ]
+      }
+    },
+    {
+      "display": 66,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x490000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x490000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5703125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x490000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x490000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5703125
+        ]
+      }
+    },
+    {
+      "display": 67,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x470000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x470000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5546875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x470000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x470000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5546875
+        ]
+      }
+    },
+    {
+      "display": 68,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x450000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x450000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5390625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x450000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x450000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5390625
+        ]
+      }
+    },
+    {
+      "display": 69,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x430000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x430000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5234375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x410000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x410000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.5078125
+        ]
+      }
+    },
+    {
+      "display": 70,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x3F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x3F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4921875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x3F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x3F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4921875
+        ]
+      }
+    },
+    {
+      "display": 71,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x3D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x3D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4765625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x3D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x3D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4765625
+        ]
+      }
+    },
+    {
+      "display": 72,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x3B0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x3B0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4609375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x390000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x390000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4453125
+        ]
+      }
+    },
+    {
+      "display": 73,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x370000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x370000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4296875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x370000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x370000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4296875
+        ]
+      }
+    },
+    {
+      "display": 74,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x350000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x350000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4140625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x350000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x350000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.4140625
+        ]
+      }
+    },
+    {
+      "display": 75,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x338000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x338000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.40234375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x338000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x338000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.40234375
+        ]
+      }
+    },
+    {
+      "display": 76,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x320000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x320000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.390625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x308000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x308000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.37890625
+        ]
+      }
+    },
+    {
+      "display": 77,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x2F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x2F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3671875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x2F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x2F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3671875
+        ]
+      }
+    },
+    {
+      "display": 78,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x2D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x2D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3515625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x2D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x2D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3515625
+        ]
+      }
+    },
+    {
+      "display": 79,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x2B0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x2B0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3359375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x290000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x290000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3203125
+        ]
+      }
+    },
+    {
+      "display": 80,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x270000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x270000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3046875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x270000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x270000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.3046875
+        ]
+      }
+    },
+    {
+      "display": 81,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x258000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x258000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.29296875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x258000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x258000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.29296875
+        ]
+      }
+    },
+    {
+      "display": 82,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x240000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x240000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.28125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x240000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x240000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.28125
+        ]
+      }
+    },
+    {
+      "display": 83,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x220000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x220000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.265625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x200000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x200000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.25
+        ]
+      }
+    },
+    {
+      "display": 84,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x1F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x1F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.2421875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x1F0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x1F0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.2421875
+        ]
+      }
+    },
+    {
+      "display": 85,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x1D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x1D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.2265625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x1D0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x1D0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.2265625
+        ]
+      }
+    },
+    {
+      "display": 86,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x1B0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x1B0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.2109375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x190000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x190000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.1953125
+        ]
+      }
+    },
+    {
+      "display": 87,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x180000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x180000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.1875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x180000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x180000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.1875
+        ]
+      }
+    },
+    {
+      "display": 88,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x168000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x168000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.17578125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x168000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x168000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.17578125
+        ]
+      }
+    },
+    {
+      "display": 89,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x150000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x150000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.1640625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x150000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x150000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.1640625
+        ]
+      }
+    },
+    {
+      "display": 90,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x138000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x138000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.15234375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x120000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x120000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.140625
+        ]
+      }
+    },
+    {
+      "display": 91,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x100000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x100000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x100000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x100000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.125
+        ]
+      }
+    },
+    {
+      "display": 92,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x0E0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x0E0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.109375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x0E0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x0E0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.109375
+        ]
+      }
+    },
+    {
+      "display": 93,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x0C0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x0C0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.09375
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x0C0000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x0C0000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.09375
+        ]
+      }
+    },
+    {
+      "display": 94,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x0A8000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x0A8000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.08203125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x090000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x090000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.0703125
+        ]
+      }
+    },
+    {
+      "display": 95,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x070000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x070000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.0546875
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x070000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x070000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.0546875
+        ]
+      }
+    },
+    {
+      "display": 96,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x040000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x040000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.03125
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x040000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x040000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.03125
+        ]
+      }
+    },
+    {
+      "display": 97,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x020000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x020000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.015625
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x010000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x010000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.0078125
+        ]
+      }
+    },
+    {
+      "display": 98,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x000000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x000000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.0
+        ]
+      },
+      "decreasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x000000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x000000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.0
+        ]
+      }
+    },
+    {
+      "display": 99,
+      "increasing": {
+        "BUS1_GPR_7C": "0x7FFF00",
+        "BUS1_GPR_7D": "0x000000",
+        "BUS2_GPR_7A": "0x7FFF00",
+        "BUS2_GPR_7B": "0x000000",
+        "q1_23_coefficients": [
+          0.999969482,
+          0.0
+        ]
+      },
+      "decreasing": null
+    }
+  ],
+  "limitations": [
+    "This establishes the CPU-written mix coefficient words, not a general output gain for every audio level.",
+    "Full simultaneous bus summation was verified separately at variation 1 for ROM07/08; other variations and nonlinear/clipping levels remain outside that sum claim."
+  ]
+}

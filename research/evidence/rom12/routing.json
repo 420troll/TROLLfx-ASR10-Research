@@ -4,7 +4,7 @@
     "slot": 12,
     "name": "DIST+CHO+REV"
   },
-  "status": "variation-1 isolated tone paths confirmed; impulse and variation comparisons pending",
+  "status": "variation-1 isolated sine and impulse path classification complete; variation comparison pending",
   "serial_bus_mapping": {
     "SER0": "BUS1",
     "SER2": "BUS2",
@@ -17,5 +17,7 @@
   "evidence": [
     "research/evidence/serial-routing-isolated-tone-probes.json",
     "https://github.com/peroberg/OpenASR/blob/master/src/mame/ensoniq/asr10_boot.cpp#L824-L842"
-  ]
+  ],
+  "processing_path_classification": "research/evidence/rom06-09-13-processing-path-classification.json",
+  "simultaneous_sum_observation": "Output is additive to 16-bit quantization for the simultaneous equal-tone probe; ROM12 right output shows saturation. See the processing classification file."
 }

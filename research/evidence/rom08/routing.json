@@ -79,7 +79,7 @@
     "stereo_channel_order": "Confirmed left-to-left and right-to-right at the dry SER3 path. Processed buses can produce energy on both output sides.",
     "output_serial_pair": "SER1 left/right.",
     "input_summation": "At variation 1, simultaneous identical 440 Hz inputs on SER0, SER2 and SER3 produce SER1 output equal to the sample-aligned sum of the three corresponding isolated-input output captures within 1.2\u20131.6 signed PCM counts RMSE, with no clipping. See simultaneous_bus_sum_probe.",
-    "bus_mix_calculation": "The observed output contributions sum additively for this test. Exact per-bus input/send coefficients and behavior for other stimuli are not yet recovered.",
+    "bus_mix_calculation": "Complete display 0\u201399 coefficient pairs for BUS1 and BUS2 are recovered in research/evidence/rom07-08-bus-mix-coefficients.json. The tables match across both effects and both buses; 28 intermediate displays have distinct up/down raw GPR pairs.",
     "factory_package_route": {
       "configured_input_ports": [
         2
@@ -168,5 +168,6 @@
     "conclusion": "Output summation is additive within capture quantization for this test; no clipping observed.",
     "limits": "This does not recover the internal per-bus send coefficients or establish additivity for nonlinear/dynamic behavior, other levels, or variations 2\u20134."
   },
-  "variation_routing_probe": "research/evidence/rom07-08-variation-routing-probes.json"
+  "variation_routing_probe": "research/evidence/rom07-08-variation-routing-probes.json",
+  "bus_mix_coefficients": "research/evidence/rom07-08-bus-mix-coefficients.json"
 }
