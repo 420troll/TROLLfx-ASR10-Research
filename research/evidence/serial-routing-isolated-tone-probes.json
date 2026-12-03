@@ -1,0 +1,483 @@
+{
+  "schema": "asr10-isolated-serial-tone-probes-v1",
+  "probe_method": {
+    "execution": "Full original OS/effect-task execution in OpenASR with original effect DSP program.",
+    "variation": 1,
+    "input": "440 Hz sine at 0.25 full scale, duplicated to the stereo pair of the selected serial input.",
+    "isolation": "All other physical serial inputs explicitly zeroed every frame.",
+    "output": "SER1 stereo, 48 kHz host WAV.",
+    "window": "3.75 s, beginning 0.25 s after the variation-1 screen transition; amplitudes are raw output PCM counts.",
+    "private_data": "Raw WAV/log files, firmware and DSP program words remain local."
+  },
+  "interpretation": "The same observed input/output serial assignment (SER0, SER2 and SER3 to SER1; no audible path from SER1-as-input) is confirmed in ROM06, ROM07\u201313 for variation 1. This supports consistency in these eight tested effects, not all 50. A sine probe establishes audible paths and tonal alteration; impulse and multiple-input probes are still needed to assign decay behavior, exact mix law and all processing semantics.",
+  "entries": [
+    {
+      "rom": 6,
+      "name": "CHORUS+REVRB",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            6057,
+            5926
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            1415,
+            178
+          ],
+          "peak_left_right": [
+            13189,
+            13221
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6147,
+            6146
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8691,
+            8690
+          ],
+          "peak_left_right": [
+            8852,
+            8874
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like stereo path"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
+      "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 9,
+      "name": "ROT.SPKR+REV",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            5034,
+            5324
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            1846,
+            2431
+          ],
+          "peak_left_right": [
+            9528,
+            9700
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            5673,
+            5439
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8023,
+            7692
+          ],
+          "peak_left_right": [
+            8025,
+            7693
+          ],
+          "classification": "unity-like stereo path"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like stereo path"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
+      "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 10,
+      "name": "CHOR+REV+DDL",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            7204,
+            6832
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8650,
+            7831
+          ],
+          "peak_left_right": [
+            14817,
+            15465
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6378,
+            6479
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            9018,
+            9160
+          ],
+          "peak_left_right": [
+            9243,
+            9376
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            4117,
+            5442
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            5822,
+            7696
+          ],
+          "peak_left_right": [
+            5823,
+            7697
+          ],
+          "classification": "audibly altered tone"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
+      "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 11,
+      "name": "CMP+DIST+REV",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            1559,
+            1581
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            1719,
+            1597
+          ],
+          "peak_left_right": [
+            3214,
+            3597
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            2,
+            1
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6527,
+            6215
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            9231,
+            8789
+          ],
+          "peak_left_right": [
+            9233,
+            8792
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8189
+          ],
+          "peak_left_right": [
+            8190,
+            8190
+          ],
+          "classification": "unity-like stereo path"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
+      "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 12,
+      "name": "DIST+CHO+REV",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            3843,
+            4307
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            3601,
+            4194
+          ],
+          "peak_left_right": [
+            8479,
+            9211
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            7331,
+            8216
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            6878,
+            8010
+          ],
+          "peak_left_right": [
+            15952,
+            17906
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like stereo path"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
+      "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 13,
+      "name": "WAH+DIST+REV",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            1553,
+            1472
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            2057,
+            2001
+          ],
+          "peak_left_right": [
+            2463,
+            2313
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            1,
+            1
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6532,
+            6288
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            9238,
+            8892
+          ],
+          "peak_left_right": [
+            9241,
+            8894
+          ],
+          "classification": "audibly altered tone"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8190,
+            8189
+          ],
+          "classification": "unity-like stereo path"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
+      "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    }
+  ]
+}

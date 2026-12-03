@@ -1,16 +1,21 @@
 {
-  "schema": "asr10-routing-v1",
+  "schema": "asr10-routing-probe-v1",
   "effect": {
     "slot": 9,
     "name": "ROT.SPKR+REV"
   },
-  "status": "unresolved; program catalog identity is not routing evidence",
-  "physical_input_serial_pairs": null,
-  "output_serial_pairs": null,
-  "signal_flow": null,
-  "variation_differences": null,
-  "source_evidence": [
-    "docs/ASR10_ROM_EFFECT_CATALOG.json"
-  ],
-  "next_probe": "Use existing isolated physical input capture and per-variation initialization traces before asserting bus routing."
+  "status": "variation-1 isolated tone paths confirmed; impulse and variation comparisons pending",
+  "serial_bus_mapping": {
+    "SER0": "BUS1",
+    "SER2": "BUS2",
+    "SER3": "BUS3",
+    "SER1": "stereo output"
+  },
+  "dynamic_probe_summary": "See research/evidence/serial-routing-isolated-tone-probes.json for exact derived measurements. SER0, SER2 and SER3 each yielded output at SER1; SER1-as-input yielded no measurable 440 Hz output.",
+  "processing_by_bus": "Individual sine responses are measured, but algorithm assignment, decay behavior and mix law are not fully established by this probe.",
+  "variation_differences": "Not tested beyond variation 1.",
+  "evidence": [
+    "research/evidence/serial-routing-isolated-tone-probes.json",
+    "https://github.com/peroberg/OpenASR/blob/master/src/mame/ensoniq/asr10_boot.cpp#L824-L842"
+  ]
 }

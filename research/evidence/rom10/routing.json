@@ -19,5 +19,18 @@
     "host_output": "SER1 stereo",
     "host_mix_bypass": "separate host controls"
   },
-  "caveat": "BUS labels are not serial-port indices. Keep original bus mixes separate from host wet/dry."
+  "caveat": "BUS labels are not serial-port indices. Keep original bus mixes separate from host wet/dry.",
+  "original_os_isolated_tone_probe": {
+    "variation": 1,
+    "input_serials_with_audible_SER1_output": [
+      0,
+      2,
+      3
+    ],
+    "tested_input_serial_without_measurable_output": [
+      1
+    ],
+    "measurements": "research/evidence/serial-routing-isolated-tone-probes.json",
+    "caveat": "SER3 output was altered in this probe; this does not establish a dry path for ROM10."
+  }
 }
