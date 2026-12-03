@@ -66,6 +66,8 @@ public:
 
     // Execute one complete sample period (run the program from PC 0 to END).
     void run_frame();
+    // Experimental ROM37-only modulation accumulator guard; disabled by default.
+    bool rom37_modulation_guard = false;
 private:
     void mul_writeback();
     void alu_writeback();
