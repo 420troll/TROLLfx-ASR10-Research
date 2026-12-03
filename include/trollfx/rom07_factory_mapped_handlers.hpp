@@ -62,16 +62,16 @@ inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"decay","Decay","",0,99,39,nullptr,0,nullptr,nullptr,&decay,"lf_decay"},
     {"lf_decay","LF Decay","",-99,99,0,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
     {"diffusion","Diffuse","",0,99,50,nullptr,0,&diffuse},
-    {"hf_damping","HF Damp","",0,99,8,nullptr,0,&complement<0x01,0x02>},
-    {"hf_bandwidth","HF BW","",0,99,86,nullptr,0,&complement<0x04,0x03>},
+    {"hf_damping","High Frequency Damping","",0,99,8,nullptr,0,&rom08::raw_complement<0x01,0x02>,nullptr,nullptr,{},true,11},
+    {"hf_bandwidth","High Frequency Bandwidth","",0,99,86,nullptr,0,&rom08::raw_complement<0x04,0x03>,nullptr,nullptr,{},true,111},
     {"detune_rate","Det Rate","",0,99,36,nullptr,0,&rate<0x6a>},
-    {"detune_amt","Det Amt","",0,99,9,nullptr,0,&detune},
+    {"detune_amt","Detune Amount","",0,99,9,nullptr,0,&rom08::raw_detune,nullptr,nullptr,{},true,12},
     {"early_level","Early Lev","",0,99,19,nullptr,0,&early},
-    {"center","Center","",0,99,0,nullptr,0,&scalar<0x8c>},
+    {"center","Phaser Center","",0,99,0,nullptr,0,&rom08::raw_scalar<0x8c>,nullptr,nullptr,{},true,0},
     {"phase_rate","P Rate","",0,99,20,nullptr,0,&rate<0x8e>},
-    {"width","Width","",0,99,75,nullptr,0,&scalar<0x8d>},
+    {"width","Phaser Width","",0,99,75,nullptr,0,&rom08::raw_scalar<0x8d>,nullptr,nullptr,{},true,96},
     {"feedback","Feedback","",-99,99,50,nullptr,0,&feedback},
-    {"depth","Phase Depth","",0,99,99,nullptr,0,&depth}
+    {"depth","Phaser Depth","",0,99,99,nullptr,0,&rom08::raw_scalar<0x88,false,true>,nullptr,nullptr,{},true,127}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"Medium Phase","Bright Phase","Deep Phase","Fast Phase"}};
 inline constexpr std::array<std::array<int,15>,4> kVariationDefaults{{
