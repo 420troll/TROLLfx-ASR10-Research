@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Original OS research planning and evidence manifest validation; stdlib only."""
 import argparse
+import hashlib
 import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 FIELDS = ("initialization", "raw_operands", "arithmetic", "retained_state",
@@ -54,6 +58,58 @@ def validate(report):
             errors.append(f"{key}: evidence_ref required")
     return errors
 
+def sha256(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def capture(root, runner, output, runner_args, env_items):
+    """Run one existing instrumented OpenASR command into a private log."""
+    runner = runner.expanduser().resolve()
+    output = output.expanduser().resolve()
+    if not runner.is_file():
+        raise ValueError(f"runner does not exist: {runner}")
+    if output == root or root in output.parents:
+        raise ValueError("raw capture output must stay outside the evidence repository")
+    env = os.environ.copy()
+    env_names = []
+    for item in env_items:
+        if "=" not in item:
+            raise ValueError(f"environment setting must be KEY=VALUE: {item}")
+        key, value = item.split("=", 1)
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key):
+            raise ValueError(f"invalid environment variable name: {key}")
+        env[key] = value
+        env_names.append(key)
+    command = ([sys.executable, str(runner)] if runner.suffix == ".py" else [str(runner)]) + runner_args
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("wb") as log:
+        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, env=env, check=False)
+    try:
+        runner_commit = subprocess.run(
+            ["git", "-C", str(runner.parent), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        runner_commit = None
+    summary = {
+        "capture_status": "completed" if result.returncode == 0 else "runner_failed",
+        "return_code": result.returncode,
+        "runner_path": str(runner),
+        "runner_sha256": sha256(runner),
+        "runner_commit": runner_commit,
+        "source_workflow_commit": subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "HEAD"],
+            check=True, capture_output=True, text=True).stdout.strip(),
+        "argv": command,
+        "environment_keys_set": sorted(set(env_names)),
+        "private_log_path": str(output),
+        "private_log_sha256": sha256(output)
+    }
+    print(json.dumps(summary, indent=2))
+    return int(result.returncode != 0)
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -63,10 +119,23 @@ def main():
     q.add_argument("--question", required=True)
     v = sub.add_parser("validate")
     v.add_argument("manifest", type=Path)
+    c = sub.add_parser("capture", help="run an existing instrumented OpenASR runner; raw output stays outside this repository")
+    c.add_argument("--runner", type=Path, required=True, help="existing OpenASR CLI or runner script")
+    c.add_argument("--output", type=Path, required=True, help="private raw log path outside the evidence repository")
+    c.add_argument("--env", action="append", default=[], metavar="KEY=VALUE", help="environment variable for the runner; may be repeated")
+    c.add_argument("runner_args", nargs=argparse.REMAINDER, help="arguments passed verbatim to the runner after --")
     a = p.parse_args()
     if a.command == "plan":
         print(json.dumps(plan(a.root, a.rom, a.question), indent=2))
         return 0
+    if a.command == "capture":
+        root = Path(__file__).resolve().parents[2]
+        runner_args = a.runner_args[1:] if a.runner_args[:1] == ["--"] else a.runner_args
+        try:
+            return capture(root, a.runner, a.output, runner_args, a.env)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            print(json.dumps({"capture_status": "not_started", "error": str(exc)}, indent=2))
+            return 2
     try:
         errors = validate(json.loads(a.manifest.read_text(encoding="utf-8")))
     except (OSError, ValueError) as exc:
