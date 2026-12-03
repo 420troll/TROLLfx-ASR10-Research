@@ -255,13 +255,8 @@ private:
                     FactoryPackageProvider provider(kCollectionIdentities[selected]);
                     if(selected_.load()!=selected)continue;
                     const auto* package=provider.package();
-                    // Preserve the prior individual insert policy where known; dedicated
-                    // multi-send control/routing is not yet part of this wrapper.
-                    const auto slot=kSlots[selected];
-                    const bool single=(slot==4||slot==5||slot==6||slot==7||slot==8||
-                        slot==33||slot==34||slot==35||slot==36||slot==42||
-                        (slot>=43&&slot<=49));
-                    const auto policy=single?unit::InputPolicy::FactoryInput:unit::InputPolicy::LegacySplit;
+                    // Host-neutral routing policy owns all slot-specific decisions.
+                    const auto policy=unit::InputPolicy::EffectDefault;
                     const auto result=package?controller_->stage(*package,sampleRate_,policy):unit::StageResult::InvalidPackage;
                     if(result!=unit::StageResult::Busy){last=selected;load_.store(result==unit::StageResult::Queued?2:3);}
                 }catch(...){last=selected;load_.store(3);}
