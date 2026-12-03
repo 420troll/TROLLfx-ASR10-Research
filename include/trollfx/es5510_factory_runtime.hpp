@@ -124,7 +124,7 @@ public:
     // Atomically queue one evidence-derived ordered register group. The group
     // shares the bounded parameter-write queue/generation tracking.
     bool setRegisterGroup(const ParameterPoint::RegisterWrite* writes, std::size_t count,
-                          std::uint64_t scheduled_frame);
+                          std::uint64_t scheduled_frame, bool feedback_target = false);
     // Directional OS-style step. Does not accept an LCD scalar because LCD
     // values can correspond to two different raw states.
 #if TROLLFX_ENABLE_HALL_DECAY_COMPAT
