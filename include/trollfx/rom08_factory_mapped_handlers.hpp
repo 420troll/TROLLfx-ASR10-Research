@@ -152,20 +152,20 @@ inline bool raw_center_with_width(int q,int r,Write* w,std::size_t cap,std::size
     n=4+b;return true;
 }
 inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
-    {"bus1_mix","B1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
-    {"bus2_mix","B2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
+    {"bus1_mix","Bus 1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
+    {"bus2_mix","Bus 2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
     {"decay","Decay","",0,99,19,nullptr,0,nullptr,nullptr,&decay,"lf_decay"},
-    {"lf_decay","LF Decay","",-99,99,15,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
-    {"diffusion","Diffuse","",0,99,50,nullptr,0,&diffuse},
+    {"lf_decay","Low Frequency Decay","",-99,99,15,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
+    {"diffusion","Diffusion","",0,99,50,nullptr,0,&diffuse},
     {"hf_damping","High Frequency Damping","",0,99,0,nullptr,0,&raw_complement<0x01,0x02>,nullptr,nullptr,{},true,0},
     {"hf_bandwidth","High Frequency Bandwidth","",0,99,86,nullptr,0,&raw_complement<0x04,0x03>,nullptr,nullptr,{},true,111},
-    {"detune_rate","Det Rate","",0,99,36,nullptr,0,&rate<0x6a>},
+    {"detune_rate","Detune Rate","",0,99,36,nullptr,0,&rate<0x6a>},
     {"detune_amt","Detune Amount","",0,99,12,nullptr,0,&raw_detune,nullptr,nullptr,{},true,16},
-    {"early_level","Early Lev","",0,99,19,nullptr,0,&early},
+    {"early_level","Early Reflection Level","",0,99,19,nullptr,0,&early},
     {"center","Flanger Center","",0,99,19,nullptr,0,nullptr,nullptr,&raw_center_with_width,"width",true,25},
-    {"flange_rate","F Rate","",0,99,20,nullptr,0,&rate<0x85,0x84>},
+    {"flange_rate","Flanger Rate","",0,99,20,nullptr,0,&rate<0x85,0x84>},
     {"width","Flanger Width","",0,99,19,nullptr,0,nullptr,nullptr,&raw_width_with_center,"center",true,25},
-    {"feedback","Feedback","",-99,99,58,nullptr,0,&feedback},
+    {"feedback","Flanger Feedback","",-99,99,58,nullptr,0,&feedback},
     {"depth","Flanger Depth","",0,99,99,nullptr,0,&raw_scalar<0x88,false,true>,nullptr,nullptr,{},true,127}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"Medium","Bright","Deep","Fast"}};

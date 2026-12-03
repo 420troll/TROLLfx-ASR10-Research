@@ -298,15 +298,15 @@ inline bool encode_feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexc
     return scalar<0x89,65536,-99,99,true>(v,w,cap,n);
 }
 inline constexpr std::array<FactoryMappedParameter,10> kMappings{{
-    {"bus2","B2 Mix","",0,99,85,nullptr,0,&encode_bus2},
-    {"rate","Rate","",0,99,30,nullptr,0,&encode_rate},
+    {"bus2","Bus 2 Mix","",0,99,85,nullptr,0,&encode_bus2},
+    {"rate","Phaser Rate","",0,99,30,nullptr,0,&encode_rate},
     {"width","Phaser Width","",0,99,79,nullptr,0,&rom08::raw_scalar<0x8d>,nullptr,nullptr,{},true,101},
     {"center","Phaser Center","",-99,99,-21,nullptr,0,&rom08::raw_scalar<0x8c,true>,nullptr,nullptr,{},true,-27},
     {"phase_fb","Phaser Feedback","",-99,99,83,nullptr,0,&rom08::raw_scalar<0x8a,true>,nullptr,nullptr,{},true,107},
     {"notch","Notch Depth","",-99,99,80,nullptr,0,&rom08::raw_scalar<0x98,true,true>,nullptr,nullptr,{},true,103},
-    {"sample_hold","S/H Rate","",0,100,0,nullptr,0,&encode_sample_hold},
-    {"delay_l","Delay L","ms",0,1600,750,nullptr,0,&encode_delay_l},
-    {"delay_r","Delay R","ms",0,1600,500,nullptr,0,&encode_delay_r},
+    {"sample_hold","Sample and Hold Rate","",0,100,0,nullptr,0,&encode_sample_hold},
+    {"delay_l","Left Delay Time","ms",0,1600,750,nullptr,0,&encode_delay_l},
+    {"delay_r","Right Delay Time","ms",0,1600,500,nullptr,0,&encode_delay_r},
     {"feedback","Delay Feedback","",-99,99,24,nullptr,0,&rom08::raw_scalar<0x89,true>,nullptr,nullptr,{},true,31}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"JUST A PHASE","CLAV PHASE","SUBTLE PHASE","WILD SOLO"}};

@@ -28,7 +28,7 @@ constexpr ParamID kVariation=kInputRoute+1;
 constexpr int32 kCount=static_cast<int32>(kVariation+1);
 using generated_factory_mapping::kInputPorts;
 constexpr int32 kStateMagic=0x52303831; // R081
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E2708,0x08C1A701);
+const FUID kUID(0x8D21B964,0x7C054F62,0xA11A0801,0x20261202);
 
 class FactoryPreviewEffect final : public SingleComponentEffect {
 public:
@@ -60,7 +60,7 @@ public:
                 m.maximum-m.minimum,ParameterInfo::kCanAutomate);
             p->setPrecision(0); parameters.addParameter(p);
         }
-        auto* route=new StringListParameter(STR16("Input"),kInputRoute,nullptr,
+        auto* route=new StringListParameter(STR16("Input Routing"),kInputRoute,nullptr,
             ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
         route->appendString(STR16("Factory"));
         for(auto port:kInputPorts) {
@@ -69,7 +69,7 @@ public:
             UString(label,128).fromAscii(name);route->appendString(label);
         }
         parameters.addParameter(route);
-        auto* variation=new StringListParameter(STR16("Var"),kVariation,nullptr,
+        auto* variation=new StringListParameter(STR16("Variation"),kVariation,nullptr,
             ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
         for(const auto* name:generated_factory_mapping::kVariationNames) {
             String128 label{}; UString(label,128).fromAscii(name); variation->appendString(label);
@@ -214,7 +214,7 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"ASR08 Flange+Rev V0.1",0,
+        kVstAudioEffectClass,"AR ROM08 Flanger + Reverb V0.1",0,
         Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,
         FactoryPreviewEffect::createInstance)
 END_FACTORY

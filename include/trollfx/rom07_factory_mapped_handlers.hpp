@@ -57,20 +57,20 @@ inline bool feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
      return rom08::depth(v,w,cap,n);
  }
 inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
-    {"bus1_mix","B1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
-    {"bus2_mix","B2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
+    {"bus1_mix","Bus 1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
+    {"bus2_mix","Bus 2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
     {"decay","Decay","",0,99,39,nullptr,0,nullptr,nullptr,&decay,"lf_decay"},
-    {"lf_decay","LF Decay","",-99,99,0,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
-    {"diffusion","Diffuse","",0,99,50,nullptr,0,&diffuse},
+    {"lf_decay","Low Frequency Decay","",-99,99,0,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
+    {"diffusion","Diffusion","",0,99,50,nullptr,0,&diffuse},
     {"hf_damping","High Frequency Damping","",0,99,8,nullptr,0,&rom08::raw_complement<0x01,0x02>,nullptr,nullptr,{},true,11},
     {"hf_bandwidth","High Frequency Bandwidth","",0,99,86,nullptr,0,&rom08::raw_complement<0x04,0x03>,nullptr,nullptr,{},true,111},
-    {"detune_rate","Det Rate","",0,99,36,nullptr,0,&rate<0x6a>},
+    {"detune_rate","Detune Rate","",0,99,36,nullptr,0,&rate<0x6a>},
     {"detune_amt","Detune Amount","",0,99,9,nullptr,0,&rom08::raw_detune,nullptr,nullptr,{},true,12},
-    {"early_level","Early Lev","",0,99,19,nullptr,0,&early},
+    {"early_level","Early Reflection Level","",0,99,19,nullptr,0,&early},
     {"center","Phaser Center","",0,99,0,nullptr,0,&rom08::raw_scalar<0x8c>,nullptr,nullptr,{},true,0},
-    {"phase_rate","P Rate","",0,99,20,nullptr,0,&rate<0x8e>},
+    {"phase_rate","Phaser Rate","",0,99,20,nullptr,0,&rate<0x8e>},
     {"width","Phaser Width","",0,99,75,nullptr,0,&rom08::raw_scalar<0x8d>,nullptr,nullptr,{},true,96},
-    {"feedback","Feedback","",-99,99,50,nullptr,0,&feedback},
+    {"feedback","Phaser Feedback","",-99,99,50,nullptr,0,&feedback},
     {"depth","Phaser Depth","",0,99,99,nullptr,0,&rom08::raw_scalar<0x88,false,true>,nullptr,nullptr,{},true,127}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"Medium Phase","Bright Phase","Deep Phase","Fast Phase"}};

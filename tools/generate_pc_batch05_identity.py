@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"force_plugin"/"tools"))
 from generate_factory_program_batch import parse_index,make_target,write_target
-CATALOG={"09":["ROT.SPKR+REV","ASR09 Rotary Reverb"],"26":["EQ+DELAY LFO","ASR26 EQ Delay LFO"],"37":["PHASER+DDL","ASR37 Phaser Delay"],"38":["8-VOICE CHOR","ASR38 Eight Voice Chorus"],"39":["PITCH SHIFT","ASR39 Pitch Shift"],"40":["PITCH+DDL","ASR40 Pitch Delay"],"41":["FAST PITCHSH","ASR41 Fast Pitch Shift"]}
+CATALOG={"09":["ROT.SPKR+REV","ASR09 Rotary Reverb"],"26":["EQ+DELAY LFO","ASR26 EQ Delay LFO"],"37":["PHASER+DDL","AR ROM37 Phaser + Delay"],"38":["8-VOICE CHOR","ASR38 Eight Voice Chorus"],"39":["PITCH SHIFT","ASR39 Pitch Shift"],"40":["PITCH+DDL","ASR40 Pitch Delay"],"41":["FAST PITCHSH","ASR41 Fast Pitch Shift"]}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--slot",required=True,type=int)
@@ -23,7 +23,8 @@ def main():
         raise ValueError("Configured input is not an input serial port")
     write_target(make_target(row),args.output)
     version = "0.1"
-    uid4 = "0xB0050001u"
+    uid3 = "0xA11A3701u" if slot == 37 else f"(0xA91E2700u|{slot}u)"
+    uid4 = "0x20261202u" if slot == 37 else "0xB0050001u"
     # Split only validated input serial ports, never the output port.
     if not ports:
         raise ValueError("No validated input serial ports")
@@ -38,7 +39,7 @@ def main():
        f'inline constexpr bool kSplitInput={split};\n'
        f'inline constexpr char kPluginVersion[]="{version}.0";\n'
        f'inline constexpr std::uint32_t kStateMagic={state_magic};\n'
-       f'inline constexpr std::uint32_t kUidPart3=0xA91E2700u|{slot}u;\n'
+       f'inline constexpr std::uint32_t kUidPart3={uid3};\n'
        f'inline constexpr std::uint32_t kUidPart4={uid4};\n'
        '}\n')
     (args.output/"FactoryMappedParameters.hpp").write_text(h,encoding="utf-8")
