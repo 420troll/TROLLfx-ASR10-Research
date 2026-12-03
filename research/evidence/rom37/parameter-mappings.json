@@ -5,15 +5,48 @@
     "name": "PHASER+DDL"
   },
   "policy": "Only explicitly observed points and destinations are stated. No curves or unobserved selectors are inferred.",
-  "recovered_mapping_count": 0,
-  "mappings": [],
+  "recovered_mapping_count": 4,
+  "mappings": [
+    {
+      "source_dataset": "ROM37_WIDTH_AND_PULSE_CAPTURE_2026-12-03",
+      "status": "numerical mapping evidence with scope documented in width-and-modulation-pulse.json",
+      "id": "width",
+      "ui_label": "WIDTH",
+      "observed_register": "0x8D",
+      "calculation": "Width raw byte placed at bits 23..16; display conversion uses original table 0xFFF825A9",
+      "evidence_file": "width-and-modulation-pulse.json"
+    },
+    {
+      "source_dataset": "ROM37_WIDTH_AND_PULSE_CAPTURE_2026-12-03",
+      "status": "numerical mapping evidence with scope documented in width-and-modulation-pulse.json",
+      "id": "phase_center",
+      "ui_label": "PHASE CENTER",
+      "observed_register": "0x8C",
+      "calculation": "Signed raw byte placed at bits 23..16; magnitude display uses original table 0xFFF825A9",
+      "evidence_file": "width-and-modulation-pulse.json"
+    },
+    {
+      "source_dataset": "ROM37_WIDTH_AND_PULSE_CAPTURE_2026-12-03",
+      "status": "numerical mapping evidence with scope documented in width-and-modulation-pulse.json",
+      "id": "phaser_feedback",
+      "ui_label": "PHASER FEEDBACK",
+      "observed_register": "0x8A",
+      "calculation": "Observed factory point +83 -> 0x6B0000",
+      "evidence_file": "width-and-modulation-pulse.json"
+    },
+    {
+      "source_dataset": "ROM37_WIDTH_AND_PULSE_CAPTURE_2026-12-03",
+      "status": "numerical mapping evidence with scope documented in width-and-modulation-pulse.json",
+      "id": "notch_depth",
+      "ui_label": "NOTCH DEPTH",
+      "observed_register": "0x98",
+      "calculation": "Observed factory point +80 -> 0x676767",
+      "evidence_file": "width-and-modulation-pulse.json"
+    }
+  ],
   "unresolved_parameters": [
     "effect_variation",
     "phase_rate_1",
-    "width_1",
-    "phase_center_1",
-    "phaser_feedback_1",
-    "notch_depth_1",
     "l_r_lfo_1",
     "sample_hold_rate_1",
     "dly_time_l_1",

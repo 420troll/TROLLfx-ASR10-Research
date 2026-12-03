@@ -1,0 +1,176 @@
+{
+  "schema": "asr10-rom37-width-modulation-pulse-evidence-v1",
+  "effect": {
+    "rom": 37,
+    "name": "PHASER+DDL",
+    "variation": 1
+  },
+  "controls": {
+    "width": {
+      "display_range": [
+        0,
+        99
+      ],
+      "retained_state": "unsigned raw byte table index",
+      "conversion_table": "0xFFF825A9, full 128-entry display table; see ROM37 width trace artifact",
+      "display_to_raw_examples": [
+        {
+          "display": 79,
+          "raw": "0x65",
+          "gpr_0x8d": "0x650000"
+        },
+        {
+          "display": 80,
+          "raw": "0x67",
+          "gpr_0x8d": "0x670000",
+          "note": "raw index 0x66 duplicates display 79 and is skipped on increment"
+        },
+        {
+          "display": 99,
+          "raw": "0x7F",
+          "gpr_0x8d": "0x7F0000"
+        }
+      ],
+      "observed_calculation": "GPR[0x8D] = raw << 16",
+      "calculation_scope": "direct high-byte placement observed at the factory value and edit points; no scaling or offset observed",
+      "first_dsp_consumer": {
+        "program_word": "0x0D",
+        "instruction": "0x8D9206FB9040",
+        "role": "MAC uses oscillator GPR 0x92 times Width GPR 0x8D; destination GPR 0x92"
+      }
+    },
+    "phase_center": {
+      "display_range": [
+        -99,
+        99
+      ],
+      "retained_state": "signed 8-bit two-complement raw, 0x0002A6A2",
+      "conversion": "sign(raw) * display_table[abs(signed(raw))]",
+      "register_law": "GPR[0x8C] = signed(raw) << 16",
+      "observed_factory": {
+        "display": -21,
+        "raw": "0xE5",
+        "gpr": "0xE50000"
+      },
+      "observed_neighbors": [
+        {
+          "display": -22,
+          "raw": "0xE4",
+          "gpr": "0xE40000"
+        },
+        {
+          "display": -21,
+          "raw": "0xE5",
+          "gpr": "0xE50000"
+        },
+        {
+          "display": -20,
+          "raw": "0xE6",
+          "gpr": "0xE60000"
+        }
+      ],
+      "raw_endpoints": {
+        "display": -99,
+        "raw": "0x81",
+        "gpr": "0x810000",
+        "display_positive_99": "0x7F"
+      },
+      "source": "Previously published full signed Phase Center edit sweep in AR DSP Lab signed-parameter-editing.json",
+      "first_dsp_consumer": {
+        "program_word": "0x0C",
+        "instruction": "0xFF928CF39040",
+        "role": "ALU operand GPR 0x8C"
+      }
+    },
+    "phaser_feedback": {
+      "factory_display": 83,
+      "gpr": "0x8A",
+      "observed_value": "0x6B0000",
+      "first_dsp_consumer": {
+        "program_word": "0x01",
+        "instruction": "0x8A1581249128",
+        "role": "MAC multiplier operand GPR 0x8A"
+      }
+    },
+    "notch_depth": {
+      "factory_display": 80,
+      "gpr": "0x98",
+      "observed_value": "0x676767",
+      "first_dsp_consumer": {
+        "program_word": "0x45",
+        "instruction": "0x952098869168",
+        "role": "ALU operand GPR 0x98"
+      }
+    }
+  },
+  "factory_variation_1": {
+    "phase_rate": 30,
+    "width": 79,
+    "phase_center": -21,
+    "phaser_feedback": 83,
+    "notch_depth": 80
+  },
+  "width_99_capture": {
+    "settings": {
+      "phase_rate": 30,
+      "width": 99,
+      "phase_center": -21,
+      "phaser_feedback": 83,
+      "notch_depth": 80
+    },
+    "input": "original emulator injected 440 Hz sine, amplitude 0.25, routed to ROM37 factory input SER2/BUS2; output SER1 stereo",
+    "width_reached_at_seconds": 96.951,
+    "stable_audio_analysis_from_seconds": 97.0,
+    "analyzed_duration_seconds": 19.087,
+    "audio_rms_envelope": {
+      "window_seconds": 0.05,
+      "min_pcm16": 1095.0,
+      "max_pcm16": 24038.7,
+      "mean_pcm16": 12039.9,
+      "autocorrelation_period_seconds": 5.8500000000000005,
+      "autocorrelation_peak": 0.998856,
+      "frequency_hz": 0.17094
+    },
+    "interpretation": "A clear periodic output-level pulse is present in the original firmware-driven emulator at maximum Width. The measured envelope period is consistent with the independently sampled ROM37 low-rate candidates near 0.17108 Hz (5.845 s)."
+  },
+  "modulation_state": {
+    "previously_identified_periodic_register_candidates": [
+      "0x00",
+      "0x01",
+      "0x27",
+      "0x28",
+      "0x92",
+      "0x94"
+    ],
+    "independent_candidate_frequency_hz": 0.171084,
+    "current_capture_sampling": "all 192 GPRs every 1000 DSP frames; local trace remains private",
+    "width_center_interaction": "microprogram words 0x0C and 0x0D use GPR 0x8C and 0x8D on adjacent DSP instructions in the modulation path; see exact operands above"
+  },
+  "update_cadence": {
+    "gpr_0x8d_edit_writes": 118,
+    "gpr_0x8d_writes_after_width99": 0,
+    "captured_continuous_cpu_rewrites_after_final_edit": false,
+    "meaning": "after the final Width parameter transaction, no further CPU host writes to the Width GPR were observed during the captured 19.1 s; the periodic modulation continued in DSP execution"
+  },
+  "comparison_and_cause": {
+    "original_algorithm_presence": "pulse reproduced by original OS firmware running the research ES5510 emulator with the exact recorded parameters",
+    "parameter_mapping": "not a mapping error for the captured run: LCD Width=99 produced GPR 0x7F0000, Phase Center=-21 produced GPR 0xE50000",
+    "missing_cpu_processing": "not required for the observed pulse after parameter initialization in this capture; no continuous host writes to the four control GPRs were observed",
+    "emulation_discrepancy": "existing matched factory-width79 evidence reports direct-vs-MAME first divergence at frame 1: GPR 0x27 differs after delay RAM request 0x6478 vs 0x6477; possible source of production divergence, but not isolated as the cause of the Width99 pulse",
+    "production_comparison": "not yet run at matched custom Width99 settings; this must be resolved before attributing the audible pulse to physical original hardware versus ES5510 emulation"
+  },
+  "evidence": {
+    "prior_full_signed_center_sweep": "AR DSP Lab signed-parameter-editing.json",
+    "prior_width_table_trace": "AR DSP Lab rom37-width-display-table-trace.json",
+    "prior_factory matched differential": "AR DSP Lab matched/matched-factory-execution.json",
+    "current_log_sha256": "ab5c1697320ad3c6c11feb36af8f61e76b8bc148c5f4d581309e8db1ef6ead50",
+    "current_wav_sha256": "f6d6c65ef6c78256ca8b972d74c17a7d7095992bd2c9669cb44d45e88f740882",
+    "raw_audio_and_cpu_dsp_traces": "retained locally; not published"
+  },
+  "limitations": [
+    "Width law is directly verified at observed raw points including the full-width endpoint; no per-display 0..99 GPR dump is asserted.",
+    "Oscillator candidate identification is inherited from the published GPR scan; this targeted capture adds full-cycle output-envelope evidence.",
+    "No physical hardware capture is available.",
+    "No same-setting production runtime comparison has yet been run."
+  ]
+}
