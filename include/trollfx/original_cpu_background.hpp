@@ -98,6 +98,49 @@ struct FeedbackCallback {
         out=slew.feedback();return true;
     }
 };
+// Raw-operand rotor callback for the recovered fixed-bound ROM09 path.
+// Not a mapping from displayed Fast/Slow/Inertia to CPU operands.
+// A caller must supply an exact five-word state and known raw inertia.
+struct RotorCallback {
+    Rotor rotor{};
+    NominalClock clock{};
+    std::uint16_t target_word=0;
+    std::uint8_t inertia_byte=0;
+    bool active=false;
+    constexpr void reset() noexcept { *this=RotorCallback{}; }
+    static constexpr bool recover_state(const std::array<std::uint32_t,5>& words,
+                                        std::int32_t& state) noexcept {
+        // GPR6A is strictly increasing throughout the captured bounds.
+        // Invert by integer binary search, then require all five words exact.
+        int lo=0x0104,hi=0x6000;
+        while(lo<=hi){
+            const int mid=lo+(hi-lo)/2;
+            const auto c=Rotor{mid}.coefficients();
+            if(c[1].value24<words[1])lo=mid+1;
+            else if(c[1].value24>words[1])hi=mid-1;
+            else {
+                for(unsigned i=0;i<5;++i)if(c[i].value24!=words[i])return false;
+                state=mid;return true;
+            }
+        }
+        return false;
+    }
+    constexpr bool adopt(const std::array<std::uint32_t,5>& words,
+                         std::uint16_t target,std::uint8_t inertia,
+                         std::uint64_t first_frame) noexcept {
+        reset();
+        std::int32_t recovered=0;
+        if(!recover_state(words,recovered))return false;
+        rotor.state=recovered;target_word=target;inertia_byte=inertia;
+        clock.reset(first_frame);active=true;return true;
+    }
+    constexpr bool tick(std::uint64_t frame,std::array<Write,5>& out) noexcept {
+        if(!active||!clock.due(frame))return false;
+        rotor.tick(target_word,inertia_byte);
+        out=rotor.coefficients();
+        return true; // original callback emits even unchanged groups
+    }
+};
 constexpr bool verify_rotor_vectors() noexcept {
     const auto a=Rotor{0x0104}.coefficients();
     const auto b=Rotor{0x0204}.coefficients();
