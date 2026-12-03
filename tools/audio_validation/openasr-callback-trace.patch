@@ -1,0 +1,139 @@
+diff --git a/src/asr10.cpp b/src/asr10.cpp
+index cb6b248..18078f7 100644
+--- a/src/asr10.cpp
++++ b/src/asr10.cpp
+@@ -436,6 +436,7 @@ uint32_t Asr10::read(uint32_t a, int sz) {
+ 
+ void Asr10::write(uint32_t a, uint32_t v, int sz) {
+     a &= 0xffffff;
++    if (on_cpu_write) on_cpu_write(a, v, sz);
+     if (a < 0xf8 && a + sz > 0xf0) {
+         for (int i = 0; i < sz; i++) {
+             uint8_t b = v >> (8 * (sz - 1 - i));
+diff --git a/src/asr10.h b/src/asr10.h
+index 83f5b86..9bdfe75 100644
+--- a/src/asr10.h
++++ b/src/asr10.h
+@@ -140,6 +140,7 @@ public:
+ 
+     // diagnostic hooks
+     std::function<void(uint32_t)> on_instr;
++    std::function<void(uint32_t, uint32_t, int)> on_cpu_write;
+ 
+ private:
+     enum PageType : uint8_t { P_RAM, P_ROM, P_INT, P_OTTO, P_IO3, P_CS1, P_NONE };
+diff --git a/src/cli.cpp b/src/cli.cpp
+index badf05c..c58cb09 100644
+--- a/src/cli.cpp
++++ b/src/cli.cpp
+@@ -208,8 +208,109 @@ int main(int argc, char **argv) {
+     }
+     std::map<uint32_t, uint64_t> hist;
+     static uint32_t ring[64]; static int rp = 0;
+-    if (trap_log || pc_hist || !breaks.empty() || trace_cnt) m.on_instr = [&](uint32_t pc) {
++    const bool callback_trace = getenv("ASR_CALLBACK_TRACE") != nullptr;
++    struct CallbackRun {
++        bool active = false;
++        uint32_t target = 0, ret = 0, a1 = 0, d0 = 0, d1 = 0, a4 = 0, a5 = 0;
++        uint64_t dispatch_cycle = 0, entry_cycle = 0;
++        std::string display;
++        std::vector<uint32_t> reg_entry;
++        std::set<uint32_t> write_addresses;
++        unsigned writes = 0;
++    } callback;
++    bool dispatch_pending = false;
++    uint32_t expected_callback_pc = 0;
++    uint64_t pending_dispatch_cycle = 0;
++    uint64_t callback_id = 0;
++    std::string last_empty_display;
++    if (callback_trace) m.on_cpu_write = [&](uint32_t a, uint32_t, int) {
++        if (callback.active) {
++            ++callback.writes;
++            callback.write_addresses.insert(a & 0xffffff);
++        }
++    };
++    if (trap_log || pc_hist || !breaks.empty() || trace_cnt || callback_trace) m.on_instr = [&](uint32_t pc) {
+         pc &= 0xffffff;
++        const uint64_t cycles = m.cycles();
++        if (callback_trace && dispatch_pending) {
++            dispatch_pending = false;
++            if (pc != expected_callback_pc) {
++                fprintf(stderr, "ARCB_MISMATCH expected=%06x actual=%06x cycles=%llu frame=%llu\n",
++                        expected_callback_pc, pc, (unsigned long long)cycles,
++                        (unsigned long long)m.esp.host_frame_count());
++            } else {
++                callback = CallbackRun{};
++                callback.active = true;
++                callback.target = pc;
++                callback.entry_cycle = cycles;
++                callback.dispatch_cycle = pending_dispatch_cycle;
++                callback.display = m.panel.text();
++                callback.a1 = m68k_get_reg(NULL, M68K_REG_A1);
++                callback.d0 = m68k_get_reg(NULL, M68K_REG_D0);
++                callback.d1 = m68k_get_reg(NULL, M68K_REG_D1);
++                callback.a4 = m68k_get_reg(NULL, M68K_REG_A4);
++                callback.a5 = m68k_get_reg(NULL, M68K_REG_A5);
++                callback.ret = m.read(m68k_get_reg(NULL, M68K_REG_SP), 4);
++                callback.reg_entry.reserve(16);
++                for (int r = 0; r < 16; ++r)
++                    callback.reg_entry.push_back(m68k_get_reg(NULL, (m68k_register_t)(M68K_REG_D0 + r)));
++                fprintf(stderr, "ARCB_ENTRY id=%llu entry=%06x ret=%06x a1=%08x d0=%08x d1=%08x a4=%08x a5=%08x display=%.20s cycles=%llu frame=%llu\n",
++                        (unsigned long long)++callback_id, callback.target, callback.ret,
++                        callback.a1, callback.d0, callback.d1, callback.a4, callback.a5,
++                        callback.display.c_str(), (unsigned long long)cycles,
++                        (unsigned long long)m.esp.host_frame_count());
++            }
++        }
++        if (callback_trace && pc == 0x00721e) {
++            callback.a1 = m68k_get_reg(NULL, M68K_REG_A1);
++            callback.d0 = m68k_get_reg(NULL, M68K_REG_D0);
++            callback.d1 = m68k_get_reg(NULL, M68K_REG_D1);
++            callback.a4 = m68k_get_reg(NULL, M68K_REG_A4);
++            callback.a5 = m68k_get_reg(NULL, M68K_REG_A5);
++            callback.target = (callback.a1 + (int16_t)(callback.d0 & 0xffff)) & 0xffffff;
++            callback.ret = m.read(m68k_get_reg(NULL, M68K_REG_SP), 4);
++            callback.dispatch_cycle = cycles;
++            pending_dispatch_cycle = cycles;
++            expected_callback_pc = callback.target;
++            dispatch_pending = true;
++            uint16_t table_offset = (uint16_t)m.read(callback.a1 + 0x2c, 2);
++            uint8_t variation_selector = (uint8_t)m.read(callback.a1 + 0x63, 1);
++            uint16_t variation_offset = (uint16_t)m.read(callback.a1 + 0x2e + 2 * variation_selector, 2);
++            fprintf(stderr, "ARCB_DISPATCH a1=%08x d0=%08x d1=%08x table_offset=%04x variation_selector=%02x variation_offset=%04x effective=%06x a4=%08x a5=%08x ret=%06x cycles=%llu frame=%llu display=%.20s\n",
++                    callback.a1, callback.d0, callback.d1, table_offset, variation_selector, variation_offset,
++                    callback.target, callback.a4, callback.a5,
++                    callback.ret, (unsigned long long)cycles,
++                    (unsigned long long)m.esp.host_frame_count(), m.panel.text().c_str());
++        }
++        if (callback_trace && pc == 0x007222 && !callback.active && !dispatch_pending) {
++            std::string display = m.panel.text();
++            if (display.rfind("VAR=", 0) == 0 && display != last_empty_display) {
++                fprintf(stderr, "ARCB_EMPTY pc=%06x cycles=%llu frame=%llu display=%.20s\n", pc,
++                        (unsigned long long)cycles, (unsigned long long)m.esp.host_frame_count(), display.c_str());
++                last_empty_display = display;
++            }
++        }
++        if (callback_trace && callback.active && pc == 0x00781c) {
++            std::vector<std::string> reg_changes;
++            for (int r = 0; r < 16; ++r) {
++                uint32_t value = m68k_get_reg(NULL, (m68k_register_t)(M68K_REG_D0 + r));
++                if (value != callback.reg_entry[r]) {
++                    char item[64];
++                    snprintf(item, sizeof item, "%c%d:%08x>%08x", r < 8 ? 'D' : 'A', r & 7,
++                             callback.reg_entry[r], value);
++                    reg_changes.emplace_back(item);
++                }
++            }
++            fprintf(stderr, "ARCB_RETURN entry=%06x ret_pc=%06x duration=%llu writes=%u write_addrs=",
++                    callback.target, pc, (unsigned long long)(cycles - callback.entry_cycle), callback.writes);
++            for (uint32_t a : callback.write_addresses) fprintf(stderr, "%06x,", a);
++            fprintf(stderr, " regs=");
++            for (const auto &r : reg_changes) fprintf(stderr, "%s,", r.c_str());
++            fprintf(stderr, " cycles=%llu frame=%llu display=%.20s\n",
++                    (unsigned long long)cycles, (unsigned long long)m.esp.host_frame_count(),
++                    callback.display.c_str());
++            callback.active = false;
++        }
+         if ((pc == trace_pc || trace_pc == 1) && m.cycles() / m.cpu_clock >= trace_after) tracing = true;
+         if (tracing && trace_cnt > 0) {
+             char buf[128]; m68k_disassemble(buf, pc, M68K_CPU_TYPE_68000);
