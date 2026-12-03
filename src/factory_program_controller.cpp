@@ -237,7 +237,7 @@ struct FactoryProgramController::Impl {
                 write_count = point.write_count;
             }
             const auto frame = status.processed_dsp_frames;
-            if (runtime.setRegisterGroup(writes, write_count, frame)) {
+            if (runtime.setRegisterGroup(writes, write_count, frame, mapping.id=="feedback")) {
                 write_pending = true;
                 pending_parameter = i;
                 pending_value = target;
