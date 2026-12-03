@@ -1,0 +1,132 @@
+{
+  "schema": "asr10-rom37-es5510-mac-diagnostic-variants-v1",
+  "status": "pulse defect confirmed by hardware owner; numerical cause not yet isolated",
+  "basis": {
+    "preserved_research_commit": "fdf0a4e79ac0bc1f91502cb94c6d2727b61f3a47",
+    "hardware_observation": "The ASR-10 hardware owner reports that the original instrument does not produce the periodic pulse at ROM37 Width 99 and Phase Center -21. This supersedes prior inference that the pulse was an accepted factory characteristic.",
+    "reused_findings": [
+      "research/evidence/rom37/width-and-modulation-pulse.json",
+      "research/evidence/rom37/matched-width99-comparison.json",
+      "research/evidence/rom37/es5510-address-and-pulse-arithmetic.json"
+    ],
+    "scope": "Four isolated research-core variants were rendered with the same ROM37 validated package checkpoint, 126-event factory/edit schedule, 29,761.895 Hz DSP clock, 400,000 frames, and deterministic asymmetric 431/997 Hz stereo multitone. Proprietary package, firmware, schedule, and audio remain local. No production source was edited."
+  },
+  "source_review": {
+    "openasr_core": {
+      "path": "src/es5510.cpp",
+      "sha256": "5b2cb8ed54bfd885135ecd48456984097d9cf018ecb9bae762d0c1ff42ad7113",
+      "behavior": "Forms signed 24x24 products, applies the SIGREG-selected left shift, adds the prior MACHL value for MAC+, retains the result in int64_t MACHL, checks against signed 48-bit bounds, and writes a saturated signed-24 result on overflow. MACH ALU writes replace the upper 24 bits while preserving the lower 24 bits and clear mac_overflow."
+    },
+    "mame_core": {
+      "path": "MAME src/devices/cpu/es5510/es5510.cpp",
+      "sha256": "cb3c80859c85cf491bf4c0ef9f1d29cb378684538d2d10903061d574e2be90c6",
+      "behavior": "Uses the same signed product scaling, int64_t accumulator retention, signed-48 overflow test, and saturated output policy. OpenASR and MAME therefore agree in implementation but are not independent silicon evidence."
+    },
+    "manufacturer_specification": {
+      "document": "ENSONIQ ESP Specification, Revision 2.4, sections 3.4 and 5.3; original document is scanned and was reviewed locally.",
+      "reference": "https://drive.google.com/file/d/1dBr7-l7GJVJIKj2Y-Th4l1RPE24h2YUW/view?usp=drive_open",
+      "findings": [
+        "The specification describes a signed 24x24 product, the one-or-two-bit SIGREG normalization, and two accumulator guard/extension bits for partial sums that can later return to the least-significant 48-bit range.",
+        "It describes saturation when a result is output to the Z bus or when MAC registers are read through the X/Y path; this is not a direct statement that every intermediate accumulator update must be truncated.",
+        "The SIGREG shift selection in both implementations matches the documented bit-22 polarity.",
+        "The specification marks an ALU write to MACH as undefined. ROM37 PC 0x0C performs an ALU MOV to MACH, making the hardware's handling of this operation an unresolved implementation-specific point."
+      ]
+    }
+  },
+  "rom37_path": {
+    "control_coefficients": {
+      "width_display": 99,
+      "width_gpr_0x8d": "0x7F0000",
+      "phase_center_display": -21,
+      "phase_center_gpr_0x8c": "0xE50000",
+      "width_q1_23": "127/128 = 0.9921875",
+      "center_q1_23": "-27/128 = -0.2109375",
+      "negative_lfo_extreme_unclipped_sum": "-1.203125"
+    },
+    "pipeline": [
+      {
+        "pc": "0x0A",
+        "operation": "ALU ADDU GPR[0x26],GPR[0x99] -> GPR[0x26]; MAC+ GPR[0x28]*GPR[0x05] -> GPR[0x28]",
+        "role": "Advances the oscillator phase state with 24-bit ALU wrap and multiplier pipeline state."
+      },
+      {
+        "pc": "0x0B",
+        "operation": "ALU MOV GPR[0x00] -> GPR[0x27]; MAC+ ZERO*ZERO -> ZERO",
+        "role": "Moves the current oscillator-related value while the MAC pipeline advances."
+      },
+      {
+        "pc": "0x0C",
+        "operation": "ALU MOV GPR[0x8C] -> MACH; MAC+ GPR[0x92]*ZERO -> GPR[0x92]",
+        "role": "Loads Phase Center into the accessible MACH field while concurrently scheduling a zero-product MAC. ALU-to-MACH behavior is undefined in the manufacturer specification."
+      },
+      {
+        "pc": "0x0D",
+        "operation": "MAC+ GPR[0x92]*GPR[0x8D] -> GPR[0x92]",
+        "role": "Applies Width to the signed oscillator value and adds the retained accumulator state."
+      },
+      {
+        "pc": "0x0E",
+        "operation": "ALU SUB GPR[0x93],GPR[0x92] -> GPR[0x93]; MAC+ GPR[0x94]*ZERO -> GPR[0x94]",
+        "role": "The PC 0x0D MAC result commits in the following instruction cycle; the ALU operation runs in parallel."
+      }
+    ],
+    "previous_trace_scope": "The previously reported PC 0x0D operands were captured by replaying a saved GPR snapshot after resetting the instruction pipeline. They prove the emulator's arithmetic for that seed, not the exact in-flight silicon accumulator at the pulse maximum."
+  },
+  "variant_comparison": {
+    "frame_count": 400000,
+    "duration_seconds": 13.440002,
+    "input": "Identical deterministic stereo 431/997 Hz multitone with a frame-zero marker.",
+    "results": [
+      {
+        "variant": "baseline",
+        "change": "No diagnostic change.",
+        "core_sha256": "5b2cb8ed54bfd885135ecd48456984097d9cf018ecb9bae762d0c1ff42ad7113",
+        "sample_csv_sha256": "0480504670ecd5435028812a66d0139e9162b431ab278c2a4fbaf4fdcdf8f628",
+        "left_right_pairs_different_from_baseline": 0,
+        "max_windowed_rms_0_25s": 24362.4,
+        "assessment": "Shows the emulator's large periodic output-envelope excursions; this is the defect baseline, not a reference for authentic hardware behavior."
+      },
+      {
+        "variant": "clear_MACL_on_ALU_MACH_write",
+        "change": "A diagnostic-only interpretation of the specification's undefined ALU-to-MACH operation: load the upper field and clear the retained lower field.",
+        "core_sha256": "9523eb91581076c1bcc1b59b5d5e550218756ac36081bc67fa86b52e25d0457a",
+        "sample_csv_sha256": "bc2f45ebaf1827e8edc44ef862b535e1777b5f6673382bc1721883b03c12a204",
+        "left_right_pairs_different_from_baseline": 32764,
+        "max_absolute_channel_delta": 154,
+        "windowed_rms_range_0_25s": [4161.4, 24362.4],
+        "assessment": "Small numerical changes, but the periodic envelope excursion remains. This does not identify PC 0x0C as the pulse cause."
+      },
+      {
+        "variant": "signed_50_bit_accumulator_wrap",
+        "change": "Wrap the retained accumulator to signed 50-bit range while leaving signed-48 output overflow/saturation unchanged.",
+        "core_sha256": "6e63269300ea81a2173b9c5bbe1a79943b981b62e43f93cde2749e19bff896a4",
+        "sample_csv_sha256": "0480504670ecd5435028812a66d0139e9162b431ab278c2a4fbaf4fdcdf8f628",
+        "left_right_pairs_different_from_baseline": 0,
+        "assessment": "Bit-identical output over this run. The observed path did not require 50-bit wrap to explain the emulator pulse; this does not validate the exact accumulator width."
+      },
+      {
+        "variant": "disable_signed_48_output_saturation",
+        "change": "Write the upper 24 result bits modulo 24 bits even when the signed-48 overflow test is true.",
+        "core_sha256": "d9d5087bb40b11bcc9e38bc165b6687ef01bfddc2ee7113b5a05ffaa7e4a1fe6",
+        "sample_csv_sha256": "63fc37a6cdfa16af034774e8e4ec9e10df309483d49d80c7bab5795d4762c6d8",
+        "left_right_pairs_different_from_baseline": 394946,
+        "max_absolute_channel_delta": 59130,
+        "windowed_rms_range_0_25s": [3503.9, 9216.2],
+        "assessment": "Reduces the large periodic envelope excursion in this synthetic render but replaces saturation with wrapped out-of-range coefficients. This is not a verified fix and conflicts with the specification's stated saturation behavior for output results. Do not use in production."
+      }
+    ],
+    "common_runtime_validation": "All four diagnostic builds applied the same 126 ordered firmware/edit writes; their FactoryRuntime and registry audio-host adapter outputs matched their own direct-core outputs exactly after documented latency alignment. This validates the test harness path only, not hardware fidelity."
+  },
+  "findings_and_limits": {
+    "earliest_modelled_emulator_symptom": "In the reset-pipeline replay of the saved GPR seed, PC 0x0D's Width-scaled MAC crosses the core's signed-48 output threshold and the next instruction cycle writes a saturated GPR[0x92]. The continuous capture shows correlated near-rail GPR[0x92] values and an output envelope excursion, but no cycle-perfect instruction trace joins those exact values. The hardware owner reports no pulse on the original instrument.",
+    "earliest_confirmed_hardware_divergence": "Unknown. No physical ES5510 register or accumulator trace is available. The earliest operation requiring hardware characterization is PC 0x0C's ALU write to MACH, because the spec leaves it undefined; the diagnostic interpretation tested here does not remove the pulse.",
+    "cpu_updates": "Existing capture shows factory initialization and user edits to relevant controls; after the final Width=99 write, no further host writes to Width GPR 0x8D were recorded during the private 19.1-second emulator capture. This rules out a missing repeated Width write as the cause in that captured run, but does not establish every internal CPU update path.",
+    "independent_delay_address_issue": "The known direct-core versus MAME-derived one-word delay address difference at frame 1, PC 0x00, remains separate and is not changed by any MAC variant. Its contribution to a hardware-versus-emulator pulse has not been measured.",
+    "conclusion": "Hardware listening confirms the pulse is an emulation defect. Experiments eliminate the simple 50-bit wrap and PC 0x0C lower-field clearing hypotheses. Disabling saturation suppresses the large envelope but is not a defensible correction. No verified numerical fix is established in this increment. A physical ES5510 test or a hardware-derived trace of MACH/MACL and GPR[0x92] around PC 0x0C-0x0E is required to identify the first incorrect state before modifying the production core."
+  },
+  "reproducibility": {
+    "diagnostic_sources_and_binaries": "Temporary files in /tmp/rom37-dsp-variants; their SHA-256 hashes are recorded above. They are not part of the repository or approved builds.",
+    "reproduce": "Use the validated ROM37 package checkpoint and captured 126-event schedule already referenced in the local matched-width99-comparison harness; build the baseline core plus each isolated patch, render identical 400000-frame input at 29761.895 Hz, and compare left/right signed PCM outputs. The proprietary package and schedule are intentionally not published.",
+    "physical_method": "Use a host-controlled ES5510/ASR-10 fixture with deterministic reset and clock, load the ROM37 words and initialization writes, halt/capture after PC 0x0C and after the PC 0x0D writeback at PC 0x0E, and read MACH, MACL, GPR[0x92] plus output audio. If direct register readback is unavailable, attach a logic analyzer to host-port transfers and serial audio while single-stepping or repeating the short PC 0x0C-0x0E loop with controlled oscillator states."
+  }
+}

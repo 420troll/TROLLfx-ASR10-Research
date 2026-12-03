@@ -1,5 +1,10 @@
 {
   "schema": "asr10-rom37-es5510-arithmetic-investigation-v1",
+  "interpretation_status": {
+    "superseded_by": "research/evidence/rom37/es5510-mac-diagnostic-variants.json",
+    "hardware_owner_confirmation": "The original ASR-10 does not exhibit the periodic pulse. The prior software-only attribution to signed-48 MAC saturation is not an established hardware cause.",
+    "current_scope": "The saved-GPR replay establishes what the OpenASR core computes for a reset-pipeline seed. It does not establish the cycle-accurate physical accumulator state or earliest hardware divergence."
+  },
   "basis": {
     "accepted_commit_preserved": "c3ad147",
     "effect": "ROM37 PHASER+DDL",
@@ -98,12 +103,12 @@
       "overflow_result_written_to_gpr_0x92": "0x800000"
     },
     "causality": {
-      "first_clipping_operation": "The PC 0x0D MAC accumulation crosses the signed 48-bit limit; its one-cycle-later writeback saturates GPR[0x92] to the negative Q1.23 rail.",
-      "downstream_effect": "The coefficient rail then drives the periodic output-level pulse. The observed near-rail GPR[0x92] values and the 5.85 s output envelope share the approximately 0.171 Hz modulation period.",
-      "relation_to_delay_address_difference": "The arithmetic causes are independent. The pulse coefficient path clips before any audio-output saturation, and the same negative-rail MAC condition was reproduced from the saved GPR state with package DRAM zeroed. The address discrepancy can change delayed audio samples and remains a separate engine-fidelity issue; the available data do not quantify its contribution to pulse amplitude on hardware.",
+      "first_clipping_operation": "In the OpenASR software model, the reset-pipeline PC 0x0D MAC replay crosses its signed 48-bit output threshold and the following writeback saturates GPR[0x92]. This is a model result for the saved seed, not a verified physical-chip event.",
+      "downstream_effect": "The emulator's recurring near-rail GPR[0x92] values correlate with its 5.85 s output envelope. The hardware owner reports the original ASR-10 has no such pulse, so the correlation does not establish authentic hardware behavior.",
+      "relation_to_delay_address_difference": "The MAC diagnostic variants leave the known one-word delay-address discrepancy unchanged. Whether it contributes to the hardware-versus-emulator pulse has not been measured.",
       "mapping_or_cpu_update": "The captured Width and Center GPR values match the legal controls. No post-edit CPU rewrite is needed for the observed recurring coefficient event."
     },
-    "trace_limit": "The numerical PC 0x0D event was obtained by replaying the saved 2532000-frame GPR snapshot with a reset instruction pipeline. It confirms the arithmetic and rail-producing mechanism but is not a cycle-perfect capture of the original continuous run at the exact audio pulse maximum. A physical-silicon decision still requires the hardware test below."
+    "trace_limit": "The numerical PC 0x0D event was obtained by replaying the saved 2532000-frame GPR snapshot with a reset instruction pipeline. It confirms only the software arithmetic for that seed. It is not a cycle-perfect capture of the original continuous run at the exact audio pulse maximum, nor evidence of the physical chip's result. The hardware test below remains necessary."
   },
   "physical_es5510_verification": {
     "status": "not performed; no ES5510 hardware fixture was connected",
