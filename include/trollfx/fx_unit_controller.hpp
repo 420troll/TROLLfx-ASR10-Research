@@ -3,6 +3,7 @@
 // No file I/O, allocation, ownership destruction or locks in process().
 #pragma once
 #include "trollfx/fx_unit_registry.hpp"
+#include "trollfx/fx_unit_routing.hpp"
 #include "trollfx/fx_unit_switch.hpp"
 #include <algorithm>
 #include <array>
@@ -10,7 +11,7 @@
 #include <memory>
 namespace trollfx::es5510::fx_unit {
 enum class StageResult {Queued,Busy,InvalidPackage,PrepareFailed};
-enum class InputPolicy {FactoryInput,LegacySplit};
+enum class InputPolicy {FactoryInput,LegacySplit,EffectDefault};
 class Controller final {
     struct Prepared {
         const Definition* definition;
@@ -45,8 +46,17 @@ public:
         std::array<std::uint8_t,4> ports{};
         std::size_t count=0;
         const bool hall=d.slot==1;
-        if(hall||policy==InputPolicy::FactoryInput)ports[count++]=d.routing.input_port;
-        else {
+        const auto route = policy == InputPolicy::EffectDefault ? insert_route(d.slot) :
+            (policy == InputPolicy::FactoryInput ? InsertRoute::PackageSingle : InsertRoute::LegacySplit);
+        if(hall||route==InsertRoute::PackageSingle)ports[count++]=d.routing.input_port;
+        else if(route==InsertRoute::Bus1Candidate) {
+            // Manual + listening + emulator topology; isolated firmware capture pending.
+            // Reject incompatible packages rather than writing to an output lane.
+            if(d.routing.output_port!=kMainOutputSerial ||
+               (d.routing.host_serial_mode & (1u<<(kBus1Serial+2))))
+                return StageResult::InvalidPackage;
+            ports[count++]=kBus1Serial;
+        } else {
             // Explicit compatibility option, not proof of original bus topology.
             for(std::uint8_t p=0;p<4;++p)
                 if(p!=d.routing.output_port&&!(d.routing.host_serial_mode&(1u<<(p+2))))
