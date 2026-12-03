@@ -92,27 +92,45 @@
     },
     "package_routing_assessment": "The validated test package manifest reflects a batch-runner route that feeds only SER2/BUS2. That route excludes the independently audible SER0/BUS1 path and therefore explains missing modulation in this test configuration. This runner route is not proof of the original hardware factory input patch.",
     "variation_differences": {
+      "routing": "SER0/BUS1, SER2/BUS2, SER3/BUS3 to SER1 remains consistent in all four variations; SER1 input remains silent.",
       "reverb_send_displays": {
-        "BUS1": {
-          "variations_1_to_4": [
-            25,
-            25,
-            25,
-            25
-          ]
-        },
-        "BUS2": {
-          "variations_1_to_4": [
-            25,
-            25,
-            25,
-            25
-          ]
-        }
+        "BUS1": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "BUS2": [
+          25,
+          25,
+          25,
+          25
+        ]
       },
-      "interpretation": "The LCD variation inventory shows identical BUS1 and BUS2 reverb-mix settings across all four factory variations. The phaser controls differ by variation, but the physical bus routing has not shown a variation-specific change.",
-      "evidence_file": "research/evidence/rom07/variations.json",
-      "limit": "These are displayed factory values; raw coefficient scaling and any DSP routing change were not separately measured for variations 2\u20134."
+      "modulation_controls": {
+        "phase_center": [
+          25,
+          75,
+          0
+        ],
+        "phase_rate": [
+          22,
+          18,
+          50
+        ],
+        "phase_width": [
+          5,
+          12,
+          40
+        ],
+        "phase_feedback": [
+          78,
+          0,
+          0
+        ]
+      },
+      "measurement": "Variations 2\u20134 isolated 440 Hz response is recorded in research/evidence/rom07-08-variation-routing-probes.json.",
+      "limit": "Impulse responses and simultaneous-bus sum comparison were performed for variation 1 only."
     }
   },
   "evidence": [
@@ -149,5 +167,6 @@
     },
     "conclusion": "Output summation is additive within capture quantization for this test; no clipping observed.",
     "limits": "This does not recover the internal per-bus send coefficients or establish additivity for nonlinear/dynamic behavior, other levels, or variations 2\u20134."
-  }
+  },
+  "variation_routing_probe": "research/evidence/rom07-08-variation-routing-probes.json"
 }

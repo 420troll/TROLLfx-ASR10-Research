@@ -1,0 +1,565 @@
+{
+  "schema": "asr10-variation-routing-probes-v1",
+  "method": {
+    "execution": "Original OS/effect-task full run in OpenASR with explicit zero on unselected physical serial inputs.",
+    "stimulus": "440 Hz sine, 0.25 full-scale, duplicated stereo to one selected serial pair per run.",
+    "output": "SER1 stereo, 48 kHz signed PCM.",
+    "measurement_window": "3.75 s starting 0.25 s after the data-slider change; raw output RMS, coherent fundamental amplitude and peak.",
+    "variation_selection": "Data slider channel 5 raw values 256, 512 and 768 selected variations 2, 3 and 4; each final LCD label was checked in the capture log.",
+    "private_assets": "Only derived measurements are published; proprietary firmware, DSP words and WAV/log captures remain local."
+  },
+  "entries": [
+    {
+      "rom": 7,
+      "effect": "PHASER+REVRB",
+      "variations": [
+        {
+          "variation": 2,
+          "confirmed_lcd_label": "BRIGHT PHASE",
+          "data_slider_raw": 256,
+          "displayed_factory_controls": {
+            "phase_center": 25,
+            "phase_rate": 22,
+            "phase_width": 5,
+            "phase_feedback": 78
+          },
+          "displayed_reverb_mix": {
+            "BUS1": 25,
+            "BUS2": 25
+          },
+          "serial_probes": [
+            {
+              "input_serial": "SER0",
+              "input_bus": "BUS1",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                3540,
+                3382
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                4978,
+                4757
+              ],
+              "peak_left_right": [
+                5546,
+                5276
+              ],
+              "classification": "processed stereo modulation path"
+            },
+            {
+              "input_serial": "SER1",
+              "input_bus": null,
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                0,
+                0
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                0,
+                0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ],
+              "classification": "no measurable output"
+            },
+            {
+              "input_serial": "SER2",
+              "input_bus": "BUS2",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                6079,
+                5813
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8594,
+                8217
+              ],
+              "peak_left_right": [
+                9045,
+                9230
+              ],
+              "classification": "processed reverb path"
+            },
+            {
+              "input_serial": "SER3",
+              "input_bus": "BUS3",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                5790,
+                5790
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8188,
+                8188
+              ],
+              "peak_left_right": [
+                8189,
+                8189
+              ],
+              "classification": "dry unity-like stereo passthrough"
+            }
+          ]
+        },
+        {
+          "variation": 3,
+          "confirmed_lcd_label": "DEEP PHASE",
+          "data_slider_raw": 512,
+          "displayed_factory_controls": {
+            "phase_center": 75,
+            "phase_rate": 18,
+            "phase_width": 12,
+            "phase_feedback": 0
+          },
+          "displayed_reverb_mix": {
+            "BUS1": 25,
+            "BUS2": 25
+          },
+          "serial_probes": [
+            {
+              "input_serial": "SER0",
+              "input_bus": "BUS1",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                4932,
+                4737
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                5665,
+                5368
+              ],
+              "peak_left_right": [
+                8864,
+                8601
+              ],
+              "classification": "processed stereo modulation path"
+            },
+            {
+              "input_serial": "SER1",
+              "input_bus": null,
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                0,
+                0
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                0,
+                0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ],
+              "classification": "no measurable output"
+            },
+            {
+              "input_serial": "SER2",
+              "input_bus": "BUS2",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                6079,
+                5813
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8594,
+                8217
+              ],
+              "peak_left_right": [
+                9043,
+                9231
+              ],
+              "classification": "processed reverb path"
+            },
+            {
+              "input_serial": "SER3",
+              "input_bus": "BUS3",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                5790,
+                5790
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8188,
+                8188
+              ],
+              "peak_left_right": [
+                8189,
+                8190
+              ],
+              "classification": "dry unity-like stereo passthrough"
+            }
+          ]
+        },
+        {
+          "variation": 4,
+          "confirmed_lcd_label": "FAST PHASE",
+          "data_slider_raw": 768,
+          "displayed_factory_controls": {
+            "phase_center": 0,
+            "phase_rate": 50,
+            "phase_width": 40,
+            "phase_feedback": 0
+          },
+          "displayed_reverb_mix": {
+            "BUS1": 25,
+            "BUS2": 25
+          },
+          "serial_probes": [
+            {
+              "input_serial": "SER0",
+              "input_bus": "BUS1",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                4577,
+                4330
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                5870,
+                5603
+              ],
+              "peak_left_right": [
+                8743,
+                8787
+              ],
+              "classification": "processed stereo modulation path"
+            },
+            {
+              "input_serial": "SER1",
+              "input_bus": null,
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                0,
+                0
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                0,
+                0
+              ],
+              "peak_left_right": [
+                0,
+                0
+              ],
+              "classification": "no measurable output"
+            },
+            {
+              "input_serial": "SER2",
+              "input_bus": "BUS2",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                6079,
+                5813
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8594,
+                8217
+              ],
+              "peak_left_right": [
+                9045,
+                9230
+              ],
+              "classification": "processed reverb path"
+            },
+            {
+              "input_serial": "SER3",
+              "input_bus": "BUS3",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                5790,
+                5790
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8188,
+                8188
+              ],
+              "peak_left_right": [
+                8189,
+                8189
+              ],
+              "classification": "dry unity-like stereo passthrough"
+            }
+          ]
+        }
+      ],
+      "routing_consistency": "SER0/BUS1, SER2/BUS2 and SER3/BUS3 each feed SER1 stereo in variations 2\u20134; SER1-as-input has no measurable output. Same assignment as variation 1.",
+      "variation_changes": "BUS1 modulation response changes with the factory center/rate/width/feedback values. BUS2 reverb and BUS3 dry transfer remain stable within capture variation.",
+      "confidence": "high for audibility/serial assignment and measured 440 Hz response; medium for algorithm label from isolated tone alone."
+    },
+    {
+      "rom": 8,
+      "effect": "FLANGER+REV",
+      "variations": [
+        {
+          "variation": 2,
+          "confirmed_lcd_label": "BRIGHT FLANGE",
+          "data_slider_raw": 256,
+          "displayed_factory_controls": {
+            "flange_center": 6,
+            "flange_rate": 25,
+            "flange_width": 4,
+            "flange_feedback": 50
+          },
+          "displayed_reverb_mix": {
+            "BUS1": 25,
+            "BUS2": 25
+          },
+          "serial_probes": [
+            {
+              "input_serial": "SER0",
+              "input_bus": "BUS1",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                1655,
+                1706
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                1608,
+                1631
+              ],
+              "peak_left_right": [
+                4007,
+                4063
+              ],
+              "classification": "processed stereo modulation path"
+            },
+            {
+              "input_serial": "SER1",
+              "input_bus": null,
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                0,
+                0
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                0,
+                0
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ],
+              "classification": "no measurable output"
+            },
+            {
+              "input_serial": "SER2",
+              "input_bus": "BUS2",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                6098,
+                6175
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8621,
+                8729
+              ],
+              "peak_left_right": [
+                8977,
+                9374
+              ],
+              "classification": "processed reverb path"
+            },
+            {
+              "input_serial": "SER3",
+              "input_bus": "BUS3",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                5790,
+                5790
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8188,
+                8188
+              ],
+              "peak_left_right": [
+                8190,
+                8190
+              ],
+              "classification": "dry unity-like stereo passthrough"
+            }
+          ]
+        },
+        {
+          "variation": 3,
+          "confirmed_lcd_label": "DEEP FLANGE",
+          "data_slider_raw": 512,
+          "displayed_factory_controls": {
+            "flange_center": 50,
+            "flange_rate": 10,
+            "flange_width": 99,
+            "flange_feedback": -78
+          },
+          "displayed_reverb_mix": {
+            "BUS1": 25,
+            "BUS2": 25
+          },
+          "serial_probes": [
+            {
+              "input_serial": "SER0",
+              "input_bus": "BUS1",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                5043,
+                4852
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                3714,
+                3781
+              ],
+              "peak_left_right": [
+                14307,
+                13238
+              ],
+              "classification": "processed stereo modulation path"
+            },
+            {
+              "input_serial": "SER1",
+              "input_bus": null,
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                0,
+                0
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                0,
+                0
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ],
+              "classification": "no measurable output"
+            },
+            {
+              "input_serial": "SER2",
+              "input_bus": "BUS2",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                6098,
+                6175
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8621,
+                8729
+              ],
+              "peak_left_right": [
+                8977,
+                9375
+              ],
+              "classification": "processed reverb path"
+            },
+            {
+              "input_serial": "SER3",
+              "input_bus": "BUS3",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                5790,
+                5790
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8188,
+                8188
+              ],
+              "peak_left_right": [
+                8190,
+                8190
+              ],
+              "classification": "dry unity-like stereo passthrough"
+            }
+          ]
+        },
+        {
+          "variation": 4,
+          "confirmed_lcd_label": "FAST FLANGE",
+          "data_slider_raw": 768,
+          "displayed_factory_controls": {
+            "flange_center": 50,
+            "flange_rate": 50,
+            "flange_width": 5,
+            "flange_feedback": 0
+          },
+          "displayed_reverb_mix": {
+            "BUS1": 25,
+            "BUS2": 25
+          },
+          "serial_probes": [
+            {
+              "input_serial": "SER0",
+              "input_bus": "BUS1",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                4483,
+                4438
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                5472,
+                5528
+              ],
+              "peak_left_right": [
+                8692,
+                9242
+              ],
+              "classification": "processed stereo modulation path"
+            },
+            {
+              "input_serial": "SER1",
+              "input_bus": null,
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                0,
+                0
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                0,
+                0
+              ],
+              "peak_left_right": [
+                1,
+                1
+              ],
+              "classification": "no measurable output"
+            },
+            {
+              "input_serial": "SER2",
+              "input_bus": "BUS2",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                6098,
+                6175
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8621,
+                8729
+              ],
+              "peak_left_right": [
+                8962,
+                9377
+              ],
+              "classification": "processed reverb path"
+            },
+            {
+              "input_serial": "SER3",
+              "input_bus": "BUS3",
+              "output": "SER1 stereo",
+              "output_rms_left_right": [
+                5790,
+                5790
+              ],
+              "coherent_440_hz_amplitude_left_right": [
+                8188,
+                8188
+              ],
+              "peak_left_right": [
+                8190,
+                8190
+              ],
+              "classification": "dry unity-like stereo passthrough"
+            }
+          ]
+        }
+      ],
+      "routing_consistency": "SER0/BUS1, SER2/BUS2 and SER3/BUS3 each feed SER1 stereo in variations 2\u20134; SER1-as-input has no measurable output. Same assignment as variation 1.",
+      "variation_changes": "BUS1 modulation response changes with the factory center/rate/width/feedback values. BUS2 reverb and BUS3 dry transfer remain stable within capture variation.",
+      "confidence": "high for audibility/serial assignment and measured 440 Hz response; medium for algorithm label from isolated tone alone."
+    }
+  ]
+}
