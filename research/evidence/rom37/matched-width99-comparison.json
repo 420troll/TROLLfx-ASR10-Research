@@ -1,0 +1,54 @@
+{
+  "schema": "asr10-rom37-width99-matched-runtime-comparison-v1",
+  "effect": {
+    "rom": 37,
+    "variation": 1
+  },
+  "parameters": {
+    "phase_rate": 30,
+    "width": 99,
+    "phase_center": -21,
+    "phaser_feedback": 83,
+    "notch_depth": 80
+  },
+  "frames": 200000,
+  "sample_rate_hz": 29761.895,
+  "duration_seconds": 6.720002,
+  "events": {
+    "captured_factory_initialization": 125,
+    "observed_width99_write": {
+      "frame": 376,
+      "gpr": "0x8D",
+      "value": "0x7F0000"
+    },
+    "total_replayed": 126
+  },
+  "direct_vs_factory_runtime": {
+    "latency_aligned_frames": 2,
+    "different_float_samples": 0,
+    "rms_float": 0,
+    "peak_float": 0
+  },
+  "registry_host_adapter_48khz_vs_factory_runtime_48khz": {
+    "different_float_samples": 0,
+    "rms_float": 0,
+    "peak_float": 0
+  },
+  "direct_vs_mame_reference": {
+    "first_difference_frame": 1,
+    "first_register": "0x27",
+    "direct": "0x7FFFFD",
+    "mame": "0x7FFFFE",
+    "differing_register_frames": 199999,
+    "serial_samples_different": 399277,
+    "serial_rms_lsb": 25844.1785263,
+    "serial_peak_lsb": 65533,
+    "first_delay_ram_request": {
+      "pc": "0x00",
+      "direct_address": "0x6478",
+      "mame_address": "0x6477"
+    }
+  },
+  "scope": "Existing diagnostic renderer binary, not a production plugin build. Direct and FactoryRuntime use the same OpenASR DSP core. The independent MAME-derived reference diverges on delay addressing; physical-hardware attribution remains unresolved.",
+  "raw_traces_and_package_assets": "kept local"
+}

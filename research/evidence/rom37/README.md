@@ -7,3 +7,5 @@ Existing one-step transaction evidence, when available, is in `control-transacti
 ## Width and modulation pulse
 
 An original OS-driven ROM37 capture with Phase Rate 30, Width 99, Phase Center -21, feedback +83 and Notch Depth +80 shows a 5.85 s output-envelope pulse. Width reached GPR `0x8D` as `0x7F0000`; Phase Center reached GPR `0x8C` as `0xE50000`. The CPU made no further Width-register writes after the final edit during the 19.1 s capture. Parameter laws, DSP instruction operands, pulse measurement, and comparison limitations are recorded in [`width-and-modulation-pulse.json`](width-and-modulation-pulse.json). The audio and raw trace remain local.
+
+A 200,000-frame custom Width 99 replay is now recorded in [`matched-width99-comparison.json`](matched-width99-comparison.json). The FactoryRuntime diagnostic and registry audio adapter match the direct original-core output bit for bit after latency alignment. The independent MAME-derived core diverges at frame 1 after a one-word delay RAM address difference, so physical hardware attribution remains open.

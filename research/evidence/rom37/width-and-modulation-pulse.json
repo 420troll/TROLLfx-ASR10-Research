@@ -157,7 +157,43 @@
     "parameter_mapping": "not a mapping error for the captured run: LCD Width=99 produced GPR 0x7F0000, Phase Center=-21 produced GPR 0xE50000",
     "missing_cpu_processing": "not required for the observed pulse after parameter initialization in this capture; no continuous host writes to the four control GPRs were observed",
     "emulation_discrepancy": "existing matched factory-width79 evidence reports direct-vs-MAME first divergence at frame 1: GPR 0x27 differs after delay RAM request 0x6478 vs 0x6477; possible source of production divergence, but not isolated as the cause of the Width99 pulse",
-    "production_comparison": "not yet run at matched custom Width99 settings; this must be resolved before attributing the audible pulse to physical original hardware versus ES5510 emulation"
+    "production_comparison": "FactoryRuntime matched the original-core execution at Width99 over 200000 frames; independent MAME model diverges at frame 1 over a one-word delay-memory address discrepancy. Hardware attribution remains unresolved.",
+    "production_runtime_comparison": {
+      "runtime": "existing FactoryRuntime diagnostic matched renderer; no production plugin build was created",
+      "parameter_write": "observed ROM37 Width GPR 0x8D=0x7F0000 appended at DSP frame 376 after the captured factory initialization schedule",
+      "sample_rate_hz": 29761.895,
+      "frames": 200000,
+      "duration_seconds": 6.720002,
+      "captured_firmware_initialization_events": 125,
+      "total_events_in_replay": 126,
+      "direct_vs_factory_runtime": {
+        "latency_aligned_frames": 2,
+        "nonzero_float_differences": 0,
+        "rms_float": 0,
+        "peak_float": 0
+      },
+      "registry_host_adapter_48khz_vs_factory_runtime_48khz": {
+        "nonzero_float_differences": 0,
+        "rms_float": 0,
+        "peak_float": 0
+      },
+      "direct_vs_mame_reference": {
+        "first_difference_frame": 1,
+        "first_register": "0x27",
+        "direct": "0x7FFFFD",
+        "mame": "0x7FFFFE",
+        "differing_register_frames": 199999,
+        "serial_samples_different": 399277,
+        "serial_rms_lsb": 25844.1785263,
+        "serial_peak_lsb": 65533,
+        "first_delay_ram_request": {
+          "direct": "0x6478",
+          "mame": "0x6477",
+          "pc": "0x00"
+        }
+      },
+      "interpretation": "The existing FactoryRuntime and registry host adapter reproduce direct original-core execution exactly over 200000 frames (> one 5.85 s modulation cycle) with Width set to 99. The independent MAME-derived ES5510 model diverges from direct core at the first instruction due to a one-word delay-address difference. This establishes a concrete emulation discrepancy candidate; it does not determine physical hardware behavior."
+    }
   },
   "evidence": {
     "prior_full_signed_center_sweep": "AR DSP Lab signed-parameter-editing.json",
@@ -171,6 +207,6 @@
     "Width law is directly verified at observed raw points including the full-width endpoint; no per-display 0..99 GPR dump is asserted.",
     "Oscillator candidate identification is inherited from the published GPR scan; this targeted capture adds full-cycle output-envelope evidence.",
     "No physical hardware capture is available.",
-    "No same-setting production runtime comparison has yet been run."
+    "FactoryRuntime and direct OpenASR core share the same DSP arithmetic; their exact match validates loading, schedule, routing and adapter behavior rather than an independent implementation."
   ]
 }
