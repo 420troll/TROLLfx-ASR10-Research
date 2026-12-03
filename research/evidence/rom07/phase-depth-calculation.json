@@ -48,10 +48,56 @@
       }
     ],
     "factory_initialization_observed": {
-      "variation": 1,
-      "display": 99,
-      "raw": "0x7F",
-      "gpr_0x88": "0x7F7F7F"
+      "values": [
+        {
+          "variation": 1,
+          "display": 99,
+          "raw": "0x7F",
+          "gpr_0x88": "0x7F7F7F"
+        },
+        {
+          "variation": 2,
+          "display": 99,
+          "raw": "0x7F",
+          "gpr_0x88": "0x7F7F7F"
+        },
+        {
+          "variation": 3,
+          "display": 99,
+          "raw": "0x7F",
+          "gpr_0x88": "0x7F7F7F"
+        },
+        {
+          "variation": 4,
+          "display": 99,
+          "raw": "0x7F",
+          "gpr_0x88": "0x7F7F7F"
+        }
+      ],
+      "evidence": "one factory DSP GPR 0x88 initialization observed after selecting each of Variations 1\u20134; variation-specific values cross-checked against LCD defaults",
+      "local_event_observations": [
+        {
+          "time_seconds": 36.229,
+          "event": 9185,
+          "gpr_value": "0x7F7F7F"
+        },
+        {
+          "time_seconds": 41.091,
+          "event": 9877,
+          "gpr_value": "0x7F7F7F"
+        },
+        {
+          "time_seconds": 42.004,
+          "event": 9983,
+          "gpr_value": "0x7F7F7F"
+        },
+        {
+          "time_seconds": 43.004,
+          "event": 10089,
+          "gpr_value": "0x7F7F7F"
+        }
+      ],
+      "raw_capture_sha256": "9870f3e15aa3d3b8d9fb2b9d4c6c91fed14ea9e7754d7cf7bb8836eb842cd53a"
     },
     "first_dsp_program_consumer": {
       "program_word_index": "0x3C",
@@ -1587,7 +1633,6 @@
   "limitations": [
     "Exact dispatcher selector-to-handler entry and return address remain unresolved.",
     "DSP consumer instruction live cycle-order confirmation remains pending.",
-    "Factory retained raw values for Variations 2\u20134 have not been independently read.",
     "ROM08 Phase Depth equivalence is not assumed."
   ]
 }
