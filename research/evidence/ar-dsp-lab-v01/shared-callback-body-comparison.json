@@ -1,0 +1,30 @@
+{
+  "schema": "ar-callback-entry-body-comparison-v1",
+  "status": "partial_confirmed_shared_entry_prefix",
+  "comparison": {
+    "absolute_entry": "0x02A684",
+    "catalog_associations": ["ROM-02", "ROM-09"],
+    "catalog_entry_counts": {"ROM-02": 285, "ROM-09": 284},
+    "return_address": "0x00781C",
+    "compared_window_bytes": 64,
+    "rom02_window_sha256": "ba46d5de87935bbcca65abd981924cc0569bf66e5c21250ce723c9d4afde2974",
+    "rom09_window_sha256": "ba46d5de87935bbcca65abd981924cc0569bf66e5c21250ce723c9d4afde2974",
+    "byte_identical": true,
+    "decoded_prefix": [
+      "move.l D0,D0", "moveq #0,D0", "move.b (10,A5),D0", "lea (80,PC),A0",
+      "move.b (A0,D0.w),D0", "bne", "rts", "move.w (A4,D0.w),D0",
+      "moveq #0,D1", "move.b (11,A5),D1", "ext.w D1", "muls.w D1,D0",
+      "add.l D0,D0", "swap D0", "move.b (0,A5),D1", "ext.w D1",
+      "add.w D1,D0", "clamp D0 to 0..127", "lea $8000.w,A6"
+    ]
+  },
+  "scope_limit": "This verifies a byte-identical 64-byte prefix at one shared absolute entry. It does not establish full routine extents or compare all 91 absolute entries, including relocated effect code and alternate entry points.",
+  "provenance": {
+    "catalog": "research/evidence/ar-dsp-lab-v01/cpu-callback-catalog.json",
+    "rom02_private_capture_sha256": "de54e4b78e627c9e55d8104a5d82895dee749f25cc7e83ffc3b34a1077a8292b",
+    "rom09_private_capture_sha256": "3f2c3134b037717a621131e06144d9615dea1a36e8685bc07282572adde5d44a",
+    "rom02_callback_log_sha256": "d4a31a801583e5326affc3653b842659831a867cceb9aaa1f069ba98773b80dc",
+    "rom09_callback_log_sha256": "13681a8dc6141f052c43d05875652e6eeff99c871047680a656ce8dcf7f904b5",
+    "firmware_and_raw_logs_published": false
+  }
+}
