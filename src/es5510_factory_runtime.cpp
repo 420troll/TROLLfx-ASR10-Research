@@ -164,6 +164,7 @@ struct FactoryRuntime::Impl {
     std::size_t history_next = 0;
     std::array<std::int16_t, 8> previous_bus_inputs{};
     std::size_t previous_bus_count = 0;
+    std::array<std::uint8_t, 4> previous_bus_ports{};
     bool loaded = false;
 #if TROLLFX_ENABLE_HALL_DECAY_COMPAT
     bool hall_decay_step_state_valid = false;
@@ -227,6 +228,7 @@ struct FactoryRuntime::Impl {
         history_count = history_next = 0;
         previous_bus_inputs.fill(0);
         previous_bus_count = 0;
+        previous_bus_ports.fill(0);
         const Point initial{0.0, from_serial(dsp.ser_r(output_left())), from_serial(dsp.ser_r(output_right()))};
         history[0] = initial;
         history_count = 1;
@@ -398,6 +400,20 @@ struct FactoryRuntime::Impl {
             ++applied_writes;
         }
         sync_initialization_status();
+        // Generic factory programs: emulate silent, disconnected input buses.
+        // Preserve the approved Hall/legacy path and every configured output.
+        if (generic && descriptor.slot != 1) {
+            unsigned active = 0;
+            for (std::size_t bus = 0; bus < bus_count; ++bus)
+                active |= 1u << serial_ports[bus];
+            const unsigned protected_ports = ((dsp.serial_ctl() >> 2) & 0x0fu)
+                | (1u << descriptor.routing.output_port);
+            for (unsigned port = 0; port < 4; ++port) {
+                if ((active | protected_ports) & (1u << port)) continue;
+                dsp.ser_w(static_cast<int>(port * 2), 0);
+                dsp.ser_w(static_cast<int>(port * 2 + 1), 0);
+            }
+        }
         for (std::size_t bus = 0; bus < bus_count; ++bus) {
             dsp.ser_w(static_cast<int>(serial_ports[bus] * 2), bus_inputs[2 * bus]);
             dsp.ser_w(static_cast<int>(serial_ports[bus] * 2 + 1), bus_inputs[2 * bus + 1]);
@@ -871,11 +887,16 @@ bool FactoryRuntime::processStereoBuses(const float* input, const std::uint8_t* 
                                        std::size_t frames, double host_rate) {
     auto& s = *impl_;
     if (!s.loaded) { s.status.code = StatusCode::Empty; return false; }
-    if (((!input || !output || !serial_ports) && frames) || bus_count == 0 || bus_count > 4) {
+    if (!serial_ports || ((!input || !output) && frames) || bus_count == 0 || bus_count > 4) {
         s.status.code = StatusCode::InvalidArgument; return false;
     }
     for (std::size_t bus = 0; bus < bus_count; ++bus) {
         if (serial_ports[bus] > 3) { s.status.code = StatusCode::InvalidArgument; return false; }
+        if (s.generic && s.descriptor.slot != 1 &&
+            (serial_ports[bus] == s.descriptor.routing.output_port ||
+             (s.dsp.serial_ctl() & (1u << (serial_ports[bus] + 2))))) {
+            s.status.code = StatusCode::InvalidArgument; return false;
+        }
         for (std::size_t prior = 0; prior < bus; ++prior)
             if (serial_ports[prior] == serial_ports[bus]) {
                 s.status.code = StatusCode::InvalidArgument; return false;
@@ -898,8 +919,14 @@ bool FactoryRuntime::processStereoBuses(const float* input, const std::uint8_t* 
         std::array<std::int16_t, 8> previous{};
         for (std::size_t lane = 0; lane < bus_count * 2; ++lane) {
             current[lane] = to_serial(input[i * bus_count * 2 + lane]);
-            previous[lane] = s.previous_bus_count == bus_count
-                ? s.previous_bus_inputs[lane] : current[lane];
+            // Match history by physical port, not by its position in the caller's list.
+            previous[lane] = current[lane];
+            for (std::size_t old = 0; old < s.previous_bus_count; ++old) {
+                if (s.previous_bus_ports[old] == serial_ports[lane / 2]) {
+                    previous[lane] = s.previous_bus_inputs[old * 2 + lane % 2];
+                    break;
+                }
+            }
         }
         double accumulated = s.phase + ratio;
         std::uint32_t crossing_index = 0;
@@ -918,6 +945,8 @@ bool FactoryRuntime::processStereoBuses(const float* input, const std::uint8_t* 
         for (std::size_t lane = 0; lane < bus_count * 2; ++lane)
             s.previous_bus_inputs[lane] = current[lane];
         s.previous_bus_count = bus_count;
+        for (std::size_t bus = 0; bus < bus_count; ++bus)
+            s.previous_bus_ports[bus] = serial_ports[bus];
         s.host_frame_time = now;
         float left = 0.0f, right = 0.0f;
         s.render_at(now - output_latency, left, right);
