@@ -45,5 +45,30 @@ int main(){
     Rotor r{0x0104};r.tick(0,0x32);if(r.state!=0x0104)return 16;
     r.tick(0x4000,0x32);if(r.state!=0x0172)return 17;
     r.tick(0,0x32);if(r.state!=0x0104)return 18;
+    // Exhaustively invert the exact five-register tuple for every legal state.
+    for(int state=0x0104;state<=0x6000;++state){
+        const auto c=Rotor{state}.coefficients();
+        std::array<std::uint32_t,5> words{};
+        for(unsigned i=0;i<5;++i)words[i]=c[i].value24;
+        std::int32_t recovered=-1;
+        if(!RotorCallback::recover_state(words,recovered)||recovered!=state)return 19;
+        words[4]^=1u;
+        if(RotorCallback::recover_state(words,recovered))return 20;
+    }
+    RotorCallback rc;
+    const auto initial=Rotor{0x0104}.coefficients();
+    std::array<std::uint32_t,5> words{};
+    for(unsigned i=0;i<5;++i)words[i]=initial[i].value24;
+    if(!rc.adopt(words,0x4000,0x32,10))return 21;
+    std::array<Write,5> out{};
+    if(rc.tick(9,out)||!rc.tick(10,out)||rc.rotor.state!=0x0172)return 22;
+    if(rc.tick(366,out)||!rc.tick(367,out)||rc.rotor.state!=0x01e0)return 23;
+    rc.target_word=0;
+    if(!rc.tick(724,out)||rc.rotor.state!=0x0172)return 24;
+    if(!rc.tick(1081,out)||rc.rotor.state!=0x0104)return 25;
+    if(!rc.tick(1438,out)||rc.rotor.state!=0x0104)return 26;
+    for(unsigned i=0;i<5;++i)
+        if(out[i].gpr!=initial[i].gpr||out[i].value24!=initial[i].value24)return 27;
+    rc.reset();if(rc.tick(1795,out))return 28;
     std::cout<<"PASS: neutral feedback signed recurrence, timing, reset and instance isolation; rotor anchors\n";
 }
