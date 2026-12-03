@@ -1,3 +1,4 @@
+#include "trollfx/original_cpu_background.hpp"
 #include "trollfx/es5510_factory_runtime.hpp"
 #if TROLLFX_ENABLE_HALL_DECAY_COMPAT
 #include "trollfx/es5510_hall_decay_control.hpp"
@@ -113,6 +114,15 @@ void host_write_gpr(ES5510& dsp, std::uint8_t index, std::uint32_t value) noexce
 } // namespace
 
 struct FactoryRuntime::Impl {
+    cpu_background::FeedbackCallback feedback_callback{};
+    bool feedback_adoption_attempted=false;
+    bool feedback_target_pending=false;
+    std::uint32_t feedback_pending_word=0;
+    bool supports_feedback_callback() const noexcept {
+        return generic && (descriptor.slot==7||descriptor.slot==8) &&
+            descriptor.factory_variation==1 && mode==RateMode::FactoryReference &&
+            std::abs(dsp_rate-29761.895)<0.01;
+    }
     struct Event {
         std::uint64_t frame = 0;
         std::uint64_t order = 0;
@@ -219,6 +229,10 @@ struct FactoryRuntime::Impl {
     }
 
     void clear_stream_state() noexcept {
+        feedback_callback.reset();
+        feedback_adoption_attempted=false;
+        feedback_target_pending=false;
+        feedback_pending_word=0;
         phase = 0.0;
         host_frame_time = 0.0;
         event_count = 0;
@@ -383,8 +397,19 @@ struct FactoryRuntime::Impl {
                            double time) noexcept {
         while (event_count && events[0].frame == dsp_frames) {
             const Event event = events[0];
-            simulator_trace_write(descriptor.slot, dsp_frames, event.index, event.value);
-            host_write_gpr(dsp, event.index, event.value);
+            // Preserve captured firmware events exactly. Only live mapped
+            // feedback edits become callback targets; diagnostics and other
+            // registers retain the original event path.
+            const bool feedback_edit=event.parameter_write && !event.firmware_write &&
+                supports_feedback_callback() && event.index==0x86 &&
+                (event.value&0xffffu)==0;
+            if(feedback_edit && (!feedback_adoption_attempted||feedback_callback.active)){
+                feedback_pending_word=event.value;
+                feedback_target_pending=true;
+            } else {
+                simulator_trace_write(descriptor.slot, dsp_frames, event.index, event.value);
+                host_write_gpr(dsp, event.index, event.value);
+            }
             if (event.firmware_write && pending_firmware_writes) --pending_firmware_writes;
             if (event.parameter_write && pending_parameter_writes) --pending_parameter_writes;
             if (event.parameter_group_end && pending_parameter_writes == 0)
@@ -400,6 +425,27 @@ struct FactoryRuntime::Impl {
             ++applied_writes;
         }
         sync_initialization_status();
+        if(supports_feedback_callback() && pending_firmware_writes==0 &&
+           dsp_frames>=initialization_complete_frame){
+            if(!feedback_adoption_attempted){
+                feedback_adoption_attempted=true;
+                feedback_callback.adopt(dsp.register_value(0x86),dsp_frames);
+            }
+            if(feedback_target_pending){
+                feedback_target_pending=false;
+                if(feedback_callback.active)
+                    feedback_callback.set_target(feedback_pending_word);
+                else {
+                    simulator_trace_write(descriptor.slot,dsp_frames,0x86,feedback_pending_word);
+                    host_write_gpr(dsp,0x86,feedback_pending_word);
+                }
+            }
+            cpu_background::Write write{};
+            if(feedback_callback.tick(dsp_frames,write)){
+                simulator_trace_write(descriptor.slot,dsp_frames,write.gpr,write.value24);
+                host_write_gpr(dsp,write.gpr,write.value24);
+            }
+        }
         // Generic factory programs: emulate silent, disconnected input buses.
         // Preserve the approved Hall/legacy path and every configured output.
         if (generic && descriptor.slot != 1) {
