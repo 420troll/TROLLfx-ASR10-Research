@@ -1,0 +1,114 @@
+{
+  "schema": "asr10-rom37-es5510-arithmetic-investigation-v1",
+  "basis": {
+    "accepted_commit_preserved": "c3ad147",
+    "effect": "ROM37 PHASER+DDL",
+    "reused_evidence": [
+      "research/evidence/rom37/matched-width99-comparison.json",
+      "research/evidence/rom37/width-and-modulation-pulse.json"
+    ],
+    "new_capture_scope": "Targeted ROM37 modulation-word trace from a saved 2532000-frame GPR snapshot, with pipeline reset and zeroed package DRAM. This is not a repeat of the 200000-frame comparison or the Phase Depth sweep."
+  },
+  "first_delay_address_divergence": {
+    "dsp_frame": 1,
+    "program_counter": "0x00",
+    "instruction": "0xFFFF80259040",
+    "decoded": "MOV g25,g80 -> g25; MAC+ ZERO*ZERO -> ZERO; read delay RAM",
+    "operands": {
+      "gpr_indexed_by_pc": "0x7FFFFE",
+      "DBase_at_frame_start": "0xE47900",
+      "DLength": "0xFFFFFF",
+      "MEMSHIFT": 8,
+      "MEMMASK": "0xFFFF00",
+      "MEMINCR": "0x000100"
+    },
+    "direct_es5510_word_ring": {
+      "length_words": "(0xFFFFFF >> 8) + 1 = 0x10000",
+      "base_words": "0xE47900 >> 8 = 0xE479",
+      "offset_words": "(0x7FFFFE & 0xFFFFFF) >> 8 = 0x7FFF",
+      "sum_words": "0x16478",
+      "wrapped_words": "0x16478 - 0x10000 = 0x6478",
+      "masked_word_address": "0x6478",
+      "observed_request": "0x6478"
+    },
+    "mame_derived_word_ring": {
+      "length_bytes": "0xFFFFFF + 0x100 = 0x10000FF",
+      "byte_sum": "0xE47900 + 0x7FFFFE = 0x16478FE",
+      "byte_remainder": "0x16478FE % 0x10000FF = 0x6477FF",
+      "masked_bytes": "0x6477FF & 0xFFFF00 = 0x647700",
+      "word_address": "0x647700 >> 8 = 0x6477",
+      "observed_request": "0x6477"
+    },
+    "classification": {
+      "cause": "Ring length is applied in different units. Direct ES5510 reduces word addresses modulo the word count; the MAME-derived implementation reduces the byte sum modulo DLength+MEMINCR before masking and shifting.",
+      "not_caused_by": [
+        "signed-vs-unsigned offset arithmetic: both operands are positive here",
+        "rounding: the offset's low byte is 0xFE and is retained only by the byte-domain path before the non-word-aligned modulus",
+        "delay-counter timing: both engines decrement DBase at the preceding END boundary before frame 1"
+      ],
+      "masking_role": "The same MEMMASK is applied after each implementation's wrap. The one-word difference is introduced before the final mask by byte-domain versus word-domain wrapping.",
+      "first_trace_confirmation": {
+        "direct": "frame 1 PC 0x00 request 0x6478",
+        "mame": "frame 1 PC 0x00 request 0x6477",
+        "initial_instruction_and_host_state": "identical"
+      }
+    },
+    "minimal_synthetic_microprogram": {
+      "initial_state": "Set the fields above at a pre-frame boundary immediately before PC 0x00. DRAM contents do not affect the request address.",
+      "words": [
+        {
+          "pc": "0x00",
+          "word": "0xFFFF80259040",
+          "purpose": "Issue the ROM37 PC 0 delay-RAM read using GPR[0] as the byte offset."
+        },
+        {
+          "pc": "0x01",
+          "word": "0x7A81FFFFF040",
+          "purpose": "END the two-word program after the address request."
+        }
+      ],
+      "expected_request": {
+        "direct_es5510": "0x6478",
+        "mame_derived": "0x6477"
+      },
+      "purpose_and_limit": "This isolates address generation. It does not attempt to model ROM37's subsequent delay writes or audio output."
+    }
+  },
+  "width_99_pulse_arithmetic": {
+    "captured_controls": {
+      "width_gpr_0x8D": "0x7F0000",
+      "signed_phase_center_gpr_0x8C": "0xE50000",
+      "width_q1_23": "127/128 = 0.9921875",
+      "phase_center_q1_23": "-27/128 = -0.2109375",
+      "negative_rail_combination": "-1.0 * (127/128) - 27/128 = -1.203125",
+      "positive_rail_combination": "(8388607/8388608) * (127/128) - 27/128 = 0.781249881722033"
+    },
+    "rail_event_operands_from_targeted_private_trace": {
+      "instruction_issued": "PC 0x0D, word 0x8D9206FB9040, MAC+ GPR[0x92] * GPR[0x8D] -> GPR[0x92]",
+      "pipeline_commit": "The PC 0x0D MAC result is written at the following PC 0x0E cycle.",
+      "signed_multiplier_operand_gpr_0x92": "0x80008A = -8388470",
+      "signed_multiplier_operand_gpr_0x8D": "0x7F0000 = 8323072",
+      "mulshift": 1,
+      "exact_product_after_shift": "-139635679559680 (48-bit pattern 0x810088EC0000)",
+      "prior_accumulator_MACHL": "0xE5000047B410 = -29686809250800 as signed 48-bit",
+      "exact_accumulator_sum": "-169322488810480",
+      "signed_48_bit_range": "[-140737488355328, 140737488355327]",
+      "overflow_by": "28585000455152 below the negative limit",
+      "low_48_bits_of_unclamped_sum": "0x66008933B410",
+      "overflow_result_written_to_gpr_0x92": "0x800000"
+    },
+    "causality": {
+      "first_clipping_operation": "The PC 0x0D MAC accumulation crosses the signed 48-bit limit; its one-cycle-later writeback saturates GPR[0x92] to the negative Q1.23 rail.",
+      "downstream_effect": "The coefficient rail then drives the periodic output-level pulse. The observed near-rail GPR[0x92] values and the 5.85 s output envelope share the approximately 0.171 Hz modulation period.",
+      "relation_to_delay_address_difference": "The arithmetic causes are independent. The pulse coefficient path clips before any audio-output saturation, and the same negative-rail MAC condition was reproduced from the saved GPR state with package DRAM zeroed. The address discrepancy can change delayed audio samples and remains a separate engine-fidelity issue; the available data do not quantify its contribution to pulse amplitude on hardware.",
+      "mapping_or_cpu_update": "The captured Width and Center GPR values match the legal controls. No post-edit CPU rewrite is needed for the observed recurring coefficient event."
+    },
+    "trace_limit": "The numerical PC 0x0D event was obtained by replaying the saved 2532000-frame GPR snapshot with a reset instruction pipeline. It confirms the arithmetic and rail-producing mechanism but is not a cycle-perfect capture of the original continuous run at the exact audio pulse maximum. A physical-silicon decision still requires the hardware test below."
+  },
+  "physical_es5510_verification": {
+    "status": "not performed; no ES5510 hardware fixture was connected",
+    "address_test": "Halt a physical ES5510 or ASR-10 DSP board, load the two-word microprogram, initialize DLength=FFFFFF, MEMSHIFT=8, MEMMASK=FFFF00, MEMINCR=100, DBase=E47900 and GPR[0]=7FFFFE. Put distinct signed words at DRAM 0x6477 and 0x6478, then observe the returned DIL value or the controller-visible address trace. The expected index selects which ring convention the silicon uses.",
+    "pulse_test": "On the same fixture, run the ROM37 program with Width=99, Phase Center=-21 and a slow swept/held oscillator state. Capture MACH/MACL and the GPR[0x92] writeback at PC 0x0D/0x0E while recording stereo output. Distinct delay-RAM contents at both candidate addresses are needed to keep the address test observable.",
+    "required_instrumentation": "A known-good ES5510 board or chip test fixture with host-port control, deterministic clock/reset, RAM preload/readback, and a logic analyzer or FPGA bus probe for host transactions plus digital audio capture. MAME/source comparison alone cannot establish physical silicon behavior."
+  }
+}
