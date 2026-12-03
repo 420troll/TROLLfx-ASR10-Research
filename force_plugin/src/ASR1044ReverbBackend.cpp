@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "ASR1044ReverbBackend.h"
 #include "trollfx/stereo_insert_adapter.hpp"
+#include "trollfx/fx_unit_routing.hpp"
 #include <algorithm>
 #include <cmath>
 bool ASR1044ReverbBackend::prepare(double host_rate_hz) noexcept {
@@ -24,7 +25,10 @@ bool ASR1044ReverbBackend::set_register_group(const trollfx::es5510::ParameterPo
 }
 trollfx::es5510::RuntimeRealtimeStatus ASR1044ReverbBackend::runtime_status() const noexcept { return runtime_.getRealtimeStatus(); }
 void ASR1044ReverbBackend::process(const float* const* inputs, float* const* outputs, std::size_t frames) noexcept {
-    trollfx::es5510::process_stereo_insert(runtime_, ready_.load(std::memory_order_acquire),
+    constexpr float gains[]{1.0f,1.0f,1.0f};
+    constexpr bool solos[]{false,false,false};
+    const auto& ports=trollfx::es5510::fx_unit::kThreeBusPorts;
+    trollfx::es5510::process_stereo_insert_buses(runtime_, ready_.load(std::memory_order_acquire),
         host_rate_hz_, latency_frames_, wet_.load(std::memory_order_relaxed), inputs, outputs,
-        frames, dry_delay_, dry_position_);
+        frames, ports.data(), ports.size(), gains, solos, dry_delay_, dry_position_);
 }

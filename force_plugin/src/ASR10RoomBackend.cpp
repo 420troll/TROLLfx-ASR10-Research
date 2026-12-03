@@ -3,6 +3,7 @@
 
 bool ASR10RoomBackend::prepare(double host_rate_hz) noexcept {
     const auto* package = provider_->room_package();
+    controller_.enableProductionRouting();
     return package && controller_.prepare(*package, host_rate_hz);
 }
 

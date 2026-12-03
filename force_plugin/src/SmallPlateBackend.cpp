@@ -12,6 +12,7 @@ SmallPlateBackend::SmallPlateBackend() : provider_(kSmallPlateIdentity) {}
 
 bool SmallPlateBackend::prepare(double host_rate_hz) noexcept {
     const auto* package = provider_.package();
+    controller_.enableProductionRouting();
     return package && controller_.prepare(*package, host_rate_hz);
 }
 

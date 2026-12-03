@@ -73,10 +73,12 @@ public:
             const auto latency=std::ceil(host_rate/engine_rate)+1.0;
             if(latency>kLatency)return StageResult::InvalidPackage;
             next->pad_delay=kLatency-static_cast<unsigned>(latency);
+            if(policy==InputPolicy::EffectDefault && !hall) next->engine.enableProductionRouting();
             if(!(hall?next->engine.prepareHallCompatibility(package,host_rate):
                       next->engine.prepare(package,host_rate)))return StageResult::PrepareFailed;
-            for(std::size_t i=0;i<count;++i)
-                if(!next->engine.setInputBusLevel(i,100/int(count)))return StageResult::PrepareFailed;
+            if(policy!=InputPolicy::EffectDefault)
+                for(std::size_t i=0;i<count;++i)
+                    if(!next->engine.setInputBusLevel(i,100/int(count)))return StageResult::PrepareFailed;
             return mailbox_.stage(std::move(next))?StageResult::Queued:StageResult::Busy;
         } catch(...) {return StageResult::PrepareFailed;}
     }

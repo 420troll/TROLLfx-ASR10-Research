@@ -1,4 +1,5 @@
 #include "trollfx/factory_program_controller.hpp"
+#include "trollfx/fx_unit_routing.hpp"
 #include "trollfx/original_parameter_conversion.hpp"
 
 #include "trollfx/stereo_insert_adapter.hpp"
@@ -29,6 +30,18 @@ struct FactoryProgramController::Impl {
     std::size_t mapping_count = 0;
     std::array<std::uint8_t, 4> input_bus_ports{};
     std::size_t input_bus_count = 0;
+    bool production_routing = false;
+    bool configure_production_route(const ValidatedEffectPackage& package) noexcept {
+        if(!production_routing) return true;
+        const auto& d=package.descriptor;
+        const auto route=fx_unit::production_input_ports(d.slot,d.routing.input_port,d.routing.output_port,d.routing.host_serial_mode);
+        if(!route.count) return false;
+        input_bus_count=route.count;
+        std::copy_n(route.ports.begin(),route.count,input_bus_ports.begin());
+        for(auto& level:input_bus_levels) level.store(100,std::memory_order_relaxed);
+        for(auto& solo:input_bus_solos) solo.store(false,std::memory_order_relaxed);
+        return true;
+    }
     std::array<std::atomic<std::int32_t>, 4> input_bus_levels{};
     std::array<std::atomic<bool>, 4> input_bus_solos{};
     struct ParameterState {
@@ -288,11 +301,13 @@ bool FactoryProgramController::prepareHallCompatibility(const ValidatedEffectPac
 #endif
 }
 
+void FactoryProgramController::enableProductionRouting() noexcept { impl_->production_routing=true; }
+
 bool FactoryProgramController::prepare(const ValidatedEffectPackage& package, double host_rate_hz) {
     auto& s = *impl_;
     s.hall_compatibility=false;
     if (!std::isfinite(host_rate_hz) || host_rate_hz < 8000.0 || host_rate_hz > 192000.0 ||
-        !s.valid_mappings() ||
+        !s.configure_production_route(package) || !s.valid_mappings() ||
         !s.runtime.loadEffect(package, RateMode::FactoryReference)) {
         s.ready.store(false, std::memory_order_release);
         return false;
@@ -317,7 +332,7 @@ bool FactoryProgramController::prepare(
     auto& s = *impl_;
     s.hall_compatibility=false;
     if (!std::isfinite(host_rate_hz) || host_rate_hz < 8000.0 || host_rate_hz > 192000.0 ||
-        !s.valid_mappings() ||
+        !s.configure_production_route(package) || !s.valid_mappings() ||
         !s.runtime.loadEffect(package, std::move(checkpoint), RateMode::FactoryReference)) {
         s.ready.store(false, std::memory_order_release);
         return false;
@@ -390,12 +405,14 @@ bool FactoryProgramController::refreshInitialParameter(std::string_view id) noex
 }
 
 bool FactoryProgramController::setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept {
+    if (impl_->production_routing) return true; // legacy host state cannot override factory routing
     if (bus >= impl_->input_bus_count || percent < 0 || percent > 100) return false;
     impl_->input_bus_levels[bus].store(percent, std::memory_order_release);
     return true;
 }
 
 bool FactoryProgramController::setInputBusSolo(std::size_t bus, bool enabled) noexcept {
+    if (impl_->production_routing) return true; // no external solo in production
     if (bus >= impl_->input_bus_count) return false;
     impl_->input_bus_solos[bus].store(enabled, std::memory_order_release);
     return true;

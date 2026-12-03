@@ -74,6 +74,8 @@ public:
     FactoryProgramController(const FactoryProgramController&) = delete;
     FactoryProgramController& operator=(const FactoryProgramController&) = delete;
 
+    // Call before prepare, off the audio thread. Diagnostic constructors remain unchanged.
+    void enableProductionRouting() noexcept;
     bool prepare(const ValidatedEffectPackage& package, double host_rate_hz) override;
     bool prepare(const ValidatedEffectPackage& package,
                  std::shared_ptr<const es5510_capture::State> checkpoint,

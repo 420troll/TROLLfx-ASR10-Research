@@ -37,6 +37,7 @@ public:
         return static_cast<IAudioProcessor*>(new FactoryPreviewEffect);
     }
     tresult PLUGIN_API initialize(FUnknown* context) SMTG_OVERRIDE {
+        controller_.enableProductionRouting();
         const auto result=SingleComponentEffect::initialize(context);
         if(result!=kResultOk) return result;
         addAudioInput(STR16("Stereo In"),SpeakerArr::kStereo,kMain,BusInfo::kDefaultActive);
@@ -61,7 +62,7 @@ public:
             p->setPrecision(0); parameters.addParameter(p);
         }
         auto* route=new StringListParameter(STR16("Input"),kInputRoute,nullptr,
-            ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+            ParameterInfo::kIsHidden|ParameterInfo::kIsList);
         route->appendString(STR16("Factory"));
         for(auto port:kInputPorts) {
             String128 label{};

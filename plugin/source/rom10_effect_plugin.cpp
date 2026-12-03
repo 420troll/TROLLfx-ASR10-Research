@@ -87,6 +87,7 @@ public:
     static FUnknown* createInstance(void*) { return static_cast<IAudioProcessor*>(new Rom10Effect); }
 
     tresult PLUGIN_API initialize(FUnknown* context) SMTG_OVERRIDE {
+        controller_.enableProductionRouting();
         const auto result = SingleComponentEffect::initialize(context);
         if (result != kResultOk) return result;
         addAudioInput(STR16("Host Stereo -> ROM-10 BUS1/2/3"), SpeakerArr::kStereo, kMain, BusInfo::kDefaultActive);
@@ -118,7 +119,7 @@ public:
             String128 name;
             UString(name, 128).fromAscii(kSendNames[bus]);
             auto* send = new RangeParameter(name, kInputSendBase + bus, STR16("%"),
-                0.0, 100.0, 100.0, 100, ParameterInfo::kCanAutomate);
+                0.0, 100.0, 100.0, 100, ParameterInfo::kIsHidden);
             send->setPrecision(0);
             parameters.addParameter(send);
         }
@@ -126,7 +127,7 @@ public:
             String128 name;
             UString(name, 128).fromAscii(kSoloNames[bus]);
             parameters.addParameter(new RangeParameter(name, kInputSoloBase + bus,
-                nullptr, 0.0, 1.0, 0.0, 1, ParameterInfo::kCanAutomate));
+                nullptr, 0.0, 1.0, 0.0, 1, ParameterInfo::kIsHidden));
         }
 
         auto* variation = new StringListParameter(STR16("Var"), kVariation, nullptr, ParameterInfo::kCanAutomate | ParameterInfo::kIsList);
