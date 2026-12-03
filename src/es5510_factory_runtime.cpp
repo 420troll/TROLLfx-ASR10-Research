@@ -522,6 +522,7 @@ struct FactoryRuntime::Impl {
             dsp.ser_w(static_cast<int>(serial_ports[bus] * 2), bus_inputs[2 * bus]);
             dsp.ser_w(static_cast<int>(serial_ports[bus] * 2 + 1), bus_inputs[2 * bus + 1]);
         }
+        dsp.rom37_modulation_guard = generic && descriptor.slot == 37;
         dsp.run_frame();
         add_point(time, dsp.ser_r(output_left()), dsp.ser_r(output_right()));
         ++dsp_frames;
