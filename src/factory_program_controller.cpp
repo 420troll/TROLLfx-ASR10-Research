@@ -473,7 +473,8 @@ void FactoryProgramController::process(const float* const* inputs, float* const*
         process_stereo_insert_buses(s.runtime, s.ready.load(std::memory_order_acquire),
             s.host_rate_hz, s.latency_frames, s.wet.load(std::memory_order_relaxed),
             inputs, outputs, frames, s.input_bus_ports.data(), s.input_bus_count,
-            levels.data(), solos.data(), s.dry_delay, s.dry_position);
+            levels.data(), solos.data(), s.dry_delay, s.dry_position,
+            s.production_routing && !s.hall_compatibility);
     } else {
         process_stereo_insert(s.runtime, s.ready.load(std::memory_order_acquire),
             s.host_rate_hz, s.latency_frames, s.wet.load(std::memory_order_relaxed),
