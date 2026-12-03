@@ -316,12 +316,11 @@ inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcep
 namespace rom04 {
 inline bool encode_bus1(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(raw,w,cap,n,2,0,127))return false;
-    // Original bus mix law (ROM07/08 full-domain evidence, ROM04 anchors 25/26).
+    // Shared original table, with ROM04 transaction anchors at raw 32/33.
     const unsigned q=static_cast<unsigned>(raw);
-    const auto wet=q>=64?0x7fff00u:((q*5u/3u)<<16);
-    // Keep original shared bus-mix encoder for unverified non-anchor points.
-    if(q==32||q==33){w[0]={0x7c,wet};w[1]={0x7d,0x7fff00u};n=2;return true;}
-    return batch01::busmix<0x7c,0x7d>(original_parameter::display(raw),w,cap,n);
+    w[0]={0x7c,unsigned(rom10::kMixTableB[q])<<8};
+    w[1]={0x7d,unsigned(rom10::kMixTableB[127-q])<<8};
+    n=2;return true;
 }
 inline bool encode_feedback(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(raw,w,cap,n,1,0,127))return false;
