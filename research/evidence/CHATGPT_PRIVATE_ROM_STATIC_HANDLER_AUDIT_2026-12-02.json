@@ -1,0 +1,56 @@
+{
+  "schema": "trollfx-private-rom-static-handler-audit-v1",
+  "source": {
+    "repository": "420troll/asrPRIVATE",
+    "commit": "f3871d4a6d618b3e12d189a652492c08e842aedd",
+    "boot_rom": "memory-maps/bootrom-interleaved-fff80000.bin"
+  },
+  "findings": {
+    "rom08_width": {
+      "handler": "0xfff97b10",
+      "selector": "0x14",
+      "arithmetic": "For legal unsigned q=center and r=requested width in 0..127, d=q-64; d=d<0?-d:d+1; limit=128-2*d; coefficient=514*min(r,limit). Handler reads width at A6 and center at A6+1; destination from A2 stream.",
+      "comparison": "Equivalent to production width_coefficient(q,r) across 16384/16384 raw pairs. Static instruction decoding plus exhaustive equation comparison, not original execution of all pairs."
+    },
+    "rom08_center": {
+      "handler": "0xfff979f4",
+      "selector": "0x15",
+      "arithmetic": "Unsigned raw byte times operation-stream unsigned word, logical right shift 7, add operation-stream word and 1, then shift left 8. Candidate multiplier508/addend0 agrees with current lower center formula 128/128; upper address offset2033 words inferred from observed writes. Original stream operands not directly confirmed."
+    },
+    "rate_tables": [
+      {
+        "address": "0xfff856d6",
+        "entries_compared": 100,
+        "matched": 100,
+        "source": "include/trollfx/rom08_factory_mapped_handlers.hpp",
+        "handler": "0xfff97a4e",
+        "note": "Direct word lookup indexed by raw byte doubled. Display-to-index relation separately unresolved."
+      },
+      {
+        "address": "0xfffb5f08",
+        "entries_compared": 119,
+        "matched": 119,
+        "source": "include/trollfx/pc_batch05_handlers.hpp",
+        "note": "Byte identity establishes table contents, not every effect binding."
+      }
+    ],
+    "display_editor": {
+      "original_table": "0xfff825a9",
+      "inverse_low_100_byte_pattern_hits": 0,
+      "inverse_high_100_byte_pattern_hits": 0,
+      "os_payload_decoded_size": 195584,
+      "exact_forward_table_hits_in_os_payload": 0,
+      "note": "Simple contiguous patterns only; no proof of absence of an inverse routine."
+    }
+  },
+  "limitations": [
+    "Original firmware bytes kept private.",
+    "No complete static disassembly, original dynamic CPU execution, C++ compilation or audio validation performed.",
+    "Private OS payload load address remains unresolved."
+  ],
+  "next": [
+    "Trace original table read PC and indexed editing routine using OpenASR.",
+    "Recover ROM08 selector15 operation stream multiplier/addend words.",
+    "Connect shared raw parameter mappings and produce Batch11A."
+  ]
+}
