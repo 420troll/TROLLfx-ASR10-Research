@@ -1,0 +1,39 @@
+{
+  "schema": "trollfx-original-display-table-firmware-proof-v1",
+  "date": "2026-12-02",
+  "source": {
+    "repository": "420troll/asrPRIVATE",
+    "commit": "f3871d4a6d618b3e12d189a652492c08e842aedd",
+    "path": "memory-maps/bootrom-interleaved-fff80000.bin",
+    "blob_sha": "73506e2b93e229d5cb10b71b1c991be65a4e3814",
+    "manifest_sha256": "fe290ea4e52e7c9d229cc6e19529fdc6e5b33e74ddfcd54345660121a19cabbf",
+    "decoded_size": 262144,
+    "base": "0xfff80000"
+  },
+  "candidate": {
+    "commit": "10a68b89ee68cd0dc058294669a44501cf27a49d",
+    "path": "include/trollfx/original_parameter_conversion.hpp",
+    "entries": 128
+  },
+  "result": {
+    "exact_byte_sequence_matches": 1,
+    "matching_entries": 128,
+    "address": "0xfff825a9",
+    "file_offset": "0x25a9",
+    "following_byte_decimal": 99
+  },
+  "reference_search": {
+    "absolute_32bit_matches": 0,
+    "zero_extended_24bit_matches": 0,
+    "simple_pc_relative_displacement_matches": 0,
+    "raw_16bit_offset_25a9_matches": 0
+  },
+  "limitations": [
+    "Manifest SHA256 recorded, not independently recomputed in this check.",
+    "Byte identity confirms presence of the reconstructed table in original ROM, not execution of a specific lookup or editing routine.",
+    "Following byte is 99; semantic role unresolved.",
+    "No direct table reference found by simple searches; indirect addressing or relocation possible.",
+    "No proprietary binary or surrounding firmware bytes reproduced in this report."
+  ],
+  "next": "Research Codex should trace original CPU reads of the mapped table range during ROM37 width edits and other shared families; recover PC, caller, index operands and raw state transitions. ChatGPT can continue static analysis independently."
+}
