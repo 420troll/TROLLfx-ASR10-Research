@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // ROM07 PHASER+REVRB. Reuse shared selector-0B rate table and observed common
 // reverb handlers; use ROM07-specific register destinations for phaser and diffusion.
-// Full-range mappings other than rate are provisional listening estimates.
+// Rate, raw bus mixes and Phase Depth have original firmware evidence.
+// Other encoders retain their individual provisional/verified status.
 #pragma once
 #include "trollfx/rom08_factory_mapped_handlers.hpp"
 #include <algorithm>
@@ -51,11 +52,18 @@ inline bool feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     const auto raw=v<0?-int(magnitude):int(magnitude);
     w[0]={0x86,(unsigned(raw)&255u)<<16};n=1;return true;
 }
-// ROM07 initialization writes 0x88=0x7f7f7f at displayed depth 99.
- // Candidate destination and curve: isolated depth edit not yet captured.
- inline bool depth(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-     return rom08::depth(v,w,cap,n);
- }
+// Phase Depth: full 0..99 bidirectional original OS sweep, c3ad147.
+// Raw 0..127 -> GPR88 byte replication, factory raw127 in all variations.
+// Descriptor ordinal 0x0D is observed; actual dispatch entry remains unresolved.
+inline bool raw_depth(int q,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    return rom08::raw_scalar<0x88,false,true>(q,w,cap,n);
+}
+// Compatibility display helper: host absolute selection chooses lowest alias.
+inline bool depth(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(v<0||v>99){n=0;return false;}
+    return raw_depth(original_parameter::raw_interval(v).lo,w,cap,n);
+}
+static_assert(original_parameter::repeated_byte(127)==0x7f7f7fu);
 inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"bus1_mix","Bus 1 Reverb Mix","",0,99,25,nullptr,0,&rom08::raw_mix<0x7c,0x7d>,nullptr,nullptr,{},true,32},
     {"bus2_mix","Bus 2 Reverb Mix","",0,99,25,nullptr,0,&rom08::raw_mix<0x7a,0x7b>,nullptr,nullptr,{},true,32},
@@ -71,7 +79,7 @@ inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"phase_rate","P Rate","",0,99,20,nullptr,0,&rate<0x8e>},
     {"width","Phaser Width","",0,99,75,nullptr,0,&rom08::raw_scalar<0x8d>,nullptr,nullptr,{},true,96},
     {"feedback","Feedback","",-99,99,50,nullptr,0,&feedback},
-    {"depth","Phaser Depth","",0,99,99,nullptr,0,&rom08::raw_scalar<0x88,false,true>,nullptr,nullptr,{},true,127}
+    {"depth","Phaser Depth","",0,99,99,nullptr,0,&raw_depth,nullptr,nullptr,{},true,127}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"Medium Phase","Bright Phase","Deep Phase","Fast Phase"}};
 inline constexpr std::array<std::array<int,15>,4> kVariationDefaults{{
