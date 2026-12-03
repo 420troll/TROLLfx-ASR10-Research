@@ -1,0 +1,123 @@
+{
+  "schema": "asr10-cpu-continuous-processing-rom11-13-v1",
+  "status": "instruction-level arithmetic recovered; descriptor semantics and helper packing partially unresolved",
+  "source": {
+    "firmware_sha256": {
+      "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    },
+    "public_callback_catalog_commit": "017d9ab",
+    "private_callback_log_sha256_by_rom": {
+      "11": "ffa7e3db073f68657476f7e52694a768980778b0d5f2dfba80a831eec39ca11a",
+      "12": "ace15a04889560c0733429062dd5a62b3a62e44a04f978f7d495a8adfd0de1b4",
+      "13": "bc6192af52589e186f42862dcd2254d0b7ee8cdd670178e105c999984e8ebe1c"
+    },
+    "disassembly_method": "Original boot ROM loaded by the local research-cli disassembler; no firmware image or raw private callback log is included in this repository."
+  },
+  "shared_selector_table": {
+    "rom11_address": "0xFFF9D608",
+    "rom12_address": "0xFFF9FCDA",
+    "rom13_address": "0xFA0376",
+    "rom11_bytes_hex": "0A 08 16 10 0E 1A 18 1C 14 1E 0C 00",
+    "rom12_bytes_hex": "0A 08 16 10 0E 1A 18 1C 14 1E 0C 00",
+    "rom13_bytes_hex": "0A 08 16 10 0E 1A 18 1C 14 14 0C 00",
+    "meaning": "A zero-extended selector byte indexes the table. A zero result returns without calculation; otherwise the selected word at A4+offset is the signed multiplier input. ROM13's selector index 9 aliases offset 0x14 instead of ROM11/12 offset 0x1E."
+  },
+  "effects": [
+    {
+      "rom": 11,
+      "name": "CMP+DIST+REV",
+      "routine": {
+        "entry": "0xFFF9D5AC",
+        "calculation_entry": "0xFFF9D5BE",
+        "return_address": "0x00781C",
+        "callback_cadence_median_dsp_frames": 357,
+        "variation_callbacks": [
+          {"variation": 1, "callback_entry": "0xFFF9D5AC", "calls": 66},
+          {"variation": 2, "callback_entry": "0x0002B878", "calls": 50},
+          {"variation": 3, "callback_entry": "0x0002B878", "calls": 59},
+          {"variation": 4, "callback_entry": "0x0002B878", "calls": 175}
+        ]
+      },
+      "operands": {
+        "selector": "u8[A5+0x0B]",
+        "signed_multiplier": "s8[A5+0x0C]",
+        "signed_addend": "s8[A5+0x0A]",
+        "selected_table_word": "s16[word at A4 + selector_table[u8[A5+0x0B]]]"
+      },
+      "target_equation": "target = clamp_s8(floor(selected_table_word * signed_multiplier / 32768) + signed_addend)",
+      "retained_state_and_update": "S is signed byte at 0x8000. If target < S, S := S-1; if target > S, S := S+1; otherwise S is unchanged. At most one signed-byte step is taken per callback invocation.",
+      "write_path": "After the state update, A2 := A1+0x0122 and the routine calls 0x0000801E.",
+      "observed_register_destination": null,
+      "limitations": ["The callback catalog found no in-callback DSP GPR destination for ROM11, so the helper's final destination and value packing are not claimed.", "A4 table words and A5 descriptor fields were not captured as values; the equation is exact in terms of those live operands."]
+    },
+    {
+      "rom": 12,
+      "name": "DIST+CHO+REV",
+      "routine": {
+        "entry": "0xFFF9FC7C",
+        "calculation_entry": "0xFFF9FC8E",
+        "return_address": "0x00781C",
+        "callback_cadence_median_dsp_frames": 357,
+        "variation_callbacks": [
+          {"variation": 1, "callback_entry": "0xFFF9FC7C", "calls": 66},
+          {"variation": 2, "callback_entry": "0x0002A76A", "calls": 51},
+          {"variation": 3, "callback_entry": "0x0002A76A", "calls": 58},
+          {"variation": 4, "callback_entry": "0x0002A76A", "calls": 175}
+        ]
+      },
+      "operands": {
+        "selector": "u8[A5+0x12]",
+        "signed_multiplier": "s8[A5+0x13]",
+        "unsigned_base": "u8[A5+0x05]",
+        "selected_table_word": "s16[word at A4 + selector_table[u8[A5+0x12]]]"
+      },
+      "target_equation_32bit": "target = clamp_[0,0x7FFFFF](int32((2 * selected_table_word * signed_multiplier) + (unsigned_base << 16)))",
+      "retained_state_and_update": "S is a 24-bit nonnegative value stored as a longword at 0x8000. If target == S, no write occurs. Otherwise S := arithmetic_shift_right_2(target + 3*S), equivalent to floor((target+3*S)/4).",
+      "observed_register_destination": "GPR 0x85",
+      "write_path": "D1 := 0x85; jump to 0x00008030 after storing S at 0x8000.",
+      "arithmetic_examples": [
+        {"old_state": "0x000000", "target": "0x7FFFFF", "new_state": "0x1FFFFF"},
+        {"old_state": "0x1FFFFF", "target": "0x7FFFFF", "new_state": "0x37FFFF"},
+        {"old_state": "0x7FFFFF", "target": "0x000000", "new_state": "0x5FFFFF"}
+      ],
+      "limitations": ["The callback catalog confirms GPR 0x85 and the recurring callback cadence, but the selected A4 table word and descriptor bytes were not logged; numerical output examples above validate the recovered recurrence, not a particular factory preset."]
+    },
+    {
+      "rom": 13,
+      "name": "WAH+DIST+REV",
+      "routine": {
+        "entry": "0xFA0318",
+        "calculation_entry": "0xFA032A",
+        "return_address": "0x00781C",
+        "callback_cadence_median_dsp_frames": 357,
+        "variation_callbacks": [
+          {"variation": 1, "callback_entry": "0xFA0318", "calls": 66},
+          {"variation": 2, "callback_entry": "0x0002B870", "calls": 50},
+          {"variation": 3, "callback_entry": "0x0002B870", "calls": 59},
+          {"variation": 4, "callback_entry": "0x0002B870", "calls": 175}
+        ]
+      },
+      "operands": {
+        "selector": "u8[A5+0x0A]",
+        "signed_multiplier": "s8[A5+0x0B]",
+        "signed_addend": "s8[A5+0x07]",
+        "negative_floor_magnitude": "u8[A5+0x06]",
+        "selected_table_word": "s16[word at A4 + selector_table[u8[A5+0x0A]]]"
+      },
+      "target_equation": "x = clamp_s8(floor(selected_table_word * signed_multiplier / 32768) + signed_addend); target = max(x, -negative_floor_magnitude)",
+      "retained_state_and_update": "The routine overwrites byte[0x8000] with target on each callback. This is direct assignment; no slew recurrence is present.",
+      "observed_register_destination": "GPR 0x91",
+      "write_path": "A2 := A1+0x00FC; call 0x0000801E after storing the target byte.",
+      "arithmetic_examples": [
+        {"x": -128, "negative_floor_magnitude": 0, "target": 0},
+        {"x": -128, "negative_floor_magnitude": 24, "target": -24},
+        {"x": 35, "negative_floor_magnitude": 24, "target": 35}
+      ],
+      "limitations": ["The callback catalog confirms GPR 0x91, but the generic 0x801E helper's final signed-byte-to-24-bit packing was not reconstructed here.", "Examples exercise only the recovered clamp and floor logic; they are not captured factory values."]
+    }
+  ],
+  "reproduction": {
+    "method": "The calculation was read from the original boot-ROM instruction bytes at the listed addresses using the local OpenASR research CLI's --dis and --hexdump options. Use the SHA-256 values above to identify the exact ROM pair. The CLI source/build and all raw firmware/callback logs remain local; no external capture or production build is required to reproduce the instruction-level equations."
+  }
+}
