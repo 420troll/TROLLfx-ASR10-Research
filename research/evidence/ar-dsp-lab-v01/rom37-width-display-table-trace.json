@@ -1,0 +1,120 @@
+{
+  "schema": "ar-original-display-conversion-cpu-trace-v1",
+  "status": "dynamically_verified",
+  "effect": {
+    "rom_slot": 37,
+    "name": "PHASER+DDL",
+    "variation": 1,
+    "field": "PHASE RATE WIDTH",
+    "initial_lcd": "PHASE RATE=30 WIDTH=79"
+  },
+  "table": {
+    "base_original_address": "0xFFF825A9",
+    "verified_extent": 128,
+    "index_register": "D0.w",
+    "base_register": "A0",
+    "observed_entries": {
+      "0x64": {"display_byte_hex": "0x4E", "display_value": 78},
+      "0x65": {"display_byte_hex": "0x4F", "display_value": 79},
+      "0x66": {"display_byte_hex": "0x4F", "display_value": 79},
+      "0x67": {"display_byte_hex": "0x50", "display_value": 80}
+    },
+    "extent_validation_source": "Independent static verification at 420troll/asrPRIVATE commit f3871d4a6d618b3e12d189a652492c08e842aedd; this trace dynamically checks the listed Width entries."
+  },
+  "access_paths": [
+    {
+      "purpose": "edit-step duplicate-display comparison",
+      "instructions": [
+        {"pc": "0xFFF8AEBC", "opcode": "move.b (A0,D0.w),D2", "meaning": "read current display byte"},
+        {"pc": "0xFFF8AEC0", "opcode": "add.w D7,D0", "meaning": "form adjacent raw index using direction"},
+        {"pc": "0xFFF8AEC2", "opcode": "cmp.b (A0,D0.w),D2", "meaning": "compare adjacent display byte with current display byte"},
+        {"pc": "0xFFF8AEC6", "opcode": "bne 0xFFF8AECA", "meaning": "skip helper adjustment when display byte changes"},
+        {"pc": "0xFFF8AEC8", "opcode": "add.b D7,(A6)", "meaning": "pre-adjust retained raw byte when adjacent table entries display identically"},
+        {"pc": "0xFFF8AECA", "opcode": "rts", "meaning": "return to shared edit-step handler"}
+      ],
+      "immediate_return_pc": "0x00005054",
+      "direction_callers": {
+        "increment": "0x00003592",
+        "decrement": "0x00003598"
+      },
+      "confidence": "high: instruction addresses, operands, return stack and direction register observed dynamically"
+    },
+    {
+      "purpose": "render field value to LCD",
+      "instruction": {"pc": "0x00004A50", "opcode": "move.b (A0,D0.w),D0"},
+      "return_pc": "0x00004A42",
+      "caller_return_pc": "0x00004708",
+      "confidence": "high: instruction address and operands observed dynamically"
+    }
+  ],
+  "retained_raw_parameter": {
+    "cpu_ram_address": "0x0002A6A1",
+    "width": "1 byte",
+    "address_register": "A6",
+    "initial_raw_byte": "0x65",
+    "meaning": "active ROM37 VAR1 Width editor value; changes at this byte were followed by the Width LCD value"
+  },
+  "ordered_edits": [
+    {
+      "direction": "increment",
+      "direction_operand_D7": "0x00000001",
+      "before": {"raw_byte": "0x65", "table_index": "0x65", "display": 79},
+      "table_comparison": [
+        {"pc": "0xFFF8AEBC", "D0_index": "0x65", "table_byte": "0x4F"},
+        {"pc": "0xFFF8AEC2", "D0_index": "0x66", "table_byte": "0x4F"}
+      ],
+      "ordered_raw_writes": [
+        {"pc": "0xFFF8AEC8", "instruction": "add.b D7,(A6)", "address": "0x0002A6A1", "new_byte": "0x66"},
+        {"pc": "0x0000DBBA", "instruction": "addq.b #1,(A6)", "address": "0x0002A6A1", "new_byte": "0x67"}
+      ],
+      "after": {"raw_byte": "0x67", "table_index": "0x67", "display": 80},
+      "interpretation": "Because indices 0x65 and 0x66 both display 79, the helper first advances across the duplicate entry; the outer increment then reaches index 0x67 and display 80."
+    },
+    {
+      "direction": "decrement across changed display entry",
+      "direction_operand_D7": "0xFFFFFFFF",
+      "before": {"raw_byte": "0x67", "table_index": "0x67", "display": 80},
+      "table_comparison": [
+        {"pc": "0xFFF8AEBC", "D0_index": "0x67", "table_byte": "0x50"},
+        {"pc": "0xFFF8AEC2", "D0_index": "0x66", "table_byte": "0x4F"}
+      ],
+      "ordered_raw_writes": [
+        {"pc": "0x0000DB8E", "instruction": "subq.b #1,(A6)", "address": "0x0002A6A1", "new_byte": "0x66"}
+      ],
+      "after": {"raw_byte": "0x66", "table_index": "0x66", "display": 79},
+      "interpretation": "The adjacent entries differ, so the table helper does not pre-adjust; the outer decrement updates the stored byte once."
+    },
+    {
+      "direction": "decrement across duplicate display entry",
+      "direction_operand_D7": "0xFFFFFFFF",
+      "before": {"raw_byte": "0x66", "table_index": "0x66", "display": 79},
+      "table_comparison": [
+        {"pc": "0xFFF8AEBC", "D0_index": "0x66", "table_byte": "0x4F"},
+        {"pc": "0xFFF8AEC2", "D0_index": "0x65", "table_byte": "0x4F"}
+      ],
+      "ordered_raw_writes": [
+        {"pc": "0xFFF8AEC8", "instruction": "add.b D7,(A6)", "address": "0x0002A6A1", "new_byte": "0x65"},
+        {"pc": "0x0000DB8E", "instruction": "subq.b #1,(A6)", "address": "0x0002A6A1", "new_byte": "0x64"}
+      ],
+      "after": {"raw_byte": "0x64", "table_index": "0x64", "display": 78},
+      "interpretation": "The helper pre-adjusts over the duplicate 79 entry, then the outer decrement reaches the prior displayed value 78. This confirms direction-dependent duplicate skipping in both directions."
+    }
+  ],
+  "shared_edit_handler_bounds": {
+    "minimum_raw_byte": 0,
+    "maximum_raw_byte": 127,
+    "evidence": "The shared handler loads the lower and upper bounds from offsets +2 and +3 of the active field descriptor, then applies the DB8E decrement and DBBA increment checks."
+  },
+  "provenance": {
+    "openasr_source_commit": "e63dd1c2c18cfc62285715fcf7cc567ca460d779",
+    "private_trace_log_sha256": "36dcdb1a59336dea67a0c6a145de14b5c11ae95bda1abedc34ecde97b78f2246",
+    "openasr_cli_sha256": "141eea0ac3653c57bf11a9b85148ea4005b90198f61906f56a57c61c09ee0c1e",
+    "trace_patch_sha256": "877d3127e6691cbfcd5c13882d9a50e0089634596fe8db1fa3fa5b6daf6ac27a",
+    "source_sha256": {
+      "asr10.h": "0ca2df4f53eb0ba223a6ac88d5d169119305ca3f938fb740e091ac0f78270fe6",
+      "asr10.cpp": "68839c6df4e3145088e99247e9e5a409329624ad0777012d6c38a7fc467b62e1",
+      "cli.cpp": "d1814361a2877cb57e1640e2ea209a8a61d18b3017f5a79ea62ca237e3b0ceb7"
+    },
+    "raw_firmware_and_trace_logs": "kept in local private-results only"
+  }
+}
