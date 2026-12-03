@@ -19,5 +19,37 @@
     "https://github.com/peroberg/OpenASR/blob/master/src/mame/ensoniq/asr10_boot.cpp#L824-L842"
   ],
   "processing_path_classification": "research/evidence/rom06-09-13-processing-path-classification.json",
-  "simultaneous_sum_observation": "Output is additive to 16-bit quantization for the simultaneous equal-tone probe; ROM12 right output shows saturation. See the processing classification file."
+  "simultaneous_sum_observation": "Output is additive to 16-bit quantization for the simultaneous equal-tone probe; ROM12 right output shows saturation. See the processing classification file.",
+  "automated_impulse_screening": {
+    "evidence": "research/evidence/serial-routing-impulse-classification.json",
+    "routes": [
+      {
+        "input_serial_bus": "SER0 / BUS1",
+        "classification": "processed response with measurable decay or delayed energy",
+        "early_peak_pcm": 673,
+        "later_peak_pcm": 699,
+        "max_tail_window_rms_pcm": 57.47,
+        "sample_rate_hz": 44100,
+        "tone_path_active": true
+      },
+      {
+        "input_serial_bus": "SER2 / BUS2",
+        "classification": "processed response with measurable decay or delayed energy",
+        "early_peak_pcm": 1354,
+        "later_peak_pcm": 852,
+        "max_tail_window_rms_pcm": 42.5,
+        "sample_rate_hz": 44100,
+        "tone_path_active": true
+      },
+      {
+        "input_serial_bus": "SER3 / BUS3",
+        "classification": "impulse-suppressed or transient-dependent response",
+        "early_peak_pcm": 2,
+        "later_peak_pcm": 1,
+        "max_tail_window_rms_pcm": 0.41,
+        "sample_rate_hz": 44100,
+        "tone_path_active": true
+      }
+    ]
+  }
 }

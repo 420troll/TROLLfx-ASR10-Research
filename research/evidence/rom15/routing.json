@@ -21,5 +21,37 @@
   },
   "isolated_tone_probe": "research/evidence/serial-routing-isolated-tone-probes.json",
   "measured_assignment": "SER0, SER2 and SER3 each produce output at SER1; SER1-as-input produced no measurable output at tested level.",
-  "processing_classification": "Tone response recorded; effect-specific bus processing and mix law are not inferred from names alone."
+  "processing_classification": "Tone response recorded; effect-specific bus processing and mix law are not inferred from names alone.",
+  "automated_impulse_screening": {
+    "evidence": "research/evidence/serial-routing-impulse-classification.json",
+    "routes": [
+      {
+        "input_serial_bus": "SER0 / BUS1",
+        "classification": "processed response with measurable decay or delayed energy",
+        "early_peak_pcm": 1026,
+        "later_peak_pcm": 632,
+        "max_tail_window_rms_pcm": 24.72,
+        "sample_rate_hz": 44100,
+        "tone_path_active": true
+      },
+      {
+        "input_serial_bus": "SER2 / BUS2",
+        "classification": "processed response with measurable decay or delayed energy",
+        "early_peak_pcm": 828,
+        "later_peak_pcm": 510,
+        "max_tail_window_rms_pcm": 19.91,
+        "sample_rate_hz": 44100,
+        "tone_path_active": true
+      },
+      {
+        "input_serial_bus": "SER3 / BUS3",
+        "classification": "impulse-suppressed or transient-dependent response",
+        "early_peak_pcm": 2,
+        "later_peak_pcm": 2,
+        "max_tail_window_rms_pcm": 0.55,
+        "sample_rate_hz": 44100,
+        "tone_path_active": true
+      }
+    ]
+  }
 }

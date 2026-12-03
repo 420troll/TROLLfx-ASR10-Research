@@ -15,8 +15,8 @@
     "execution": "Original ASR-10 OS and effect task running in OpenASR; DSP program is the factory ROM07 program.",
     "selection": "Factory slot ROM07, variation 1.",
     "input_isolation": "For each probe, one physical serial pair was driven and all other serial inputs were explicitly written as zero on every frame.",
-    "tone": "440 Hz, 0.25 full-scale duplicated to both lanes; output measured at 48 kHz.",
-    "impulse": "Single 0.25 full-scale impulse, separately on left and right lane; output measured at 48 kHz.",
+    "tone": "440 Hz, 0.25 full-scale duplicated to both lanes; output measured at 44.1 kHz.",
+    "impulse": "Single 0.25 full-scale impulse, separately on left and right lane; output measured at 44.1 kHz.",
     "capture_window": "Sine statistics use a 3.75 s stable window after variation 1 selection. Impulse event is at 40.700 s in these host captures.",
     "private_capture_policy": "Raw firmware, DSP program words, memory dumps and WAV/log captures remain local. This file contains derived measurements only."
   },
@@ -142,7 +142,7 @@
     "variation": 1,
     "input_route": "SER0, SER2 and SER3 fed the same 440 Hz, 0.25 full-scale stereo tone; other physical serial inputs were zero.",
     "comparison": "Simultaneous SER1 output compared sample-by-sample with the sum of the three independently captured SER1 outputs from the same selection timing.",
-    "units": "48 kHz signed 16-bit PCM counts",
+    "units": "44.1 kHz signed 16-bit PCM counts",
     "metrics": {
       "output_rms_left_right": [
         15497.1,
@@ -169,5 +169,31 @@
     "limits": "This does not recover the internal per-bus send coefficients or establish additivity for nonlinear/dynamic behavior, other levels, or variations 2\u20134."
   },
   "variation_routing_probe": "research/evidence/rom07-08-variation-routing-probes.json",
-  "bus_mix_coefficients": "research/evidence/rom07-08-bus-mix-coefficients.json"
+  "bus_mix_coefficients": "research/evidence/rom07-08-bus-mix-coefficients.json",
+  "automated_impulse_screening": {
+    "evidence": "research/evidence/serial-routing-impulse-classification.json",
+    "routes": [
+      {
+        "input_serial_bus": "SER0 / BUS1",
+        "classification": "processed stereo modulation path with a decaying tail",
+        "quantitative_metrics_available": false,
+        "prior_impulse_observation": "Both output channels respond to either one-sided input; left/right responses are not identical. Decaying output remains measurable through at least 1 s.",
+        "tone_path_active": true
+      },
+      {
+        "input_serial_bus": "SER2 / BUS2",
+        "classification": "processed stereo reverb path with cross-channel tail",
+        "quantitative_metrics_available": false,
+        "prior_impulse_observation": "An impulse initially exits primarily on the corresponding output side; both sides then contain a decaying tail. A left-only impulse's first 5 ms output RMS was 24.1 left / 0.0 right; the 5\u201310 ms window was 12.2 / 15.8. A right-only impulse's first 5 ms RMS was 23.8 / 1.9.",
+        "tone_path_active": true
+      },
+      {
+        "input_serial_bus": "SER3 / BUS3",
+        "classification": "dry stereo passthrough",
+        "quantitative_metrics_available": false,
+        "prior_impulse_observation": "A left-only impulse appears only on output-left and a right-only impulse only on output-right; no tail above the capture noise floor.",
+        "tone_path_active": true
+      }
+    ]
+  }
 }

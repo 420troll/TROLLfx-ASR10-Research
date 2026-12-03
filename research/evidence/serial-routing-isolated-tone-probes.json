@@ -5,9 +5,10 @@
     "variation": 1,
     "input": "440 Hz sine at 0.25 full scale, duplicated to the stereo pair of the selected serial input.",
     "isolation": "All other physical serial inputs explicitly zeroed every frame.",
-    "output": "SER1 stereo, 48 kHz host WAV.",
+    "output": "SER1 stereo, signed 16-bit host WAV at 44.1 kHz, confirmed from recorded host WAV headers.",
     "window": "3.75 s, beginning 0.25 s after the variation-1 screen transition; amplitudes are raw output PCM counts.",
-    "private_data": "Raw WAV/log files, firmware and DSP program words remain local."
+    "private_data": "Raw WAV/log files, firmware and DSP program words remain local.",
+    "output_rate_note": "Prior draft called this 48 kHz; that label was incorrect."
   },
   "interpretation": "All 50 factory slots were tested at variation 1. Every slot produced measurable SER1 stereo output when driven independently at SER0, SER2 or SER3; driving SER1 as an input produced no measurable 440 Hz output. Thus the physical serial assignment BUS1\u2192SER0, BUS2\u2192SER2, BUS3\u2192SER3, stereo output\u2192SER1 is consistent across all 50 variation-1 effects. Processing and level response differ by effect. This does not establish variation-2\u20134 routing, simultaneous-input summation, exact bus mix coefficients or full processing semantics.",
   "entries": [

@@ -36,9 +36,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 523,
+          "max_tail_window_rms_pcm": 18.62,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 523,
+          "max_tail_window_rms_pcm": 18.62,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.46,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 2,
@@ -66,9 +96,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 571,
+          "later_peak_pcm": 451,
+          "max_tail_window_rms_pcm": 12.5,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 571,
+          "later_peak_pcm": 451,
+          "max_tail_window_rms_pcm": 12.5,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.09,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 3,
@@ -96,9 +156,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1032,
+          "later_peak_pcm": 486,
+          "max_tail_window_rms_pcm": 14.74,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1032,
+          "later_peak_pcm": 486,
+          "max_tail_window_rms_pcm": 14.74,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.58,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 4,
@@ -126,9 +216,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 5443,
+          "max_tail_window_rms_pcm": 32.84,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 5173,
+          "max_tail_window_rms_pcm": 60.9,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.45,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 5,
@@ -156,9 +276,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 3963,
+          "max_tail_window_rms_pcm": 25.24,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 940,
+          "max_tail_window_rms_pcm": 11.77,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.07,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 6,
@@ -190,9 +340,39 @@
       "supporting_evidence": [
         "research/evidence/rom06-09-13-processing-path-classification.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 4476,
+          "later_peak_pcm": 150,
+          "max_tail_window_rms_pcm": 6.8,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 586,
+          "later_peak_pcm": 464,
+          "max_tail_window_rms_pcm": 11.78,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.44,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 7,
@@ -225,9 +405,33 @@
         "research/evidence/rom07/routing.json",
         "research/evidence/rom07-08-bus-mix-coefficients.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed stereo modulation path with a decaying tail",
+          "quantitative_metrics_available": false,
+          "prior_impulse_observation": "Both output channels respond to either one-sided input; left/right responses are not identical. Decaying output remains measurable through at least 1 s.",
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed stereo reverb path with cross-channel tail",
+          "quantitative_metrics_available": false,
+          "prior_impulse_observation": "An impulse initially exits primarily on the corresponding output side; both sides then contain a decaying tail. A left-only impulse's first 5 ms output RMS was 24.1 left / 0.0 right; the 5\u201310 ms window was 12.2 / 15.8. A right-only impulse's first 5 ms RMS was 23.8 / 1.9.",
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "dry stereo passthrough",
+          "quantitative_metrics_available": false,
+          "prior_impulse_observation": "A left-only impulse appears only on output-left and a right-only impulse only on output-right; no tail above the capture noise floor.",
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 8,
@@ -260,9 +464,33 @@
         "research/evidence/rom08/routing.json",
         "research/evidence/rom07-08-bus-mix-coefficients.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed stereo modulation path with a decaying tail",
+          "quantitative_metrics_available": false,
+          "prior_impulse_observation": "Both output channels respond to either one-sided input; left/right responses are not identical. A decaying tail remains measurable through at least 1 s.",
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed stereo reverb path with cross-channel tail",
+          "quantitative_metrics_available": false,
+          "prior_impulse_observation": "An impulse initially exits primarily on the corresponding output side; both sides then contain a decaying tail. A left-only impulse's first 5 ms output RMS was 10.8 left / 0.0 right; the 5\u201310 ms window was 12.1 / 15.7. A right-only impulse's first 5 ms RMS was 10.5 / 1.8.",
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "dry stereo passthrough",
+          "quantitative_metrics_available": false,
+          "prior_impulse_observation": "A left-only impulse appears only on output-left and a right-only impulse only on output-right; no tail above the capture noise floor.",
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 9,
@@ -294,9 +522,39 @@
       "supporting_evidence": [
         "research/evidence/rom06-09-13-processing-path-classification.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 63,
+          "later_peak_pcm": 197,
+          "max_tail_window_rms_pcm": 5.83,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 83,
+          "later_peak_pcm": 800,
+          "max_tail_window_rms_pcm": 13.63,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.42,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 10,
@@ -328,9 +586,39 @@
       "supporting_evidence": [
         "research/evidence/rom06-09-13-processing-path-classification.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 289,
+          "later_peak_pcm": 280,
+          "max_tail_window_rms_pcm": 11.36,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 472,
+          "later_peak_pcm": 424,
+          "max_tail_window_rms_pcm": 13.73,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 3590,
+          "max_tail_window_rms_pcm": 42.4,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 11,
@@ -362,9 +650,39 @@
       "supporting_evidence": [
         "research/evidence/rom06-09-13-processing-path-classification.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 186,
+          "later_peak_pcm": 173,
+          "max_tail_window_rms_pcm": 24.73,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1062,
+          "later_peak_pcm": 571,
+          "max_tail_window_rms_pcm": 15.95,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.56,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 12,
@@ -396,9 +714,39 @@
       "supporting_evidence": [
         "research/evidence/rom06-09-13-processing-path-classification.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 673,
+          "later_peak_pcm": 699,
+          "max_tail_window_rms_pcm": 57.47,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1354,
+          "later_peak_pcm": 852,
+          "max_tail_window_rms_pcm": 42.5,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.41,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 13,
@@ -430,9 +778,39 @@
       "supporting_evidence": [
         "research/evidence/rom06-09-13-processing-path-classification.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 187,
+          "later_peak_pcm": 77,
+          "max_tail_window_rms_pcm": 22.47,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1858,
+          "later_peak_pcm": 1194,
+          "max_tail_window_rms_pcm": 23.34,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.45,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 14,
@@ -460,9 +838,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 3819,
+          "later_peak_pcm": 617,
+          "max_tail_window_rms_pcm": 20.52,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 4081,
+          "later_peak_pcm": 659,
+          "max_tail_window_rms_pcm": 21.95,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.39,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 15,
@@ -490,9 +898,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1026,
+          "later_peak_pcm": 632,
+          "max_tail_window_rms_pcm": 24.72,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 828,
+          "later_peak_pcm": 510,
+          "max_tail_window_rms_pcm": 19.91,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.55,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 16,
@@ -520,9 +958,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1010,
+          "later_peak_pcm": 183,
+          "max_tail_window_rms_pcm": 9.69,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1768,
+          "later_peak_pcm": 321,
+          "max_tail_window_rms_pcm": 16.97,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.38,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 17,
@@ -550,9 +1018,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 622,
+          "max_tail_window_rms_pcm": 61.44,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 787,
+          "max_tail_window_rms_pcm": 77.95,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.38,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 18,
@@ -580,9 +1078,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 361,
+          "max_tail_window_rms_pcm": 26.39,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 760,
+          "max_tail_window_rms_pcm": 55.68,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.37,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 19,
@@ -610,9 +1138,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 10802,
+          "max_tail_window_rms_pcm": 73.11,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 5653,
+          "max_tail_window_rms_pcm": 38.22,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.37,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 20,
@@ -640,9 +1198,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.36,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.36,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.36,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 21,
@@ -670,9 +1258,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 700,
+          "later_peak_pcm": 478,
+          "max_tail_window_rms_pcm": 49.61,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 889,
+          "later_peak_pcm": 606,
+          "max_tail_window_rms_pcm": 62.93,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.35,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 22,
@@ -700,9 +1318,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 124,
+          "later_peak_pcm": 382,
+          "max_tail_window_rms_pcm": 31.51,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 191,
+          "later_peak_pcm": 588,
+          "max_tail_window_rms_pcm": 48.51,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.53,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 23,
@@ -730,9 +1378,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 700,
+          "later_peak_pcm": 673,
+          "max_tail_window_rms_pcm": 60.22,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 700,
+          "later_peak_pcm": 673,
+          "max_tail_window_rms_pcm": 60.22,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.33,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 24,
@@ -760,9 +1438,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 357,
+          "later_peak_pcm": 423,
+          "max_tail_window_rms_pcm": 52.78,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 519,
+          "later_peak_pcm": 616,
+          "max_tail_window_rms_pcm": 76.85,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.59,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 25,
@@ -790,9 +1498,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 319,
+          "max_tail_window_rms_pcm": 3.74,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 4,
+          "later_peak_pcm": 542,
+          "max_tail_window_rms_pcm": 6.02,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.32,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 26,
@@ -820,9 +1558,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.47,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 4,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 1.02,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.32,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 27,
@@ -850,9 +1618,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 39,
+          "later_peak_pcm": 22,
+          "max_tail_window_rms_pcm": 6.93,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 40,
+          "later_peak_pcm": 22,
+          "max_tail_window_rms_pcm": 6.97,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.3,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 28,
@@ -880,9 +1678,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.67,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.47,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.3,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 29,
@@ -910,9 +1738,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 3,
+          "max_tail_window_rms_pcm": 0.99,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 3,
+          "max_tail_window_rms_pcm": 1.13,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.29,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 30,
@@ -940,9 +1798,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.05,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.28,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 31,
@@ -970,9 +1858,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 78,
+          "later_peak_pcm": 82,
+          "max_tail_window_rms_pcm": 47.21,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 78,
+          "later_peak_pcm": 82,
+          "max_tail_window_rms_pcm": 47.21,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.27,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 32,
@@ -1000,9 +1918,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 7,
+          "later_peak_pcm": 3,
+          "max_tail_window_rms_pcm": 1.14,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 7,
+          "later_peak_pcm": 3,
+          "max_tail_window_rms_pcm": 1.34,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.26,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 33,
@@ -1030,9 +1978,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 4784,
+          "max_tail_window_rms_pcm": 54.7,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 4784,
+          "max_tail_window_rms_pcm": 54.7,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.26,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 34,
@@ -1060,9 +2038,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.7,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.13,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.25,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 35,
@@ -1090,9 +2098,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.24,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 36,
@@ -1120,9 +2158,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 1.12,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.23,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 37,
@@ -1150,9 +2218,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 32768,
+          "max_tail_window_rms_pcm": 12603.89,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 32768,
+          "max_tail_window_rms_pcm": 12603.89,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.22,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 38,
@@ -1180,9 +2278,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 90,
+          "later_peak_pcm": 557,
+          "max_tail_window_rms_pcm": 5.81,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 91,
+          "later_peak_pcm": 557,
+          "max_tail_window_rms_pcm": 5.8,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.21,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 39,
@@ -1210,9 +2338,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 1.03,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.73,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.2,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 40,
@@ -1240,9 +2398,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 2061,
+          "max_tail_window_rms_pcm": 44.01,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 2061,
+          "max_tail_window_rms_pcm": 44.01,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.2,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 41,
@@ -1270,9 +2458,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 2,
+          "max_tail_window_rms_pcm": 0.8,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.56,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.19,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 42,
@@ -1300,9 +2518,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.18,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 43,
@@ -1330,9 +2578,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 8,
+          "later_peak_pcm": 4,
+          "max_tail_window_rms_pcm": 1.89,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 8,
+          "later_peak_pcm": 4,
+          "max_tail_window_rms_pcm": 1.89,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.16,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 44,
@@ -1360,9 +2638,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "low-level or early-only processed impulse response",
+          "early_peak_pcm": 3,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.16,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 45,
@@ -1390,9 +2698,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.14,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 46,
@@ -1420,9 +2758,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 7,
+          "later_peak_pcm": 4,
+          "max_tail_window_rms_pcm": 1.7,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 7,
+          "later_peak_pcm": 4,
+          "max_tail_window_rms_pcm": 1.7,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.12,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 47,
@@ -1450,9 +2818,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 9,
+          "later_peak_pcm": 6,
+          "max_tail_window_rms_pcm": 3.08,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "processed response with measurable decay or delayed energy",
+          "early_peak_pcm": 9,
+          "later_peak_pcm": 6,
+          "max_tail_window_rms_pcm": 3.08,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.1,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 48,
@@ -1480,9 +2878,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 0,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.09,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 49,
@@ -1510,9 +2938,39 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.61,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 2,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.61,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 1,
+          "max_tail_window_rms_pcm": 0.09,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     },
     {
       "rom": 50,
@@ -1540,9 +2998,92 @@
       "supporting_evidence": [
         "research/evidence/serial-routing-isolated-tone-probes.json",
         "research/evidence/serial-routing-empirical-gain-ratios.json",
-        "research/evidence/validated-package-route-audit.json"
+        "research/evidence/validated-package-route-audit.json",
+        "research/evidence/serial-routing-impulse-classification.json"
       ],
-      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch."
+      "factory_package_default_input_audit": "The validated runner manifests select SER2/BUS2 only; see the route audit for measured active paths excluded by that runner. This does not establish the original hardware factory input patch.",
+      "isolated_impulse_screening": [
+        {
+          "input_serial_bus": "SER0 / BUS1",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER2 / BUS2",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        },
+        {
+          "input_serial_bus": "SER3 / BUS3",
+          "classification": "impulse-suppressed or transient-dependent response",
+          "early_peak_pcm": 1,
+          "later_peak_pcm": 0,
+          "max_tail_window_rms_pcm": 0.0,
+          "sample_rate_hz": 44100,
+          "tone_path_active": true
+        }
+      ]
     }
-  ]
+  ],
+  "latest_impulse_screening": {
+    "coverage": {
+      "rom_slots": 50,
+      "bus_routes": 150,
+      "routes_with_standardized_impulse_window_metrics": 144,
+      "routes_reusing_previously_published_summaries": 6,
+      "classification_counts": {
+        "processed response with measurable decay or delayed energy": 63,
+        "impulse-suppressed or transient-dependent response": 67,
+        "low-level or early-only processed impulse response": 14,
+        "processed stereo modulation path with a decaying tail": 2,
+        "processed stereo reverb path with cross-channel tail": 2,
+        "dry stereo passthrough": 2
+      }
+    },
+    "method": {
+      "execution": "Full original OS/effect-task; one physical stereo serial input driven, other serial inputs zeroed.",
+      "stimulus": "Simultaneous L/R 0.25 full-scale one-frame impulse after variation-1 selection.",
+      "windows_after_impulse_seconds": [
+        [
+          0,
+          0.005
+        ],
+        [
+          0.005,
+          0.05
+        ],
+        [
+          0.05,
+          0.25
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "output": "SER1 stereo signed 16-bit host capture; sample rate read from each WAV.",
+      "coverage_note": "All 150 bus routes across 50 slots are represented. ROM07/08 variation-1 routes reuse their previously published probe summaries; 144 other routes have standardized numerical impulse-window metrics.",
+      "classification": "Signal-response category only. Algorithm names are not inferred from impulse shape alone; steady-tone evidence marks a tone-active input where impulse response is suppressed.",
+      "heuristic_thresholds": "No impulse response when early peak and later peak are both <=2 counts; processed decay/delay when post-50-ms RMS exceeds 1.5 counts or post-50-ms peak exceeds 8; dry-dominant when early peak is >=1000 and no later decay/delay threshold is met. These are screening thresholds, not hardware specifications.",
+      "raw_capture_privacy": "Raw WAVs and firmware remain local; this artifact contains derived metrics only."
+    },
+    "evidence": "research/evidence/serial-routing-impulse-classification.json",
+    "interpretation": "These are transient-response screening labels and measured output windows. Labels do not identify a specific algorithm or infer internal GPR coefficients."
+  }
 }
