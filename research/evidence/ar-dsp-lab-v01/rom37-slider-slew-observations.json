@@ -1,0 +1,30 @@
+{
+  "schema": "ar-rom37-data-entry-slider-slew-observations-v1",
+  "status": "downstream_slew_arithmetic_verified_upstream_adc_conversion_open",
+  "target": {"rom_slot": 37, "variation": 1, "field": "PHASE CENTER", "raw_parameter_address": "0x0002A6A2", "descriptor_address": "0x0002A4E0"},
+  "observed_adc_display_pairs": [
+    {"adc": 8, "display": -99}, {"adc": 128, "display": null, "note": "no LCD change; raw remained at lower endpoint"},
+    {"adc": 256, "display": -53}, {"adc": 384, "display": -8}, {"adc": 512, "display": 39},
+    {"adc": 640, "display": 84}, {"adc": 768, "display": 99}, {"adc": 896, "display": 99},
+    {"adc": 1023, "display": 99}, {"adc": 896, "display": 99}, {"adc": 768, "display": 99},
+    {"adc": 640, "display": 87}, {"adc": 512, "display": 48}, {"adc": 384, "display": 8},
+    {"adc": 256, "display": -30}, {"adc": 128, "display": -70}, {"adc": 8, "display": -99}
+  ],
+  "sampling": {"dwell_seconds_per_input": 12, "sequence": "ascending 8..1023 over listed points, then descending 896..8", "interpretation": "path-dependent slew samples, not steady-state absolute conversion points"},
+  "verified_handler": {
+    "entry": "0xF8ADC6",
+    "clamps_target_D3_to": {"D1": "signed lower bound from descriptor +2", "D2": "signed upper bound from descriptor +3"},
+    "retained_target": "0xCCE",
+    "direction_state": "0xCD7",
+    "rate_words": {"CC6": "denominator", "CC8": "numerator"},
+    "helper": "0xF8AE7E",
+    "helper_operation": "rounded_unsigned_fraction of delta × CC8 / CC6; code rounds up when the residual fraction is at least one half",
+    "observed_rate_example": {"CC6": "0x00AD", "CC8": "0x00AD"}
+  },
+  "open": "The CPU instructions that convert ADC channel 5 into candidate target D3 and configure CC6/CC8 have not been identified; the samples therefore do not establish a direct ADC-to-display formula.",
+  "provenance": {
+    "slider_sweep_sha256": "289c52f395ddbca7bd18d275dd55b6391ec414cae8a9957572c35ae506f519b4",
+    "handler_trace_sha256": "66388896116804f8c5d08c866024455ee7e8fd959b1834ba830796917378f5f7",
+    "firmware_and_raw_captures_published": false
+  }
+}
