@@ -271,7 +271,11 @@ inline bool encode_phase_fb(int v,Write* w,std::size_t cap,std::size_t& n) noexc
 inline bool encode_notch(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==81){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x98,0x686868u};n=1;return true;}
     if(v==80){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x98,0x676767u};n=1;return true;}
-    return scalar<0x98,65793,-99,99,true>(v,w,cap,n);
+    if(!domain(v,w,cap,n,1,-99,99))return false;
+    // Original selector 16 replicates the unsigned raw byte into all three lanes.
+    // Keep existing display-to-raw selection; correct only payload packing.
+    const auto raw = v < 0 ? -static_cast<int>(near_raw(-v)) : static_cast<int>(near_raw(v));
+    w[0]={0x98,(static_cast<unsigned>(raw)&255u)*0x010101u};n=1;return true;
 }
 inline bool encode_sample_hold(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==1){if(!domain(v,w,cap,n,1,0,100))return false;w[0]={0x99,0x000005u};n=1;return true;}
