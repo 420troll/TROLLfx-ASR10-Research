@@ -76,6 +76,28 @@ struct NominalClock {
     }
 };
 
+// A runtime-owned neutral-source feedback callback. Adopt the actual last
+// coefficient only after the captured startup schedule has completed.
+// Display-to-base conversion remains with the effect's existing encoder.
+struct FeedbackCallback {
+    Slew slew{};
+    NominalClock clock{};
+    std::int32_t target=0;
+    bool active=false;
+    constexpr void reset() noexcept { *this=FeedbackCallback{}; }
+    constexpr bool adopt(std::uint32_t coefficient,std::uint64_t first_frame) noexcept {
+        if(coefficient>0xffffffu||(coefficient&0xffffu)!=0)return false;
+        slew.current=signed_byte(static_cast<std::uint8_t>(coefficient>>16));
+        target=slew.current;clock.reset(first_frame);active=true;return true;
+    }
+    constexpr void set_target(std::uint32_t coefficient) noexcept {
+        target=signed_byte(static_cast<std::uint8_t>(coefficient>>16));
+    }
+    constexpr bool tick(std::uint64_t frame,Write& out) noexcept {
+        if(!active||!clock.due(frame)||!slew.tick(target))return false;
+        out=slew.feedback();return true;
+    }
+};
 constexpr bool verify_rotor_vectors() noexcept {
     const auto a=Rotor{0x0104}.coefficients();
     const auto b=Rotor{0x0204}.coefficients();
