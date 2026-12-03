@@ -72,25 +72,43 @@ inline bool early(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     else {const auto t=unsigned(v-20);a=425u+(32342u*t*t+3120u)/6241u;}
     w[0]={0x74,a<<8};w[1]={0x75,a<<8};n=2;return true;
 }
+// Candidate raw-domain equations from the original ROM08 sweep audit.
+// Captured center sweep at width 19, width sweep at center 19, and
+// center 19/20 endpoint probes support these equations. Full 2D
+// coverage and directional display aliases are not yet recovered.
+inline constexpr unsigned center_coefficient(unsigned q) noexcept {
+    return q == 0 ? 0x100u : q*0x400u - ((q-1u)/32u)*0x100u;
+}
+inline constexpr unsigned width_coefficient(unsigned q,unsigned r) noexcept {
+    const auto requested=2u*r, low=4u*q, high=4u*(127u-q);
+    const auto limited=requested<low?requested:low;
+    return (limited<high?limited:high)*0x101u;
+}
+static_assert(center_coefficient(25)==0x6400u && center_coefficient(26)==0x6800u);
+static_assert(width_coefficient(25,127)==0x6464u && width_coefficient(26,127)==0x6868u);
+static_assert(width_coefficient(0,127)==0 && width_coefficient(127,127)==0);
 inline bool center(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,4))return false;
-    const auto a=ceil_raw(v)*0x400u;
+    const auto a=center_coefficient(ceil_raw(v));
     w[0]={0x68,a};w[1]={0x67,a};w[2]={0x64,a+0x7f100u};w[3]={0x63,a+0x7f100u};n=4;return true;
 }
+// Uncoupled helper retained for compatibility; assumes a midrange center.
+// Production ROM08 mappings below always use the actual peer control.
 inline bool width(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,2))return false;
-    const auto a=ceil_raw(v)*0x202u;w[0]={0x8d,a};w[1]={0x8e,a};n=2;return true;
+    const auto a=width_coefficient(64u,ceil_raw(v));w[0]={0x8d,a};w[1]={0x8e,a};n=2;return true;
+}
+inline bool width_with_center(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(v,w,cap,n,2)||peer<0||peer>99)return false;
+    const auto a=width_coefficient(ceil_raw(peer),ceil_raw(v));
+    w[0]={0x8d,a};w[1]={0x8e,a};n=2;return true;
 }
 // Selector 15 re-emits width after the four center address writes.
 inline bool center_with_width(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,6)||peer<0||peer>99)return false;
     std::size_t a=0,b=0;
-    if(!center(v,w,cap,a)||!width(peer,w+a,cap-a,b))return false;
+    if(!center(v,w,cap,a)||!width_with_center(peer,v,w+a,cap-a,b))return false;
     n=a+b;return true;
-}
-inline bool width_with_center(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(peer<0||peer>99)return false;
-    return width(v,w,cap,n);
 }
 inline bool feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1,-99))return false;
