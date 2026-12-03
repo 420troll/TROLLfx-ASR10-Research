@@ -1,5 +1,5 @@
-// Original parameter conversion candidate, reconstructed from full-domain observations.
-// This is an observed lookup, not a recovered firmware instruction sequence.
+// Original 128-entry display lookup confirmed byte-for-byte at FFF825A9.
+// Editing rules remain candidate host policy, not recovered instructions.
 // Source: modulation-differential-2026-12-02-sweeps.jsonl, ca85a2b.
 // Independent reverb cross-check: CHATGPT_REVERB_RAW_DISPLAY_AUDIT.json, 4e091916.
 #pragma once
@@ -36,11 +36,20 @@ struct RawInterval {
 };
 constexpr RawInterval raw_interval(int d, bool bipolar=false) noexcept {
     if(!valid_display(d,bipolar)) return {1,0};
-    int lo=1,hi=0;
-    for(int q=bipolar?-127:0;q<=127;++q) {
-        if(display(q)==d) { if(lo>hi) lo=q; hi=q; }
+    // The forward table is monotonic; binary search avoids a per-edit scan.
+    const int magnitude=d<0?-d:d;
+    int lo=0,hi=128;
+    while(lo<hi) {
+        const int mid=(lo+hi)/2;
+        if(kDisplay[unsigned(mid)]<magnitude) lo=mid+1; else hi=mid;
     }
-    return {lo,hi};
+    const int first=lo;
+    hi=128;
+    while(lo<hi) {
+        const int mid=(lo+hi)/2;
+        if(kDisplay[unsigned(mid)]<=magnitude) lo=mid+1; else hi=mid;
+    }
+    return d<0?RawInterval{1-lo,-first}:RawInterval{first,lo-1};
 }
 // Host automation policy (NOT claimed original firmware behavior):
 // Preserve the current raw alias if compatible; otherwise choose the closest
