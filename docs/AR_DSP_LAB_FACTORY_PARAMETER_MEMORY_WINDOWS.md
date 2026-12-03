@@ -1,5 +1,5 @@
-# Factory parameter memory windows: ROM07, ROM08 and ROM37
+# Factory parameter memory checks: ROM07, ROM08 and ROM37
 
-A targeted second CPU capture records a 32-byte neighborhood centered on the retained-byte pointer (A6) for every display conversion read, across all four factory variations of ROM07, ROM08 and ROM37. The per-event window and the directly identified retained byte are in [`factory-parameter-memory-windows.json`](../research/evidence/ar-dsp-lab-v01/factory-parameter-memory-windows.json).
+A targeted second CPU capture checks the retained byte at A6 for every original display-conversion read across all four factory variations of ROM07, ROM08 and ROM37. The evidence file publishes only the retained byte, control pointer, lookup address/index, LCD snapshot and a hash of the local memory neighborhood. The raw neighborhood bytes and firmware remain local.
 
-This extends the prior exact lookup-backed raw-byte inventory with neighboring memory evidence. The bytes outside the center pointer are intentionally not labeled as parameters: they may include other controls, descriptors or editor data. Mapping every neighboring byte to its semantic control still requires descriptor-pointer attribution. Firmware and raw traces stay local.
+This confirms the lookup-backed raw values in [`factory-retained-raw-observations.json`](../research/evidence/ar-dsp-lab-v01/factory-retained-raw-observations.json). The neighborhood hashes give a reproducible link to the private capture without disclosing adjacent memory. Fields that bypass the display lookup remain outside this capture; complete semantic attribution of every stored factory parameter is still open.
