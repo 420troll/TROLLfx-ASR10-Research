@@ -27,5 +27,16 @@
   "feedback_paths": null,
   "lfo_and_sample_hold_internal_behavior": "Manual/schema describes internal flanger LFO and S/H; exact DSP operands and timing not decoded.",
   "signal_path_status": "Historical audio render succeeded for slot 35, but no isolated physical input-pair routing capture is present. Do not infer bus-to-serial assignments from BUS labels.",
-  "variation_specific_routing": "Not checked beyond VAR 1."
+  "variation_specific_routing": "Not checked beyond VAR 1.",
+  "status": "variation-1 isolated tone paths confirmed; impulse and variation comparisons pending",
+  "physical_bus_serial_mapping": {
+    "BUS1": "SER0",
+    "BUS2": "SER2",
+    "BUS3": "SER3",
+    "stereo_output": "SER1"
+  },
+  "isolated_tone_probe": "research/evidence/serial-routing-isolated-tone-probes.json",
+  "measured_assignment": "SER0, SER2 and SER3 each produce output at SER1; SER1-as-input produced no measurable tone at tested level.",
+  "processing_classification": "Tone response recorded; effect-specific bus processing and mix law are not inferred from names alone.",
+  "variation_differences": "Not tested beyond variation 1."
 }

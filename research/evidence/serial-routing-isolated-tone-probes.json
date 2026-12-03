@@ -9,7 +9,7 @@
     "window": "3.75 s, beginning 0.25 s after the variation-1 screen transition; amplitudes are raw output PCM counts.",
     "private_data": "Raw WAV/log files, firmware and DSP program words remain local."
   },
-  "interpretation": "The same observed input/output serial assignment (SER0, SER2 and SER3 to SER1; no audible path from SER1-as-input) is confirmed in ROM06 and ROM07\u201330 (25 effects total, variation 1). This supports consistency in these tested effects, not all 50. A sine probe establishes audible paths and tonal alteration; impulse and multiple-input probes are still needed to assign decay behavior, exact mix law and all processing semantics.",
+  "interpretation": "The same observed input/output serial assignment (SER0, SER2 and SER3 to SER1; no audible path from SER1-as-input) is confirmed in ROM06 and ROM07\u201340 (35 effects total, variation 1). This supports consistency in these tested effects, not all 50. A sine probe establishes audible paths and tonal alteration; impulse and multiple-input probes are still needed to assign decay behavior, exact mix law and all processing semantics.",
   "entries": [
     {
       "rom": 6,
@@ -1926,6 +1926,776 @@
           "peak_left_right": [
             12156,
             12156
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 31,
+      "name": "SPKR CABINET",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            10385,
+            10385
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            14685,
+            14685
+          ],
+          "peak_left_right": [
+            14893,
+            14892
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            10385,
+            10385
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            14685,
+            14685
+          ],
+          "peak_left_right": [
+            14892,
+            14892
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 32,
+      "name": "TUNABLE SPKR",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            3818,
+            3818
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            5398,
+            5398
+          ],
+          "peak_left_right": [
+            5489,
+            5490
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            5970,
+            5970
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8442,
+            8442
+          ],
+          "peak_left_right": [
+            8546,
+            8546
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 33,
+      "name": "EQ+CHOR+DDL",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            5319,
+            4944
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            6130,
+            3673
+          ],
+          "peak_left_right": [
+            10352,
+            9092
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6505,
+            5737
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8102,
+            5516
+          ],
+          "peak_left_right": [
+            12338,
+            10997
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 34,
+      "name": "EQ+VIBR+DDL",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            8472,
+            8472
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            9453,
+            9453
+          ],
+          "peak_left_right": [
+            15892,
+            15892
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            5440,
+            5440
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            2235,
+            2235
+          ],
+          "peak_left_right": [
+            7900,
+            7900
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 35,
+      "name": "EQ+FLNGR+DDL",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            4766,
+            5054
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            4542,
+            4891
+          ],
+          "peak_left_right": [
+            11806,
+            11807
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            4286,
+            4551
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            3457,
+            3776
+          ],
+          "peak_left_right": [
+            10708,
+            10711
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 36,
+      "name": "EQ+TREM+DDL",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            3368,
+            3353
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            3942,
+            3921
+          ],
+          "peak_left_right": [
+            7974,
+            7974
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            12955,
+            9617
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            18320,
+            13601
+          ],
+          "peak_left_right": [
+            18322,
+            13603
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 37,
+      "name": "PHASER+DDL",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            9391,
+            8821
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            7922,
+            4286
+          ],
+          "peak_left_right": [
+            32768,
+            32768
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            10146,
+            9273
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            9644,
+            5919
+          ],
+          "peak_left_right": [
+            32768,
+            32768
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 38,
+      "name": "8-VOICE CHOR",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            8451,
+            7267
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            7552,
+            7561
+          ],
+          "peak_left_right": [
+            27739,
+            20186
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6591,
+            4941
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            1043,
+            630
+          ],
+          "peak_left_right": [
+            20262,
+            14091
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 39,
+      "name": "PITCH SHIFT",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            7653,
+            7819
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            9316,
+            9313
+          ],
+          "peak_left_right": [
+            14264,
+            14264
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            5782,
+            5785
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            3437,
+            1562
+          ],
+          "peak_left_right": [
+            8188,
+            8188
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like stereo passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable 440 Hz tone at the tested level."
+    },
+    {
+      "rom": 40,
+      "name": "PITCH+DDL",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            7830,
+            8108
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            3808,
+            3810
+          ],
+          "peak_left_right": [
+            28848,
+            29729
+          ],
+          "classification": "tone amplitude/spectral component differs from unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            7830,
+            8108
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            3808,
+            3810
+          ],
+          "peak_left_right": [
+            28852,
+            29732
           ],
           "classification": "tone amplitude/spectral component differs from unity-like reference"
         },
