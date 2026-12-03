@@ -130,6 +130,7 @@ struct FactoryRuntime::Impl {
         std::uint32_t value = 0;
         bool firmware_write = false;
         bool parameter_write = false;
+        bool feedback_target = false;
         bool parameter_group_end = false;
         std::uint64_t parameter_generation = 0;
         bool parameter_generation_complete = false;
@@ -400,7 +401,7 @@ struct FactoryRuntime::Impl {
             // Preserve captured firmware events exactly. Only live mapped
             // feedback edits become callback targets; diagnostics and other
             // registers retain the original event path.
-            const bool feedback_edit=event.parameter_write && !event.firmware_write &&
+            const bool feedback_edit=event.feedback_target && !event.firmware_write &&
                 supports_feedback_callback() && event.index==0x86 &&
                 (event.value&0xffffu)==0;
             if(feedback_edit && (!feedback_adoption_attempted||feedback_callback.active)){
@@ -409,6 +410,11 @@ struct FactoryRuntime::Impl {
             } else {
                 simulator_trace_write(descriptor.slot, dsp_frames, event.index, event.value);
                 host_write_gpr(dsp, event.index, event.value);
+                if(event.index==0x86 && !event.firmware_write && feedback_callback.active){
+                    feedback_callback.reset();
+                    feedback_adoption_attempted=false;
+                    feedback_target_pending=false;
+                }
             }
             if (event.firmware_write && pending_firmware_writes) --pending_firmware_writes;
             if (event.parameter_write && pending_parameter_writes) --pending_parameter_writes;
@@ -623,6 +629,11 @@ bool FactoryRuntime::reset() {
 bool FactoryRuntime::setProcessingRate(RateMode mode) {
     auto& s = *impl_;
     if (!s.loaded) { s.set_error(StatusCode::Empty, "no effect is loaded"); return false; }
+    if(s.mode!=mode){
+        s.feedback_callback.reset();
+        s.feedback_adoption_attempted=false;
+        s.feedback_target_pending=false;
+    }
     s.mode = mode;
     s.dsp_rate = mode == RateMode::Experimental48000 ? 48000.0 : s.package.factory_processing_rate_hz;
     s.phase = 0.0;
@@ -661,7 +672,7 @@ bool FactoryRuntime::setRegister(std::uint8_t index, std::uint32_t value, std::u
 }
 
 bool FactoryRuntime::setRegisterGroup(const ParameterPoint::RegisterWrite* writes,
-        std::size_t count, std::uint64_t frame) {
+        std::size_t count, std::uint64_t frame, bool feedback_target) {
     auto& s = *impl_;
     if (!s.loaded || !writes || count == 0) {
         s.status.code = StatusCode::InvalidArgument;
@@ -691,6 +702,7 @@ bool FactoryRuntime::setRegisterGroup(const ParameterPoint::RegisterWrite* write
     for (std::size_t i = 0; i < count; ++i) {
         Impl::Event event{apply_frame, s.event_order++, writes[i].gpr, writes[i].value24};
         event.parameter_write = true;
+        event.feedback_target = feedback_target && count==1 && writes[i].gpr==0x86;
         event.parameter_group_end = i + 1 == count;
         event.parameter_generation = generation;
         event.parameter_generation_complete = i + 1 == count;
