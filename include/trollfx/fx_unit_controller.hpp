@@ -4,6 +4,8 @@
 #pragma once
 #include "trollfx/fx_unit_registry.hpp"
 #include "trollfx/fx_unit_routing.hpp"
+#include "trollfx/factory_raw_variations.hpp"
+#include "trollfx/original_parameter_conversion.hpp"
 #include "trollfx/fx_unit_switch.hpp"
 #include <algorithm>
 #include <array>
@@ -88,17 +90,26 @@ public:
         if(!a||a->definition->slot!=slot||!a->definition->find(id))return false;
         return a->engine.setParameter(id,value);
     }
-    // Recalls mapped display targets only, not hidden factory coefficient state.
+    // Recall verified raw aliases where available, otherwise mapped display
+    // targets. This does not restore unobserved hidden factory DSP state.
     bool recall_variation(EffectSlot slot,std::size_t variation) noexcept {
         auto* a=mailbox_.active();
         if(!a||a->definition->slot!=slot||variation>=a->definition->variation_count)return false;
         for(std::size_t i=0;i<a->definition->mapping_count;++i){
-            int v=0;
+            int v=0, raw=0;
+            const auto& m=a->definition->mappings[i];
             if(!a->definition->default_value(variation,i,v))return false;
+            if(m.original_raw_domain && factory_raw_variations::lookup(slot,variation,m.id,raw)){
+                if(!original_parameter::valid_raw(raw,m.minimum<0) ||
+                   original_parameter::display(raw)!=v)return false;
+            }
         }
         for(std::size_t i=0;i<a->definition->mapping_count;++i){
-            int v=0;a->definition->default_value(variation,i,v);
-            if(!a->engine.setParameter(a->definition->mappings[i].id,v))return false;
+            int v=0,raw=0;a->definition->default_value(variation,i,v);
+            const auto& m=a->definition->mappings[i];
+            if(m.original_raw_domain && factory_raw_variations::lookup(slot,variation,m.id,raw)){
+                if(!a->engine.setRawParameter(m.id,raw))return false;
+            }else if(!a->engine.setParameter(m.id,v))return false;
         }
         return true;
     }
