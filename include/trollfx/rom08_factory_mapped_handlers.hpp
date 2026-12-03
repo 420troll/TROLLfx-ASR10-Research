@@ -31,6 +31,12 @@ inline bool domain(int v,Write* w,std::size_t cap,std::size_t& n,std::size_t nee
     n=0; return w && cap>=need && v>=lo && v<=hi;
 }
 template<unsigned A,unsigned B>
+inline bool raw_mix(int q,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(q,w,cap,n,2,0,127))return false;
+    w[0]={A,unsigned(rom10::kMixTableB[q])<<8};
+    w[1]={B,unsigned(rom10::kMixTableB[127-q])<<8}; n=2;return true;
+}
+template<unsigned A,unsigned B>
 inline bool mix(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,2))return false;
     const auto i=floor_raw(v); w[0]={A,unsigned(rom10::kMixTableB[i])<<8};
@@ -152,8 +158,8 @@ inline bool raw_center_with_width(int q,int r,Write* w,std::size_t cap,std::size
     n=4+b;return true;
 }
 inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
-    {"bus1_mix","B1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
-    {"bus2_mix","B2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
+    {"bus1_mix","Bus 1 Reverb Mix","",0,99,25,nullptr,0,&raw_mix<0x7c,0x7d>,nullptr,nullptr,{},true,32},
+    {"bus2_mix","Bus 2 Reverb Mix","",0,99,25,nullptr,0,&raw_mix<0x7a,0x7b>,nullptr,nullptr,{},true,32},
     {"decay","Decay","",0,99,19,nullptr,0,nullptr,nullptr,&decay,"lf_decay"},
     {"lf_decay","LF Decay","",-99,99,15,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
     {"diffusion","Diffuse","",0,99,50,nullptr,0,&diffuse},
