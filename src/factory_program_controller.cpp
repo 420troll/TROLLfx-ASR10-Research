@@ -1,4 +1,5 @@
 #include "trollfx/factory_program_controller.hpp"
+#include "trollfx/original_parameter_conversion.hpp"
 
 #include "trollfx/stereo_insert_adapter.hpp"
 #include "trollfx/es5510_hall_v02_maps.hpp"
@@ -45,6 +46,19 @@ struct FactoryProgramController::Impl {
     bool hall_lfd_reapply = false;
     std::uint8_t hall_lfd_high = 8;
 
+    // For raw-enabled mappings target/applied store the raw value directly.
+    // All other mappings retain the legacy display-domain behavior.
+    static int factory_value(const FactoryMappedParameter& m) noexcept {
+        if (!m.original_raw_domain) return m.default_value;
+        if (m.factory_raw != INT32_MIN) return m.factory_raw;
+        return original_parameter::assign_display(0,m.default_value,m.minimum<0);
+    }
+    static bool valid_raw_value(const FactoryMappedParameter& m,int raw) noexcept {
+        if (!m.original_raw_domain || !original_parameter::valid_raw(raw,m.minimum<0)) return false;
+        const auto d=original_parameter::display(raw);
+        return d>=m.minimum && d<=m.maximum;
+    }
+
     Impl(const FactoryMappedParameter* definitions, std::size_t count,
          const std::uint8_t* serial_ports = nullptr, std::size_t bus_count = 0)
         : mappings(definitions), mapping_count(count),
@@ -57,8 +71,8 @@ struct FactoryProgramController::Impl {
         for (auto& solo : input_bus_solos) solo.store(false, std::memory_order_relaxed);
         if (!parameters) return;
         for (std::size_t i = 0; i < mapping_count; ++i) {
-            parameters[i].target.store(mappings[i].default_value, std::memory_order_relaxed);
-            parameters[i].applied = mappings[i].default_value;
+            parameters[i].target.store(factory_value(mappings[i]), std::memory_order_relaxed);
+            parameters[i].applied = factory_value(mappings[i]);
         }
     }
 
@@ -84,7 +98,11 @@ struct FactoryProgramController::Impl {
             if (encoder_count > 1) return false;
             const auto peer = m.coupled_encoder ? find_mapping(m.coupled_peer_id) : mapping_count;
             if (m.coupled_encoder && (peer >= mapping_count || peer == i ||
-                !mappings[peer].coupled_encoder || mappings[peer].coupled_peer_id != m.id)) return false;
+                !mappings[peer].coupled_encoder || mappings[peer].coupled_peer_id != m.id ||
+                mappings[peer].original_raw_domain != m.original_raw_domain)) return false;
+            if (m.original_raw_domain && (!has_encoder || m.minimum < -99 || m.maximum > 99 ||
+                !valid_raw_value(m,factory_value(m)) ||
+                original_parameter::display(factory_value(m)) != m.default_value)) return false;
             if (m.id.empty() || m.label.empty() || m.minimum > m.maximum ||
                 m.default_value < m.minimum || m.default_value > m.maximum ||
                 (has_encoder ? (m.points || m.point_count != 0 ||
@@ -94,12 +112,12 @@ struct FactoryProgramController::Impl {
                 std::array<ParameterPoint::RegisterWrite, kMaximumEncodedWrites> encoded{};
                 std::size_t count = 0;
                 const bool ok = m.coupled_encoder
-                    ? m.coupled_encoder(m.default_value, mappings[peer].default_value,
+                    ? m.coupled_encoder(factory_value(m), factory_value(mappings[peer]),
                                         encoded.data(), encoded.size(), count)
                     : m.transition_encoder
-                    ? m.transition_encoder(m.default_value, m.default_value,
+                    ? m.transition_encoder(factory_value(m), factory_value(m),
                                            encoded.data(), encoded.size(), count)
-                    : m.encoder(m.default_value, encoded.data(), encoded.size(), count);
+                    : m.encoder(factory_value(m), encoded.data(), encoded.size(), count);
                 if (!ok ||
                     count == 0 || count > encoded.size()) return false;
                 for (std::size_t k = 0; k < count; ++k)
@@ -130,7 +148,7 @@ struct FactoryProgramController::Impl {
         hall_lfd_reapply = false;
         hall_lfd_high = 8;
         for (std::size_t i = 0; i < mapping_count; ++i)
-            parameters[i].applied = mappings[i].default_value;
+            parameters[i].applied = factory_value(mappings[i]);
     }
 
     void service_parameter_writes() noexcept {
@@ -329,16 +347,44 @@ bool FactoryProgramController::setParameter(std::string_view id, std::int32_t va
         const auto& mapping = s.mappings[i];
         if (mapping.id != id) continue;
         if (value < mapping.minimum || value > mapping.maximum) return false;
-        s.parameters[i].target.store(value, std::memory_order_release);
+        auto& target=s.parameters[i].target;
+        if (mapping.original_raw_domain) {
+            auto previous=target.load(std::memory_order_acquire);
+            do {
+                const auto raw=original_parameter::assign_display(previous,value,mapping.minimum<0);
+                if (raw==previous) return true;
+                if (target.compare_exchange_weak(previous,raw,std::memory_order_acq_rel,
+                                                std::memory_order_acquire)) return true;
+            } while(true);
+        }
+        target.store(value, std::memory_order_release);
         return true;
     }
     return false;
+}
+
+bool FactoryProgramController::setRawParameter(std::string_view id,std::int32_t raw) noexcept {
+    auto& s=*impl_;
+    const auto i=s.find_mapping(id);
+    if(i>=s.mapping_count || !s.parameters || !s.valid_raw_value(s.mappings[i],raw)) return false;
+    s.parameters[i].target.store(raw,std::memory_order_release);
+    return true;
+}
+
+bool FactoryProgramController::getRawParameter(std::string_view id,std::int32_t& raw) const noexcept {
+    const auto& s=*impl_;
+    const auto i=s.find_mapping(id);
+    if(i>=s.mapping_count || !s.parameters || !s.mappings[i].original_raw_domain) return false;
+    raw=s.parameters[i].target.load(std::memory_order_acquire);
+    return true;
 }
 
 bool FactoryProgramController::refreshInitialParameter(std::string_view id) noexcept {
     auto& s = *impl_;
     const auto index=s.find_mapping(id);
     if(index>=s.mapping_count || !s.parameters || !s.mappings[index].encoder) return false;
+    // Raw-enabled mappings must not overwrite authentic factory initialization.
+    if(s.mappings[index].original_raw_domain) return true;
     s.parameters[index].applied=s.mappings[index].minimum-1;
     return true;
 }
