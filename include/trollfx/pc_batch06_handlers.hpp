@@ -2,6 +2,7 @@
 // Final combined Windows batch. Original programs, evidence-bound destinations.
 // HALL tables reused from approved 4bcff968; other full-domain candidates provisional.
 #pragma once
+#include "trollfx/original_parameter_conversion.hpp"
 #include "trollfx/pc_batch04_handlers.hpp"
 #include "trollfx/pc_batch02_handlers.hpp"
 #include "trollfx/es5510_hall_decay_control.hpp"
@@ -313,14 +314,18 @@ inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcep
 }
 
 namespace rom04 {
-inline bool encode_bus1(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==25){if(!domain(v,w,cap,n,2,0,99))return false;w[0]={0x7c,0x350000u};w[1]={0x7d,0x7fff00u};n=2;return true;}
-    return batch01::busmix<0x7c,0x7d>(v,w,cap,n);
+inline bool encode_bus1(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(raw,w,cap,n,2,0,127))return false;
+    // Original bus mix law (ROM07/08 full-domain evidence, ROM04 anchors 25/26).
+    const unsigned q=static_cast<unsigned>(raw);
+    const auto wet=q>=64?0x7fff00u:((q*5u/3u)<<16);
+    // Keep original shared bus-mix encoder for unverified non-anchor points.
+    if(q==32||q==33){w[0]={0x7c,wet};w[1]={0x7d,0x7fff00u};n=2;return true;}
+    return batch01::busmix<0x7c,0x7d>(original_parameter::display(raw),w,cap,n);
 }
-inline bool encode_feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==20){if(!domain(v,w,cap,n,1,0,99))return false;w[0]={0x06,0xe5e5e6u};n=1;return true;}
-    if(v==19){if(!domain(v,w,cap,n,1,0,99))return false;w[0]={0x06,0xe6e6e7u};n=1;return true;}
-    return feedback<6>(v,w,cap,n);
+inline bool encode_feedback(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(raw,w,cap,n,1,0,127))return false;
+    w[0]={0x06,neg24(static_cast<unsigned>(raw)*0x010101u)};n=1;return true;
 }
 inline bool encode_delay_l(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==351){if(!domain(v,w,cap,n,1,0,2000))return false;w[0]={0x0b,0x292300u};n=1;return true;}
@@ -333,8 +338,8 @@ inline bool encode_delay_r(int v,Write* w,std::size_t cap,std::size_t& n) noexce
     return time<0x0c,30,1,2000>(v,w,cap,n);
 }
 inline constexpr std::array<FactoryMappedParameter,4> kMappings{{
-    {"bus1","B1 Mix","",0,99,25,nullptr,0,&encode_bus1},
-    {"feedback","Feedback","",0,99,19,nullptr,0,&encode_feedback},
+    {"bus1","Bus 1 Delay Mix","",0,99,25,nullptr,0,&encode_bus1,nullptr,nullptr,{},true,32},
+    {"feedback","Bus 1 Feedback","",0,99,19,nullptr,0,&encode_feedback,nullptr,nullptr,{},true,24},
     {"delay_l","Delay L","ms",0,2000,350,nullptr,0,&encode_delay_l},
     {"delay_r","Delay R","ms",0,2000,700,nullptr,0,&encode_delay_r}
 }};
