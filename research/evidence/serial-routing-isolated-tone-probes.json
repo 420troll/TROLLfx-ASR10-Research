@@ -9,7 +9,7 @@
     "window": "3.75 s, beginning 0.25 s after the variation-1 screen transition; amplitudes are raw output PCM counts.",
     "private_data": "Raw WAV/log files, firmware and DSP program words remain local."
   },
-  "interpretation": "The same observed input/output serial assignment (SER0, SER2 and SER3 to SER1; no audible path from SER1-as-input) is confirmed in ROM06, ROM07\u201313 for variation 1. This supports consistency in these eight tested effects, not all 50. A sine probe establishes audible paths and tonal alteration; impulse and multiple-input probes are still needed to assign decay behavior, exact mix law and all processing semantics.",
+  "interpretation": "The same observed input/output serial assignment (SER0, SER2 and SER3 to SER1; no audible path from SER1-as-input) is confirmed in ROM06 and ROM07\u201320 (15 effects total, variation 1). This supports consistency in these tested effects, not all 50. A sine probe establishes audible paths and tonal alteration; impulse and multiple-input probes are still needed to assign decay behavior, exact mix law and all processing semantics.",
   "entries": [
     {
       "rom": 6,
@@ -88,6 +88,160 @@
       ],
       "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
       "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 7,
+      "name": "PHASER+REVRB",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            4557,
+            4376
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            5571,
+            5318
+          ],
+          "peak_left_right": [
+            10418,
+            9931
+          ],
+          "classification": "processed tone response"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6067,
+            5788
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8579,
+            8184
+          ],
+          "peak_left_right": [
+            8742,
+            8339
+          ],
+          "classification": "processed tone response"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone above approximately one PCM count."
+    },
+    {
+      "rom": 8,
+      "name": "FLANGER+REV",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            5421,
+            5406
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            5129,
+            5218
+          ],
+          "peak_left_right": [
+            14845,
+            15522
+          ],
+          "classification": "processed tone response"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            1,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            1,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6098,
+            6165
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8621,
+            8716
+          ],
+          "peak_left_right": [
+            8778,
+            8916
+          ],
+          "classification": "processed tone response"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "dry unity-like passthrough"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone above approximately one PCM count."
     },
     {
       "rom": 9,
@@ -478,6 +632,552 @@
       ],
       "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone (SER1 output pair).",
       "confidence": "high for measured audio paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 14,
+      "name": "SMALL ROOM",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            8459,
+            8756
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            11962,
+            12382
+          ],
+          "peak_left_right": [
+            11964,
+            12385
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            8670,
+            9011
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            12261,
+            12743
+          ],
+          "peak_left_right": [
+            12264,
+            12745
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8190
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone at the tested level.",
+      "confidence": "high for measured output paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 15,
+      "name": "LARGE ROOM",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            10465,
+            6966
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            14799,
+            9852
+          ],
+          "peak_left_right": [
+            14802,
+            9854
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            1,
+            1
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            9553,
+            6710
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            13509,
+            9490
+          ],
+          "peak_left_right": [
+            13511,
+            9492
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8190,
+            8190
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone at the tested level.",
+      "confidence": "high for measured output paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 16,
+      "name": "HALL REVERB2",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            7163,
+            5209
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            10129,
+            7365
+          ],
+          "peak_left_right": [
+            10234,
+            7534
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            7837,
+            4401
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            11083,
+            6219
+          ],
+          "peak_left_right": [
+            11281,
+            6507
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone at the tested level.",
+      "confidence": "high for measured output paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 17,
+      "name": "SMALL PLATE",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            7471,
+            9239
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            10566,
+            13066
+          ],
+          "peak_left_right": [
+            10569,
+            13069
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            8732,
+            10124
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            12349,
+            14317
+          ],
+          "peak_left_right": [
+            12352,
+            14320
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone at the tested level.",
+      "confidence": "high for measured output paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 18,
+      "name": "LARGE PLATE",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            5340,
+            5901
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            7552,
+            8345
+          ],
+          "peak_left_right": [
+            7555,
+            8347
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            4810,
+            5870
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            6801,
+            8299
+          ],
+          "peak_left_right": [
+            6820,
+            8565
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8189
+          ],
+          "peak_left_right": [
+            8189,
+            8190
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone at the tested level.",
+      "confidence": "high for measured output paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 19,
+      "name": "REVRSE REVRB",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            8860,
+            8761
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            11815,
+            11284
+          ],
+          "peak_left_right": [
+            23664,
+            22879
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            6996,
+            8454
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            9650,
+            11652
+          ],
+          "peak_left_right": [
+            12161,
+            18636
+          ],
+          "classification": "tone amplitude/level altered from the unity-like reference"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone at the tested level.",
+      "confidence": "high for measured output paths; medium for assigning processing type from a single sine probe"
+    },
+    {
+      "rom": 20,
+      "name": "REVRSE REVB2",
+      "variation": 1,
+      "output_serial": "SER1",
+      "measurements": [
+        {
+          "input_serial": "SER0",
+          "input_bus": "BUS1",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        },
+        {
+          "input_serial": "SER1",
+          "input_bus": null,
+          "output_rms_left_right": [
+            0,
+            0
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            0,
+            0
+          ],
+          "peak_left_right": [
+            0,
+            0
+          ],
+          "classification": "no measurable output"
+        },
+        {
+          "input_serial": "SER2",
+          "input_bus": "BUS2",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        },
+        {
+          "input_serial": "SER3",
+          "input_bus": "BUS3",
+          "output_rms_left_right": [
+            5790,
+            5790
+          ],
+          "coherent_440_hz_amplitude_left_right": [
+            8188,
+            8188
+          ],
+          "peak_left_right": [
+            8189,
+            8189
+          ],
+          "classification": "unity-like tone response; processing requires impulse or other stimulus to distinguish"
+        }
+      ],
+      "input_observation": "SER0, SER2 and SER3 each produced output; SER1 input produced no measurable tone at the tested level.",
+      "confidence": "high for measured output paths; medium for assigning processing type from a single sine probe"
     }
   ]
 }
