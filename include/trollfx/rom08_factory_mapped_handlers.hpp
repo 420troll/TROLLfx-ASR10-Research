@@ -158,7 +158,7 @@ inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"lf_decay","LF Decay","",-99,99,15,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
     {"diffusion","Diffuse","",0,99,50,nullptr,0,&diffuse},
     {"hf_damping","High Frequency Damping","",0,99,0,nullptr,0,&raw_complement<0x01,0x02>,nullptr,nullptr,{},true,0},
-    {"hf_bandwidth","High Frequency Bandwidth","",0,99,86,nullptr,0,&raw_complement<0x04,0x03>,nullptr,nullptr,{},true,111},
+    {"hf_bandwidth","High Frequency Bandwidth","",0,99,86,nullptr,0,&raw_complement<0x04,0x03>,nullptr,nullptr,{},true,110},
     {"detune_rate","Det Rate","",0,99,36,nullptr,0,&rate<0x6a>},
     {"detune_amt","Detune Amount","",0,99,12,nullptr,0,&raw_detune,nullptr,nullptr,{},true,16},
     {"early_level","Early Lev","",0,99,19,nullptr,0,&early},
