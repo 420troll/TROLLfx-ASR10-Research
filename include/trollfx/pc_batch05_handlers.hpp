@@ -126,7 +126,7 @@ inline bool encode_filter(int v,Write* w,std::size_t cap,std::size_t& n) noexcep
     if(v==89){if(!domain(v,w,cap,n,1,0,99))return false;w[0]={0x07,0x720000u};n=1;return true;}
     return scalar<0x07,65536,0,99,true>(v,w,cap,n);
 }
-inline constexpr std::array<FactoryMappedParameter,9> kMappings{{
+inline constexpr std::array<FactoryMappedParameter,13> kMappings{{
     {"bus1","B1 Mix","",0,99,25,nullptr,0,&encode_bus1},
     {"bus2","B2 Mix","",0,99,25,nullptr,0,&encode_bus2},
     {"decay","Rev Decay","",0,99,25,nullptr,0,&encode_decay},
@@ -135,14 +135,18 @@ inline constexpr std::array<FactoryMappedParameter,9> kMappings{{
     {"dist_in","Dist In","",0,99,25,nullptr,0,&encode_dist_in},
     {"dist_out","Dist Out","",0,99,50,nullptr,0,&encode_dist_out},
     {"speaker","Spkr Gain","",0,99,31,nullptr,0,&encode_speaker},
-    {"filter","Dist Filt","",0,99,89,nullptr,0,&encode_filter}
+    {"filter","Dist Filt","",0,99,89,nullptr,0,&encode_filter},
+    {"rotor_fast","Rotor Fast","",0,99,75,nullptr,0,nullptr,nullptr,nullptr,{},true,96,1},
+    {"rotor_slow","Rotor Slow","",0,99,1,nullptr,0,nullptr,nullptr,nullptr,{},true,1,2},
+    {"rotor_inertia","Rotor Inertia","",0,99,39,nullptr,0,nullptr,nullptr,nullptr,{},true,50,3},
+    {"rotor_switch","Rotor Fast/Slow","",0,1,0,nullptr,0,nullptr,nullptr,nullptr,{},false,INT32_MIN,4}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"ROTORY OVERDRIVE","CLEAN 122","PRESSURE SWITCH","PATCH SEL SWITCH"}};
-inline constexpr std::array<std::array<int,9>,4> kVariationDefaults{{
-    {{25,25,25,25,25,25,50,31,89}},
-    {{25,25,25,25,25,50,0,68,50}},
-    {{25,25,25,25,25,25,50,31,89}},
-    {{25,25,25,25,25,19,94,25,50}}
+inline constexpr std::array<std::array<int,13>,4> kVariationDefaults{{
+    {{25,25,25,25,25,25,50,31,89,75,1,39,0}},
+    {{25,25,25,25,25,50,0,68,50,75,1,39,0}},
+    {{25,25,25,25,25,25,50,31,89,75,1,39,0}},
+    {{25,25,25,25,25,19,94,25,50,75,5,50,0}}
 }};
 inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcept {
     if(v>=kVariationDefaults.size())return 0;for(std::size_t i=0;i<kMappings.size();++i)if(kMappings[i].id==id)return kVariationDefaults[v][i];return 0;

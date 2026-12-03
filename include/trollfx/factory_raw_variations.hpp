@@ -15,6 +15,11 @@ constexpr bool lookup(unsigned slot,std::size_t variation,std::string_view id,in
     if(variation>=4)return false;
     if(slot==7) { for(std::size_t i=0;i<ids7.size();++i) if(ids7[i]==id){out=raw7[variation][i];return true;} }
     if(slot==8) { for(std::size_t i=0;i<ids8.size();++i) if(ids8[i]==id){out=raw8[variation][i];return true;} }
+    if(slot==9){
+        if(id=="rotor_fast"){out=96;return true;}
+        if(id=="rotor_slow"){out=variation==3?7:1;return true;}
+        if(id=="rotor_inertia"){out=variation==3?64:50;return true;}
+    }
     if(slot==37) { for(std::size_t i=0;i<ids37.size();++i) if(ids37[i]==id){out=raw37[variation][i];return true;} }
     return false;
 }
