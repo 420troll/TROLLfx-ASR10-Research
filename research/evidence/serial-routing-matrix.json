@@ -1,6 +1,6 @@
 {
   "schema": "asr10-serial-routing-matrix-v1",
-  "purpose": "Incremental per-effect evidence matrix. Null fields mean no effect-specific probe has established the value.",
+  "purpose": "Variation-1 isolated serial-path evidence matrix for all 50 factory effects. Null processing fields indicate that the path was probed but detailed processing has not been fully classified.",
   "platform_bus_serial_mapping": {
     "BUS1": "SER0",
     "BUS2": "SER2",
@@ -8,67 +8,142 @@
     "stereo_output": "SER1"
   },
   "platform_mapping_source": "https://github.com/peroberg/OpenASR/blob/master/src/mame/ensoniq/asr10_boot.cpp#L824-L842",
-  "platform_mapping_scope": "Known from audio-pump source and established listening evidence; cross-effect consistency remains under investigation.",
+  "platform_mapping_scope": "Variation-1 isolated sine probes confirmed BUS1\u2192SER0, BUS2\u2192SER2, BUS3\u2192SER3 and stereo output\u2192SER1 in all 50 factory effects. Variation-2\u20134 consistency and exact mix behavior remain untested.",
   "entries": [
     {
       "rom": 1,
       "name": "HALL REVERB",
-      "serial_input_assignments": null,
-      "serial_output_assignments": null,
-      "processing_by_bus": null,
-      "mixing_topology": null,
+      "serial_input_assignments": {
+        "observed": [
+          0,
+          2,
+          3
+        ],
+        "tested_without_audible_output": [
+          1
+        ]
+      },
+      "serial_output_assignments": {
+        "observed": [
+          1
+        ]
+      },
+      "processing_by_bus": "See research/evidence/serial-routing-isolated-tone-probes.json for measured output RMS, coherent 440 Hz amplitude and peak. Exact effect/path processing and sum law require impulse/multi-input probes.",
+      "mixing_topology": "Not measured with simultaneous inputs.",
       "recommended_default_stereo_insert_input": null,
       "variation_differences": "not yet compared",
-      "status": "not probed",
-      "supporting_evidence": []
+      "status": "variation 1 isolated serial sine probes complete",
+      "supporting_evidence": [
+        "research/evidence/serial-routing-isolated-tone-probes.json"
+      ]
     },
     {
       "rom": 2,
       "name": "44KHZ REVERB",
-      "serial_input_assignments": null,
-      "serial_output_assignments": null,
-      "processing_by_bus": null,
-      "mixing_topology": null,
+      "serial_input_assignments": {
+        "observed": [
+          0,
+          2,
+          3
+        ],
+        "tested_without_audible_output": [
+          1
+        ]
+      },
+      "serial_output_assignments": {
+        "observed": [
+          1
+        ]
+      },
+      "processing_by_bus": "See research/evidence/serial-routing-isolated-tone-probes.json for measured output RMS, coherent 440 Hz amplitude and peak. Exact effect/path processing and sum law require impulse/multi-input probes.",
+      "mixing_topology": "Not measured with simultaneous inputs.",
       "recommended_default_stereo_insert_input": null,
       "variation_differences": "not yet compared",
-      "status": "not probed",
-      "supporting_evidence": []
+      "status": "variation 1 isolated serial sine probes complete",
+      "supporting_evidence": [
+        "research/evidence/serial-routing-isolated-tone-probes.json"
+      ]
     },
     {
       "rom": 3,
       "name": "ROOM REVERB",
-      "serial_input_assignments": null,
-      "serial_output_assignments": null,
-      "processing_by_bus": null,
-      "mixing_topology": null,
+      "serial_input_assignments": {
+        "observed": [
+          0,
+          2,
+          3
+        ],
+        "tested_without_audible_output": [
+          1
+        ]
+      },
+      "serial_output_assignments": {
+        "observed": [
+          1
+        ]
+      },
+      "processing_by_bus": "See research/evidence/serial-routing-isolated-tone-probes.json for measured output RMS, coherent 440 Hz amplitude and peak. Exact effect/path processing and sum law require impulse/multi-input probes.",
+      "mixing_topology": "Not measured with simultaneous inputs.",
       "recommended_default_stereo_insert_input": null,
       "variation_differences": "not yet compared",
-      "status": "not probed",
-      "supporting_evidence": []
+      "status": "variation 1 isolated serial sine probes complete",
+      "supporting_evidence": [
+        "research/evidence/serial-routing-isolated-tone-probes.json"
+      ]
     },
     {
       "rom": 4,
       "name": "DUAL DELAYS",
-      "serial_input_assignments": null,
-      "serial_output_assignments": null,
-      "processing_by_bus": null,
-      "mixing_topology": null,
+      "serial_input_assignments": {
+        "observed": [
+          0,
+          2,
+          3
+        ],
+        "tested_without_audible_output": [
+          1
+        ]
+      },
+      "serial_output_assignments": {
+        "observed": [
+          1
+        ]
+      },
+      "processing_by_bus": "See research/evidence/serial-routing-isolated-tone-probes.json for measured output RMS, coherent 440 Hz amplitude and peak. Exact effect/path processing and sum law require impulse/multi-input probes.",
+      "mixing_topology": "Not measured with simultaneous inputs.",
       "recommended_default_stereo_insert_input": null,
       "variation_differences": "not yet compared",
-      "status": "not probed",
-      "supporting_evidence": []
+      "status": "variation 1 isolated serial sine probes complete",
+      "supporting_evidence": [
+        "research/evidence/serial-routing-isolated-tone-probes.json"
+      ]
     },
     {
       "rom": 5,
       "name": "44KHZ DELAYS",
-      "serial_input_assignments": null,
-      "serial_output_assignments": null,
-      "processing_by_bus": null,
-      "mixing_topology": null,
+      "serial_input_assignments": {
+        "observed": [
+          0,
+          2,
+          3
+        ],
+        "tested_without_audible_output": [
+          1
+        ]
+      },
+      "serial_output_assignments": {
+        "observed": [
+          1
+        ]
+      },
+      "processing_by_bus": "See research/evidence/serial-routing-isolated-tone-probes.json for measured output RMS, coherent 440 Hz amplitude and peak. Exact effect/path processing and sum law require impulse/multi-input probes.",
+      "mixing_topology": "Not measured with simultaneous inputs.",
       "recommended_default_stereo_insert_input": null,
       "variation_differences": "not yet compared",
-      "status": "not probed",
-      "supporting_evidence": []
+      "status": "variation 1 isolated serial sine probes complete",
+      "supporting_evidence": [
+        "research/evidence/serial-routing-isolated-tone-probes.json"
+      ]
     },
     {
       "rom": 6,

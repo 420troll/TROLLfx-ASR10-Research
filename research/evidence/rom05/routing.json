@@ -4,13 +4,22 @@
     "slot": 5,
     "name": "44KHZ DELAYS"
   },
-  "status": "unresolved; program catalog identity is not routing evidence",
+  "status": "variation-1 isolated tone paths confirmed; impulse and variation comparisons pending",
   "physical_input_serial_pairs": null,
   "output_serial_pairs": null,
   "signal_flow": null,
-  "variation_differences": null,
+  "variation_differences": "Not tested beyond variation 1.",
   "source_evidence": [
     "docs/ASR10_ROM_EFFECT_CATALOG.json"
   ],
-  "next_probe": "Use existing isolated physical input capture and per-variation initialization traces before asserting bus routing."
+  "next_probe": "Use existing isolated physical input capture and per-variation initialization traces before asserting bus routing.",
+  "physical_bus_serial_mapping": {
+    "BUS1": "SER0",
+    "BUS2": "SER2",
+    "BUS3": "SER3",
+    "stereo_output": "SER1"
+  },
+  "isolated_tone_probe": "research/evidence/serial-routing-isolated-tone-probes.json",
+  "measured_assignment": "SER0, SER2 and SER3 each produce output at SER1; SER1-as-input produced no measurable tone at tested level.",
+  "processing_classification": "Tone response recorded; effect-specific bus processing and mix law are not inferred from names alone."
 }
