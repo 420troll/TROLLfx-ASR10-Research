@@ -404,6 +404,16 @@ bool FactoryProgramController::refreshInitialParameter(std::string_view id) noex
     return true;
 }
 
+bool FactoryProgramController::setProductionSend(std::size_t bus,std::int32_t percent) noexcept {
+    auto& s=*impl_;
+    if(bus>=3||percent<0||percent>100)return false;
+    constexpr std::uint8_t ports[]{0,2,3};
+    for(std::size_t i=0;i<s.input_bus_count;++i)if(s.input_bus_ports[i]==ports[bus]){
+        s.input_bus_levels[i].store(percent,std::memory_order_release);return true;
+    }
+    return false;
+}
+
 bool FactoryProgramController::setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept {
     if (impl_->production_routing) return true; // legacy host state cannot override factory routing
     if (bus >= impl_->input_bus_count || percent < 0 || percent > 100) return false;

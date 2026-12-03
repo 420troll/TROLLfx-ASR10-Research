@@ -91,6 +91,8 @@ public:
     bool setRawParameter(std::string_view id, std::int32_t raw) noexcept;
     bool getRawParameter(std::string_view id, std::int32_t& raw) const noexcept;
     bool setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept;
+    // Logical BUS1/2/3 (zero-based), not package-array position. Explicit production control.
+    bool setProductionSend(std::size_t bus, std::int32_t percent) noexcept;
     bool setInputBusSolo(std::size_t bus, bool enabled) noexcept;
     void setMix(float wet_percent) noexcept override;
     bool reset() noexcept override;
