@@ -1,0 +1,96 @@
+{
+  "schema": "asr10-rom09-rotor-switch-state-v1",
+  "effect": {
+    "slot": 9,
+    "name": "ROT.SPKR+REV"
+  },
+  "status": "static-arithmetic-recovered; dynamic source-state values not captured",
+  "scope": "Bound-word construction, selector dispatch, and retained switch state only. Previously recovered rotor coefficient and inertia mappings are intentionally not repeated.",
+  "source": {
+    "firmware": [
+      {
+        "file": "asr-648c-lo-1.5b.bin",
+        "sha256": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc"
+      },
+      {
+        "file": "asr-65e0-hi-1.5b.bin",
+        "sha256": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+      }
+    ],
+    "public_callback_catalog_commit": "017d9ab",
+    "callback_log_sha256": "13681a8dc6141f052c43d05875652e6eeff99c871047680a656ce8dcf7f904b5",
+    "routine_entry": "0xFFF9F408",
+    "routine_end": "0xFFF9F538",
+    "dispatch": {
+      "entry": "0xFFF9F408",
+      "return_address": "0x00781C",
+      "variation_1_callback_count": 66,
+      "variation_1_median_period_dsp_frames": 357
+    }
+  },
+  "runtime_corroboration": {
+    "transaction_evidence_path": "research/evidence/rom09/control-transactions.json",
+    "transaction_ids": [17, 18],
+    "observed_transitions": [
+      "FAST-SLOW SWITCH=WHEEL to PBEND",
+      "FAST-SLOW SWITCH=PBEND to WHEEL"
+    ],
+    "cadence_outputs": ["GPR 0x6C", "GPR 0x6A", "GPR 0x69", "GPR 0x03", "GPR 0x96"],
+    "limitation": "Those transactions establish the selector edit and ordered changing DSP writes; they do not expose the raw selector operand or direct reads/writes of the firmware's retained source-state words."
+  },
+  "switch_source": {
+    "selector_field": "byte[A5+0x08]",
+    "source_table_address": "0xFFF9F53A",
+    "source_table_bytes_hex": "0A 08 16 10 0E 1A 18 1C 14 1E 0C 00",
+    "source_table_indices": [
+      {"index": 0, "lookup_offset": "0x0A", "menu_label_order_candidate": "WHEEL"},
+      {"index": 1, "lookup_offset": "0x08", "menu_label_order_candidate": "PBEND"},
+      {"index": 2, "lookup_offset": "0x16", "menu_label_order_candidate": "PRESS"},
+      {"index": 3, "lookup_offset": "0x10", "menu_label_order_candidate": "PEDAL"},
+      {"index": 4, "lookup_offset": "0x0E", "menu_label_order_candidate": "XCTRL"},
+      {"index": 5, "lookup_offset": "0x1A", "menu_label_order_candidate": "KBD"},
+      {"index": 6, "lookup_offset": "0x18", "menu_label_order_candidate": "VEL"},
+      {"index": 7, "lookup_offset": "0x1C", "menu_label_order_candidate": "KEYDN"},
+      {"index": 8, "lookup_offset": "0x14", "menu_label_order_candidate": "SUSTN"},
+      {"index": 9, "lookup_offset": "0x1E", "menu_label_order_candidate": "FSW-L"},
+      {"index": 10, "lookup_offset": "0x0C", "menu_label_order_candidate": "PATCH"},
+      {"index": 11, "lookup_offset": "0x00", "meaning": "zero lookup / no mapped source"}
+    ],
+    "lookup": "For nonzero table byte o, D0.w = word[A4+o]. The label association follows the documented observed menu ordering; the private callback trace did not log the raw selector byte during these menu edits."
+  },
+  "retained_state": {
+    "current_rotor_word": {
+      "address": "0x00008000",
+      "width_bits": 16,
+      "role": "current rotor state; adjusted once per callback toward one selected bound"
+    },
+    "previous_source_word": {
+      "address": "0x00008002",
+      "width_bits": 16,
+      "role": "previous source sample used by edge-triggered selectors"
+    },
+    "polarity_byte": {
+      "address_expression": "byte[A5+0x0D]",
+      "role": "retained direction/polarity; negated on a zero-to-nonzero edge for selector indices 7 and above; set to 0xFF when the source table lookup is zero"
+    }
+  },
+  "bound_word_construction": {
+    "endpoint_bytes": ["u8[A5+0x05]", "u8[A5+0x06]"],
+    "packed_low": "(min(endpoint0, endpoint1) << 8) | max(endpoint0, endpoint1)",
+    "packed_high": "(max(endpoint0, endpoint1) << 8) | min(endpoint0, endpoint1)",
+    "construction": "The callback pushes the two endpoint bytes in conditional order, then reads the adjacent bytes as two 16-bit words. This creates reversed-byte packed bounds, not 0x00XX endpoint values.",
+    "step": "0x00A0 - u8[A5+0x07]",
+    "update": "Add or subtract step from word[0x8000], saturate at 0 or 0x7FFF on signed overflow, then clamp to packed_low..packed_high.",
+    "confidence": "high for instruction-derived construction; endpoint descriptor labels/raw values are not asserted here"
+  },
+  "switching_behavior": {
+    "selector_index_0_to_6": "Treat D0.w >= 0x4000 as the asserted level and D0.w < 0x4000 as deasserted. The threshold branch and endpoint-byte comparison select the add/subtract path.",
+    "selector_index_7_or_higher": "If word[0x8002] is zero and current D0.w is nonzero, negate byte[A5+0x0D]. Then store current D0.w to word[0x8002]. This is a rising-edge toggle with zero as the re-arm state.",
+    "callback_rate": "Observed median 357 DSP frames for the ROM09 Variation 1 callback. The rotor word advances by at most one step per callback, so the state update is callback-rate discrete."
+  },
+  "limitations": [
+    "No direct emulator memory watch of 0x8000, 0x8002, or byte[A5+0x0D] was included in the existing capture; their roles are established by the original instruction body.",
+    "The UI edit capture does not prove the raw selector byte for WHEEL/PBEND, so menu-label-to-index links are marked candidates.",
+    "The exact selected endpoint for every source polarity and endpoint ordering is not published as a separate truth table; production should consume the recovered routine logic or request that follow-up explicitly."
+  ]
+}
