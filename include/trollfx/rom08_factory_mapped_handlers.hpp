@@ -3,6 +3,7 @@
 // anchored to ROM08 variation-1 transactions. Original ES5510 program unchanged.
 #pragma once
 #include "trollfx/factory_program_controller.hpp"
+#include "trollfx/original_parameter_conversion.hpp"
 #include "trollfx/rom10_mix_coefficients.hpp"
 #include <array>
 #include <cstdint>
@@ -118,22 +119,54 @@ inline bool depth(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1))return false;
     w[0]={0x88,ceil_raw(v)*0x010101u};n=1;return true;
 }
+// Raw-domain encoders: selector 01 and 16 packing, selector 0A complement,
+// selector 0C detune, and selector 14/15 coupled flange geometry.
+// Legacy display-domain helpers remain available to other effects.
+template<unsigned Gpr,bool Bipolar=false,bool Repeat=false>
+inline bool raw_scalar(int q,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(q,w,cap,n,1,Bipolar?-127:0,127))return false;
+    w[0]={Gpr,Repeat?original_parameter::repeated_byte(q):original_parameter::shifted_byte(q)};
+    n=1;return true;
+}
+template<unsigned A,unsigned B>
+inline bool raw_complement(int q,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(q,w,cap,n,2,0,127))return false;
+    const auto a=original_parameter::shifted_byte(q);
+    w[0]={A,a};w[1]={B,0x7fffffu-a};n=2;return true;
+}
+inline bool raw_detune(int q,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(q,w,cap,n,1,0,127))return false;
+    w[0]={0x6d,unsigned(q)*128u};n=1;return true;
+}
+inline bool raw_width_with_center(int r,int q,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(r,w,cap,n,2,0,127)||q<0||q>127)return false;
+    const auto a=width_coefficient(unsigned(q),unsigned(r));
+    w[0]={0x8d,a};w[1]={0x8e,a};n=2;return true;
+}
+inline bool raw_center_with_width(int q,int r,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(q,w,cap,n,6,0,127)||r<0||r>127)return false;
+    const auto a=center_coefficient(unsigned(q));
+    w[0]={0x68,a};w[1]={0x67,a};w[2]={0x64,a+0x7f100u};w[3]={0x63,a+0x7f100u};
+    std::size_t b=0;
+    if(!raw_width_with_center(r,q,w+4,cap-4,b))return false;
+    n=4+b;return true;
+}
 inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"bus1_mix","B1 Mix","",0,99,25,nullptr,0,&mix<0x7c,0x7d>},
     {"bus2_mix","B2 Mix","",0,99,25,nullptr,0,&mix<0x7a,0x7b>},
     {"decay","Decay","",0,99,19,nullptr,0,nullptr,nullptr,&decay,"lf_decay"},
     {"lf_decay","LF Decay","",-99,99,15,nullptr,0,nullptr,nullptr,&lf_decay,"decay"},
     {"diffusion","Diffuse","",0,99,50,nullptr,0,&diffuse},
-    {"hf_damping","HF Damp","",0,99,0,nullptr,0,&complement<0x01,0x02>},
-    {"hf_bandwidth","HF BW","",0,99,86,nullptr,0,&complement<0x04,0x03>},
+    {"hf_damping","High Frequency Damping","",0,99,0,nullptr,0,&raw_complement<0x01,0x02>,nullptr,nullptr,{},true,0},
+    {"hf_bandwidth","High Frequency Bandwidth","",0,99,86,nullptr,0,&raw_complement<0x04,0x03>,nullptr,nullptr,{},true,111},
     {"detune_rate","Det Rate","",0,99,36,nullptr,0,&rate<0x6a>},
-    {"detune_amt","Det Amt","",0,99,12,nullptr,0,&detune},
+    {"detune_amt","Detune Amount","",0,99,12,nullptr,0,&raw_detune,nullptr,nullptr,{},true,16},
     {"early_level","Early Lev","",0,99,19,nullptr,0,&early},
-    {"center","Center","",0,99,19,nullptr,0,nullptr,nullptr,&center_with_width,"width"},
+    {"center","Flanger Center","",0,99,19,nullptr,0,nullptr,nullptr,&raw_center_with_width,"width",true,25},
     {"flange_rate","F Rate","",0,99,20,nullptr,0,&rate<0x85,0x84>},
-    {"width","Width","",0,99,19,nullptr,0,nullptr,nullptr,&width_with_center,"center"},
+    {"width","Flanger Width","",0,99,19,nullptr,0,nullptr,nullptr,&raw_width_with_center,"center",true,25},
     {"feedback","Feedback","",-99,99,58,nullptr,0,&feedback},
-    {"depth","Depth","",0,99,99,nullptr,0,&depth}
+    {"depth","Flanger Depth","",0,99,99,nullptr,0,&raw_scalar<0x88,false,true>,nullptr,nullptr,{},true,127}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"Medium","Bright","Deep","Fast"}};
 inline constexpr std::array<std::array<int,15>,4> kVariationDefaults{{
