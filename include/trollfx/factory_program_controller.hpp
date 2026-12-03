@@ -48,6 +48,11 @@ struct FactoryMappedParameter {
                                    std::size_t&) noexcept;
     CoupledEncoder coupled_encoder = nullptr;
     std::string_view coupled_peer_id{};
+    // Opt-in: legacy encoder signatures receive raw rather than display values.
+    // Both members of a coupled pair must use the same domain.
+    bool original_raw_domain = false;
+    // Raw factory seed; INT32_MIN means no independently established seed.
+    std::int32_t factory_raw = INT32_MIN;
 
 };
 
@@ -79,6 +84,10 @@ public:
     // Call only during host initialization/setup, before audio processing.
     // Force a direct encoder to be applied even if its target equals the factory default.
     bool refreshInitialParameter(std::string_view id) noexcept;
+    // Optional raw-state access for preset/state adapters. Atomic requested raw
+    // state is authoritative; actual writes remain serialized by the audio thread.
+    bool setRawParameter(std::string_view id, std::int32_t raw) noexcept;
+    bool getRawParameter(std::string_view id, std::int32_t& raw) const noexcept;
     bool setInputBusLevel(std::size_t bus, std::int32_t percent) noexcept;
     bool setInputBusSolo(std::size_t bus, bool enabled) noexcept;
     void setMix(float wet_percent) noexcept override;
