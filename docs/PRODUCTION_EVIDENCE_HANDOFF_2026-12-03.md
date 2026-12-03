@@ -77,3 +77,17 @@ The ROM37 ES5510 diagnostic comparison is closed and deferred until physical
 hardware instrumentation is available. Production ChatGPT owns its ROM37-only
 modulation limiter; no shared ES5510 core change is requested or implied by
 the research evidence in this branch.
+
+## Continuous CPU processing evidence
+
+- ROM09 rotor switch state and reversed-byte bound-word construction:
+  commit `af5d7e7` (`research/evidence/rom09/rotor-switch-retained-state.json`).
+  The selector threshold, edge-toggle state, step update and bound words are
+  recovered. The exact per-source selected endpoint truth table and direct
+  dynamic reads of the retained words remain open.
+- ROM11–13 continuous callback equations: commit `aa20479`
+  (`research/evidence/cpu-continuous-processing-rom11-13.json`). ROM11's
+  one-byte slew, ROM12's 3/4 recurrence to GPR 0x85, and ROM13's direct signed
+  byte state assignment associated with GPR 0x91 are specified in terms of
+  live table/descriptor operands. ROM11's helper destination and the 0x801E
+  signed-byte packing for ROM13 remain unresolved.
