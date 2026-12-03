@@ -74,6 +74,55 @@ constexpr std::int32_t quarter_step(std::int32_t current, std::int32_t target) n
 constexpr Write rom13_mix(std::uint8_t raw) noexcept {
     return {0x91,word24(static_cast<std::int64_t>(raw)*65536)};
 }
+// ROM11/12/13 instruction-derived operand arithmetic, aa204790.
+// A zero selector offset means no callback calculation. Callers must supply
+// captured live operands; no host modulation bindings are inferred here.
+constexpr std::uint8_t source_offset(unsigned slot,unsigned selector) noexcept {
+    constexpr std::uint8_t offsets[]{0x0a,0x08,0x16,0x10,0x0e,0x1a,0x18,0x1c,0x14,0x1e,0x0c,0};
+    if(selector>=12 || (slot!=11 && slot!=12 && slot!=13)) return 0;
+    return slot==13 && selector==9 ? 0x14 : offsets[selector];
+}
+constexpr std::int32_t rom11_target(std::int16_t source,std::uint8_t scale,
+                                    std::uint8_t base) noexcept {
+    return feedback_target(source,scale,base);
+}
+constexpr std::int32_t rom12_target(std::int16_t source,std::uint8_t scale,
+                                    std::uint8_t base) noexcept {
+    return clamp32(static_cast<std::int32_t>(2LL*source*signed_byte(scale)
+                    +65536LL*base),0,0x7fffff);
+}
+constexpr std::int32_t rom13_target(std::int16_t source,std::uint8_t scale,
+                                    std::uint8_t base,std::uint8_t floor) noexcept {
+    return std::max(feedback_target(source,scale,base),-static_cast<int>(floor));
+}
+struct Rom12Smoothing {
+    std::int32_t current=0;
+    constexpr bool update(std::int32_t target,Write& out) noexcept {
+        target=clamp32(target,0,0x7fffff);
+        if(target==current)return false;
+        current=quarter_step(current,target);
+        out={0x85,word24(current)};
+        return true; // original compares target before recurrence, even at a rounded fixed point
+    }
+};
+constexpr bool verify_rom11_13_operands() noexcept {
+    if(source_offset(11,9)!=0x1e || source_offset(13,9)!=0x14 ||
+       source_offset(12,11)!=0 || source_offset(12,12)!=0)return false;
+    if(rom11_target(-1,1,0)!=-1 || rom11_target(-32768,128,127)!=127)return false;
+    if(rom12_target(32767,127,255)!=0x7fffff ||
+       rom12_target(-32768,127,0)!=0 || rom12_target(0,0,23)!=0x170000)return false;
+    if(rom13_target(0,0,128,24)!=-24 || rom13_target(0,0,35,24)!=35)return false;
+    Rom12Smoothing s{};
+    Write w{};
+    if(!s.update(0x7fffff,w)||w.gpr!=0x85||w.value24!=0x1fffff)return false;
+    if(!s.update(0x7fffff,w)||w.value24!=0x37ffff)return false;
+    s.current=0x7fffff;
+    if(!s.update(0,w)||w.value24!=0x5fffff)return false;
+    s.current=0x16fffd;
+    if(!s.update(0x170000,w)||w.value24!=0x16fffd)return false;
+    return !s.update(0x16fffd,w);
+}
+static_assert(verify_rom11_13_operands(),"Original ROM11/12/13 operand arithmetic");
 // Nominal cadence only: 357 frames at 29761.895 Hz, not cycle-exact OS
 // scheduling. Use only after captured startup writes hand over ownership.
 struct NominalClock {
