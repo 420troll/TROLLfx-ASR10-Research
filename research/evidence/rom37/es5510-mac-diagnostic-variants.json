@@ -1,9 +1,10 @@
 {
   "schema": "asr10-rom37-es5510-mac-diagnostic-variants-v1",
-  "status": "pulse defect confirmed by hardware owner; numerical cause not yet isolated",
+  "status": "closed_pending_silicon_instrumentation",
   "basis": {
     "preserved_research_commit": "fdf0a4e79ac0bc1f91502cb94c6d2727b61f3a47",
     "hardware_observation": "The ASR-10 hardware owner reports that the original instrument does not produce the periodic pulse at ROM37 Width 99 and Phase Center -21. This supersedes prior inference that the pulse was an accepted factory characteristic.",
+    "closure_instruction": "No further ROM37 diagnostic work is scheduled until suitable silicon-level instrumentation becomes available. Production ChatGPT will implement and test a ROM37-specific modulation limiter. Do not change the shared ES5510 core based on this research.",
     "reused_findings": [
       "research/evidence/rom37/width-and-modulation-pulse.json",
       "research/evidence/rom37/matched-width99-comparison.json",
