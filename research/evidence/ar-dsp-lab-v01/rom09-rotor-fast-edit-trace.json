@@ -1,0 +1,13 @@
+{
+  "schema": "ar-rom09-rotor-fast-editor-step-v1",
+  "status": "dynamically_verified_editor_mapping; dsp_operand_mapping_open",
+  "effect": {"rom_slot": 9, "name": "ROT.SPKR+REV", "variation": 1, "field": "ROTOR FAST"},
+  "retained_state": {"factory_display": 75, "factory_raw_byte": "0x60", "factory_raw_address": "0xFFF9F577", "active_raw_address": "0x0002A7F3", "descriptor_address": "0x0002A4E0"},
+  "observed_lookup_and_increment": [
+    {"display_before": 75, "raw_before": "0x60", "table_index": "0x60", "lookup_result": 75, "writes": ["0x61"], "display_after": 76},
+    {"display_before": 76, "raw_before": "0x61", "table_indices_read": ["0x61", "0x62"], "lookup_results": [76, 76], "writes_in_order": ["0x62", "0x63"], "display_after": 77, "note": "The duplicate display value at raw indices 0x61 and 0x62 is skipped by the editor's duplicate-aware increment path."}
+  ],
+  "conversion_table": {"base": "0xFFF825A9", "entries": {"0x60": 75, "0x61": 76, "0x62": 76, "0x63": 77}},
+  "dsp_comparison": {"capture_contains_ordered_esp_host_writes": true, "parameter_specific_operand_isolated": false, "result": "This trace establishes retained-byte/editor conversion only; it does not establish Rotor Fast CPU-to-DSP operand arithmetic. DSP writes continued during the capture and were not uniquely attributable to the field step."},
+  "provenance": {"private_trace_sha256": "276d14c49e2354c0d1c9b915507f7387095def70fb21f86d9e8d00876b37894f", "openasr_source_commit": "e63dd1c2c18cfc62285715fcf7cc567ca460d779", "firmware_and_raw_trace_published": false}
+}
