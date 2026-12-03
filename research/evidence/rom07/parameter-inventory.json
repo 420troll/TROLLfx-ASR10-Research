@@ -128,14 +128,16 @@
       "units": null,
       "display_format": "integer",
       "display_step": 1,
-      "default": null,
-      "internal_raw_range": null,
-      "display_to_raw": null,
-      "handler": null,
-      "selector": null,
-      "ordered_register_destinations": [],
-      "status": "catalog-only; consult parameter-mappings.json for observed numeric writes",
-      "source_evidence": "ASR-10 Musician's Manual; not independently verified in the OS emulator"
+      "default": 99,
+      "internal_raw_range": "0..127",
+      "display_to_raw": "See phase-depth-calculation.json; duplicate display values resolve to the next raw state by edit direction.",
+      "handler": "Unresolved: dispatcher target not isolated",
+      "selector": "0x0D (observed descriptor byte offset 5)",
+      "ordered_register_destinations": [
+        136
+      ],
+      "status": "full-domain display/raw and GPR law recovered; handler entry pending",
+      "source_evidence": "Original OS 3.53 emulator live edit sweep; see phase-depth-calculation.json"
     }
   ],
   "evidence_status": "manual catalog baseline; live observations are separately identified",
