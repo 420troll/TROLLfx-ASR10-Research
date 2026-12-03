@@ -49,8 +49,8 @@ public:
         const auto route = policy == InputPolicy::EffectDefault ? insert_route(d.slot) :
             (policy == InputPolicy::FactoryInput ? InsertRoute::PackageSingle : InsertRoute::LegacySplit);
         if(hall||route==InsertRoute::PackageSingle)ports[count++]=d.routing.input_port;
-        else if(route==InsertRoute::Bus1Candidate) {
-            // Manual + listening + emulator topology; isolated firmware capture pending.
+        else if(route==InsertRoute::Bus1VerifiedV1) {
+            // Manual + listening + isolated variation-1 probes; variations 2–4 pending.
             // Reject incompatible packages rather than writing to an output lane.
             if(d.routing.output_port!=kMainOutputSerial ||
                (d.routing.host_serial_mode & (1u<<(kBus1Serial+2))))
