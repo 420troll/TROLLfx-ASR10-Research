@@ -1,0 +1,62 @@
+{
+  "schema": "rom09-static-raw-bound-audit-v1",
+  "private_source_commit": "f3871d4a6d618b3e12d189a652492c08e842aedd",
+  "source_path": "firmware/boot-rom-v1.5b/hex-addressed/FFF9C000-FFF9FFFF.hex",
+  "source_blob": "bd609b6e2511fb2e0f6b338f04434e0843c77606",
+  "classification": "Static decoding of original instructions, consistent with captured default state; full dynamic control sweeps pending.",
+  "routine": "0xFFF9F408",
+  "bounds": {
+    "instruction_addresses": [
+      "0xFFF9F436",
+      "0xFFF9F43A",
+      "0xFFF9F43E",
+      "0xFFF9F44C"
+    ],
+    "raw_fast_offset": 5,
+    "raw_slow_offset": 6,
+    "scale": "unsigned byte * 256 + 4",
+    "ordering": "The two bytes are compared unsigned and pushed onto the stack in sorted order, lower bound popped first. The lower stack word contains raw low byte plus low byte 04 from D4; upper likewise. Need confirm D4 low byte on entry and byte-stack representation before certifying universal +4."
+  },
+  "factory_raw_rows": [
+    {
+      "variation": 1,
+      "fast": 96,
+      "slow": 1,
+      "inertia": 50,
+      "source_index": 0
+    },
+    {
+      "variation": 2,
+      "fast": 96,
+      "slow": 1,
+      "inertia": 50,
+      "source_index": 0
+    },
+    {
+      "variation": 3,
+      "fast": 96,
+      "slow": 1,
+      "inertia": 50,
+      "source_index": 2
+    },
+    {
+      "variation": 4,
+      "fast": 96,
+      "slow": 7,
+      "inertia": 64,
+      "source_index": 10
+    }
+  ],
+  "correction": "Do not use universal fixed bounds 0104..6000. Static stack construction requires careful 68000 A7 byte semantics: byte push decrements SP by two and writes at new SP; untouched low byte depends on prior stack contents. Observed lower=0104 upper=6000; high bytes are raw speed values; low bytes require further verification.",
+  "inertia": {
+    "offset": 7,
+    "step": "(160 - raw) & 255",
+    "factory_display39_raw50": true,
+    "variation4_display50_raw64": true
+  },
+  "open": [
+    "Confirm exact low bytes of stacked bounds and whether uninitialized stack residue is preserved.",
+    "Decode special source-index 11 edge/latch path and retained byte at 8002; external assignments deferred.",
+    "Trace independently varied speed bounds and inertia."
+  ]
+}
