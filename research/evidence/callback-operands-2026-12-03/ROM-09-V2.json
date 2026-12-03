@@ -1,0 +1,53 @@
+{
+  "schema": "asr10-original-os-evidence-manifest-v1",
+  "source_commit": "6dd9d2487087cd043d98eaa752b9eac513f4aaa3",
+  "runner_commit": "e63dd1c2c18cfc62285715fcf7cc567ca460d779",
+  "runner_sha256": "7c6f1a3d28259414aaa3214b7620b45c6a856aa8d8c62412650a1566d42cd5fd",
+  "firmware_sha256": {
+    "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+    "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+  },
+  "raw_capture_sha256": "732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42",
+  "rom": 9,
+  "variation": 2,
+  "question": "What exact retained-state operands, arithmetic, cadence and ordered register writes execute in ROM09 variation 2 continuous callback?",
+  "limitations": "The raw callback log remains local; its SHA-256 and public derived values are recorded. This was a targeted four-slot callback operand capture, not a repeated broad survey. DSP instruction consumption was not captured in this run.",
+  "reproduction": "Reuse the local instrumented OpenASR callback catalog runner with ASR_CALLBACK_OPERAND_TRACE=1 for the selected ROM/variation; existing capture is at /home/gamer/research/private-results/asr10-targeted-callback-operands-20261203/ROM-09/callback.log. The targeted run completed all four requested ROMs and four variations with zero dispatch mismatches and unpaired dispatches; historic runner returned 1 only because its complete-50-slot assertion is inapplicable to a subset run.",
+  "observations": {
+    "initialization": {
+      "status": "observed",
+      "detail": "Observed first callback CPU state word was zero; the old hook low-RAM snapshot is invalid.",
+      "evidence_ref": "rom09/rotor-switch-retained-state.json (captured result) and private log SHA-256 732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
+    },
+    "raw_operands": {
+      "status": "observed",
+      "detail": "Descriptor endpoint bytes 60,01.",
+      "evidence_ref": "rom09/rotor-switch-retained-state.json (captured result) and private log SHA-256 732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
+    },
+    "arithmetic": {
+      "status": "derived",
+      "detail": "Neutral source D0.w=0; step is 0xA0-u8[A5+7]; stack-derived bounds 0x0104..0x6000.",
+      "evidence_ref": "rom09/rotor-switch-retained-state.json (captured result) and private log SHA-256 732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
+    },
+    "retained_state": {
+      "status": "observed",
+      "detail": "Captured state 0x0000 -> 0x0104; actual CPU location FF8000 (absolute-short $8000.w).",
+      "evidence_ref": "rom09/rotor-switch-retained-state.json (captured result) and private log SHA-256 732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
+    },
+    "timing": {
+      "status": "observed",
+      "detail": "Callback entry cadence median 357 DSP frames; return 00781C.",
+      "evidence_ref": "rom09/rotor-switch-retained-state.json (captured result) and private log SHA-256 732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
+    },
+    "ordered_dsp_writes": {
+      "status": "observed",
+      "detail": "Ordered writes: GPR 6C,6A,69,03,96; values 00038B,59B396,264C5E,398C99,0018DF.",
+      "evidence_ref": "rom09/rotor-switch-retained-state.json (captured result) and private log SHA-256 732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
+    },
+    "dsp_consumption": {
+      "status": "unavailable",
+      "detail": "This focused CPU operand capture did not instrument the first ES5510 instruction consuming these callback writes; use existing callback catalog routes and perform targeted DSP-PC capture only if needed.",
+      "evidence_ref": "rom09/rotor-switch-retained-state.json (captured result) and private log SHA-256 732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
+    }
+  }
+}

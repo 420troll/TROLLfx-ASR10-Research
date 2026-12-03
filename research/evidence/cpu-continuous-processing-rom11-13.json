@@ -12,6 +12,11 @@
       "12": "ace15a04889560c0733429062dd5a62b3a62e44a04f978f7d495a8adfd0de1b4",
       "13": "bc6192af52589e186f42862dcd2254d0b7ee8cdd670178e105c999984e8ebe1c"
     },
+    "targeted_operand_capture_sha256_by_rom": {
+      "11": "dacbc4e262d9a55ec0bd55ef960a8ae5232aea020a8d7715b950c0825a1961a2",
+      "12": "82246a4ac51225dbe21d201d5f2a1d269cf2155e0196e59eaf9ebda9bd19c02c",
+      "13": "de43f045445186bd7dca763be8225ba9f7ecc381580522bea3ee6e2f742a5450"
+    },
     "disassembly_method": "Original boot ROM loaded by the local research-cli disassembler; no firmware image or raw private callback log is included in this repository."
   },
   "shared_selector_table": {
@@ -46,10 +51,11 @@
         "selected_table_word": "s16[word at A4 + selector_table[u8[A5+0x0B]]]"
       },
       "target_equation": "target = clamp_s8(floor(selected_table_word * signed_multiplier / 32768) + signed_addend)",
-      "retained_state_and_update": "S is signed byte at 0x8000. If target < S, S := S-1; if target > S, S := S+1; otherwise S is unchanged. At most one signed-byte step is taken per callback invocation.",
+      "retained_state_and_update": "S is signed byte at 0xFF8000 (68000 absolute-short $8000.w sign-extends to 0xFFFF8000). If target < S, S := S-1; if target > S, S := S+1; otherwise S is unchanged. At most one signed-byte step is taken per callback invocation. The first focused v1 callback has target -2, transitions from 0 to -1, and its compressor helper packs -1 as -8192 = 0xFFE000.",
       "write_path": "After the state update, A2 := A1+0x0122 and the routine calls 0x0000801E.",
-      "observed_register_destination": null,
-      "limitations": ["The callback catalog found no in-callback DSP GPR destination for ROM11, so the helper's final destination and value packing are not claimed.", "A4 table words and A5 descriptor fields were not captured as values; the equation is exact in terms of those live operands."]
+      "observed_register_destination": "GPR 0x86; first focused captured ROM11 v1 callback writes 0xFFE000, the compressor packing of retained state -1.",
+      "captured_factory_first_update": {"variation": 1, "selector": "0x00", "scale": "0x00", "addend_signed": -2, "target": -2, "state_in": 0, "state_out": -1, "write": "GPR 0x86 <- 0xFFE000"},
+      "limitations": ["Variation 2–4 focused callback blocks emitted no GPR write because no state change was observed in those selected calls; their initial retained bytes are not inferred from the low-RAM snapshot.", "A4 table words and A5 descriptor fields are only enumerated where needed for the captured v1 vector; the equation is exact in terms of live operands."]
     },
     {
       "rom": 12,
@@ -70,18 +76,24 @@
         "selector": "u8[A5+0x12]",
         "signed_multiplier": "s8[A5+0x13]",
         "unsigned_base": "u8[A5+0x05]",
-        "selected_table_word": "s16[word at A4 + selector_table[u8[A5+0x12]]]"
+        "selected_table_word": "u16[word at A4 + selector_table[u8[A5+0x12]]]"
       },
-      "target_equation_32bit": "target = clamp_[0,0x7FFFFF](int32((2 * selected_table_word * signed_multiplier) + (unsigned_base << 16)))",
-      "retained_state_and_update": "S is a 24-bit nonnegative value stored as a longword at 0x8000. If target == S, no write occurs. Otherwise S := arithmetic_shift_right_2(target + 3*S), equivalent to floor((target+3*S)/4).",
+      "target_equation_32bit": "target = clamp_[0,0x7FFFFF](int32((2 * zero_extended_table_word * signed_multiplier) + (unsigned_base << 16)))",
+      "retained_state_and_update": "S is a 24-bit nonnegative value stored as a longword at 0xFF8000 (absolute-short $8000.w sign-extends). First focused callback in each captured factory variation entered with S=0. If target == S, no write occurs. Otherwise S := arithmetic_shift_right_2(target + 3*S), equivalent to floor((target+3*S)/4).",
       "observed_register_destination": "GPR 0x85",
-      "write_path": "D1 := 0x85; jump to 0x00008030 after storing S at 0x8000.",
+      "write_path": "D1 := 0x85; jump to 0x00008030 after storing S at 0xFF8000.",
+      "captured_factory_first_updates": [
+        {"variation": 1, "selector": "0x00", "scale": "0x00", "base": "0x17", "target": "0x170000", "state_in": "0x000000", "state_out": "0x05C000", "write": "GPR 0x85 <- 0x05C000"},
+        {"variation": 2, "selector": "0x00", "scale": "0x00", "base": "0x12", "target": "0x120000", "state_in": "0x000000", "state_out": "0x048000", "write": "GPR 0x85 <- 0x048000"},
+        {"variation": 3, "selector": "0x05", "table_offset": "0x1A", "table_word_unsigned": "0xD7FF", "scale": "0x20", "base": "0x03", "target": "0x38FFF4", "state_in": "0x000000", "state_out": "0x0E3FFD", "write": "GPR 0x85 <- 0x0E3FFD"},
+        {"variation": 4, "selector": "0x03", "table_offset": "0x10", "table_word_unsigned": "0x1200", "scale": "0x40", "base": "0x06", "target": "0x0F0000", "state_in": "0x000000", "state_out": "0x03C000", "write": "GPR 0x85 <- 0x03C000"}
+      ],
       "arithmetic_examples": [
         {"old_state": "0x000000", "target": "0x7FFFFF", "new_state": "0x1FFFFF"},
         {"old_state": "0x1FFFFF", "target": "0x7FFFFF", "new_state": "0x37FFFF"},
         {"old_state": "0x7FFFFF", "target": "0x000000", "new_state": "0x5FFFFF"}
       ],
-      "limitations": ["The callback catalog confirms GPR 0x85 and the recurring callback cadence, but the selected A4 table word and descriptor bytes were not logged; numerical output examples above validate the recovered recurrence, not a particular factory preset."]
+      "limitations": ["The focused trace records the exact factory descriptor bytes, CPU intermediate registers and resulting host writes. Raw logs remain private; the new public evidence gives the four derived vectors and hashes."]
     },
     {
       "rom": 13,
@@ -106,7 +118,7 @@
         "selected_table_word": "s16[word at A4 + selector_table[u8[A5+0x0A]]]"
       },
       "target_equation": "x = clamp_s8(floor(selected_table_word * signed_multiplier / 32768) + signed_addend); target = max(x, -negative_floor_magnitude)",
-      "retained_state_and_update": "The routine overwrites byte[0x8000] with target on each callback. This is direct assignment; no slew recurrence is present.",
+      "retained_state_and_update": "The routine overwrites byte[0xFF8000] with target on each callback (68000 absolute-short $8000.w sign-extends). This is direct assignment; no slew recurrence is present.",
       "observed_register_destination": "GPR 0x91",
       "write_path": "A2 := A1+0x00FC; call 0x0000801E after storing the target byte.",
       "arithmetic_examples": [
@@ -114,7 +126,13 @@
         {"x": -128, "negative_floor_magnitude": 24, "target": -24},
         {"x": 35, "negative_floor_magnitude": 24, "target": 35}
       ],
-      "limitations": ["The callback catalog confirms GPR 0x91, but the generic 0x801E helper's final signed-byte-to-24-bit packing was not reconstructed here.", "Examples exercise only the recovered clamp and floor logic; they are not captured factory values."]
+      "captured_factory_first_writes": [
+        {"variation": 1, "state": "0x40", "write": "GPR 0x91 <- 0x400000"},
+        {"variation": 2, "state": "0x7F", "write": "GPR 0x91 <- 0x7F0000"},
+        {"variation": 3, "state": "0x94 (signed -108)", "write": "GPR 0x91 <- 0x940000"},
+        {"variation": 4, "state": "0x00", "write": "GPR 0x91 <- 0x000000"}
+      ],
+      "limitations": ["The generic 0x801E helper packing is confirmed by captured GPR writes for the four factory variation states; no full-range parameter editing sweep is included."]
     }
   ],
   "reproduction": {

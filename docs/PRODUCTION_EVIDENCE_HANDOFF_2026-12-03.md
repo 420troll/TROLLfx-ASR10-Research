@@ -82,6 +82,10 @@ the research evidence in this branch.
 
 - ROM09 rotor switch state and reversed-byte bound-word construction:
   commit `af5d7e7` (`research/evidence/rom09/rotor-switch-retained-state.json`).
+  Correction: the 2026-12-03 targeted operand trace supersedes the earlier
+  low-RAM state addresses and bound-word explanation. See
+  `docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md` and the updated
+  evidence file.
   The selector threshold, edge-toggle state, step update and bound words are
   recovered. The exact per-source selected endpoint truth table and direct
   dynamic reads of the retained words remain open.
@@ -91,3 +95,8 @@ the research evidence in this branch.
   byte state assignment associated with GPR 0x91 are specified in terms of
   live table/descriptor operands. ROM11's helper destination and the 0x801E
   signed-byte packing for ROM13 remain unresolved.
+  Correction: the 2026-12-03 focused capture confirms ROM11 writes GPR 0x86,
+  resolves all four ROM12 factory first-update vectors (including unsigned
+  source-word arithmetic), and confirms the four ROM13 GPR 0x91 writes. The
+  updated `research/evidence/cpu-continuous-processing-rom11-13.json`
+  supersedes the destination and factory-operand gaps above.

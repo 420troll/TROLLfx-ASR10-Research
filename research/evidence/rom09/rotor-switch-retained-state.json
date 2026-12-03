@@ -4,7 +4,7 @@
     "slot": 9,
     "name": "ROT.SPKR+REV"
   },
-  "status": "static-arithmetic-recovered; dynamic source-state values not captured",
+  "status": "instruction arithmetic and captured variation bounds verified; source-edge state not dynamically stimulated",
   "scope": "Bound-word construction, selector dispatch, and retained switch state only. Previously recovered rotor coefficient and inertia mappings are intentionally not repeated.",
   "source": {
     "firmware": [
@@ -18,7 +18,8 @@
       }
     ],
     "public_callback_catalog_commit": "017d9ab",
-    "callback_log_sha256": "13681a8dc6141f052c43d05875652e6eeff99c871047680a656ce8dcf7f904b5",
+    "callback_log_sha256": "732ab3910756d310f68b03462135988f27440a7073f1958467371f8ad3cadd42",
+    "targeted_capture_catalog": "/home/gamer/research/private-results/asr10-targeted-callback-operands-20261203/catalog.json (private; not published)",
     "routine_entry": "0xFFF9F408",
     "routine_end": "0xFFF9F538",
     "dispatch": {
@@ -60,12 +61,12 @@
   },
   "retained_state": {
     "current_rotor_word": {
-      "address": "0x00008000",
+      "address": "0xFF8000 (68000 absolute-short $8000.w sign-extends to 0xFFFF8000; 24-bit bus address)",
       "width_bits": 16,
       "role": "current rotor state; adjusted once per callback toward one selected bound"
     },
     "previous_source_word": {
-      "address": "0x00008002",
+      "address": "0xFF8002 (68000 absolute-short $8002.w sign-extends to 0xFFFF8002; 24-bit bus address)",
       "width_bits": 16,
       "role": "previous source sample used by edge-triggered selectors"
     },
@@ -76,20 +77,26 @@
   },
   "bound_word_construction": {
     "endpoint_bytes": ["u8[A5+0x05]", "u8[A5+0x06]"],
-    "packed_low": "(min(endpoint0, endpoint1) << 8) | max(endpoint0, endpoint1)",
-    "packed_high": "(max(endpoint0, endpoint1) << 8) | min(endpoint0, endpoint1)",
-    "construction": "The callback pushes the two endpoint bytes in conditional order, then reads the adjacent bytes as two 16-bit words. This creates reversed-byte packed bounds, not 0x00XX endpoint values.",
+    "packed_low": "captured min(endpoint0, endpoint1) << 8 | 0x04",
+    "packed_high": "captured max(endpoint0, endpoint1) << 8",
+    "construction": "The callback pushes endpoint bytes as separate A7 stack words (68000 A7 byte predecrement is two bytes), then reads words back. The adjacent low byte is the stack residue 0x04 in all four captured variation callbacks; it is not the other endpoint byte.",
+    "captured_variation_bounds": [
+      {"variation": 1, "descriptor_endpoints_hex": ["60", "01"], "low": "0x0104", "high": "0x6000", "first_callback_state_before": "0x0000", "state_after": "0x0104", "ordered_gpr_writes": [["0x6C", "0x00038B"], ["0x6A", "0x59B396"], ["0x69", "0x264C5E"], ["0x03", "0x398C99"], ["0x96", "0x0018DF"]]},
+      {"variation": 2, "descriptor_endpoints_hex": ["60", "01"], "low": "0x0104", "high": "0x6000", "first_callback_state_before": "0x0000", "state_after": "0x0104", "ordered_gpr_writes": [["0x6C", "0x00038B"], ["0x6A", "0x59B396"], ["0x69", "0x264C5E"], ["0x03", "0x398C99"], ["0x96", "0x0018DF"]]},
+      {"variation": 3, "descriptor_endpoints_hex": ["60", "01"], "low": "0x0104", "high": "0x6000", "first_callback_state_before": "0x0000", "state_after": "0x0104", "ordered_gpr_writes": [["0x6C", "0x00038B"], ["0x6A", "0x59B396"], ["0x69", "0x264C5E"], ["0x03", "0x398C99"], ["0x96", "0x0018DF"]]},
+      {"variation": 4, "descriptor_endpoints_hex": ["60", "07"], "low": "0x0704", "high": "0x6000", "first_callback_state_before": "0x0000", "state_after": "0x0704", "ordered_gpr_writes": [["0x6C", "0x000667"], ["0x6A", "0x5A4D26"], ["0x69", "0x25B2CE"], ["0x03", "0x393FD1"], ["0x96", "0x00181F"]]}
+    ],
     "step": "0x00A0 - u8[A5+0x07]",
-    "update": "Add or subtract step from word[0x8000], saturate at 0 or 0x7FFF on signed overflow, then clamp to packed_low..packed_high.",
+    "update": "Add or subtract step from word[0xFF8000], saturate at 0 or 0x7FFF on signed overflow, then clamp to the captured stack-derived low/high words.",
     "confidence": "high for instruction-derived construction; endpoint descriptor labels/raw values are not asserted here"
   },
   "switching_behavior": {
     "selector_index_0_to_6": "Treat D0.w >= 0x4000 as the asserted level and D0.w < 0x4000 as deasserted. The threshold branch and endpoint-byte comparison select the add/subtract path.",
     "selector_index_7_or_higher": "If word[0x8002] is zero and current D0.w is nonzero, negate byte[A5+0x0D]. Then store current D0.w to word[0x8002]. This is a rising-edge toggle with zero as the re-arm state.",
-    "callback_rate": "Observed median 357 DSP frames for the ROM09 Variation 1 callback. The rotor word advances by at most one step per callback, so the state update is callback-rate discrete."
+    "callback_rate": "Observed median 357 DSP frames for all four captured variation callbacks. The rotor word advances by at most one step per callback, so the state update is callback-rate discrete."
   },
   "limitations": [
-    "No direct emulator memory watch of 0x8000, 0x8002, or byte[A5+0x0D] was included in the existing capture; their roles are established by the original instruction body.",
+    "Correction to the previous report: the operand hook printed low RAM at 0x00008000/0x00008002, not the actual absolute-short CPU addresses. Actual state locations are 0xFF8000/0xFF8002. State values above were reconstructed from the callback's loaded/stored D registers; raw memory snapshots are not used.",
     "The UI edit capture does not prove the raw selector byte for WHEEL/PBEND, so menu-label-to-index links are marked candidates.",
     "The exact selected endpoint for every source polarity and endpoint ordering is not published as a separate truth table; production should consume the recovered routine logic or request that follow-up explicitly."
   ]
