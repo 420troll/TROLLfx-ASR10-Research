@@ -1,5 +1,6 @@
 // Original 128-entry display lookup confirmed byte-for-byte at FFF825A9.
-// Editing rules remain candidate host policy, not recovered instructions.
+// ROM37 unsigned panel edit duplicate skipping verified dynamically at b58e021.
+// Host absolute assignments and signed-domain editing remain separate policies.
 // Source: modulation-differential-2026-12-02-sweeps.jsonl, ca85a2b.
 // Independent reverb cross-check: CHATGPT_REVERB_RAW_DISPLAY_AUDIT.json, 4e091916.
 #pragma once
@@ -60,8 +61,11 @@ constexpr int assign_display(int current,int target,bool bipolar=false) noexcept
     if(!r.valid()) return current;
     return current < r.lo ? r.lo : current > r.hi ? r.hi : current;
 }
-// Candidate panel edit policy: advance raw counts until the displayed value
-// changes. This is separately validated and is not yet an exact original edit law.
+// Panel step: the unsigned ROM37 path compares adjacent display bytes and
+// pre-adjusts by one raw count if equal, then applies the outer +/-1 edit.
+// Evidence: b58e021, FFF8AEBC..FFF8AECA, DB8E/DBBA; maximum plateau length two.
+// The loop is equivalent for the full unsigned table with bounded endpoints.
+// Signed-domain and other descriptor families still require execution evidence.
 constexpr int step_display(int current,int direction,bool bipolar=false) noexcept {
     if(!valid_raw(current,bipolar) || direction==0) return current;
     const int sign=direction>0?1:-1, initial=display(current);
@@ -92,5 +96,7 @@ constexpr bool check_domain() noexcept {
 static_assert(check_domain(),"Original display table must round-trip all legal raw values");
 static_assert(display(101)==79 && display(102)==79 && display(103)==80);
 static_assert(step_display(101,1)==103 && step_display(103,-1)==102);
+static_assert(step_display(102,-1)==100);
+static_assert(step_display(0,-1)==0 && step_display(127,1)==127);
 static_assert(repeated_byte(-1)==0xffffffu && repeated_byte(-127)==0x818181u);
 } // namespace trollfx::es5510::original_parameter
