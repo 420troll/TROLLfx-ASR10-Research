@@ -8,6 +8,8 @@
 #include "pluginterfaces/base/ustring.h"
 #include "base/source/fstreamer.h"
 #include "trollfx/factory_program_controller.hpp"
+#include "trollfx/factory_raw_variations.hpp"
+#include "trollfx/original_parameter_conversion.hpp"
 #include "FactoryPackageProvider.h"
 #include "FactoryMappedParameters.hpp"
 #if defined(TROLLFX_PC_EXPERIMENTAL10)
@@ -42,7 +44,9 @@ constexpr bool kSplitInput=generated_factory_mapping::kSplitInput;
 constexpr ParamID kMappedEnd=kMappedBase+static_cast<ParamID>(kMappings.size());
 constexpr ParamID kInputRoute=kMappedEnd;
 constexpr ParamID kVariation=kMappedEnd+(kSplitInput?0:1);
-constexpr int32 kCount=static_cast<int32>(kVariation+1);
+constexpr ParamID kSendBase=kVariation+1;
+constexpr int32 kLegacyCount=static_cast<int32>(kSendBase);
+constexpr int32 kCount=kLegacyCount+3;
 using generated_factory_mapping::kInputPorts;
 constexpr int32 kStateMagic=generated_factory_mapping::kStateMagic;
 const FUID kUID(0x8D21B964,0x7C054F62,generated_factory_mapping::kUidPart3,generated_factory_mapping::kUidPart4);
@@ -188,6 +192,13 @@ public:
                 m.maximum-m.minimum,ParameterInfo::kCanAutomate);
             p->setPrecision(0); parameters.addParameter(p);
         }
+        for(unsigned bus=0;bus<3;++bus){
+            String128 label{};const char name[]="Bus 1 Input Send";
+            char title[sizeof(name)]{};std::copy_n(name,sizeof(name),title);title[4]=char('1'+bus);
+            UString(label,128).fromAscii(title);
+            auto* p=new RangeParameter(label,kSendBase+bus,STR16("%"),0,100,100,100,ParameterInfo::kCanAutomate);
+            p->setPrecision(0);parameters.addParameter(p);
+        }
         if constexpr(!kSplitInput) {
         auto* route=new StringListParameter(STR16("Input"),kInputRoute,nullptr,
             ParameterInfo::kIsHidden|ParameterInfo::kIsList);
@@ -276,10 +287,11 @@ public:
     }
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE {
         IBStreamer s(state,kLittleEndian); int32 magic=0,count=0;
-        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||count!=kCount) return kResultFalse;
+        if(!s.readInt32(magic)||!s.readInt32(count)||magic!=kStateMagic||(count!=kCount&&count!=kLegacyCount)) return kResultFalse;
         std::array<double,kCount> values{};
         values[kMix]=kDefaultMix/100.0;
         values[kBypass]=0.0;
+        for(unsigned bus=0;bus<3;++bus)values[kSendBase+bus]=1.0;
         for(std::size_t i=0;i<kMappings.size();++i) {
             const auto& m=kMappings[i];
             values[kMappedBase+i]=nativeNormalized(m,m.default_value);
@@ -315,10 +327,12 @@ private:
             const auto id=kMappedBase+static_cast<ParamID>(i);
             const auto normalized=nativeNormalized(m,value);
             setParamNormalized(id,normalized);
-            if(m.rotor_operand && m.original_raw_domain){
-                const int raw=m.rotor_operand==1?96:m.rotor_operand==2?(next==3?7:1):(next==3?64:50);
+            int raw=0;
+            if(m.original_raw_domain &&
+               trollfx::es5510::factory_raw_variations::lookup(generated_factory_mapping::kSlot,next,m.id,raw) &&
+               trollfx::es5510::original_parameter::display(raw)==value)
                 controller_.setRawParameter(m.id,raw);
-            }else controller_.setParameter(m.id,value);
+            else controller_.setParameter(m.id,value);
         }
         variation_pending_=true;
     }
@@ -336,6 +350,7 @@ private:
     void apply(ParamID id,ParamValue v) noexcept {
         if(id==kMix) controller_.setMix(static_cast<float>(v*100.0));
         else if(id==kBypass) bypass_=v>=0.5;
+        else if(id>=kSendBase && id<kSendBase+3) controller_.setProductionSend(id-kSendBase,int(std::llround(v*100)));
         else if(!kSplitInput && id==kInputRoute) {
             #if defined(TROLLFX_PC_EXPERIMENTAL10)
             constexpr auto last=kInputPorts.size()+(kInputPorts.size()>1?1:0);
