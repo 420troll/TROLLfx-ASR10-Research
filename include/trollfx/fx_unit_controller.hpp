@@ -115,6 +115,11 @@ public:
         }
         return true;
     }
+    // Audio thread only. Logical bus numbering survives package route changes.
+    bool set_send(EffectSlot slot,unsigned bus,int percent) noexcept {
+        auto* a=mailbox_.active();
+        return a&&a->definition->slot==slot&&a->engine.setProductionSend(bus,percent);
+    }
     void set_mix(float percent) noexcept {
         if(!std::isfinite(percent))return;
         mix_=std::clamp(percent,0.f,100.f);

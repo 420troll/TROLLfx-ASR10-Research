@@ -1,0 +1,5 @@
+# Factory bus variation and host send policy
+
+Evidence: five JSON shards in research/evidence/factory-bus-variations, pinned original evidence c13fa8ae65cb6260f1b0fc278b26ad4d69fe0c4e. 50 slots inspected; 196 variation records; ROM02 unavailable. Original LCD display values are not host send gains. No automatic gain division for EffectDefault. Existing protected routes and long-delay exception retained.
+
+Explicit logical-bus production setter avoids reviving old wrapper calls that divide levels or interpret an index as a serial port. FX Unit VST3 exposes 3 per-effect host automatable sends in generic host parameter view and serializes them in new state magic; old state reads with unity sends. Unsupported physical routes reject writes. Factory variation selection changes original effect parameters, not unrelated host send gains; host plugin presets save both. No original factory host send percentages have been recovered. Custom editor and standalone/Force wrappers not yet wired. No claim of compiled or listening-tested code. Preserve approved builds.

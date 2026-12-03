@@ -28,7 +28,9 @@ constexpr unsigned kMaxControls=32;
 constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=unit::editor::kBypass,kActive=unit::editor::kActive,kLoad=unit::editor::kLoad;
 constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
 constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
-constexpr int32 kMagic=0x46585011; // FX50 V1.0.1 candidate
+constexpr ParamID sendID(EffectSlot slot,unsigned bus){return varID(slot)+40+bus;}
+constexpr int32 kOldMagic=0x46585011;
+constexpr int32 kMagic=0x46585012; // FX50 V1.0.1 candidate
 const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585011);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
@@ -40,6 +42,7 @@ double normalized(EffectSlot slot,int value,const FactoryMappedParameter& m){
 struct Bank {
     std::atomic<int> variation{0};
     std::array<std::atomic<int>,kMaxControls> values{};
+    std::array<std::atomic<int>,3> sends{};
 };
 class FxUnitPilot final: public SingleComponentEffect {
 public:
@@ -73,6 +76,12 @@ public:
         for(unsigned i=0;i<kSlots.size();++i){
             const auto slot=kSlots[i];const auto& d=*unit::find(slot);
             const auto prefix=std::to_string(unsigned(slot))+" ";
+            for(unsigned b=0;b<3;++b){
+                banks_[i].sends[b].store(100);
+                String128 title{};UString(title,128).fromAscii((prefix+"Bus "+std::to_string(b+1)+" Input Send").c_str());
+                auto* send=new RangeParameter(title,sendID(slot,b),STR16("%"),0,100,100,100,ParameterInfo::kCanAutomate);
+                send->setPrecision(0);parameters.addParameter(send);
+            }
             if(unit::editor::display_presets_available(d.slot)&&d.variation_count>1){
                 String128 title{};UString(title,128).fromAscii((prefix+"Captured Settings").c_str());
                 auto* v=new StringListParameter(title,varID(slot),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
@@ -168,14 +177,16 @@ public:
             if(!s.writeInt32(kSlots[i])||!s.writeInt32(banks_[i].variation.load())||!s.writeInt32(int32(def.mapping_count)))return kResultFalse;
             for(unsigned j=0;j<def.mapping_count;++j)
                 if(!s.writeInt32(int32(controlID(kSlots[i],j)))||!s.writeInt32(banks_[i].values[j].load()))return kResultFalse;
+            for(unsigned b=0;b<3;++b)if(!s.writeInt32(banks_[i].sends[b].load()))return kResultFalse;
         }
         return kResultOk;
     }
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE{
         if(!state)return kResultFalse;IBStreamer s(state,kLittleEndian);
         int32 magic=0,selected=0,mix=0,bypass=0;
-        if(!s.readInt32(magic)||magic!=kMagic||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
+        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kOldMagic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
            !s.readInt32(mix)||mix<0||mix>100||!s.readInt32(bypass)||(bypass!=0&&bypass!=1))return kResultFalse;
+        std::array<std::array<int32,3>,kSlots.size()> sends{};
         std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{};
         for(unsigned i=0;i<kSlots.size();++i){
             const auto& def=*unit::find(kSlots[i]);int32 slot=0,count=0;
@@ -185,11 +196,13 @@ public:
                 if(!s.readInt32(id)||id!=int32(controlID(kSlots[i],j))||!s.readInt32(v)||v<def.mappings[j].minimum||v>def.mappings[j].maximum)return kResultFalse;
                 values[i][j]=v;
             }
+            for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic==kMagic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;}
         }
         // Host is responsible for serializing state restoration with editing.
         // No DSP or worker ownership mutation occurs here.
         for(unsigned i=0;i<kSlots.size();++i){
             const auto& def=*unit::find(kSlots[i]);banks_[i].variation.store(vars[i]);
+            for(unsigned b=0;b<3;++b){banks_[i].sends[b].store(sends[i][b]);setParamNormalized(sendID(kSlots[i],b),double(sends[i][b])/100.0);}
             if(unit::editor::display_presets_available(def.slot)&&def.variation_count>1)setParamNormalized(varID(kSlots[i]),double(vars[i])/double(def.variation_count-1));
             for(unsigned j=0;j<def.mapping_count;++j){
                 banks_[i].values[j].store(values[i][j]);
@@ -221,6 +234,7 @@ private:
         if(id==kBypass){bypass_.store(v>=0.5);setParamNormalized(id,v);return;}
         for(unsigned i=0;i<kSlots.size();++i){
             const auto slot=kSlots[i];const auto& def=*unit::find(slot);
+            for(unsigned b=0;b<3;++b)if(id==sendID(slot,b)){banks_[i].sends[b].store(int(std::llround(v*100)));setParamNormalized(id,v);return;}
             if(id==varID(slot)&&unit::editor::display_presets_available(slot)&&def.variation_count>1){
                 const int k=int(std::llround(v*double(def.variation_count-1)));
                 banks_[i].variation.store(k);setParamNormalized(id,v);
@@ -237,6 +251,7 @@ private:
     }
     void sync(EffectSlot slot) noexcept{
         const int i=indexOf(slot);if(i<0||!controller_)return;const auto& def=*unit::find(slot);
+        for(unsigned b=0;b<3;++b)controller_->set_send(slot,b,banks_[i].sends[b].load());
         for(unsigned j=0;j<def.mapping_count;++j)controller_->set_parameter(slot,def.mappings[j].id,banks_[i].values[j].load());
     }
     bool publish(IParameterChanges* changes,ParamID id,ParamValue v) noexcept{
