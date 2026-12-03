@@ -1,0 +1,1070 @@
+{
+  "schema": "production-stereo-insert-routing-audit-v1",
+  "source": "179948d503788802b7424e1e31d70236b8c5740d",
+  "production": "3d690aa7609eb8fcccc8edfd217dc44a9125d2fe",
+  "scope": "FX Unit EffectDefault policy only; standalone wrappers not certified",
+  "counts": {
+    "BUS1": 9,
+    "PackageSingle": 13,
+    "LegacySplit": 28
+  },
+  "physical_ports": {
+    "BUS1": "SER0",
+    "BUS2": "SER2",
+    "BUS3": "SER3",
+    "stereo_output": "SER1"
+  },
+  "notes": "All source default fields are null. No inferred original voice patch. Compatibility policies preserved until musical path and gain are validated. ROM04/05 selected by user long delay insert requirement. ROM10 retains three processed paths.",
+  "rows": [
+    {
+      "rom": 1,
+      "name": "HALL REVERB",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 2,
+      "name": "44KHZ REVERB",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 3,
+      "name": "ROOM REVERB",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "low-level or early-only processed impulse response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 4,
+      "name": "DUAL DELAYS",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 5,
+      "name": "44KHZ DELAYS",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 6,
+      "name": "CHORUS+REVRB",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 7,
+      "name": "PHASER+REVRB",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed stereo modulation path with a decaying tail"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed stereo reverb path with cross-channel tail"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "dry stereo passthrough"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 8,
+      "name": "FLANGER+REV",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed stereo modulation path with a decaying tail"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed stereo reverb path with cross-channel tail"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "dry stereo passthrough"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 9,
+      "name": "ROT.SPKR+REV",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 10,
+      "name": "CHOR+REV+DDL",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "processed response with measurable decay or delayed energy"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained existing three processed bus insert; gain policy not certified"
+    },
+    {
+      "rom": 11,
+      "name": "CMP+DIST+REV",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 12,
+      "name": "DIST+CHO+REV",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 13,
+      "name": "WAH+DIST+REV",
+      "policy": "BUS1",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "low-level or early-only processed impulse response"
+        }
+      ],
+      "original_default": null,
+      "verification": "selected primary insert; not original voice assignment"
+    },
+    {
+      "rom": 14,
+      "name": "SMALL ROOM",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 15,
+      "name": "LARGE ROOM",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 16,
+      "name": "HALL REVERB2",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 17,
+      "name": "SMALL PLATE",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 18,
+      "name": "LARGE PLATE",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 19,
+      "name": "REVRSE REVRB",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 20,
+      "name": "REVRSE REVB2",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 21,
+      "name": "GATED REVERB",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 22,
+      "name": "NLIN REVRB 1",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 23,
+      "name": "NLIN REVRB 2",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 24,
+      "name": "NLIN REVRB 3",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 25,
+      "name": "MULTITAP DDL",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 26,
+      "name": "EQ+DELAY LFO",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 27,
+      "name": "VCF+DISTORT",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 28,
+      "name": "GUITAR AMP1",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 29,
+      "name": "GUITAR AMP2",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 30,
+      "name": "GUITAR AMP3",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 31,
+      "name": "SPKR CABINET",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 32,
+      "name": "TUNABLE SPKR",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 33,
+      "name": "EQ+CHOR+DDL",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 34,
+      "name": "EQ+VIBR+DDL",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 35,
+      "name": "EQ+FLNGR+DDL",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 36,
+      "name": "EQ+TREM+DDL",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 37,
+      "name": "PHASER+DDL",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 38,
+      "name": "8-VOICE CHOR",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 39,
+      "name": "PITCH SHIFT",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 40,
+      "name": "PITCH+DDL",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 41,
+      "name": "FAST PITCHSH",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 42,
+      "name": "EQ+CMPRESSOR",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 43,
+      "name": "EXPANDER",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 44,
+      "name": "KEYED EXPNDR",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "low-level or early-only processed impulse response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 45,
+      "name": "INVRS EXPNDR",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 46,
+      "name": "DE-ESSER",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 47,
+      "name": "DUCKER",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "processed response with measurable decay or delayed energy"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 48,
+      "name": "RUMBLE FILTR",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 49,
+      "name": "PARAM EQ",
+      "policy": "PackageSingle",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    },
+    {
+      "rom": 50,
+      "name": "VAN DER POL",
+      "policy": "LegacySplit",
+      "classification": [
+        {
+          "port": "SER0 / BUS1",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER2 / BUS2",
+          "response": "impulse-suppressed or transient-dependent response"
+        },
+        {
+          "port": "SER3 / BUS3",
+          "response": "impulse-suppressed or transient-dependent response"
+        }
+      ],
+      "original_default": null,
+      "verification": "retained compatibility policy; not certified"
+    }
+  ]
+}
