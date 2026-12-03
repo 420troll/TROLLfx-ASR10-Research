@@ -676,7 +676,15 @@ void ES5510::run_frame() {
         if (mw) {
             mw = false;
             const int64_t prod = ((int64_t)sext24(mc) * (int64_t)sext24(md)) * (int64_t(1) << mulshift);
-            const int64_t res = pm->acc ? prod + machl : prod;
+            int64_t res = pm->acc ? prod + machl : prod;
+            // ROM37 PC0D modulation MAC, committed at PC0E. Limit the
+            // retained accumulator, not merely its already saturated output.
+            if (rom37_modulation_guard && pc == 0x0e &&
+                instr[0x0d] == 0x8d9206fb9040ULL && pm->mac_w == 0x92) {
+                constexpr int64_t lo = -(int64_t(1) << 47);
+                constexpr int64_t hi = (int64_t(1) << 47) - 1;
+                res = res < lo ? lo : res > hi ? hi : res;
+            }
             mac_overflow = (res < -((int64_t)1 << 47) || res >= ((int64_t)1 << 47));
             machl = res;
             const int32_t tmp = mac_overflow ? (machl < 0 ? 0x00800000 : 0x007fffff) : (int32_t)((res & 0x0000ffffff000000ULL) >> 24);
