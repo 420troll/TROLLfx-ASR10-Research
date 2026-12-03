@@ -1,0 +1,3120 @@
+{
+  "schema": "ar-factory-retained-raw-parameter-observations-v1",
+  "status": "dynamically_verified_table_rendered_fields",
+  "capture_method": "Original OS parameter editor; CPU table-read hook records A6 retained byte before conversion at 0x004A50. Variation is assigned from the live VAR display.",
+  "scope_limits": [
+    "Includes unique retained raw bytes observed through the display-conversion table during editor rendering. Fields not routed through this lookup, including discrete or direct-display fields, are not claimed by this dataset.",
+    "No firmware image or raw trace is included."
+  ],
+  "slots": [
+    {
+      "slot": 7,
+      "factory_name": "PHASER+REVRB",
+      "variation_count": 4,
+      "capture_sha256": "dfb16c7303d2a994f222c6fa1f956ce61551caf0b46d6fe008076e4c270ff87d",
+      "variations": [
+        {
+          "variation": 1,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0x00016dec",
+              "value": "0x20"
+            },
+            {
+              "address": "0x00016ded",
+              "value": "0x20"
+            },
+            {
+              "address": "0x00016dee",
+              "value": "0x32"
+            },
+            {
+              "address": "0x00016def",
+              "value": "0x00"
+            },
+            {
+              "address": "0x00016dfc",
+              "value": "0x40"
+            },
+            {
+              "address": "0x00016df0",
+              "value": "0x0a"
+            },
+            {
+              "address": "0x00016df1",
+              "value": "0x6e"
+            },
+            {
+              "address": "0x00016df3",
+              "value": "0x0c"
+            },
+            {
+              "address": "0x00016df4",
+              "value": "0x19"
+            },
+            {
+              "address": "0x00016df5",
+              "value": "0x00"
+            },
+            {
+              "address": "0x00016df7",
+              "value": "0x60"
+            },
+            {
+              "address": "0x00016df8",
+              "value": "0x40"
+            },
+            {
+              "address": "0x00016df9",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x00016dfb",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 1,
+              "event": 1,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 637641410,
+              "frame": 1306085,
+              "descriptor_address": "0x00016afa",
+              "retained_raw_address": "0x00016dec",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB M"
+            },
+            {
+              "variation": 1,
+              "event": 2,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 648851190,
+              "frame": 1326936,
+              "descriptor_address": "0x00016b06",
+              "retained_raw_address": "0x00016ded",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB M"
+            },
+            {
+              "variation": 1,
+              "event": 3,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825db",
+              "table_index": "0x032",
+              "lookup_result": "0x00000027",
+              "cycles": 660064304,
+              "frame": 1347794,
+              "descriptor_address": "0x00016b12",
+              "retained_raw_address": "0x00016dee",
+              "retained_raw_byte": "0x32",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 1,
+              "event": 4,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 671276490,
+              "frame": 1368650,
+              "descriptor_address": "0x00016b26",
+              "retained_raw_address": "0x00016def",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "LOW FREQ DECA"
+            },
+            {
+              "variation": 1,
+              "event": 5,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 682409902,
+              "frame": 1389359,
+              "descriptor_address": "0x00016b3a",
+              "retained_raw_address": "0x00016dfc",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 6,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b3",
+              "table_index": "0x00a",
+              "lookup_result": "0x00000008",
+              "cycles": 693701434,
+              "frame": 1410363,
+              "descriptor_address": "0x00016b48",
+              "retained_raw_address": "0x00016df0",
+              "retained_raw_byte": "0x0a",
+              "lcd_snapshot": "HI FREQ DAMPI"
+            },
+            {
+              "variation": 1,
+              "event": 7,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 704911590,
+              "frame": 1431215,
+              "descriptor_address": "0x00016b54",
+              "retained_raw_address": "0x00016df1",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BAND"
+            },
+            {
+              "variation": 1,
+              "event": 8,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b5",
+              "table_index": "0x00c",
+              "lookup_result": "0x00000009",
+              "cycles": 727338966,
+              "frame": 1472933,
+              "descriptor_address": "0x00016b6c",
+              "retained_raw_address": "0x00016df3",
+              "retained_raw_byte": "0x0c",
+              "lcd_snapshot": "REVERB DETUNE"
+            },
+            {
+              "variation": 1,
+              "event": 9,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 738549830,
+              "frame": 1493786,
+              "descriptor_address": "0x00016b7a",
+              "retained_raw_address": "0x00016df4",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "EARLY RFLECT"
+            },
+            {
+              "variation": 1,
+              "event": 10,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 749687390,
+              "frame": 1514503,
+              "descriptor_address": "0x00016b88",
+              "retained_raw_address": "0x00016df5",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 11,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82609",
+              "table_index": "0x060",
+              "lookup_result": "0x0000004b",
+              "cycles": 772114878,
+              "frame": 1556221,
+              "descriptor_address": "0x00016ba0",
+              "retained_raw_address": "0x00016df7",
+              "retained_raw_byte": "0x60",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 12,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 783399500,
+              "frame": 1577212,
+              "descriptor_address": "0x00016bac",
+              "retained_raw_address": "0x00016df8",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": "PHASE FEEDBA"
+            },
+            {
+              "variation": 1,
+              "event": 13,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 794538764,
+              "frame": 1597932,
+              "descriptor_address": "0x00016bb8",
+              "retained_raw_address": "0x00016df9",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 14,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 805834660,
+              "frame": 1618944,
+              "descriptor_address": "0x00016bce",
+              "retained_raw_address": "0x00016dfb",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=W"
+            },
+            {
+              "variation": 1,
+              "event": 15,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 817047474,
+              "frame": 1639801,
+              "descriptor_address": "0x00016bce",
+              "retained_raw_address": "0x00016dfb",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        },
+        {
+          "variation": 2,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0x0002a7a5",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7a6",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7a7",
+              "value": "0x32"
+            },
+            {
+              "address": "0x0002a7a8",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7b5",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7a9",
+              "value": "0x0a"
+            },
+            {
+              "address": "0x0002a7aa",
+              "value": "0x6e"
+            },
+            {
+              "address": "0x0002a7ac",
+              "value": "0x0c"
+            },
+            {
+              "address": "0x0002a7ad",
+              "value": "0x19"
+            },
+            {
+              "address": "0x0002a7ae",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7b0",
+              "value": "0x07"
+            },
+            {
+              "address": "0x0002a7b1",
+              "value": "0x64"
+            },
+            {
+              "address": "0x0002a7b2",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a7b4",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 2,
+              "event": 16,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 861892350,
+              "frame": 1723310,
+              "descriptor_address": "0x0002a4a2",
+              "retained_raw_address": "0x0002a7a5",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB"
+            },
+            {
+              "variation": 2,
+              "event": 17,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 873105604,
+              "frame": 1744168,
+              "descriptor_address": "0x0002a4ae",
+              "retained_raw_address": "0x0002a7a6",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB M"
+            },
+            {
+              "variation": 2,
+              "event": 18,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825db",
+              "table_index": "0x032",
+              "lookup_result": "0x00000027",
+              "cycles": 884314848,
+              "frame": 1765019,
+              "descriptor_address": "0x0002a4ba",
+              "retained_raw_address": "0x0002a7a7",
+              "retained_raw_byte": "0x32",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 2,
+              "event": 19,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 895527118,
+              "frame": 1785875,
+              "descriptor_address": "0x0002a4ce",
+              "retained_raw_address": "0x0002a7a8",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "LOW FREQ DEC"
+            },
+            {
+              "variation": 2,
+              "event": 20,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 906661706,
+              "frame": 1806587,
+              "descriptor_address": "0x0002a4e2",
+              "retained_raw_address": "0x0002a7b5",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 21,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b3",
+              "table_index": "0x00a",
+              "lookup_result": "0x00000008",
+              "cycles": 917952286,
+              "frame": 1827588,
+              "descriptor_address": "0x0002a4f0",
+              "retained_raw_address": "0x0002a7a9",
+              "retained_raw_byte": "0x0a",
+              "lcd_snapshot": "HI FREQ DAMP"
+            },
+            {
+              "variation": 2,
+              "event": 22,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 929169198,
+              "frame": 1848453,
+              "descriptor_address": "0x0002a4fc",
+              "retained_raw_address": "0x0002a7aa",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BANDW"
+            },
+            {
+              "variation": 2,
+              "event": 23,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b5",
+              "table_index": "0x00c",
+              "lookup_result": "0x00000009",
+              "cycles": 951592612,
+              "frame": 1890163,
+              "descriptor_address": "0x0002a514",
+              "retained_raw_address": "0x0002a7ac",
+              "retained_raw_byte": "0x0c",
+              "lcd_snapshot": "REVERB DETUNE"
+            },
+            {
+              "variation": 2,
+              "event": 24,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 962801296,
+              "frame": 1911013,
+              "descriptor_address": "0x0002a522",
+              "retained_raw_address": "0x0002a7ad",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "EARLY RFLECTI"
+            },
+            {
+              "variation": 2,
+              "event": 25,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 973937860,
+              "frame": 1931728,
+              "descriptor_address": "0x0002a530",
+              "retained_raw_address": "0x0002a7ae",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 26,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b0",
+              "table_index": "0x007",
+              "lookup_result": "0x00000005",
+              "cycles": 996360624,
+              "frame": 1973437,
+              "descriptor_address": "0x0002a548",
+              "retained_raw_address": "0x0002a7b0",
+              "retained_raw_byte": "0x07",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 27,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8260d",
+              "table_index": "0x064",
+              "lookup_result": "0x0000004e",
+              "cycles": 1007655736,
+              "frame": 1994447,
+              "descriptor_address": "0x0002a554",
+              "retained_raw_address": "0x0002a7b1",
+              "retained_raw_byte": "0x64",
+              "lcd_snapshot": "PHASE FEEDBAC"
+            },
+            {
+              "variation": 2,
+              "event": 28,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1018784696,
+              "frame": 2015149,
+              "descriptor_address": "0x0002a560",
+              "retained_raw_address": "0x0002a7b2",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 29,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1030086684,
+              "frame": 2036172,
+              "descriptor_address": "0x0002a576",
+              "retained_raw_address": "0x0002a7b4",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WH"
+            },
+            {
+              "variation": 2,
+              "event": 30,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1041292004,
+              "frame": 2057015,
+              "descriptor_address": "0x0002a576",
+              "retained_raw_address": "0x0002a7b4",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        },
+        {
+          "variation": 3,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0x0002a7b6",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7b7",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7b8",
+              "value": "0x32"
+            },
+            {
+              "address": "0x0002a7b9",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7c6",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7ba",
+              "value": "0x0a"
+            },
+            {
+              "address": "0x0002a7bb",
+              "value": "0x6e"
+            },
+            {
+              "address": "0x0002a7bd",
+              "value": "0x0c"
+            },
+            {
+              "address": "0x0002a7be",
+              "value": "0x19"
+            },
+            {
+              "address": "0x0002a7bf",
+              "value": "0x60"
+            },
+            {
+              "address": "0x0002a7c1",
+              "value": "0x0f"
+            },
+            {
+              "address": "0x0002a7c2",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7c3",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a7c5",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 3,
+              "event": 31,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1086141746,
+              "frame": 2140441,
+              "descriptor_address": "0x0002a4a2",
+              "retained_raw_address": "0x0002a7b6",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB MI"
+            },
+            {
+              "variation": 3,
+              "event": 32,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1097347894,
+              "frame": 2161285,
+              "descriptor_address": "0x0002a4ae",
+              "retained_raw_address": "0x0002a7b7",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB M"
+            },
+            {
+              "variation": 3,
+              "event": 33,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825db",
+              "table_index": "0x032",
+              "lookup_result": "0x00000027",
+              "cycles": 1108560562,
+              "frame": 2182142,
+              "descriptor_address": "0x0002a4ba",
+              "retained_raw_address": "0x0002a7b8",
+              "retained_raw_byte": "0x32",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 3,
+              "event": 34,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1119773020,
+              "frame": 2202999,
+              "descriptor_address": "0x0002a4ce",
+              "retained_raw_address": "0x0002a7b9",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "LOW FREQ DECA"
+            },
+            {
+              "variation": 3,
+              "event": 35,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 1130905646,
+              "frame": 2223707,
+              "descriptor_address": "0x0002a4e2",
+              "retained_raw_address": "0x0002a7c6",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 36,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b3",
+              "table_index": "0x00a",
+              "lookup_result": "0x00000008",
+              "cycles": 1142198300,
+              "frame": 2244712,
+              "descriptor_address": "0x0002a4f0",
+              "retained_raw_address": "0x0002a7ba",
+              "retained_raw_byte": "0x0a",
+              "lcd_snapshot": "HI FREQ DAMPI"
+            },
+            {
+              "variation": 3,
+              "event": 37,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 1153408202,
+              "frame": 2265564,
+              "descriptor_address": "0x0002a4fc",
+              "retained_raw_address": "0x0002a7bb",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BAND"
+            },
+            {
+              "variation": 3,
+              "event": 38,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b5",
+              "table_index": "0x00c",
+              "lookup_result": "0x00000009",
+              "cycles": 1175833554,
+              "frame": 2307278,
+              "descriptor_address": "0x0002a514",
+              "retained_raw_address": "0x0002a7bd",
+              "retained_raw_byte": "0x0c",
+              "lcd_snapshot": "REVERB DETUNE"
+            },
+            {
+              "variation": 3,
+              "event": 39,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 1187046926,
+              "frame": 2328136,
+              "descriptor_address": "0x0002a522",
+              "retained_raw_address": "0x0002a7be",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "EARLY RFLECT"
+            },
+            {
+              "variation": 3,
+              "event": 40,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82609",
+              "table_index": "0x060",
+              "lookup_result": "0x0000004b",
+              "cycles": 1198260036,
+              "frame": 2348994,
+              "descriptor_address": "0x0002a530",
+              "retained_raw_address": "0x0002a7bf",
+              "retained_raw_byte": "0x60",
+              "lcd_snapshot": "PHASE CENTER"
+            },
+            {
+              "variation": 3,
+              "event": 41,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b8",
+              "table_index": "0x00f",
+              "lookup_result": "0x0000000c",
+              "cycles": 1220606650,
+              "frame": 2390561,
+              "descriptor_address": "0x0002a548",
+              "retained_raw_address": "0x0002a7c1",
+              "retained_raw_byte": "0x0f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 42,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1231894368,
+              "frame": 2411558,
+              "descriptor_address": "0x0002a554",
+              "retained_raw_address": "0x0002a7c2",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "PHASE FEEDBA"
+            },
+            {
+              "variation": 3,
+              "event": 43,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1243031478,
+              "frame": 2432274,
+              "descriptor_address": "0x0002a560",
+              "retained_raw_address": "0x0002a7c3",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 44,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1254328740,
+              "frame": 2453288,
+              "descriptor_address": "0x0002a576",
+              "retained_raw_address": "0x0002a7c5",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=W"
+            },
+            {
+              "variation": 3,
+              "event": 45,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1265538648,
+              "frame": 2474140,
+              "descriptor_address": "0x0002a576",
+              "retained_raw_address": "0x0002a7c5",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        },
+        {
+          "variation": 4,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0x0002a7c7",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7c8",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7c9",
+              "value": "0x32"
+            },
+            {
+              "address": "0x0002a7ca",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7d7",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7cb",
+              "value": "0x0a"
+            },
+            {
+              "address": "0x0002a7cc",
+              "value": "0x6e"
+            },
+            {
+              "address": "0x0002a7ce",
+              "value": "0x0c"
+            },
+            {
+              "address": "0x0002a7cf",
+              "value": "0x19"
+            },
+            {
+              "address": "0x0002a7d0",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7d2",
+              "value": "0x34"
+            },
+            {
+              "address": "0x0002a7d3",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7d4",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a7d6",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 4,
+              "event": 46,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1310379672,
+              "frame": 2557550,
+              "descriptor_address": "0x0002a4a2",
+              "retained_raw_address": "0x0002a7c7",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB M"
+            },
+            {
+              "variation": 4,
+              "event": 47,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1321591742,
+              "frame": 2578406,
+              "descriptor_address": "0x0002a4ae",
+              "retained_raw_address": "0x0002a7c8",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB"
+            },
+            {
+              "variation": 4,
+              "event": 48,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825db",
+              "table_index": "0x032",
+              "lookup_result": "0x00000027",
+              "cycles": 1332810014,
+              "frame": 2599273,
+              "descriptor_address": "0x0002a4ba",
+              "retained_raw_address": "0x0002a7c9",
+              "retained_raw_byte": "0x32",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 4,
+              "event": 49,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1344014510,
+              "frame": 2620115,
+              "descriptor_address": "0x0002a4ce",
+              "retained_raw_address": "0x0002a7ca",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "LOW FREQ DEC"
+            },
+            {
+              "variation": 4,
+              "event": 50,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 1355152690,
+              "frame": 2640833,
+              "descriptor_address": "0x0002a4e2",
+              "retained_raw_address": "0x0002a7d7",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 51,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b3",
+              "table_index": "0x00a",
+              "lookup_result": "0x00000008",
+              "cycles": 1366440172,
+              "frame": 2661829,
+              "descriptor_address": "0x0002a4f0",
+              "retained_raw_address": "0x0002a7cb",
+              "retained_raw_byte": "0x0a",
+              "lcd_snapshot": "HI FREQ DAMPI"
+            },
+            {
+              "variation": 4,
+              "event": 52,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 1377654952,
+              "frame": 2682690,
+              "descriptor_address": "0x0002a4fc",
+              "retained_raw_address": "0x0002a7cc",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BANDW"
+            },
+            {
+              "variation": 4,
+              "event": 53,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b5",
+              "table_index": "0x00c",
+              "lookup_result": "0x00000009",
+              "cycles": 1400077698,
+              "frame": 2724399,
+              "descriptor_address": "0x0002a514",
+              "retained_raw_address": "0x0002a7ce",
+              "retained_raw_byte": "0x0c",
+              "lcd_snapshot": "REVERB DETUN"
+            },
+            {
+              "variation": 4,
+              "event": 54,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 1411293464,
+              "frame": 2745261,
+              "descriptor_address": "0x0002a522",
+              "retained_raw_address": "0x0002a7cf",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "EARLY RFLECTI"
+            },
+            {
+              "variation": 4,
+              "event": 55,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1422424938,
+              "frame": 2765967,
+              "descriptor_address": "0x0002a530",
+              "retained_raw_address": "0x0002a7d0",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 56,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825dd",
+              "table_index": "0x034",
+              "lookup_result": "0x00000028",
+              "cycles": 1444850534,
+              "frame": 2807681,
+              "descriptor_address": "0x0002a548",
+              "retained_raw_address": "0x0002a7d2",
+              "retained_raw_byte": "0x34",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 57,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1456141270,
+              "frame": 2828684,
+              "descriptor_address": "0x0002a554",
+              "retained_raw_address": "0x0002a7d3",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "PHASE FEEDBAC"
+            },
+            {
+              "variation": 4,
+              "event": 58,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1467275360,
+              "frame": 2849394,
+              "descriptor_address": "0x0002a560",
+              "retained_raw_address": "0x0002a7d4",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 59,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1478574310,
+              "frame": 2870412,
+              "descriptor_address": "0x0002a576",
+              "retained_raw_address": "0x0002a7d6",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=W"
+            },
+            {
+              "variation": 4,
+              "event": 60,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1489785320,
+              "frame": 2891266,
+              "descriptor_address": "0x0002a576",
+              "retained_raw_address": "0x0002a7d6",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 8,
+      "factory_name": "FLANGER+REV",
+      "variation_count": 4,
+      "capture_sha256": "0a143c2ffda6b3bb3c10475d379a364cfa4598c60a98ec6c8076e07cf39b2c72",
+      "variations": [
+        {
+          "variation": 1,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0xfff9e18c",
+              "value": "0x20"
+            },
+            {
+              "address": "0xfff9e18d",
+              "value": "0x20"
+            },
+            {
+              "address": "0xfff9e18e",
+              "value": "0x19"
+            },
+            {
+              "address": "0xfff9e18f",
+              "value": "0x13"
+            },
+            {
+              "address": "0xfff9e19c",
+              "value": "0x40"
+            },
+            {
+              "address": "0xfff9e190",
+              "value": "0x00"
+            },
+            {
+              "address": "0xfff9e191",
+              "value": "0x6e"
+            },
+            {
+              "address": "0xfff9e193",
+              "value": "0x10"
+            },
+            {
+              "address": "0xfff9e194",
+              "value": "0x18"
+            },
+            {
+              "address": "0xfff9e196",
+              "value": "0x19"
+            },
+            {
+              "address": "0xfff9e195",
+              "value": "0x19"
+            },
+            {
+              "address": "0xfff9e198",
+              "value": "0x4b"
+            },
+            {
+              "address": "0xfff9e199",
+              "value": "0x7f"
+            },
+            {
+              "address": "0xfff9e19b",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 1,
+              "event": 1,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 664076086,
+              "frame": 1355352,
+              "descriptor_address": "0xfff9de6a",
+              "retained_raw_address": "0xfff9e18c",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB MI"
+            },
+            {
+              "variation": 1,
+              "event": 2,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 675280010,
+              "frame": 1376193,
+              "descriptor_address": "0xfff9de76",
+              "retained_raw_address": "0xfff9e18d",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB"
+            },
+            {
+              "variation": 1,
+              "event": 3,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 686494694,
+              "frame": 1397054,
+              "descriptor_address": "0xfff9de82",
+              "retained_raw_address": "0xfff9e18e",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 1,
+              "event": 4,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825bc",
+              "table_index": "0x013",
+              "lookup_result": "0x0000000f",
+              "cycles": 697707620,
+              "frame": 1417911,
+              "descriptor_address": "0xfff9de96",
+              "retained_raw_address": "0xfff9e18f",
+              "retained_raw_byte": "0x13",
+              "lcd_snapshot": "LOW FREQ DECA"
+            },
+            {
+              "variation": 1,
+              "event": 5,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 708840712,
+              "frame": 1438620,
+              "descriptor_address": "0xfff9deaa",
+              "retained_raw_address": "0xfff9e19c",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 6,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 720134932,
+              "frame": 1459629,
+              "descriptor_address": "0xfff9deb8",
+              "retained_raw_address": "0xfff9e190",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "HI FREQ DAMPI"
+            },
+            {
+              "variation": 1,
+              "event": 7,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 731342276,
+              "frame": 1480476,
+              "descriptor_address": "0xfff9dec4",
+              "retained_raw_address": "0xfff9e191",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BAND"
+            },
+            {
+              "variation": 1,
+              "event": 8,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b9",
+              "table_index": "0x010",
+              "lookup_result": "0x0000000c",
+              "cycles": 753768602,
+              "frame": 1522191,
+              "descriptor_address": "0xfff9dedc",
+              "retained_raw_address": "0xfff9e193",
+              "retained_raw_byte": "0x10",
+              "lcd_snapshot": "REVERB DETUNE"
+            },
+            {
+              "variation": 1,
+              "event": 9,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c1",
+              "table_index": "0x018",
+              "lookup_result": "0x00000013",
+              "cycles": 764984040,
+              "frame": 1543053,
+              "descriptor_address": "0xfff9deea",
+              "retained_raw_address": "0xfff9e194",
+              "retained_raw_byte": "0x18",
+              "lcd_snapshot": "EARLY RFLECTI"
+            },
+            {
+              "variation": 1,
+              "event": 10,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 776194346,
+              "frame": 1563906,
+              "descriptor_address": "0xfff9df08",
+              "retained_raw_address": "0xfff9e196",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "FLANGE CENTER"
+            },
+            {
+              "variation": 1,
+              "event": 11,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 798543950,
+              "frame": 1605479,
+              "descriptor_address": "0xfff9def8",
+              "retained_raw_address": "0xfff9e195",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 12,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825f4",
+              "table_index": "0x04b",
+              "lookup_result": "0x0000003a",
+              "cycles": 809832026,
+              "frame": 1626476,
+              "descriptor_address": "0xfff9df46",
+              "retained_raw_address": "0xfff9e198",
+              "retained_raw_byte": "0x4b",
+              "lcd_snapshot": "FLANGE FEEDB"
+            },
+            {
+              "variation": 1,
+              "event": 13,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 820969546,
+              "frame": 1647193,
+              "descriptor_address": "0xfff9df52",
+              "retained_raw_address": "0xfff9e199",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 14,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 832266126,
+              "frame": 1668206,
+              "descriptor_address": "0xfff9df68",
+              "retained_raw_address": "0xfff9e19b",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=W"
+            },
+            {
+              "variation": 1,
+              "event": 15,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 843477592,
+              "frame": 1689060,
+              "descriptor_address": "0xfff9df68",
+              "retained_raw_address": "0xfff9e19b",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        },
+        {
+          "variation": 2,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0x0002a7d5",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7d6",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7d7",
+              "value": "0x19"
+            },
+            {
+              "address": "0x0002a7d8",
+              "value": "0x13"
+            },
+            {
+              "address": "0x0002a7e5",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7d9",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7da",
+              "value": "0x6e"
+            },
+            {
+              "address": "0x0002a7dc",
+              "value": "0x10"
+            },
+            {
+              "address": "0x0002a7dd",
+              "value": "0x18"
+            },
+            {
+              "address": "0x0002a7df",
+              "value": "0x08"
+            },
+            {
+              "address": "0x0002a7de",
+              "value": "0x06"
+            },
+            {
+              "address": "0x0002a7e1",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7e2",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a7e4",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 2,
+              "event": 16,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 888319272,
+              "frame": 1772571,
+              "descriptor_address": "0x0002a4a2",
+              "retained_raw_address": "0x0002a7d5",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB"
+            },
+            {
+              "variation": 2,
+              "event": 17,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 899533986,
+              "frame": 1793432,
+              "descriptor_address": "0x0002a4ae",
+              "retained_raw_address": "0x0002a7d6",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB M"
+            },
+            {
+              "variation": 2,
+              "event": 18,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 910743058,
+              "frame": 1814282,
+              "descriptor_address": "0x0002a4ba",
+              "retained_raw_address": "0x0002a7d7",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 2,
+              "event": 19,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825bc",
+              "table_index": "0x013",
+              "lookup_result": "0x0000000f",
+              "cycles": 921955600,
+              "frame": 1835139,
+              "descriptor_address": "0x0002a4ce",
+              "retained_raw_address": "0x0002a7d8",
+              "retained_raw_byte": "0x13",
+              "lcd_snapshot": "LOW FREQ DEC"
+            },
+            {
+              "variation": 2,
+              "event": 20,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 933091832,
+              "frame": 1855854,
+              "descriptor_address": "0x0002a4e2",
+              "retained_raw_address": "0x0002a7e5",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 21,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 944381740,
+              "frame": 1876854,
+              "descriptor_address": "0x0002a4f0",
+              "retained_raw_address": "0x0002a7d9",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "HI FREQ DAMP"
+            },
+            {
+              "variation": 2,
+              "event": 22,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 955597336,
+              "frame": 1897717,
+              "descriptor_address": "0x0002a4fc",
+              "retained_raw_address": "0x0002a7da",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BANDW"
+            },
+            {
+              "variation": 2,
+              "event": 23,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b9",
+              "table_index": "0x010",
+              "lookup_result": "0x0000000c",
+              "cycles": 978020538,
+              "frame": 1939426,
+              "descriptor_address": "0x0002a514",
+              "retained_raw_address": "0x0002a7dc",
+              "retained_raw_byte": "0x10",
+              "lcd_snapshot": "REVERB DETUNE"
+            },
+            {
+              "variation": 2,
+              "event": 24,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c1",
+              "table_index": "0x018",
+              "lookup_result": "0x00000013",
+              "cycles": 989230544,
+              "frame": 1960278,
+              "descriptor_address": "0x0002a522",
+              "retained_raw_address": "0x0002a7dd",
+              "retained_raw_byte": "0x18",
+              "lcd_snapshot": "EARLY RFLECTI"
+            },
+            {
+              "variation": 2,
+              "event": 25,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b1",
+              "table_index": "0x008",
+              "lookup_result": "0x00000006",
+              "cycles": 1000442204,
+              "frame": 1981133,
+              "descriptor_address": "0x0002a540",
+              "retained_raw_address": "0x0002a7df",
+              "retained_raw_byte": "0x08",
+              "lcd_snapshot": "FLANGE CENTE"
+            },
+            {
+              "variation": 2,
+              "event": 26,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825af",
+              "table_index": "0x006",
+              "lookup_result": "0x00000004",
+              "cycles": 1022865066,
+              "frame": 2022843,
+              "descriptor_address": "0x0002a530",
+              "retained_raw_address": "0x0002a7de",
+              "retained_raw_byte": "0x06",
+              "lcd_snapshot": "FLANGE WIDTH"
+            },
+            {
+              "variation": 2,
+              "event": 27,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 1034080394,
+              "frame": 2043704,
+              "descriptor_address": "0x0002a57e",
+              "retained_raw_address": "0x0002a7e1",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": "FLANGE FEEDBA"
+            },
+            {
+              "variation": 2,
+              "event": 28,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1045212392,
+              "frame": 2064411,
+              "descriptor_address": "0x0002a58a",
+              "retained_raw_address": "0x0002a7e2",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 29,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1056515540,
+              "frame": 2085436,
+              "descriptor_address": "0x0002a5a0",
+              "retained_raw_address": "0x0002a7e4",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WH"
+            },
+            {
+              "variation": 2,
+              "event": 30,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1067721446,
+              "frame": 2106281,
+              "descriptor_address": "0x0002a5a0",
+              "retained_raw_address": "0x0002a7e4",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        },
+        {
+          "variation": 3,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0x0002a7e6",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7e7",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7e8",
+              "value": "0x19"
+            },
+            {
+              "address": "0x0002a7e9",
+              "value": "0x13"
+            },
+            {
+              "address": "0x0002a7f6",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7ea",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7eb",
+              "value": "0x6e"
+            },
+            {
+              "address": "0x0002a7ed",
+              "value": "0x10"
+            },
+            {
+              "address": "0x0002a7ee",
+              "value": "0x18"
+            },
+            {
+              "address": "0x0002a7f0",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7ef",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a7f2",
+              "value": "0x9c"
+            },
+            {
+              "address": "0x0002a7f3",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a7f5",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 3,
+              "event": 31,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1112561658,
+              "frame": 2189689,
+              "descriptor_address": "0x0002a4a2",
+              "retained_raw_address": "0x0002a7e6",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB"
+            },
+            {
+              "variation": 3,
+              "event": 32,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1123776610,
+              "frame": 2210550,
+              "descriptor_address": "0x0002a4ae",
+              "retained_raw_address": "0x0002a7e7",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB M"
+            },
+            {
+              "variation": 3,
+              "event": 33,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 1134989736,
+              "frame": 2231408,
+              "descriptor_address": "0x0002a4ba",
+              "retained_raw_address": "0x0002a7e8",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 3,
+              "event": 34,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825bc",
+              "table_index": "0x013",
+              "lookup_result": "0x0000000f",
+              "cycles": 1146199280,
+              "frame": 2252259,
+              "descriptor_address": "0x0002a4ce",
+              "retained_raw_address": "0x0002a7e9",
+              "retained_raw_byte": "0x13",
+              "lcd_snapshot": "LOW FREQ DEC"
+            },
+            {
+              "variation": 3,
+              "event": 35,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 1157333458,
+              "frame": 2272970,
+              "descriptor_address": "0x0002a4e2",
+              "retained_raw_address": "0x0002a7f6",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 36,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1168623448,
+              "frame": 2293970,
+              "descriptor_address": "0x0002a4f0",
+              "retained_raw_address": "0x0002a7ea",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "HI FREQ DAMP"
+            },
+            {
+              "variation": 3,
+              "event": 37,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 1179837102,
+              "frame": 2314829,
+              "descriptor_address": "0x0002a4fc",
+              "retained_raw_address": "0x0002a7eb",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BANDW"
+            },
+            {
+              "variation": 3,
+              "event": 38,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b9",
+              "table_index": "0x010",
+              "lookup_result": "0x0000000c",
+              "cycles": 1202262968,
+              "frame": 2356544,
+              "descriptor_address": "0x0002a514",
+              "retained_raw_address": "0x0002a7ed",
+              "retained_raw_byte": "0x10",
+              "lcd_snapshot": "REVERB DETUN"
+            },
+            {
+              "variation": 3,
+              "event": 39,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c1",
+              "table_index": "0x018",
+              "lookup_result": "0x00000013",
+              "cycles": 1213471746,
+              "frame": 2377394,
+              "descriptor_address": "0x0002a522",
+              "retained_raw_address": "0x0002a7ee",
+              "retained_raw_byte": "0x18",
+              "lcd_snapshot": "EARLY RFLECT"
+            },
+            {
+              "variation": 3,
+              "event": 40,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 1224685790,
+              "frame": 2398253,
+              "descriptor_address": "0x0002a540",
+              "retained_raw_address": "0x0002a7f0",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": "FLANGE CENTE"
+            },
+            {
+              "variation": 3,
+              "event": 41,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1247107372,
+              "frame": 2439960,
+              "descriptor_address": "0x0002a530",
+              "retained_raw_address": "0x0002a7ef",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": "FLANGE WIDTH"
+            },
+            {
+              "variation": 3,
+              "event": 42,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8260d",
+              "table_index": "0x064",
+              "lookup_result": "0x0000004e",
+              "cycles": 1258322160,
+              "frame": 2460821,
+              "descriptor_address": "0x0002a57e",
+              "retained_raw_address": "0x0002a7f2",
+              "retained_raw_byte": "0x9c",
+              "lcd_snapshot": "FLANGE FEEDBA"
+            },
+            {
+              "variation": 3,
+              "event": 43,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1269532038,
+              "frame": 2481672,
+              "descriptor_address": "0x0002a58a",
+              "retained_raw_address": "0x0002a7f3",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": "FLANGE DEPTH"
+            },
+            {
+              "variation": 3,
+              "event": 44,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1280755630,
+              "frame": 2502550,
+              "descriptor_address": "0x0002a5a0",
+              "retained_raw_address": "0x0002a7f5",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=W"
+            },
+            {
+              "variation": 3,
+              "event": 45,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1291963230,
+              "frame": 2523397,
+              "descriptor_address": "0x0002a5a0",
+              "retained_raw_address": "0x0002a7f5",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        },
+        {
+          "variation": 4,
+          "rendered_lookup_events": 15,
+          "unique_retained_byte_addresses": 14,
+          "retained_bytes": [
+            {
+              "address": "0x0002a7f7",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7f8",
+              "value": "0x20"
+            },
+            {
+              "address": "0x0002a7f9",
+              "value": "0x19"
+            },
+            {
+              "address": "0x0002a7fa",
+              "value": "0x13"
+            },
+            {
+              "address": "0x0002a807",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a7fb",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a7fc",
+              "value": "0x6e"
+            },
+            {
+              "address": "0x0002a7fe",
+              "value": "0x10"
+            },
+            {
+              "address": "0x0002a7ff",
+              "value": "0x18"
+            },
+            {
+              "address": "0x0002a801",
+              "value": "0x40"
+            },
+            {
+              "address": "0x0002a800",
+              "value": "0x07"
+            },
+            {
+              "address": "0x0002a803",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a804",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a806",
+              "value": "0x00"
+            }
+          ],
+          "events": [
+            {
+              "variation": 4,
+              "event": 46,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1336809416,
+              "frame": 2606816,
+              "descriptor_address": "0x0002a4a2",
+              "retained_raw_address": "0x0002a7f7",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS1 REVERB M"
+            },
+            {
+              "variation": 4,
+              "event": 47,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c9",
+              "table_index": "0x020",
+              "lookup_result": "0x00000019",
+              "cycles": 1348018016,
+              "frame": 2627666,
+              "descriptor_address": "0x0002a4ae",
+              "retained_raw_address": "0x0002a7f8",
+              "retained_raw_byte": "0x20",
+              "lcd_snapshot": "BUS2 REVERB"
+            },
+            {
+              "variation": 4,
+              "event": 48,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c2",
+              "table_index": "0x019",
+              "lookup_result": "0x00000013",
+              "cycles": 1359233678,
+              "frame": 2648528,
+              "descriptor_address": "0x0002a4ba",
+              "retained_raw_address": "0x0002a7f9",
+              "retained_raw_byte": "0x19",
+              "lcd_snapshot": "REVERB DECAY"
+            },
+            {
+              "variation": 4,
+              "event": 49,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825bc",
+              "table_index": "0x013",
+              "lookup_result": "0x0000000f",
+              "cycles": 1370443426,
+              "frame": 2669379,
+              "descriptor_address": "0x0002a4ce",
+              "retained_raw_address": "0x0002a7fa",
+              "retained_raw_byte": "0x13",
+              "lcd_snapshot": "LOW FREQ DEC"
+            },
+            {
+              "variation": 4,
+              "event": 50,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 1381580542,
+              "frame": 2690096,
+              "descriptor_address": "0x0002a4e2",
+              "retained_raw_address": "0x0002a807",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 51,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1392871402,
+              "frame": 2711098,
+              "descriptor_address": "0x0002a4f0",
+              "retained_raw_address": "0x0002a7fb",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "HI FREQ DAMPI"
+            },
+            {
+              "variation": 4,
+              "event": 52,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82617",
+              "table_index": "0x06e",
+              "lookup_result": "0x00000056",
+              "cycles": 1404081596,
+              "frame": 2731950,
+              "descriptor_address": "0x0002a4fc",
+              "retained_raw_address": "0x0002a7fc",
+              "retained_raw_byte": "0x6e",
+              "lcd_snapshot": "HI FREQ BAND"
+            },
+            {
+              "variation": 4,
+              "event": 53,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b9",
+              "table_index": "0x010",
+              "lookup_result": "0x0000000c",
+              "cycles": 1426502972,
+              "frame": 2773657,
+              "descriptor_address": "0x0002a514",
+              "retained_raw_address": "0x0002a7fe",
+              "retained_raw_byte": "0x10",
+              "lcd_snapshot": "REVERB DETUN"
+            },
+            {
+              "variation": 4,
+              "event": 54,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c1",
+              "table_index": "0x018",
+              "lookup_result": "0x00000013",
+              "cycles": 1437720246,
+              "frame": 2794522,
+              "descriptor_address": "0x0002a522",
+              "retained_raw_address": "0x0002a7ff",
+              "retained_raw_byte": "0x18",
+              "lcd_snapshot": "EARLY RFLECTI"
+            },
+            {
+              "variation": 4,
+              "event": 55,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825e9",
+              "table_index": "0x040",
+              "lookup_result": "0x00000032",
+              "cycles": 1448928288,
+              "frame": 2815371,
+              "descriptor_address": "0x0002a540",
+              "retained_raw_address": "0x0002a801",
+              "retained_raw_byte": "0x40",
+              "lcd_snapshot": "FLANGE CENTE"
+            },
+            {
+              "variation": 4,
+              "event": 56,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825b0",
+              "table_index": "0x007",
+              "lookup_result": "0x00000005",
+              "cycles": 1471277900,
+              "frame": 2856943,
+              "descriptor_address": "0x0002a530",
+              "retained_raw_address": "0x0002a800",
+              "retained_raw_byte": "0x07",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 57,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1482564144,
+              "frame": 2877937,
+              "descriptor_address": "0x0002a57e",
+              "retained_raw_address": "0x0002a803",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FLANGE FEEDB"
+            },
+            {
+              "variation": 4,
+              "event": 58,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1493702310,
+              "frame": 2898656,
+              "descriptor_address": "0x0002a58a",
+              "retained_raw_address": "0x0002a804",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 59,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1504998052,
+              "frame": 2919667,
+              "descriptor_address": "0x0002a5a0",
+              "retained_raw_address": "0x0002a806",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=W"
+            },
+            {
+              "variation": 4,
+              "event": 60,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1516209434,
+              "frame": 2940521,
+              "descriptor_address": "0x0002a5a0",
+              "retained_raw_address": "0x0002a806",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "FBACK MOD=WHEEL +0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 37,
+      "factory_name": "PHASER+DDL",
+      "variation_count": 4,
+      "capture_sha256": "42acdbfd316de06eabb4cdba518524f23be82f896942907a5d1bd4e193a0624c",
+      "variations": [
+        {
+          "variation": 1,
+          "rendered_lookup_events": 12,
+          "unique_retained_byte_addresses": 11,
+          "retained_bytes": [
+            {
+              "address": "0xfffadcda",
+              "value": "0x7f"
+            },
+            {
+              "address": "0xfffadcdb",
+              "value": "0x6d"
+            },
+            {
+              "address": "0xfffadcdd",
+              "value": "0x65"
+            },
+            {
+              "address": "0xfffadcde",
+              "value": "0xe5"
+            },
+            {
+              "address": "0xfffadcdf",
+              "value": "0x6b"
+            },
+            {
+              "address": "0xfffadce0",
+              "value": "0x67"
+            },
+            {
+              "address": "0xfffadce8",
+              "value": "0x1f"
+            },
+            {
+              "address": "0xfffadcec",
+              "value": "0x00"
+            },
+            {
+              "address": "0xfffadcee",
+              "value": "0x00"
+            },
+            {
+              "address": "0xfffadcf6",
+              "value": "0x00"
+            },
+            {
+              "address": "0xfffadcf8",
+              "value": "0x7f"
+            }
+          ],
+          "events": [
+            {
+              "variation": 1,
+              "event": 1,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1430456232,
+              "frame": 2783484,
+              "descriptor_address": "0xfffadae4",
+              "retained_raw_address": "0xfffadcda",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 2,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82616",
+              "table_index": "0x06d",
+              "lookup_result": "0x00000055",
+              "cycles": 1441669588,
+              "frame": 2804343,
+              "descriptor_address": "0xfffadaf0",
+              "retained_raw_address": "0xfffadcdb",
+              "retained_raw_byte": "0x6d",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 3,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8260e",
+              "table_index": "0x065",
+              "lookup_result": "0x0000004f",
+              "cycles": 1452971290,
+              "frame": 2825365,
+              "descriptor_address": "0xfffadb10",
+              "retained_raw_address": "0xfffadcdd",
+              "retained_raw_byte": "0x65",
+              "lcd_snapshot": "PHASE RATE=3"
+            },
+            {
+              "variation": 1,
+              "event": 4,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8260e",
+              "table_index": "0x065",
+              "lookup_result": "0x0000004f",
+              "cycles": 1464178760,
+              "frame": 2846212,
+              "descriptor_address": "0xfffadb10",
+              "retained_raw_address": "0xfffadcdd",
+              "retained_raw_byte": "0x65",
+              "lcd_snapshot": "PHASE RATE=30 WIDTH=79"
+            },
+            {
+              "variation": 1,
+              "event": 5,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c4",
+              "table_index": "0x01b",
+              "lookup_result": "0x00000015",
+              "cycles": 1475306750,
+              "frame": 2866912,
+              "descriptor_address": "0xfffadb1c",
+              "retained_raw_address": "0xfffadcde",
+              "retained_raw_byte": "0xe5",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 6,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82614",
+              "table_index": "0x06b",
+              "lookup_result": "0x00000053",
+              "cycles": 1486599798,
+              "frame": 2887918,
+              "descriptor_address": "0xfffadb28",
+              "retained_raw_address": "0xfffadcdf",
+              "retained_raw_byte": "0x6b",
+              "lcd_snapshot": "PHASER FEEDBA"
+            },
+            {
+              "variation": 1,
+              "event": 7,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82610",
+              "table_index": "0x067",
+              "lookup_result": "0x00000050",
+              "cycles": 1497730748,
+              "frame": 2908623,
+              "descriptor_address": "0xfffadb34",
+              "retained_raw_address": "0xfffadce0",
+              "retained_raw_byte": "0x67",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 8,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825c8",
+              "table_index": "0x01f",
+              "lookup_result": "0x00000018",
+              "cycles": 1553866554,
+              "frame": 3013042,
+              "descriptor_address": "0xfffadb7c",
+              "retained_raw_address": "0xfffadce8",
+              "retained_raw_byte": "0x1f",
+              "lcd_snapshot": "DELAY FEEDBA"
+            },
+            {
+              "variation": 1,
+              "event": 9,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1587428392,
+              "frame": 3075471,
+              "descriptor_address": "0xfffadae4",
+              "retained_raw_address": "0xfffadcec",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 10,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1598643196,
+              "frame": 3096332,
+              "descriptor_address": "0xfffadae4",
+              "retained_raw_address": "0xfffadcee",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 11,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1632276950,
+              "frame": 3158895,
+              "descriptor_address": "0xfffadaf0",
+              "retained_raw_address": "0xfffadcf6",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 1,
+              "event": 12,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1643491032,
+              "frame": 3179754,
+              "descriptor_address": "0xfffadaf0",
+              "retained_raw_address": "0xfffadcf8",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            }
+          ]
+        },
+        {
+          "variation": 2,
+          "rendered_lookup_events": 12,
+          "unique_retained_byte_addresses": 11,
+          "retained_bytes": [
+            {
+              "address": "0x0002a6c2",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a6c3",
+              "value": "0x6b"
+            },
+            {
+              "address": "0x0002a6c5",
+              "value": "0x50"
+            },
+            {
+              "address": "0x0002a6c6",
+              "value": "0xeb"
+            },
+            {
+              "address": "0x0002a6c7",
+              "value": "0x66"
+            },
+            {
+              "address": "0x0002a6c8",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a6d0",
+              "value": "0x12"
+            },
+            {
+              "address": "0x0002a6d4",
+              "value": "0x81"
+            },
+            {
+              "address": "0x0002a6d6",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a6de",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a6e0",
+              "value": "0x7f"
+            }
+          ],
+          "events": [
+            {
+              "variation": 2,
+              "event": 13,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1688338566,
+              "frame": 3263272,
+              "descriptor_address": "0x0002a4a8",
+              "retained_raw_address": "0x0002a6c2",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 14,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82614",
+              "table_index": "0x06b",
+              "lookup_result": "0x00000053",
+              "cycles": 1699553050,
+              "frame": 3284132,
+              "descriptor_address": "0x0002a4b4",
+              "retained_raw_address": "0x0002a6c3",
+              "retained_raw_byte": "0x6b",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 15,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825f9",
+              "table_index": "0x050",
+              "lookup_result": "0x0000003e",
+              "cycles": 1710854962,
+              "frame": 3305155,
+              "descriptor_address": "0x0002a4d4",
+              "retained_raw_address": "0x0002a6c5",
+              "retained_raw_byte": "0x50",
+              "lcd_snapshot": "PHASE RATE=3"
+            },
+            {
+              "variation": 2,
+              "event": 16,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825f9",
+              "table_index": "0x050",
+              "lookup_result": "0x0000003e",
+              "cycles": 1722063704,
+              "frame": 3326005,
+              "descriptor_address": "0x0002a4d4",
+              "retained_raw_address": "0x0002a6c5",
+              "retained_raw_byte": "0x50",
+              "lcd_snapshot": "PHASE RATE=32 WIDTH=62"
+            },
+            {
+              "variation": 2,
+              "event": 17,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825be",
+              "table_index": "0x015",
+              "lookup_result": "0x00000010",
+              "cycles": 1733190784,
+              "frame": 3346703,
+              "descriptor_address": "0x0002a4e0",
+              "retained_raw_address": "0x0002a6c6",
+              "retained_raw_byte": "0xeb",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 18,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8260f",
+              "table_index": "0x066",
+              "lookup_result": "0x0000004f",
+              "cycles": 1744486898,
+              "frame": 3367715,
+              "descriptor_address": "0x0002a4ec",
+              "retained_raw_address": "0x0002a6c7",
+              "retained_raw_byte": "0x66",
+              "lcd_snapshot": "PHASER FEEDBAC"
+            },
+            {
+              "variation": 2,
+              "event": 19,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1755616770,
+              "frame": 3388418,
+              "descriptor_address": "0x0002a4f8",
+              "retained_raw_address": "0x0002a6c8",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 20,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825bb",
+              "table_index": "0x012",
+              "lookup_result": "0x0000000e",
+              "cycles": 1811753892,
+              "frame": 3492839,
+              "descriptor_address": "0x0002a540",
+              "retained_raw_address": "0x0002a6d0",
+              "retained_raw_byte": "0x12",
+              "lcd_snapshot": "DELAY FEEDBA"
+            },
+            {
+              "variation": 2,
+              "event": 21,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1845311258,
+              "frame": 3555260,
+              "descriptor_address": "0x0002a560",
+              "retained_raw_address": "0x0002a6d4",
+              "retained_raw_byte": "0x81",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 22,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1856526626,
+              "frame": 3576122,
+              "descriptor_address": "0x0002a56a",
+              "retained_raw_address": "0x0002a6d6",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 23,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 1890162262,
+              "frame": 3638688,
+              "descriptor_address": "0x0002a588",
+              "retained_raw_address": "0x0002a6de",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 2,
+              "event": 24,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1901377026,
+              "frame": 3659549,
+              "descriptor_address": "0x0002a592",
+              "retained_raw_address": "0x0002a6e0",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            }
+          ]
+        },
+        {
+          "variation": 3,
+          "rendered_lookup_events": 12,
+          "unique_retained_byte_addresses": 11,
+          "retained_bytes": [
+            {
+              "address": "0x0002a6e6",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a6e7",
+              "value": "0x6c"
+            },
+            {
+              "address": "0x0002a6e9",
+              "value": "0x11"
+            },
+            {
+              "address": "0x0002a6ea",
+              "value": "0x60"
+            },
+            {
+              "address": "0x0002a6eb",
+              "value": "0x41"
+            },
+            {
+              "address": "0x0002a6ec",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a6f4",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a6f8",
+              "value": "0x80"
+            },
+            {
+              "address": "0x0002a6fa",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a702",
+              "value": "0x80"
+            },
+            {
+              "address": "0x0002a704",
+              "value": "0x7f"
+            }
+          ],
+          "events": [
+            {
+              "variation": 3,
+              "event": 25,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 1946225692,
+              "frame": 3742973,
+              "descriptor_address": "0x0002a4a8",
+              "retained_raw_address": "0x0002a6e6",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 26,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82615",
+              "table_index": "0x06c",
+              "lookup_result": "0x00000054",
+              "cycles": 1957438878,
+              "frame": 3763831,
+              "descriptor_address": "0x0002a4b4",
+              "retained_raw_address": "0x0002a6e7",
+              "retained_raw_byte": "0x6c",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 27,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825ba",
+              "table_index": "0x011",
+              "lookup_result": "0x0000000d",
+              "cycles": 1968742286,
+              "frame": 3784856,
+              "descriptor_address": "0x0002a4d4",
+              "retained_raw_address": "0x0002a6e9",
+              "retained_raw_byte": "0x11",
+              "lcd_snapshot": "PHASE RATE=2"
+            },
+            {
+              "variation": 3,
+              "event": 28,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825ba",
+              "table_index": "0x011",
+              "lookup_result": "0x0000000d",
+              "cycles": 1979953108,
+              "frame": 3805710,
+              "descriptor_address": "0x0002a4d4",
+              "retained_raw_address": "0x0002a6e9",
+              "retained_raw_byte": "0x11",
+              "lcd_snapshot": "PHASE RATE=28 WIDTH=13"
+            },
+            {
+              "variation": 3,
+              "event": 29,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82609",
+              "table_index": "0x060",
+              "lookup_result": "0x0000004b",
+              "cycles": 1991077636,
+              "frame": 3826403,
+              "descriptor_address": "0x0002a4e0",
+              "retained_raw_address": "0x0002a6ea",
+              "retained_raw_byte": "0x60",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 30,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825ea",
+              "table_index": "0x041",
+              "lookup_result": "0x00000033",
+              "cycles": 2002362168,
+              "frame": 3847393,
+              "descriptor_address": "0x0002a4ec",
+              "retained_raw_address": "0x0002a6eb",
+              "retained_raw_byte": "0x41",
+              "lcd_snapshot": "PHASER FEEDB"
+            },
+            {
+              "variation": 3,
+              "event": 31,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 2013500478,
+              "frame": 3868112,
+              "descriptor_address": "0x0002a4f8",
+              "retained_raw_address": "0x0002a6ec",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 32,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 2069641224,
+              "frame": 3972540,
+              "descriptor_address": "0x0002a540",
+              "retained_raw_address": "0x0002a6f4",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": "DELAY FEEDBA"
+            },
+            {
+              "variation": 3,
+              "event": 33,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82629",
+              "table_index": "0x080",
+              "lookup_result": "0x00000063",
+              "cycles": 2103196220,
+              "frame": 4034957,
+              "descriptor_address": "0x0002a560",
+              "retained_raw_address": "0x0002a6f8",
+              "retained_raw_byte": "0x80",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 34,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 2114411098,
+              "frame": 4055818,
+              "descriptor_address": "0x0002a56a",
+              "retained_raw_address": "0x0002a6fa",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 35,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82629",
+              "table_index": "0x080",
+              "lookup_result": "0x00000063",
+              "cycles": 2148048118,
+              "frame": 4118386,
+              "descriptor_address": "0x0002a588",
+              "retained_raw_address": "0x0002a702",
+              "retained_raw_byte": "0x80",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 3,
+              "event": 36,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 2159257436,
+              "frame": 4139237,
+              "descriptor_address": "0x0002a592",
+              "retained_raw_address": "0x0002a704",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            }
+          ]
+        },
+        {
+          "variation": 4,
+          "rendered_lookup_events": 12,
+          "unique_retained_byte_addresses": 11,
+          "retained_bytes": [
+            {
+              "address": "0x0002a70a",
+              "value": "0x7f"
+            },
+            {
+              "address": "0x0002a70b",
+              "value": "0x75"
+            },
+            {
+              "address": "0x0002a70d",
+              "value": "0x58"
+            },
+            {
+              "address": "0x0002a70e",
+              "value": "0x04"
+            },
+            {
+              "address": "0x0002a70f",
+              "value": "0x74"
+            },
+            {
+              "address": "0x0002a710",
+              "value": "0x64"
+            },
+            {
+              "address": "0x0002a718",
+              "value": "0x06"
+            },
+            {
+              "address": "0x0002a71c",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a71e",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a726",
+              "value": "0x00"
+            },
+            {
+              "address": "0x0002a728",
+              "value": "0x7f"
+            }
+          ],
+          "events": [
+            {
+              "variation": 4,
+              "event": 37,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 2204112180,
+              "frame": 4222672,
+              "descriptor_address": "0x0002a4a8",
+              "retained_raw_address": "0x0002a70a",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 38,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8261e",
+              "table_index": "0x075",
+              "lookup_result": "0x0000005b",
+              "cycles": 2215322778,
+              "frame": 4243525,
+              "descriptor_address": "0x0002a4b4",
+              "retained_raw_address": "0x0002a70b",
+              "retained_raw_byte": "0x75",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 39,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82601",
+              "table_index": "0x058",
+              "lookup_result": "0x00000045",
+              "cycles": 2226629636,
+              "frame": 4264557,
+              "descriptor_address": "0x0002a4d4",
+              "retained_raw_address": "0x0002a70d",
+              "retained_raw_byte": "0x58",
+              "lcd_snapshot": "PHASE RATE=7"
+            },
+            {
+              "variation": 4,
+              "event": 40,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82601",
+              "table_index": "0x058",
+              "lookup_result": "0x00000045",
+              "cycles": 2237833682,
+              "frame": 4285398,
+              "descriptor_address": "0x0002a4d4",
+              "retained_raw_address": "0x0002a70d",
+              "retained_raw_byte": "0x58",
+              "lcd_snapshot": "PHASE RATE=79 WIDTH=69"
+            },
+            {
+              "variation": 4,
+              "event": 41,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825ad",
+              "table_index": "0x004",
+              "lookup_result": "0x00000003",
+              "cycles": 2248961802,
+              "frame": 4306098,
+              "descriptor_address": "0x0002a4e0",
+              "retained_raw_address": "0x0002a70e",
+              "retained_raw_byte": "0x04",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 42,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8261d",
+              "table_index": "0x074",
+              "lookup_result": "0x0000005a",
+              "cycles": 2260249032,
+              "frame": 4327093,
+              "descriptor_address": "0x0002a4ec",
+              "retained_raw_address": "0x0002a70f",
+              "retained_raw_byte": "0x74",
+              "lcd_snapshot": "PHASER FEEDB"
+            },
+            {
+              "variation": 4,
+              "event": 43,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f8260d",
+              "table_index": "0x064",
+              "lookup_result": "0x0000004e",
+              "cycles": 2271386106,
+              "frame": 4347810,
+              "descriptor_address": "0x0002a4f8",
+              "retained_raw_address": "0x0002a710",
+              "retained_raw_byte": "0x64",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 44,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825af",
+              "table_index": "0x006",
+              "lookup_result": "0x00000004",
+              "cycles": 2327529570,
+              "frame": 4452243,
+              "descriptor_address": "0x0002a540",
+              "retained_raw_address": "0x0002a718",
+              "retained_raw_byte": "0x06",
+              "lcd_snapshot": "DELAY FEEDBACK"
+            },
+            {
+              "variation": 4,
+              "event": 45,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 2361082826,
+              "frame": 4514656,
+              "descriptor_address": "0x0002a560",
+              "retained_raw_address": "0x0002a71c",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 46,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 2372292536,
+              "frame": 4535508,
+              "descriptor_address": "0x0002a56a",
+              "retained_raw_address": "0x0002a71e",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 47,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f825a9",
+              "table_index": "0x000",
+              "lookup_result": "0x00000000",
+              "cycles": 2405929506,
+              "frame": 4598076,
+              "descriptor_address": "0x0002a588",
+              "retained_raw_address": "0x0002a726",
+              "retained_raw_byte": "0x00",
+              "lcd_snapshot": ""
+            },
+            {
+              "variation": 4,
+              "event": 48,
+              "cpu_pc": "0x004a50",
+              "table_address": "0x00f82628",
+              "table_index": "0x07f",
+              "lookup_result": "0x00000063",
+              "cycles": 2417143002,
+              "frame": 4618935,
+              "descriptor_address": "0x0002a592",
+              "retained_raw_address": "0x0002a728",
+              "retained_raw_byte": "0x7f",
+              "lcd_snapshot": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "Private OpenASR CPU trace; source commit e63dd1c2c18cfc62285715fcf7cc567ca460d779"
+}
