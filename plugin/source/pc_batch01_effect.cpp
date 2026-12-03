@@ -149,7 +149,12 @@ public:
         if(result!=kResultOk) return result;
         addAudioInput(STR16("Stereo In"),SpeakerArr::kStereo,kMain,BusInfo::kDefaultActive);
         addAudioOutput(STR16("Stereo Out"),SpeakerArr::kStereo,kMain,BusInfo::kDefaultActive);
+        // Preserve serialized parameter ID zero; factory-sum mode ignores host mix.
+#if defined(TROLLFX_PC_FACTORY_SUM)
+        auto* mix=new RangeParameter(STR16("Legacy Host Mix"),kMix,STR16("%"),0,100,100,100,ParameterInfo::kIsHidden);
+#else
         auto* mix=new RangeParameter(STR16("Mix"),kMix,STR16("%"),0,100,kDefaultMix,100,ParameterInfo::kCanAutomate);
+#endif
         mix->setPrecision(0); parameters.addParameter(mix);
         parameters.addParameter(STR16("Bypass"),nullptr,1,0,
             ParameterInfo::kCanAutomate|ParameterInfo::kIsBypass,kBypass);
@@ -193,10 +198,21 @@ public:
             p->setPrecision(0); parameters.addParameter(p);
         }
         for(unsigned bus=0;bus<3;++bus){
-            String128 label{};const char name[]="Bus 1 Input Send";
+            String128 label{};
+#if defined(TROLLFX_PC_FACTORY_SUM)
+            constexpr unsigned slot=generated_factory_mapping::kSlot;
+            const bool dry=bus==2&&(slot==6||slot==7||slot==8||slot==9);
+            const char* titles[]={"Bus 1 Level","Bus 2 Level",dry?"Bus 3 Dry Level":"Bus 3 Level"};
+            UString(label,128).fromAscii(titles[bus]);
+            const unsigned serial[]={0,2,3};
+            const bool active=std::find(kInputPorts.begin(),kInputPorts.end(),serial[bus])!=kInputPorts.end();
+            auto* p=new RangeParameter(label,kSendBase+bus,STR16("%"),0,100,100,100,active?ParameterInfo::kCanAutomate:ParameterInfo::kIsHidden);
+#else
+            const char name[]="Bus 1 Input Send";
             char title[sizeof(name)]{};std::copy_n(name,sizeof(name),title);title[4]=char('1'+bus);
             UString(label,128).fromAscii(title);
             auto* p=new RangeParameter(label,kSendBase+bus,STR16("%"),0,100,100,100,ParameterInfo::kCanAutomate);
+#endif
             p->setPrecision(0);parameters.addParameter(p);
         }
         if constexpr(!kSplitInput) {
