@@ -3,6 +3,7 @@
 #pragma once
 #include "trollfx/fx_unit_registry.hpp"
 #include "trollfx/fx_unit_routing.hpp"
+#include "trollfx/original_decay_display.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -120,11 +121,13 @@ inline bool guitar_cutoff(EffectSlot slot,const FactoryMappedParameter& m) noexc
     return (slot==28||slot==29||slot==30)&&m.id=="lowpass";
 }
 inline int native_value(EffectSlot slot,const FactoryMappedParameter& m,double n) noexcept {
+    if(m.id=="decay")if(const auto* t=original_decay::table(slot))return (*t)[discrete(n,128)];
     if(guitar_cutoff(slot,m))
         return filter_revision::kGuitarCutoffHz[discrete(n,filter_revision::kGuitarCutoffHz.size())];
     return native_value(m,n);
 }
 inline double normalized(EffectSlot slot,const FactoryMappedParameter& m,int value) noexcept {
+    if(m.id=="decay")if(const auto* t=original_decay::table(slot))return double(original_decay::nearest(*t,value))/127.0;
     if(guitar_cutoff(slot,m)){
         const auto& hz=filter_revision::kGuitarCutoffHz;
         std::size_t best=0;
