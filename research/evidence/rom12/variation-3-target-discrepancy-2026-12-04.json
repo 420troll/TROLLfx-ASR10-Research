@@ -1,0 +1,72 @@
+{
+  "schema": "asr10-rom12-variation3-callback-discrepancy-v1",
+  "status": "observed-intermediate-corrects-prior-inference; source arithmetic incomplete",
+  "base_commit": "b31a2c20dab59bfc652a7800d697d15040f1549f",
+  "callback": {
+    "trace_id": 1698,
+    "entry": "0x02A76A",
+    "return": "0x00781C",
+    "entry_cycle": 779488272,
+    "entry_frame": 1570494,
+    "return_cycle": 779489890,
+    "return_frame": 1570497,
+    "display": "VAR=3 TRACKING FILTER",
+    "descriptor_a5": "0x0002A7FC",
+    "descriptor_bytes": "20 20 00 67 26 03 0C 7F 08 07 01 6E 24 10 18 05 48 40 05 20",
+    "a4": "0x00001488"
+  },
+  "dynamic_intermediates": [
+    {"pc": "0x02A778", "d0": "0x0000001A", "d1": "0x00000004", "d2": "0x00007FFF", "a4_indexed_word": "0x0000"},
+    {"pc": "0x02A77C", "d0": "0x0000001A", "d1": "0x00000004", "d2": "0x00007FFF", "a4_indexed_word": "0x0000"},
+    {"pc": "0x02A780", "d0": "0x00000000", "d1": "0x00000004", "d2": "0x00007FFF"},
+    {"pc": "0x02A786", "d0": "0x00000000", "d1": "0x00000020", "d2": "0x00007FFF"},
+    {"pc": "0x02A78E", "d0": "0x00000000", "d1": "0x00000020", "d2": "0x00000000"},
+    {"pc": "0x02A792", "d0": "0x00000000", "d1": "0x00000020", "d2": "0x00000003"},
+    {"pc": "0x02A794", "d0": "0x00000000", "d1": "0x00000020", "d2": "0x00030000"},
+    {"pc": "0x02A7B0", "d0": "0x00000000", "d1": "0x0011FFFD", "d2": "0x00030000"},
+    {"pc": "0x02A7B2", "d0": "0x00000000", "d1": "0x0011FFFD", "d2": "0xFFF10003"},
+    {"pc": "0x02A7B8", "d0": "0x00000000", "d1": "0x0047FFF4", "d2": "0xFFF10003"},
+    {"pc": "0x02A7BA", "d0": "0x00000000", "d1": "0x0047FFF4", "d2": "0x0038FFF7"},
+    {"pc": "0x02A7BC", "d0": "0x00000000", "d1": "0x0047FFF4", "d2": "0x000E3FFD"}
+  ],
+  "ordered_result": {
+    "cpu_target_intermediate": "0x0038FFF7",
+    "operation_between_target_and_state": "arithmetic shift right by 2, observed from 0x0038FFF7 to 0x000E3FFD",
+    "retained_state_in": "0x00000000 as reported by prior callback analysis; raw low-address instrumentation field is not a valid observation of sign-extended 0xFFFF8000",
+    "retained_state_out": "0x000E3FFD",
+    "helper_destination": "GPR 0x85",
+    "host_write": "GPR 0x85 <- 0x0E3FFD",
+    "host_write_cycle": 779489002,
+    "host_write_frame": 1570496
+  },
+  "prior_equation_check": {
+    "candidate": "2 * 0xD7FF * 0x20 + (0x03 << 16), treating 0xD7FF as unsigned",
+    "candidate_result": "0x0038FFC0",
+    "observed_cpu_intermediate": "0x0038FFF7",
+    "difference_observed_minus_candidate": "0x00000037",
+    "prior_reported_value": "0x0038FFF4",
+    "correction": "The prior 0x38FFF4 value was an inferred target, not a directly captured CPU intermediate. The direct callback operand trace captures 0x38FFF7 at PC 0x02A7BA. The earlier formula does not reproduce the observed target or state write."
+  },
+  "operand_assignment_correction": {
+    "previous_claim": "u16 selected table word 0xD7FF at selector 0x05 / offset 0x1A",
+    "direct_trace": "At callback PC 0x02A77C, A4=0x1488 and D0=0x1A; the instrumentation's word read at A4+D0 (0x14A2) is 0x0000. D0 is then 0x0000 at PC 0x02A780.",
+    "status": "The 0xD7FF operand is not supported as the live A4-indexed source word for this captured callback. Its earlier assignment to that operation is withdrawn pending instruction-level address provenance."
+  },
+  "static_handler_note": {
+    "disassembly_command": "build/research-cli/asr10-cli --roms /home/gamer/OpenASR-run/roms/asr10booth --disk /home/gamer/OpenASR-run/floppies/os353.img --seconds 0.1 --dis fff9fc7c 64",
+    "rom_handler": "At 0xFFF9FC8E, the ROM-resident handler uses MOVE.W (A4,D0.w), then signed MULS.W of sign-extended D1, doubles the result, adds a base byte shifted into the high word, and clamps the target to 24-bit nonnegative range.",
+    "limit": "Variation 3 dynamically dispatches to relocated RAM entry 0x02A76A. The ROM-resident variation-1 routine's formula must not be presumed identical to the relocated variation-3 body. The captured trace has PCs and D0-D4 but not instruction words or D5-D7, so the relocated body arithmetic is not fully assigned."
+  },
+  "evidence": {
+    "public_capture_manifest": "research/evidence/callback-operands-2026-12-03/ROM-12-V3.json",
+    "public_prior_calculation": "research/evidence/cpu-continuous-processing-rom11-13.json",
+    "raw_capture_sha256": "82246a4ac51225dbe21d201d5f2a1d269cf2155e0196e59eaf9ebda9bd19c02c",
+    "raw_capture_local_path": "/home/gamer/research/private-results/asr10-targeted-callback-operands-20261203/ROM-12/callback.log",
+    "raw_log_lines": ["ARCB_ENTRY id=1698", "AROP id=1698 pc=02A778..02A7BC", "ESPHOST event=15512 GPR 85 <- 0E3FFD", "ARCB_RETURN entry=02A76A"],
+    "firmware_sha256": {
+      "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+      "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb"
+    },
+    "limitation": "No new callback sweep was performed. The existing dynamic trace does not include relocated instruction words or all data registers; do not implement a guessed correction from this partial arithmetic trace."
+  }
+}

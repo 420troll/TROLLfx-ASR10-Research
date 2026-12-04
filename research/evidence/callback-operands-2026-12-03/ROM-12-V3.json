@@ -20,13 +20,13 @@
       "evidence_ref": "cpu-continuous-processing-rom11-13.json (captured result) and private log SHA-256 82246a4ac51225dbe21d201d5f2a1d269cf2155e0196e59eaf9ebda9bd19c02c; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
     },
     "raw_operands": {
-      "status": "observed",
-      "detail": "selector 05, table offset 1A, unsigned word D7FF, scale 20, base 03",
+      "status": "partially retracted pending address provenance",
+      "detail": "Descriptor selector/scale/base bytes remain as recorded. The earlier assignment of unsigned table word 0xD7FF to the live A4-indexed read is contradicted by the direct trace: at PC 0x02A77C, A4=0x1488, D0=0x1A and the instrumented A4+D0 word is 0x0000.",
       "evidence_ref": "cpu-continuous-processing-rom11-13.json (captured result) and private log SHA-256 82246a4ac51225dbe21d201d5f2a1d269cf2155e0196e59eaf9ebda9bd19c02c; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
     },
     "arithmetic": {
-      "status": "derived",
-      "detail": "T=clamp[0,7FFFFF](2*u16(table_word)*s8(scale)+(u8(base)<<16)); v3 target 0x38FFF4, state/write 0x0E3FFD.",
+      "status": "superseded by direct relocated callback operand trace",
+      "detail": "The former formula/target 0x38FFF4 inference is withdrawn. The dynamic callback trace id 1698 observes D2=0x0038FFF7 at PC 0x02A7BA, then D2=0x000E3FFD at PC 0x02A7BC and writes GPR 0x85=0x0E3FFD. Candidate 2*0xD7FF*0x20+(0x03<<16)=0x38FFC0 differs by 0x37 and does not reproduce the live result. See research/evidence/rom12/variation-3-target-discrepancy-2026-12-04.json.",
       "evidence_ref": "cpu-continuous-processing-rom11-13.json (captured result) and private log SHA-256 82246a4ac51225dbe21d201d5f2a1d269cf2155e0196e59eaf9ebda9bd19c02c; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
     },
     "retained_state": {
@@ -49,5 +49,6 @@
       "detail": "This focused CPU operand capture did not instrument the first ES5510 instruction consuming these callback writes; use existing callback catalog routes and perform targeted DSP-PC capture only if needed.",
       "evidence_ref": "cpu-continuous-processing-rom11-13.json (captured result) and private log SHA-256 82246a4ac51225dbe21d201d5f2a1d269cf2155e0196e59eaf9ebda9bd19c02c; callback operand IDs are in docs/ROM09_ROM11_13_TARGETED_OPERAND_HANDOFF_2026-12-03.md."
     }
-  }
+  },
+  "superseded_by": "research/evidence/rom12/variation-3-target-discrepancy-2026-12-04.json"
 }
