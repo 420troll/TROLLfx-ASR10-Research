@@ -31,8 +31,9 @@ constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::con
 constexpr ParamID sendID(EffectSlot slot,unsigned bus){return varID(slot)+40+bus;}
 constexpr int32 kPreviousV1Magic=0x46585011;
 constexpr int32 kPreviousV101Magic=0x46585012;
-constexpr int32 kMagic=0x41525201; // ARR-50 V0.1 state
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525201);
+constexpr int32 kPreviousARRMagic=0x41525201;
+constexpr int32 kMagic=0x41525203; // ARR-50 V0.2 retro
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525203);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -67,7 +68,7 @@ public:
             select->appendString(name);active->appendString(name);
         }
         parameters.addParameter(select);
-        auto* mix=new RangeParameter(STR16("Mix"),kMix,STR16("%"),0,100,35,100,ParameterInfo::kCanAutomate);
+        auto* mix=new RangeParameter(STR16("Legacy Host Mix"),kMix,STR16("%"),0,100,100,100,ParameterInfo::kIsHidden);
         mix->setPrecision(0);parameters.addParameter(mix);
         parameters.addParameter(STR16("Bypass"),nullptr,1,0,ParameterInfo::kCanAutomate|ParameterInfo::kIsBypass,kBypass);
         parameters.addParameter(active);
@@ -142,7 +143,8 @@ public:
             }
         }
         if(controller_){
-            controller_->set_mix(bypass_.load()?0.f:float(mix_.load()));
+            controller_->set_mix(100.f);
+            controller_->set_bypass(bypass_.load());
             sync(static_cast<EffectSlot>(controller_->active_slot()));
         }
         if(d.numSamples>0&&d.numOutputs>0&&d.outputs&&d.outputs[0].numChannels>=2&&d.outputs[0].channelBuffers32){
@@ -155,6 +157,7 @@ public:
                 if(controller_)controller_->process(in,out,std::size_t(d.numSamples),[this](EffectSlot slot) noexcept{sync(slot);});
                 else for(int32 i=0;i<d.numSamples;++i){out[0][i]=0;out[1][i]=0;}
                 d.outputs[0].silenceFlags=0;
+                for(unsigned c=0;c<2;++c){bool silent=true;for(int32 j=0;j<d.numSamples;++j)if(out[c][j]!=0.f){silent=false;break;}if(silent)d.outputs[0].silenceFlags|=(uint64(1)<<c);}
             }
         }
         if(d.outputParameterChanges){
@@ -185,7 +188,7 @@ public:
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE{
         if(!state)return kResultFalse;IBStreamer s(state,kLittleEndian);
         int32 magic=0,selected=0,mix=0,bypass=0;
-        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
+        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousARRMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
            !s.readInt32(mix)||mix<0||mix>100||!s.readInt32(bypass)||(bypass!=0&&bypass!=1))return kResultFalse;
         std::array<std::array<int32,3>,kSlots.size()> sends{};
         std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{};
@@ -282,7 +285,7 @@ private:
     }
     std::array<Bank,kSlots.size()> banks_{};
     std::array<bool,kSlots.size()> pending_{};
-    std::atomic<int> selected_{0},mix_{35},load_{0};
+    std::atomic<int> selected_{0},mix_{100},load_{0};
     std::atomic<bool> bypass_{false},stop_{true};
     double sampleRate_=48000;
     std::unique_ptr<unit::Controller> controller_;
@@ -291,6 +294,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.1",0,
-        Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.2",0,
+        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
