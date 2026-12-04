@@ -3,6 +3,7 @@
 // Exact destinations from ROM14/15/16/18/19 transaction or initialization evidence;
 // conversion curves are provisional except the listed observed anchors.
 #pragma once
+#include "trollfx/original_decay_display.hpp"
 #include "trollfx/pc_batch01_handlers.hpp"
 #include <cmath>
 namespace trollfx::es5510::batch02 {
@@ -72,7 +73,7 @@ inline unsigned decay_index(int t) noexcept {
 template<int Slot,int Min,int Max,int T0,int T1,unsigned R0>
 inline bool decay(int t,int lf,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(t,w,cap,n,4,Min,Max)||lf< -99||lf>99)return false;
-    const auto r=decay_index<Min,Max,T0,T1,R0>(t),a=r<<16;
+    const auto r=original_decay::index(Slot,t),a=r<<16;
     int l=lf<0?-int(near_raw(-lf)):int(ceil_raw(lf));
     // Direction-dependent factory anchors; deterministic display approximation.
     if constexpr(Slot==14){if(lf==-4)l=-5;if(lf==-3)l=-4;}
@@ -85,13 +86,13 @@ template<int Slot,int Min,int Max,int T0,int T1,unsigned R0>
 inline bool lf_decay(int lf,int t,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!decay<Slot,Min,Max,T0,T1,R0>(t,lf,w,cap,n))return false;
     // The LF-only edit writes the shared decay and packed LF state.
-    if constexpr(Slot==14){if(lf==-4)w[1].value24=0xfb0000u|decay_index<Min,Max,T0,T1,R0>(t);}
-    if constexpr(Slot==16){if(lf==15)w[1].value24=0x140000u|decay_index<Min,Max,T0,T1,R0>(t);}
+    if constexpr(Slot==14){if(lf==-4)w[1].value24=0xfb0000u|original_decay::index(Slot,t);}
+    if constexpr(Slot==16){if(lf==15)w[1].value24=0x140000u|original_decay::index(Slot,t);}
     n=2;return true;
 }
 inline bool plate_decay(int t,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(t,w,cap,n,1,40,14000))return false;
-    w[0]={0x6e,decay_index<40,14000,260,267,81>(t)<<16};n=1;return true;
+    w[0]={0x6e,original_decay::index(18,t)<<16};n=1;return true;
 }
 // Direct OS 3.53 coefficient reads, research 7e584ef, base 0xfb5f08.
 // Display-to-index identity matches observed anchors 16/17/25/26;
