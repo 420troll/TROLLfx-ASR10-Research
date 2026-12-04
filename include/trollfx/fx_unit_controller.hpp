@@ -92,6 +92,10 @@ public:
         if(!a||a->definition->slot!=slot||!a->definition->find(id))return false;
         return a->engine.setParameter(id,value);
     }
+    bool set_raw_parameter(EffectSlot slot,std::string_view id,int raw) noexcept {
+        auto* a=mailbox_.active();
+        return a&&a->definition->slot==slot&&a->engine.setRawParameter(id,raw);
+    }
     // Recall verified raw aliases where available, otherwise mapped display
     // targets. This does not restore unobserved hidden factory DSP state.
     bool recall_variation(EffectSlot slot,std::size_t variation) noexcept {
