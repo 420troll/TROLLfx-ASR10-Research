@@ -86,7 +86,7 @@ constexpr std::int32_t rom11_target(std::int16_t source,std::uint8_t scale,
                                     std::uint8_t base) noexcept {
     return feedback_target(source,scale,base);
 }
-constexpr std::int32_t rom12_target(std::int16_t source,std::uint8_t scale,
+constexpr std::int32_t rom12_target(std::uint16_t source,std::uint8_t scale,
                                     std::uint8_t base) noexcept {
     return clamp32(static_cast<std::int32_t>(2LL*source*signed_byte(scale)
                     +65536LL*base),0,0x7fffff);
@@ -110,7 +110,7 @@ constexpr bool verify_rom11_13_operands() noexcept {
        source_offset(12,11)!=0 || source_offset(12,12)!=0)return false;
     if(rom11_target(-1,1,0)!=-1 || rom11_target(-32768,128,127)!=127)return false;
     if(rom12_target(32767,127,255)!=0x7fffff ||
-       rom12_target(-32768,127,0)!=0 || rom12_target(0,0,23)!=0x170000)return false;
+       rom12_target(32768,127,0)!=0x7fffff || rom12_target(0xd7ff,0x20,0x03)!=0x38fff4 || rom12_target(0,0,23)!=0x170000)return false;
     if(rom13_target(0,0,128,24)!=-24 || rom13_target(0,0,35,24)!=35)return false;
     Rom12Smoothing s{};
     Write w{};
