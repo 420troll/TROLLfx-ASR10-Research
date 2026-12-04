@@ -2,6 +2,7 @@
 // Host-independent editor layout and stable pilot parameter IDs.
 #pragma once
 #include "trollfx/fx_unit_registry.hpp"
+#include "trollfx/fx_unit_routing.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -18,15 +19,37 @@ inline constexpr auto kSlots=[]() constexpr {
     return slots;
 }();
 static_assert(kSlots.size()==50);
-inline constexpr unsigned kWidth=800,kHeight=480,kColumns=4,kRows=3,kPageSize=kColumns*kRows;
+inline constexpr unsigned kWidth=800,kHeight=560,kColumns=4,kRows=3,kPageSize=kColumns*kRows;
 inline constexpr unsigned kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
 // The current catalog marks every factory variation family provisional or
 // unresolved. Enable a slot only after full factory-state verification.
 constexpr bool factory_variations_verified(EffectSlot) noexcept {return false;}
 // ROM07's four complete LCD rows are observed; hidden DSP state is not.
-constexpr bool display_presets_available(EffectSlot slot) noexcept {return slot==7||factory_variations_verified(slot);}
+constexpr bool display_presets_available(EffectSlot slot) noexcept {return slot!=2 && slot>=1 && slot<=50; // captured mapped settings, not full hidden state}
 constexpr unsigned variation_id(EffectSlot slot) noexcept{return 1000+64*slot;}
 constexpr unsigned control_id(EffectSlot slot,unsigned index) noexcept{return variation_id(slot)+1+index;}
+constexpr unsigned send_id(EffectSlot slot,unsigned bus) noexcept {return variation_id(slot)+40+bus;}
+constexpr bool bus_enabled(EffectSlot slot,unsigned bus) noexcept {
+    if(bus>=3)return false;
+    const auto route=insert_route(slot);
+    return route==InsertRoute::ThreeBus || (route==InsertRoute::Bus1Verified?bus==0:bus==1);
+}
+inline std::string_view bus_description(EffectSlot slot,unsigned bus) noexcept {
+    if(!bus_enabled(slot,bus))return "Not used in this version";
+    if(slot==1)return "Hall compatibility input";
+    if(slot==4||slot==5)return "Long stereo delay";
+    if(slot==44||slot==47)return "Capture input (key unverified)";
+    if(slot>=6&&slot<=9){
+        if(bus==1)return "Reverb path";
+        if(bus==2)return "Dry signal";
+        constexpr std::string_view paths[]{"Chorus path","Phaser path","Flanger path","Rotary path"};
+        return paths[slot-6];
+    }
+    if(slot==10)return bus==0?"Chorus + reverb":bus==1?"Reverb path":"Delay path";
+    if(slot==25)return "Multitap mix input";
+    // Do not claim a dry path or serial chain without isolated evidence.
+    return "Factory mix input";
+}
 // UI-only metadata: never change registration order or DSP IDs.
 inline std::string display_label(EffectSlot slot,const FactoryMappedParameter& m) {
     const auto id=m.id;
@@ -45,8 +68,20 @@ inline std::string display_label(EffectSlot slot,const FactoryMappedParameter& m
         if(id=="feedback")return prefix+"Feedback";
         if(id=="depth")return prefix+"Depth";
     }
-    if(id=="bus1_mix")return "Bus 1 Mix";
-    if(id=="bus2_mix")return "Bus 2 Mix";
+    if(id=="bus1"||id=="bus1_mix")return "Bus 1 Mix";
+    if(id=="bus2"||id=="bus2_mix")return "Bus 2 Mix";
+    if(id=="bus3"||id=="bus3_mix")return "Bus 3 Mix";
+    if(id=="lf")return "Low Frequency Decay";
+    if(id=="hf_damp"||id=="damp")return "High Frequency Damping";
+    if(id=="predelay")return "Pre-Delay";
+    if(id=="delay_l"||id=="dly_time_l"||id=="ddl_time_l_ms")return "Delay Time Left";
+    if(id=="delay_r"||id=="dly_time_r"||id=="ddl_time_r_ms")return "Delay Time Right";
+    if(id=="dist_in")return "Distortion Input Gain";
+    if(id=="dist_out")return "Distortion Output Gain";
+    if(id=="comp")return "Compressor Threshold";
+    if(id=="phase_fb")return "Phaser Feedback";
+    if(id=="det_amt")return "Detune Amount";
+    if(id=="det_rate")return "Detune Rate";
     // Expand stable semantic IDs without guessing display units.
     std::string out;
     bool first=true;
