@@ -1,0 +1,108 @@
+{
+  "source_commit": "57de715755e1dc6b8bad1d07560e997242dbe5d5",
+  "runner_commit": "b9fa36048e52b8de642c34362542c8f77b22c16f",
+  "firmware_sha256": {
+    "asr-648c-lo-1.5b.bin": "94312f142db5b307bf31fbcc9b46e54197460f691596465d24870aa579a892fc",
+    "asr-65e0-hi-1.5b.bin": "d3f4863d74b44e85de69432e1618dc9b1df7dcdefe7c79f81af2b7990e0e16eb",
+    "os353.img": "335838dcf96dcec6e7fc2db4d671e2ac5075976999762beef74f472b439a98e9"
+  },
+  "rom": 13,
+  "variation": 2,
+  "question": "For Jerry's Patch, Wah Center display 56 and Wah Range displays -54, -55, -56, -60 and -99, verify the original descriptor operands, callback floor on GPR 0x91, original OS audio tail, and the V0.2 coupled encoder.",
+  "limitations": "Execution used OpenASR with the original OS/ROM set, not physical ASR-10 silicon. One 440 Hz, 0.03 full-scale, one-second serial input burst was applied to SER0/BUS1 at each setting, followed by eight seconds of silence; SER1/SER2/SER3 inputs were disabled. This establishes the tested configuration's decay behavior, not every possible excitation. V0.2 was compared by evaluating the checked-in source encoder and controller call path; no production plug-in was compiled or rendered. The DSP PC 0x36/0x37 consumer was not traced in this probe. Raw WAV and complete runner logs remain local.",
+  "reproduction": "Use ROM13 variation 2 (LCD VAR=2 JERRYS PATCH); preserve its factory controls and set Wah Center=56. From Wah Range +99, step down to -54, then -55, -56, -60 and -99, waiting for the displayed value after each step. OpenASR output was rendered at 44.1 kHz with DSP rate 29761.895 Hz. Route SER0 from OTTO channel 0 with ASR_ROUTE=0,-1,-1,-1,0 and direct_mask=0; inject the timed test bursts at SER0 using ASR_SERIAL_TONE_SEQUENCE at 56, 66, 76, 86 and 96 seconds. Capture 108 seconds. Local raw capture: /home/gamer/research/private-results/rom13-wah-range-v02-20261203/rom13_jerrys_patch_center56_wah_range_final.wav (SHA-256 70202b25d403f74f79f9e42c7a3490c434bab2b8a7646aaca9444106b183d9f4); complete log is in the same private directory (SHA-256 7beaf8dbc4de6f2e88085e809b055359b21738b67f1c8c728bbaa40783a0dbd5). The local runner was based on b9fa36048e52b8de642c34362542c8f77b22c16f, with ROM13-only callback logging and timed serial-tone test hooks; modified source hashes are recorded in this report.",
+  "runner_local_overrides": {
+    "src/cli.cpp_sha256": "765f5480e600cf172f7db5e34235f752febc79d382ab32208e91249a928a0d42",
+    "src/asr10.cpp_sha256": "a4b394e50a392999a7adc65ec2f4c145bc1c429fc4291ecdfd963b48b5e3b5c0",
+    "asr10-cli_sha256": "e60365d2d1131a1833329fd194ee49c70124c65c2aa1e498dc00fbf6a9c772eb"
+  },
+  "prior_evidence": {
+    "commit": "9255d093ae37466f7e5de3f5aa6b961a4cc30e53",
+    "path": "research/evidence/cpu-continuous-processing-rom11-13.json",
+    "relevant_callback": "ROM13 callback 0x02B870; descriptor A5+6/A5+7; 357-frame cadence"
+  },
+  "routing_evidence": {
+    "commit": "9255d093ae37466f7e5de3f5aa6b961a4cc30e53",
+    "path": "research/evidence/rom13/routing.json",
+    "serial_bus_mapping": {"SER0": "BUS1 input", "SER1": "stereo output", "SER2": "BUS2 input disabled in this capture", "SER3": "BUS3 input disabled in this capture"}
+  },
+  "display_conversion_evidence": {
+    "commit": "ca85a2bb8c7a89874f1e26576e5d321ac49b6ee7",
+    "path": "include/trollfx/original_parameter_conversion.hpp:11-20",
+    "original_table_address": "0xFFF825A9",
+    "raw_magnitude_indices": {"center_56": 72, "range_minus_54": 69, "range_minus_55": 71, "range_minus_56": 72, "range_minus_60": 77, "range_minus_99": 127}
+  },
+  "observations": {
+    "initialization": {
+      "status": "observed",
+      "detail": "Variation 2 was selected as VAR=2 JERRYS PATCH. Factory descriptor before edits had A5=0x002B90E, A5+6=0x00 (raw center 0) and A5+7=0x7F (raw range +127). Factory display showed Wah Center=0 and Wah Range=+99. Only Center and Range were edited.",
+      "evidence_ref": "final-run.log local; callback lines before center edit"
+    },
+    "raw_operands": {
+      "status": "observed",
+      "detail": "Callback entry 0x02B870, A1=0x002B600, variation selector 1, A5=0x002B90E. A5+6 remained 0x48 (unsigned 72) at Center display 56. A5+7 was signed -69, -71, -72, -77 and -127 for Range displays -54, -55, -56, -60 and -99, respectively. The additionally sampled A5+10/A5+11 bytes remained 0x05/0x00.",
+      "evidence_ref": "final-run.log ROM13_WAH_OPERAND entries; final-run WAV capture settings confirmed by panel sequence records"
+    },
+    "arithmetic": {
+      "status": "derived",
+      "detail": "The recovered callback formula retains its modulated pre-floor term: target=max(clamp_s8(floor(K*M/32768)+B),-F), where F=u8(A5+6) and B=s8(A5+7). At these negative-range settings, the settled callback outputs equal max(B,-F): -69, -71, -72, -72 and -72, encoded as signed byte << 16. Thus the callback bounds its output at -72 for -56 and below. The panel edit handler first writes the selected raw Range to GPR 0x91; when this is below -72, the next callback corrects it.",
+      "evidence_ref": "final-run.log descriptor operands and ESPHOST GPR 0x91 writes; prior callback derivation pinned at 9255d093ae37466f7e5de3f5aa6b961a4cc30e53"
+    },
+    "retained_state": {
+      "status": "observed",
+      "detail": "After each edit's first callback correction, A5+6/A5+7 remained at the selected raw bytes and the settled GPR 0x91 value remained fixed during the audio dwell. No drift or reinitialization was observed. At floor-crossing edits, the editor's direct write preceded the corrective callback write.",
+      "evidence_ref": "final-run.log ROM13_WAH_OPERAND and ESPHOST records"
+    },
+    "timing": {
+      "status": "observed",
+      "detail": "Callback cadence matched the prior 357-frame median (measured 357-frame median over 1009 steady callbacks at -99). At 29761.895 DSP frames/s this is about 12.00 ms. For -60, the editor wrote raw -77 at frame 2655952 and the callback corrected to -72 at frame 2656096, a 144-frame / 4.84 ms gap. For -99, raw -127 was written at frame 2977899 and corrected to -72 at frame 2978127, a 228-frame / 7.66 ms gap.",
+      "evidence_ref": "final-run.log callback cycle/frame fields and ESPHOST GPR 0x91 events; cadence source commit 9255d093ae37466f7e5de3f5aa6b961a4cc30e53"
+    },
+    "ordered_dsp_writes": {
+      "status": "observed",
+      "detail": "Center editing completed with GPR 0x90 <- 0x480000 at frame 1646980. Settled callback GPR 0x91 writes: -54 => 0xBB0000 (event 18772, frame 1752756); -55 => 0xB90000 (19628, frame 2058265); -56 => 0xB80000 (20463, frame 2356268); -60 => 0xB80000 (21306, frame 2656096); -99 => 0xB80000 (22246, frame 2978127). At the two below-floor edits, the panel handler first wrote raw GPR 0x91: -77 => 0xB30000 at frame 2655952, followed by the callback floor write 144 frames later; -127 => 0x810000 at frame 2977899, followed by the callback floor write 228 frames later. Host writes used PC 0xFFF97792.",
+      "evidence_ref": "final-run.log matching ESPHOST events and ROM13_WAH_OPERAND rows"
+    },
+    "dsp_consumption": {
+      "status": "unavailable",
+      "detail": "This targeted reproduction did not trace the first DSP instruction consuming GPR 0x90 or 0x91; the requested descriptor, callback output and audio behavior were independently observed.",
+      "evidence_ref": "not captured in this probe"
+    }
+  },
+  "captured_settings": [
+    {"callback_id": 558, "callback_entry_frame": 1752754, "wah_center_display": 56, "wah_center_raw": 72, "wah_range_display": -54, "wah_range_raw": -69, "effective_gpr91_signed": -69, "gpr90": "0x480000", "gpr91": "0xBB0000", "first_write_frame": 1752756},
+    {"callback_id": 1413, "callback_entry_frame": 2058264, "wah_center_display": 56, "wah_center_raw": 72, "wah_range_display": -55, "wah_range_raw": -71, "effective_gpr91_signed": -71, "gpr90": "0x480000", "gpr91": "0xB90000", "first_write_frame": 2058265},
+    {"callback_id": 2247, "callback_entry_frame": 2356267, "wah_center_display": 56, "wah_center_raw": 72, "wah_range_display": -56, "wah_range_raw": -72, "effective_gpr91_signed": -72, "gpr90": "0x480000", "gpr91": "0xB80000", "first_write_frame": 2356268},
+    {"callback_id": 3086, "callback_entry_frame": 2656094, "wah_center_display": 56, "wah_center_raw": 72, "wah_range_display": -60, "wah_range_raw": -77, "effective_gpr91_signed": -72, "gpr90": "0x480000", "gpr91_editor_transient": "0xB30000", "gpr91": "0xB80000", "first_write_frame": 2655952, "corrective_callback_frame": 2656096},
+    {"callback_id": 3987, "callback_entry_frame": 2978126, "wah_center_display": 56, "wah_center_raw": 72, "wah_range_display": -99, "wah_range_raw": -127, "effective_gpr91_signed": -72, "gpr90": "0x480000", "gpr91_editor_transient": "0x810000", "gpr91": "0xB80000", "first_write_frame": 2977899, "corrective_callback_frame": 2978127}
+  ],
+  "audio": {
+    "input": "one-second 440 Hz sine, 0.03 full-scale peak, mono duplicated to stereo at SER0/BUS1; all other ESP serial inputs disabled",
+    "audio_output": "SER1 stereo output; 44.1 kHz PCM16; 29.761895 kHz DSP frames",
+    "measurements": [
+      {"wah_range": -54, "tone_rms": 0.007693614, "tone_peak": 0.012268066, "tail_1s_rms": 0.000847834, "tail_2_to_4s_rms": 0.000020927, "tail_4_to_8s_rms": 0.000006471, "tail_7_to_8s_rms": 0.000006470},
+      {"wah_range": -55, "tone_rms": 0.007696281, "tone_peak": 0.012298584, "tail_1s_rms": 0.000848066, "tail_2_to_4s_rms": 0.000021073, "tail_4_to_8s_rms": 0.000006286, "tail_7_to_8s_rms": 0.000006293},
+      {"wah_range": -56, "tone_rms": 0.007697925, "tone_peak": 0.012268066, "tail_1s_rms": 0.000848183, "tail_2_to_4s_rms": 0.000021004, "tail_4_to_8s_rms": 0.000006284, "tail_7_to_8s_rms": 0.000006264},
+      {"wah_range": -60, "tone_rms": 0.007697657, "tone_peak": 0.012268066, "tail_1s_rms": 0.000848323, "tail_2_to_4s_rms": 0.000021126, "tail_4_to_8s_rms": 0.000006615, "tail_7_to_8s_rms": 0.000006633},
+      {"wah_range": -99, "tone_rms": 0.007697727, "tone_peak": 0.012298584, "tail_1s_rms": 0.000848075, "tail_2_to_4s_rms": 0.000020729, "tail_4_to_8s_rms": 0.000004641, "tail_7_to_8s_rms": 0.000004622}
+    ],
+    "finding": "No self-sustaining resonance was observed at these five settings. After the excitation ended, the output tail decayed by more than two orders of magnitude within two seconds and returned to the roughly 4.6e-6 to 6.6e-6 RMS silence floor by four seconds; it did not grow or persist during the remaining tail.",
+    "raw_capture_local_only": true
+  },
+  "v02_encoder_comparison": {
+    "candidate_source_commit": "57de715755e1dc6b8bad1d07560e997242dbe5d5",
+    "candidate_source": "include/trollfx/pc_batch06_handlers.hpp:633-642,656-657; src/factory_program_controller.cpp:248-258",
+    "candidate_input_behavior": "The controller passes target display integers directly to the coupled encoder. The encoder treats those integers as raw signed bytes and does not convert them through original_parameter::kDisplay first.",
+    "candidate_predicted_writes": [
+      {"wah_center_display": 56, "wah_range_display": -54, "gpr90": "0x380000", "gpr91": "0xCA0000"},
+      {"wah_center_display": 56, "wah_range_display": -55, "gpr90": "0x380000", "gpr91": "0xC90000"},
+      {"wah_center_display": 56, "wah_range_display": -56, "gpr90": "0x380000", "gpr91": "0xC80000"},
+      {"wah_center_display": 56, "wah_range_display": -60, "gpr90": "0x380000", "gpr91": "0xC80000"},
+      {"wah_center_display": 56, "wah_range_display": -99, "gpr90": "0x380000", "gpr91": "0xC80000"}
+    ],
+    "original_to_candidate_delta": "V0.2 currently writes GPR90 as display 56 (0x38) rather than captured raw center 72 (0x48). It writes GPR91 from the unconverted display range and a display-domain floor, rather than converting the selected displays to signed raw values and bounding those by -72. The raw display table gives Center 56 -> +72; Range -54/-55/-56/-60/-99 -> -69/-71/-72/-77/-127. The original panel handler can briefly write an unbounded raw negative range before its next callback correction; V0.2's coupled write is immediate. Candidate comparison is numerical/source-derived only; no production plug-in build or audio render was made.",
+    "integration_direction": "Convert the displayed paired values to retained original signed raw parameter values before applying max(raw_range, -raw_center); preserve full UI ranges and direction-dependent duplicate raw aliases. If reproducing instruction timing, preserve the panel raw write followed by the 357-frame callback correction. Do not change the shared DSP core."
+  },
+  "audio_capture_sha256": "70202b25d403f74f79f9e42c7a3490c434bab2b8a7646aaca9444106b183d9f4",
+  "runner_log_sha256": "7beaf8dbc4de6f2e88085e809b055359b21738b67f1c8c728bbaa40783a0dbd5"
+}
