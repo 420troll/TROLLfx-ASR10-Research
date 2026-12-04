@@ -13,6 +13,13 @@ inline constexpr std::array<std::string_view,5> ids37{{"width","center","phase_f
 inline constexpr std::array<std::array<int,5>,4> raw37{{{{101,-27,107,103,31}},{{80,-21,102,127,18}},{{17,96,65,127,0}},{{88,4,116,100,6}}}};
 constexpr bool lookup(unsigned slot,std::size_t variation,std::string_view id,int& out) noexcept {
     if(variation>=4)return false;
+    if((slot==39||slot==40||slot==41)&&(id=="fine1"||id=="fine2")){
+        constexpr int pitch[3][4][2]={{{-7,5},{-15,-5},{4,4},{-21,0}},{{0,0},{0,1},{18,52},{4,13}},{{-14,13},{-21,9},{-21,13},{127,-127}}};
+        out=pitch[slot-39][variation][id=="fine2"];return true;
+    }
+    if((slot==4||slot==5)&&variation==0){
+        if(id=="bus1"){out=32;return true;}if(id=="feedback"){out=24;return true;}
+    }
     if(slot==7) { for(std::size_t i=0;i<ids7.size();++i) if(ids7[i]==id){out=raw7[variation][i];return true;} }
     if(slot==8) { for(std::size_t i=0;i<ids8.size();++i) if(ids8[i]==id){out=raw8[variation][i];return true;} }
     if(slot==9){
