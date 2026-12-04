@@ -626,6 +626,21 @@ inline bool encode_wah_range(int v,Write* w,std::size_t cap,std::size_t& n) noex
     if(v==50){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x91,0x400000u};n=1;return true;}
     return scalar<0x91,-99,99,65536,true>(v,w,cap,n);
 }
+// ROM13 only: neutral-source callback floor from original OS evidence 9255d09.
+ // Provisional binding: A5+6 floor magnitude is the raw Wah Center.
+ // Down Time factory vector and AR12 listening threshold support this binding;
+ // edited descriptor capture is still required. Do not restrict the UI range.
+inline bool raw_range_with_center(int range,int center,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(range,w,cap,n,1,-127,127)||center<0||center>127)return false;
+    w[0]={0x91,original_parameter::shifted_byte(std::max(range,-center))};n=1;return true;
+}
+inline bool raw_center_with_range(int center,int range,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!domain(center,w,cap,n,2,0,127)||range< -127||range>127)return false;
+    w[0]={0x90,original_parameter::shifted_byte(center)};
+    std::size_t k=0;
+    if(!raw_range_with_center(range,center,w+1,cap-1,k))return false;
+    n=1+k;return true;
+}
 inline bool encode_feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==1){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x86,0x002000u};n=1;return true;}
     if(v==0){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x86,0x000000u};n=1;return true;}
@@ -638,8 +653,8 @@ inline constexpr std::array<FactoryMappedParameter,9> kMappings{{
     {"comp","Comp Thrs","",0,99,84,nullptr,0,&encode_comp},
     {"dist_in","Dist In","",0,99,87,nullptr,0,&encode_dist_in},
     {"dist_out","Dist Out","",0,99,31,nullptr,0,&encode_dist_out},
-    {"wah_center","Wah Center","",0,99,0,nullptr,0,&encode_wah_center},
-    {"wah_range","Wah Range","",-99,99,50,nullptr,0,&encode_wah_range},
+    {"wah_center","Wah Center","",0,99,0,nullptr,0,nullptr,nullptr,&raw_center_with_range,"wah_range",true,0},
+    {"wah_range","Wah Range","",-99,99,50,nullptr,0,nullptr,nullptr,&raw_range_with_center,"wah_center",true,64},
     {"feedback","System FB","",-99,99,0,nullptr,0,&encode_feedback}
 }};
 inline constexpr std::array<const char*,4> kVariationNames{{"SUMPN FOR NUTHIN","JERRYS PATCH","DOWN TIME","MUTRON LIVES"}};
