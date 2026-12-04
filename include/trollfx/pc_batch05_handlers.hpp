@@ -3,6 +3,7 @@
 // provisional except where directly recovered and validated. Captured anchors
 // override candidate formulas. No host rotary state machine implemented yet.
 #pragma once
+#include "trollfx/original_pitch.hpp"
 #include "trollfx/verified_calculations.hpp"
 #include "trollfx/pc_batch04_handlers.hpp"
 namespace trollfx::es5510::batch05 {
@@ -394,16 +395,12 @@ inline bool encode_bus2(int v,Write* w,std::size_t cap,std::size_t& n) noexcept 
     return batch01::busmix<0x7a,0x7b>(v,w,cap,n);
 }
 inline bool encode_semi1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==1&&peer==-5){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x60,0x072f94u};n=1;return true;}
-    if(v==0&&peer==-5){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x60,0xff9b75u};n=1;return true;}
-    if(v==0&&peer==-4){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x60,0xffa9d2u};n=1;return true;}
-    return pitch_candidate<0x60,false>(v,peer,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(39,v,peer,word))return false;
+    w[0]={0x60,word};n=1;return true;
 }
 inline bool encode_fine1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==-5&&peer==1){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x60,0x072f94u};n=1;return true;}
-    if(v==-5&&peer==0){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x60,0xff9b75u};n=1;return true;}
-    if(v==-4&&peer==0){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x60,0xffa9d2u};n=1;return true;}
-    return pitch_candidate<0x60,false>(peer,v,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(39,peer,v,word))return false;
+    w[0]={0x60,word};n=1;return true;
 }
 inline bool encode_vol1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==99&&peer==-98){if(!domain(v,w,cap,n,2,0,99))return false;w[0]={0x71,0x7ffb00u};w[1]={0x73,0x0194fcu};n=2;return true;}
@@ -416,14 +413,12 @@ inline bool encode_pan1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) 
     return voice_pan<0x71,0x73>(v,peer,w,cap,n);
 }
 inline bool encode_semi2(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==1&&peer==4){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x63,0x07eaa5u};n=1;return true;}
-    if(v==0&&peer==5){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x63,0x006a6cu};n=1;return true;}
-    return pitch_candidate<0x63,false>(v,peer,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(39,v,peer,word))return false;
+    w[0]={0x63,word};n=1;return true;
 }
 inline bool encode_fine2(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==4&&peer==1){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x63,0x07eaa5u};n=1;return true;}
-    if(v==5&&peer==0){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x63,0x006a6cu};n=1;return true;}
-    return pitch_candidate<0x63,false>(peer,v,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(39,peer,v,word))return false;
+    w[0]={0x63,word};n=1;return true;
 }
 inline bool encode_vol2(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
     return voice_pan<0x74,0x72>(peer,v,w,cap,n);
@@ -450,11 +445,11 @@ inline constexpr std::array<FactoryMappedParameter,13> kMappings{{
     {"bus1","B1 Mix","",0,99,40,nullptr,0,&encode_bus1},
     {"bus2","B2 Mix","",0,99,99,nullptr,0,&encode_bus2},
     {"semi1","V1 Semi","st",-12,12,0,nullptr,0,nullptr,nullptr,&encode_semi1,"fine1"},
-    {"fine1","V1 Fine","",-99,99,-5,nullptr,0,nullptr,nullptr,&encode_fine1,"semi1"},
+    {"fine1","V1 Fine","",-99,99,-5,nullptr,0,nullptr,nullptr,&encode_fine1,"semi1",true,-7},
     {"vol1","V1 Vol","",0,99,99,nullptr,0,nullptr,nullptr,&encode_vol1,"pan1"},
     {"pan1","V1 Pan","",-99,99,-99,nullptr,0,nullptr,nullptr,&encode_pan1,"vol1"},
     {"semi2","V2 Semi","st",-12,12,0,nullptr,0,nullptr,nullptr,&encode_semi2,"fine2"},
-    {"fine2","V2 Fine","",-99,99,4,nullptr,0,nullptr,nullptr,&encode_fine2,"semi2"},
+    {"fine2","V2 Fine","",-99,99,4,nullptr,0,nullptr,nullptr,&encode_fine2,"semi2",true,5},
     {"vol2","V2 Vol","",0,99,99,nullptr,0,nullptr,nullptr,&encode_vol2,"pan2"},
     {"pan2","V2 Pan","",-99,99,99,nullptr,0,nullptr,nullptr,&encode_pan2,"vol2"},
     {"quality","Quality","",0,1,0,nullptr,0,&encode_quality},
@@ -484,16 +479,12 @@ inline bool encode_bus2(int v,Write* w,std::size_t cap,std::size_t& n) noexcept 
     return batch01::busmix<0x7a,0x7b>(v,w,cap,n);
 }
 inline bool encode_semi1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==9&&peer==0){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x90,0xfff3e4u};n=1;return true;}
-    if(v==8&&peer==0){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x90,0xfff592u};n=1;return true;}
-    if(v==8&&peer==1){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x90,0xfff58fu};n=1;return true;}
-    return pitch_candidate<0x90,true>(v,peer,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(40,v,peer,word))return false;
+    w[0]={0x90,word};n=1;return true;
 }
 inline bool encode_fine1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==0&&peer==9){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x90,0xfff3e4u};n=1;return true;}
-    if(v==0&&peer==8){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x90,0xfff592u};n=1;return true;}
-    if(v==1&&peer==8){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x90,0xfff58fu};n=1;return true;}
-    return pitch_candidate<0x90,true>(peer,v,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(40,peer,v,word))return false;
+    w[0]={0x90,word};n=1;return true;
 }
 inline bool encode_vol1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==99&&peer==1){if(!domain(v,w,cap,n,2,0,99))return false;w[0]={0x0b,0x59f14cu};w[1]={0x0d,0x5b1049u};n=2;return true;}
@@ -506,16 +497,12 @@ inline bool encode_pan1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) 
     return voice_pan<0x0b,0x0d>(v,peer,w,cap,n);
 }
 inline bool encode_semi2(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==-7&&peer==0){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x91,0x0005e8u};n=1;return true;}
-    if(v==-8&&peer==0){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x91,0x000693u};n=1;return true;}
-    if(v==-8&&peer==1){if(!domain(v,w,cap,n,1,-12,12))return false;w[0]={0x91,0x000692u};n=1;return true;}
-    return pitch_candidate<0x91,true>(v,peer,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(40,v,peer,word))return false;
+    w[0]={0x91,word};n=1;return true;
 }
 inline bool encode_fine2(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==0&&peer==-7){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x91,0x0005e8u};n=1;return true;}
-    if(v==0&&peer==-8){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x91,0x000693u};n=1;return true;}
-    if(v==1&&peer==-8){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x91,0x000692u};n=1;return true;}
-    return pitch_candidate<0x91,true>(peer,v,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(40,peer,v,word))return false;
+    w[0]={0x91,word};n=1;return true;
 }
 inline bool encode_vol2(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==99&&peer==1){if(!domain(v,w,cap,n,2,0,99))return false;w[0]={0x0c,0x59f14cu};w[1]={0x0e,0x5b1049u};n=2;return true;}
@@ -556,11 +543,11 @@ inline constexpr std::array<FactoryMappedParameter,15> kMappings{{
     {"bus1","B1 Mix","",0,99,73,nullptr,0,&encode_bus1},
     {"bus2","B2 Mix","",0,99,73,nullptr,0,&encode_bus2},
     {"semi1","V1 Semi","st",-12,12,8,nullptr,0,nullptr,nullptr,&encode_semi1,"fine1"},
-    {"fine1","V1 Fine","",-99,99,0,nullptr,0,nullptr,nullptr,&encode_fine1,"semi1"},
+    {"fine1","V1 Fine","",-99,99,0,nullptr,0,nullptr,nullptr,&encode_fine1,"semi1",true,0},
     {"vol1","V1 Vol","",0,99,99,nullptr,0,nullptr,nullptr,&encode_vol1,"pan1"},
     {"pan1","V1 Pan","",-99,99,0,nullptr,0,nullptr,nullptr,&encode_pan1,"vol1"},
     {"semi2","V2 Semi","st",-12,12,-8,nullptr,0,nullptr,nullptr,&encode_semi2,"fine2"},
-    {"fine2","V2 Fine","",-99,99,0,nullptr,0,nullptr,nullptr,&encode_fine2,"semi2"},
+    {"fine2","V2 Fine","",-99,99,0,nullptr,0,nullptr,nullptr,&encode_fine2,"semi2",true,0},
     {"vol2","V2 Vol","",0,99,99,nullptr,0,nullptr,nullptr,&encode_vol2,"pan2"},
     {"pan2","V2 Pan","",-99,99,0,nullptr,0,nullptr,nullptr,&encode_pan2,"vol2"},
     {"dry_ddl","Dry to DDL","",0,99,21,nullptr,0,&encode_dry_ddl},
@@ -594,9 +581,8 @@ inline bool encode_bus2(int v,Write* w,std::size_t cap,std::size_t& n) noexcept 
     return batch01::busmix<0x7a,0x7b>(v,w,cap,n);
 }
 inline bool encode_fine1(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==-10){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x60,0xff4547u};n=1;return true;}
-    if(v==-11){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x60,0xff36eau};n=1;return true;}
-    return fast_fine_1(v,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(41,0,v,word))return false;
+    w[0]={0x60,word};n=1;return true;
 }
 inline bool encode_vol1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==99&&peer==-98){if(!domain(v,w,cap,n,2,0,99))return false;w[0]={0x71,0x7ffb00u};w[1]={0x73,0x0194fcu};n=2;return true;}
@@ -609,9 +595,8 @@ inline bool encode_pan1(int v,int peer,Write* w,std::size_t cap,std::size_t& n) 
     return voice_pan<0x71,0x73>(v,peer,w,cap,n);
 }
 inline bool encode_fine2(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==11){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x63,0x00d4d8u};n=1;return true;}
-    if(v==10){if(!domain(v,w,cap,n,1,-99,99))return false;w[0]={0x63,0x00c5a4u};n=1;return true;}
-    return fast_fine_2(v,w,cap,n);
+    std::uint32_t word=0;n=0;if(!w||cap<1||!original_pitch::encode(41,0,v,word))return false;
+    w[0]={0x63,word};n=1;return true;
 }
 inline bool encode_vol2(int v,int peer,Write* w,std::size_t cap,std::size_t& n) noexcept {
     return voice_pan<0x74,0x72>(peer,v,w,cap,n);
@@ -632,10 +617,10 @@ inline bool encode_width(int v,Write* w,std::size_t cap,std::size_t& n) noexcept
 inline constexpr std::array<FactoryMappedParameter,10> kMappings{{
     {"bus1","B1 Mix","",0,99,50,nullptr,0,&encode_bus1},
     {"bus2","B2 Mix","",0,99,70,nullptr,0,&encode_bus2},
-    {"fine1","V1 Fine","",-99,99,-11,nullptr,0,&encode_fine1},
+    {"fine1","V1 Fine","",-99,99,-11,nullptr,0,&encode_fine1,nullptr,nullptr,{},true,-14},
     {"vol1","V1 Vol","",0,99,99,nullptr,0,nullptr,nullptr,&encode_vol1,"pan1"},
     {"pan1","V1 Pan","",-99,99,-99,nullptr,0,nullptr,nullptr,&encode_pan1,"vol1"},
-    {"fine2","V2 Fine","",-99,99,10,nullptr,0,&encode_fine2},
+    {"fine2","V2 Fine","",-99,99,10,nullptr,0,&encode_fine2,nullptr,nullptr,{},true,13},
     {"vol2","V2 Vol","",0,99,99,nullptr,0,nullptr,nullptr,&encode_vol2,"pan2"},
     {"pan2","V2 Pan","",-99,99,99,nullptr,0,nullptr,nullptr,&encode_pan2,"vol2"},
     {"rate","Rate","",0,99,0,nullptr,0,&encode_rate},
