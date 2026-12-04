@@ -1,0 +1,328 @@
+{
+  "schema": "independent-rom04-05-raw-audit-v1",
+  "evidence_commit": "9255d093ae37466f7e5de3f5aa6b961a4cc30e53",
+  "production_commit": "3ab5cd4f90349afba0362b5b5e5961a04d53cb68",
+  "source_files": [
+    "research/evidence/rom04/control-transactions.json",
+    "research/evidence/rom05/control-transactions.json",
+    "research/evidence/rom04/variations.json",
+    "research/evidence/rom05/variations.json",
+    "research/evidence/rom07-08-bus-mix-coefficients.json"
+  ],
+  "method": "Invert observed committed/requested words using existing production raw/display table and mix table B; compare final relevant requests in original OS transaction windows. No new emulator execution. Shared table check uses ROM07/08 observed directional pairs only.",
+  "rows": [
+    {
+      "slot": 4,
+      "transaction": 1,
+      "bus": 1,
+      "control": "mix",
+      "display": 26,
+      "words": [
+        "0x370000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "transaction": 2,
+      "bus": 1,
+      "control": "mix",
+      "display": 25,
+      "words": [
+        "0x350000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "transaction": 3,
+      "bus": 1,
+      "control": "feedback",
+      "display": 20,
+      "words": [
+        "0xe5e5e6"
+      ],
+      "raw_candidates": [
+        26
+      ],
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "transaction": 4,
+      "bus": 1,
+      "control": "feedback",
+      "display": 19,
+      "words": [
+        "0xe6e6e7"
+      ],
+      "raw_candidates": [
+        25
+      ],
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "transaction": 9,
+      "bus": 2,
+      "control": "mix",
+      "display": 24,
+      "words": [
+        "0x338000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        31
+      ],
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "transaction": 10,
+      "bus": 2,
+      "control": "mix",
+      "display": 23,
+      "words": [
+        "0x320000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "transaction": 11,
+      "bus": 2,
+      "control": "feedback",
+      "display": 26,
+      "words": [
+        "0xdededf"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "pass": true
+    },
+    {
+      "slot": 4,
+      "transaction": 12,
+      "bus": 2,
+      "control": "feedback",
+      "display": 25,
+      "words": [
+        "0xdfdfe0"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 1,
+      "bus": 1,
+      "control": "mix",
+      "display": 26,
+      "words": [
+        "0x370000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 2,
+      "bus": 1,
+      "control": "mix",
+      "display": 25,
+      "words": [
+        "0x350000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 3,
+      "bus": 1,
+      "control": "feedback",
+      "display": 20,
+      "words": [
+        "0xe5e5e6"
+      ],
+      "raw_candidates": [
+        26
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 4,
+      "bus": 1,
+      "control": "feedback",
+      "display": 19,
+      "words": [
+        "0xe6e6e7"
+      ],
+      "raw_candidates": [
+        25
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 9,
+      "bus": 2,
+      "control": "mix",
+      "display": 24,
+      "words": [
+        "0x338000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        31
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 10,
+      "bus": 2,
+      "control": "mix",
+      "display": 23,
+      "words": [
+        "0x320000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 11,
+      "bus": 2,
+      "control": "feedback",
+      "display": 26,
+      "words": [
+        "0xdededf"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "pass": true
+    },
+    {
+      "slot": 5,
+      "transaction": 12,
+      "bus": 2,
+      "control": "feedback",
+      "display": 25,
+      "words": [
+        "0xdfdfe0"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "pass": true
+    }
+  ],
+  "seeds": [
+    {
+      "slot": 4,
+      "bus": 1,
+      "mix_display": 25,
+      "feedback_display": 19,
+      "words": [
+        "0x350000",
+        "0x7fff00",
+        "0xe7e7e8"
+      ],
+      "mix_raw": [
+        32
+      ],
+      "feedback_raw": [
+        24
+      ]
+    },
+    {
+      "slot": 4,
+      "bus": 2,
+      "mix_display": 23,
+      "feedback_display": 25,
+      "words": [
+        "0x320000",
+        "0x7fff00",
+        "0xdfdfe0"
+      ],
+      "mix_raw": [
+        30
+      ],
+      "feedback_raw": [
+        32
+      ]
+    },
+    {
+      "slot": 5,
+      "bus": 1,
+      "mix_display": 25,
+      "feedback_display": 19,
+      "words": [
+        "0x350000",
+        "0x7fff00",
+        "0xe7e7e8"
+      ],
+      "mix_raw": [
+        32
+      ],
+      "feedback_raw": [
+        24
+      ]
+    },
+    {
+      "slot": 5,
+      "bus": 2,
+      "mix_display": 23,
+      "feedback_display": 25,
+      "words": [
+        "0x320000",
+        "0x7fff00",
+        "0xdfdfe0"
+      ],
+      "mix_raw": [
+        30
+      ],
+      "feedback_raw": [
+        32
+      ]
+    }
+  ],
+  "shared_table_check": {
+    "total": 198,
+    "pass": 198,
+    "failures": []
+  },
+  "limitations": [
+    "Only variation 1 observed transactions establish raw seeds.",
+    "Other variation raw aliases and full ROM05 domain remain unverified.",
+    "No changes to long-delay-only routing; short-delay controls require separate test.",
+    "No silicon or audio parity claim."
+  ]
+}
