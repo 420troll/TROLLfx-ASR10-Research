@@ -17,9 +17,9 @@ class WindowsView final: public Steinberg::CPluginView {
     using ID=Steinberg::Vst::ParamID;
     using Rect=Steinberg::ViewRect;
     using Result=Steinberg::tresult;
-    static constexpr COLORREF bg=RGB(23,27,30),panel=RGB(34,40,44),
-        light=RGB(226,232,230),muted=RGB(157,173,169),accent=RGB(130,212,159),
-        rail=RGB(60,74,72),display=RGB(14,29,24);
+    static constexpr COLORREF bg=RGB(23,29,37),panel=RGB(39,48,60),
+        light=RGB(226,232,230),muted=RGB(157,173,169),accent=RGB(131,226,202),
+        rail=RGB(70,83,96),display=RGB(12,30,32);
 public:
     explicit WindowsView(Controller& owner):owner_(owner) {
         owner_.addRef();
@@ -58,7 +58,9 @@ public:
 private:
     static RECT box(int x,int y,int w,int h){return RECT{x,y,x+w,y+h};}
     static bool hit(POINT p,RECT r){return p.x>=r.left&&p.x<r.right&&p.y>=r.top&&p.y<r.bottom;}
-    static RECT tile(unsigned i){return box(16+194*int(i%4),128+100*int(i/4),186,90);}
+    static RECT tile(unsigned i){return box(16+194*int(i%4),218+100*int(i/4),186,90);}
+    static RECT busTile(unsigned i){return box(16+260*int(i),112,252,80);}
+    static COLORREF busColor(unsigned i){return i==0?RGB(121,173,207):i==1?RGB(131,197,175):RGB(199,177,141);}
     static std::wstring wide(std::string_view s){return std::wstring(s.begin(),s.end());}
     static void fill(HDC dc,RECT r,COLORREF color){
         HBRUSH b=CreateSolidBrush(color);FillRect(dc,&r,b);DeleteObject(b);
@@ -111,11 +113,23 @@ private:
         const int x=int(filled.right);
         fill(dc,box(x-3,r.top-4,6,r.bottom-r.top+8),light);
     }
+    void knob(HDC dc,int x,int y,double n,COLORREF color){
+        HBRUSH b=CreateSolidBrush(RGB(24,31,40));
+        HPEN pen=CreatePen(PS_SOLID,2,rail);
+        auto oldB=SelectObject(dc,b);auto oldP=SelectObject(dc,pen);
+        Ellipse(dc,x-22,y-22,x+22,y+22);
+        SelectObject(dc,oldP);DeleteObject(pen);
+        const double a=(std::clamp(n,0.0,1.0)*270.0-135.0)*3.141592653589793/180.0;
+        pen=CreatePen(PS_SOLID,3,color);oldP=SelectObject(dc,pen);
+        MoveToEx(dc,x+int(10*std::sin(a)),y-int(10*std::cos(a)),nullptr);
+        LineTo(dc,x+int(19*std::sin(a)),y-int(19*std::cos(a)));
+        SelectObject(dc,oldP);SelectObject(dc,oldB);DeleteObject(pen);DeleteObject(b);
+    }
     void draw(HDC dc) {
         auto p=visible();const auto& d=*p.definition;
         fill(dc,box(0,0,kWidth,kHeight),bg);
-        text(dc,box(16,5,480,28),L"TROLLfx  ASR-10",light,22,true);
-        text(dc,box(540,5,244,28),L"ES5510  /  FX UNIT",muted,13,true,DT_RIGHT);
+        text(dc,box(16,5,480,28),L"TROLLfx  ARR-50",light,22,true);
+        text(dc,box(540,5,244,28),L"ES5510  /  50 PROGRAMS",muted,13,true,DT_RIGHT);
         fill(dc,box(16,39,474,66),display);
         const auto slot=unsigned(d.slot);
         const auto title=(slot<10?L"0":L"")+std::to_wstring(slot)+L"  "+wide(d.name)+L"  v";
@@ -123,18 +137,31 @@ private:
         const int v=display_presets_available(d.slot)?discrete(read(variation_id(d.slot)),unsigned(d.variation_count)):0;
         text(dc,box(28,72,450,25),display_presets_available(d.slot)?L"Captured "+std::to_wstring(v+1)+L"  "+wide(d.variation_names[v])+L"  v":L"Factory variations pending verification",accent,15);
         fill(dc,box(500,39,178,66),panel);
-        text(dc,box(512,42,154,23),L"MIX  "+std::to_wstring(int(std::lround(read(kMix)*100)))+L"%",light,15,true);
-        bar(dc,box(514,80,150,8),read(kMix));
+        text(dc,box(510,42,158,25),L"FACTORY SUM",accent,15,true,DT_CENTER);
+        text(dc,box(510,70,158,25),L"NO EXTRA DRY MIX",muted,11,true,DT_CENTER);
         button(dc,box(688,39,96,66),read(kBypass)>=.5?L"BYPASSED":L"BYPASS",read(kBypass)>=.5);
-        text(dc,box(16,106,760,19),L"EFFECT PARAMETERS",muted,12,true);
+        for(unsigned bus=0;bus<3;++bus){
+            const auto r=busTile(bus);
+            const bool enabled=bus_enabled(d.slot,bus);
+            const auto c=enabled?busColor(bus):muted;
+            const auto n=read(send_id(d.slot,bus));
+            fill(dc,r,panel);
+            text(dc,box(r.left+10,r.top+3,232,21),L"BUS "+std::to_wstring(bus+1)+L"  INPUT",c,13,true);
+            text(dc,box(r.left+10,r.top+25,232,19),wide(bus_description(d.slot,bus)),light,13);
+            if(enabled){
+                bar(dc,box(r.left+12,r.top+58,158,7),n);
+                text(dc,box(r.left+177,r.top+45,65,28),std::to_wstring(int(std::lround(n*100)))+L"%",c,17,true,DT_RIGHT);
+            }else text(dc,box(r.left+10,r.top+48,232,24),L"INACTIVE",muted,12,true);
+        }
+        text(dc,box(16,196,760,20),L"PROGRAM PARAMETERS  /  DRAG KNOBS OR SCROLL",muted,12,true);
         for(unsigned i=0;i<p.count();++i){
             const auto r=tile(i);const auto& m=*p.control(i);const auto n=read(p.id(i));
             fill(dc,r,panel);
             text(dc,box(r.left+10,r.top+3,166,24),wide(display_label(d.slot,m)),light,12,true);
             std::wstring value=std::to_wstring(native_value(d.slot,m,n));
             if(!m.units.empty())value+=L" "+wide(m.units);
-            text(dc,box(r.left+10,r.top+26,166,24),value,accent,19,true);
-            bar(dc,box(r.left+14,r.top+65,158,8),n);
+            knob(dc,r.left+38,r.top+59,n,accent);
+            text(dc,box(r.left+68,r.top+38,110,42),value,accent,19,true);
         }
         const auto active=discrete(read(kActive),kSlots.size()+1);
         const auto load=discrete(read(kLoad),4);
@@ -142,17 +169,18 @@ private:
         if(load==3)status=L"LOAD FAILED";
         else if(active==selected()+1)status=L"ACTIVE";
         else status=load==1?L"LOADING":L"WAITING";
-        text(dc,box(16,440,320,32),status,load==3?RGB(238,142,133):accent,14,true);
-        button(dc,box(488,440,76,32),L"<");
-        text(dc,box(568,440,132,32),L"PAGE "+std::to_wstring(page_+1)+L" / "+std::to_wstring(page_count(d)),light,14,true,DT_CENTER);
-        button(dc,box(708,440,76,32),L">");
+        text(dc,box(16,530,320,32),status,load==3?RGB(238,142,133):accent,14,true);
+        button(dc,box(488,530,76,32),L"<");
+        text(dc,box(568,530,132,32),L"PAGE "+std::to_wstring(page_+1)+L" / "+std::to_wstring(page_count(d)),light,14,true,DT_CENTER);
+        button(dc,box(708,530,76,32),L">");
     }
     void refresh(){
         const auto p=visible();
-        std::array<double,kPageSize+6> next{};
+        std::array<double,kPageSize+9> next{};
         next[0]=read(kSelect);next[1]=read(kMix);next[2]=read(kBypass);
         next[3]=read(kActive);next[4]=read(kLoad);next[5]=display_presets_available(p.definition->slot)?read(variation_id(p.definition->slot)):0;
-        for(unsigned i=0;i<p.count();++i)next[6+i]=read(p.id(i));
+        for(unsigned i=0;i<p.count();++i)next[9+i]=read(p.id(i));
+        for(unsigned b=0;b<3;++b)next[6+b]=read(send_id(p.definition->slot,b));
         if(!snapshotValid_||next!=snapshot_||snapshotPage_!=page_){
             snapshot_=next;snapshotPage_=page_;snapshotValid_=true;
             InvalidateRect(hwnd_,nullptr,FALSE);
@@ -195,24 +223,29 @@ private:
         if(command&&command<=count&&count>1)clickEdit(id,double(command-1)/double(count-1));
     }
     void beginDrag(ID id,RECT r,POINT p){
-        finish();dragging_=true;dragID_=id;dragRail_=r;
+        finish();dragging_=true;dragID_=id;dragRail_=r;knobDrag_=false;
         owner_.beginEdit(id);SetCapture(hwnd_);drag(p);
+    }
+    void beginKnob(ID id,POINT p){
+        finish();dragging_=true;dragID_=id;knobDrag_=true;dragStart_=p;dragValue_=read(id);
+        owner_.beginEdit(id);SetCapture(hwnd_);
     }
     void drag(POINT p){
         if(!dragging_)return;
+        if(knobDrag_){change(dragID_,dragValue_+double(dragStart_.y-p.y)/150.0);return;}
         change(dragID_,double(p.x-dragRail_.left)/double(dragRail_.right-dragRail_.left));
     }
     void down(POINT p){
         auto page=visible();
         if(hit(p,box(16,39,474,33))){menu(false);return;}
         if(hit(p,box(16,72,474,33))){menu(true);return;}
-        if(hit(p,box(500,39,178,66))){beginDrag(kMix,box(514,80,150,8),p);return;}
+        for(unsigned b=0;b<3;++b)if(bus_enabled(page.definition->slot,b)&&hit(p,busTile(b))){const auto r=busTile(b);beginDrag(send_id(page.definition->slot,b),box(r.left+12,r.top+58,158,7),p);return;}
         if(hit(p,box(688,39,96,66))){clickEdit(kBypass,read(kBypass)>=.5?0:1);return;}
-        if(hit(p,box(488,440,76,32))){if(page_)--page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
-        if(hit(p,box(708,440,76,32))){if(page_+1<page_count(*page.definition))++page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
+        if(hit(p,box(488,530,76,32))){if(page_)--page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
+        if(hit(p,box(708,530,76,32))){if(page_+1<page_count(*page.definition))++page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
         for(unsigned i=0;i<page.count();++i){
             auto r=tile(i);
-            if(hit(p,box(r.left,r.top+49,186,41))){beginDrag(page.id(i),box(r.left+14,r.top+65,158,8),p);return;}
+            if(hit(p,r)){beginKnob(page.id(i),p);return;}
         }
     }
     void wheel(POINT p,int delta){
@@ -227,7 +260,7 @@ private:
             const auto value=native_value(m,read(page.id(i)));
             clickEdit(page.id(i),normalized(m,value+direction));return;
         }
-        if(hit(p,box(500,39,178,66)))clickEdit(kMix,read(kMix)+direction*.01);
+        for(unsigned b=0;b<3;++b)if(bus_enabled(page.definition->slot,b)&&hit(p,busTile(b))){auto id=send_id(page.definition->slot,b);clickEdit(id,read(id)+direction*.01);return;}
     }
     static LRESULT CALLBACK windowProc(HWND hwnd,UINT message,WPARAM wp,LPARAM lp){
         auto* self=reinterpret_cast<WindowsView*>(GetWindowLongPtrW(hwnd,GWLP_USERDATA));
@@ -258,10 +291,12 @@ private:
     std::wstring class_;
     const Definition* lastDefinition_=nullptr;
     unsigned page_=0;
-    bool dragging_=false;
+    bool dragging_=false,knobDrag_=false;
+    POINT dragStart_{};
+    double dragValue_=0.0;
     ID dragID_=0;
     RECT dragRail_{};
-    std::array<double,kPageSize+6> snapshot_{};
+    std::array<double,kPageSize+9> snapshot_{};
     unsigned snapshotPage_=0;
     bool snapshotValid_=false;
 };
