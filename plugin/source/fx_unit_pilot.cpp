@@ -32,7 +32,8 @@ constexpr ParamID sendID(EffectSlot slot,unsigned bus){return varID(slot)+40+bus
 constexpr int32 kPreviousV1Magic=0x46585011;
 constexpr int32 kPreviousV101Magic=0x46585012;
 constexpr int32 kPreviousARRMagic=0x41525201;
-constexpr int32 kMagic=0x41525203; // ARR-50 V0.2 retro
+constexpr int32 kPreviousRetroMagic=0x41525203;
+constexpr int32 kMagic=0x41525204; // ARR-50 V0.2 retro
 const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525203);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
@@ -44,8 +45,20 @@ double normalized(EffectSlot slot,int value,const FactoryMappedParameter& m){
 struct Bank {
     std::atomic<int> variation{0};
     std::array<std::atomic<int>,kMaxControls> values{};
+    std::array<std::atomic<int>,kMaxControls> raw{};
     std::array<std::atomic<int>,3> sends{};
 };
+// Raw bank follows host assignment policy, preserving exact factory aliases
+// where observed/derived and display-consistent. Legacy states migrate safely.
+int presetRaw(EffectSlot slot,unsigned variation,const FactoryMappedParameter& m,int value) noexcept {
+    if(!m.original_raw_domain)return INT32_MIN;
+    int raw=0;
+    if(factory_raw_variations::lookup(slot,variation,m.id,raw)&&
+       original_parameter::valid_raw(raw,m.minimum<0)&&original_parameter::display(raw)==value)return raw;
+    if(variation==0&&original_parameter::valid_raw(m.factory_raw,m.minimum<0)&&
+       original_parameter::display(m.factory_raw)==value)return m.factory_raw;
+    return original_parameter::assign_display(0,value,m.minimum<0);
+}
 class FxUnitPilot final: public SingleComponentEffect {
 public:
     FxUnitPilot()=default;
@@ -92,9 +105,15 @@ public:
             }
             for(unsigned j=0;j<d.mapping_count;++j){
                 const auto& m=d.mappings[j];banks_[i].values[j].store(m.default_value);
+                banks_[i].raw[j].store(presetRaw(slot,0,m,m.default_value));
                 String128 title{},units{};
                 UString(title,128).fromAscii((prefix+unit::editor::display_label(slot,m)).c_str());
                 UString(units,128).fromAscii(std::string(m.units).c_str());
+                if(m.id=="decay")if(const auto* t=original_decay::table(slot)){
+                    auto* p=new StringListParameter(title,controlID(slot,j),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
+                    for(int cs:*t){const auto str=std::to_string(cs/100)+"."+(cs%100<10?"0":"")+std::to_string(cs%100)+" s";String128 label{};UString(label,128).fromAscii(str.c_str());p->appendString(label);}
+                    p->setNormalized(normalized(slot,m.default_value,m));parameters.addParameter(p);continue;
+                }
                 if(unit::editor::guitar_cutoff(slot,m)){
                     auto* p=new StringListParameter(title,controlID(slot,j),nullptr,ParameterInfo::kCanAutomate|ParameterInfo::kIsList);
                     for(const auto* name:filter_revision::kGuitarCutoffLabels){
@@ -180,7 +199,7 @@ public:
             const auto& def=*unit::find(kSlots[i]);
             if(!s.writeInt32(kSlots[i])||!s.writeInt32(banks_[i].variation.load())||!s.writeInt32(int32(def.mapping_count)))return kResultFalse;
             for(unsigned j=0;j<def.mapping_count;++j)
-                if(!s.writeInt32(int32(controlID(kSlots[i],j)))||!s.writeInt32(banks_[i].values[j].load()))return kResultFalse;
+                if(!s.writeInt32(int32(controlID(kSlots[i],j)))||!s.writeInt32(banks_[i].values[j].load())||!s.writeInt32(banks_[i].raw[j].load()))return kResultFalse;
             for(unsigned b=0;b<3;++b)if(!s.writeInt32(banks_[i].sends[b].load()))return kResultFalse;
         }
         return kResultOk;
@@ -188,10 +207,10 @@ public:
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE{
         if(!state)return kResultFalse;IBStreamer s(state,kLittleEndian);
         int32 magic=0,selected=0,mix=0,bypass=0;
-        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousARRMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
+        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousRetroMagic&&magic!=kPreviousARRMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
            !s.readInt32(mix)||mix<0||mix>100||!s.readInt32(bypass)||(bypass!=0&&bypass!=1))return kResultFalse;
         std::array<std::array<int32,3>,kSlots.size()> sends{};
-        std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{};
+        std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{},raw{};
         for(unsigned i=0;i<kSlots.size();++i){
             const auto& def=*unit::find(kSlots[i]);int32 slot=0,count=0;
             if(!s.readInt32(slot)||slot!=kSlots[i]||!s.readInt32(vars[i])||vars[i]<0||std::size_t(vars[i])>=def.variation_count||(!unit::editor::display_presets_available(def.slot)&&vars[i]!=0)||
@@ -199,6 +218,14 @@ public:
             for(unsigned j=0;j<def.mapping_count;++j){int32 id=0,v=0;
                 if(!s.readInt32(id)||id!=int32(controlID(kSlots[i],j))||!s.readInt32(v)||v<def.mappings[j].minimum||v>def.mappings[j].maximum)return kResultFalse;
                 values[i][j]=v;
+                const auto& m=def.mappings[j];
+                raw[i][j]=presetRaw(def.slot,unsigned(vars[i]),m,v);
+                if(magic==kMagic){
+                    if(!s.readInt32(raw[i][j]))return kResultFalse;
+                    if(m.original_raw_domain){
+                        if(!original_parameter::valid_raw(raw[i][j],m.minimum<0)||original_parameter::display(raw[i][j])!=v)return kResultFalse;
+                    }else if(raw[i][j]!=INT32_MIN)return kResultFalse;
+                }
             }
             for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic!=kPreviousV1Magic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;}
         }
@@ -209,7 +236,7 @@ public:
             for(unsigned b=0;b<3;++b){banks_[i].sends[b].store(sends[i][b]);setParamNormalized(sendID(kSlots[i],b),double(sends[i][b])/100.0);}
             if(unit::editor::display_presets_available(def.slot)&&def.variation_count>1)setParamNormalized(varID(kSlots[i]),double(vars[i])/double(def.variation_count-1));
             for(unsigned j=0;j<def.mapping_count;++j){
-                banks_[i].values[j].store(values[i][j]);
+                banks_[i].values[j].store(values[i][j]);banks_[i].raw[j].store(raw[i][j]);
                 setParamNormalized(controlID(kSlots[i],j),normalized(kSlots[i],values[i][j],def.mappings[j]));
             }
         }
@@ -243,12 +270,14 @@ private:
                 const int k=int(std::llround(v*double(def.variation_count-1)));
                 banks_[i].variation.store(k);setParamNormalized(id,v);
                 for(unsigned j=0;j<def.mapping_count;++j){int val=0;if(!def.default_value(k,j,val))continue;
-                    banks_[i].values[j].store(val);setParamNormalized(controlID(slot,j),normalized(slot,val,def.mappings[j]));}
+                    banks_[i].values[j].store(val);banks_[i].raw[j].store(presetRaw(slot,unsigned(k),def.mappings[j],val));setParamNormalized(controlID(slot,j),normalized(slot,val,def.mappings[j]));}
                 pending_[i]=true;return;
             }
             if(id>varID(slot)&&id<=varID(slot)+def.mapping_count){
                 const auto j=id-varID(slot)-1;const auto& m=def.mappings[j];
-                banks_[i].values[j].store(unit::editor::native_value(slot,m,v));
+                const int value=unit::editor::native_value(slot,m,v);
+                if(m.original_raw_domain)banks_[i].raw[j].store(original_parameter::assign_display(banks_[i].raw[j].load(),value,m.minimum<0));
+                banks_[i].values[j].store(value);
                 setParamNormalized(id,v);return;
             }
         }
@@ -256,7 +285,11 @@ private:
     void sync(EffectSlot slot) noexcept{
         const int i=indexOf(slot);if(i<0||!controller_)return;const auto& def=*unit::find(slot);
         for(unsigned b=0;b<3;++b)controller_->set_send(slot,b,banks_[i].sends[b].load());
-        for(unsigned j=0;j<def.mapping_count;++j)controller_->set_parameter(slot,def.mappings[j].id,banks_[i].values[j].load());
+        for(unsigned j=0;j<def.mapping_count;++j){
+            const auto& m=def.mappings[j];
+            if(m.original_raw_domain)controller_->set_raw_parameter(slot,m.id,banks_[i].raw[j].load());
+            else controller_->set_parameter(slot,m.id,banks_[i].values[j].load());
+        }
     }
     bool publish(IParameterChanges* changes,ParamID id,ParamValue v) noexcept{
         setParamNormalized(id,v);int32 qi=0,pi=0;auto* q=changes->addParameterData(id,qi);
