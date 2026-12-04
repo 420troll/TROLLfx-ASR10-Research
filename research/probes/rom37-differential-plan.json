@@ -1,0 +1,62 @@
+{
+  "schema": "differential-probe-plan-v1",
+  "rom": 37,
+  "variation": 1,
+  "reference_rate_hz": 29761.895,
+  "raw_cases": [
+    {
+      "center": -27,
+      "width": 127,
+      "feedback": 107
+    },
+    {
+      "center": 27,
+      "width": 127,
+      "feedback": 107
+    },
+    {
+      "center": -27,
+      "width": 101,
+      "feedback": 107
+    },
+    {
+      "center": -27,
+      "width": 127,
+      "feedback": 0
+    },
+    {
+      "center": 27,
+      "width": 127,
+      "feedback": 0
+    }
+  ],
+  "triggers": [
+    "pc0e_negative_rail",
+    "pc0e_positive_rail",
+    "output_envelope_excursion"
+  ],
+  "context_frames": 32,
+  "compare": [
+    "baseline",
+    "production_guard",
+    "address_modulus_only"
+  ],
+  "required_trace_fields": [
+    "frame",
+    "pc",
+    "phase",
+    "kind",
+    "occurrence",
+    "operands",
+    "product",
+    "accumulator_before",
+    "accumulator_after",
+    "ccr",
+    "cmr",
+    "gpr_writes",
+    "ram_address",
+    "ram_data",
+    "pending_pipeline"
+  ],
+  "limitations": "Plan only; no execution or hardware result."
+}
