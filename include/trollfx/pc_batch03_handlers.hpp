@@ -22,7 +22,7 @@ inline bool env_level(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
 }
 inline bool gate_decay(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1,20,10000))return false;
-    w[0]={0x98,batch02::decay_index<20,10000,173,177,76>(v)<<16};n=1;return true;
+    w[0]={0x98,original_decay::index(21,v)<<16};n=1;return true;
 }
 template<unsigned Gpr>
 inline bool direct_level(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
