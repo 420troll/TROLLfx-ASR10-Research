@@ -1164,3 +1164,52 @@ if(ASR10_PC_AR12)
   endforeach()
   add_custom_target(TrollfxASR10PCAR12 DEPENDS ${ar12_targets})
 endif()
+
+# Dedicated ROM13WAH02 standalone listening batch
+option(ASR10_PC_ROM13WAH02 "Build isolated ROM13 wah listening candidate" OFF)
+set(ROM13WAH02_FACTORY_ASSET_ROOT "" CACHE PATH "Private validated assets with provider-index.tsv")
+set(ROM13WAH02_RUNTIME_ASSET_ROOT "" CACHE STRING "Asset directory as seen by Windows")
+if(ASR10_PC_ROM13WAH02)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(NOT EXISTS "${ROM13WAH02_FACTORY_ASSET_ROOT}/provider-index.tsv")
+    message(FATAL_ERROR "Set ROM13WAH02_FACTORY_ASSET_ROOT to the validated asset root")
+  endif()
+  if(ROM13WAH02_RUNTIME_ASSET_ROOT STREQUAL "")
+    set(ROM13WAH02_RUNTIME_ASSET_ROOT "${ROM13WAH02_FACTORY_ASSET_ROOT}")
+  endif()
+  foreach(slot IN ITEMS 13)
+    set(gen_dir "${PROJECT_BINARY_DIR}/rom13wah02-rom${slot}-generated")
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${EMU}/tools/generate_pc_rom13_wah_v02_identity.py"
+      --slot "${slot}" --provider-index "${ROM13WAH02_FACTORY_ASSET_ROOT}/provider-index.tsv" --output "${gen_dir}"
+      RESULT_VARIABLE gen_result)
+    if(NOT gen_result EQUAL 0)
+      message(FATAL_ERROR "ROM${slot} identity generation failed")
+    endif()
+    set(target TrollfxASR10ROM13WAH02Rom${slot}V02)
+    smtg_add_vst3plugin(${target}
+      source/pc_batch01_effect.cpp
+      "${gen_dir}/FactoryProgramIdentity.cpp"
+      ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
+      ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
+      ${EMU}/src/factory_program_controller.cpp
+      ${EMU}/src/es5510_factory_runtime.cpp)
+    target_include_directories(${target} PRIVATE
+      source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${gen_dir}")
+    target_compile_definitions(${target} PRIVATE TROLLFX_PC_EXPERIMENTAL10=1 TROLLFX_PC_FACTORY_SUM=1 TROLLFX_ENABLE_HALL_DECAY_COMPAT=1)
+    target_link_libraries(${target} PRIVATE sdk asr10core_pic)
+    if(UNIX AND NOT APPLE)
+      target_link_libraries(${target} PRIVATE ${CMAKE_DL_LIBS})
+    endif()
+    if(MINGW)
+      target_link_libraries(${target} PRIVATE ole32 oleaut32 uuid shell32 version)
+      target_link_options(${target} PRIVATE -static)
+    endif()
+    if(SMTG_MAC)
+      smtg_target_set_bundle(${target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.rom13wah02.rom${slot}" COMPANY_NAME "TROLLfx")
+    endif()
+    file(WRITE "${gen_dir}/factory-assets-path.txt" "${ROM13WAH02_RUNTIME_ASSET_ROOT}\n")
+    smtg_target_add_plugin_resources(${target} RESOURCES "${gen_dir}/factory-assets-path.txt")
+    list(APPEND rom13wah02_targets ${target})
+  endforeach()
+  add_custom_target(TrollfxASR10PCROM13WAH02 DEPENDS ${rom13wah02_targets})
+endif()
