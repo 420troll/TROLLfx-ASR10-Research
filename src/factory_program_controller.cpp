@@ -119,8 +119,7 @@ struct FactoryProgramController::Impl {
             if (encoder_count > 1) return false;
             const auto peer = m.coupled_encoder ? find_mapping(m.coupled_peer_id) : mapping_count;
             if (m.coupled_encoder && (peer >= mapping_count || peer == i ||
-                !mappings[peer].coupled_encoder || mappings[peer].coupled_peer_id != m.id ||
-                mappings[peer].original_raw_domain != m.original_raw_domain)) return false;
+                !mappings[peer].coupled_encoder || mappings[peer].coupled_peer_id != m.id)) return false;
             if (m.original_raw_domain && (!has_encoder || m.minimum < -99 || m.maximum > 99 ||
                 !valid_raw_value(m,factory_value(m)) ||
                 original_parameter::display(factory_value(m)) != m.default_value)) return false;
