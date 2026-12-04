@@ -1,0 +1,177 @@
+{
+  "schema": "rom31-cabinet-static-v1",
+  "pins": {
+    "private": "f3871d4a6d618b3e12d189a652492c08e842aedd",
+    "original_os": "9255d093ae37466f7e5de3f5aa6b961a4cc30e53",
+    "production": "9dc8f0981ce3fbab69258290f0889e260d86060f"
+  },
+  "preset_base": "0xFFFAAC3C",
+  "stride": 24,
+  "rows": [
+    {
+      "variation": 1,
+      "name": "4-12 GUITAR AMP",
+      "raw_mix1": 127,
+      "raw_mix2": 127,
+      "gain": 16,
+      "display": [
+        99,
+        99,
+        16
+      ],
+      "lcd_match": true,
+      "predicted_mix_writes": [
+        [
+          "0x7c",
+          "0x7fff00"
+        ],
+        [
+          "0x7d",
+          "0x000000"
+        ],
+        [
+          "0x7a",
+          "0x7fff00"
+        ],
+        [
+          "0x7b",
+          "0x000000"
+        ]
+      ],
+      "predicted_gain_word": "0x032d00"
+    },
+    {
+      "variation": 2,
+      "name": "OPEN BACK AMP",
+      "raw_mix1": 96,
+      "raw_mix2": 127,
+      "gain": 16,
+      "display": [
+        75,
+        99,
+        16
+      ],
+      "lcd_match": true,
+      "predicted_mix_writes": [
+        [
+          "0x7c",
+          "0x7fff00"
+        ],
+        [
+          "0x7d",
+          "0x338000"
+        ],
+        [
+          "0x7a",
+          "0x7fff00"
+        ],
+        [
+          "0x7b",
+          "0x000000"
+        ]
+      ],
+      "predicted_gain_word": "0x032d00"
+    },
+    {
+      "variation": 3,
+      "name": "AMP+DIRECT",
+      "raw_mix1": 64,
+      "raw_mix2": 96,
+      "gain": 16,
+      "display": [
+        50,
+        75,
+        16
+      ],
+      "lcd_match": true,
+      "predicted_mix_writes": [
+        [
+          "0x7c",
+          "0x7fff00"
+        ],
+        [
+          "0x7d",
+          "0x7d0000"
+        ],
+        [
+          "0x7a",
+          "0x7fff00"
+        ],
+        [
+          "0x7b",
+          "0x338000"
+        ]
+      ],
+      "predicted_gain_word": "0x032d00"
+    },
+    {
+      "variation": 4,
+      "name": "STEREO ENHANCER",
+      "raw_mix1": 32,
+      "raw_mix2": 77,
+      "gain": 19,
+      "display": [
+        25,
+        60,
+        19
+      ],
+      "lcd_match": true,
+      "predicted_mix_writes": [
+        [
+          "0x7c",
+          "0x350000"
+        ],
+        [
+          "0x7d",
+          "0x7fff00"
+        ],
+        [
+          "0x7a",
+          "0x7fff00"
+        ],
+        [
+          "0x7b",
+          "0x5a0000"
+        ]
+      ],
+      "predicted_gain_word": "0x047f00"
+    }
+  ],
+  "static_descriptors": {
+    "bus1": {
+      "selector": 2,
+      "gprs": [
+        "0x7c",
+        "0x7d"
+      ]
+    },
+    "bus2": {
+      "selector": 14,
+      "gprs": [
+        "0x7a",
+        "0x7b"
+      ]
+    },
+    "gain": {
+      "selector": 9,
+      "gpr": "0x90",
+      "table": "0xFFFB57EA"
+    }
+  },
+  "observed_gain": [
+    {
+      "display": 16,
+      "word": "0x032d00"
+    },
+    {
+      "display": 17,
+      "word": "0x039000"
+    }
+  ],
+  "limitations": [
+    "Mix pair words are predictions using existing common mix table; no ROM31 mix edit trace yet.",
+    "Four preset records share the same named cabinet program; no separate cabinet filter reload proven.",
+    "Gain +19 coefficient derived from static positive lookup, not observed.",
+    "BUS3 dry label static, isolated impulse not unity; exact scaling unresolved."
+  ]
+}
