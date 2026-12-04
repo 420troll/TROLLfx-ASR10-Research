@@ -1,0 +1,13 @@
+# ROM13 Wah Range V0.2 experimental handoff
+
+Baseline AR12 production 206d8df6db4f019bfbca335d62451dd8ddb8e2d7. User listening: ROM11,14,15,16,17,18,19,25,42 PASS; ROM13 repair. Preserve all ten installed V0.1 bundles.
+
+Reproduction Jerry's Patch, Wah Center 56, Wah Range below approximately -55, Feedback 0, Compressor 0, Distortion Input 39, Output 99, three bus levels 100%. User reports self-resonance. Original Jerry factory center 0 range +99; center 56 is edited.
+
+Evidence 9255d093ae37466f7e5de3f5aa6b961a4cc30e53, research/evidence/cpu-continuous-processing-rom11-13.json: ROM13 callback target=max(clamp_s8(floor(K*M/32768)+B),-F), F=u8[A5+6], B=s8[A5+7], source signed word, 357-frame median cadence, GPR91 signed byte shifted 16. Original Down Time center84 range-99 first write 940000 (-108), legacy nominal direct encoder 810000 (-127). Hypothesis F=raw Wah Center is strongly consistent but not yet verified by edited descriptor captures. No full OS audio comparison at user settings yet. Native candidate applies neutral-source coupled raw encoders; does not implement external range modulation or cycle-exact callback schedule. Do not claim exact original parity.
+
+Candidate commit 57de715755e1dc6b8bad1d07560e997242dbe5d5. Identity/build pin 857fa8946bfaaa5730499b4d2af4860bd74db656. Build ASR10_PC_ROM13WAH02=ON; ROM13WAH02_FACTORY_ASSET_ROOT and ROM13WAH02_RUNTIME_ASSET_ROOT; target TrollfxASR10PCROM13WAH02 or TrollfxASR10ROM13WAH02Rom13V02. New class ID/state magic. No compilation performed by ChatGPT.
+
+Research Codex: replay original OS Jerry's Patch center56 range -54,-55,-56,-60,-99, both directions; capture raw A5+6/+7/+0A/+0B, GPR90 and 91, callbacks after center edit and range edit, PC36/37 consumers. Repeat at centers 0,25,84,99 and original Down Time. Use isolated BUS1 and three-bus audio, identical modest stimulus then silence; compare sustained output after tail, peaks and clipping vs AR12 V0.1 and candidate. Confirm or reject floor binding; no invented clamp. No broad sweep until focused evidence resolves question.
+
+Build Codex: verify coupled encoders for all 128*255 raw pairs, four factory first-write vectors, raw alias retention, center/range independent edits in either order, portable regressions and bounded VST3 validation. Compile/install V0.2 side by side; publish report. If original OS contradicts floor hypothesis, do not promote candidate. No shared DSP changes or alterations to nine passes. Keep output level low for initial listening because resonance is reported.
