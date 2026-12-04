@@ -1,6 +1,7 @@
 // Ensoniq ES5510 ESP - see es5510.h for attribution.
 #include "es5510.h"
 #include "es5510_capture.h"
+#include "rom37_negative_headroom.hpp"
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
@@ -675,10 +676,18 @@ void ES5510::run_frame() {
         // the previous instruction's multiplier result
         if (mw) {
             mw = false;
-            const int64_t prod = ((int64_t)sext24(mc) * (int64_t)sext24(md)) * (int64_t(1) << mulshift);
+            const bool rom37_modulation = rom37_modulation_guard && pc == 0x0e &&
+                instr[0x0d] == 0x8d9206fb9040ULL && pm->mac_w == 0x92 &&
+                pm->acc && pm->dReg == 0x8d && pm->c_src == 0x92;
+            // Keep the requested GPR8D and UI setting untouched. The old
+            // accumulator clamp alone still permitted periodic rail contact.
+            // Apply negative-center headroom only to this exact ROM37 MAC.
+            const int32_t effective_md = rom37_modulation
+                ? trollfx::es5510::rom37_headroom::width(sext24(md),sext24(gpr[0x8c]),machl,mulshift)
+                : sext24(md);
+            const int64_t prod = ((int64_t)sext24(mc) * (int64_t)effective_md) * (int64_t(1) << mulshift);
             int64_t res = pm->acc ? prod + machl : prod;
-            // ROM37 PC0D modulation MAC, committed at PC0E. Limit the
-            // retained accumulator, not merely its already saturated output.
+            // Retain the prior isolated accumulator guard as a fallback.
             if (rom37_modulation_guard && pc == 0x0e &&
                 instr[0x0d] == 0x8d9206fb9040ULL && pm->mac_w == 0x92) {
                 constexpr int64_t lo = -(int64_t(1) << 47);
