@@ -1,0 +1,814 @@
+{
+  "schema": "asr10-rom37-targeted-differential-validation-v1",
+  "base_commit": "b31a2c20dab59bfc652a7800d697d15040f1549f",
+  "scope": "Isolated ROM37 diagnostic comparisons. No production source, release plugin, broad 50-program scan, or proprietary assets changed/published.",
+  "renderer": {
+    "rate_hz": 29761.895,
+    "frames_per_condition": 600000,
+    "seconds_per_condition": 20.160007,
+    "input": "deterministic asymmetric 431/997 Hz PCM16 stereo multitone with frame-zero marker",
+    "route": "SER2 L/R input to SER1 L/R output",
+    "package": "private validated ROM37 factory checkpoint and 125 ordered event schedule; private SHA-256 228e89811afaff1c864975bda65d7af0dac5c414d98abcbbf6abee24b07a98a6",
+    "source_files": {
+      "OpenASR": "src/es5510.cpp",
+      "OpenASR_sha256": "5b2cb8ed54bfd885135ecd48456984097d9cf018ecb9bae762d0c1ff42ad7113",
+      "MAME_derived": "third_party/trollfx_mame_es5510/mame_es5510_standalone.cpp",
+      "MAME_derived_sha256": "f8dd896cab990be05f1dd723e021d94f9b8e3c50aa861a5ccb86b6bdfd347cd8"
+    },
+    "private_builds": {
+      "word_ring_plus_pipeline_order_fix": "/tmp/rom37-targeted-differential/renderer-word-condfix sha256 7d49df63b0bf1e415480f78fe96a06e799725a248ce4f9a120580c72407684c9",
+      "byte_ring_plus_pipeline_order_fix": "/tmp/rom37-targeted-differential/renderer-byte-condfix sha256 e0d1219dc538cb1dda953c02c1b1f9d4345cbce15fd17c61b4e4735ad6689888"
+    },
+    "factory_schedule_events": 125,
+    "additional_static_parameter_edits": 3,
+    "total_ordered_events": 128
+  },
+  "control_operands": {
+    "center_gpr_0x8c": "signed display byte in bits 23..16",
+    "width_gpr_0x8d": {
+      "50": "0x400000",
+      "79": "0x650000",
+      "99": "0x7F0000"
+    },
+    "feedback_gpr_0x8a": {
+      "0": "0x000000",
+      "83": "0x6B0000"
+    },
+    "center_raw_display_map": {
+      "-75": "0xA00000",
+      "-50": "0xC00000",
+      "-21": "0xE50000",
+      "0": "0x000000",
+      "21": "0x1B0000"
+    }
+  },
+  "matrix": [
+    {
+      "center": 0,
+      "width": 50,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        2612.7,
+        5089.4
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 0,
+      "width": 50,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        3074.7,
+        12769.2
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 0,
+      "width": 79,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1779.4,
+        5331.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 0,
+      "width": 79,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        2258.1,
+        13099.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 0,
+      "width": 99,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1853.8,
+        5883.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 0,
+      "width": 99,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1634.6,
+        13761.1
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 21,
+      "width": 50,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1813.7,
+        5895.8
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 21,
+      "width": 50,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1510.5,
+        12981.2
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 21,
+      "width": 79,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1824.6,
+        5901.0
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 21,
+      "width": 79,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        2491.7,
+        11299.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 21,
+      "width": 99,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1860.1,
+        5922.6
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": 21,
+      "width": 99,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        1854.1,
+        11553.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -21,
+      "width": 50,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        2617.7,
+        5293.3
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -21,
+      "width": 50,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [],
+      "gpr92_negative_rail_entry_count": 0,
+      "output_rms_50ms_min_max_pcm16": [
+        4038.3,
+        11907.7
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -21,
+      "width": 79,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        173823,
+        347785,
+        521746
+      ],
+      "gpr92_negative_rail_entry_count": 3,
+      "output_rms_50ms_min_max_pcm16": [
+        1845.0,
+        20818.3
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -21,
+      "width": 79,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        173823,
+        347785,
+        521746
+      ],
+      "gpr92_negative_rail_entry_count": 3,
+      "output_rms_50ms_min_max_pcm16": [
+        1950.2,
+        22821.0
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -21,
+      "width": 99,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        156108,
+        330069,
+        504030
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        1784.3,
+        25415.8
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -21,
+      "width": 99,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        156108,
+        330069,
+        504030
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        2277.4,
+        24374.7
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -50,
+      "width": 50,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        173769,
+        347732,
+        521693
+      ],
+      "gpr92_negative_rail_entry_count": 3,
+      "output_rms_50ms_min_max_pcm16": [
+        3113.9,
+        20832.0
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -50,
+      "width": 50,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        173769,
+        347732,
+        521693
+      ],
+      "gpr92_negative_rail_entry_count": 3,
+      "output_rms_50ms_min_max_pcm16": [
+        3747.5,
+        22825.6
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -50,
+      "width": 79,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        149647,
+        323608,
+        497568
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        2537.1,
+        25416.0
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -50,
+      "width": 79,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        149647,
+        323608,
+        497568
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        4021.5,
+        24371.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -50,
+      "width": 99,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        145265,
+        319226,
+        493186
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        2549.8,
+        25416.2
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -50,
+      "width": 99,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        145265,
+        319226,
+        493186
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        2730.3,
+        24377.7
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -75,
+      "width": 50,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        145138,
+        319099,
+        493059
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        4086.6,
+        25416.2
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -75,
+      "width": 50,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        145138,
+        319099,
+        493059
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        4073.8,
+        24371.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -75,
+      "width": 79,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        139562,
+        313522,
+        487483
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        2950.5,
+        25416.2
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -75,
+      "width": 79,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        139562,
+        313522,
+        487483
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        3868.3,
+        24379.6
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -75,
+      "width": 99,
+      "feedback": 0,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        137686,
+        311647,
+        485607
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        2499.8,
+        25416.3
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    },
+    {
+      "center": -75,
+      "width": 99,
+      "feedback": 83,
+      "frames": 600000,
+      "duration_seconds": 20.160007,
+      "gpr92_negative_rail_entry_frames": [
+        376,
+        137686,
+        311647,
+        485607
+      ],
+      "gpr92_negative_rail_entry_count": 4,
+      "output_rms_50ms_min_max_pcm16": [
+        3419.7,
+        24371.9
+      ],
+      "direct_vs_pipeline_corrected_mame_register_diff_frames": 0,
+      "direct_vs_pipeline_corrected_mame_audio_diff_samples": 0,
+      "runtime_vs_direct_aligned_audio_differences": 0
+    }
+  ],
+  "matrix_summary": {
+    "conditions": 30,
+    "all_600000_frames": true,
+    "all_direct_vs_pipeline_corrected_mame_register_and_audio_outputs_bit_exact": true,
+    "all_runtime_vs_direct_bit_exact_after_2_frame_alignment": true,
+    "negative_rail_occurred": 16,
+    "conditions_without_rail": 14
+  },
+  "delay_address_isolation": {
+    "first_request_difference": {
+      "frame": 1,
+      "pc": "0x00",
+      "register": "GPR[0] byte offset 0x7FFFFE",
+      "DBase": "0xE47900",
+      "DLength": "0xFFFFFF",
+      "MEMSHIFT": "0x08",
+      "MEMMASK": "0xFFFF00",
+      "MEMINCR": "0x000100",
+      "direct_word_domain_ram_word": "0x6478",
+      "MAME_existing_byte_domain_ram_word": "0x6477",
+      "proposed_word_domain_patch_ram_word": "0x6478"
+    },
+    "result": "The word-domain patch removes the request-address difference. Address-only tests with the original MAME conditional timing and the matched 20.16-second baseline still first differed at GPR 0x27 and audio, so address correction alone is insufficient. After pipeline-order correction, both the byte-domain and word-domain address variants were bit-exact to the direct OpenASR execution for this initialization/input/schedule. No output or register difference was caused by the address choice in the tested vector. It remains unknown whether address choice affects other delay contents or physical silicon."
+  },
+  "earliest_mame_model_divergence": {
+    "instruction": "ROM37 PC 0x0B",
+    "event": "skip bit is evaluated using stale CCR before retiring the prior ALU result; OpenASR retires PC 0x0A ALU result and updates CCR before PC 0x0B skip evaluation. Consequently MAME skips the MOV GPR[0] -> GPR[0x27] that OpenASR executes.",
+    "first_state_difference": "GPR[0x27]: OpenASR 0x7FFFFD vs pre-fix MAME 0x7FFFFE (PC 0x0B result commits at PC 0x0C).",
+    "first_audio_difference_from_pre-fix_mame": "frame 337, SER1 right sample: OpenASR 3401, MAME 3402.",
+    "experimental_correction": "Evaluate the conditional skip after retiring the previous ALU writeback/CCR update, matching OpenASR run_frame ordering. With this isolated correction, the direct core and MAME-derived core matched register/audio outputs exactly in all 30 renders; the known raw address request difference remains in byte-ring mode."
+  },
+  "continuous_pipeline_trace": {
+    "frame": 156108,
+    "trace": "continuous state from the replay start; no accumulator or instruction-pipeline reset at the modulation peak; PCs 0x0B\u20130x20 recorded",
+    "PC0C": "ALU MOV GPR[0x8C] to MACH while prior zero-product MAC writes GPR[0x92]=0x9A3563; delayed MACH value becomes 0xE50000.",
+    "PC0D": "MAC+ GPR[0x92]*GPR[0x8D] -> GPR[0x92], Width=0x7F0000.",
+    "PC0E": "PC0D MAC writeback is GPR[0x92]=0x8000F8; parallel ALU SUB GPR[0x93],GPR[0x92] -> GPR[0x93], with delayed write 0x7FFF08.",
+    "interpretation": "This is OpenASR/MAME-model agreement. The manual marks ALU-to-MACH behavior at PC0C undefined, so it does not establish silicon arithmetic."
+  },
+  "origin_assessment": {
+    "modulation_coefficient_rail": "Observed for negative centers and sufficient width. Center 0 and +21 did not reach the negative GPR92 rail in these 20.16s inputs; negative Center/Width cases often did.",
+    "feedback_instability": "Feedback 0 cases also rail at the same frames as Feedback 83 for identical Center/Width, so feedback is not necessary for the observed model rail event. It can alter output envelope.",
+    "downstream_phaser": "Output envelope excursions coincide with GPR92 near-negative-rail events in negative-center trials; current model comparisons do not separate all downstream contributions.",
+    "delay_addressing": "No measurable contribution under tested vector after accounting for conditional pipeline mismatch; non-contribution is scoped to the tested initialized DRAM and input.",
+    "physical_original": "Physical ASR-10 hardware owner reports the original instrument does not exhibit the periodic pulse. No physical ES5510 trace is available."
+  },
+  "defensible_conclusion": "The tested MAME-derived comparator had a correctable conditional-pipeline ordering defect. Matching OpenASR does not establish original ES5510 silicon behavior. The delay-address discrepancy is a separate request-address calculation mismatch and did not cause output/register changes in the matched vector. The recurring rail/pulse behavior persists in the matched software cores, including Feedback=0 cases, and cannot be attributed conclusively to physical arithmetic from available evidence.",
+  "unresolved_silicon_operation": "ROM37 PC 0x0C performs ALU MOV GPR[0x8C] -> MACH concurrent with MAC+ GPR[0x92]*ZERO -> GPR[0x92]. Manufacturer ESP Spec Rev 2.4 identifies ALU writes to MACH as undefined. Physical accumulator/MACH/MACL result at this operation and subsequent PC0D/0E writeback remains unknown.",
+  "evidence_local_only": {
+    "per_condition_renderer_reports": "/tmp/rom37-targeted-differential/c*_w*_f*.json",
+    "per_condition_audio_csv": "/tmp/rom37-targeted-differential/c*_w*_f*.samples.csv",
+    "continuous_instruction_csv": "/tmp/rom37-targeted-differential/baseline-word-condfix.continuous.direct.csv and .mame.csv",
+    "package_capture_schedule_sha256": "24c1792f4403ef43bd13c17986da9adb793865538ecfce421b0d53bde0526d82",
+    "per_condition_sha256": {
+      "c+0_w50_f0": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "f60dabbc46c5dd5b24270387ab3a7334849c2fdfdf97622886b6e4ef004bfd10",
+        "edit_schedule": "4c6a2b869e48fd6a24e6e3d84e0792999156d1a6637e89d0312c266505b8ed5a"
+      },
+      "c+0_w50_f83": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "4f0b66370fff3e0e83b13ec7fbdd71bf1d2576ca4b9058db9d369c3e45abb457",
+        "edit_schedule": "8c08248cccea7158df6fcbacf5e9878822fb20ab3fb9fb411eaaa39756856260"
+      },
+      "c+0_w79_f0": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "7085ba91767bdaea78c12068454b93084ef76736291b45cdad90eb573a275685",
+        "edit_schedule": "0a0e7ee851ef4dae04795068e69401cd64d6c7408cc80caf1b9d9f767d931f59"
+      },
+      "c+0_w79_f83": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "9930759e59c55c0c028762ce4468b96f611872ccadfccc04b4ec065911e7e050",
+        "edit_schedule": "95243843216d8bd77e8666fc73ce0cbddd2c81f3bad93d419bd8d1d439f58909"
+      },
+      "c+0_w99_f0": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "a023bf81d52e1acd47f62b2a8454962d5abfbe22c348160af515ba659191072e",
+        "edit_schedule": "58620f1f1ae8e9eaf0ac7e8f910505013c6baca28648e004ee5e6954aa7085d5"
+      },
+      "c+0_w99_f83": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "9b6665031f7ab0a58c78fd7a0ad80abd18f47674726d421795d4bd12485fc8d4",
+        "edit_schedule": "a7872830bd0663c3323e5eae78800714f49c392efcdfb455715dfe82a141c9d0"
+      },
+      "c+21_w50_f0": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "494d6e749b4ac2200d655ddde07aecf875ae08d0ac5e49ef47ecb400560f3b6b",
+        "edit_schedule": "6400177c498c481fea0f80e33cd2d590afeb784913f5bd3cb4f63b3f8b4dda8f"
+      },
+      "c+21_w50_f83": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "5f2364a5badbe4b32b6f3a946147b7071119afde7002a0a13471e876c9229d64",
+        "edit_schedule": "e4111dac95c18e867ebaa1cea80912509579332ebc94e9924928451fe07af0bb"
+      },
+      "c+21_w79_f0": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "76e9ce4c7627eb619a9f2e0b3f2fb08b39bfbaf2a88b951c81b2af6a1af2006f",
+        "edit_schedule": "2395a0bb7d3919217d75d0b6a888dc6e5bab8041552c8c1da2750b07c3fd2d90"
+      },
+      "c+21_w79_f83": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "11c8b73bd8f6ecdbd610b55b46ba2fa7e06736b6a2924965d1ec324131a90053",
+        "edit_schedule": "c6d07d52076bd41422fad90b10ec25bbb7aab574d18509ff174215396d1b65a4"
+      },
+      "c+21_w99_f0": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "630ede923e5d60a93c6a51c07cea872af9244f7b5ff68ab6ab7e7a568ccae980",
+        "edit_schedule": "05df5fa16063a002d6e4c3791c7a54152930b5a0eaa88dad169e096c3366b5e9"
+      },
+      "c+21_w99_f83": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "88db39403e238a81b10540c6cb9b03cf916b4e0b5394691ae9bd9e9cd83497e7",
+        "edit_schedule": "c59b8497db8ea86682ef020f7c78557c9be12d12ef6e76951f0ff99df744ce3c"
+      },
+      "c-21_w50_f0": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "f5c629983915bac16d56207c842795ed22d920f7f46744cfe803be5a762301c9",
+        "edit_schedule": "c3c3d355197678363381b151d5c7464e8a7bb1ebae8f657dc76a20327593bd1f"
+      },
+      "c-21_w50_f83": {
+        "renderer_report": "2ea3ea4011287a732b766cc62027503c612a43777ccdb4b92f3ef7a9ad372bba",
+        "audio_csv": "4fd7486cc3a1f49de05ba41db8a0b72f62398e90a9d751bfe009a179e35c3507",
+        "edit_schedule": "1e51ed2d5b29b6338e9e8a8fc770a0d7f35b3d43e011695629e7e2a1ba147039"
+      },
+      "c-21_w79_f0": {
+        "renderer_report": "29ad12bd8678517dc327a2709e2129b91f7607f3f2607c27bc1d7639ca1a0fb2",
+        "audio_csv": "da0f172e7d25d25edf4195a98f367acf4bc408098f293b9d76517981d2a8e916",
+        "edit_schedule": "3f0224c011daa277237c5acfde42f3e1f5f69f7b772dbfc946bfb7dc0a4571ae"
+      },
+      "c-21_w79_f83": {
+        "renderer_report": "29ad12bd8678517dc327a2709e2129b91f7607f3f2607c27bc1d7639ca1a0fb2",
+        "audio_csv": "b1c094acebb19e42428415e9ac9052afe19aacee8952f24672e871fce6f1b123",
+        "edit_schedule": "fd8ec6662afb17fcfe3ac5126c59116c4492c2300ec8fdcce7019e96210f5da8"
+      },
+      "c-21_w99_f0": {
+        "renderer_report": "675ce09172b3dd761605095e8dbf07f64c0569835176947191c35ce4b418bdbb",
+        "audio_csv": "f603a8aff86d9eaf3eaf7c979161b1c265e1bf33ebc2b3fa4101bde530701593",
+        "edit_schedule": "c53ad3d677cd6ce8ad38a9d0ca2153c3fecfd76b57aaff4b0c17340f74252e26"
+      },
+      "c-21_w99_f83": {
+        "renderer_report": "675ce09172b3dd761605095e8dbf07f64c0569835176947191c35ce4b418bdbb",
+        "audio_csv": "c05e6ce686844341523d4ac882b1ed3d7ccc1444b8cd0efc042d809da72ac38e",
+        "edit_schedule": "33fcffe36bdfae69c462cd901002f781a80da682e76b79ea3e69f1e52aef03d1"
+      },
+      "c-50_w50_f0": {
+        "renderer_report": "cbccc56e2bfeb6a6a1bc647cfb518a4829d8a29e727a6cdd2812a16b924644e6",
+        "audio_csv": "6be42cc455781ba1a8a6d66190c395c57c35c3342e9e1b49abf2843a021abd11",
+        "edit_schedule": "5d6da2e75bfcedcfecd6cc0d1a287bc93b1621fbd584033a7abfc9908a13aef9"
+      },
+      "c-50_w50_f83": {
+        "renderer_report": "cbccc56e2bfeb6a6a1bc647cfb518a4829d8a29e727a6cdd2812a16b924644e6",
+        "audio_csv": "2717a2e4c5ac74b05511bb6e298d8860cf06623ebaec824942bfeb8b4525556f",
+        "edit_schedule": "efb386122055ddb77fa1fbe92df5c5dfa3c34114b91b105686fe80004adce85d"
+      },
+      "c-50_w79_f0": {
+        "renderer_report": "66c39da4a9458e635d5d9fd38f54adef9da1c715cb4e0ce203e5a2f33c6c2611",
+        "audio_csv": "8f903cbe68b4740b699f3539f82a34097b6c7fe5072fbc79ef949d4b9679a034",
+        "edit_schedule": "ba701fde1fb64ad39971352f1747719487e7eed7dc3fecb233cb20561c1a5b1f"
+      },
+      "c-50_w79_f83": {
+        "renderer_report": "66c39da4a9458e635d5d9fd38f54adef9da1c715cb4e0ce203e5a2f33c6c2611",
+        "audio_csv": "17b963d9bba38a5796e6e2a0cd13fb0fed50647a09303cfc2488e574c18cb2ca",
+        "edit_schedule": "45c8972c2607225019e88297ed79bc03af95032b0c5bf6d997a04d77fcd09a07"
+      },
+      "c-50_w99_f0": {
+        "renderer_report": "1ac70385901320bd43d01f1786c045fceda78eaa7e3d07d4f222d30415a7d862",
+        "audio_csv": "84f554c8f72795c36e2e26b696fbb250e60e9f6802c583f829263ba17de36363",
+        "edit_schedule": "0b745a85b16cac369a3b3b4d3eea6e7788f4112ce19ca6e21af1516fbdf0c79f"
+      },
+      "c-50_w99_f83": {
+        "renderer_report": "1ac70385901320bd43d01f1786c045fceda78eaa7e3d07d4f222d30415a7d862",
+        "audio_csv": "c70f00f292dcae509ec1263a7b73b0024ed25a11aebd18ce04ac8a0a59050ab2",
+        "edit_schedule": "f4ab337ffeacc798f80bca4dc75a8b7cc33adc239bce87ef6420158a46753013"
+      },
+      "c-75_w50_f0": {
+        "renderer_report": "16a5f29af997221e9fb4f1c49114fb8c84f7b2e0b6ff8b1720b6fd2152bc4b47",
+        "audio_csv": "070c67c56b65fa81d7d88a618a4b251576fe25137607fe68e2a62b1bab268a23",
+        "edit_schedule": "65f470dac803fbdcd684a80a653fc665aa86c0f7d29549404d3489eeaaf360df"
+      },
+      "c-75_w50_f83": {
+        "renderer_report": "16a5f29af997221e9fb4f1c49114fb8c84f7b2e0b6ff8b1720b6fd2152bc4b47",
+        "audio_csv": "14ec3fb13e5185e15c47e703ce12f9b8971db4ef825719070aecfa81e20b8fad",
+        "edit_schedule": "9bfbe6f71946640b1c15ae4f154449311cbf4488b3bee65be2498fcc21620922"
+      },
+      "c-75_w79_f0": {
+        "renderer_report": "0589e77e5ea31a165b28ef64ccaeaec55ea822016d61c085760c8fc0f83851b1",
+        "audio_csv": "8644f968e72a9e623515cc28898866da0eb49ec417ed9d08ec3e42a58b3d523a",
+        "edit_schedule": "418dcdecc4ff9cdd087993ae31e1e62a95792a4b88cc6776475648c92032b15f"
+      },
+      "c-75_w79_f83": {
+        "renderer_report": "0589e77e5ea31a165b28ef64ccaeaec55ea822016d61c085760c8fc0f83851b1",
+        "audio_csv": "509f738d5812d8e6d0b1666d06c78dd8079be73e8fd08b13d63ae9f0ccaffb36",
+        "edit_schedule": "946f44bcd04e01c8c0f631c349af4a5fb6538d71483820d6045dd6e9856f0073"
+      },
+      "c-75_w99_f0": {
+        "renderer_report": "fb022c4306e8da2bd5014b00918f63657a92dc83f0f78a0df7c3929f800a060f",
+        "audio_csv": "7608661ce49522112b0a0129b01df8f6333478353b4aabdc79d44431690f9898",
+        "edit_schedule": "637d5002a81699aa2da8bc0188e782676fab58529e50b9479aa4abfcf747ba01"
+      },
+      "c-75_w99_f83": {
+        "renderer_report": "fb022c4306e8da2bd5014b00918f63657a92dc83f0f78a0df7c3929f800a060f",
+        "audio_csv": "166f202d11e1c11ea1d4db6e9ca201a1d571aa178661b7d131f800aaa6b6abc7",
+        "edit_schedule": "57d2497a16d30d28b18121cf4dec902b096ed31d8dc9a5ee2d2c2aac99247bc6"
+      }
+    }
+  },
+  "related_evidence": [
+    "research/evidence/rom37/es5510-address-and-pulse-arithmetic.json",
+    "research/evidence/rom37/es5510-mac-diagnostic-variants.json",
+    "research/evidence/rom37/original-arithmetic-recovery-2026-12-04.json"
+  ]
+}
