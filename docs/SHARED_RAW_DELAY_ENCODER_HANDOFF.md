@@ -1,0 +1,5 @@
+# Shared raw delay encoder handoff
+
+ROM04/05 factory records located in private boot firmware (12-byte stride), all eight rows match captured LCD values: 8/8. All six formerly ambiguous aliases resolved. Original edit vectors 32/32 match existing raw mix table, repeated-byte negative feedback, and delay addressing. BUS1 offset 1, BUS2 offsets 60002 (ROM04), 57202 (ROM05), in word units before shift 8. Rates 30 and 44 words/ms respectively. BUS1 GPR 7C/7D,06,0B/0C; BUS2 7A/7B,07,0F/10. Do not change routing in current release.
+
+Candidate header research/prototypes/shared_delay_raw.hpp is intentionally isolated from build targets. Production should delegate ROM04 and ROM05 raw mix/feedback to shared helper, mark ROM05 bindings raw-enabled with seeds 32/24, add factory_raw_variations lookup for both slots using table, preserve retained alias through state/recall, keep existing BUS1-only insert. BUS2 controls and short-delay activation are a separate integration decision. Guard raw domain before calling helper. Validate full range and V2–4 ordered init in original OS; no broad repeat sweep. No compiled test or new emulator execution. ARR01 untouched.

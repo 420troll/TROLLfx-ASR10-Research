@@ -1,0 +1,731 @@
+{
+  "schema": "shared-delay-raw-v3",
+  "pins": {
+    "private": "f3871d4a6d618b3e12d189a652492c08e842aedd",
+    "original_os": "9255d093ae37466f7e5de3f5aa6b961a4cc30e53",
+    "production": "9dc8f0981ce3fbab69258290f0889e260d86060f"
+  },
+  "preset_addresses": {
+    "4": "0xFFFA1340",
+    "5": "0xFFF9B456"
+  },
+  "fields": [
+    "mix1",
+    "feedback1",
+    "mix2",
+    "feedback2",
+    "left1_ms",
+    "right1_ms",
+    "left2_ms",
+    "right2_ms"
+  ],
+  "rows": [
+    {
+      "rom": 4,
+      "variation": 1,
+      "raw": [
+        32,
+        24,
+        30,
+        32
+      ],
+      "times_ms": [
+        350,
+        700,
+        50,
+        60
+      ],
+      "lcd_match": true
+    },
+    {
+      "rom": 4,
+      "variation": 2,
+      "raw": [
+        54,
+        127,
+        30,
+        32
+      ],
+      "times_ms": [
+        1999,
+        2000,
+        50,
+        150
+      ],
+      "lcd_match": true
+    },
+    {
+      "rom": 4,
+      "variation": 3,
+      "raw": [
+        20,
+        24,
+        30,
+        32
+      ],
+      "times_ms": [
+        30,
+        50,
+        50,
+        60
+      ],
+      "lcd_match": true
+    },
+    {
+      "rom": 4,
+      "variation": 4,
+      "raw": [
+        20,
+        70,
+        30,
+        32
+      ],
+      "times_ms": [
+        800,
+        100,
+        50,
+        60
+      ],
+      "lcd_match": true
+    },
+    {
+      "rom": 5,
+      "variation": 1,
+      "raw": [
+        32,
+        24,
+        30,
+        32
+      ],
+      "times_ms": [
+        350,
+        700,
+        50,
+        60
+      ],
+      "lcd_match": true
+    },
+    {
+      "rom": 5,
+      "variation": 2,
+      "raw": [
+        54,
+        127,
+        30,
+        32
+      ],
+      "times_ms": [
+        1299,
+        1300,
+        50,
+        150
+      ],
+      "lcd_match": true
+    },
+    {
+      "rom": 5,
+      "variation": 3,
+      "raw": [
+        32,
+        24,
+        30,
+        32
+      ],
+      "times_ms": [
+        30,
+        50,
+        50,
+        60
+      ],
+      "lcd_match": true
+    },
+    {
+      "rom": 5,
+      "variation": 4,
+      "raw": [
+        32,
+        70,
+        30,
+        32
+      ],
+      "times_ms": [
+        800,
+        100,
+        50,
+        60
+      ],
+      "lcd_match": true
+    }
+  ],
+  "vectors": [
+    {
+      "rom": 4,
+      "transaction": 1,
+      "bus": 1,
+      "kind": "mix",
+      "display": 26,
+      "regs": [
+        "0x7c",
+        "0x7d"
+      ],
+      "observed": [
+        "0x370000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 2,
+      "bus": 1,
+      "kind": "mix",
+      "display": 25,
+      "regs": [
+        "0x7c",
+        "0x7d"
+      ],
+      "observed": [
+        "0x350000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 3,
+      "bus": 1,
+      "kind": "feedback",
+      "display": 20,
+      "regs": [
+        "0x06"
+      ],
+      "observed": [
+        "0xe5e5e6"
+      ],
+      "raw_candidates": [
+        26
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 4,
+      "bus": 1,
+      "kind": "feedback",
+      "display": 19,
+      "regs": [
+        "0x06"
+      ],
+      "observed": [
+        "0xe6e6e7"
+      ],
+      "raw_candidates": [
+        25
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 5,
+      "bus": 1,
+      "kind": "time",
+      "display": 351,
+      "regs": [
+        "0x0b"
+      ],
+      "observed": [
+        "0x292300"
+      ],
+      "raw_candidates": [
+        351
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 6,
+      "bus": 1,
+      "kind": "time",
+      "display": 350,
+      "regs": [
+        "0x0b"
+      ],
+      "observed": [
+        "0x290500"
+      ],
+      "raw_candidates": [
+        350
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 7,
+      "bus": 1,
+      "kind": "time",
+      "display": 701,
+      "regs": [
+        "0x0c"
+      ],
+      "observed": [
+        "0x522700"
+      ],
+      "raw_candidates": [
+        701
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 8,
+      "bus": 1,
+      "kind": "time",
+      "display": 700,
+      "regs": [
+        "0x0c"
+      ],
+      "observed": [
+        "0x520900"
+      ],
+      "raw_candidates": [
+        700
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 9,
+      "bus": 2,
+      "kind": "mix",
+      "display": 24,
+      "regs": [
+        "0x7a",
+        "0x7b"
+      ],
+      "observed": [
+        "0x338000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        31
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 10,
+      "bus": 2,
+      "kind": "mix",
+      "display": 23,
+      "regs": [
+        "0x7a",
+        "0x7b"
+      ],
+      "observed": [
+        "0x320000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        30
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 11,
+      "bus": 2,
+      "kind": "feedback",
+      "display": 26,
+      "regs": [
+        "0x07"
+      ],
+      "observed": [
+        "0xdededf"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 12,
+      "bus": 2,
+      "kind": "feedback",
+      "display": 25,
+      "regs": [
+        "0x07"
+      ],
+      "observed": [
+        "0xdfdfe0"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 13,
+      "bus": 2,
+      "kind": "time",
+      "display": 51,
+      "regs": [
+        "0x0f"
+      ],
+      "observed": [
+        "0xf05c00"
+      ],
+      "raw_candidates": [
+        51
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 14,
+      "bus": 2,
+      "kind": "time",
+      "display": 50,
+      "regs": [
+        "0x0f"
+      ],
+      "observed": [
+        "0xf03e00"
+      ],
+      "raw_candidates": [
+        50
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 15,
+      "bus": 2,
+      "kind": "time",
+      "display": 61,
+      "regs": [
+        "0x10"
+      ],
+      "observed": [
+        "0xf18800"
+      ],
+      "raw_candidates": [
+        61
+      ],
+      "match": true
+    },
+    {
+      "rom": 4,
+      "transaction": 16,
+      "bus": 2,
+      "kind": "time",
+      "display": 60,
+      "regs": [
+        "0x10"
+      ],
+      "observed": [
+        "0xf16a00"
+      ],
+      "raw_candidates": [
+        60
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 1,
+      "bus": 1,
+      "kind": "mix",
+      "display": 26,
+      "regs": [
+        "0x7c",
+        "0x7d"
+      ],
+      "observed": [
+        "0x370000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 2,
+      "bus": 1,
+      "kind": "mix",
+      "display": 25,
+      "regs": [
+        "0x7c",
+        "0x7d"
+      ],
+      "observed": [
+        "0x350000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 3,
+      "bus": 1,
+      "kind": "feedback",
+      "display": 20,
+      "regs": [
+        "0x06"
+      ],
+      "observed": [
+        "0xe5e5e6"
+      ],
+      "raw_candidates": [
+        26
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 4,
+      "bus": 1,
+      "kind": "feedback",
+      "display": 19,
+      "regs": [
+        "0x06"
+      ],
+      "observed": [
+        "0xe6e6e7"
+      ],
+      "raw_candidates": [
+        25
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 5,
+      "bus": 1,
+      "kind": "time",
+      "display": 351,
+      "regs": [
+        "0x0b"
+      ],
+      "observed": [
+        "0x3c5500"
+      ],
+      "raw_candidates": [
+        351
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 6,
+      "bus": 1,
+      "kind": "time",
+      "display": 350,
+      "regs": [
+        "0x0b"
+      ],
+      "observed": [
+        "0x3c2900"
+      ],
+      "raw_candidates": [
+        350
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 7,
+      "bus": 1,
+      "kind": "time",
+      "display": 701,
+      "regs": [
+        "0x0c"
+      ],
+      "observed": [
+        "0x787d00"
+      ],
+      "raw_candidates": [
+        701
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 8,
+      "bus": 1,
+      "kind": "time",
+      "display": 700,
+      "regs": [
+        "0x0c"
+      ],
+      "observed": [
+        "0x785100"
+      ],
+      "raw_candidates": [
+        700
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 9,
+      "bus": 2,
+      "kind": "mix",
+      "display": 24,
+      "regs": [
+        "0x7a",
+        "0x7b"
+      ],
+      "observed": [
+        "0x338000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        31
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 10,
+      "bus": 2,
+      "kind": "mix",
+      "display": 23,
+      "regs": [
+        "0x7a",
+        "0x7b"
+      ],
+      "observed": [
+        "0x320000",
+        "0x7fff00"
+      ],
+      "raw_candidates": [
+        30
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 11,
+      "bus": 2,
+      "kind": "feedback",
+      "display": 26,
+      "regs": [
+        "0x07"
+      ],
+      "observed": [
+        "0xdededf"
+      ],
+      "raw_candidates": [
+        33
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 12,
+      "bus": 2,
+      "kind": "feedback",
+      "display": 25,
+      "regs": [
+        "0x07"
+      ],
+      "observed": [
+        "0xdfdfe0"
+      ],
+      "raw_candidates": [
+        32
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 13,
+      "bus": 2,
+      "kind": "time",
+      "display": 51,
+      "regs": [
+        "0x0f"
+      ],
+      "observed": [
+        "0xe83600"
+      ],
+      "raw_candidates": [
+        51
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 14,
+      "bus": 2,
+      "kind": "time",
+      "display": 50,
+      "regs": [
+        "0x0f"
+      ],
+      "observed": [
+        "0xe80a00"
+      ],
+      "raw_candidates": [
+        50
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 15,
+      "bus": 2,
+      "kind": "time",
+      "display": 61,
+      "regs": [
+        "0x10"
+      ],
+      "observed": [
+        "0xe9ee00"
+      ],
+      "raw_candidates": [
+        61
+      ],
+      "match": true
+    },
+    {
+      "rom": 5,
+      "transaction": 16,
+      "bus": 2,
+      "kind": "time",
+      "display": 60,
+      "regs": [
+        "0x10"
+      ],
+      "observed": [
+        "0xe9c200"
+      ],
+      "raw_candidates": [
+        60
+      ],
+      "match": true
+    }
+  ],
+  "short_delay_word_offsets": {
+    "4": 60002,
+    "5": 57202
+  },
+  "limitations": [
+    "Static factory rows, V2–4 ordered initialization not captured here.",
+    "Short time offsets inferred from observed adjacent writes; full range and routing not independently exercised.",
+    "No new build."
+  ]
+}
