@@ -1,4 +1,34 @@
 # AR / TROLLfx ASR-10 — Master operational handoff
+Updated 2026-12-04 Pacific. **This current coordination section supersedes all historical status and assignments below.** GitHub is the shared record; fetch relevant heads at every task boundary. Agents cannot see other chats or directly message each other. Preserve all prior releases; no unreviewed merges.
+
+## Current workstreams and exact pins
+| Owner | Branch | Reviewed pin | State |
+|---|---|---|---|
+| Primary ChatGPT | chatgpt/arr50-retro-v02 | c9fe7bffded2fe441aebfc999b10fecce026eafd | Source candidate, NOT build-ready |
+| Research Codex | research/all-rom-firmware-evidence | b31a2c20dab59bfc652a7800d697d15040f1549f | ROM37 scan complete; targeted differential replay next |
+| Independent ChatGPT | research/chatgpt-independent-fidelity | 974c121f716b5a9d6b7281dd191a5b60618158cb | Pitch arrays delivered; filter/amplifier and independent arithmetic audit next |
+| DSP lab | chatgpt/ar-dsp-lab-v01 | 588c13f9d51e99cd4b71b50c7bf4bc1a2d5b08d4 | Reuse existing instrumentation; slider slew not complete absolute conversion |
+| Build Codex | codex/arr50-v01-identity-2026-12-04 | f9d806e07e7fb352873a301fe105702491be7b11 | V0.1 installed; wait for explicit V0.2 pin |
+| Standalone ARR01 | chatgpt/arr-batch-01 | 9dc8f0981ce3fbab69258290f0889e260d86060f | Protected source; no blanket installed claim |
+| Quarantined ROM37 workaround | chatgpt/arr50-rom37-headroom-v02 | 15c0be2291fa04e99cc136c3c91077bdbac045d2 | Do NOT build/merge; narrows effective width, not original behavior |
+
+## Installed baseline and release gate
+ARR50 V0.1 actual source 76ba91d7aee80a0d4f96935ff9c04674dc9bd07c; report docs/build-results/ARR50_V01_WINDOWS_BUILD_2026-12-04.md at build report pin above. 50 definitions, 674 mappings (old 670 stale), 197 variation/default sets, 78 pages, 878 host parameters, 49 captured settings selectors. 100000 ownership handoffs, SDK 19/19 General and 14/14 Single Precision. Module SHA256 732cbc009460083fb10b17954000bf48e586b18dc73e2119141dc477b6ccef70. All 94 prior bundles preserved. User reports ROM37 negative-center ringing; other effects not exhaustively tested. State bypass pass does not prove audio bypass. Block-last-point automation and missing silence flag reported.
+V0.2 inherits build fixes, unique class suffix 41525203 (not quarantined 41525202), bundle TrollfxASR10ARR50V02, target TrollfxASR10FXUnit50V101. Native retro GDI editor, three visible sends, independent 32-sample latency bypass with 64-frame fade, unity legacy mix hidden, silence flag calculation and six decay table bindings in source. No V0.2 compilation or listening yet. Keep legacy Hall compatibility, verify its effective input send, do not silently change approved standalone/Force builds. Gate: correct host discrete decay parameter registration and wheel stepping, raw factory recall path (currently sync applies display only), bus labels and routing exceptions, parameter grouping, in-place bypass and latency, state compatibility, bounded validation. Verify real audio and CPU cost of chunked processing. No hidden fourth dry path, no normalization/limiter. Sample-accurate automation remains open.
+
+## Evidence intake queue
+- Reverb: ba59aab41683b54086199200cd5beab8d82869b9, research/evidence/original-reverb-decay-display-tables.json and docs/ORIGINAL_REVERB_DECAY_DISPLAY_HANDOFF.md. Six x128 numeric positions, 12 observed anchors, 24 derived preset indices. Source integrated in V0.2; ROM17 pointer provisional; host list/stepping tests pending.
+- Pitch: 974c121f716b5a9d6b7281dd191a5b60618158cb, research/evidence/original-pitch-complete-v3.json and research/prototypes/original_pitch.hpp. Two 25-entry signed arrays, 26 rows/20 distinct observations, 24 predicted factory voice coefficients. Integrate compact integer encoder with shared original_parameter conversion; coarse semitones stay direct, fine retains signed raw alias. Existing coupled domain assumes both peers same domain: inspect service path and fix per-peer representation before binding. Do not simply use raw flag on both. Factory recall and endpoints require original OS validation. Keep ROM40 REGEN/pan.
+- ROM04/05: 127e3c890983aa93b6fb7f40025285eb3a36d5cd, research/evidence/rom04-05-independent-raw-audit.json. ROM04 already raw mix and feedback; ROM05 reuse shared encoders with seeds32/24. Preserve long-bus policy and timing; short bus not established for production. Add known VAR1 raw recall, other aliases pending.
+- CPU: 9255d093ae37466f7e5de3f5aa6b961a4cc30e53. ROM09/11/12/13 operands; integration partial. ROM12 published D7FF/20/03 target38FFF4 conflicts with computed38FFC0; Build Codex fixed assertion only. Reconcile original capture before claiming parity.
+- ROM37: b31a2c20dab59bfc652a7800d697d15040f1549f, research/evidence/rom37/original-arithmetic-recovery-2026-12-04.json. 50 programs scanned, 45 MACH writers, unique signature ROM37. Address word vs byte ring 6478 vs6477; no hardware truth. Research Codex targeted 20s matched renders, continuous PC0C–20 pipeline, negative/positive center, feedback zero/high; stop if silicon trace necessary. Independent ChatGPT spec/source audit only, no duplicate 50-program scan. Existing accumulator guard inherited from baseline, no new limiter in V0.2. Do not promote speculative core changes.
+- ROM27–32: independent ChatGPT numerical derivation; Research Codex only targeted missing original execution evidence. All callback families: inventory complete, computations incomplete. No repeat broad sweeps.
+
+## Coordination rules
+Original OS policy docs/ORIGINAL_OS_RESEARCH_POLICY.md on canonical research branch; existing tools and private resources reused. Research Codex captures; independent ChatGPT derives numerical evidence; primary ChatGPT integrates and owns release pins; Build Codex compiles/installs only explicit pin; user listening approval. Separate experimental branches from release candidate. Every handoff records evidence/source pin, observed vs derived vs provisional, tests actually executed, integration status, owner and next action. No raw proprietary assets in shared research repo. Private pin f3871d4a6d618b3e12d189a652492c08e842aedd. Do not confuse source audit with compiled validation, emulator agreement with silicon truth, mapped presets with full factory state. Keep Force port after Windows collection validation.
+
+## Historical handoffs (superseded where inconsistent)
+# AR / TROLLfx ASR-10 — Master operational handoff
 Updated 2026-12-02 Pacific. This document supersedes older status and assignment notes; older numerical evidence remains useful at its pinned commits. GitHub is the shared project record. Read this file first on every resume/new chat, then fetch branch heads to detect changes.
 
 ## Team and product policy
