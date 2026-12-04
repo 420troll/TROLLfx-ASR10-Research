@@ -127,7 +127,7 @@ inline bool dist_q(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
 }
 inline bool plate_decay(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(!domain(v,w,cap,n,1,20,10000))return false;
-    w[0]={0x6e,batch02::decay_index<20,10000,71,73,27>(v)<<16};n=1;return true;
+    w[0]={0x6e,original_decay::index(17,v)<<16};n=1;return true;
 }
 template<unsigned R>
 inline bool attack_us(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
