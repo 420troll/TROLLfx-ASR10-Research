@@ -355,15 +355,8 @@ inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcep
 }
 
 namespace rom05 {
-inline bool encode_bus1(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==25){if(!domain(v,w,cap,n,2,0,99))return false;w[0]={0x7c,0x350000u};w[1]={0x7d,0x7fff00u};n=2;return true;}
-    return batch01::busmix<0x7c,0x7d>(v,w,cap,n);
-}
-inline bool encode_feedback(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
-    if(v==20){if(!domain(v,w,cap,n,1,0,99))return false;w[0]={0x06,0xe5e5e6u};n=1;return true;}
-    if(v==19){if(!domain(v,w,cap,n,1,0,99))return false;w[0]={0x06,0xe6e6e7u};n=1;return true;}
-    return feedback<6>(v,w,cap,n);
-}
+inline bool encode_bus1(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {return rom04::encode_bus1(raw,w,cap,n);}
+inline bool encode_feedback(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {return rom04::encode_feedback(raw,w,cap,n);}
 inline bool encode_delay_l(int v,Write* w,std::size_t cap,std::size_t& n) noexcept {
     if(v==351){if(!domain(v,w,cap,n,1,0,1300))return false;w[0]={0x0b,0x3c5500u};n=1;return true;}
     if(v==350){if(!domain(v,w,cap,n,1,0,1300))return false;w[0]={0x0b,0x3c2900u};n=1;return true;}
@@ -375,8 +368,8 @@ inline bool encode_delay_r(int v,Write* w,std::size_t cap,std::size_t& n) noexce
     return time<0x0c,44,1,1300>(v,w,cap,n);
 }
 inline constexpr std::array<FactoryMappedParameter,4> kMappings{{
-    {"bus1","B1 Mix","",0,99,25,nullptr,0,&encode_bus1},
-    {"feedback","Feedback","",0,99,19,nullptr,0,&encode_feedback},
+    {"bus1","Bus 1 Delay Mix","",0,99,25,nullptr,0,&encode_bus1,nullptr,nullptr,{},true,32},
+    {"feedback","Bus 1 Feedback","",0,99,19,nullptr,0,&encode_feedback,nullptr,nullptr,{},true,24},
     {"delay_l","Delay L","ms",0,1300,350,nullptr,0,&encode_delay_l},
     {"delay_r","Delay R","ms",0,1300,700,nullptr,0,&encode_delay_r}
 }};
