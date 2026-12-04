@@ -1,0 +1,588 @@
+{
+  "schema": "original-pitch-static-v2",
+  "private_firmware_pin": "f3871d4a6d618b3e12d189a652492c08e842aedd",
+  "prior_evidence": "4e091916fc4a3a0de963129bfa1180faf5a01547",
+  "production_pin": "9dc8f0981ce3fbab69258290f0889e260d86060f",
+  "method": "Static 68000 interpretation: signed fine byte combined with coarse offset, clamp 0..0x1800 before doubling fractional byte; helper takes lower integer table index and multiplies signed adjacent difference by unsigned fraction, truncates magnitude then restores sign. Regression against previous observed writes, no new emulator run.",
+  "table_addresses": {
+    "rom39_41": "0xFFFB5BB7",
+    "rom40": "0xFFFB5B6C"
+  },
+  "handler_addresses": {
+    "rom39": "0xFFFAEC8A",
+    "rom40": "0xFFFAF584",
+    "rom41": "0xFFFAFD74",
+    "rom40_interpolation": "0xFFFAF5C4"
+  },
+  "preset_rows": {
+    "rom39": {
+      "base": "0xFFFAE9DC",
+      "stride": 34
+    },
+    "rom40": {
+      "base": "0xFFFAF34A",
+      "stride": 38
+    },
+    "rom41": {
+      "base": "0xFFFAFC34",
+      "stride": 32
+    }
+  },
+  "observed": [
+    {
+      "rom": 39,
+      "semi": 1,
+      "raw_fine": -7,
+      "observed": "0x072f94",
+      "predicted": "0x072f94",
+      "transaction": 3,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 39,
+      "semi": 0,
+      "raw_fine": -7,
+      "observed": "0xff9b75",
+      "predicted": "0xff9b75",
+      "transaction": 4,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 39,
+      "semi": 0,
+      "raw_fine": -6,
+      "observed": "0xffa9d2",
+      "predicted": "0xffa9d2",
+      "transaction": 5,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 39,
+      "semi": 0,
+      "raw_fine": -7,
+      "observed": "0xff9b75",
+      "predicted": "0xff9b75",
+      "transaction": 6,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 39,
+      "semi": 1,
+      "raw_fine": 5,
+      "observed": "0x07eaa5",
+      "predicted": "0x07eaa5",
+      "transaction": 9,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 39,
+      "semi": 0,
+      "raw_fine": 5,
+      "observed": "0x004c04",
+      "predicted": "0x004c04",
+      "transaction": 10,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 39,
+      "semi": 0,
+      "raw_fine": 7,
+      "observed": "0x006a6c",
+      "predicted": "0x006a6c",
+      "transaction": 11,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 39,
+      "semi": 0,
+      "raw_fine": 6,
+      "observed": "0x005b38",
+      "predicted": "0x005b38",
+      "transaction": 12,
+      "source_blob": "b1ea96eaae4661f802c06ccd59a43e33c8bb6bc0"
+    },
+    {
+      "rom": 40,
+      "semi": 9,
+      "raw_fine": 0,
+      "observed": "0xfff3e4",
+      "predicted": "0xfff3e4",
+      "transaction": 5,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": 8,
+      "raw_fine": 0,
+      "observed": "0xfff592",
+      "predicted": "0xfff592",
+      "transaction": 6,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": 8,
+      "raw_fine": 1,
+      "observed": "0xfff58f",
+      "predicted": "0xfff58f",
+      "transaction": 7,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": 8,
+      "raw_fine": 0,
+      "observed": "0xfff592",
+      "predicted": "0xfff592",
+      "transaction": 8,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": 9,
+      "raw_fine": 0,
+      "observed": "0xfff3e4",
+      "predicted": "0xfff3e4",
+      "transaction": 5,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": 8,
+      "raw_fine": 0,
+      "observed": "0xfff592",
+      "predicted": "0xfff592",
+      "transaction": 6,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": 8,
+      "raw_fine": 1,
+      "observed": "0xfff58f",
+      "predicted": "0xfff58f",
+      "transaction": 7,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": 8,
+      "raw_fine": 0,
+      "observed": "0xfff592",
+      "predicted": "0xfff592",
+      "transaction": 8,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": -7,
+      "raw_fine": 0,
+      "observed": "0x0005e8",
+      "predicted": "0x0005e8",
+      "transaction": 11,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": -8,
+      "raw_fine": 0,
+      "observed": "0x000693",
+      "predicted": "0x000693",
+      "transaction": 12,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": -8,
+      "raw_fine": 1,
+      "observed": "0x000692",
+      "predicted": "0x000692",
+      "transaction": 13,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 40,
+      "semi": -8,
+      "raw_fine": 0,
+      "observed": "0x000693",
+      "predicted": "0x000693",
+      "transaction": 14,
+      "source_blob": "536ff01417dd889f091ab51343cc76e1adb66ee1"
+    },
+    {
+      "rom": 41,
+      "semi": 0,
+      "raw_fine": -13,
+      "observed": "0xff4547",
+      "predicted": "0xff4547",
+      "transaction": 5,
+      "source_blob": "b209f28c4e5850745e470a3e2abc21ae26575898"
+    },
+    {
+      "rom": 41,
+      "semi": 0,
+      "raw_fine": -14,
+      "observed": "0xff36ea",
+      "predicted": "0xff36ea",
+      "transaction": 6,
+      "source_blob": "b209f28c4e5850745e470a3e2abc21ae26575898"
+    },
+    {
+      "rom": 41,
+      "semi": 0,
+      "raw_fine": -13,
+      "observed": "0xff4547",
+      "predicted": "0xff4547",
+      "transaction": 5,
+      "source_blob": "b209f28c4e5850745e470a3e2abc21ae26575898"
+    },
+    {
+      "rom": 41,
+      "semi": 0,
+      "raw_fine": -14,
+      "observed": "0xff36ea",
+      "predicted": "0xff36ea",
+      "transaction": 6,
+      "source_blob": "b209f28c4e5850745e470a3e2abc21ae26575898"
+    },
+    {
+      "rom": 41,
+      "semi": 0,
+      "raw_fine": 14,
+      "observed": "0x00d4d8",
+      "predicted": "0x00d4d8",
+      "transaction": 9,
+      "source_blob": "b209f28c4e5850745e470a3e2abc21ae26575898"
+    },
+    {
+      "rom": 41,
+      "semi": 0,
+      "raw_fine": 13,
+      "observed": "0x00c5a4",
+      "predicted": "0x00c5a4",
+      "transaction": 10,
+      "source_blob": "b209f28c4e5850745e470a3e2abc21ae26575898"
+    }
+  ],
+  "presets": [
+    {
+      "rom": 39,
+      "variation": 1,
+      "voices": [
+        {
+          "semi": 0,
+          "raw_fine": -7,
+          "coefficient": "0xff9b75"
+        },
+        {
+          "semi": 0,
+          "raw_fine": 5,
+          "coefficient": "0x004c04"
+        }
+      ]
+    },
+    {
+      "rom": 39,
+      "variation": 2,
+      "voices": [
+        {
+          "semi": 0,
+          "raw_fine": -15,
+          "coefficient": "0xff288d"
+        },
+        {
+          "semi": 0,
+          "raw_fine": -5,
+          "coefficient": "0xffb82f"
+        }
+      ]
+    },
+    {
+      "rom": 39,
+      "variation": 3,
+      "voices": [
+        {
+          "semi": 0,
+          "raw_fine": 4,
+          "coefficient": "0x003cd0"
+        },
+        {
+          "semi": 0,
+          "raw_fine": 4,
+          "coefficient": "0x003cd0"
+        }
+      ]
+    },
+    {
+      "rom": 39,
+      "variation": 4,
+      "voices": [
+        {
+          "semi": -5,
+          "raw_fine": -21,
+          "coefficient": "0xdf032d"
+        },
+        {
+          "semi": 3,
+          "raw_fine": 0,
+          "coefficient": "0x183780"
+        }
+      ]
+    },
+    {
+      "rom": 40,
+      "variation": 1,
+      "voices": [
+        {
+          "semi": 8,
+          "raw_fine": 0,
+          "coefficient": "0xfff592"
+        },
+        {
+          "semi": -8,
+          "raw_fine": 0,
+          "coefficient": "0x000693"
+        }
+      ]
+    },
+    {
+      "rom": 40,
+      "variation": 2,
+      "voices": [
+        {
+          "semi": -4,
+          "raw_fine": 0,
+          "coefficient": "0x0003aa"
+        },
+        {
+          "semi": -5,
+          "raw_fine": 1,
+          "coefficient": "0x000474"
+        }
+      ]
+    },
+    {
+      "rom": 40,
+      "variation": 3,
+      "voices": [
+        {
+          "semi": 1,
+          "raw_fine": 18,
+          "coefficient": "0xfffeca"
+        },
+        {
+          "semi": 0,
+          "raw_fine": 52,
+          "coefficient": "0xffff93"
+        }
+      ]
+    },
+    {
+      "rom": 40,
+      "variation": 4,
+      "voices": [
+        {
+          "semi": 2,
+          "raw_fine": 4,
+          "coefficient": "0xfffdcb"
+        },
+        {
+          "semi": -1,
+          "raw_fine": 13,
+          "coefficient": "0x0000e6"
+        }
+      ]
+    },
+    {
+      "rom": 41,
+      "variation": 1,
+      "voices": [
+        {
+          "semi": 0,
+          "raw_fine": -14,
+          "coefficient": "0xff36ea"
+        },
+        {
+          "semi": 0,
+          "raw_fine": 13,
+          "coefficient": "0x00c5a4"
+        }
+      ]
+    },
+    {
+      "rom": 41,
+      "variation": 2,
+      "voices": [
+        {
+          "semi": 0,
+          "raw_fine": -21,
+          "coefficient": "0xfed25f"
+        },
+        {
+          "semi": 0,
+          "raw_fine": 9,
+          "coefficient": "0x0088d4"
+        }
+      ]
+    },
+    {
+      "rom": 41,
+      "variation": 3,
+      "voices": [
+        {
+          "semi": 0,
+          "raw_fine": -21,
+          "coefficient": "0xfed25f"
+        },
+        {
+          "semi": 0,
+          "raw_fine": 13,
+          "coefficient": "0x00c5a4"
+        }
+      ]
+    },
+    {
+      "rom": 41,
+      "variation": 4,
+      "voices": [
+        {
+          "semi": 0,
+          "raw_fine": 127,
+          "coefficient": "0x078acc"
+        },
+        {
+          "semi": 0,
+          "raw_fine": -127,
+          "coefficient": "0xf8dfdd"
+        }
+      ]
+    }
+  ],
+  "boundary": [
+    {
+      "rom": 39,
+      "semi": -12,
+      "raw_fine": -127,
+      "coefficient": "0xc00300"
+    },
+    {
+      "rom": 39,
+      "semi": -12,
+      "raw_fine": -1,
+      "coefficient": "0xc00300"
+    },
+    {
+      "rom": 39,
+      "semi": -12,
+      "raw_fine": 0,
+      "coefficient": "0xc00300"
+    },
+    {
+      "rom": 39,
+      "semi": -12,
+      "raw_fine": 1,
+      "coefficient": "0xc00a94"
+    },
+    {
+      "rom": 39,
+      "semi": -12,
+      "raw_fine": 127,
+      "coefficient": "0xc3c56c"
+    },
+    {
+      "rom": 39,
+      "semi": 12,
+      "raw_fine": -127,
+      "coefficient": "0x71bf36"
+    },
+    {
+      "rom": 39,
+      "semi": 12,
+      "raw_fine": -1,
+      "coefficient": "0x7fa1ca"
+    },
+    {
+      "rom": 39,
+      "semi": 12,
+      "raw_fine": 0,
+      "coefficient": "0x7fbe00"
+    },
+    {
+      "rom": 39,
+      "semi": 12,
+      "raw_fine": 1,
+      "coefficient": "0x7fbe00"
+    },
+    {
+      "rom": 39,
+      "semi": 12,
+      "raw_fine": 127,
+      "coefficient": "0x7fbe00"
+    },
+    {
+      "rom": 40,
+      "semi": -12,
+      "raw_fine": -127,
+      "coefficient": "0x0008e1"
+    },
+    {
+      "rom": 40,
+      "semi": -12,
+      "raw_fine": -1,
+      "coefficient": "0x0008e1"
+    },
+    {
+      "rom": 40,
+      "semi": -12,
+      "raw_fine": 0,
+      "coefficient": "0x0008e1"
+    },
+    {
+      "rom": 40,
+      "semi": -12,
+      "raw_fine": 1,
+      "coefficient": "0x0008e0"
+    },
+    {
+      "rom": 40,
+      "semi": -12,
+      "raw_fine": 127,
+      "coefficient": "0x00085c"
+    },
+    {
+      "rom": 40,
+      "semi": 12,
+      "raw_fine": -127,
+      "coefficient": "0xfff03a"
+    },
+    {
+      "rom": 40,
+      "semi": 12,
+      "raw_fine": -1,
+      "coefficient": "0xffee47"
+    },
+    {
+      "rom": 40,
+      "semi": 12,
+      "raw_fine": 0,
+      "coefficient": "0xffee43"
+    },
+    {
+      "rom": 40,
+      "semi": 12,
+      "raw_fine": 1,
+      "coefficient": "0xffee43"
+    },
+    {
+      "rom": 40,
+      "semi": 12,
+      "raw_fine": 127,
+      "coefficient": "0xffee43"
+    }
+  ],
+  "limitations": [
+    "Raw preset fields extracted from boot definitions; confirm OS 3.53 recall before treating predicted coefficients as observed.",
+    "Boundary vectors static predictions only. Fine edit alias inversion not directly traced.",
+    "No new production build."
+  ]
+}
