@@ -29,9 +29,10 @@ constexpr ParamID kSelect=unit::editor::kSelect,kMix=unit::editor::kMix,kBypass=
 constexpr ParamID varID(EffectSlot slot){return unit::editor::variation_id(slot);}
 constexpr ParamID controlID(EffectSlot slot,unsigned i){return unit::editor::control_id(slot,i);}
 constexpr ParamID sendID(EffectSlot slot,unsigned bus){return varID(slot)+40+bus;}
-constexpr int32 kOldMagic=0x46585011;
-constexpr int32 kMagic=0x46585012; // FX50 V1.0.1 candidate
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x46585011);
+constexpr int32 kPreviousV1Magic=0x46585011;
+constexpr int32 kPreviousV101Magic=0x46585012;
+constexpr int32 kMagic=0x41525201; // ARR-50 V0.1 state
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525201);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -184,7 +185,7 @@ public:
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE{
         if(!state)return kResultFalse;IBStreamer s(state,kLittleEndian);
         int32 magic=0,selected=0,mix=0,bypass=0;
-        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kOldMagic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
+        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
            !s.readInt32(mix)||mix<0||mix>100||!s.readInt32(bypass)||(bypass!=0&&bypass!=1))return kResultFalse;
         std::array<std::array<int32,3>,kSlots.size()> sends{};
         std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{};
@@ -196,7 +197,7 @@ public:
                 if(!s.readInt32(id)||id!=int32(controlID(kSlots[i],j))||!s.readInt32(v)||v<def.mappings[j].minimum||v>def.mappings[j].maximum)return kResultFalse;
                 values[i][j]=v;
             }
-            for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic==kMagic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;}
+            for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic!=kPreviousV1Magic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;}
         }
         // Host is responsible for serializing state restoration with editing.
         // No DSP or worker ownership mutation occurs here.
@@ -290,6 +291,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR10 FX Unit 50 V1.0.1 Preview",0,
-        Steinberg::Vst::PlugType::kFx,"1.0.1",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.1",0,
+        Steinberg::Vst::PlugType::kFx,"0.1.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY

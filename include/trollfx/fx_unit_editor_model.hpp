@@ -25,7 +25,8 @@ inline constexpr unsigned kSelect=0,kMix=1,kBypass=2,kActive=3,kLoad=4;
 // unresolved. Enable a slot only after full factory-state verification.
 constexpr bool factory_variations_verified(EffectSlot) noexcept {return false;}
 // ROM07's four complete LCD rows are observed; hidden DSP state is not.
-constexpr bool display_presets_available(EffectSlot slot) noexcept {return slot!=2 && slot>=1 && slot<=50; // captured mapped settings, not full hidden state}
+// Captured mapped settings are available; these are not complete hidden factory states.
+constexpr bool display_presets_available(EffectSlot slot) noexcept {return slot!=2 && slot>=1 && slot<=50;}
 constexpr unsigned variation_id(EffectSlot slot) noexcept{return 1000+64*slot;}
 constexpr unsigned control_id(EffectSlot slot,unsigned index) noexcept{return variation_id(slot)+1+index;}
 constexpr unsigned send_id(EffectSlot slot,unsigned bus) noexcept {return variation_id(slot)+40+bus;}

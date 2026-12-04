@@ -928,7 +928,7 @@ if(ASR10_PC_FX_UNIT_50)
     message(FATAL_ERROR "FX Unit pilot identity generation failed")
   endif()
   set(fx_unit_target TrollfxASR10FXUnit50V101)
-  smtg_add_vst3plugin(${fx_unit_target}
+  smtg_add_vst3plugin(${fx_unit_target} PACKAGE_NAME TrollfxASR10ARR50V01 SOURCES_LIST
     source/fx_unit_pilot.cpp
     ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
     ${EMU}/force_plugin/src/FactoryPackageProvider.cpp

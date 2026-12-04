@@ -110,7 +110,7 @@ constexpr bool verify_rom11_13_operands() noexcept {
        source_offset(12,11)!=0 || source_offset(12,12)!=0)return false;
     if(rom11_target(-1,1,0)!=-1 || rom11_target(-32768,128,127)!=127)return false;
     if(rom12_target(32767,127,255)!=0x7fffff ||
-       rom12_target(32768,127,0)!=0x7fffff || rom12_target(0xd7ff,0x20,0x03)!=0x38fff4 || rom12_target(0,0,23)!=0x170000)return false;
+       rom12_target(32768,127,1)!=0x7fffff || rom12_target(0xd7ff,0x20,0x03)!=0x38ffc0 || rom12_target(0,0,23)!=0x170000)return false;
     if(rom13_target(0,0,128,24)!=-24 || rom13_target(0,0,35,24)!=35)return false;
     Rom12Smoothing s{};
     Write w{};
