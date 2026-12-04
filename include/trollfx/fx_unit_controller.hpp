@@ -125,6 +125,7 @@ public:
         mix_=std::clamp(percent,0.f,100.f);
         if(auto* a=mailbox_.active())a->engine.setMix(mix_);
     }
+    void set_bypass(bool enabled) noexcept { bypass_target_=enabled?1.f:0.f; }
     // Audio thread only. Short fade-out/fade-in; old DSP memory is not reused.
     // Align every selected path to the fixed reported host latency.
     void process(const float* const* in,float* const* out,std::size_t frames) noexcept {
@@ -144,26 +145,44 @@ public:
             const auto n=fade_==Fade::Steady?frames-pos:std::min(frames-pos,remaining_);
             const float* x[2]{in&&in[0]?in[0]+pos:nullptr,in&&in[1]?in[1]+pos:nullptr};
             float* y[2]{out[0]+pos,out[1]+pos};
-            if(auto* a=mailbox_.active()){a->engine.process(x,y,n);a->align(y,n);}
-            else for(std::size_t i=0;i<n;++i){
-                const auto l=x[0]?x[0][i]:0.f,r=x[1]?x[1][i]:0.f;
-                y[0][i]=dry_[0][dry_pos_];y[1][i]=dry_[1][dry_pos_];
-                dry_[0][dry_pos_]=std::isfinite(l)?l:0.f;dry_[1][dry_pos_]=std::isfinite(r)?r:0.f;
-                dry_pos_=(dry_pos_+1)%kLatency;
-            }
-            if(fade_!=Fade::Steady){
-                for(std::size_t i=0;i<n;++i){
-                    const auto left=remaining_-i-1;
-                    const float gain=fade_==Fade::Out?float(left)/kFadeFrames:
-                        float(kFadeFrames-left)/kFadeFrames;
-                    y[0][i]*=gain;y[1][i]*=gain;
+            // Capture input before processing, including in-place host buffers.
+            // Bound temporary storage to the fixed latency, with no allocations.
+            for(std::size_t offset=0;offset<n;){
+                const auto chunk=std::min<std::size_t>(kLatency,n-offset);
+                std::array<std::array<float,kLatency>,2> delayed{};
+                for(std::size_t i=0;i<chunk;++i){
+                    for(unsigned c=0;c<2;++c){
+                        const float v=x[c]?x[c][offset+i]:0.f;
+                        delayed[c][i]=dry_[c][dry_pos_];
+                        dry_[c][dry_pos_]=std::isfinite(v)?v:0.f;
+                    }
+                    dry_pos_=(dry_pos_+1)%kLatency;
                 }
-                remaining_-=n;
+                const float* cx[2]{x[0]?x[0]+offset:nullptr,x[1]?x[1]+offset:nullptr};
+                float* cy[2]{y[0]+offset,y[1]+offset};
+                if(auto* a=mailbox_.active()){a->engine.process(cx,cy,chunk);a->align(cy,chunk);}
+                else for(std::size_t i=0;i<chunk;++i)
+                    for(unsigned c=0;c<2;++c)cy[c][i]=delayed[c][i];
+                for(std::size_t i=0;i<chunk;++i){
+                    if(bypass_amount_<bypass_target_)bypass_amount_=std::min(bypass_target_,bypass_amount_+1.f/64.f);
+                    else if(bypass_amount_>bypass_target_)bypass_amount_=std::max(bypass_target_,bypass_amount_-1.f/64.f);
+                    const auto j=offset+i;
+                    const float gain=fade_==Fade::Steady?1.f:fade_==Fade::Out?
+                        float(remaining_-j-1)/kFadeFrames:float(kFadeFrames-(remaining_-j-1))/kFadeFrames;
+                    for(unsigned c=0;c<2;++c){
+                        const float wet=cy[c][i]*gain;
+                        cy[c][i]=bypass_amount_==1.f?delayed[c][i]:
+                            wet*(1.f-bypass_amount_)+delayed[c][i]*bypass_amount_;
+                    }
+                }
+                offset+=chunk;
             }
+            if(fade_!=Fade::Steady)remaining_-=n;
             pos+=n;
         }
     }
 private:
+
     enum class Fade {Steady,Out,In};
     static constexpr std::size_t kFadeFrames=64;
     void activate() noexcept {
@@ -178,7 +197,8 @@ private:
     std::atomic<unsigned> active_slot_{0};
     Fade fade_=Fade::Steady;
     std::size_t remaining_=0;
-    float mix_=35.f;
+    float mix_=100.f;
+    float bypass_target_=0.f,bypass_amount_=0.f;
     std::array<std::array<float,kLatency>,2> dry_{};
     std::size_t dry_pos_=0;
 };
