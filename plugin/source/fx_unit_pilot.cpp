@@ -35,8 +35,9 @@ constexpr int32 kPreviousV101Magic=0x46585012;
 constexpr int32 kPreviousARRMagic=0x41525201;
 constexpr int32 kPreviousRetroMagic=0x41525203;
 constexpr int32 kPreviousRawMagic=0x41525204; // V0.2/V0.3 raw banks
-constexpr int32 kMagic=0x41525206; // V0.4: secondary send now active
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525206);
+constexpr int32 kPreviousDualMagic=0x41525206; // V0.4 dual sends, four delay mappings
+constexpr int32 kMagic=0x41525207; // V0.5 adds four mappings per delay effect
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525207);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -201,28 +202,32 @@ public:
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE{
         if(!state)return kResultFalse;IBStreamer s(state,kLittleEndian);
         int32 magic=0,selected=0,mix=0,bypass=0;
-        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousRawMagic&&magic!=kPreviousRetroMagic&&magic!=kPreviousARRMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
+        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousDualMagic&&magic!=kPreviousRawMagic&&magic!=kPreviousRetroMagic&&magic!=kPreviousARRMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
            !s.readInt32(mix)||mix<0||mix>100||!s.readInt32(bypass)||(bypass!=0&&bypass!=1))return kResultFalse;
         std::array<std::array<int32,3>,kSlots.size()> sends{};
         std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{},raw{};
         for(unsigned i=0;i<kSlots.size();++i){
             const auto& def=*unit::find(kSlots[i]);int32 slot=0,count=0;
             if(!s.readInt32(slot)||slot!=kSlots[i]||!s.readInt32(vars[i])||vars[i]<0||std::size_t(vars[i])>=def.variation_count||(!unit::editor::display_presets_available(def.slot)&&vars[i]!=0)||
-               !s.readInt32(count)||count!=int32(def.mapping_count))return kResultFalse;
-            for(unsigned j=0;j<def.mapping_count;++j){int32 id=0,v=0;
+               !s.readInt32(count)||count!=int32((magic!=kMagic&&(def.slot==4||def.slot==5))?4:def.mapping_count))return kResultFalse;
+            for(unsigned j=0;j<unsigned(count);++j){int32 id=0,v=0;
                 if(!s.readInt32(id)||id!=int32(controlID(kSlots[i],j))||!s.readInt32(v)||v<def.mappings[j].minimum||v>def.mappings[j].maximum)return kResultFalse;
                 values[i][j]=v;
                 const auto& m=def.mappings[j];
                 raw[i][j]=unit::presetRaw(def.slot,unsigned(vars[i]),m,v);
-                if(magic==kMagic||magic==kPreviousRawMagic){
+                if(magic==kMagic||magic==kPreviousDualMagic||magic==kPreviousRawMagic){
                     if(!s.readInt32(raw[i][j]))return kResultFalse;
                     if(!unit::valid_bank_raw(m,v,raw[i][j]))return kResultFalse;
                 }
             }
+            for(unsigned j=unsigned(count);j<def.mapping_count;++j){
+                int v=0;if(!def.default_value(unsigned(vars[i]),j,v))return kResultFalse;
+                values[i][j]=v;raw[i][j]=unit::presetRaw(def.slot,unsigned(vars[i]),def.mappings[j],v);
+            }
             for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic!=kPreviousV1Magic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;
                 // Earlier releases stored an inactive secondary send, usually 100.
                 // Do not turn it into audible processing on legacy-state import.
-                if(magic!=kMagic&&(def.slot==4||def.slot==5)&&b==1)sends[i][b]=0;
+                if(magic!=kMagic&&magic!=kPreviousDualMagic&&(def.slot==4||def.slot==5)&&b==1)sends[i][b]=0;
             }
         }
         // Host is responsible for serializing state restoration with editing.
@@ -323,6 +328,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.4",0,
-        Steinberg::Vst::PlugType::kFx,"0.4.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.5",0,
+        Steinberg::Vst::PlugType::kFx,"0.5.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
