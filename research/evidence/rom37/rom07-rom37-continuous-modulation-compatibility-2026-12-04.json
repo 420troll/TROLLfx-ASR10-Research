@@ -1,0 +1,70 @@
+{
+  "schema": "asr10-rom07-rom37-continuous-modulation-compatibility-experiment-v1",
+  "status": "experimental emulation diagnostics; not a verified original-hardware repair",
+  "base_research_commit": "92087d660fecf8bdbbc995bd632c5c880d25cb37",
+  "scope": "Targeted matched package replays only. No broad sweep, production code change, firmware change, or active release build.",
+  "method": {
+    "renderer": "Direct OpenASR research ES5510 core with isolated temporary writeback variants",
+    "sample_rate_hz": 29761.895,
+    "frames_per_condition": 600000,
+    "duration_seconds": 20.160007,
+    "input": "Identical deterministic stereo 431/997 Hz multitone plus frame-zero asymmetric marker",
+    "route": "SER2 L/R input to SER1 L/R output",
+    "rom37_controls": {"center_display": -21, "center_gpr_8c": "0xE50000", "width_display": 99, "width_gpr_8d": "0x7F0000", "feedback_gpr_8a": {"0": "0x000000", "83": "0x6B0000"}},
+    "ordered_writes": "Validated factory schedule plus static Center, Width and Feedback writes; edit writes at frame 376",
+    "private_checkpoint_sha256": "9fac50afc5d3450e2d3fa3c282753c53cb70746b02ae510f7a1af8ea31996ea0",
+    "private_schedule_sha256": "24c1792f4403ef43bd13c17986da9adb793865538ecfce421b0d53bde0526d82",
+    "rom07_comparison": {
+      "variation": 1,
+      "private_checkpoint_sha256": "f17883321877f522dc8105fbff3b825a45769870144c82a46b9d876f7f04abf0",
+      "private_schedule_sha256": "e4ddcada28ebb597f2d598d2ce5b5d2eefd2ba44cd2049a9444a27ec89343b13",
+      "trajectory_register": "GPR 0x22, updated by the ROM07 PC 0x23/0x26 oscillator arithmetic"
+    }
+  },
+  "trajectory_comparison": {
+    "rom07": {"register": "GPR 0x22", "measured_range_signed24": [-8388158, 8387052], "autocorrelation_peak_period_frames": 178710, "autocorrelation_peak_period_seconds": 6.004658, "interpretation": "Continuous ROM07 oscillator trajectory in the loaded variation-1 package replay."},
+    "rom37": {"writeback_path": "PC 0x0D MAC+ result written at PC 0x0E to GPR 0x92, followed by the program's downstream GPR 0x92 processing", "raw_pc0d_result_range_signed24_units": [-10092544, 6526478], "raw_overflow_frames": 126174, "observed_output_envelope_period_seconds": 5.845, "interpretation": "ROM37 excursion is below signed-24 minimum during the negative phase; this is an emulator trace and does not establish silicon behavior."}
+  },
+  "diagnostic_experiment": {
+    "writeback_site": "Inside direct-core DSP pipeline at current PC 0x0E (retiring instruction PC 0x0D), only MAC destination GPR 0x92. GPR writeback is altered; accumulator, oscillator, rate, controls and all other writes are unchanged.",
+    "signed24_bounds": {"minimum": -8388608, "maximum": 8388607},
+    "baseline": {"overflow_mapping": "ES5510 research core's existing MAC overflow writeback; out-of-range results set MAC overflow and yield the negative or positive rail."},
+    "boundary_reflection": {"formula": "For x below L: y=L+(L-x). For x above H: y=H-(x-H). In-range x is unchanged. Result is folded/clamped to [L,H].", "interpretation": "Reflect the signed excursion at the nearest legal signed-24 boundary. Experimental compatibility transform only."},
+    "smooth_excursion_compression": {"knee_raw_units": 1572864, "knee_hex": "0x180000", "formula": "For x<L: e=L-x; y=L+floor(e*K/(e+K)). For x>H: e=x-H; y=H-floor(e*K/(e+K)). In-range x is unchanged.", "interpretation": "Smoothly compress only out-of-range signed excursions. Experimental compatibility transform only."},
+    "regression_vectors_feedback83": [
+      {"dsp_frame": 377, "raw_pc0d": -8828402, "overflow": true, "baseline_signed_writeback": -8388608, "reflection_signed_writeback": -7948814, "compression_signed_writeback": -8044916},
+      {"dsp_frame": 1001, "raw_pc0d": -10033752, "overflow": true, "baseline_signed_writeback": -8388608, "reflection_signed_writeback": -6743464, "compression_signed_writeback": -7584512},
+      {"dsp_frame": 2001, "raw_pc0d": -10074690, "overflow": true, "baseline_signed_writeback": -8388608, "reflection_signed_writeback": -6702526, "compression_signed_writeback": -7574855},
+      {"dsp_frame": 156109, "raw_pc0d": -8388360, "overflow": false, "all_variants_signed_writeback": -8388360}
+    ],
+    "trajectory_relation": "Raw PC 0x0D results remained identical across baseline and both repairs for the tested 600000-frame replay; the interventions change only the PC 0x0E GPR 0x92 writeback."
+  },
+  "results": [
+    {"feedback": 0, "variant": "baseline", "gpr92_near_negative_rail_frames": 126185, "longest_contiguous_rail_dwell_frames": 36104, "output_50ms_rms_pcm16_min_max": [1784.3, 25415.8], "envelope_autocorrelation_at_5_845s": 0.99693, "feedback_growth": "bounded for 20.16 s"},
+    {"feedback": 0, "variant": "reflection", "gpr92_near_negative_rail_frames": 19, "longest_contiguous_rail_dwell_frames": 3, "output_50ms_rms_pcm16_min_max": [1781.7, 16987.7], "envelope_autocorrelation_at_5_845s": 0.99870, "feedback_growth": "bounded for 20.16 s"},
+    {"feedback": 0, "variant": "smooth_compression", "gpr92_near_negative_rail_frames": 19, "longest_contiguous_rail_dwell_frames": 3, "output_50ms_rms_pcm16_min_max": [1782.4, 16987.5], "envelope_autocorrelation_at_5_845s": 0.99873, "feedback_growth": "bounded for 20.16 s"},
+    {"feedback": 83, "variant": "baseline", "gpr92_near_negative_rail_frames": 126185, "longest_contiguous_rail_dwell_frames": 36104, "output_50ms_rms_pcm16_min_max": [2277.4, 24374.7], "envelope_autocorrelation_at_5_845s": 0.99861, "feedback_growth": "bounded for 20.16 s"},
+    {"feedback": 83, "variant": "reflection", "gpr92_near_negative_rail_frames": 19, "longest_contiguous_rail_dwell_frames": 3, "output_50ms_rms_pcm16_min_max": [2257.1, 23065.8], "envelope_autocorrelation_at_5_845s": 0.98952, "feedback_growth": "bounded for 20.16 s"},
+    {"feedback": 83, "variant": "smooth_compression", "gpr92_near_negative_rail_frames": 19, "longest_contiguous_rail_dwell_frames": 3, "output_50ms_rms_pcm16_min_max": [2254.0, 22368.2], "envelope_autocorrelation_at_5_845s": 0.99242, "feedback_growth": "bounded for 20.16 s"}
+  ],
+  "rail_metric": "Count frames with signed end-of-frame GPR 0x92 <= -8388352 (0x800100 unsigned threshold).",
+  "interpretation": [
+    "Both transforms sharply reduce near-rail dwell and peak 50-ms RMS without changing mapped controls or modulation rate.",
+    "Periodic envelope correlation remains high; neither experiment eliminates the approximately 5.845-second periodic envelope. The pulse is reduced, not demonstrated removed.",
+    "Reflection introduces an intentional slope reversal at the boundary. Smooth compression retains the incoming slope and gives lower peak RMS in the feedback-83 trial.",
+    "The transforms are experimental compatibility repairs in an isolated emulator copy. They are not verified original ASR-10 behavior or a production recommendation.",
+    "ROM07 and ROM37 trajectories use different DSP programs/register paths and loaded package states; similar cycle lengths do not establish shared arithmetic."
+  ],
+  "source_pins": {
+    "research_base_commit": "92087d660fecf8bdbbc995bd632c5c880d25cb37",
+    "original_direct_core": "src/es5510.cpp sha256 5b2cb8ed54bfd885135ecd48456984097d9cf018ecb9bae762d0c1ff42ad7113",
+    "temporary_experiment_source": "/tmp/rom37-targeted-differential/es5510-trajectory.cpp sha256 93b92bec72cb23197dbbabd7260219fd8aec046e40abf9ec7f7a98ffb448e56c",
+    "temporary_runner": "/tmp/rom37-targeted-differential/repair-runner.cpp sha256 b9fdd1383fe5d1228ee6b6956c90fc6d552b9ed4292126f535ddf63541452801",
+    "temporary_binaries": {
+      "baseline": "trajectory-baseline sha256 bcda6ee0ed5947b67f07afa02edd24cf72f10796e2197d95406105b19f72df38",
+      "reflection": "trajectory-reflect sha256 92eaf9f7e5c0b9744054aaaa1a5034138083aefb25bf5821e9169f530b42cce9",
+      "smooth_compression": "trajectory-compress sha256 35e12063758a493332e643f298bbbc36f42ea5b6ef37e48ed6ef352452281b34"
+    }
+  },
+  "private_data_policy": "Private checkpoints, raw per-frame traces, complete audio CSVs and firmware remain local. Only derived summary numbers and regression points are published."
+}
