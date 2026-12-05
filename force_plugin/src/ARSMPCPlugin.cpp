@@ -16,9 +16,9 @@ namespace {
 namespace u=trollfx::es5510::fx_unit;
 namespace e=u::editor;
 using namespace trollfx::es5510;
-struct Binding { unsigned slot=0; int control=-1; }; // -1 variation; -2..-4 sends
 struct Bank {
-    int variation=-1;
+    std::atomic<int> variation{0};
+    int appliedVariation=0;
     std::array<int,32> display{},raw{};
     std::array<int,32> params{};
     std::array<int,3> sends{};
@@ -70,9 +70,10 @@ public:
                 b.params[j]=addParam(p);b.display[j]=m.default_value;
                 b.raw[j]=u::presetRaw(d.slot,0,m,m.default_value);
             }
-            b.variation=0;
+            b.variation.store(0);
         }
     }
+    void setVst2Parameter(int index,float value) noexcept {if(std::isfinite(value))setNormalised(index,value);}
     ~ARSMPC() override {stopWorker();}
     void prepare(double rate,int) override {
         stopWorker();controller_.reset();
@@ -83,7 +84,17 @@ public:
         catch(...){stopWorker();controller_.reset();}
     }
     void reset() override {} // retain prepared runtime, as in approved hardware plugins
-    void parameterChanged(int,float) override {} // audio thread reads atomic SDK parameters
+    void parameterChanged(int index,float plain) override {
+        if(!std::isfinite(plain))return;
+        for(const auto& d:u::kDefinitions){auto& b=banks_[d.slot-1];
+            if(index!=b.variationParam||index<0)continue;
+            const int v=std::clamp(int(std::lround(plain)),0,int(d.variation_count)-1);
+            if(b.variation.exchange(v)==v)return;
+            for(unsigned j=0;j<d.mapping_count;++j){int val=0;if(d.default_value(v,j,val))
+                setNormalised(b.params[j],float(e::normalized(d.slot,d.mappings[j],val)));}
+            return;
+        }
+    }
     void process(mpc::ProcessContext& c) override {
         if(!c.outputs||c.numOutputs<2||!c.outputs[0]||!c.outputs[1]||c.numFrames<=0)return;
         const float* in[2]={c.inputs&&c.numInputs>0?c.inputs[0]:nullptr,c.inputs&&c.numInputs>1?c.inputs[1]:nullptr};
@@ -101,15 +112,14 @@ private:
         if(slot<1||slot>50)return;
         const auto& d=*u::find(slot);auto& b=banks_[slot-1];
         int v=0;if(b.variationParam>=0)v=e::discrete(getNormalised(b.variationParam),d.variation_count);
-        // Variation change resets mapped values and exact aliases. SDK atomics
-        // are updated without allocating or invoking host notifications.
-        if(v!=b.variation){
+        // Refresh factory raw aliases on the audio thread; saved/automated SDK
+        // parameter values remain authoritative.
+        if(v!=b.appliedVariation){
             for(unsigned j=0;j<d.mapping_count;++j){int val=0;
                 if(!d.default_value(v,j,val))continue;
                 b.display[j]=val;b.raw[j]=u::presetRaw(slot,v,d.mappings[j],val);
-                setNormalised(b.params[j],float(e::normalized(slot,d.mappings[j],val)));
             }
-            b.variation=v;
+            b.appliedVariation=v;
         }
         for(unsigned k=0;k<3;++k)if(b.sends[k]>=0){
             float n=getNormalised(b.sends[k]);if(std::isfinite(n))controller_->set_send(slot,k,e::discrete(n,101));
@@ -148,4 +158,14 @@ private:
     std::thread worker_;double rate_=44100;
 };
 }
-MPC_PLUGIN_ENTRY(ARSMPC)
+namespace {
+void setFinite(AEffect* effect,VstInt32 index,float value){
+    if(effect&&effect->object)static_cast<ARSMPC*>(effect->object)->setVst2Parameter(index,value);
+}
+}
+extern "C" MPC_EXPORT AEffect* VSTPluginMain(audioMasterCallback host){
+    if(host&&host(nullptr,audioMasterVersion,0,0,nullptr,0.f)==0)return nullptr;
+    try{auto* effect=mpc::detail::createEffect(new ARSMPC(),host);
+        if(effect)effect->setParameter=&setFinite;return effect;
+    }catch(...){return nullptr;}
+}
