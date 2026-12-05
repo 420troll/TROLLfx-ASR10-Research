@@ -86,9 +86,8 @@ constexpr std::int32_t rom11_target(std::int16_t source,std::uint8_t scale,
                                     std::uint8_t base) noexcept {
     return feedback_target(source,scale,base);
 }
-// ROM-resident VAR1 uses signed MULS.W. The relocated VAR3 body differs;
-// never use this helper to synthesize VAR3 modulation operands.
-// Evidence correction 92087d660fecf8bdbbc995bd632c5c880d25cb37.
+// VAR1 and captured relocated VAR3 use signed MULS.W and base addition.
+// VAR3 neutral vector confirmed b9d817d; nonzero modulation bindings remain unverified.
 constexpr std::int32_t rom12_target(std::int16_t source,std::uint8_t scale,
                                     std::uint8_t base) noexcept {
     return clamp32(static_cast<std::int32_t>(2LL*source*signed_byte(scale)
@@ -225,9 +224,10 @@ constexpr bool verify_rotor_bound_operands() noexcept {
 static_assert(verify_rotor_bound_operands(),"Rotor explicit bound operands");
 static_assert(verify_rotor_vectors(),"Original rotor vectors");
 static_assert(feedback_target(0,0,0x40)==64,"Original feedback base");
-// Direct relocated VAR3 observation: target intermediate 0x38fff7;
-// the recurrence is verified, not the target construction.
-static_assert(quarter_step(0,0x38fff7)==0x0e3ffd,"Observed ROM12 VAR3 first state");
+// Original relocated VAR3 trace b9d817d: 38fff7 is the weighted sum, not target.
+static_assert(rom12_target(0,0x20,3)==0x030000,"ROM12 VAR3 neutral target");
+static_assert(quarter_step(0x11fffd,0x030000)==0x0e3ffd,"ROM12 VAR3 earlier retained state");
+static_assert(quarter_step(0x030111,0x030000)==0x0300cc,"ROM12 VAR3 later retained state");
 static_assert(quarter_step(0,0x170000)==0x5c000,"Original ROM12 first update");
 static_assert(quarter_step(0x16fffd,0x170000)==0x16fffd,"Original ROM12 fixed point");
 static_assert(rom13_mix(0x40).value24==0x400000,"Original ROM13 output");
