@@ -1,6 +1,7 @@
 // Ensoniq ES5510 ESP - see es5510.h for attribution.
 #include "es5510.h"
 #include "es5510_capture.h"
+#include "rom37_proportional_headroom.hpp"
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
@@ -681,6 +682,10 @@ void ES5510::run_frame() {
             // retained accumulator, not merely its already saturated output.
             if (rom37_modulation_guard && pc == 0x0e &&
                 instr[0x0d] == 0x8d9206fb9040ULL && pm->mac_w == 0x92) {
+                // Preserve positive-center and ordinary safe cases exactly.
+                // Apply only to the original 2x fractional multiply mode.
+                if (mulshift == 1)
+                    res = trollfx::rom37_headroom::normalize(res,sext24(gpr[0x8c]),sext24(gpr[0x8d]));
                 constexpr int64_t lo = -(int64_t(1) << 47);
                 constexpr int64_t hi = (int64_t(1) << 47) - 1;
                 res = res < lo ? lo : res > hi ? hi : res;
