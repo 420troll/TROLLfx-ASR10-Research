@@ -1,0 +1,91 @@
+{
+  "schema": "trollfx-rom04-05-secondary-delay-time-live-operand-validation-v1",
+  "prior_derivation_commit": "8b91637b5f2098936522a1a528c947b89d054bea",
+  "capture_method": "Original OS 3.53 targeted editor edit; full D0-D7/A0-A7 instruction-state logger triggered at parameter dispatcher PC 0x0071C2 immediately before GPR0F write.",
+  "replay_scope": "ROM04 variation1 BS2 TIME L 50\u219251\u219250; ROM05 variation1 BS2 TIME L 50\u219251\u219250. No broad parameter survey repeated.",
+  "roms_private_local": true,
+  "formula": "At selector handler: MOVE.W (A6),D2; MULS.W #slope,D2; ADD.W (A2)+,D2; ADDQ.W #1,D2; ASL.L #8,D2; host write. The signed-16 immediate multiplier is exact. The descriptor word is added to the low word; ADD.W does not propagate carry into the upper word. Host write is the low 24 bits of D2.",
+  "captures": [
+    {
+      "rom": 4,
+      "variation": 1,
+      "field": "BS2 TIME L",
+      "display_before": 50,
+      "display_after": 51,
+      "selector": "0x07",
+      "dispatch_pc": "0x0071C2",
+      "handler": "0xFFF979CC",
+      "handler_instruction_words": {
+        "move_raw": "0x3416",
+        "multiply_immediate": "0xC5FC",
+        "muls_extension": "0x001E",
+        "add_word_indirect": "0xD45A",
+        "increment_word": "0x5242",
+        "shift_long": "0xE182"
+      },
+      "raw_A6_word_after_move": "0x0033",
+      "slope_immediate": "0x001E",
+      "scaled_word_before_offset": "0x05FA",
+      "descriptor_offset_word": "0xEA61",
+      "after_offset": "0xF05B",
+      "after_plus_one": "0xF05C",
+      "destination_D1": "0x000F",
+      "gpr_write": "GPR 0x0F <- 0xF05C00",
+      "revert_write": "GPR 0x0F <- 0xF03E00",
+      "cycles_frame_at_dispatch": [
+        528591184,
+        1079232
+      ],
+      "private_raw_log_sha256": "7744e701363546ef0d4a35782fd346986c6887cf6df933fb603b8bab494fe809",
+      "private_probe_evidence_sha256": "277e9bdac7142de0e8c350567163ee8b07edc6f6096ce80722298d6dbe5ee497"
+    },
+    {
+      "rom": 5,
+      "variation": 1,
+      "field": "BS2 TIME L",
+      "display_before": 50,
+      "display_after": 51,
+      "selector": "0x18",
+      "dispatch_pc": "0x0071C2",
+      "handler": "0xFFF979E0",
+      "handler_instruction_words": {
+        "move_raw": "0x3416",
+        "multiply_immediate": "0xC5FC",
+        "muls_extension": "0x002C",
+        "add_word_indirect": "0xD45A",
+        "increment_word": "0x5242",
+        "shift_long": "0xE182"
+      },
+      "raw_A6_word_after_move": "0x0033",
+      "slope_immediate": "0x002C",
+      "scaled_word_before_offset": "0x08C4",
+      "descriptor_offset_word": "0xDF71",
+      "after_offset": "0xE835",
+      "after_plus_one": "0xE836",
+      "destination_D1": "0x000F",
+      "gpr_write": "GPR 0x0F <- 0xE83600",
+      "revert_write": "GPR 0x0F <- 0xE80A00",
+      "cycles_frame_at_dispatch": [
+        554947842,
+        1153216
+      ],
+      "private_raw_log_sha256": "2e3132b693dc04c8c487fcccb3e010743fd0bd34b5a41ed5fd32ef6f04db285d",
+      "private_probe_evidence_sha256": "f5f2c496753bb0ea03901fb4d936f84375d44d07f7c5c0c2fc4c5938b397f9c1"
+    }
+  ],
+  "declared_display_domain": "0..2000 ms (existing parameter mapping inventory; runtime endpoint sweep was not performed)",
+  "endpoint_values_derived_from_live_instruction_width": {
+    "ROM04": {
+      "ms_0": "0xEA6200",
+      "ms_2000": "0xD4C200",
+      "steps": "0x0000*30 + EA61 + 1 = EA62; at 2000, 60000 (EA60) + EA61 wraps the 16-bit word to D4C1, then +1 = D4C2; shift left 8."
+    },
+    "ROM05": {
+      "ms_0": "0xDF7200",
+      "ms_2000": "0x376200",
+      "steps": "0x000157F0 (2000*44); ADD.W DF71 changes only low word 57F0\u21923761 and drops carry; ADDQ.W gives 3762 while high word stays 0001; ASL.L gives 0x01376200 and host low-24 write 0x376200."
+    }
+  },
+  "endpoint_limit": "Endpoint values are instruction-derived from the documented domain and captured 16-bit operations, not direct endpoint edits. This distinction matters for ROM05: full-precision mathematical addition predicts a different result because the firmware ADD.W discards low-word carry.",
+  "status": "Live selectors, handler addresses, immediate multipliers, offset words, ordered instruction sequence and 50\u219251 GPR writes are confirmed in actual original OS execution."
+}
