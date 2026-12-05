@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "title": "ROM-12 remaining callback evidence",
+  "branch": "chatgpt/rom12-callback-correction-v01",
+  "base_commit": "056d8ad44e5991d83f65eaeea96af314ac621bf2",
+  "captured_date": "2026-12-05",
+  "scope": "Derived numerical evidence from existing original-OS captures. No raw captures or firmware included. Shared smoothing arithmetic and established target calculations are not repeated.",
+  "cutoff_display_to_raw_anchors": {
+    "raw_field": "variation descriptor A5+0x05; raw base is the high byte of the direct 24-bit GPR85 target",
+    "endpoints": [
+      {
+        "variation": 2,
+        "display_min": 0,
+        "raw_base_hex": "00",
+        "gpr85_hex": "000000",
+        "display_max": 99,
+        "raw_base_max_hex": "7F",
+        "gpr85_max_hex": "7F0000"
+      },
+      {
+        "variation": 3,
+        "display_min": 0,
+        "raw_base_hex": "00",
+        "gpr85_hex": "000000",
+        "display_max": 99,
+        "raw_base_max_hex": "7F",
+        "gpr85_max_hex": "7F0000"
+      },
+      {
+        "variation": 4,
+        "display_min": 0,
+        "raw_base_hex": "00",
+        "gpr85_hex": "000000",
+        "display_max": 99,
+        "raw_base_max_hex": "7F",
+        "gpr85_max_hex": "7F0000"
+      }
+    ],
+    "reversible_edit_anchors": [
+      {
+        "variation": 2,
+        "display_before": 14,
+        "raw_before_hex": "12",
+        "immediate_gpr85_hex": "120000",
+        "edit": "up",
+        "display_after": 15,
+        "raw_after_hex": "13",
+        "immediate_gpr85_after_hex": "130000",
+        "reverse_display": 14,
+        "reverse_raw_hex": "12",
+        "reverse_gpr85_hex": "120000"
+      },
+      {
+        "variation": 3,
+        "display_before": 2,
+        "raw_before_hex": "03",
+        "immediate_gpr85_hex": "030000",
+        "edit": "up",
+        "display_after": 3,
+        "raw_after_hex": "04",
+        "immediate_gpr85_after_hex": "040000",
+        "reverse_display": 2,
+        "reverse_raw_hex": "03",
+        "reverse_gpr85_hex": "030000"
+      },
+      {
+        "variation": 4,
+        "display_before": 4,
+        "raw_before_hex": "06",
+        "immediate_gpr85_hex": "060000",
+        "edit": "up",
+        "display_after": 5,
+        "raw_after_hex": "07",
+        "immediate_gpr85_after_hex": "070000",
+        "reverse_display": 4,
+        "reverse_raw_hex": "06",
+        "reverse_gpr85_hex": "060000"
+      }
+    ],
+    "v4_display_4_note": "Descriptor initialization directly wrote A5+0x05 = 0x06 while the UI displayed cutoff 4. The reversible 4→5→4 edit was 0x06→0x07→0x06. 0x05 is the result of an assumed nearest-integer conversion, not an observed firmware value. The evidence establishes the actual initialized anchor and local reversible mapping; it does not establish the complete UI conversion rule (for example, whether the rest is table-based or otherwise quantized)."
+  },
+  "modulation_amount_anchors": [
+    {
+      "variation": 2,
+      "displayed_source_amount": "WHEEL+0",
+      "descriptor_a5_hex": "2A7E8",
+      "amount_scale_offset_hex": "13",
+      "raw_scale_hex": "00",
+      "reversible_amount_edit": null
+    },
+    {
+      "variation": 3,
+      "displayed_source_amount": "KBD+25",
+      "descriptor_a5_hex": "2A7FC",
+      "amount_scale_offset_hex": "13",
+      "raw_scale_hex": "20",
+      "one_step_up": {
+        "display": "KBD+26",
+        "raw_scale_hex": "21"
+      },
+      "restored": {
+        "display": "KBD+25",
+        "raw_scale_hex": "20"
+      }
+    },
+    {
+      "variation": 4,
+      "displayed_source_amount": "PEDAL+50",
+      "descriptor_a5_hex": "2A810",
+      "amount_scale_offset_hex": "13",
+      "raw_scale_hex": "40",
+      "one_step_up": {
+        "display": "PEDAL+51",
+        "raw_scale_hex": "41"
+      },
+      "restored": {
+        "display": "PEDAL+50",
+        "raw_scale_hex": "40"
+      }
+    }
+  ],
+  "descriptor_layout": {
+    "initialization_pc_hex": "F8B7AC",
+    "initialization_elapsed_s_approx": 45.437,
+    "fields": {
+      "cutoff_raw_base_offset_hex": "05",
+      "source_selector_offset_hex": "12",
+      "modulation_amount_scale_offset_hex": "13"
+    },
+    "variations": [
+      {
+        "variation": 2,
+        "a5_hex": "2A7E8",
+        "offset_05_hex": "12",
+        "offset_12_hex": "00",
+        "offset_13_hex": "00"
+      },
+      {
+        "variation": 3,
+        "a5_hex": "2A7FC",
+        "offset_05_hex": "03",
+        "offset_12_hex": "05",
+        "offset_13_hex": "20"
+      },
+      {
+        "variation": 4,
+        "a5_hex": "2A810",
+        "offset_05_hex": "06",
+        "offset_12_hex": "03",
+        "offset_13_hex": "40"
+      }
+    ],
+    "switching": "The V2–V4 descriptor block was initialized during program/editor setup. The captured later variation switches selected the existing records; no descriptor reinitialization was observed. Parameter edits changed one corresponding field."
+  },
+  "signed_source_observations": {
+    "callback_instruction": {
+      "pc_hex": "2A788",
+      "instruction": "MULS.W D1,D0",
+      "source_width_bits": 16,
+      "interpretation": "signed two's-complement word"
+    },
+    "source_read_sites": [
+      {
+        "variation": 3,
+        "selected_source": "KBD",
+        "selector_hex": "05",
+        "address_hex": "14A2",
+        "expression": "A4+0x1A",
+        "live_words_observed": [
+          "0000"
+        ],
+        "context": "Panel-key and MIDI-note stimuli, including note values 36, 66, and 96 at velocity 127; selected source word remained zero."
+      },
+      {
+        "variation": 4,
+        "selected_source": "PEDAL",
+        "selector_hex": "03",
+        "address_hex": "1498",
+        "expression": "A4+0x10",
+        "live_words_observed": [
+          "0000"
+        ],
+        "context": "Analog channel 4 values 0, 256, 512, 768, and 1023 with a note held; selected source word remained zero."
+      }
+    ],
+    "existing_operand_observation": {
+      "variation": 4,
+      "source_word_hex": "1200",
+      "signed_decimal": 4608,
+      "provenance": "Existing callback-operands evidence; a separate later boundary run read zero at the selected pedal site."
+    },
+    "derived_signed_boundary_vectors": [
+      {
+        "variation": 3,
+        "scale_byte_hex": "20",
+        "effective_signed_multiplier_hex": "0040",
+        "source_word_hex": "0000",
+        "source_signed": 0,
+        "term_hex_signed": "0",
+        "base_hex": "030000",
+        "pre_clamp_hex_signed": "030000"
+      },
+      {
+        "variation": 3,
+        "scale_byte_hex": "20",
+        "effective_signed_multiplier_hex": "0040",
+        "source_word_hex": "7FFF",
+        "source_signed": 32767,
+        "term_hex_signed": "+1FFFC0",
+        "base_hex": "030000",
+        "pre_clamp_hex_signed": "+22FFC0"
+      },
+      {
+        "variation": 3,
+        "scale_byte_hex": "20",
+        "effective_signed_multiplier_hex": "0040",
+        "source_word_hex": "8000",
+        "source_signed": -32768,
+        "term_hex_signed": "-200000",
+        "base_hex": "030000",
+        "pre_clamp_hex_signed": "-1D0000",
+        "clamped_result_hex": "000000"
+      },
+      {
+        "variation": 3,
+        "scale_byte_hex": "20",
+        "effective_signed_multiplier_hex": "0040",
+        "source_word_hex": "FFFF",
+        "source_signed": -1,
+        "term_hex_signed": "-000040",
+        "base_hex": "030000",
+        "pre_clamp_hex_signed": "+02FFC0"
+      },
+      {
+        "variation": 4,
+        "scale_byte_hex": "40",
+        "effective_signed_multiplier_hex": "0080",
+        "source_word_hex": "0000",
+        "source_signed": 0,
+        "term_hex_signed": "0",
+        "base_hex": "060000",
+        "pre_clamp_hex_signed": "060000"
+      },
+      {
+        "variation": 4,
+        "scale_byte_hex": "40",
+        "effective_signed_multiplier_hex": "0080",
+        "source_word_hex": "7FFF",
+        "source_signed": 32767,
+        "term_hex_signed": "+3FFFC0",
+        "base_hex": "060000",
+        "pre_clamp_hex_signed": "+45FFC0"
+      },
+      {
+        "variation": 4,
+        "scale_byte_hex": "40",
+        "effective_signed_multiplier_hex": "0080",
+        "source_word_hex": "8000",
+        "source_signed": -32768,
+        "term_hex_signed": "-400000",
+        "base_hex": "060000",
+        "pre_clamp_hex_signed": "-3A0000",
+        "clamped_result_hex": "000000"
+      },
+      {
+        "variation": 4,
+        "scale_byte_hex": "40",
+        "effective_signed_multiplier_hex": "0080",
+        "source_word_hex": "FFFF",
+        "source_signed": -1,
+        "term_hex_signed": "-000080",
+        "base_hex": "060000",
+        "pre_clamp_hex_signed": "+05FF80"
+      }
+    ],
+    "unresolved": [
+      "The keyboard source calculation remains unresolved: no nonzero live selected KBD word was captured, so its real source transfer and resulting signed contribution are unknown.",
+      "The pedal source calculation remains unresolved: the selected pedal word was zero throughout the later analog sweep, while an earlier existing operand capture observed 0x1200 in a different context. The relationship between pedal input and that word is not established.",
+      "Address A4+0x22 returned 0x1050 during stimulus but is not the selected KBD source address and remains unattributed."
+    ]
+  },
+  "retained_state_and_gpr85": {
+    "retained_cpu_cell_hex": "FFFF8000",
+    "callback_state_pointer_register": "A6",
+    "cold_start": "The first captured V2 callback read D1=00000000 from A6=FFFF8000. The state later settled to 11FFFD.",
+    "variation_switch_observations": [
+      {
+        "transition": "V2→V3",
+        "retained_state_before_hex": "11FFFD",
+        "observation": "The shared state was not cleared; the first V3 smoother output was 0E3FFD."
+      },
+      {
+        "transition": "V3→V4",
+        "retained_state_before_hex": "030000",
+        "observation": "The callback read D1=030000; subsequent state/output advanced from that value toward the new target."
+      },
+      {
+        "transition": "V4→V3→V2",
+        "observation": "Switches continued using the shared V2–V4 state cell; no per-variation state reset was observed."
+      }
+    ],
+    "reset": "A separate in-OS reset or factory-reset operation was not captured; reset semantics remain unverified.",
+    "gpr85": "GPR85 is the DSP parameter register written by the host-side routine observed at PC FFF97792. Ordered event context distinguishes immediate editor target writes from later callback writes. The retained CPU accumulator at FFFF8000 is a separate location and must not be inferred directly from a GPR85 value.",
+    "startup_write_order_elapsed_s": [
+      {
+        "time_s": 44.444,
+        "gpr85_hex": "000000",
+        "classification": "startup write; exact semantic role not attributed"
+      },
+      {
+        "time_s": 44.452,
+        "gpr85_hex": "1D70A3",
+        "classification": "startup write; exact semantic role not attributed"
+      },
+      {
+        "time_s": 44.482,
+        "gpr85_hex": "170000",
+        "classification": "immediate selected V1 target"
+      },
+      {
+        "time_s": 44.486,
+        "gpr85_hex": "05C000",
+        "classification": "first observed V1 smoother output"
+      }
+    ]
+  },
+  "editor_and_callback_write_sequences": [
+    {
+      "variation": 2,
+      "edit": "cutoff 14→15",
+      "immediate_editor_gpr85_hex": "130000",
+      "subsequent_callback_gpr85_hex": [
+        "123FFD",
+        "126FFD",
+        "1293FD",
+        "12AEFD",
+        "12C33D",
+        "12D26D",
+        "12DDD1",
+        "12E65C",
+        "12ECC5",
+        "12F193",
+        "12F52E",
+        "12F7E2"
+      ]
+    },
+    {
+      "variation": 2,
+      "edit": "cutoff 15→14",
+      "immediate_editor_gpr85_hex": "120000",
+      "subsequent_callback_gpr85_hex": [
+        "12BFBC",
+        "128FCD",
+        "126BD9",
+        "1250E2",
+        "123CA9",
+        "122D7E",
+        "12221E",
+        "121996",
+        "121330",
+        "120E64",
+        "120ACB"
+      ]
+    },
+    {
+      "variation": 3,
+      "edit": "cutoff 2→3",
+      "immediate_editor_gpr85_hex": "040000",
+      "subsequent_callback_gpr85_hex": [
+        "034000",
+        "037000",
+        "039400",
+        "03AF00",
+        "03C340",
+        "03D270",
+        "03DDD4",
+        "03E65F",
+        "03ECC7",
+        "03F195",
+        "03F52F"
+      ]
+    },
+    {
+      "variation": 3,
+      "edit": "cutoff 3→2",
+      "immediate_editor_gpr85_hex": "030000",
+      "subsequent_callback_gpr85_hex": [
+        "03BFBC",
+        "038FCD",
+        "036BD9",
+        "0350E2",
+        "033CA9",
+        "032D7E",
+        "03221E",
+        "031996",
+        "031330",
+        "030E64",
+        "030ACB"
+      ]
+    },
+    {
+      "variation": 4,
+      "edit": "cutoff 4→5",
+      "immediate_editor_gpr85_hex": "070000",
+      "subsequent_callback_gpr85_hex": [
+        "064000",
+        "067000",
+        "069400",
+        "06AF00",
+        "06C340",
+        "06D270",
+        "06DDD4",
+        "06E65F",
+        "06ECC7",
+        "06F195",
+        "06F52F",
+        "06F7E3"
+      ]
+    },
+    {
+      "variation": 4,
+      "edit": "cutoff 5→4",
+      "immediate_editor_gpr85_hex": "060000",
+      "subsequent_callback_gpr85_hex": [
+        "06BFBC",
+        "068FCD",
+        "066BD9",
+        "0650E2",
+        "063CA9",
+        "062D7E",
+        "06221E",
+        "061996",
+        "061330",
+        "060E64",
+        "060ACB"
+      ]
+    }
+  ],
+  "callback_timing": {
+    "interval_unit": "DSP frames between callback dispatches; cycle min/median/max are CPU cycles",
+    "sample_scope": "Existing callback capture, grouped by displayed variation",
+    "variations": [
+      {
+        "variation": 1,
+        "callbacks": 66,
+        "intervals": 65,
+        "cycles_min_median_max": [
+          190274,
+          192008,
+          193948
+        ],
+        "frame_histogram": {
+          "354": 3,
+          "355": 4,
+          "356": 4,
+          "357": 27,
+          "358": 19,
+          "359": 3,
+          "360": 3,
+          "361": 2
+        }
+      },
+      {
+        "variation": 2,
+        "callbacks": 51,
+        "intervals": 50,
+        "cycles_min_median_max": [
+          188502,
+          191970,
+          192796
+        ],
+        "frame_histogram": {
+          "351": 1,
+          "356": 1,
+          "357": 33,
+          "358": 14,
+          "359": 1
+        }
+      },
+      {
+        "variation": 3,
+        "callbacks": 58,
+        "intervals": 57,
+        "cycles_min_median_max": [
+          190964,
+          192092,
+          193364
+        ],
+        "frame_histogram": {
+          "355": 2,
+          "357": 36,
+          "358": 17,
+          "359": 1,
+          "360": 1
+        }
+      },
+      {
+        "variation": 4,
+        "callbacks": 175,
+        "intervals": 174,
+        "cycles_min_median_max": [
+          190818,
+          192056,
+          193608
+        ],
+        "frame_histogram": {
+          "355": 2,
+          "356": 8,
+          "357": 104,
+          "358": 56,
+          "359": 2,
+          "360": 2
+        }
+      }
+    ],
+    "shared_median_frames": 357,
+    "dsp_sample_rate_hz": 29761.895,
+    "first_selected_startup_phase_elapsed_s": {
+      "selected_rom12": 44.266,
+      "first_gpr85_write": {
+        "time_s": 44.444,
+        "value_hex": "000000"
+      },
+      "immediate_selected_v1_target": {
+        "time_s": 44.482,
+        "value_hex": "170000"
+      },
+      "first_observed_smoother_write": {
+        "time_s": 44.486,
+        "value_hex": "05C000"
+      },
+      "caveat": "This is the first GPR85 write phase after selection in the captured run, not an exact ARCB_ENTRY timestamp."
+    },
+    "variation_switch_phase_elapsed_s": [
+      {
+        "transition": "V1→V2",
+        "selection_marker_s": 45.382,
+        "immediate_target_s": 45.478,
+        "immediate_target_hex": "120000",
+        "first_smoother_write_s": 45.482,
+        "first_smoother_hex": "048000"
+      },
+      {
+        "transition": "V2→V3",
+        "selection_marker_s": 47.019,
+        "immediate_target_s": 47.02,
+        "immediate_target_hex": "030000",
+        "first_smoother_write_s": 47.029,
+        "first_smoother_hex": "0E3FFD"
+      },
+      {
+        "transition": "V3→V4",
+        "selection_marker_s": 49.019,
+        "immediate_target_s": 49.02,
+        "immediate_target_hex": "060000",
+        "first_smoother_write_s": 49.024,
+        "first_smoother_hex": "03C000"
+      },
+      {
+        "transition": "V4→V3",
+        "selection_marker_s": 51.019,
+        "immediate_target_s": 51.02,
+        "immediate_target_hex": "030000",
+        "first_smoother_write_s": 51.027,
+        "first_smoother_hex": "053FFD"
+      },
+      {
+        "transition": "V3→V2",
+        "selection_marker_s": 53.019,
+        "immediate_target_s": 53.021,
+        "immediate_target_hex": "120000",
+        "first_smoother_write_s": 53.03,
+        "first_smoother_hex": "06C000"
+      },
+      {
+        "transition": "V2→V1",
+        "selection_marker_s": 55.019,
+        "immediate_target_s": 55.021,
+        "immediate_target_hex": "170000",
+        "first_smoother_write_s": 55.024,
+        "first_smoother_hex": "133FFD"
+      }
+    ]
+  },
+  "dsp_consumption": {
+    "established_existing_transaction": "The existing V1 FC18→19 transaction trace followed immediate GPR85=180000 with callback writes and verified DSP PC 0F MAC-right consumption with value_match=true; reverse edit began with immediate GPR85=170000.",
+    "v2_v4": "The listed V2–V4 editor and callback writes were captured in order, but no synchronized DSP PC 0F consumption trace was collected for these new sequences."
+  }
+}
