@@ -3,6 +3,7 @@
 Preserve SDK ordered-pair writer (duplicate version fields are intentional).
 """
 import argparse
+import copy
 import json
 import sys
 from pathlib import Path
@@ -13,6 +14,7 @@ def group(slot, key):
     if key=="variation":return "SELECT"
     if key.startswith(("bus","send")) or "mix" in key or key in ("dry","dry_level"):return "MIXER"
     if slot in (4,5):return "TIME"
+    if slot==37 and key=="feedback":return "TIME"
     if any(x in key for x in ("delay","ddl","dly","decay","diffusion","damp","bandwidth","predelay","early","detune")):return "TIME"
     if any(x in key for x in ("chorus","phase","flange","flanger","rotor","rotary","vibrato","tremolo","pitch","notch","sample_hold","speed","inertia")):return "MOD"
     if slot in (6,7,8,9,33,34,35,36,37,38,39,40,41) and (key in ("rate","width","center","depth","feedback") or key.startswith(("voice","rate","width","center","pan","fine","coarse"))):
@@ -20,6 +22,17 @@ def group(slot, key):
     if any(x in key for x in ("eq","freq","cutoff","filter","lowpass","highpass","bass","treble","resonance")):return "TONE"
     return "MORE"
 
+def human_label(slot,key):
+    common={"variation":"Factory Variation","send1":"Bus 1 Send","send2":"Bus 2 Send","send3":"Bus 3 Send",
+        "lf_decay":"Low Frequency Decay","low_freq_decay":"Low Frequency Decay",
+        "hf_damping":"High Frequency Damping","hi_freq_damping":"High Frequency Damping",
+        "hf_bandwidth":"High Frequency Bandwidth","detune_amt":"Detune Amount",
+        "decay":"Decay Time","phase_fb":"Phaser Feedback","predelay":"Pre-Delay",
+        "delay_l":"Delay Time Left","delay_r":"Delay Time Right",
+        "delay2_l":"Bus 2 Delay Left","delay2_r":"Bus 2 Delay Right",
+        "feedback2":"Bus 2 Feedback","bus1":"Bus 1 Mix","bus2":"Bus 2 Mix","bus3":"Bus 3 Mix"}
+    return common.get(key,key.replace("_"," ").title())
+ 
 def main():
     ap=argparse.ArgumentParser()
     for name in ("sdk","params","out"):ap.add_argument("--"+name,required=True,type=Path)
@@ -56,7 +69,7 @@ def main():
         # Stable registration names are machine keys; human labels are drawn separately below.
         slot_s,sep,key=p.name.partition("_")
         if not sep or not slot_s.isdigit() or int(slot_s) not in by:raise ValueError("unexpected parameter "+p.name)
-        slot=int(slot_s);page=group(slot,key);by[slot][page].append((p,key))
+        slot=int(slot_s);bipolar=key.endswith("~");key=key.rstrip("~");page=group(slot,key);by[slot][page].append((p,key,bipolar))
         if key!="variation" and not key.startswith("send"):counts+=1
     if counts!=682:raise ValueError("expected 682 effect controls, got "+str(counts))
     # All 50 alternatives share positions; IndexedEnabling makes exactly one visible.
@@ -72,17 +85,35 @@ def main():
                 children.append(g.entry(p.name,definition,g.obj(("version",1),("handleName","Data")),bounds,
                     "Yes","Hide","Always",remap=[("Data",p.handle)],invalidating=invalid))
             add(effect,"23 12 278 107","knobUniMenu")
+            if page!="SELECT":
+                for slot in by:
+                    for p,key,bipolar in by[slot]["SELECT"]:
+                        add(p,"343 12 278 107","knobUniMenu",slot)
             for slot in by:
-                for pos,(p,key) in enumerate(by[slot][page][sub*12:(sub+1)*12]):
+                for pos,(p,key,bipolar) in enumerate(by[slot][page][sub*12:(sub+1)*12]):
                     row,col=divmod(pos,4)
                     # Native widget has its own name/value label; strip machine prefix
                     # by adding a static descriptive caption above the widget where possible.
                     bounds="%d %d 278 107"%(23+320*col,165+150*row)
-                    rp=raw["params"][p.index]
-                    lo=rp.get("min",rp.get("minimum",0))
                     kind="knobUniMenu" if key=="variation" else (
-                        "faderUni" if page=="MIXER" else ("knobBi" if isinstance(lo,(int,float)) and lo<0 else "knobUni"))
-                    add(p,bounds,kind,slot);seen.add(p.index)
+                        ("faderBi" if bipolar else "faderUni") if page=="MIXER" else ("knobBi" if bipolar else "knobUni"))
+                    # Static human captions in each per-parameter custom component.
+                    # Keep immutable host name/id and binding separate from display text.
+                    label=human_label(slot,key)
+                    comp=copy.deepcopy(dict(defs)[kind])
+                    def rename(node):
+                        if isinstance(node,g.Obj):
+                            d=dict(node)
+                            if d.get("type")=="Name" and "textStyle" in d:
+                                node[:]=g.label_data("Text",style["muted"],19.0,"left",label)
+                                return
+                            for _,v in node:rename(v)
+                        elif isinstance(node,list):
+                            for v in node:rename(v)
+                    rename(comp)
+                    unique="control_%d"%p.index
+                    defs.append((unique,comp))
+                    add(p,bounds,unique,slot);seen.add(p.index)
             tabs.append(g.obj(("version",1),("tabName",page),("fnKeyIndex",pi),("fnKeySubIndex",sub),
                 ("componentDefinition",g.component_definition([],children,style["background"])),("qlinkBoundsData",[])))
     if seen!=set(p.index for p in params[1:]) or len(tabs)>32:raise ValueError("UI coverage/tab limit failure")
