@@ -64,7 +64,7 @@ inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcep
 namespace secondary_delay {
 // Collection-only extension. Do not change the approved standalone mappings.
 // Exact time handler operands: 5f87606; observed right-channel writes: df37f02.
-// Mix table B reuse is a candidate verified at raw 30/31, not a full sweep.
+// Original OS bounds, table B pointer and captured directional sweeps verified 467ff450.
 using batch06::Write;
 constexpr std::uint32_t time_word(int ms,unsigned rate,unsigned offset) noexcept {
     return ((static_cast<std::uint32_t>(ms)*rate+offset+1u)&0xffffu)<<8;
