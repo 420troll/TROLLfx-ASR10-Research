@@ -928,12 +928,18 @@ if(ASR10_PC_FX_UNIT_50)
     message(FATAL_ERROR "FX Unit pilot identity generation failed")
   endif()
   set(fx_unit_target TrollfxASR10FXUnit50V101)
+  # Keep the shared project version unchanged for other packages, while the
+  # ARR-50 V0.3 module metadata matches this target's plugin class version.
+  set(_fx_unit_project_version_before_arr50 "${PROJECT_VERSION}")
+  set(PROJECT_VERSION 0.3.0)
   smtg_add_vst3plugin(${fx_unit_target} PACKAGE_NAME TrollfxASR10ARR50V03 SOURCES_LIST
     source/fx_unit_pilot.cpp
     ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
     ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
     ${EMU}/src/factory_program_controller.cpp
     ${EMU}/src/es5510_factory_runtime.cpp)
+  set(PROJECT_VERSION "${_fx_unit_project_version_before_arr50}")
+  unset(_fx_unit_project_version_before_arr50)
   target_include_directories(${fx_unit_target} PRIVATE source ${EMU}/src ${EMU}/include ${EMU}/force_plugin/src "${fx_unit_gen}")
   target_compile_features(${fx_unit_target} PRIVATE cxx_std_17)
   target_link_libraries(${fx_unit_target} PRIVATE sdk asr10core_pic Threads::Threads)
