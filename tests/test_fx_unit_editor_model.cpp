@@ -8,6 +8,7 @@ using namespace trollfx::es5510::fx_unit;
 using namespace trollfx::es5510::fx_unit::editor;
 int main(){
     std::set<unsigned> ids{kSelect,kMix,kBypass,kActive,kLoad};
+    for(unsigned slot:{4u,5u})if(!bus_enabled(slot,0)||!bus_enabled(slot,1)||bus_enabled(slot,2))return 19;
     unsigned controls=0,pages=0;
     for(const auto& d:kDefinitions){
         if(!ids.insert(variation_id(d.slot)).second)return 1;
