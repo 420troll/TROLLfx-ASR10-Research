@@ -56,6 +56,8 @@ public:
             for(unsigned j=0;j<d.mapping_count;++j){
                 const auto& m=d.mappings[j];auto id=key(d.slot,m.id);
                 mpc::Param p;p.id=id;p.name=id;p.unit=std::string(m.units);
+                // Include polarity in the exposed name, while stable saved-state ID stays unchanged.
+                if(m.minimum<0)p.name+="~";
                 p.kind=mpc::Param::Kind::Int;p.min=m.minimum;p.max=m.maximum;p.def=m.default_value;
                 if(m.id=="decay")if(const auto* t=original_decay::table(d.slot)){
                     p.kind=mpc::Param::Kind::Choice;p.min=0;p.max=127;
@@ -78,12 +80,15 @@ public:
     void prepare(double rate,int) override {
         stopWorker();controller_.reset();
         if(!std::isfinite(rate)||rate<8000||rate>192000)return;
-        rate_=rate;
+        rate_=rate;failed_.store(0);
         try{controller_=std::make_unique<u::Controller>();stop_.store(false);
             worker_=std::thread([this]{worker();});}
         catch(...){stopWorker();controller_.reset();}
     }
-    void reset() override {} // retain prepared runtime, as in approved hardware plugins
+    void reset() override {
+        // Re-establish factory aliases before applying restored host values.
+        for(auto& bank:banks_)bank.appliedVariation=-1;
+    }
     void parameterChanged(int index,float plain) override {
         if(!std::isfinite(plain))return;
         for(const auto& d:u::kDefinitions){auto& b=banks_[d.slot-1];
@@ -102,6 +107,9 @@ public:
         if(!controller_){for(int k=0;k<2;++k)std::fill_n(out[k],c.numFrames,0.f);return;}
         sync(controller_->active_slot());
         controller_->process(in,out,c.numFrames,[this](EffectSlot slot) noexcept {sync(slot);});
+        // Do not return an unprocessed fourth path if no factory package is active.
+        if(!controller_->active_slot()||failed_.load()==selected())
+            for(int k=0;k<2;++k)std::fill_n(out[k],c.numFrames,0.f);
     }
 private:
     unsigned selected() const noexcept {
@@ -145,9 +153,9 @@ private:
                     FactoryPackageProvider provider(kARSMPCIdentities[slot-1]);
                     if(auto* package=provider.package()){
                         auto result=controller_->stage(*package,rate_,u::InputPolicy::EffectDefault);
-                        if(result!=u::StageResult::Busy)last=slot;
-                    }else last=slot;
-                }catch(...){last=slot;}
+                        if(result!=u::StageResult::Busy){last=slot;failed_.store(result==u::StageResult::Queued?0:slot);}
+                    }else {last=slot;failed_.store(slot);}
+                }catch(...){last=slot;failed_.store(slot);}
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
         }
@@ -155,6 +163,7 @@ private:
     std::array<Bank,50> banks_{};
     std::unique_ptr<u::Controller> controller_;
     std::atomic<bool> stop_{true};
+    std::atomic<unsigned> failed_{0};
     std::thread worker_;double rate_=44100;
 };
 }
