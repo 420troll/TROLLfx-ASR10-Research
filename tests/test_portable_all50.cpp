@@ -47,7 +47,7 @@ int main(){
         ++count;
         std::cout<<"ROM "<<slot<<" constructed\n";
     }
-    if(count!=50||special!=4||fx_unit::mapping_count()!=674)return 4;
-    std::cout<<"PASS: 50 controller constructors, 4 protected paths, 674 registry mappings\n";
+    if(count!=50||special!=4||fx_unit::mapping_count()!=682)return 4;
+    std::cout<<"PASS: 50 controller constructors, 4 protected paths, 682 registry mappings\n";
     return 0;
 }
