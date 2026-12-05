@@ -1,0 +1,227 @@
+{
+  "schema": "trollfx-rom12-variation3-full-callback-trace-v1",
+  "capture_date": "2026-12-05",
+  "effect": {
+    "rom": 12,
+    "variation": 3,
+    "display_at_selected_field": "VAR=3 TRACKING FILTER",
+    "callback_entry": "0x02A76A",
+    "return_pc": "0x00781C",
+    "selected_field_observation": {
+      "field": "DISTORTION MIX",
+      "cycles": 733505972,
+      "dsp_frame": 1484961
+    }
+  },
+  "new_full_register_capture": {
+    "callback_entry_cycles": 734154842,
+    "entry_dsp_frame": 1486168,
+    "host_write_cycles": 734155572,
+    "host_write_dsp_frame": 1486169,
+    "host_write": "GPR 0x85 <- 0x0300CC",
+    "entry_registers": {
+      "A4": "0x00001488",
+      "A5": "0x0002A7FC",
+      "A6": "0xFFFF8000"
+    },
+    "cpu_words_at_key_steps": [
+      {
+        "pc": "0x02A76A",
+        "words": [
+          "0x7000"
+        ],
+        "instruction": "MOVEQ #0,D0"
+      },
+      {
+        "pc": "0x02A76C",
+        "words": [
+          "0x102D",
+          "0x0012"
+        ],
+        "instruction": "MOVE.B ($12,A5),D0",
+        "result": "D0=0x05"
+      },
+      {
+        "pc": "0x02A770",
+        "words": [
+          "0x41FA",
+          "0x0056"
+        ],
+        "instruction": "LEA ($56,PC),A0",
+        "result": "A0=0x2A7C8"
+      },
+      {
+        "pc": "0x02A774",
+        "words": [
+          "0x1030"
+        ],
+        "instruction": "MOVE.B (A0,D0.W),D0",
+        "result": "D0=0x1A"
+      },
+      {
+        "pc": "0x02A77C",
+        "words": [
+          "0x3034"
+        ],
+        "instruction": "MOVE.W (A4,D0.W),D0",
+        "address": "0x000014A2",
+        "result": "D0=0x0000"
+      },
+      {
+        "pc": "0x02A782",
+        "words": [
+          "0x122D",
+          "0x0013"
+        ],
+        "instruction": "MOVE.B ($13,A5),D1",
+        "result": "D1=0x20"
+      },
+      {
+        "pc": "0x02A788",
+        "words": [
+          "0xC1C1"
+        ],
+        "instruction": "MULS.W D1,D0",
+        "result": "0"
+      },
+      {
+        "pc": "0x02A78A",
+        "words": [
+          "0xD080"
+        ],
+        "instruction": "ADD.L D0,D0",
+        "result": "0"
+      },
+      {
+        "pc": "0x02A78E",
+        "words": [
+          "0x142D",
+          "0x0005"
+        ],
+        "instruction": "MOVE.B ($5,A5),D2",
+        "result": "D2=0x03"
+      },
+      {
+        "pc": "0x02A792",
+        "words": [
+          "0x4842"
+        ],
+        "instruction": "SWAP D2",
+        "result": "D2=0x00030000"
+      },
+      {
+        "pc": "0x02A794",
+        "words": [
+          "0xD480"
+        ],
+        "instruction": "ADD.L D0,D2",
+        "target": "0x00030000"
+      },
+      {
+        "pc": "0x02A7AE",
+        "words": [
+          "0x2216"
+        ],
+        "instruction": "MOVE.L (A6),D1",
+        "state_in": "0x00030111"
+      },
+      {
+        "pc": "0x02A7B0",
+        "words": [
+          "0x9481"
+        ],
+        "instruction": "SUB.L D1,D2",
+        "result": "D2=0xFFFFFEEF"
+      },
+      {
+        "pc": "0x02A7B6",
+        "words": [
+          "0xE581"
+        ],
+        "instruction": "ASL.L #2,D1",
+        "result": "D1=0x000C0444"
+      },
+      {
+        "pc": "0x02A7B8",
+        "words": [
+          "0xD481"
+        ],
+        "instruction": "ADD.L D1,D2",
+        "result": "D2=0x000C0333"
+      },
+      {
+        "pc": "0x02A7BA",
+        "words": [
+          "0xE482"
+        ],
+        "instruction": "ASR.L #2,D2",
+        "result": "D2=0x000300CC"
+      },
+      {
+        "pc": "0x02A7BC",
+        "words": [
+          "0x2C82"
+        ],
+        "instruction": "MOVE.L D2,(A6)"
+      },
+      {
+        "pc": "0x02A7BE",
+        "words": [
+          "0x323C",
+          "0x0085"
+        ],
+        "instruction": "MOVE.W #$85,D1"
+      },
+      {
+        "pc": "0x02A7C2",
+        "words": [
+          "0x4EF8",
+          "0x8030"
+        ],
+        "instruction": "JMP $8030"
+      }
+    ]
+  },
+  "arithmetic": {
+    "selector": "0x05",
+    "table_index": "0x1A",
+    "observed_table_word": "0x0000",
+    "scale_byte": "0x20",
+    "base_byte": "0x03",
+    "target": "0x00030000",
+    "state_in": "0x00030111",
+    "state_update": "ASR.L 2(target - state + 4*state) = floor((target + 3*state)/4)",
+    "unshifted_sum": "0x000C0333",
+    "state_out": "0x000300CC",
+    "ordered_write": [
+      "store state at 0xFFFF8000",
+      "D1=0x0085",
+      "GPR 0x85 <- 0x0300CC"
+    ]
+  },
+  "historical_observation_reconciliation": {
+    "prior_private_callback_id": 1698,
+    "prior_private_callback_log_sha256": "82246a4ac51225dbe21d201d5f2a1d269cf2155e0196e59eaf9ebda9bd19c02c",
+    "prior_trace_operands": {
+      "target": "0x00030000",
+      "state_in": "0x0011FFFD",
+      "target_minus_state": "0xFFF10003",
+      "state_times_four": "0x0047FFF4",
+      "pre_shift_sum": "0x0038FFF7",
+      "ASR2_state_out": "0x000E3FFD",
+      "GPR_write": "GPR 0x85 <- 0x0E3FFD"
+    },
+    "correction": "The earlier evidence label \u201ctarget 0x38FFF4\u201d is imprecise: 0x38FFF7 is the pre-shift state-update sum, not the callback target. The callback target from the captured selector/table/base operands is 0x30000. The full-register trace independently confirms the same instruction sequence and target with a later retained-state vector."
+  },
+  "private_evidence": {
+    "new_raw_log_sha256": "b1b2aaca0148a4c7464446da527e90d9cebe1101de74fe83a775cb5b1cbd467b",
+    "new_raw_log_path_local_only": "/tmp/rom12-callback-targeted-v3-after/slot-12-var3-distortion-mix.log",
+    "instrumented_cli_source_sha256": "5a0d4e389aeabf83207ca617e3fa9a743398264f9ba3a62af3d87baf08653270",
+    "instrumented_cli_sha256": "ec1b5e1010a0d5b129fb3e55d069d426d6c653196e5d00bee93da8f3baaeb187"
+  },
+  "limits": [
+    "No firmware, raw trace or private ROM data is included in the repository.",
+    "This is a targeted original OS callback capture for ROM12 variation3, not a callback survey.",
+    "The old target wording is corrected by reconstructing target and retained-state smoothing separately."
+  ]
+}
