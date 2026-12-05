@@ -38,7 +38,7 @@ constexpr bool bus_enabled(EffectSlot slot,unsigned bus) noexcept {
 }
 inline std::string_view bus_description(EffectSlot slot,unsigned bus) noexcept {
     if(!bus_enabled(slot,bus))return "Not used in this version";
-    if(slot==1)return "Hall compatibility input";
+    if(slot==1)return "Hall reverb input";
     if(slot==4||slot==5)return "Long stereo delay";
     if(slot==44||slot==47)return "Capture input (key unverified)";
     if(slot>=6&&slot<=9){
@@ -49,6 +49,7 @@ inline std::string_view bus_description(EffectSlot slot,unsigned bus) noexcept {
     }
     if(slot==10)return bus==0?"Chorus + reverb":bus==1?"Reverb path":"Delay path";
     if(slot==25)return "Multitap mix input";
+    if(slot==39&&bus==2)return "Dry signal";
     // Do not claim a dry path or serial chain without isolated evidence.
     return "Factory mix input";
 }
@@ -113,7 +114,7 @@ inline int native_value(const FactoryMappedParameter& m,double n) noexcept {
     return int(std::llround(m.minimum+std::clamp(n,0.0,1.0)*double(m.maximum-m.minimum)));
 }
 inline double normalized(const FactoryMappedParameter& m,int value) noexcept {
-    return double(std::clamp(value,m.minimum,m.maximum)-m.minimum)/double(m.maximum-m.minimum);
+    return m.maximum==m.minimum?0.0:double(std::clamp(value,m.minimum,m.maximum)-m.minimum)/double(m.maximum-m.minimum);
 }
 // Original discrete choices, shared with the DSP mapping. Do not make up
 // intermediate guitar cutoff settings. Native Hz values remain in state.
@@ -136,6 +137,18 @@ inline double normalized(EffectSlot slot,const FactoryMappedParameter& m,int val
         return double(best)/double(hz.size()-1);
     }
     return normalized(m,value);
+}
+// Shared stepped UI policy for keyboard/wheel and future Force frontend.
+inline double step_normalized(EffectSlot slot,const FactoryMappedParameter& m,double n,int direction) noexcept {
+    if(!direction)return std::clamp(n,0.0,1.0);
+    const int step=direction>0?1:-1;
+    if(m.id=="decay"&&original_decay::table(slot))
+        return double(std::clamp(discrete(n,128)+step,0,127))/127.0;
+    if(guitar_cutoff(slot,m)){
+        const auto count=filter_revision::kGuitarCutoffHz.size();
+        return double(std::clamp(discrete(n,count)+step,0,int(count)-1))/double(count-1);
+    }
+    return normalized(slot,m,native_value(slot,m,n)+step);
 }
 struct Page {
     const Definition* definition=nullptr;
