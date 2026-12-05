@@ -7,6 +7,7 @@
 #include "trollfx/factory_raw_variations.hpp"
 #include "trollfx/original_parameter_conversion.hpp"
 #include "trollfx/fx_unit_switch.hpp"
+#include "trollfx/fx_unit_output_mix.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -174,11 +175,7 @@ public:
                     const float gain=fade_==Fade::Steady?1.f:fade_==Fade::Out?
                         float(remaining_-j-1)/kFadeFrames:float(kFadeFrames-(remaining_-j-1))/kFadeFrames;
                     for(unsigned c=0;c<2;++c){
-                        const float blend=mix_*.01f;
-                        const float processed=cy[c][i];
-                        const float wet=(blend==1.f?processed:blend==0.f?delayed[c][i]:processed*blend+delayed[c][i]*(1.f-blend))*gain;
-                        cy[c][i]=bypass_amount_==1.f?delayed[c][i]:
-                            wet*(1.f-bypass_amount_)+delayed[c][i]*bypass_amount_;
+                        cy[c][i]=output_mix::blend(delayed[c][i],cy[c][i],mix_*.01f,gain,bypass_amount_);
                     }
                 }
                 offset+=chunk;
