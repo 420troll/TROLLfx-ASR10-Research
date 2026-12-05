@@ -127,7 +127,7 @@ public:
     void set_mix(float percent) noexcept {
         if(!std::isfinite(percent))return;
         mix_=std::clamp(percent,0.f,100.f);
-        if(auto* a=mailbox_.active())a->engine.setMix(mix_);
+        // Host insert mix is applied once, after the complete factory output.
     }
     void set_bypass(bool enabled) noexcept { bypass_target_=enabled?1.f:0.f; }
     // Audio thread only. Short fade-out/fade-in; old DSP memory is not reused.
@@ -174,7 +174,9 @@ public:
                     const float gain=fade_==Fade::Steady?1.f:fade_==Fade::Out?
                         float(remaining_-j-1)/kFadeFrames:float(kFadeFrames-(remaining_-j-1))/kFadeFrames;
                     for(unsigned c=0;c<2;++c){
-                        const float wet=cy[c][i]*gain;
+                        const float blend=mix_*.01f;
+                        const float processed=cy[c][i];
+                        const float wet=(blend==1.f?processed:blend==0.f?delayed[c][i]:processed*blend+delayed[c][i]*(1.f-blend))*gain;
                         cy[c][i]=bypass_amount_==1.f?delayed[c][i]:
                             wet*(1.f-bypass_amount_)+delayed[c][i]*bypass_amount_;
                     }
@@ -192,7 +194,7 @@ private:
     void activate() noexcept {
         if(mailbox_.activate()){
             auto* a=mailbox_.active();
-            a->engine.setMix(mix_);
+            a->engine.setMix(100.f);
             active_slot_.store(a->definition->slot,std::memory_order_release);
         }
         fade_=Fade::In;remaining_=kFadeFrames;
