@@ -30,7 +30,15 @@ int main(){
         selectedControls+=unsigned(d->mapping_count);selectedPages+=page_count(*d);
         for(unsigned j=0;j<d->mapping_count;++j){
             const auto& m=d->mappings[j];
-            if(guitar_cutoff(slot,m)){
+            if(m.id=="decay"&&trollfx::es5510::original_decay::table(slot)){
+                const auto& t=*trollfx::es5510::original_decay::table(slot);
+                for(unsigned k=0;k<128;++k){
+                    const auto n=double(k)/127.0;
+                    if(native_value(slot,m,n)!=t[k]||normalized(slot,m,t[k])!=n)return 10;
+                    if(native_value(slot,m,step_normalized(slot,m,n,1))!=t[std::min(k+1,127u)])return 11;
+                    if(native_value(slot,m,step_normalized(slot,m,n,-1))!=t[k?k-1:0])return 12;
+                }
+            }else if(guitar_cutoff(slot,m)){
                 for(int hz:trollfx::es5510::filter_revision::kGuitarCutoffHz)
                     if(native_value(slot,m,normalized(slot,m,hz))!=hz)return 7;
             }else for(int v:{m.minimum,m.default_value,m.maximum})
