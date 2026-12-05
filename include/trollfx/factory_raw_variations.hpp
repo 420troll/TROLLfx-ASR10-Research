@@ -19,6 +19,7 @@ constexpr bool lookup(unsigned slot,std::size_t variation,std::string_view id,in
     }
     if((slot==4||slot==5)&&variation==0){
         if(id=="bus1"){out=32;return true;}if(id=="feedback"){out=24;return true;}
+        if(id=="bus2"){out=30;return true;}if(id=="feedback2"){out=32;return true;}
     }
     if(slot==7) { for(std::size_t i=0;i<ids7.size();++i) if(ids7[i]==id){out=raw7[variation][i];return true;} }
     if(slot==8) { for(std::size_t i=0;i<ids8.size();++i) if(ids8[i]==id){out=raw8[variation][i];return true;} }
