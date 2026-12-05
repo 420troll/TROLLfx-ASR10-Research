@@ -9,6 +9,7 @@
 #include "pluginterfaces/base/ustring.h"
 #include "base/source/fstreamer.h"
 #include "trollfx/fx_unit_controller.hpp"
+#include "trollfx/fx_unit_raw_bank.hpp"
 #include "FxUnitCollectionIdentities.hpp"
 #include "fx_unit_windows_editor.hpp"
 #include <array>
@@ -50,15 +51,6 @@ struct Bank {
 };
 // Raw bank follows host assignment policy, preserving exact factory aliases
 // where observed/derived and display-consistent. Legacy states migrate safely.
-int presetRaw(EffectSlot slot,unsigned variation,const FactoryMappedParameter& m,int value) noexcept {
-    if(!m.original_raw_domain)return INT32_MIN;
-    int raw=0;
-    if(factory_raw_variations::lookup(slot,variation,m.id,raw)&&
-       original_parameter::valid_raw(raw,m.minimum<0)&&original_parameter::display(raw)==value)return raw;
-    if(variation==0&&original_parameter::valid_raw(m.factory_raw,m.minimum<0)&&
-       original_parameter::display(m.factory_raw)==value)return m.factory_raw;
-    return original_parameter::assign_display(0,value,m.minimum<0);
-}
 class FxUnitPilot final: public SingleComponentEffect {
 public:
     FxUnitPilot()=default;
@@ -105,7 +97,7 @@ public:
             }
             for(unsigned j=0;j<d.mapping_count;++j){
                 const auto& m=d.mappings[j];banks_[i].values[j].store(m.default_value);
-                banks_[i].raw[j].store(presetRaw(slot,0,m,m.default_value));
+                banks_[i].raw[j].store(unit::presetRaw(slot,0,m,m.default_value));
                 String128 title{},units{};
                 UString(title,128).fromAscii((prefix+unit::editor::display_label(slot,m)).c_str());
                 UString(units,128).fromAscii(std::string(m.units).c_str());
@@ -219,12 +211,10 @@ public:
                 if(!s.readInt32(id)||id!=int32(controlID(kSlots[i],j))||!s.readInt32(v)||v<def.mappings[j].minimum||v>def.mappings[j].maximum)return kResultFalse;
                 values[i][j]=v;
                 const auto& m=def.mappings[j];
-                raw[i][j]=presetRaw(def.slot,unsigned(vars[i]),m,v);
+                raw[i][j]=unit::presetRaw(def.slot,unsigned(vars[i]),m,v);
                 if(magic==kMagic){
                     if(!s.readInt32(raw[i][j]))return kResultFalse;
-                    if(m.original_raw_domain){
-                        if(!original_parameter::valid_raw(raw[i][j],m.minimum<0)||original_parameter::display(raw[i][j])!=v)return kResultFalse;
-                    }else if(raw[i][j]!=INT32_MIN)return kResultFalse;
+                    if(!unit::valid_bank_raw(m,v,raw[i][j]))return kResultFalse;
                 }
             }
             for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic!=kPreviousV1Magic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;}
@@ -270,7 +260,7 @@ private:
                 const int k=int(std::llround(v*double(def.variation_count-1)));
                 banks_[i].variation.store(k);setParamNormalized(id,v);
                 for(unsigned j=0;j<def.mapping_count;++j){int val=0;if(!def.default_value(k,j,val))continue;
-                    banks_[i].values[j].store(val);banks_[i].raw[j].store(presetRaw(slot,unsigned(k),def.mappings[j],val));setParamNormalized(controlID(slot,j),normalized(slot,val,def.mappings[j]));}
+                    banks_[i].values[j].store(val);banks_[i].raw[j].store(unit::presetRaw(slot,unsigned(k),def.mappings[j],val));setParamNormalized(controlID(slot,j),normalized(slot,val,def.mappings[j]));}
                 pending_[i]=true;return;
             }
             if(id>varID(slot)&&id<=varID(slot)+def.mapping_count){
