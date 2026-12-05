@@ -34,7 +34,8 @@ constexpr int32 kPreviousV1Magic=0x46585011;
 constexpr int32 kPreviousV101Magic=0x46585012;
 constexpr int32 kPreviousARRMagic=0x41525201;
 constexpr int32 kPreviousRetroMagic=0x41525203;
-constexpr int32 kMagic=0x41525204; // unchanged raw-state schema, V0.2 and V0.3
+constexpr int32 kPreviousRawMagic=0x41525204; // V0.2/V0.3 raw banks
+constexpr int32 kMagic=0x41525206; // V0.4: secondary send now active
 const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525206);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
@@ -200,7 +201,7 @@ public:
     tresult PLUGIN_API setState(IBStream* state) SMTG_OVERRIDE{
         if(!state)return kResultFalse;IBStreamer s(state,kLittleEndian);
         int32 magic=0,selected=0,mix=0,bypass=0;
-        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousRetroMagic&&magic!=kPreviousARRMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
+        if(!s.readInt32(magic)||(magic!=kMagic&&magic!=kPreviousRawMagic&&magic!=kPreviousRetroMagic&&magic!=kPreviousARRMagic&&magic!=kPreviousV101Magic&&magic!=kPreviousV1Magic)||!s.readInt32(selected)||selected<0||selected>=int32(kSlots.size())||
            !s.readInt32(mix)||mix<0||mix>100||!s.readInt32(bypass)||(bypass!=0&&bypass!=1))return kResultFalse;
         std::array<std::array<int32,3>,kSlots.size()> sends{};
         std::array<int32,kSlots.size()> vars{};std::array<std::array<int32,kMaxControls>,kSlots.size()> values{},raw{};
@@ -213,12 +214,16 @@ public:
                 values[i][j]=v;
                 const auto& m=def.mappings[j];
                 raw[i][j]=unit::presetRaw(def.slot,unsigned(vars[i]),m,v);
-                if(magic==kMagic){
+                if(magic==kMagic||magic==kPreviousRawMagic){
                     if(!s.readInt32(raw[i][j]))return kResultFalse;
                     if(!unit::valid_bank_raw(m,v,raw[i][j]))return kResultFalse;
                 }
             }
-            for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic!=kPreviousV1Magic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;}
+            for(unsigned b=0;b<3;++b){sends[i][b]=100;if(magic!=kPreviousV1Magic&&(!s.readInt32(sends[i][b])||sends[i][b]<0||sends[i][b]>100))return kResultFalse;
+                // Earlier releases stored an inactive secondary send, usually 100.
+                // Do not turn it into audible processing on legacy-state import.
+                if(magic!=kMagic&&(def.slot==4||def.slot==5)&&b==1)sends[i][b]=0;
+            }
         }
         // Host is responsible for serializing state restoration with editing.
         // No DSP or worker ownership mutation occurs here.
