@@ -1,7 +1,6 @@
 // Ensoniq ES5510 ESP - see es5510.h for attribution.
 #include "es5510.h"
 #include "es5510_capture.h"
-#include "rom37_reflection.hpp"
 #include <cstring>
 #include <cstdio>
 #include <cstdlib>
@@ -678,17 +677,20 @@ void ES5510::run_frame() {
             mw = false;
             const int64_t prod = ((int64_t)sext24(mc) * (int64_t)sext24(md)) * (int64_t(1) << mulshift);
             int64_t res = pm->acc ? prod + machl : prod;
-            // Candidate only: preserve accumulator and flags; reflect only
-            // the specific ROM37 GPR92 MAC destination at PC0E.
-            const bool reflect_rom37 = rom37_modulation_guard && pc == 0x0e &&
-                instr[0x0d] == 0x8d9206fb9040ULL && pm->mac_w == 0x92 && !pm->mac_spec;
+            // ROM37 PC0D modulation MAC, committed at PC0E. Limit the
+            // retained accumulator, not merely its already saturated output.
+            if (rom37_modulation_guard && pc == 0x0e &&
+                instr[0x0d] == 0x8d9206fb9040ULL && pm->mac_w == 0x92) {
+                constexpr int64_t lo = -(int64_t(1) << 47);
+                constexpr int64_t hi = (int64_t(1) << 47) - 1;
+                res = res < lo ? lo : res > hi ? hi : res;
+            }
             mac_overflow = (res < -((int64_t)1 << 47) || res >= ((int64_t)1 << 47));
             machl = res;
             const int32_t tmp = mac_overflow ? (machl < 0 ? 0x00800000 : 0x007fffff) : (int32_t)((res & 0x0000ffffff000000ULL) >> 24);
             gpr[242] = mac_overflow ? (machl < 0 ? 0x00000000 : 0x00ffffff) : (int32_t)(machl & 0x00ffffff);
             gpr[243] = tmp;
-            if (!pm->mac_spec) gpr[pm->mac_w] = reflect_rom37 && mac_overflow ?
-                trollfx::es5510::rom37_reflection::encode(res) : (tmp & 0x00ffffff);
+            if (!pm->mac_spec) gpr[pm->mac_w] = tmp & 0x00ffffff;   // (a GPR, or nowhere)
             else ESP_WRITE_SPECIAL(pm->mac_w, tmp);
             if (pm->mac_dst & DELAY) write_to_dol(tmp);
         }
