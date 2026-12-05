@@ -61,6 +61,55 @@ inline constexpr int variationDefault(std::size_t v,std::string_view id) noexcep
     return 0;
 }
 }
+namespace secondary_delay {
+// Collection-only extension. Do not change the approved standalone mappings.
+// Exact time handler operands: 5f87606; observed right-channel writes: df37f02.
+// Mix table B reuse is a candidate verified at raw 30/31, not a full sweep.
+using batch06::Write;
+constexpr std::uint32_t time_word(int ms,unsigned rate,unsigned offset) noexcept {
+    return ((static_cast<std::uint32_t>(ms)*rate+offset+1u)&0xffffu)<<8;
+}
+template<unsigned R,unsigned Rate,unsigned Offset>
+inline bool time(int ms,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!batch06::domain(ms,w,cap,n,1,0,150))return false;
+    w[0]={R,time_word(ms,Rate,Offset)};n=1;return true;
+}
+inline bool mix(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!batch06::domain(raw,w,cap,n,2,0,127))return false;
+    const auto q=static_cast<unsigned>(raw);
+    w[0]={0x7a,unsigned(rom10::kMixTableB[q])<<8};
+    w[1]={0x7b,unsigned(rom10::kMixTableB[127-q])<<8};n=2;return true;
+}
+inline bool feedback(int raw,Write* w,std::size_t cap,std::size_t& n) noexcept {
+    if(!batch06::domain(raw,w,cap,n,1,0,127))return false;
+    w[0]={0x07,batch06::neg24(static_cast<unsigned>(raw)*0x010101u)};n=1;return true;
+}
+template<unsigned Rate,unsigned Offset>
+constexpr std::array<FactoryMappedParameter,8> extend(const std::array<FactoryMappedParameter,4>& primary) noexcept {
+    return {{primary[0],primary[1],primary[2],primary[3],
+        {"bus2","Bus 2 Delay Mix","",0,99,23,nullptr,0,&mix,nullptr,nullptr,{},true,30},
+        {"feedback2","Bus 2 Feedback","",0,99,25,nullptr,0,&feedback,nullptr,nullptr,{},true,32},
+        {"delay2_l","Bus 2 Delay Time Left","ms",0,150,50,nullptr,0,&time<0x0f,Rate,Offset>},
+        {"delay2_r","Bus 2 Delay Time Right","ms",0,150,60,nullptr,0,&time<0x10,Rate,Offset>}
+    }};
+}
+inline constexpr auto k04=extend<30,0xea61>(batch06::rom04::kMappings);
+inline constexpr auto k05=extend<44,0xdf71>(batch06::rom05::kMappings);
+template<unsigned Slot>
+inline constexpr int defaults(std::size_t v,std::string_view id) noexcept {
+    if(id=="bus2")return 23;
+    if(id=="feedback2")return 25;
+    if(id=="delay2_l")return 50;
+    if(id=="delay2_r")return v==1?150:60;
+    return Slot==4?batch06::rom04::variationDefault(v,id):batch06::rom05::variationDefault(v,id);
+}
+static_assert(time_word(50,30,0xea61)==0xf03e00 && time_word(51,30,0xea61)==0xf05c00);
+static_assert(time_word(60,30,0xea61)==0xf16a00 && time_word(61,30,0xea61)==0xf18800);
+static_assert(time_word(50,44,0xdf71)==0xe80a00 && time_word(51,44,0xdf71)==0xe83600);
+static_assert(time_word(60,44,0xdf71)==0xe9c200 && time_word(61,44,0xdf71)==0xe9ee00);
+static_assert(time_word(0,30,0xea61)==0xea6200 && time_word(150,30,0xea61)==0xfbf600);
+static_assert(time_word(0,44,0xdf71)==0xdf7200 && time_word(150,44,0xdf71)==0xf93a00);
+}
 struct Definition {
     EffectSlot slot;
     std::string_view name;
@@ -93,8 +142,8 @@ inline constexpr std::array<Definition,50> kDefinitions{{
     define(1,"HALL REVERB",batch06::rom01::kMappings,batch06::rom01::kVariationNames,&batch06::rom01::variationDefault),
     define(2,"44KHZ REVERB",batch06::rom02::kMappings,batch06::rom02::kVariationNames,&batch06::rom02::variationDefault),
     define(3,"ROOM REVERB",batch06::rom03::kMappings,batch06::rom03::kVariationNames,&batch06::rom03::variationDefault),
-    define(4,"DUAL DELAYS",batch06::rom04::kMappings,batch06::rom04::kVariationNames,&batch06::rom04::variationDefault),
-    define(5,"44KHZ DELAYS",batch06::rom05::kMappings,batch06::rom05::kVariationNames,&batch06::rom05::variationDefault),
+    define(4,"DUAL DELAYS",secondary_delay::k04,batch06::rom04::kVariationNames,&secondary_delay::defaults<4>),
+    define(5,"44KHZ DELAYS",secondary_delay::k05,batch06::rom05::kVariationNames,&secondary_delay::defaults<5>),
     define(6,"CHORUS+REVRB",batch01::rom06::kMappings,batch01::rom06::kVariationNames,&batch01::rom06::variationDefault),
     define(7,"PHASER+REVRB",rom07::kMappings,rom07::kVariationNames,&rom07::variationDefault),
     define(8,"FLANGER+REV",rom08::kMappings,rom08::kVariationNames,&rom08::variationDefault),
@@ -170,5 +219,5 @@ inline constexpr std::size_t mapping_count() noexcept {
     return count;
 }
 static_assert(kDefinitions.size()==50);
-static_assert(mapping_count()==674);
+static_assert(mapping_count()==682);
 } // namespace trollfx::es5510::fx_unit
