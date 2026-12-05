@@ -260,17 +260,7 @@ private:
         if(hit(p,box(500,39,178,66))){clickEdit(kMix,read(kMix)+direction*.01);return;}
         for(unsigned i=0;i<page.count();++i)if(hit(p,tile(i))){
             const auto& m=*page.control(i);
-            if(m.id=="decay"&&original_decay::table(page.definition->slot)){
-                const int next=std::clamp(discrete(read(page.id(i)),128)+direction,0,127);
-                clickEdit(page.id(i),double(next)/127.0);return;
-            }
-            if(guitar_cutoff(page.definition->slot,m)){
-                const auto count=filter_revision::kGuitarCutoffHz.size();
-                const int next=std::clamp(discrete(read(page.id(i)),count)+direction,0,int(count)-1);
-                clickEdit(page.id(i),double(next)/double(count-1));return;
-            }
-            const auto value=native_value(m,read(page.id(i)));
-            clickEdit(page.id(i),normalized(m,value+direction));return;
+            clickEdit(page.id(i),step_normalized(page.definition->slot,m,read(page.id(i)),direction));return;
         }
         for(unsigned b=0;b<3;++b)if(bus_enabled(page.definition->slot,b)&&hit(p,busTile(b))){auto id=send_id(page.definition->slot,b);clickEdit(id,read(id)+direction*.01);return;}
     }
