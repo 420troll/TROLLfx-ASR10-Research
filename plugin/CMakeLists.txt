@@ -931,8 +931,8 @@ if(ASR10_PC_FX_UNIT_50)
   # Keep the shared project version unchanged for other packages, while the
   # ARR-50 V0.3 module metadata matches this target's plugin class version.
   set(_fx_unit_project_version_before_arr50 "${PROJECT_VERSION}")
-  set(PROJECT_VERSION 0.4.0)
-  smtg_add_vst3plugin(${fx_unit_target} PACKAGE_NAME TrollfxASR10ARR50V04 SOURCES_LIST
+  set(PROJECT_VERSION 0.5.0)
+  smtg_add_vst3plugin(${fx_unit_target} PACKAGE_NAME TrollfxASR10ARR50V05 SOURCES_LIST
     source/fx_unit_pilot.cpp
     ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
     ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
@@ -954,7 +954,7 @@ if(ASR10_PC_FX_UNIT_50)
     target_link_options(${fx_unit_target} PRIVATE -static)
   endif()
   if(SMTG_MAC)
-    smtg_target_set_bundle(${fx_unit_target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.arr50.v04" COMPANY_NAME "TROLLfx")
+    smtg_target_set_bundle(${fx_unit_target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.arr50.v05" COMPANY_NAME "TROLLfx")
   endif()
   file(WRITE "${fx_unit_gen}/factory-assets-path.txt" "${FX_UNIT_RUNTIME_ASSET_ROOT}\n")
   smtg_target_add_plugin_resources(${fx_unit_target} RESOURCES "${fx_unit_gen}/factory-assets-path.txt")
