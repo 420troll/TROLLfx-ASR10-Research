@@ -37,7 +37,7 @@ constexpr int32 kPreviousRetroMagic=0x41525203;
 constexpr int32 kPreviousRawMagic=0x41525204; // V0.2/V0.3 raw banks
 constexpr int32 kPreviousDualMagic=0x41525206; // V0.4 dual sends, four delay mappings
 constexpr int32 kMagic=0x41525207; // V0.5 adds four mappings per delay effect
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525207);
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525301);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -328,6 +328,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.5",0,
-        Steinberg::Vst::PlugType::kFx,"0.5.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ARS MPC V1.0",0,
+        Steinberg::Vst::PlugType::kFx,"1.0.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
