@@ -1,6 +1,6 @@
 # ROM37 V0.4 reflection independent replay — 2026-12-05
 
-Candidate `chatgpt/arr50-retro-v04` at `b71cc1aebc2a5e43a95baf19dfae5949f80d4062` was replayed with the existing private ROM37 checkpoint, ordered firmware schedule, fixed asymmetric 431/997-Hz input, SER2-to-SER1 routing, and 600,000 DSP frames (20.160007 s). The complete machine-readable per-case comparison is in [`v04-reflection-independent-replay-2026-12-05.json`](../../research/evidence/rom37/v04-reflection-independent-replay-2026-12-05.json). Private asset hashes are recorded there; no firmware or raw captures are published.
+Candidate `chatgpt/arr50-retro-v04` at `b71cc1aebc2a5e43a95baf19dfae5949f80d4062` was replayed with the existing private ROM37 checkpoint, ordered firmware schedule, fixed asymmetric 431/997-Hz input, SER2-to-SER1 routing, and 600,000 DSP frames (20.160007 s). The complete machine-readable per-case comparison is in [`v04-reflection-independent-replay-2026-12-05.json`](../research/evidence/rom37/v04-reflection-independent-replay-2026-12-05.json). Private asset hashes are recorded there; no firmware or raw captures are published.
 
 ## Results
 
