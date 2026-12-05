@@ -423,6 +423,13 @@ struct FactoryRuntime::Impl {
                 supports_rom12_smoothing() && event.index==0x85 && event.value<=0x7fffffu;
             if(cutoff_edit){
                 rom12_target_word=event.value;rom12_pending=true;
+                // Original editor writes the coefficient immediately, while the
+                // CPU callback retains its previous independent state.
+                // Before adoption do not contaminate the startup state snapshot.
+                if(rom12_active){
+                    simulator_trace_write(descriptor.slot,dsp_frames,event.index,event.value);
+                    host_write_gpr(dsp,event.index,event.value);
+                }
             } else if(feedback_edit && (!feedback_adoption_attempted||feedback_callback.active)){
                 feedback_pending_word=event.value;
                 feedback_target_pending=true;
