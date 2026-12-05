@@ -137,8 +137,8 @@ private:
         const int v=display_presets_available(d.slot)?discrete(read(variation_id(d.slot)),unsigned(d.variation_count)):0;
         text(dc,box(28,72,450,25),display_presets_available(d.slot)?L"Captured "+std::to_wstring(v+1)+L"  "+wide(d.variation_names[v])+L"  v":L"Factory variations pending verification",accent,15);
         fill(dc,box(500,39,178,66),panel);
-        text(dc,box(510,42,158,25),L"FACTORY SUM",accent,15,true,DT_CENTER);
-        text(dc,box(510,70,158,25),L"NO EXTRA DRY MIX",muted,11,true,DT_CENTER);
+        text(dc,box(510,42,158,25),L"WET / DRY",accent,15,true,DT_CENTER);
+        text(dc,box(510,69,158,25),std::to_wstring(int(std::lround(read(kMix)*100)))+L"% Wet",light,17,true,DT_CENTER);
         button(dc,box(688,39,96,66),read(kBypass)>=.5?L"BYPASSED":L"BYPASS",read(kBypass)>=.5);
         for(unsigned bus=0;bus<3;++bus){
             const auto r=busTile(bus);
@@ -158,8 +158,14 @@ private:
             const auto r=tile(i);const auto& m=*p.control(i);const auto n=read(p.id(i));
             fill(dc,r,panel);
             text(dc,box(r.left+10,r.top+3,166,24),wide(display_label(d.slot,m)),light,12,true);
-            std::wstring value=std::to_wstring(native_value(d.slot,m,n));
-            if(!m.units.empty())value+=L" "+wide(m.units);
+            const int native=native_value(d.slot,m,n);
+            std::wstring value;
+            if(m.id=="decay"&&original_decay::table(d.slot)){
+                value=std::to_wstring(native/100)+L"."+(native%100<10?L"0":L"")+std::to_wstring(native%100)+L" s";
+            }else{
+                value=std::to_wstring(native);
+                if(!m.units.empty())value+=L" "+wide(m.units);
+            }
             knob(dc,r.left+38,r.top+59,n,accent);
             text(dc,box(r.left+68,r.top+38,110,42),value,accent,19,true);
         }
@@ -169,10 +175,10 @@ private:
         if(load==3)status=L"LOAD FAILED";
         else if(active==selected()+1)status=L"ACTIVE";
         else status=load==1?L"LOADING":L"WAITING";
-        text(dc,box(16,530,320,32),status,load==3?RGB(238,142,133):accent,14,true);
-        button(dc,box(488,530,76,32),L"<");
-        text(dc,box(568,530,132,32),L"PAGE "+std::to_wstring(page_+1)+L" / "+std::to_wstring(page_count(d)),light,14,true,DT_CENTER);
-        button(dc,box(708,530,76,32),L">");
+        text(dc,box(16,526,320,32),status,load==3?RGB(238,142,133):accent,14,true);
+        button(dc,box(488,526,76,32),L"<");
+        text(dc,box(568,526,132,32),L"PAGE "+std::to_wstring(page_+1)+L" / "+std::to_wstring(page_count(d)),light,14,true,DT_CENTER);
+        button(dc,box(708,526,76,32),L">");
     }
     void refresh(){
         const auto p=visible();
@@ -240,9 +246,10 @@ private:
         if(hit(p,box(16,39,474,33))){menu(false);return;}
         if(hit(p,box(16,72,474,33))){menu(true);return;}
         for(unsigned b=0;b<3;++b)if(bus_enabled(page.definition->slot,b)&&hit(p,busTile(b))){const auto r=busTile(b);beginDrag(send_id(page.definition->slot,b),box(r.left+12,r.top+58,158,7),p);return;}
+        if(hit(p,box(500,39,178,66))){beginKnob(kMix,p);return;}
         if(hit(p,box(688,39,96,66))){clickEdit(kBypass,read(kBypass)>=.5?0:1);return;}
-        if(hit(p,box(488,530,76,32))){if(page_)--page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
-        if(hit(p,box(708,530,76,32))){if(page_+1<page_count(*page.definition))++page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
+        if(hit(p,box(488,526,76,32))){if(page_)--page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
+        if(hit(p,box(708,526,76,32))){if(page_+1<page_count(*page.definition))++page_;InvalidateRect(hwnd_,nullptr,FALSE);return;}
         for(unsigned i=0;i<page.count();++i){
             auto r=tile(i);
             if(hit(p,r)){beginKnob(page.id(i),p);return;}
@@ -250,8 +257,13 @@ private:
     }
     void wheel(POINT p,int delta){
         auto page=visible();const int direction=delta>0?1:-1;
+        if(hit(p,box(500,39,178,66))){clickEdit(kMix,read(kMix)+direction*.01);return;}
         for(unsigned i=0;i<page.count();++i)if(hit(p,tile(i))){
             const auto& m=*page.control(i);
+            if(m.id=="decay"&&original_decay::table(page.definition->slot)){
+                const int next=std::clamp(discrete(read(page.id(i)),128)+direction,0,127);
+                clickEdit(page.id(i),double(next)/127.0);return;
+            }
             if(guitar_cutoff(page.definition->slot,m)){
                 const auto count=filter_revision::kGuitarCutoffHz.size();
                 const int next=std::clamp(discrete(read(page.id(i)),count)+direction,0,int(count)-1);
