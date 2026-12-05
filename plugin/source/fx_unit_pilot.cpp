@@ -35,7 +35,7 @@ constexpr int32 kPreviousV101Magic=0x46585012;
 constexpr int32 kPreviousARRMagic=0x41525201;
 constexpr int32 kPreviousRetroMagic=0x41525203;
 constexpr int32 kMagic=0x41525204; // unchanged raw-state schema, V0.2 and V0.3
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525205);
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525206);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -84,9 +84,10 @@ public:
             const auto slot=kSlots[i];const auto& d=*unit::find(slot);
             const auto prefix=std::to_string(unsigned(slot))+" ";
             for(unsigned b=0;b<3;++b){
-                banks_[i].sends[b].store(100);
+                const int initial=((slot==4||slot==5)&&b==1)?0:100;
+                banks_[i].sends[b].store(initial);
                 String128 title{};UString(title,128).fromAscii((prefix+"Bus "+std::to_string(b+1)+" Input Send").c_str());
-                auto* send=new RangeParameter(title,sendID(slot,b),STR16("%"),0,100,100,100,ParameterInfo::kCanAutomate);
+                auto* send=new RangeParameter(title,sendID(slot,b),STR16("%"),0,100,initial,100,ParameterInfo::kCanAutomate);
                 send->setPrecision(0);parameters.addParameter(send);
             }
             if(unit::editor::display_presets_available(d.slot)&&d.variation_count>1){
@@ -317,6 +318,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.3",0,
-        Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.4",0,
+        Steinberg::Vst::PlugType::kFx,"0.4.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
