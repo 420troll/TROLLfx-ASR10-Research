@@ -928,7 +928,7 @@ if(ASR10_PC_FX_UNIT_50)
     message(FATAL_ERROR "FX Unit pilot identity generation failed")
   endif()
   set(fx_unit_target TrollfxASR10FXUnit50V101)
-  smtg_add_vst3plugin(${fx_unit_target} PACKAGE_NAME TrollfxASR10ARR50V02 SOURCES_LIST
+  smtg_add_vst3plugin(${fx_unit_target} PACKAGE_NAME TrollfxASR10ARR50V03 SOURCES_LIST
     source/fx_unit_pilot.cpp
     ${vst3sdk_SOURCE_DIR}/public.sdk/source/vst/vstsinglecomponenteffect.cpp
     ${EMU}/force_plugin/src/FactoryPackageProvider.cpp
@@ -948,7 +948,7 @@ if(ASR10_PC_FX_UNIT_50)
     target_link_options(${fx_unit_target} PRIVATE -static)
   endif()
   if(SMTG_MAC)
-    smtg_target_set_bundle(${fx_unit_target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.fxunit.50.v101" COMPANY_NAME "TROLLfx")
+    smtg_target_set_bundle(${fx_unit_target} BUNDLE_IDENTIFIER "audio.trollfx.asr10.arr50.v03" COMPANY_NAME "TROLLfx")
   endif()
   file(WRITE "${fx_unit_gen}/factory-assets-path.txt" "${FX_UNIT_RUNTIME_ASSET_ROOT}\n")
   smtg_target_add_plugin_resources(${fx_unit_target} RESOURCES "${fx_unit_gen}/factory-assets-path.txt")
