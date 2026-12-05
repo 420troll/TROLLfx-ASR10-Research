@@ -81,7 +81,7 @@ public:
             select->appendString(name);active->appendString(name);
         }
         parameters.addParameter(select);
-        auto* mix=new RangeParameter(STR16("Legacy Host Mix"),kMix,STR16("%"),0,100,100,100,ParameterInfo::kIsHidden);
+        auto* mix=new RangeParameter(STR16("Wet / Dry"),kMix,STR16("%"),0,100,100,100,ParameterInfo::kCanAutomate);
         mix->setPrecision(0);parameters.addParameter(mix);
         parameters.addParameter(STR16("Bypass"),nullptr,1,0,ParameterInfo::kCanAutomate|ParameterInfo::kIsBypass,kBypass);
         parameters.addParameter(active);
@@ -162,7 +162,7 @@ public:
             }
         }
         if(controller_){
-            controller_->set_mix(100.f);
+            controller_->set_mix(float(mix_.load()));
             controller_->set_bypass(bypass_.load());
             sync(static_cast<EffectSlot>(controller_->active_slot()));
         }
