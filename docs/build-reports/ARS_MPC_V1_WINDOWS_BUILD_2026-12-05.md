@@ -26,4 +26,4 @@
 
 ## Build notes
 
-There were no compile or link errors. MSVC emitted 3 C4267 and 1 C4018 nonfatal warnings, and MSBuild emitted one CMake-cache reuse warning (MSB8028). The SDK post-build hook also printed that `pwsh.exe` was unavailable; CMake still generated and packaged the VST3 successfully. Optional validator auto-run was disabled; the standard validator was run manually.
+There were no compile or link errors. In the full Windows build, MSVC emitted 125 C4244, 5 C4267, 1 C4018 and 6 C4101 warnings; MSBuild emitted 4 MSB8028 shared-intermediate-directory warnings. The final target rebuild emitted 3 C4267, 1 C4018 and 1 MSB8028 warning. The SDK post-build hook printed that `pwsh.exe` was unavailable (5 occurrences in the full build, once in the final rebuild); CMake still generated and packaged the VST3 successfully. Optional validator auto-run was disabled; the standard validator was run manually.
