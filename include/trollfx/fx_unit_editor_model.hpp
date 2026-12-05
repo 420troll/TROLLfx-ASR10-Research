@@ -34,12 +34,13 @@ constexpr unsigned send_id(EffectSlot slot,unsigned bus) noexcept {return variat
 constexpr bool bus_enabled(EffectSlot slot,unsigned bus) noexcept {
     if(bus>=3)return false;
     const auto route=insert_route(slot);
+    if(route==InsertRoute::DualDelay)return bus<2;
     return route==InsertRoute::ThreeBus || (route==InsertRoute::Bus1Verified?bus==0:bus==1);
 }
 inline std::string_view bus_description(EffectSlot slot,unsigned bus) noexcept {
     if(!bus_enabled(slot,bus))return "Not used in this version";
     if(slot==1)return "Hall reverb input";
-    if(slot==4||slot==5)return "Long stereo delay";
+    if(slot==4||slot==5)return bus==0?"Long stereo delay":"Secondary delay (factory settings)";
     if(slot==44||slot==47)return "Capture input (key unverified)";
     if(slot>=6&&slot<=9){
         if(bus==1)return "Reverb path";
