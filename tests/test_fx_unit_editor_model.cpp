@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "trollfx/fx_unit_editor_model.hpp"
+#include "trollfx/fx_unit_raw_bank.hpp"
+#include "trollfx/original_pitch.hpp"
 #include <iostream>
 #include <set>
 using namespace trollfx::es5510::fx_unit;
@@ -46,6 +48,35 @@ int main(){
         }
     }
     if(selectedSlots.size()!=kDefinitions.size()||selectedControls!=mapping_count()||selectedPages!=pages)return 9;
+    unsigned raw_cases=0,alias_matches=0,alias_mismatches=0;
+    for(const auto& d:kDefinitions)for(unsigned v=0;v<d.variation_count;++v)
+        for(unsigned j=0;j<d.mapping_count;++j){
+            const auto& m=d.mappings[j];int value=0;
+            if(!d.default_value(v,j,value))return 13;
+            const int raw=presetRaw(d.slot,v,m,value);
+            if(!valid_bank_raw(m,value,raw))return 14;
+            if(!m.original_raw_domain)continue;
+            ++raw_cases;
+            int alias=0;
+            if(trollfx::es5510::factory_raw_variations::lookup(d.slot,v,m.id,alias)){
+                if(trollfx::es5510::original_parameter::display(alias)==value){
+                    ++alias_matches;if(raw!=alias)return 15;
+                }else ++alias_mismatches; // report conflicting evidence, never silently force an alias
+            }
+            if(trollfx::es5510::original_parameter::assign_display(raw,value,m.minimum<0)!=raw)return 16;
+        }
+    std::cout<<"Raw bank cases "<<raw_cases<<", confirmed aliases "<<alias_matches<<", conflicting aliases "<<alias_mismatches<<"\\n";
+    unsigned pitch_cases=0;
+    for(int rom:{39,40,41})for(int semi=-12;semi<=12;++semi){
+        if(rom==41&&semi!=0)continue;
+        for(int raw=-127;raw<=127;++raw){
+            std::uint32_t word=0;
+            if(!trollfx::es5510::original_pitch::encode(rom,semi,raw,word)||word>0xffffffu)return 17;
+            ++pitch_cases;
+        }
+    }
+    if(pitch_cases!=13005)return 18;
+    std::cout<<"PASS "<<pitch_cases<<" legal pitch-domain encodings\\n";
     std::cout<<"PASS selected "<<selectedSlots.size()<<" algorithms, "<<selectedControls<<" controls, "<<selectedPages<<" pages; legal guitar cutoff roundtrips\n";
     std::cout<<"PASS "<<kDefinitions.size()<<" algorithms, "<<controls<<" controls, "<<pages<<" pages; stable IDs and endpoint/default roundtrips\n";
 }
