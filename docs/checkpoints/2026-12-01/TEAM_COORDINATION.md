@@ -1,3 +1,26 @@
+# AR / TROLLfx ASR-10 — Current release coordination
+Updated December 4, 2026 Pacific. This section supersedes earlier release status. Read pinned reports, not chat summaries, before integration.
+
+| Workstream | Exact reviewed source | Status |
+|---|---|---|
+| Installed ARR50 V0.2 | 8056acd3d0b8c06ccaf8c122143f4febd7eeb1b3 | Windows installed; 50 effects, portable 5/5, standard 47/47, extended 537/537 |
+| Build report/test correction | d22cb5c2718ee32739887d56bc9cb5040e588e06 | codex/arr50-v02-build-report-2026-12-04; no DSP changes |
+| Frozen ARR50 V0.3 candidate | 46fa15cd93e026122160142babf1471a434b69cf | chatgpt/arr50-retro-v03; assigned to Build Codex; no compiled result yet |
+| Research Codex | 92087d660fecf8bdbbc995bd632c5c880d25cb37 | ROM37 comparative experiments and ROM12 relocated callback assignment; await published evidence |
+| Independent numerical research | 974c121f716b5a9d6b7281dd191a5b60618158cb | Pitch arrays integrated; remaining filter/amp work separate |
+
+V0.2 preserved 95 earlier installations (96 total), class ID 8D21B9647C054F62A91E27F041525203. Installed SHA256 4CC5EA361B3ABFB6CFAB02BEAADA67F6545815D34177C8BD8BA0522826A74A79. Listening review tested 12/12 requested items, not all passed. User wants original ±12 semitones ROM39/40 and fine-only ROM41. V0.3 fixes global output Wet/Dry, dry continuity during switching, decay seconds/stepping, raw bank policy tests; retains native routing, no universal BUS3 dry claim. V0.3 unique class suffix 41525205 and package TrollfxASR10ARR50V03. See docs/ARR50_V03_RELEASE_HANDOFF.md and docs/ARR50_V02_LISTENING_REVIEW_2026-12-04.md at frozen pin. Independent numerical evaluation (not compiled C++) checked 13005 pitch cases, 12954 monotonic comparisons, 512 unique decay entries (768 mapped positions). Build Codex owns actual Windows execution, raw state stream, active DSP in-place/latency, mixer and editor checks, metadata. No automatic approval based on validator counts.
+
+## Intake gates
+1. Keep frozen candidate untouched until build report; any parallel development uses a separate branch.
+2. Fetch exact incoming commit, compare changed files, review original observations versus derived/experimental claims. Integrate only relevant verified changes; maintain regression evidence and separate exploratory ROM37 work.
+3. Reconcile build-only corrections into next production branch after review. Record exact source, unique identity, module hash, tests and user listening outcome. Preserve all installed versions.
+4. ROM37: 30 matched renders, 16 rail conditions; corrected MAME parity not silicon proof. Existing baseline guard retained. Compare ROM07/37 trajectory; compatibility experiment must be labeled and isolated. No speculative common arithmetic edits.
+5. ROM12: observed target 38FFF7 -> 0E3FFD; previous unsigned operand inference withdrawn. Await relocated callback recovery. Preserve verified recurrence.
+6. Full factory hidden-state recall, ROM17 pointer, short delay bus routing, remaining external modulation bindings, sample-offset automation and Force deployment remain separate work items.
+7. Primary ChatGPT can audit shared architecture, prepare independent test/optimization branches and review incoming evidence; do not duplicate active local research or Windows build work. User performs listening. Existing scheduled monitor may report published results; no automatic merge or release without review.
+
+## Previous handoff (historical, superseded above)
 # AR / TROLLfx ASR-10 — Master operational handoff
 Updated 2026-12-04 Pacific. **This current coordination section supersedes all historical status and assignments below.** GitHub is the shared record; fetch relevant heads at every task boundary. Agents cannot see other chats or directly message each other. Preserve all prior releases; no unreviewed merges.
 
