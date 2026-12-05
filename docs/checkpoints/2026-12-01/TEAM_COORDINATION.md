@@ -1,3 +1,16 @@
+# TROLLfx ARS MPC V1.0 — BINDING CURRENT RELEASE DECISION
+Updated 2026-12-05 Pacific. This section supersedes ALL earlier assignments, gates and proposed experiments below.
+
+User has authorized ARS MPC V1.0 build. Canonical branch release/ars-mpc-v1.0, exact build pin 2873d84f7d340ea7eda7c2061f0847860630c830; read docs/ARS_MPC_V1_RELEASE_HANDOFF.md there. Display TROLLfx ARS MPC V1.0, package TrollfxARSMPC.vst3, version 1.0.0, UID 8D21B9647C054F62A91E27F041525301, state magic 41525207, 50 effects and 682 mappings. Build Codex next: ASR10_PC_FX_UNIT_50=ON, target TrollfxASR10FXUnit50V101; compile, validate, install side-by-side on pass, publish report. Preserve all previous installations. Windows first; Force/MPC deployment separate.
+
+**All five focused research/repair workstreams closed for V1 scope.** ROM04/05 source complete (research 467ff450d16160d68efaea501148f9fd43025480; 80/80 initialization words and 32/32 raw aliases checked; listening pending). ROM17 previously approved. ROM37 proportional-headroom standalone listening approved (ff6ee4f5923e37fa024cb032c80daadbce53c64b; build be2e449c2b7b6932aafb8a91befbfa5f568e9704); integrated exact source. V0.4 reflection rejected; do not revive. ROM12 user accepts existing implementation for V1; dd0f15f47eba29688809439c0d668e1d11ae92f7 archived research; full V2–V4 callback integration, reset/recall and conversion fidelity deferred, not claimed complete. No additional ROM12 implementation or firmware research gate for V1.
+
+**Permanent scope policy:** original external keyboard tracking, pedal, sustain, wheel and related performance-controller source emulation are excluded across collection and future ports. Host parameter automation/MIDI mapping replaces them. Preserve intrinsic DSP modulation, envelopes, existing internal CPU processing and audio controls. No new research tasks unless reproducible functional defect or explicit user request. Prior numerical evidence remains archival, not an active queue. Do not interpret historical blockers as active. Build validation and user listening still required; not yet built or installed, no final release tag. No claim of full silicon fidelity or exhaustive testing of all 50 effects.
+
+---
+
+## Historical coordination (superseded by binding decision above)
+
 # AR / TROLLfx ASR-10 — Current release coordination
 Updated December 4, 2026 Pacific. This section supersedes earlier release status. Read pinned reports, not chat summaries, before integration.
 
