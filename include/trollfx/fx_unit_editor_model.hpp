@@ -40,7 +40,7 @@ constexpr bool bus_enabled(EffectSlot slot,unsigned bus) noexcept {
 inline std::string_view bus_description(EffectSlot slot,unsigned bus) noexcept {
     if(!bus_enabled(slot,bus))return "Not used in this version";
     if(slot==1)return "Hall reverb input";
-    if(slot==4||slot==5)return bus==0?"Long stereo delay":"Secondary delay (factory settings)";
+    if(slot==4||slot==5)return bus==0?"Long stereo delay":"Secondary stereo delay";
     if(slot==44||slot==47)return "Capture input (key unverified)";
     if(slot>=6&&slot<=9){
         if(bus==1)return "Reverb path";
@@ -71,6 +71,16 @@ inline std::string display_label(EffectSlot slot,const FactoryMappedParameter& m
         if(id=="width")return prefix+"Width";
         if(id=="feedback")return prefix+"Feedback";
         if(id=="depth")return prefix+"Depth";
+    }
+    if(slot==4||slot==5){
+        if(id=="bus1")return "Bus 1 Delay Mix";
+        if(id=="feedback")return "Bus 1 Feedback";
+        if(id=="delay_l")return "Bus 1 Delay Time Left";
+        if(id=="delay_r")return "Bus 1 Delay Time Right";
+        if(id=="bus2")return "Bus 2 Delay Mix";
+        if(id=="feedback2")return "Bus 2 Feedback";
+        if(id=="delay2_l")return "Bus 2 Delay Time Left";
+        if(id=="delay2_r")return "Bus 2 Delay Time Right";
     }
     if(id=="bus1"||id=="bus1_mix")return "Bus 1 Mix";
     if(id=="bus2"||id=="bus2_mix")return "Bus 2 Mix";
