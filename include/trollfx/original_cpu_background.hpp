@@ -86,7 +86,10 @@ constexpr std::int32_t rom11_target(std::int16_t source,std::uint8_t scale,
                                     std::uint8_t base) noexcept {
     return feedback_target(source,scale,base);
 }
-constexpr std::int32_t rom12_target(std::uint16_t source,std::uint8_t scale,
+// ROM-resident VAR1 uses signed MULS.W. The relocated VAR3 body differs;
+// never use this helper to synthesize VAR3 modulation operands.
+// Evidence correction 92087d660fecf8bdbbc995bd632c5c880d25cb37.
+constexpr std::int32_t rom12_target(std::int16_t source,std::uint8_t scale,
                                     std::uint8_t base) noexcept {
     return clamp32(static_cast<std::int32_t>(2LL*source*signed_byte(scale)
                     +65536LL*base),0,0x7fffff);
@@ -110,7 +113,7 @@ constexpr bool verify_rom11_13_operands() noexcept {
        source_offset(12,11)!=0 || source_offset(12,12)!=0)return false;
     if(rom11_target(-1,1,0)!=-1 || rom11_target(-32768,128,127)!=127)return false;
     if(rom12_target(32767,127,255)!=0x7fffff ||
-       rom12_target(32768,127,1)!=0x7fffff || rom12_target(0xd7ff,0x20,0x03)!=0x38ffc0 || rom12_target(0,0,23)!=0x170000)return false;
+       rom12_target(-32768,127,1)!=0 || rom12_target(-10241,0x20,0x03)!=0 || rom12_target(0,0,23)!=0x170000)return false;
     if(rom13_target(0,0,128,24)!=-24 || rom13_target(0,0,35,24)!=35)return false;
     Rom12Smoothing s{};
     Write w{};
@@ -222,6 +225,9 @@ constexpr bool verify_rotor_bound_operands() noexcept {
 static_assert(verify_rotor_bound_operands(),"Rotor explicit bound operands");
 static_assert(verify_rotor_vectors(),"Original rotor vectors");
 static_assert(feedback_target(0,0,0x40)==64,"Original feedback base");
+// Direct relocated VAR3 observation: target intermediate 0x38fff7;
+// the recurrence is verified, not the target construction.
+static_assert(quarter_step(0,0x38fff7)==0x0e3ffd,"Observed ROM12 VAR3 first state");
 static_assert(quarter_step(0,0x170000)==0x5c000,"Original ROM12 first update");
 static_assert(quarter_step(0x16fffd,0x170000)==0x16fffd,"Original ROM12 fixed point");
 static_assert(rom13_mix(0x40).value24==0x400000,"Original ROM13 output");
