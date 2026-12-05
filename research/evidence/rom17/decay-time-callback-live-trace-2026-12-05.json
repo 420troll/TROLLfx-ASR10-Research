@@ -1,0 +1,72 @@
+{
+  "schema": "trollfx-rom17-decay-callback-pointer-trace-v1",
+  "capture_date": "2026-12-05",
+  "scope": "Targeted original OS callback observation for ROM17 variation1 DECAY TIME factory state; no broad callback survey.",
+  "effect": {
+    "rom": 17,
+    "variation": 1,
+    "display": "DECAY TIME=0.71",
+    "mapped_gpr": "0x6E",
+    "observed_raw_factory_coefficient": "0x1B0000"
+  },
+  "dispatcher": {
+    "handler_entry": "0xFFF9787C",
+    "entry_pc": "0xFFF9787C",
+    "cycles": 844724262,
+    "dsp_frame": 1692195,
+    "host_write_cycles": 844724750,
+    "host_write_frame": 1692196,
+    "return": "RTS at 0xFFF976F8 after generic host-write service"
+  },
+  "registers_at_handler_entry": {
+    "A1": "0xFFFA33CE",
+    "A2": "0xFFFA349B",
+    "A6": "0xFFFA36B6",
+    "A6_raw_byte": "0x1B",
+    "A2_destination_byte": "0x6E"
+  },
+  "instruction_sequence": [
+    {
+      "pc": "0xFFF9787C",
+      "word": "0x7400",
+      "instruction": "MOVEQ #0,D2"
+    },
+    {
+      "pc": "0xFFF9787E",
+      "word": "0x1416",
+      "instruction": "MOVE.B (A6),D2",
+      "result": "D2=0x0000001B"
+    },
+    {
+      "pc": "0xFFF97880",
+      "word": "0x4842",
+      "instruction": "SWAP D2",
+      "result": "D2=0x001B0000"
+    },
+    {
+      "pc": "0xFFF97882",
+      "word": "0x121A",
+      "instruction": "MOVE.B (A2)+,D1",
+      "result": "D1=0x0000006E"
+    },
+    {
+      "pc": "0xFFF97884",
+      "words": [
+        "0x4EB8",
+        "0x8030"
+      ],
+      "instruction": "JSR $8030",
+      "host_write": "GPR 0x6E <- 0x1B0000"
+    }
+  ],
+  "pointer_finding": "This ROM17 CPU callback does not dereference a decay lookup table. A6 points to the retained one-byte parameter value; A2 points to the destination byte. A1=0xFFFA33CE is present but not used in the captured handler body.",
+  "limitations": [
+    "This resolves the callback-side operand and pointer question for the observed variation1 update. It does not identify a separate ES5510 program/data pointer at ROM17 DSP PC 0x05, if that is what the earlier pointer question intended.",
+    "Only the factory state 0.71/raw 0x1B was captured; no endpoint sweep."
+  ],
+  "private_evidence": {
+    "raw_log_sha256": "7ceb922c7153ae1c7d5a5c171683916e998cae83aaef19bbe0a82e3067dbafa0",
+    "raw_log_path_local_only": "/home/gamer/research/private-results/asr10-original-callback-probe/rom17-decay-pointer-targeted-after/slot-17-var1-decay-time.log",
+    "probe_evidence_sha256": "not published; probe report contains no raw CPU assets"
+  }
+}
