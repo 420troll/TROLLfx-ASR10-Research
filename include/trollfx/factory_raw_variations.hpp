@@ -17,9 +17,14 @@ constexpr bool lookup(unsigned slot,std::size_t variation,std::string_view id,in
         constexpr int pitch[3][4][2]={{{-7,5},{-15,-5},{4,4},{-21,0}},{{0,0},{0,1},{18,52},{4,13}},{{-14,13},{-21,9},{-21,13},{127,-127}}};
         out=pitch[slot-39][variation][id=="fine2"];return true;
     }
-    if((slot==4||slot==5)&&variation==0){
-        if(id=="bus1"){out=32;return true;}if(id=="feedback"){out=24;return true;}
-        if(id=="bus2"){out=30;return true;}if(id=="feedback2"){out=32;return true;}
+    // Original OS all eight variation initialization captures, 467ff450.
+    if(slot==4||slot==5){
+        constexpr int mix[2][4]={{32,54,20,20},{32,54,32,32}};
+        constexpr int feedback[4]={24,127,24,70};
+        if(id=="bus1"){out=mix[slot-4][variation];return true;}
+        if(id=="feedback"){out=feedback[variation];return true;}
+        if(id=="bus2"){out=30;return true;}
+        if(id=="feedback2"){out=32;return true;}
     }
     if(slot==7) { for(std::size_t i=0;i<ids7.size();++i) if(ids7[i]==id){out=raw7[variation][i];return true;} }
     if(slot==8) { for(std::size_t i=0;i<ids8.size();++i) if(ids8[i]==id){out=raw8[variation][i];return true;} }
