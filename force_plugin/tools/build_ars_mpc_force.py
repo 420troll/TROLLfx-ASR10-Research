@@ -67,16 +67,28 @@ def main():
         (pkg/"factory-assets-path.txt").write_text("/media/SSD250g/TROLLfx/ASR10/factory-effects\n")
         shutil.copy2(ROOT/"LICENSE",pkg/"LICENSE")
         shutil.copytree(ROOT/"force_plugin/LICENSES",pkg/"LICENSES",dirs_exist_ok=True)
-        subprocess.run([sys.executable,str(sdk/"tools/validate.py"),str(pkg),"--params",str(params)],check=True)
+        validation=subprocess.run([sys.executable,str(sdk/"tools/validate.py"),str(pkg),"--params",str(params)],
+                                  text=True,capture_output=True)
+        print(validation.stdout,end="")
+        if validation.stderr:print(validation.stderr,file=sys.stderr,end="")
+        if validation.returncode:raise RuntimeError("Akai SDK package validation failed")
         reader=shutil.which("readelf")
         if not reader:raise RuntimeError("readelf required")
         abi={a:readelf_info(reader,pkg/plugin[f],a) for a,f in (("arm32","file32"),("arm64","file64"))}
-        manifest={"source_commit":git_value(ROOT,"rev-parse","HEAD"),"sdk_commit":git_value(sdk,"rev-parse","HEAD"),
-                  "asset_index_sha256":digest(args.index),"playable":False,"hardware_test":"NOT_RUN",
-                  "abi":abi,"arm32_sha256":digest(pkg/plugin["file32"]),"arm64_sha256":digest(pkg/plugin["file64"])}
+        arm32_hash=digest(pkg/plugin["file32"]);arm64_hash=digest(pkg/plugin["file64"])
+        manifest={"name":plugin["name"],"version":plugin["version"],
+                  "source_commit":git_value(ROOT,"rev-parse","HEAD"),"sdk_commit":git_value(sdk,"rev-parse","HEAD"),
+                  "asset_index_sha256":digest(args.index),"release_state":"candidate","playable":False,
+                  "hardware_test":"NOT_RUN","sdk_validation":{"result":"PASS","validator":"Akai SDK tools/validate.py"},
+                  "abi":abi,"arm32_sha256":arm32_hash,"arm64_sha256":arm64_hash,
+                  "binaries":{"arm32_sha256":arm32_hash,"arm64_sha256":arm64_hash},
+                  "plugin_identity":{"name":plugin["name"],"manufacturer":plugin["manufacturer"],"uid":plugin["uid"]}}
         (pkg/"release-manifest.json").write_text(json.dumps(manifest,indent=2))
         create_checksums(pkg)
         shutil.copytree(pkg,out)
         shutil.copy2(params,out.parent/(out.name+".params.json"))
+        native=stage/"build/native/ars-mpc-v1-0.so"
+        if not native.is_file():raise RuntimeError("SDK native test binary missing")
+        shutil.copy2(native,out.parent/(out.name+".native.so"))
         print("Candidate only:",out)
 if __name__=="__main__":main()

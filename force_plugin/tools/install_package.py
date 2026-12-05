@@ -2,7 +2,10 @@
 """Opt-in installer for an explicitly selected, checksummed playable Force package."""
 import argparse, datetime, hashlib, json, os, shutil, sys, tempfile
 from pathlib import Path
-FOLDER='TROLLfx - VST - ASR10 FX Collection'
+FOLDERS={
+ 'ASR10 FX Collection':'TROLLfx - VST - ASR10 FX Collection',
+ 'ARS MPC V1.0':'TROLLfx - VST - ARS MPC V1.0',
+}
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify(folder:Path):
  if folder.is_symlink() or not folder.is_dir(): raise ValueError('package must be a real directory')
@@ -38,7 +41,7 @@ def verify(folder:Path):
  if marker.get('version')!=plugin.get('version') or m.get('version')!=plugin.get('version'): raise ValueError('version metadata does not agree')
  if marker.get('verification_report_sha256')!=m.get('verification_report_sha256'): raise ValueError('verification report hash mismatch')
  if marker.get('mock_backend') is not False or marker.get('verified_slots')!=list(range(1,51)): raise ValueError('playable marker lacks non-mock full-collection coverage')
- if plugin.get('name')!='ASR10 FX Collection' or plugin.get('manufacturer')!='TROLLfx': raise ValueError('plugin identity mismatch')
+ if plugin.get('manufacturer')!='TROLLfx' or plugin.get('name') not in FOLDERS: raise ValueError('plugin identity mismatch')
  if m.get('sdk_validation',{}).get('result')!='PASS': raise ValueError('SDK validation evidence missing')
  if not arm.is_file(): raise ValueError('ARM32 VST binary missing')
  return m
@@ -47,15 +50,16 @@ def main():
  package=a.package.resolve(strict=True);root=a.plugins_root.expanduser().absolute()
  verify(package)
  if root.is_symlink(): raise ValueError('plugins root may not be symlink')
- root.mkdir(parents=True,exist_ok=True);root=root.resolve(strict=True);target=root/FOLDER
+ root.mkdir(parents=True,exist_ok=True);root=root.resolve(strict=True);folder=FOLDERS[json.loads((package/'plugin.json').read_text())['name']];target=root/folder
  if target.resolve(strict=False)==package: raise ValueError('package and destination are identical')
  backup=None
  if target.exists():
   if not a.replace: raise ValueError('target exists; use --replace to retain it as a rollback copy')
-  verify(target);stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup=root/f'.rollback-{FOLDER}-{stamp}'
+  verify(target);stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup=root/f'.rollback-{folder}-{stamp}'
   if backup.exists(): raise ValueError('backup name collision')
  temp_parent=Path(tempfile.mkdtemp(prefix='.trollfx-install-',dir=root))
- if backup: target.rename(backup);temp=temp_parent/FOLDER
+ temp=temp_parent/folder
+ if backup: target.rename(backup)
  try:
   shutil.copytree(package,temp,symlinks=False);verify(temp);os.replace(temp,target)
  except Exception:
@@ -63,7 +67,7 @@ def main():
   if backup and backup.exists() and not target.exists(): backup.rename(target)
   raise
  shutil.rmtree(temp_parent,ignore_errors=True)
- print(f'Installed verified playable package {FOLDER} at {target}. Restart the host manually.')
+ print(f'Installed verified playable package {folder} at {target}. Restart the host manually.')
  if backup: print(f'Previous package retained at {backup}')
 if __name__=='__main__':
  try:main()

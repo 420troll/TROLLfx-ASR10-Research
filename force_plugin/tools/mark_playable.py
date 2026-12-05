@@ -51,7 +51,7 @@ def main():
  (package/'factory-playback-status.json').write_text(json.dumps(r,indent=2)+'\n')
  (package/'INTEGRATION_STATUS').write_text(json.dumps(marker,indent=2)+'\n')
  (package/'INSTALL.txt').write_text('PLAYABLE RELEASE: all 50 effect slots passed the recorded non-mock DSP integration gate.\nInstall only by explicitly invoking the repository opt-in installer. Device installation/restart has not been performed by the build.\nSee the release-manifest.json and INTEGRATION_STATUS for build and verification hashes.\n')
- (package/'README.txt').write_text(f'TROLLfx ASR-10 FX Collection {plugin["version"]}\nRelease gate: PASS. Verified slots: 50. DSP engine: {r["engine_id"]}.\nThis is a playable software release candidate. Physical Akai Force device validation remains separate.\n')
+ (package/'README.txt').write_text(f'TROLLfx {plugin["name"]} {plugin["version"]}\nRelease gate: PASS. Verified slots: 50. DSP engine: {r["engine_id"]}.\nThis is a playable software release candidate. Physical Akai Force device validation remains separate.\n')
  m.update({'release_state':'playable','playable':True,'playable_marker':'INTEGRATION_STATUS','verified_slots':r['verified_slots'],'verification_report_sha256':marker['verification_report_sha256']});manifest_path.write_text(json.dumps(m,indent=2)+'\n')
  sums=[]
  for f in sorted(package.rglob('*')):
@@ -59,7 +59,8 @@ def main():
   if f.is_file() and f.name!='SHA256SUMS': sums.append(f"{sha(f)}  {f.relative_to(package).as_posix()}")
  (package/'SHA256SUMS').write_text('\n'.join(sums)+'\n')
  dist=package.parent
- zip_path=dist/f'asr10-fx-collection-{plugin["version"]}-playable.zip'
+ archive_name='ars-mpc' if plugin['name']=='ARS MPC V1.0' else 'asr10-fx-collection'
+ zip_path=dist/f'{archive_name}-{plugin["version"]}-playable.zip'
  with zipfile.ZipFile(zip_path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
   for f in sorted(package.rglob('*')):
    if f.is_file(): z.write(f,package.name+'/'+f.relative_to(package).as_posix())
