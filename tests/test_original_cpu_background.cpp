@@ -70,5 +70,27 @@ int main(){
     for(unsigned i=0;i<5;++i)
         if(out[i].gpr!=initial[i].gpr||out[i].value24!=initial[i].value24)return 27;
     rc.reset();if(rc.tick(1795,out))return 28;
-    std::cout<<"PASS: neutral feedback signed recurrence, timing, reset and instance isolation; rotor anchors\n";
+    // ROM12: all four captured operand sets and both corrected VAR3 vectors.
+    constexpr int targets[]{0x170000,0x120000,0x030000,0x0f0000};
+    for(unsigned v=1;v<=4;++v)if(rom12_captured_target(v)!=targets[v-1])return 29;
+    if(rom12_target(-10241,0x20,3)!=0 || rom12_target(0,0x40,6)!=0x060000)return 30;
+    if(quarter_step(0x11fffd,0x030000)!=0x0e3ffd ||
+       quarter_step(0x030111,0x030000)!=0x0300cc)return 31;
+    Rom12Smoothing f{};
+    constexpr int up[]{0x173ffd,0x176ffd,0x1793fd,0x17aefd,0x17c33d,0x17d26d};
+    f.current=0x16fffd;
+    for(auto expected:up)if(!f.update(0x180000,w)||w.gpr!=0x85||w.value24!=unsigned(expected))return 32;
+    constexpr int down[]{0x17bfbc,0x178fcd,0x176bd9,0x1750e2,0x173ca9,0x172d7e};
+    f.current=0x17ffa6;
+    for(auto expected:down)if(!f.update(0x170000,w)||w.value24!=unsigned(expected))return 33;
+    for(unsigned v=1;v<=4;++v){
+        f.current=0;const auto target=rom12_captured_target(v);
+        if(!f.update(target,w)||w.value24!=unsigned(target/4))return 34;
+        for(int i=0;i<100;++i){const auto prev=f.current;f.update(target,w);
+            if(f.current<prev||f.current>target)return 35;}
+        if(target-f.current>3)return 36;
+    }
+    NominalClock fc;fc.reset(10);
+    for(unsigned i=0;i<1200;++i)if(fc.due(i)!=(i>=10&&(i-10)%357==0))return 37;
+    std::cout<<"PASS: neutral feedback signed recurrence, timing, reset and instance isolation; rotor anchors; ROM12 operands, reversals and timing\n";
 }
