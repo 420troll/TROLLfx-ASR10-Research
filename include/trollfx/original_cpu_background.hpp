@@ -93,6 +93,26 @@ constexpr std::int32_t rom12_target(std::int16_t source,std::uint8_t scale,
     return clamp32(static_cast<std::int32_t>(2LL*source*signed_byte(scale)
                     +65536LL*base),0,0x7fffff);
 }
+// ROM12 factory operand anchors, original OS 5ed65b208e60fa594c3c50219e688fe0c002234d.
+// Source is signed MULS.W; source values are snapshots, never a fixed modulation input.
+struct Rom12FactoryOperand {
+    std::uint8_t selector, scale, base;
+    std::int16_t captured_source;
+};
+inline constexpr std::array<Rom12FactoryOperand,4> rom12_factory_operands{{
+    {0x00,0x00,0x17,0}, {0x00,0x00,0x12,0},
+    {0x05,0x20,0x03,0}, {0x03,0x40,0x06,0x1200}
+}};
+constexpr std::int32_t rom12_captured_target(unsigned variation) noexcept {
+    if(variation<1 || variation>4)return -1;
+    const auto& p=rom12_factory_operands[variation-1];
+    return rom12_target(p.captured_source,p.scale,p.base);
+}
+static_assert(rom12_captured_target(1)==0x170000);
+static_assert(rom12_captured_target(2)==0x120000);
+static_assert(rom12_captured_target(3)==0x030000);
+static_assert(rom12_captured_target(4)==0x0f0000);
+static_assert(rom12_target(0,0x40,0x06)==0x060000); // neutral, not captured pedal position
 constexpr std::int32_t rom13_target(std::int16_t source,std::uint8_t scale,
                                     std::uint8_t base,std::uint8_t floor) noexcept {
     return std::max(feedback_target(source,scale,base),-static_cast<int>(floor));
