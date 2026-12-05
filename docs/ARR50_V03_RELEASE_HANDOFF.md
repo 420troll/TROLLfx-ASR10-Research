@@ -1,0 +1,18 @@
+# ARR50 V0.3 — listening-review candidate
+2026-12-04 Pacific. Base d22cb5c2718ee32739887d56bc9cb5040e588e06 (V0.2 build report and test-only correction); installed V0.2 source 8056acd3d0b8c06ccaf8c122143f4febd7eeb1b3. Preserve all 96 installed bundles. Read docs/ARR50_V02_LISTENING_REVIEW_2026-12-04.md.
+
+## Changes
+- Output wet/dry at collection boundary, latency-aligned dry, factory engine unity mix; original per-effect sends preserved. Shared blend helper bb4ffbc5f204681c6e9c3feee45f4ac4ccd97604 keeps dry component continuous during selection fades. Existing global mix parameter ID/state retained, default 100% wet. This is a host insert adaptation, not original ASR hardware routing. Native BUS3 is not universally dry.
+- Native decay seconds formatting, shared discrete stepping, all legal positions regression. ROM17 table association provisional. Original nonlinear times retained.
+- Pitch original ±12 semitones ROM39/40, ROM41 fine only; no extension.
+- Shared raw bank recall/validation, all variation policy test and 13005 legal pitch encoder cases added. Conflicting aliases reported, not forced; full hidden variation initialization and actual VST3 stream test remain open.
+- V0.3 class 8D21B9647C054F62A91E27F041525205, package TrollfxASR10ARR50V03, class version 0.3.0; state schema 41525204 retained. CMake project package version may still be 0.1.0: align collection metadata without changing unrelated release metadata.
+- No ROM37 DSP correction in this branch. Existing baseline guard retained; quarantined limiter not merged.
+
+## Build gate
+Use branch chatgpt/arr50-retro-v03, exact source pin supplied by primary ChatGPT. Windows x64 Release, ASR10_PC_FX_UNIT_50=ON, target TrollfxASR10FXUnit50V101; validated V0.2 assets. Build candidate before install. Run portable 5/5, registry/switch/editor checks including new tests, native editor smoke and bounded VST3 standard/extended. Record actual counts and conflicting raw aliases. Test true VST3 raw state save/load after recall, edit and switch, compare applied GPR values after startup settles. Test active DSP in-place vs out-of-place at 44.1/48/96k, varying blocks; measure aligned dry/bypass impulse at 32 samples and wet latency separately where identifiable. Compare V0.2 vs V0.3 100% wet steady output; 0% wet exact aligned dry even while switching; 50% linear sum; independent sends including inactive buses and zero-send tail behavior. Verify Hall output and ROM39/41 pitch. No extra normalization. Check mix control UI and seconds/wheel. Preserve earlier installs; publish report, source and module hashes. No claim all effects approved.
+
+## Outstanding research
+ROM37: evidence 92087d660fecf8bdbbc995bd632c5c880d25cb37, 30 matched 20.16s tests, 16 rail conditions. ROM07 uses different modulation instructions; ROM37 unique MACH staging is undefined per ESP spec. No further broad sweep or speculative global fix. If user approves compatibility experiment, isolate continuous reflection/soft limiting in separate branch, compare against baseline and ROM07 trajectory; do not claim original silicon fidelity. Need physical ES5510 observation for authentic correction.
+ROM12: VAR3 live target 38FFF7, write 0E3FFD, prior unsigned operand assignment withdrawn. Recover relocated instruction words and full registers; preserve existing VAR1 smoothing, do not guess target. Other research: ROM17 table pointer, ROM04/05 short bus and raw aliases, ROM27–32 filters, hidden variation state. Independent pitch pin 974c121f716b5a9d6b7281dd191a5b60618158cb already integrated. Research Codex and independent agent heads checked; no newer commits found at this review.
+Source only; new tests not executed by primary ChatGPT. Build Codex owns local execution, user listening approval.
