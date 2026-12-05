@@ -33,8 +33,8 @@ constexpr int32 kPreviousV1Magic=0x46585011;
 constexpr int32 kPreviousV101Magic=0x46585012;
 constexpr int32 kPreviousARRMagic=0x41525201;
 constexpr int32 kPreviousRetroMagic=0x41525203;
-constexpr int32 kMagic=0x41525204; // ARR-50 V0.2 retro
-const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525203);
+constexpr int32 kMagic=0x41525204; // unchanged raw-state schema, V0.2 and V0.3
+const FUID kUID(0x8D21B964,0x7C054F62,0xA91E27F0,0x41525205);
 constexpr int indexOf(EffectSlot slot){
     for(unsigned i=0;i<kSlots.size();++i)if(kSlots[i]==slot)return int(i);
     return -1;
@@ -327,6 +327,6 @@ private:
 }
 BEGIN_FACTORY_DEF("TROLLfx","https://trollfx.audio","support@trollfx.audio")
     DEF_CLASS2(INLINE_UID_FROM_FUID(kUID),PClassInfo::kManyInstances,
-        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.2",0,
-        Steinberg::Vst::PlugType::kFx,"0.2.0",kVstVersionString,FxUnitPilot::createInstance)
+        kVstAudioEffectClass,"TROLLfx ASR-10 ARR-50 V0.3",0,
+        Steinberg::Vst::PlugType::kFx,"0.3.0",kVstVersionString,FxUnitPilot::createInstance)
 END_FACTORY
