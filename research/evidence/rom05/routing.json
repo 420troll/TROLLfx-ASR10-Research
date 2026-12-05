@@ -4,7 +4,7 @@
     "slot": 5,
     "name": "44KHZ DELAYS"
   },
-  "status": "variation-1 isolated tone paths confirmed; impulse and variation comparisons pending",
+  "status": "variation-1 secondary bus contribution confirmed by isolated stereo impulse; full topology and gain law remain unresolved",
   "physical_input_serial_pairs": null,
   "output_serial_pairs": null,
   "signal_flow": null,
@@ -53,5 +53,27 @@
         "tone_path_active": true
       }
     ]
+  },
+  "secondary_bus_probe": {
+    "source": "research/evidence/serial-routing-impulse-classification.json",
+    "effect_slot": 5,
+    "variation": 1,
+    "sample_rate_hz": 44100,
+    "stimulus": "simultaneous L/R stereo impulse per isolated serial input; output observed at SER1",
+    "physical_mapping": "BUS2 is input SER2; stereo output is SER1",
+    "bus2_response": "measurable delayed/tail energy",
+    "SER2_later_peak_pcm": 940,
+    "SER2_tail_max_window_rms_pcm_lr": [
+      11.77,
+      11.77
+    ],
+    "representative_response_window": "0.05-0.25s",
+    "BUS1_SER0_later_peak_pcm": 3963,
+    "BUS1_SER0_tail_max_window_rms_pcm_lr": [
+      25.24,
+      24.81
+    ],
+    "SER3_BUS3": "impulse-suppressed at tested level; this does not prove the bus is disconnected or unused",
+    "limits": "One factory variation and tested impulse conditions only. Does not recover internal summing gains, routing coefficients, variation differences or transient-dependent paths."
   }
 }
