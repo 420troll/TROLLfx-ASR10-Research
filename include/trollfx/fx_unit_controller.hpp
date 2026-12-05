@@ -52,13 +52,11 @@ public:
         const auto route = policy == InputPolicy::EffectDefault ? insert_route(d.slot) :
             (policy == InputPolicy::FactoryInput ? InsertRoute::PackageSingle : InsertRoute::LegacySplit);
         if(hall||route==InsertRoute::PackageSingle)ports[count++]=d.routing.input_port;
-        else if(route==InsertRoute::Bus1Verified) {
-            // Primary processing path measured in original OS; ROM07/08 all variations, others VAR1.
-            // Reject incompatible packages rather than writing to an output lane.
-            if(d.routing.output_port!=kMainOutputSerial ||
-               (d.routing.host_serial_mode & (1u<<(kBus1Serial+2))))
-                return StageResult::InvalidPackage;
-            ports[count++]=kBus1Serial;
+        else if(route==InsertRoute::Bus1Verified || route==InsertRoute::DualDelay) {
+            const auto selected=production_input_ports(d.slot,d.routing.input_port,d.routing.output_port,d.routing.host_serial_mode);
+            if(!selected.count)return StageResult::InvalidPackage;
+            count=selected.count;
+            std::copy_n(selected.ports.begin(),count,ports.begin());
         } else {
             // Explicit compatibility option, not proof of original bus topology.
             for(std::uint8_t p=0;p<4;++p)
