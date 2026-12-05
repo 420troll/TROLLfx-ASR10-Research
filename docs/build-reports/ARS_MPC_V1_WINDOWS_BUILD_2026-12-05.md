@@ -19,7 +19,7 @@ Date: 2026-12-05
 ## Installation
 
 - Installed at `C:\Users\Gamer\AppData\Local\Programs\Common\VST3\TrollfxARSMPC.vst3`.
-- SHA-256 of `Contents\x86_64-win\TrollfxARSMPC.vst3`: `031fc92774a5b78c8a42a3f079be173b9cc1d848358eeefa24653ead1888885b`.
+- SHA-256 of `Contents\x86_64-win\TrollfxARSMPC.vst3`: `359c9b927987228a522c776ece55582f5954b1ed6a0fa6db8d5df5c675101900`.
 - Installed bundle count is **99** (98 before installation). All **486 files** in the previous bundles retained their original sizes and SHA-256 hashes.
 
 This report records build and bounded validation results; it does not claim exhaustive listening or physical silicon fidelity.
