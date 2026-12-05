@@ -4,7 +4,7 @@
     "slot": 4,
     "name": "DUAL DELAYS"
   },
-  "status": "unresolved",
+  "status": "variation_initialization_writes_captured_all_four",
   "program_identity": {
     "active_program_words": 89,
     "reference_rate_hz": 29761.895,
@@ -12,11 +12,145 @@
   },
   "run_boundary_values": null,
   "settled_values": null,
-  "ordered_startup_updates": null,
-  "variation_differences": null,
+  "ordered_startup_updates": {
+    "capture_kind": "Original OS host GPR writes on each variation selection; full event ordering, cycles and frames are in the completion evidence JSON.",
+    "evidence": "research/evidence/shared-calculations/rom04-05-delay-completion-2026-12-05.json",
+    "variations": [
+      {
+        "variation": 1,
+        "name": "VAR=1 STEREO BOUNCE",
+        "gpr_values": {
+          "0x7c": "0x350000",
+          "0x7d": "0x7fff00",
+          "0x06": "0xe7e7e8",
+          "0x0b": "0x290500",
+          "0x0c": "0x520900",
+          "0x7a": "0x320000",
+          "0x7b": "0x7fff00",
+          "0x07": "0xdfdfe0",
+          "0x0f": "0xf03e00",
+          "0x10": "0xf16a00"
+        }
+      },
+      {
+        "variation": 2,
+        "name": "VAR=2 INFINITE LOOP",
+        "gpr_values": {
+          "0x7c": "0x650000",
+          "0x7d": "0x7fff00",
+          "0x06": "0x808081",
+          "0x0b": "0xea4300",
+          "0x0c": "0xea6100",
+          "0x7a": "0x320000",
+          "0x7b": "0x7fff00",
+          "0x07": "0xdfdfe0",
+          "0x0f": "0xf03e00",
+          "0x10": "0xfbf600"
+        }
+      },
+      {
+        "variation": 3,
+        "name": "VAR=3 SLAP",
+        "gpr_values": {
+          "0x7c": "0x200000",
+          "0x7d": "0x7fff00",
+          "0x06": "0xe7e7e8",
+          "0x0b": "0x038500",
+          "0x0c": "0x05dd00",
+          "0x7a": "0x320000",
+          "0x7b": "0x7fff00",
+          "0x07": "0xdfdfe0",
+          "0x0f": "0xf03e00",
+          "0x10": "0xf16a00"
+        }
+      },
+      {
+        "variation": 4,
+        "name": "VAR=4 TWIN PEAKS",
+        "gpr_values": {
+          "0x7c": "0x200000",
+          "0x7d": "0x7fff00",
+          "0x06": "0xb9b9ba",
+          "0x0b": "0x5dc100",
+          "0x0c": "0x0bb900",
+          "0x7a": "0x320000",
+          "0x7b": "0x7fff00",
+          "0x07": "0xdfdfe0",
+          "0x0f": "0xf03e00",
+          "0x10": "0xf16a00"
+        }
+      }
+    ]
+  },
+  "variation_differences": [
+    {
+      "variation": 1,
+      "name": "VAR=1 STEREO BOUNCE",
+      "bus1_mix_raw_index": 32,
+      "bus1_feedback_raw_index": 24,
+      "primary_delay_operands": {
+        "left": "0x290500",
+        "right": "0x520900"
+      },
+      "bus2_mix_raw_index": 30,
+      "bus2_feedback_raw_index": 32,
+      "secondary_delay_operands": {
+        "left": "0xf03e00",
+        "right": "0xf16a00"
+      }
+    },
+    {
+      "variation": 2,
+      "name": "VAR=2 INFINITE LOOP",
+      "bus1_mix_raw_index": 54,
+      "bus1_feedback_raw_index": 127,
+      "primary_delay_operands": {
+        "left": "0xea4300",
+        "right": "0xea6100"
+      },
+      "bus2_mix_raw_index": 30,
+      "bus2_feedback_raw_index": 32,
+      "secondary_delay_operands": {
+        "left": "0xf03e00",
+        "right": "0xfbf600"
+      }
+    },
+    {
+      "variation": 3,
+      "name": "VAR=3 SLAP",
+      "bus1_mix_raw_index": 20,
+      "bus1_feedback_raw_index": 24,
+      "primary_delay_operands": {
+        "left": "0x038500",
+        "right": "0x05dd00"
+      },
+      "bus2_mix_raw_index": 30,
+      "bus2_feedback_raw_index": 32,
+      "secondary_delay_operands": {
+        "left": "0xf03e00",
+        "right": "0xf16a00"
+      }
+    },
+    {
+      "variation": 4,
+      "name": "VAR=4 TWIN PEAKS",
+      "bus1_mix_raw_index": 20,
+      "bus1_feedback_raw_index": 70,
+      "primary_delay_operands": {
+        "left": "0x5dc100",
+        "right": "0x0bb900"
+      },
+      "bus2_mix_raw_index": 30,
+      "bus2_feedback_raw_index": 32,
+      "secondary_delay_operands": {
+        "left": "0xf03e00",
+        "right": "0xf16a00"
+      }
+    }
+  ],
   "source_evidence": [
     "docs/ASR10_ROM_EFFECT_CATALOG.json",
     "docs/FACTORY_EFFECT_INITIALIZATION_MANIFEST.json"
   ],
-  "next_probe": "Curate slot-specific boundary and settled values from existing private captures; no new capture is implied."
+  "next_probe": "No initialization-value probe remains for these four factory variations. Separate audio capture was completed only for V1; V2\u2013V4 audio responses were not separately rendered."
 }
